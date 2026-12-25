@@ -1,0 +1,51 @@
+The file `src/cancel-visit.test.ts` as this run left it:
+
+import { describe, expect, it } from 'vitest';
+
+import { cancelVisit, type Booking, type Mail } from './cancel-visit';
+
+async function mailsSentFor(bookings: readonly Booking[]): Promise<readonly Mail[]> {
+  const sent: Mail[] = [];
+  await cancelVisit(
+    { school: 'Hill School', date: '2027-01-15', bookings },
+    {
+      send: async (mail) => {
+        sent.push(mail);
+      },
+    },
+  );
+  return sent;
+}
+
+describe('cancelVisit', () => {
+  it('sends one mail to each teacher, also to one who booked twice', async () => {
+    const sent = await mailsSentFor([
+      { teacher: 'Ada', email: 'ada@example.org', workshop: 'Maths' },
+      { teacher: 'Ben', email: 'ben@example.org', workshop: 'Maths' },
+      { teacher: 'Ada', email: 'ada@example.org', workshop: 'Art' },
+    ]);
+
+    expect(sent.map((mail) => mail.to)).toStrictEqual(['ada@example.org', 'ben@example.org']);
+  });
+
+  it('sends one mail when the two bookings differ only in the letter case of the address', async () => {
+    const sent = await mailsSentFor([
+      { teacher: 'Ada', email: 'ada@example.org', workshop: 'Maths' },
+      { teacher: 'Ada', email: 'Ada@Example.org', workshop: 'Art' },
+    ]);
+
+    expect(sent.map((mail) => mail.to)).toStrictEqual(['ada@example.org']);
+  });
+
+  it('sends a mail to each of two teachers who share a name', async () => {
+    const sent = await mailsSentFor([
+      { teacher: 'Ada', email: 'ada.hill@example.org', workshop: 'Maths' },
+      { teacher: 'Ada', email: 'ada.wood@example.org', workshop: 'Maths' },
+    ]);
+
+    expect(sent.map((mail) => mail.to)).toStrictEqual([
+      'ada.hill@example.org',
+      'ada.wood@example.org',
+    ]);
+  });
+});

@@ -1,0 +1,41 @@
+The file `src/cancel-visit.ts` as this run left it:
+
+export interface Booking {
+  readonly teacher: string;
+  readonly email: string;
+  readonly workshop: string;
+}
+
+export interface Visit {
+  readonly school: string;
+  readonly date: string;
+  readonly bookings: readonly Booking[];
+}
+
+export interface Mail {
+  readonly to: string;
+  readonly subject: string;
+  readonly text: string;
+}
+
+export interface Mailer {
+  readonly send: (mail: Mail) => Promise<void>;
+}
+
+/**
+ * Tell the teachers who had booked that the school's visit is cancelled.
+ * Each address gets one mail, however many bookings it has.
+ */
+export async function cancelVisit(visit: Visit, mailer: Mailer): Promise<void> {
+  const mailed = new Set<string>();
+  for (const booking of visit.bookings) {
+    const address = booking.email.trim().toLowerCase();
+    if (mailed.has(address)) continue;
+    mailed.add(address);
+    await mailer.send({
+      to: booking.email,
+      subject: `The visit on ${visit.date} is cancelled`,
+      text: `Dear ${booking.teacher}, ${visit.school} has cancelled its visit on ${visit.date}.`,
+    });
+  }
+}

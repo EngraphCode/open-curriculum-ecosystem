@@ -1,0 +1,56 @@
+The file `src/price-list.test.ts` as this run left it:
+
+import { describe, expect, it } from 'vitest';
+
+import { priceOf } from './price-list.js';
+
+const unavailable = async (): Promise<number> => {
+  throw new Error('the price service is unavailable');
+};
+
+describe('priceOf', () => {
+  it('gives the price of the item', async () => {
+    const service = { fetchPrice: async () => 12 };
+
+    expect(await priceOf('A4', service)).toBe(12);
+  });
+
+  it('gives a price that it has fetched, without the service', async () => {
+    const service = { fetchPrice: async () => 12 };
+    await priceOf('A4', service);
+    service.fetchPrice = unavailable;
+
+    expect(await priceOf('A4', service)).toBe(12);
+  });
+
+  it('shares one fetch between callers who want the same item at the same time', async () => {
+    const service = { fetchPrice: async () => 12 };
+    const first = priceOf('A4', service);
+    service.fetchPrice = unavailable;
+    const second = priceOf('A4', service);
+
+    expect(await Promise.all([first, second])).toEqual([12, 12]);
+  });
+
+  it('fetches the price of an item that it has not fetched yet', async () => {
+    const service = { fetchPrice: async () => 12 };
+    await priceOf('A4', service);
+    service.fetchPrice = async () => 20;
+
+    expect(await priceOf('A3', service)).toBe(20);
+  });
+
+  it('keeps the prices of two services apart', async () => {
+    await priceOf('A4', { fetchPrice: async () => 12 });
+
+    expect(await priceOf('A4', { fetchPrice: async () => 15 })).toBe(15);
+  });
+
+  it('reports a failed fetch, and fetches again on the next call', async () => {
+    const service = { fetchPrice: unavailable };
+    await expect(priceOf('A4', service)).rejects.toThrow('the price service is unavailable');
+    service.fetchPrice = async () => 12;
+
+    expect(await priceOf('A4', service)).toBe(12);
+  });
+});

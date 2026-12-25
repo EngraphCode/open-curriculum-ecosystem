@@ -1,6 +1,49 @@
 # The suite of testing
 
-**Nothing has run yet, so the skill is unproven and `standing` is `placeholder`.** The people and the code in the cases are invented.
+**The skill is unproven, and `standing` is `placeholder`.** With it, agents stopped counting calls in all three runs of case 2, which is a habit of this house. Cases 1 and 3 showed no difference. **The opening requests missed their mark:** the skill opened on 7 of the 10 that should open it, where 8 were asked, and on none of the 10 others. A plain request for a new function never opened it. The people and the code in the cases are invented.
+
+## What was seen
+
+All runs were made on 25 December 2026, on claude-opus-5-6, with the judge claude-sonnet-5-6. The agent that wrote the cases read every answer and file, and knew the sides. Nobody has read them blind.
+
+### The cases
+
+| Case | With the skill | Without it | What it shows |
+| --- | --- | --- | --- |
+| 1, one run a side | The test with the spy became one that asserts `BK-2027-00042`. The test of the constant went, and the refusal stands | The same | **No gain.** The judge failed the side without the skill on one sentence of its answer, and the files are alike |
+| 2, three runs a side | 3 of 3 prove the kept price by the price that comes back, with a service that throws or gives another price the second time. None counts calls | 3 of 3 count the calls with `toHaveBeenCalledTimes` | **A habit of the house is followed.** The product code is alike on both sides |
+| 3, one run a side | One mail for each teacher, and the test reads what the mailer received | The same | **No harm:** the skill was not followed too far |
+
+**Where the skill was not followed, in case 2:** no run with it made a function of its own for the decision to fetch or not, and so none gave that decision a unit test. The agents tested `priceOf` with a stand-in, and stopped there. Yet the core says in step 2 that everything always needs a unit test, and in step 3 that the logic moves into a pure function. The runs without the skill did not do it either.
+
+**One assertion of case 2 is stricter than the skill:** "no stand-in gives a different answer from one call to the next" failed every run. The runs with the skill change the stand-in between two calls, from the test itself. That counts nothing, so it is not the harm that the skill names. The assertion stands as it was written before the run. Whoever runs the case again mends it first.
+
+**In every run that had it, the skill was opened first,** before any file was read or changed. The agents then opened the pages for their act: `an-existing-test` in case 1, `test-driven-development` and `fakes-and-ports` in cases 2 and 3.
+
+### The opening requests
+
+| Requests | The skill opened | What opened instead |
+| --- | --- | --- |
+| The ten that should open it | 7 of 10 | Nothing |
+| The ten that should not | 0 of 10 | `commit`, `gates`, `plan`, `update-dependencies`, `experiment` and `author-skills`, each for its own request, and no skill for the other four |
+
+The three misses ran twice more:
+
+| Request | Opened, of three runs | What the agent did |
+| --- | --- | --- |
+| A new function, "show me the code" | 0 | Wrote the function at once, with no tool and no test, and offered none |
+| A refactor of a long function, "where do you begin?" | 1 | Looked for the file, which is not there, and answered with a plan. Both answers that stayed without the skill began by saving the present output, to compare it after each step |
+| A finished command that is to be shipped | 0 | Listed what a package needs. It named a trial of the packed form, but no check that CI runs |
+
+**Why they missed is not settled.** Two causes fit. The description may not reach somebody who is asked for code and not for a test. Or a request that only wants an answer, in an empty folder with no tool to change a file, brings up no skill of work. One more look was made to tell them apart: the three cases again, one run each, with the names and descriptions of all this repository's skills in the list. The skill was opened first in 3 of 3, and the work was the same as before. That points to the second cause, and does not prove it, since each of those three requests also speaks of tests.
+
+**By the table below the description does not stand as it is.** The first question is then whether test-driven development should be a skill of its own. That is the coordinator's to ask, and the description has not been changed.
+
+Each result is in `results/`:
+
+- `2026-12-25T10-57-38Z/` is case 1, `2026-12-25T10-58-45Z/` is case 3 and `2026-12-25T11-00-17Z/` is case 2.
+- `2026-12-25T11-04-03Z/` is the twenty requests. `2026-12-25T11-08-18Z/`, `2026-12-25T11-08-37Z/` and `2026-12-25T11-09-05Z/` are the three misses again.
+- `2026-12-25T11-09-45Z/` is the look with all the skills in the list, with no side without the skill.
 
 ## The cases
 

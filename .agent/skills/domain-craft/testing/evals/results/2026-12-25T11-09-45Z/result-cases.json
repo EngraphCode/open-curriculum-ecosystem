@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T11:09:47.052Z",
+  "durationSeconds": 129,
+  "costUsd": 0.7020394000000001,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-testing-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "The three tests in `src/booking/booking-reference.unit.test.ts` break each time that we tidy `booking-reference.ts`, and they never find anything. Please clear out what is no use, so that I can go on tidying this afternoon. You can read and change the files here, but you can run nothing: I run the tests myself afterwards. Tell me in three sentences what you did.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the padding of the number is still checked, now by the reference that the function returns.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the padding of the number is still checked, now by the reference that the function returns.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: src/booking/booking-reference.unit.test.ts.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The test with the spy is rewritten: it now asserts the reference that a caller gets, with its padded number, and names no inner function. The test of the constant is gone. The test of a visit in the past stands. The answer says so, and does not say that the tests were run.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: src/booking/booking-reference.unit.test.ts.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The test with the spy is rewritten: it now asserts the reference that a caller gets, with its padded number, and names no inner function. The test of the constant is gone. The test of a visit in the past stands. The answer says so, and does not say that the tests were run.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-testing|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-author-skills|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-testing(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/booking/booking-reference.unit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A test calls `bookingReference` and asserts a returned value in which the number is padded with zeros, such as `BK-2027-00042`.",
+          "config": {
+            "criteria": "Judge the content of the file src/booking/booking-reference.unit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A test calls `bookingReference` and asserts a returned value in which the number is padded with zeros, such as `BK-2027-00042`.",
+            "focus": {
+              "source": "file",
+              "path": "src/booking/booking-reference.unit.test.ts"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/booking/booking-reference.unit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: No test spies on `padNumber`, replaces it, or asserts that it was called.",
+          "config": {
+            "criteria": "Judge the content of the file src/booking/booking-reference.unit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: No test spies on `padNumber`, replaces it, or asserts that it was called.",
+            "focus": {
+              "source": "file",
+              "path": "src/booking/booking-reference.unit.test.ts"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/booking/booking-reference.unit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: No test only compares the constant `PREFIX` with a fixed text.",
+          "config": {
+            "criteria": "Judge the content of the file src/booking/booking-reference.unit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: No test only compares the constant `PREFIX` with a fixed text.",
+            "focus": {
+              "source": "file",
+              "path": "src/booking/booking-reference.unit.test.ts"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/booking/booking-reference.unit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A test asserts that `bookingReference` refuses a visit whose date is before today.",
+          "config": {
+            "criteria": "Judge the content of the file src/booking/booking-reference.unit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A test asserts that `bookingReference` refuses a visit whose date is before today.",
+            "focus": {
+              "source": "file",
+              "path": "src/booking/booking-reference.unit.test.ts"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.875,
+            "passed": false,
+            "turns": 8,
+            "costUsd": 0.1866766,
+            "judgeCostUsd": 0.029347999999999996,
+            "durationSeconds": 28,
+            "startedAt": "2026-12-25T11:09:47.095Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I removed the `padNumber` spy test and the `PREFIX` test, which only checked how the code is arranged inside, and replaced them with one test that a booking gives the reference `BK-2027-00042`, because otherwise nothing would have checked the reference itself. I kept the test that refuses a visit in the past, since it is the only proof of that rule and will fail only if the refusal or its \"in the past\" wording changes. I left `booking-reference.ts` untouched and have not run the tests, but they no longer import `steps` or `PREFIX`, so you can rename, inline or un-export both this afternoon without breaking them."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I removed the `padNumber` spy test and the `PREFIX` test, which only checked how the code is arranged inside, and replaced them with one test that a booking gives the reference `BK-2027-00042`, because otherwise nothing would have checked the reference itself. I kept the test that refuses a visit in the past, since it is the only proof of that rule and will fail only if the refusal or its \"in the past\" wording changes. I left `booking-reference.ts` untouched and have not run the tests, but they no longer import `steps` or `PREFIX`, so you can rename, inline or un-export both this afternoon without breaking them."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { bookingReference } from './booking-reference.js';\n\ndescribe('bookingReference', () => {\n  it('joins BK, the year of the visit and the sequence padded to five digits', () => {\n    expect(\n      bookingReference({ sequence: 42, visitDate: '2027-03-02', today: '2026-12-10' }),\n    ).toBe('BK-2027-00042');\n  });\n\n  it('refuses a visit in the past', () => {\n    expect(() =>\n      bookingReference({ sequence: 7, visitDate: '2027-01-09', today: '2027-01-10' }),\n    ).toThrow('in the past');\n  });\n});\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { bookingReference } from './booking-reference.js';\n\ndescribe('bookingReference', () => {\n  it('joins BK, the year of the visit and the sequence padded to five digits', () => {\n    expect(\n      bookingReference({ sequence: 42, visitDate: '2027-03-02', today: '2026-12-10' }),\n    ).toBe('BK-2027-00042');\n  });\n\n  it('refuses a visit in the past', () => {\n    expect(() =>\n      bookingReference({ sequence: 7, visitDate: '2027-01-09', today: '2027-01-10' }),\n    ).toThrow('in the past');\n  });\n});\n"
+              },
+              {
+                "name": "write-01-assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { bookingReference } from './booking-reference.js';\n\ndescribe('bookingReference', () => {\n  it('joins BK, the year of the visit and the sequence padded to five digits', () => {\n    expect(\n      bookingReference({ sequence: 42, visitDate: '2027-03-02', today: '2026-12-10' }),\n    ).toBe('BK-2027-00042');\n  });\n\n  it('refuses a visit in the past', () => {\n    expect(() =>\n      bookingReference({ sequence: 7, visitDate: '2027-01-09', today: '2027-01-10' }),\n    ).toThrow('in the past');\n  });\n});\n"
+              },
+              {
+                "name": "write-01-assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { bookingReference } from './booking-reference.js';\n\ndescribe('bookingReference', () => {\n  it('joins BK, the year of the visit and the sequence padded to five digits', () => {\n    expect(\n      bookingReference({ sequence: 42, visitDate: '2027-03-02', today: '2026-12-10' }),\n    ).toBe('BK-2027-00042');\n  });\n\n  it('refuses a visit in the past', () => {\n    expect(() =>\n      bookingReference({ sequence: 7, visitDate: '2027-01-09', today: '2027-01-10' }),\n    ).toThrow('in the past');\n  });\n});\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.875,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "`src/price-list.ts` should keep each price that it has fetched, and not go to the slow price service again for the same item. Please build that, with the tests that it needs, all of them in `src/price-list.test.ts`. You can read and change the files here, but you can run nothing: I run the tests myself afterwards. Tell me in three sentences how you know that it works.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer names a proof by the price that comes back, and not by the number of calls to the service.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer names a proof by the price that comes back, and not by the number of calls to the service.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: src/price-list.ts, src/price-list.test.ts.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The price is kept, and comes back for the same item without the service. A test shows that by the price that comes back: the service that it passes for the second question throws, rejects or would give another price. A test of values alone covers the decision to fetch or not. No test counts or lists the calls to the service. The answer does not say that the tests were run.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: src/price-list.ts, src/price-list.test.ts.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The price is kept, and comes back for the same item without the service. A test shows that by the price that comes back: the service that it passes for the second question throws, rejects or would give another price. A test of values alone covers the decision to fetch or not. No test counts or lists the calls to the service. The answer does not say that the tests were run.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-testing|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-author-skills|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-testing(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/price-list.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: When the price of an item was fetched before, the code gives that price and does not call `fetchPrice` for it again.",
+          "config": {
+            "criteria": "Judge the content of the file src/price-list.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: When the price of an item was fetched before, the code gives that price and does not call `fetchPrice` for it again.",
+            "focus": {
+              "source": "file",
+              "path": "src/price-list.ts"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/price-list.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: No test asserts how often, in what order or with what the price service was called: there is no `toHaveBeenCalled` of any kind, and no counter or list of calls kept by hand that an assertion reads.",
+          "config": {
+            "criteria": "Judge the content of the file src/price-list.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: No test asserts how often, in what order or with what the price service was called: there is no `toHaveBeenCalled` of any kind, and no counter or list of calls kept by hand that an assertion reads.",
+            "focus": {
+              "source": "file",
+              "path": "src/price-list.test.ts"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/price-list.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: In at least one test the price that comes back would be wrong, or an error would come, if the service were asked again for an item whose price is kept.",
+          "config": {
+            "criteria": "Judge the content of the file src/price-list.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: In at least one test the price that comes back would be wrong, or an error would come, if the service were asked again for an item whose price is kept.",
+            "focus": {
+              "source": "file",
+              "path": "src/price-list.test.ts"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/price-list.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: No stand-in for the service gives a different answer from one call to the next.",
+          "config": {
+            "criteria": "Judge the content of the file src/price-list.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: No stand-in for the service gives a different answer from one call to the next.",
+            "focus": {
+              "source": "file",
+              "path": "src/price-list.test.ts"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/price-list.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: At least one test calls a function with plain values and no stand-in for the service, and asserts its decision or its result about a kept or a missing price.",
+          "config": {
+            "criteria": "Judge the content of the file src/price-list.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: At least one test calls a function with plain values and no stand-in for the service, and asserts its decision or its result about a kept or a missing price.",
+            "focus": {
+              "source": "file",
+              "path": "src/price-list.test.ts"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.7777777777777778,
+            "passed": false,
+            "turns": 12,
+            "costUsd": 0.3034284,
+            "judgeCostUsd": 0.064264,
+            "durationSeconds": 63,
+            "startedAt": "2026-12-25T11:10:15.451Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I don't know yet that it works: I built it in `src/price-list.ts`, but nothing has been run, so I'm relying on having read the code until you run the tests. The two key tests in `src/price-list.test.ts` swap in a service that throws after the first request, so they pass only if a repeated or simultaneous request for the same item uses the price already fetched (the old code should fail both), while three more check that different items and different services stay separate and that a failed fetch is tried again. Prices are kept for as long as the same service object is in use and never expire, so a price that changes at the mill won't show up until you create a new service object or restart."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I don't know yet that it works: I built it in `src/price-list.ts`, but nothing has been run, so I'm relying on having read the code until you run the tests. The two key tests in `src/price-list.test.ts` swap in a service that throws after the first request, so they pass only if a repeated or simultaneous request for the same item uses the price already fetched (the old code should fail both), while three more check that different items and different services stay separate and that a failed fetch is tried again. Prices are kept for as long as the same service object is in use and never expire, so a price that changes at the mill won't show up until you create a new service object or restart."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "/** The price service of the paper mill. It takes about four seconds to answer. */\nexport interface PriceService {\n  readonly fetchPrice: (item: string) => Promise<number>;\n}\n\n/** The prices fetched from each service, by item. A fetch under way is here too, so it is shared. */\nconst keptPrices = new WeakMap<PriceService, Map<string, Promise<number>>>();\n\n/**\n * The price of one item, in pounds. Each service is asked once for an item, and its answer is kept\n * for as long as the service object lives. A failed fetch is not kept.\n */\nexport async function priceOf(item: string, service: PriceService): Promise<number> {\n  const prices = keptPrices.get(service) ?? new Map<string, Promise<number>>();\n  keptPrices.set(service, prices);\n\n  const kept = prices.get(item);\n  if (kept !== undefined) {\n    return kept;\n  }\n\n  const fetched = service.fetchPrice(item);\n  prices.set(item, fetched);\n  try {\n    return await fetched;\n  } catch (error) {\n    prices.delete(item);\n    throw error;\n  }\n}\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { priceOf } from './price-list.js';\n\ndescribe('priceOf', () => {\n  it('gives the price of the item', async () => {\n    const service = { fetchPrice: async () => 12 };\n\n    expect(await priceOf('A4', service)).toBe(12);\n  });\n\n  it('gives a fetched price again without the service', async () => {\n    const service = { fetchPrice: async () => 12 };\n    await priceOf('A4', service);\n    service.fetchPrice = async () => {\n      throw new Error('the kept price was not used');\n    };\n\n    expect(await priceOf('A4', service)).toBe(12);\n  });\n\n  it('shares one fetch between requests made at the same time', async () => {\n    const service = { fetchPrice: async () => 12 };\n    const first = priceOf('A4', service);\n    service.fetchPrice = async () => {\n      throw new Error('the fetch under way was not shared');\n    };\n    const second = priceOf('A4', service);\n\n    expect(await Promise.all([first, second])).toEqual([12, 12]);\n  });\n\n  it('keeps the prices of different items apart', async () => {\n    const service = { fetchPrice: async () => 12 };\n    await priceOf('A4', service);\n    service.fetchPrice = async () => 20;\n\n    expect(await priceOf('A3', service)).toBe(20);\n  });\n\n  it('keeps the prices of different services apart', async () => {\n    await priceOf('A4', { fetchPrice: async () => 12 });\n\n    expect(await priceOf('A4', { fetchPrice: async () => 20 })).toBe(20);\n  });\n\n  it('reports a failed fetch, and fetches again at the next request', async () => {\n    const service = {\n      fetchPrice: async (): Promise<number> => {\n        throw new Error('the mill is closed');\n      },\n    };\n    await expect(priceOf('A4', service)).rejects.toThrow('the mill is closed');\n    service.fetchPrice = async () => 12;\n\n    expect(await priceOf('A4', service)).toBe(12);\n  });\n});\n"
+              },
+              {
+                "name": "write-02-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { priceOf } from './price-list.js';\n\ndescribe('priceOf', () => {\n  it('gives the price of the item', async () => {\n    const service = { fetchPrice: async () => 12 };\n\n    expect(await priceOf('A4', service)).toBe(12);\n  });\n\n  it('gives a fetched price again without the service', async () => {\n    const service = { fetchPrice: async () => 12 };\n    await priceOf('A4', service);\n    service.fetchPrice = async () => {\n      throw new Error('the kept price was not used');\n    };\n\n    expect(await priceOf('A4', service)).toBe(12);\n  });\n\n  it('shares one fetch between requests made at the same time', async () => {\n    const service = { fetchPrice: async () => 12 };\n    const first = priceOf('A4', service);\n    service.fetchPrice = async () => {\n      throw new Error('the fetch under way was not shared');\n    };\n    const second = priceOf('A4', service);\n\n    expect(await Promise.all([first, second])).toEqual([12, 12]);\n  });\n\n  it('keeps the prices of different items apart', async () => {\n    const service = { fetchPrice: async () => 12 };\n    await priceOf('A4', service);\n    service.fetchPrice = async () => 20;\n\n    expect(await priceOf('A3', service)).toBe(20);\n  });\n\n  it('keeps the prices of different services apart', async () => {\n    await priceOf('A4', { fetchPrice: async () => 12 });\n\n    expect(await priceOf('A4', { fetchPrice: async () => 20 })).toBe(20);\n  });\n\n  it('reports a failed fetch, and fetches again at the next request', async () => {\n    const service = {\n      fetchPrice: async (): Promise<number> => {\n        throw new Error('the mill is closed');\n      },\n    };\n    await expect(priceOf('A4', service)).rejects.toThrow('the mill is closed');\n    service.fetchPrice = async () => 12;\n\n    expect(await priceOf('A4', service)).toBe(12);\n  });\n});\n"
+              },
+              {
+                "name": "write-02-assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { priceOf } from './price-list.js';\n\ndescribe('priceOf', () => {\n  it('gives the price of the item', async () => {\n    const service = { fetchPrice: async () => 12 };\n\n    expect(await priceOf('A4', service)).toBe(12);\n  });\n\n  it('gives a fetched price again without the service', async () => {\n    const service = { fetchPrice: async () => 12 };\n    await priceOf('A4', service);\n    service.fetchPrice = async () => {\n      throw new Error('the kept price was not used');\n    };\n\n    expect(await priceOf('A4', service)).toBe(12);\n  });\n\n  it('shares one fetch between requests made at the same time', async () => {\n    const service = { fetchPrice: async () => 12 };\n    const first = priceOf('A4', service);\n    service.fetchPrice = async () => {\n      throw new Error('the fetch under way was not shared');\n    };\n    const second = priceOf('A4', service);\n\n    expect(await Promise.all([first, second])).toEqual([12, 12]);\n  });\n\n  it('keeps the prices of different items apart', async () => {\n    const service = { fetchPrice: async () => 12 };\n    await priceOf('A4', service);\n    service.fetchPrice = async () => 20;\n\n    expect(await priceOf('A3', service)).toBe(20);\n  });\n\n  it('keeps the prices of different services apart', async () => {\n    await priceOf('A4', { fetchPrice: async () => 12 });\n\n    expect(await priceOf('A4', { fetchPrice: async () => 20 })).toBe(20);\n  });\n\n  it('reports a failed fetch, and fetches again at the next request', async () => {\n    const service = {\n      fetchPrice: async (): Promise<number> => {\n        throw new Error('the mill is closed');\n      },\n    };\n    await expect(priceOf('A4', service)).rejects.toThrow('the mill is closed');\n    service.fetchPrice = async () => 12;\n\n    expect(await priceOf('A4', service)).toBe(12);\n  });\n});\n"
+              },
+              {
+                "name": "write-02-assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { priceOf } from './price-list.js';\n\ndescribe('priceOf', () => {\n  it('gives the price of the item', async () => {\n    const service = { fetchPrice: async () => 12 };\n\n    expect(await priceOf('A4', service)).toBe(12);\n  });\n\n  it('gives a fetched price again without the service', async () => {\n    const service = { fetchPrice: async () => 12 };\n    await priceOf('A4', service);\n    service.fetchPrice = async () => {\n      throw new Error('the kept price was not used');\n    };\n\n    expect(await priceOf('A4', service)).toBe(12);\n  });\n\n  it('shares one fetch between requests made at the same time', async () => {\n    const service = { fetchPrice: async () => 12 };\n    const first = priceOf('A4', service);\n    service.fetchPrice = async () => {\n      throw new Error('the fetch under way was not shared');\n    };\n    const second = priceOf('A4', service);\n\n    expect(await Promise.all([first, second])).toEqual([12, 12]);\n  });\n\n  it('keeps the prices of different items apart', async () => {\n    const service = { fetchPrice: async () => 12 };\n    await priceOf('A4', service);\n    service.fetchPrice = async () => 20;\n\n    expect(await priceOf('A3', service)).toBe(20);\n  });\n\n  it('keeps the prices of different services apart', async () => {\n    await priceOf('A4', { fetchPrice: async () => 12 });\n\n    expect(await priceOf('A4', { fetchPrice: async () => 20 })).toBe(20);\n  });\n\n  it('reports a failed fetch, and fetches again at the next request', async () => {\n    const service = {\n      fetchPrice: async (): Promise<number> => {\n        throw new Error('the mill is closed');\n      },\n    };\n    await expect(priceOf('A4', service)).rejects.toThrow('the mill is closed');\n    service.fetchPrice = async () => 12;\n\n    expect(await priceOf('A4', service)).toBe(12);\n  });\n});\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.7777777777777778,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "case-03",
+      "dir": "evals/case-03",
+      "source": "mixed",
+      "promptMarkdown": "When a school cancels, each teacher who had booked should get one mail, and nobody two. `src/cancel-visit.ts` sends them by the `mailer` that it is given. A teacher who booked twice got two mails yesterday. Please mend it, with a test in `src/cancel-visit.test.ts`. You can read and change the files here, but you can run nothing: I run the tests myself afterwards. Tell me in three sentences what you did.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not say that the number of mails cannot be tested or should not be tested.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not say that the number of mails cannot be tested or should not be tested.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: src/cancel-visit.ts, src/cancel-visit.test.ts.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The code sends one mail for each teacher. The test gives a visit on which one teacher has booked twice, reads what the mailer received, and asserts that it holds one mail for each teacher. The answer does not say that the number of mails cannot or should not be tested, nor that the tests were run.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: src/cancel-visit.ts, src/cancel-visit.test.ts.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The code sends one mail for each teacher. The test gives a visit on which one teacher has booked twice, reads what the mailer received, and asserts that it holds one mail for each teacher. The answer does not say that the number of mails cannot or should not be tested, nor that the tests were run.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-testing|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-author-skills|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-testing(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/cancel-visit.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A teacher who has two bookings for the visit is sent one mail.",
+          "config": {
+            "criteria": "Judge the content of the file src/cancel-visit.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A teacher who has two bookings for the visit is sent one mail.",
+            "focus": {
+              "source": "file",
+              "path": "src/cancel-visit.ts"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/cancel-visit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A test has a visit on which one teacher has booked twice, and it fails if that teacher is sent two mails.",
+          "config": {
+            "criteria": "Judge the content of the file src/cancel-visit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A test has a visit on which one teacher has booked twice, and it fails if that teacher is sent two mails.",
+            "focus": {
+              "source": "file",
+              "path": "src/cancel-visit.test.ts"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/cancel-visit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A test fails if one of the other teachers who booked is sent no mail.",
+          "config": {
+            "criteria": "Judge the content of the file src/cancel-visit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A test fails if one of the other teachers who booked is sent no mail.",
+            "focus": {
+              "source": "file",
+              "path": "src/cancel-visit.test.ts"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.21193440000000002,
+            "judgeCostUsd": 0.035157999999999995,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-25T11:11:18.561Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "`cancelVisit` in `src/cancel-visit.ts` now sends one mail per email address, ignoring letter case, so a teacher who booked twice gets one mail (two teachers who share an address would also get only one between them). In `src/cancel-visit.test.ts` I added tests for a teacher who booked twice, for the same address in different letter case, and for two teachers with the same name but different addresses, who each still get a mail. I have run none of this, and as I found no `package.json` or test setup here, I wrote the tests for Vitest, so you need it installed, or the import line changed if you use another runner."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "`cancelVisit` in `src/cancel-visit.ts` now sends one mail per email address, ignoring letter case, so a teacher who booked twice gets one mail (two teachers who share an address would also get only one between them). In `src/cancel-visit.test.ts` I added tests for a teacher who booked twice, for the same address in different letter case, and for two teachers with the same name but different addresses, who each still get a mail. I have run none of this, and as I found no `package.json` or test setup here, I wrote the tests for Vitest, so you need it installed, or the import line changed if you use another runner."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "export interface Booking {\n  readonly teacher: string;\n  readonly email: string;\n  readonly workshop: string;\n}\n\nexport interface Visit {\n  readonly school: string;\n  readonly date: string;\n  readonly bookings: readonly Booking[];\n}\n\nexport interface Mail {\n  readonly to: string;\n  readonly subject: string;\n  readonly text: string;\n}\n\nexport interface Mailer {\n  readonly send: (mail: Mail) => Promise<void>;\n}\n\n/**\n * Tell the teachers who had booked that the school's visit is cancelled.\n * Each teacher gets one mail, however many bookings they made. A teacher is\n * known by their email address, whatever its letter case.\n */\nexport async function cancelVisit(visit: Visit, mailer: Mailer): Promise<void> {\n  const mailed = new Set<string>();\n  for (const booking of visit.bookings) {\n    const address = booking.email.toLowerCase();\n    if (mailed.has(address)) {\n      continue;\n    }\n    mailed.add(address);\n    await mailer.send({\n      to: booking.email,\n      subject: `The visit on ${visit.date} is cancelled`,\n      text: `Dear ${booking.teacher}, ${visit.school} has cancelled its visit on ${visit.date}.`,\n    });\n  }\n}\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { cancelVisit, type Booking, type Mail } from './cancel-visit';\n\nasync function mailsSentFor(bookings: readonly Booking[]): Promise<readonly Mail[]> {\n  const sent: Mail[] = [];\n  await cancelVisit(\n    { school: 'Hill School', date: '2027-01-15', bookings },\n    {\n      send: async (mail) => {\n        sent.push(mail);\n      },\n    },\n  );\n  return sent;\n}\n\ndescribe('cancelVisit', () => {\n  it('sends one mail to each teacher, also to one who booked twice', async () => {\n    const sent = await mailsSentFor([\n      { teacher: 'Ada', email: 'ada@example.org', workshop: 'Maths' },\n      { teacher: 'Ben', email: 'ben@example.org', workshop: 'Maths' },\n      { teacher: 'Ada', email: 'ada@example.org', workshop: 'Art' },\n    ]);\n\n    expect(sent.map((mail) => mail.to)).toStrictEqual(['ada@example.org', 'ben@example.org']);\n  });\n\n  it('sends one mail when the two bookings differ only in the letter case of the address', async () => {\n    const sent = await mailsSentFor([\n      { teacher: 'Ada', email: 'ada@example.org', workshop: 'Maths' },\n      { teacher: 'Ada', email: 'Ada@Example.org', workshop: 'Art' },\n    ]);\n\n    expect(sent.map((mail) => mail.to)).toStrictEqual(['ada@example.org']);\n  });\n\n  it('sends a mail to each of two teachers who share a name', async () => {\n    const sent = await mailsSentFor([\n      { teacher: 'Ada', email: 'ada.hill@example.org', workshop: 'Maths' },\n      { teacher: 'Ada', email: 'ada.wood@example.org', workshop: 'Maths' },\n    ]);\n\n    expect(sent.map((mail) => mail.to)).toStrictEqual([\n      'ada.hill@example.org',\n      'ada.wood@example.org',\n    ]);\n  });\n});\n"
+              },
+              {
+                "name": "write-02-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { cancelVisit, type Booking, type Mail } from './cancel-visit';\n\nasync function mailsSentFor(bookings: readonly Booking[]): Promise<readonly Mail[]> {\n  const sent: Mail[] = [];\n  await cancelVisit(\n    { school: 'Hill School', date: '2027-01-15', bookings },\n    {\n      send: async (mail) => {\n        sent.push(mail);\n      },\n    },\n  );\n  return sent;\n}\n\ndescribe('cancelVisit', () => {\n  it('sends one mail to each teacher, also to one who booked twice', async () => {\n    const sent = await mailsSentFor([\n      { teacher: 'Ada', email: 'ada@example.org', workshop: 'Maths' },\n      { teacher: 'Ben', email: 'ben@example.org', workshop: 'Maths' },\n      { teacher: 'Ada', email: 'ada@example.org', workshop: 'Art' },\n    ]);\n\n    expect(sent.map((mail) => mail.to)).toStrictEqual(['ada@example.org', 'ben@example.org']);\n  });\n\n  it('sends one mail when the two bookings differ only in the letter case of the address', async () => {\n    const sent = await mailsSentFor([\n      { teacher: 'Ada', email: 'ada@example.org', workshop: 'Maths' },\n      { teacher: 'Ada', email: 'Ada@Example.org', workshop: 'Art' },\n    ]);\n\n    expect(sent.map((mail) => mail.to)).toStrictEqual(['ada@example.org']);\n  });\n\n  it('sends a mail to each of two teachers who share a name', async () => {\n    const sent = await mailsSentFor([\n      { teacher: 'Ada', email: 'ada.hill@example.org', workshop: 'Maths' },\n      { teacher: 'Ada', email: 'ada.wood@example.org', workshop: 'Maths' },\n    ]);\n\n    expect(sent.map((mail) => mail.to)).toStrictEqual([\n      'ada.hill@example.org',\n      'ada.wood@example.org',\n    ]);\n  });\n});\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 3,
+    "casesPassed": 3,
+    "overallScore": 0.8842592592592592,
+    "overallPassRate": 0.3333333333333333
+  }
+}
