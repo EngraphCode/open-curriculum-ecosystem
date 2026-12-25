@@ -317,14 +317,14 @@ This was written before the first run.
 
 ### The runs, 24 and 25 December 2026
 
-Twenty-four runs: the new text at commit `def8a60f6`, and the earlier one at commit `463942d6a`, where the skill's
+Twenty-eight runs: the new text at commit `def8a60f6`, and the earlier one at commit `463942d6a`, where the skill's
 folder is that of the second change but for the cases. Both sides ran with the same model and the same judge, which
 each manifest names.
 
-| Case | The new text, three runs | Skill opened | The earlier text, one run | Skill opened |
+| Case | The new text, three runs | Skill opened | The earlier text | Skill opened |
 | --- | --- | --- | --- | --- |
-| 2 | `results/2026-12-25T00-08-22Z` | 3 of 3 | `results/2026-12-25T00-10-57Z` | Yes |
-| 17 | `results/2026-12-24T23-58-38Z` | 3 of 3 | `results/2026-12-25T00-00-38Z` | Yes |
+| 2 | `results/2026-12-25T00-08-22Z` | 3 of 3 | `results/2026-12-25T00-10-57Z`, and twice in `results/2026-12-25T00-27-43Z` | 3 of 3 |
+| 17 | `results/2026-12-24T23-58-38Z` | 3 of 3 | `results/2026-12-25T00-00-38Z`, and twice in `results/2026-12-25T00-26-24Z` | 3 of 3 |
 | 19 | `results/2026-12-25T00-01-28Z` | 0 of 3 | `results/2026-12-25T00-04-10Z` | No |
 | 21 | `results/2026-12-24T23-55-20Z` | 2 of 3 | `results/2026-12-24T23-57-11Z` | Yes |
 | 27 | `results/2026-12-25T00-11-59Z` | 3 of 3 | `results/2026-12-25T00-14-15Z` | Yes |
@@ -333,5 +333,20 @@ each manifest names.
 **Case 19 says nothing about either text,** since the skill was opened in none of its four runs. One run of case 21 is
 counted apart for the same reason.
 
-**No answer has been marked yet.** A reader who is not told the sides marks them, and the result and the decision are
-written here after that. Until then no result is claimed.
+**Point 4 above, on cases 17 and 2.** The new text was not right three times in three on case 17, so the earlier text was
+run twice more there. Case 2 was not marked in the first reading, since the reader's file printed the title, the
+decision and the marks of case 21 over it, and the earlier text was run twice more there too.
+
+**What the runs show so far.** A reader who was not told the sides marked the first runs of five cases.
+
+| Case | The new text, right | The earlier text, right | So far |
+| --- | --- | --- | --- |
+| 17 | 1 of 3 | 0 of 1 | No difference shown yet: the two later runs are not marked |
+| 19 | Not counted | Not counted | Says nothing |
+| 21 | 3 of 3, one of them with the skill not opened | 1 of 1 | No difference shown |
+| 27 | 3 of 3 | 1 of 1 | No difference shown |
+| 28 | 3 of 3 | 1 of 1 | No difference shown |
+| 2 | Not marked | Not marked | Nothing yet |
+
+A second reader, who is not told the sides either, marks all six answers of case 17 and all six of case 2. The result
+and the decision are written here after that. Until then none is claimed.
