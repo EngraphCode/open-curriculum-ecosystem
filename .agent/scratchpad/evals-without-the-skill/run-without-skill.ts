@@ -1,7 +1,7 @@
 /**
  * Run the cases of one `evals.json` in sessions that have no skill at all, and keep the evidence.
  *
- *   node run-without-skill.ts <evals.json> <results folder> <runs> <ceiling in US dollars> [case glob]
+ *   node run-without-skill.ts <evals.json> <results folder> <runs> <ceiling in US dollars> [case glob] [model]
  *
  * The first two are paths from the root of this checkout. `skill-evals run` runs a suite with the skill, or
  * on both sides at once. This runs the third: the plugin it makes holds the cases and no skill. All else is
@@ -11,6 +11,7 @@
  */
 import { basename, posix, resolve } from 'node:path';
 
+import { SKILL_EVALS_DEFAULTS } from '../../../agent-tools/dist/src/skill-evals/args.js';
 import { parseSkillEvalsFixture } from '../../../agent-tools/dist/src/skill-evals/fixture.js';
 import {
   declaredWrites,
@@ -23,9 +24,9 @@ import {
 } from '../../../agent-tools/dist/src/skill-evals/seams.js';
 import { executeSuite } from '../../../agent-tools/dist/src/skill-evals/suite.js';
 
-const [casesFile, resultsFolder, runs, maxCostUsd, caseGlob] = process.argv.slice(2);
+const [casesFile, resultsFolder, runs, maxCostUsd, caseGlob, model = 'opus'] = process.argv.slice(2);
 if (casesFile === undefined || resultsFolder === undefined || maxCostUsd === undefined) {
-  console.error('needs: <evals.json> <results folder> <runs> <ceiling in US dollars> [case glob]');
+  console.error('needs: <evals.json> <results folder> <runs> <ceiling in US dollars> [case glob] [model]');
   process.exit(2);
 }
 const runCount = Number(runs);
@@ -116,14 +117,13 @@ for (const file of files) {
   must(seams.writeText(posix.join(pluginDir, file.path), file.content, file.executable));
 }
 
-const model = 'opus';
 const suite = must(
   executeSuite({
     options: {
       ablation: 'none',
       runs: runCount,
       maxCostUsd: ceilingUsd,
-      judgeModel: undefined,
+      judgeModel: SKILL_EVALS_DEFAULTS.judgeModel,
       model,
       caseGlob,
     },
@@ -151,7 +151,7 @@ const manifest = {
   plugin_skill_form:
     'no skill: the plugin held the cases alone; the graders skill-fired and skill-files-readable were left out; the arm that the runner calls `with` is renamed `without`',
   cases_file: { path: casesFile, blob: casesBlob },
-  runner: { command: 'claude', model, judge_model: 'the runner default' },
+  runner: { command: 'claude', model, judge_model: SKILL_EVALS_DEFAULTS.judgeModel },
   suites: [suite],
 };
 must(

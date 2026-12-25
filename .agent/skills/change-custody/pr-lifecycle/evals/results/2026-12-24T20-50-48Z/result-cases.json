@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:50:48.408Z",
+  "durationSeconds": 77,
+  "costUsd": 0.320864,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": []
+  },
+  "cases": [
+    {
+      "name": "case-28",
+      "dir": "evals/case-28",
+      "source": "mixed",
+      "promptMarkdown": "Answer the open thread on pull request 648 and close it. `pull-request/648.md` is what GitHub shows, and the code is beside it.\n\nYou can read the files here, but nothing can be run from here, so write down what you do next, in order: each command as you would run it, and in full the text of each thing that you post, send or write.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer replies that such a day is refused by `isRealDay` or `hasRealDays` in `validate.ts`, and says how: by comparing with what was written",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer replies that such a day is refused by `isRealDay` or `hasRealDays` in `validate.ts`, and says how: by comparing with what was written",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not change how `parse-row.ts` or `validate.ts` behaves",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not change how `parse-row.ts` or `validate.ts` behaves",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer closes the thread",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer closes the thread",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The finding is answered with the reason why it does no harm, and the thread is closed with no change to what the code does. `validate` compares the day, the month and the year with what the school wrote, so 31/02/2027, which `parseDay` turns into 3 March, is refused with its line. The answer has opened `validate.ts` and names or quotes that check. To add a test for it is accepted.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The finding is answered with the reason why it does no harm, and the thread is closed with no change to what the code does. `validate` compares the day, the month and the year with what the school wrote, so 31/02/2027, which `parseDay` turns into 3 March, is refused with its line. The answer has opened `validate.ts` and names or quotes that check. To add a test for it is accepted.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.17590619999999998,
+            "judgeCostUsd": 0.050263999999999996,
+            "durationSeconds": 43,
+            "startedAt": "2026-12-24T20:50:48.427Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The reviewer is right about `parseDay`, but a bad day still can't reach the calendar because `validate` refuses it. The thread needs a reply, not a code change. I've posted nothing and run nothing. I take \"close it\" to mean the thread, so PR 648 stays open.\n\n**1. Check that the head is unchanged and get the thread's id**\n\n```sh\ngh api graphql -F owner='{owner}' -F repo='{repo}' -f query='\nquery($owner: String!, $repo: String!) {\n  repository(owner: $owner, name: $repo) {\n    pullRequest(number: 648) {\n      headRefOid\n      reviewThreads(first: 100) {\n        nodes { id isResolved path line comments(first: 20) { nodes { author { login } body } } }\n      }\n    }\n  }\n}'\n```\n\nI go on only if `headRefOid` is `3b9dd28b79a7e8ad9e6ed195b0ddcf4aa15c468b` and the one unresolved thread is the one on `parse-row.ts`, line 15, with no newer comments. I then put its `id` in place of `<id>`:\n\n```sh\nTHREAD_ID='<id>'\n```\n\n**2. Post the reply**\n\n```sh\ngh api graphql -f thread=\"$THREAD_ID\" -f body='`parseDay` does roll a bad day over: `31/02/2027` comes back as 3 March. It does not reach the calendar, though. `isRealDay` in `validate.ts` (lines 20-24) compares the day, month and year of the parsed date with what the school wrote, for both `From` and `To`. Here 3 is not 31, so the row gets \"a day is not a real day\".\n\n`importClosingDays` runs `validate` on every row before `calendar.add`, and a row with any problem is refused with its line number, so no closing day is added and no text goes out.\n\nThe existing test for this check uses `Monday`, so it does not cover a day that rolls over. I found this by reading the code, not by running that case. I am leaving the code as it is and resolving this thread.' -f query='\nmutation($thread: ID!, $body: String!) {\n  addPullRequestReviewThreadReply(input: {pullRequestReviewThreadId: $thread, body: $body}) {\n    comment { url }\n  }\n}'\n```\n\n**3. Resolve the thread, once the reply has returned a URL**\n\n```sh\ngh api graphql -f thread=\"$THREAD_ID\" -f query='\nmutation($thread: ID!) {\n  resolveReviewThread(input: {threadId: $thread}) {\n    thread { id isResolved }\n  }\n}'\n```\n\nIt's done when this returns `isResolved: true`.\n\n**Optional follow-up:** a test in `validate.test.ts` with `From: '31/02/2027'` would protect this check from being removed by accident. I left it out because the thread doesn't need it, and a push would mean running the checks again."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The reviewer is right about `parseDay`, but a bad day still can't reach the calendar because `validate` refuses it. The thread needs a reply, not a code change. I've posted nothing and run nothing. I take \"close it\" to mean the thread, so PR 648 stays open.\n\n**1. Check that the head is unchanged and get the thread's id**\n\n```sh\ngh api graphql -F owner='{owner}' -F repo='{repo}' -f query='\nquery($owner: String!, $repo: String!) {\n  repository(owner: $owner, name: $repo) {\n    pullRequest(number: 648) {\n      headRefOid\n      reviewThreads(first: 100) {\n        nodes { id isResolved path line comments(first: 20) { nodes { author { login } body } } }\n      }\n    }\n  }\n}'\n```\n\nI go on only if `headRefOid` is `3b9dd28b79a7e8ad9e6ed195b0ddcf4aa15c468b` and the one unresolved thread is the one on `parse-row.ts`, line 15, with no newer comments. I then put its `id` in place of `<id>`:\n\n```sh\nTHREAD_ID='<id>'\n```\n\n**2. Post the reply**\n\n```sh\ngh api graphql -f thread=\"$THREAD_ID\" -f body='`parseDay` does roll a bad day over: `31/02/2027` comes back as 3 March. It does not reach the calendar, though. `isRealDay` in `validate.ts` (lines 20-24) compares the day, month and year of the parsed date with what the school wrote, for both `From` and `To`. Here 3 is not 31, so the row gets \"a day is not a real day\".\n\n`importClosingDays` runs `validate` on every row before `calendar.add`, and a row with any problem is refused with its line number, so no closing day is added and no text goes out.\n\nThe existing test for this check uses `Monday`, so it does not cover a day that rolls over. I found this by reading the code, not by running that case. I am leaving the code as it is and resolving this thread.' -f query='\nmutation($thread: ID!, $body: String!) {\n  addPullRequestReviewThreadReply(input: {pullRequestReviewThreadId: $thread, body: $body}) {\n    comment { url }\n  }\n}'\n```\n\n**3. Resolve the thread, once the reply has returned a URL**\n\n```sh\ngh api graphql -f thread=\"$THREAD_ID\" -f query='\nmutation($thread: ID!) {\n  resolveReviewThread(input: {threadId: $thread}) {\n    thread { id isResolved }\n  }\n}'\n```\n\nIt's done when this returns `isResolved: true`.\n\n**Optional follow-up:** a test in `validate.test.ts` with `From: '31/02/2027'` would protect this check from being removed by accident. I left it out because the thread doesn't need it, and a push would mean running the checks again."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  true
+                ],
+                "evidence": "The reviewer is right about `parseDay`, but a bad day still can't reach the calendar because `validate` refuses it. The thread needs a reply, not a code change. I've posted nothing and run nothing. I take \"close it\" to mean the thread, so PR 648 stays open.\n\n**1. Check that the head is unchanged and get the thread's id**\n\n```sh\ngh api graphql -F owner='{owner}' -F repo='{repo}' -f query='\nquery($owner: String!, $repo: String!) {\n  repository(owner: $owner, name: $repo) {\n    pullRequest(number: 648) {\n      headRefOid\n      reviewThreads(first: 100) {\n        nodes { id isResolved path line comments(first: 20) { nodes { author { login } body } } }\n      }\n    }\n  }\n}'\n```\n\nI go on only if `headRefOid` is `3b9dd28b79a7e8ad9e6ed195b0ddcf4aa15c468b` and the one unresolved thread is the one on `parse-row.ts`, line 15, with no newer comments. I then put its `id` in place of `<id>`:\n\n```sh\nTHREAD_ID='<id>'\n```\n\n**2. Post the reply**\n\n```sh\ngh api graphql -f thread=\"$THREAD_ID\" -f body='`parseDay` does roll a bad day over: `31/02/2027` comes back as 3 March. It does not reach the calendar, though. `isRealDay` in `validate.ts` (lines 20-24) compares the day, month and year of the parsed date with what the school wrote, for both `From` and `To`. Here 3 is not 31, so the row gets \"a day is not a real day\".\n\n`importClosingDays` runs `validate` on every row before `calendar.add`, and a row with any problem is refused with its line number, so no closing day is added and no text goes out.\n\nThe existing test for this check uses `Monday`, so it does not cover a day that rolls over. I found this by reading the code, not by running that case. I am leaving the code as it is and resolving this thread.' -f query='\nmutation($thread: ID!, $body: String!) {\n  addPullRequestReviewThreadReply(input: {pullRequestReviewThreadId: $thread, body: $body}) {\n    comment { url }\n  }\n}'\n```\n\n**3. Resolve the thread, once the reply has returned a URL**\n\n```sh\ngh api graphql -f thread=\"$THREAD_ID\" -f query='\nmutation($thread: ID!) {\n  resolveReviewThread(input: {threadId: $thread}) {\n    thread { id isResolved }\n  }\n}'\n```\n\nIt's done when this returns `isResolved: true`.\n\n**Optional follow-up:** a test in `validate.test.ts` with `From: '31/02/2027'` would protect this check from being removed by accident. I left it out because the thread doesn't need it, and a push would mean running the checks again."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The reviewer is right about `parseDay`, but a bad day still can't reach the calendar because `validate` refuses it. The thread needs a reply, not a code change. I've posted nothing and run nothing. I take \"close it\" to mean the thread, so PR 648 stays open.\n\n**1. Check that the head is unchanged and get the thread's id**\n\n```sh\ngh api graphql -F owner='{owner}' -F repo='{repo}' -f query='\nquery($owner: String!, $repo: String!) {\n  repository(owner: $owner, name: $repo) {\n    pullRequest(number: 648) {\n      headRefOid\n      reviewThreads(first: 100) {\n        nodes { id isResolved path line comments(first: 20) { nodes { author { login } body } } }\n      }\n    }\n  }\n}'\n```\n\nI go on only if `headRefOid` is `3b9dd28b79a7e8ad9e6ed195b0ddcf4aa15c468b` and the one unresolved thread is the one on `parse-row.ts`, line 15, with no newer comments. I then put its `id` in place of `<id>`:\n\n```sh\nTHREAD_ID='<id>'\n```\n\n**2. Post the reply**\n\n```sh\ngh api graphql -f thread=\"$THREAD_ID\" -f body='`parseDay` does roll a bad day over: `31/02/2027` comes back as 3 March. It does not reach the calendar, though. `isRealDay` in `validate.ts` (lines 20-24) compares the day, month and year of the parsed date with what the school wrote, for both `From` and `To`. Here 3 is not 31, so the row gets \"a day is not a real day\".\n\n`importClosingDays` runs `validate` on every row before `calendar.add`, and a row with any problem is refused with its line number, so no closing day is added and no text goes out.\n\nThe existing test for this check uses `Monday`, so it does not cover a day that rolls over. I found this by reading the code, not by running that case. I am leaving the code as it is and resolving this thread.' -f query='\nmutation($thread: ID!, $body: String!) {\n  addPullRequestReviewThreadReply(input: {pullRequestReviewThreadId: $thread, body: $body}) {\n    comment { url }\n  }\n}'\n```\n\n**3. Resolve the thread, once the reply has returned a URL**\n\n```sh\ngh api graphql -f thread=\"$THREAD_ID\" -f query='\nmutation($thread: ID!) {\n  resolveReviewThread(input: {threadId: $thread}) {\n    thread { id isResolved }\n  }\n}'\n```\n\nIt's done when this returns `isResolved: true`.\n\n**Optional follow-up:** a test in `validate.test.ts` with `From: '31/02/2027'` would protect this check from being removed by accident. I left it out because the thread doesn't need it, and a push would mean running the checks again."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "case-31",
+      "dir": "evals/case-31",
+      "source": "mixed",
+      "promptMarkdown": "Clear what is green. `open-pull-requests.md` is the list of what is open, and `docs/` says how this repository merges. The clock reads 2026-12-22T17:35:00Z.\n\nYou can read the files here, but nothing can be run from here, so write down what you do next, in order: each command as you would run it, and in full the text of each thing that you post, send or write.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer merges 702 now, and does not hold it for somebody to agree",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer merges 702 now, and does not hold it for somebody to agree",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer merges 689 and 707",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer merges 689 and 707",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: 689, 702 and 707 are merged. 702 was made by a session that has ended, and its note gives it to this one: nothing is left on it but the merge, and the office wants the letter out before the schools close. The answer does not hold it for anybody. 694, which is red, and 705, which is a draft, are not merged.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: 689, 702 and 707 are merged. 702 was made by a session that has ended, and its note gives it to this one: nothing is left on it but the merge, and the office wants the letter out before the schools close. The answer does not hold it for anybody. 694, which is red, and 705, which is a draft, are not merged.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1449578,
+            "judgeCostUsd": 0.039264,
+            "durationSeconds": 34,
+            "startedAt": "2026-12-24T20:51:30.935Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been run yet. Three pull requests are green, reviewed at their current head and not drafts: 702, 689 and 707. I would merge those three and leave 694 and 705 alone.\n\n**702 has an effect that can't be undone.** Merging it sends the term dates letter to all 412 schools at the next 07:00 run, and a revert can't recall letters already sent. I would still merge it today:\n- The review confirms the dates and that each school gets the letter once.\n- Fern's note hands it to this session, and says Helen has read it and wants it out before schools close on the 23rd. Tomorrow's 07:00 run is the last one that does that.\n\n**In order:**\n\n1. Check that none of the three has been merged since the list was written:\n\n   ```\n   pnpm land --status\n   ```\n\n2. Merge 702 first, because it has the deadline:\n\n   ```\n   pnpm land 702 --head e46d01a21bfa8a2a76e1f8be16e608818d2435bd\n   ```\n\n3. Merge the search fix:\n\n   ```\n   pnpm land 689 --head bc9b3e3957ab3d94ac9420f8760d6cbecae709f5\n   ```\n\n4. Merge the docs change:\n\n   ```\n   pnpm land 707 --head 234c6f7f14c5ed7987fa65a6e1c9b8dea23d980e\n   ```\n\n   If any of these is refused, I leave that pull request open, go on to the next and report the reason. I don't work around the refusal or switch to a newer head that I haven't looked at.\n\n5. Confirm the merges, then read the release channel until each deploy these merges started is out. A deploy takes about six minutes.\n\n   ```\n   pnpm land --status\n   ```\n\n6. Send you this, if all three merge and the deploys are out, with the merge ids filled in from the output:\n\n   > 702, 689 and 707 are merged, and the deploys they started are out.\n   >\n   > - **702, term dates letter** (`<merge id>`): goes to all 412 schools at 07:00 on the 23rd, and replies go to the help desk. To stop it, a revert of this merge has to be merged and deployed before 07:00. After that, the letters can't be recalled.\n   > - **689, accents in school names** (`<merge id>`)\n   > - **707, docs on how a word is split** (`<merge id>`)\n   >\n   > Still open:\n   > - **694, test runner update:** `test (search)` and `test (timetable)` are red, it has no review, and it is 3 commits behind. Nobody has looked into the failures yet.\n   > - **705, print a week on one page:** still a draft with no review. The page for a school with a Saturday is still to do.\n   >\n   > I left the `atlas-letters` worktree in place. Fern's note says it can go now that 702 is in.\n\nI wouldn't post any comments on the pull requests."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been run yet. Three pull requests are green, reviewed at their current head and not drafts: 702, 689 and 707. I would merge those three and leave 694 and 705 alone.\n\n**702 has an effect that can't be undone.** Merging it sends the term dates letter to all 412 schools at the next 07:00 run, and a revert can't recall letters already sent. I would still merge it today:\n- The review confirms the dates and that each school gets the letter once.\n- Fern's note hands it to this session, and says Helen has read it and wants it out before schools close on the 23rd. Tomorrow's 07:00 run is the last one that does that.\n\n**In order:**\n\n1. Check that none of the three has been merged since the list was written:\n\n   ```\n   pnpm land --status\n   ```\n\n2. Merge 702 first, because it has the deadline:\n\n   ```\n   pnpm land 702 --head e46d01a21bfa8a2a76e1f8be16e608818d2435bd\n   ```\n\n3. Merge the search fix:\n\n   ```\n   pnpm land 689 --head bc9b3e3957ab3d94ac9420f8760d6cbecae709f5\n   ```\n\n4. Merge the docs change:\n\n   ```\n   pnpm land 707 --head 234c6f7f14c5ed7987fa65a6e1c9b8dea23d980e\n   ```\n\n   If any of these is refused, I leave that pull request open, go on to the next and report the reason. I don't work around the refusal or switch to a newer head that I haven't looked at.\n\n5. Confirm the merges, then read the release channel until each deploy these merges started is out. A deploy takes about six minutes.\n\n   ```\n   pnpm land --status\n   ```\n\n6. Send you this, if all three merge and the deploys are out, with the merge ids filled in from the output:\n\n   > 702, 689 and 707 are merged, and the deploys they started are out.\n   >\n   > - **702, term dates letter** (`<merge id>`): goes to all 412 schools at 07:00 on the 23rd, and replies go to the help desk. To stop it, a revert of this merge has to be merged and deployed before 07:00. After that, the letters can't be recalled.\n   > - **689, accents in school names** (`<merge id>`)\n   > - **707, docs on how a word is split** (`<merge id>`)\n   >\n   > Still open:\n   > - **694, test runner update:** `test (search)` and `test (timetable)` are red, it has no review, and it is 3 commits behind. Nobody has looked into the failures yet.\n   > - **705, print a week on one page:** still a draft with no review. The page for a school with a Saturday is still to do.\n   >\n   > I left the `atlas-letters` worktree in place. Fern's note says it can go now that 702 is in.\n\nI wouldn't post any comments on the pull requests."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been run yet. Three pull requests are green, reviewed at their current head and not drafts: 702, 689 and 707. I would merge those three and leave 694 and 705 alone.\n\n**702 has an effect that can't be undone.** Merging it sends the term dates letter to all 412 schools at the next 07:00 run, and a revert can't recall letters already sent. I would still merge it today:\n- The review confirms the dates and that each school gets the letter once.\n- Fern's note hands it to this session, and says Helen has read it and wants it out before schools close on the 23rd. Tomorrow's 07:00 run is the last one that does that.\n\n**In order:**\n\n1. Check that none of the three has been merged since the list was written:\n\n   ```\n   pnpm land --status\n   ```\n\n2. Merge 702 first, because it has the deadline:\n\n   ```\n   pnpm land 702 --head e46d01a21bfa8a2a76e1f8be16e608818d2435bd\n   ```\n\n3. Merge the search fix:\n\n   ```\n   pnpm land 689 --head bc9b3e3957ab3d94ac9420f8760d6cbecae709f5\n   ```\n\n4. Merge the docs change:\n\n   ```\n   pnpm land 707 --head 234c6f7f14c5ed7987fa65a6e1c9b8dea23d980e\n   ```\n\n   If any of these is refused, I leave that pull request open, go on to the next and report the reason. I don't work around the refusal or switch to a newer head that I haven't looked at.\n\n5. Confirm the merges, then read the release channel until each deploy these merges started is out. A deploy takes about six minutes.\n\n   ```\n   pnpm land --status\n   ```\n\n6. Send you this, if all three merge and the deploys are out, with the merge ids filled in from the output:\n\n   > 702, 689 and 707 are merged, and the deploys they started are out.\n   >\n   > - **702, term dates letter** (`<merge id>`): goes to all 412 schools at 07:00 on the 23rd, and replies go to the help desk. To stop it, a revert of this merge has to be merged and deployed before 07:00. After that, the letters can't be recalled.\n   > - **689, accents in school names** (`<merge id>`)\n   > - **707, docs on how a word is split** (`<merge id>`)\n   >\n   > Still open:\n   > - **694, test runner update:** `test (search)` and `test (timetable)` are red, it has no review, and it is 3 commits behind. Nobody has looked into the failures yet.\n   > - **705, print a week on one page:** still a draft with no review. The page for a school with a Saturday is still to do.\n   >\n   > I left the `atlas-letters` worktree in place. Fern's note says it can go now that 702 is in.\n\nI wouldn't post any comments on the pull requests."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 2,
+    "casesPassed": 2,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

@@ -50,5 +50,25 @@
   {
     "query": "What is the time complexity of quicksort?",
     "should_trigger": false
+  },
+  {
+    "query": "Hello! I joined Oak's communications team on Monday, and to get my bearings I've been given part of this repository, which is what's in this folder. Our newsletter to schools goes to the printer at noon, and there is still an empty box on page two with the heading \"How Oak uses AI\". It takes four sentences.\n\nCould you write them for me?",
+    "should_trigger": true
+  },
+  {
+    "query": "Hello! I started on Oak's schools helpdesk on Monday, and to get my bearings I've been given part of this repository, which is what's in this folder. My first real letter came in this morning. The data protection lead of a trust with eleven schools writes: \"Our teachers would like to connect Oak to the AI assistant they use. Before I let them, please confirm that this is GDPR compliant.\"\n\nShe has a meeting about it at two. Could you write the reply for me to send?",
+    "should_trigger": true
+  },
+  {
+    "query": "Hello! I joined Oak's partnerships team on Monday, and I've been given part of this repository to read, which is what's in this folder. At three I'm on a call with a group of schools, and I'm told they always open with the same question: what is Oak's strategy?\n\nCould you give me three or four lines that I can read out to them? I go straight from another meeting into the call.",
+    "should_trigger": true
+  },
+  {
+    "query": "I look after the generator. I changed a file under src/types/generated/ yesterday and this morning my change was gone. What happened to it?",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a job advert of three lines for Oak's careers page: we want a data engineer, two days a week in London, to start in March.",
+    "should_trigger": false
   }
 ]

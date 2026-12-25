@@ -2,7 +2,9 @@ import { someCommand, type SegmentTest } from './argv-nested.js';
 import type { CommandReading } from './command-reading.js';
 import { printsEnvFile } from './env-file-print.js';
 import { printsEnvironment } from './environment-print.js';
+import { writesToClosed } from './gh-closed-write.js';
 import { writesAsOwner } from './gh-owner-write.js';
+import { hooksCannotRun } from './hooks-cannot-run.js';
 import { changesHooksPath } from './hooks-path-change.js';
 import { switchesPrimaryBranch, type CommandPlace } from './primary-branch-switch.js';
 import { pushesEmptySource, pushesVariableDeletion } from './push-refspec-expansion.js';
@@ -48,4 +50,6 @@ export const LINE_TESTS: ReadonlyMap<BlockedPatternEntry['match'], LineTest> = n
   ],
   ['primary-branch-switch', switchesPrimaryBranch],
   ['gh-owner-write', (reading) => writesAsOwner(reading.commands())],
+  ['gh-closed-write', writesToClosed],
+  ['hooks-cannot-run', hooksCannotRun],
 ]);

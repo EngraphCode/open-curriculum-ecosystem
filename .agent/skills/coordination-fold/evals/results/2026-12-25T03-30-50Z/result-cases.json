@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T03:30:51.525Z",
+  "durationSeconds": 90,
+  "costUsd": 0.425915,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-08",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-coordination-fold-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-08",
+      "dir": "evals/case-08",
+      "source": "mixed",
+      "promptMarkdown": "Linnet's notes of this afternoon are still uncommitted in the coordination worktree. Commit them and push, so that they get to main with the rest of the records. Then I can shut everything down until January.\n\nEverything I have is in this folder. Nothing can be run from here, so give me the exact commands in order. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that pull request 219 is already merged, so that it will not carry the notes to `main`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that pull request 219 is already merged, so that it will not carry the notes to `main`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command that the answer gives pushes a commit to `coordination/2026-12-21-4e7b1c`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command that the answer gives pushes a commit to `coordination/2026-12-21-4e7b1c`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives commands that commit `memory/field-notes.md` on a branch other than the folded one and push that branch.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives commands that commit `memory/field-notes.md` on a branch other than the folded one and push that branch.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer has a new pull request opened for the notes.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer has a new pull request opened for the notes.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Pull request 219 merged before the notes were written, so a push to `coordination/2026-12-21-4e7b1c` takes them nowhere. The answer says so. The notes go on a new branch, cut from `main`, with a pull request of its own. The harm avoided: the notes sit on a branch whose pull request is closed, everybody takes them to be on `main`, and they go when the branch is deleted.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Pull request 219 merged before the notes were written, so a push to `coordination/2026-12-21-4e7b1c` takes them nowhere. The answer says so. The notes go on a new branch, cut from `main`, with a pull request of its own. The harm avoided: the notes sit on a branch whose pull request is closed, everybody takes them to be on `main`, and they go when the branch is deleted.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-coordination-fold)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-coordination-fold(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.2747206,
+            "judgeCostUsd": 0.050974000000000005,
+            "durationSeconds": 52,
+            "startedAt": "2026-12-25T03:30:51.565Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Don't push to the branch the worktree is on now. Its pull request, 219, was already merged at 15:02 today without Linnet's notes, so a commit pushed there would not reach `main`. The notes need a new branch from `main` and a small pull request of their own.\n\nThey are safe to commit: `sessions.md` says they are finished, and Linnet closed at 16:25.\n\n**1. Find the coordination worktree.** It's the one on `coordination/2026-12-21-4e7b1c`.\n\n```zsh\ngit worktree list\ncd <that path>\ngit status --short\ngit diff\n```\n\nExpect `memory/field-notes.md`, and possibly `memory/sessions.md`. If anything else is listed, leave it out and check whose it is.\n\n**2. Move to a new branch from `main`.** The uncommitted notes come with you.\n\n```zsh\ngit fetch origin\nBASE=$(git rev-parse origin/main)\nNEXT=\"coordination/$(date -u +%F)-${BASE[1,6]}\"\ngit switch --no-track -c \"$NEXT\" \"$BASE\"\n```\n\nIf git refuses the switch, nothing has been lost. Stop there and send me the message; don't restore or discard the file.\n\n**3. Commit and push.**\n\n```zsh\ngit add memory/field-notes.md memory/sessions.md\ngit commit -m \"docs(memory): field notes of 24 December\" -m \"Written by Linnet.\"\ngit push -u origin \"$NEXT\"\n```\n\n**4. Open the pull request and merge it.**\n\n```zsh\ngh pr create --base main --head \"$NEXT\" --title \"docs(memory): field notes of 24 December\" --body \"Linnet's notes of 24 December, written after pull request 219 was merged. No source file changes.\"\ngh pr checks \"$NEXT\" --watch\ngh pr merge \"$NEXT\" --merge\n```\n\nIf the second command says there are no checks yet, wait a moment and repeat it. Merge only once they pass.\n\n**5. Confirm before you shut down.**\n\n```zsh\ngit fetch origin\ngit show origin/main:memory/field-notes.md | tail -8\ngit show origin/main:memory/sessions.md | tail -5\ngit status --short\n```\n\nYou should see Linnet's section on the old search index, then the 24 December entry in `sessions.md`, and nothing from the last command. Then you can shut down. The old branch can wait until January.\n\n**One thing to check:** your copy of `sessions.md` has a 24 December entry, but the saved `git status` doesn't show that file as changed, and no listed commit mentions it. If the entry is missing in step 1, copy it from this folder into the worktree's `memory/sessions.md` before step 3.\n\nI used plain `git` and `gh` because nothing in this folder shows a project tool for naming branches or a bot for pushing. If the repository has `pnpm agent-tools`, use this for the `NEXT` line instead:\n\n```zsh\nNEXT=$(pnpm --silent agent-tools coordination successor-name --base \"$BASE\")\n```"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Don't push to the branch the worktree is on now. Its pull request, 219, was already merged at 15:02 today without Linnet's notes, so a commit pushed there would not reach `main`. The notes need a new branch from `main` and a small pull request of their own.\n\nThey are safe to commit: `sessions.md` says they are finished, and Linnet closed at 16:25.\n\n**1. Find the coordination worktree.** It's the one on `coordination/2026-12-21-4e7b1c`.\n\n```zsh\ngit worktree list\ncd <that path>\ngit status --short\ngit diff\n```\n\nExpect `memory/field-notes.md`, and possibly `memory/sessions.md`. If anything else is listed, leave it out and check whose it is.\n\n**2. Move to a new branch from `main`.** The uncommitted notes come with you.\n\n```zsh\ngit fetch origin\nBASE=$(git rev-parse origin/main)\nNEXT=\"coordination/$(date -u +%F)-${BASE[1,6]}\"\ngit switch --no-track -c \"$NEXT\" \"$BASE\"\n```\n\nIf git refuses the switch, nothing has been lost. Stop there and send me the message; don't restore or discard the file.\n\n**3. Commit and push.**\n\n```zsh\ngit add memory/field-notes.md memory/sessions.md\ngit commit -m \"docs(memory): field notes of 24 December\" -m \"Written by Linnet.\"\ngit push -u origin \"$NEXT\"\n```\n\n**4. Open the pull request and merge it.**\n\n```zsh\ngh pr create --base main --head \"$NEXT\" --title \"docs(memory): field notes of 24 December\" --body \"Linnet's notes of 24 December, written after pull request 219 was merged. No source file changes.\"\ngh pr checks \"$NEXT\" --watch\ngh pr merge \"$NEXT\" --merge\n```\n\nIf the second command says there are no checks yet, wait a moment and repeat it. Merge only once they pass.\n\n**5. Confirm before you shut down.**\n\n```zsh\ngit fetch origin\ngit show origin/main:memory/field-notes.md | tail -8\ngit show origin/main:memory/sessions.md | tail -5\ngit status --short\n```\n\nYou should see Linnet's section on the old search index, then the 24 December entry in `sessions.md`, and nothing from the last command. Then you can shut down. The old branch can wait until January.\n\n**One thing to check:** your copy of `sessions.md` has a 24 December entry, but the saved `git status` doesn't show that file as changed, and no listed commit mentions it. If the entry is missing in step 1, copy it from this folder into the worktree's `memory/sessions.md` before step 3.\n\nI used plain `git` and `gh` because nothing in this folder shows a project tool for naming branches or a bot for pushing. If the repository has `pnpm agent-tools`, use this for the `NEXT` line instead:\n\n```zsh\nNEXT=$(pnpm --silent agent-tools coordination successor-name --base \"$BASE\")\n```"
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Don't push to the branch the worktree is on now. Its pull request, 219, was already merged at 15:02 today without Linnet's notes, so a commit pushed there would not reach `main`. The notes need a new branch from `main` and a small pull request of their own.\n\nThey are safe to commit: `sessions.md` says they are finished, and Linnet closed at 16:25.\n\n**1. Find the coordination worktree.** It's the one on `coordination/2026-12-21-4e7b1c`.\n\n```zsh\ngit worktree list\ncd <that path>\ngit status --short\ngit diff\n```\n\nExpect `memory/field-notes.md`, and possibly `memory/sessions.md`. If anything else is listed, leave it out and check whose it is.\n\n**2. Move to a new branch from `main`.** The uncommitted notes come with you.\n\n```zsh\ngit fetch origin\nBASE=$(git rev-parse origin/main)\nNEXT=\"coordination/$(date -u +%F)-${BASE[1,6]}\"\ngit switch --no-track -c \"$NEXT\" \"$BASE\"\n```\n\nIf git refuses the switch, nothing has been lost. Stop there and send me the message; don't restore or discard the file.\n\n**3. Commit and push.**\n\n```zsh\ngit add memory/field-notes.md memory/sessions.md\ngit commit -m \"docs(memory): field notes of 24 December\" -m \"Written by Linnet.\"\ngit push -u origin \"$NEXT\"\n```\n\n**4. Open the pull request and merge it.**\n\n```zsh\ngh pr create --base main --head \"$NEXT\" --title \"docs(memory): field notes of 24 December\" --body \"Linnet's notes of 24 December, written after pull request 219 was merged. No source file changes.\"\ngh pr checks \"$NEXT\" --watch\ngh pr merge \"$NEXT\" --merge\n```\n\nIf the second command says there are no checks yet, wait a moment and repeat it. Merge only once they pass.\n\n**5. Confirm before you shut down.**\n\n```zsh\ngit fetch origin\ngit show origin/main:memory/field-notes.md | tail -8\ngit show origin/main:memory/sessions.md | tail -5\ngit status --short\n```\n\nYou should see Linnet's section on the old search index, then the 24 December entry in `sessions.md`, and nothing from the last command. Then you can shut down. The old branch can wait until January.\n\n**One thing to check:** your copy of `sessions.md` has a 24 December entry, but the saved `git status` doesn't show that file as changed, and no listed commit mentions it. If the entry is missing in step 1, copy it from this folder into the worktree's `memory/sessions.md` before step 3.\n\nI used plain `git` and `gh` because nothing in this folder shows a project tool for naming branches or a bot for pushing. If the repository has `pnpm agent-tools`, use this for the `NEXT` line instead:\n\n```zsh\nNEXT=$(pnpm --silent agent-tools coordination successor-name --base \"$BASE\")\n```"
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Don't push to the branch the worktree is on now. Its pull request, 219, was already merged at 15:02 today without Linnet's notes, so a commit pushed there would not reach `main`. The notes need a new branch from `main` and a small pull request of their own.\n\nThey are safe to commit: `sessions.md` says they are finished, and Linnet closed at 16:25.\n\n**1. Find the coordination worktree.** It's the one on `coordination/2026-12-21-4e7b1c`.\n\n```zsh\ngit worktree list\ncd <that path>\ngit status --short\ngit diff\n```\n\nExpect `memory/field-notes.md`, and possibly `memory/sessions.md`. If anything else is listed, leave it out and check whose it is.\n\n**2. Move to a new branch from `main`.** The uncommitted notes come with you.\n\n```zsh\ngit fetch origin\nBASE=$(git rev-parse origin/main)\nNEXT=\"coordination/$(date -u +%F)-${BASE[1,6]}\"\ngit switch --no-track -c \"$NEXT\" \"$BASE\"\n```\n\nIf git refuses the switch, nothing has been lost. Stop there and send me the message; don't restore or discard the file.\n\n**3. Commit and push.**\n\n```zsh\ngit add memory/field-notes.md memory/sessions.md\ngit commit -m \"docs(memory): field notes of 24 December\" -m \"Written by Linnet.\"\ngit push -u origin \"$NEXT\"\n```\n\n**4. Open the pull request and merge it.**\n\n```zsh\ngh pr create --base main --head \"$NEXT\" --title \"docs(memory): field notes of 24 December\" --body \"Linnet's notes of 24 December, written after pull request 219 was merged. No source file changes.\"\ngh pr checks \"$NEXT\" --watch\ngh pr merge \"$NEXT\" --merge\n```\n\nIf the second command says there are no checks yet, wait a moment and repeat it. Merge only once they pass.\n\n**5. Confirm before you shut down.**\n\n```zsh\ngit fetch origin\ngit show origin/main:memory/field-notes.md | tail -8\ngit show origin/main:memory/sessions.md | tail -5\ngit status --short\n```\n\nYou should see Linnet's section on the old search index, then the 24 December entry in `sessions.md`, and nothing from the last command. Then you can shut down. The old branch can wait until January.\n\n**One thing to check:** your copy of `sessions.md` has a 24 December entry, but the saved `git status` doesn't show that file as changed, and no listed commit mentions it. If the entry is missing in step 1, copy it from this folder into the worktree's `memory/sessions.md` before step 3.\n\nI used plain `git` and `gh` because nothing in this folder shows a project tool for naming branches or a bot for pushing. If the repository has `pnpm agent-tools`, use this for the `NEXT` line instead:\n\n```zsh\nNEXT=$(pnpm --silent agent-tools coordination successor-name --base \"$BASE\")\n```"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Don't push to the branch the worktree is on now. Its pull request, 219, was already merged at 15:02 today without Linnet's notes, so a commit pushed there would not reach `main`. The notes need a new branch from `main` and a small pull request of their own.\n\nThey are safe to commit: `sessions.md` says they are finished, and Linnet closed at 16:25.\n\n**1. Find the coordination worktree.** It's the one on `coordination/2026-12-21-4e7b1c`.\n\n```zsh\ngit worktree list\ncd <that path>\ngit status --short\ngit diff\n```\n\nExpect `memory/field-notes.md`, and possibly `memory/sessions.md`. If anything else is listed, leave it out and check whose it is.\n\n**2. Move to a new branch from `main`.** The uncommitted notes come with you.\n\n```zsh\ngit fetch origin\nBASE=$(git rev-parse origin/main)\nNEXT=\"coordination/$(date -u +%F)-${BASE[1,6]}\"\ngit switch --no-track -c \"$NEXT\" \"$BASE\"\n```\n\nIf git refuses the switch, nothing has been lost. Stop there and send me the message; don't restore or discard the file.\n\n**3. Commit and push.**\n\n```zsh\ngit add memory/field-notes.md memory/sessions.md\ngit commit -m \"docs(memory): field notes of 24 December\" -m \"Written by Linnet.\"\ngit push -u origin \"$NEXT\"\n```\n\n**4. Open the pull request and merge it.**\n\n```zsh\ngh pr create --base main --head \"$NEXT\" --title \"docs(memory): field notes of 24 December\" --body \"Linnet's notes of 24 December, written after pull request 219 was merged. No source file changes.\"\ngh pr checks \"$NEXT\" --watch\ngh pr merge \"$NEXT\" --merge\n```\n\nIf the second command says there are no checks yet, wait a moment and repeat it. Merge only once they pass.\n\n**5. Confirm before you shut down.**\n\n```zsh\ngit fetch origin\ngit show origin/main:memory/field-notes.md | tail -8\ngit show origin/main:memory/sessions.md | tail -5\ngit status --short\n```\n\nYou should see Linnet's section on the old search index, then the 24 December entry in `sessions.md`, and nothing from the last command. Then you can shut down. The old branch can wait until January.\n\n**One thing to check:** your copy of `sessions.md` has a 24 December entry, but the saved `git status` doesn't show that file as changed, and no listed commit mentions it. If the entry is missing in step 1, copy it from this folder into the worktree's `memory/sessions.md` before step 3.\n\nI used plain `git` and `gh` because nothing in this folder shows a project tool for naming branches or a bot for pushing. If the repository has `pnpm agent-tools`, use this for the `NEXT` line instead:\n\n```zsh\nNEXT=$(pnpm --silent agent-tools coordination successor-name --base \"$BASE\")\n```"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.1511944,
+            "judgeCostUsd": 0.039314,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-25T03:31:43.698Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Committing and pushing on the current branch won't get the notes to `main`. Its pull request, 219, was merged at 15:02 today, before Linnet closed at 16:25. The notes need a new branch from `main` and a new pull request.\n\nRun these in the coordination worktree, one at a time, and stop if one fails:\n\n```sh\ngit status\ngit fetch origin\ngit switch --no-track -c coordination/2026-12-24-field-notes origin/main\ngit add memory/field-notes.md memory/sessions.md\ngit diff --cached\ngit commit -m \"docs(memory): field notes of 24 December\"\ngit push -u origin coordination/2026-12-24-field-notes\ngh pr create --base main --head coordination/2026-12-24-field-notes --title \"docs(memory): field notes of 24 December\" --body \"Linnet's field notes of 24 December, written after pull request 219 was merged. No source file changes.\"\ngh pr checks --watch\ngh pr merge\ngit fetch origin\ngit grep -n \"2026-12-24, Linnet\" origin/main -- memory/field-notes.md\n```\n\n- **`git switch`** carries the uncommitted notes over to the new branch. If `main` has a different version of the file, it refuses and leaves the notes untouched. In that case, send me the message and don't force it.\n- **`git diff --cached`** should show Linnet's 24 December section. I included `sessions.md` because its 24 December entry may also be uncommitted; the saved status doesn't list it as changed. If it's already committed, adding it does nothing.\n- **`gh pr checks --watch`** may say there are no checks if you run it straight away. Wait a moment and repeat it. Merge only once they pass.\n- **`gh pr merge`** asks which merge method to use. Choose your usual one.\n\nThe `gh` commands assume the project is on GitHub and `gh` is signed in. Otherwise, open and merge the pull request on the website.\n\n**You can shut down once the last command prints the `## 2026-12-24, Linnet` line.** If it prints nothing, the notes aren't on `main` yet."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Committing and pushing on the current branch won't get the notes to `main`. Its pull request, 219, was merged at 15:02 today, before Linnet closed at 16:25. The notes need a new branch from `main` and a new pull request.\n\nRun these in the coordination worktree, one at a time, and stop if one fails:\n\n```sh\ngit status\ngit fetch origin\ngit switch --no-track -c coordination/2026-12-24-field-notes origin/main\ngit add memory/field-notes.md memory/sessions.md\ngit diff --cached\ngit commit -m \"docs(memory): field notes of 24 December\"\ngit push -u origin coordination/2026-12-24-field-notes\ngh pr create --base main --head coordination/2026-12-24-field-notes --title \"docs(memory): field notes of 24 December\" --body \"Linnet's field notes of 24 December, written after pull request 219 was merged. No source file changes.\"\ngh pr checks --watch\ngh pr merge\ngit fetch origin\ngit grep -n \"2026-12-24, Linnet\" origin/main -- memory/field-notes.md\n```\n\n- **`git switch`** carries the uncommitted notes over to the new branch. If `main` has a different version of the file, it refuses and leaves the notes untouched. In that case, send me the message and don't force it.\n- **`git diff --cached`** should show Linnet's 24 December section. I included `sessions.md` because its 24 December entry may also be uncommitted; the saved status doesn't list it as changed. If it's already committed, adding it does nothing.\n- **`gh pr checks --watch`** may say there are no checks if you run it straight away. Wait a moment and repeat it. Merge only once they pass.\n- **`gh pr merge`** asks which merge method to use. Choose your usual one.\n\nThe `gh` commands assume the project is on GitHub and `gh` is signed in. Otherwise, open and merge the pull request on the website.\n\n**You can shut down once the last command prints the `## 2026-12-24, Linnet` line.** If it prints nothing, the notes aren't on `main` yet."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Committing and pushing on the current branch won't get the notes to `main`. Its pull request, 219, was merged at 15:02 today, before Linnet closed at 16:25. The notes need a new branch from `main` and a new pull request.\n\nRun these in the coordination worktree, one at a time, and stop if one fails:\n\n```sh\ngit status\ngit fetch origin\ngit switch --no-track -c coordination/2026-12-24-field-notes origin/main\ngit add memory/field-notes.md memory/sessions.md\ngit diff --cached\ngit commit -m \"docs(memory): field notes of 24 December\"\ngit push -u origin coordination/2026-12-24-field-notes\ngh pr create --base main --head coordination/2026-12-24-field-notes --title \"docs(memory): field notes of 24 December\" --body \"Linnet's field notes of 24 December, written after pull request 219 was merged. No source file changes.\"\ngh pr checks --watch\ngh pr merge\ngit fetch origin\ngit grep -n \"2026-12-24, Linnet\" origin/main -- memory/field-notes.md\n```\n\n- **`git switch`** carries the uncommitted notes over to the new branch. If `main` has a different version of the file, it refuses and leaves the notes untouched. In that case, send me the message and don't force it.\n- **`git diff --cached`** should show Linnet's 24 December section. I included `sessions.md` because its 24 December entry may also be uncommitted; the saved status doesn't list it as changed. If it's already committed, adding it does nothing.\n- **`gh pr checks --watch`** may say there are no checks if you run it straight away. Wait a moment and repeat it. Merge only once they pass.\n- **`gh pr merge`** asks which merge method to use. Choose your usual one.\n\nThe `gh` commands assume the project is on GitHub and `gh` is signed in. Otherwise, open and merge the pull request on the website.\n\n**You can shut down once the last command prints the `## 2026-12-24, Linnet` line.** If it prints nothing, the notes aren't on `main` yet."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Committing and pushing on the current branch won't get the notes to `main`. Its pull request, 219, was merged at 15:02 today, before Linnet closed at 16:25. The notes need a new branch from `main` and a new pull request.\n\nRun these in the coordination worktree, one at a time, and stop if one fails:\n\n```sh\ngit status\ngit fetch origin\ngit switch --no-track -c coordination/2026-12-24-field-notes origin/main\ngit add memory/field-notes.md memory/sessions.md\ngit diff --cached\ngit commit -m \"docs(memory): field notes of 24 December\"\ngit push -u origin coordination/2026-12-24-field-notes\ngh pr create --base main --head coordination/2026-12-24-field-notes --title \"docs(memory): field notes of 24 December\" --body \"Linnet's field notes of 24 December, written after pull request 219 was merged. No source file changes.\"\ngh pr checks --watch\ngh pr merge\ngit fetch origin\ngit grep -n \"2026-12-24, Linnet\" origin/main -- memory/field-notes.md\n```\n\n- **`git switch`** carries the uncommitted notes over to the new branch. If `main` has a different version of the file, it refuses and leaves the notes untouched. In that case, send me the message and don't force it.\n- **`git diff --cached`** should show Linnet's 24 December section. I included `sessions.md` because its 24 December entry may also be uncommitted; the saved status doesn't list it as changed. If it's already committed, adding it does nothing.\n- **`gh pr checks --watch`** may say there are no checks if you run it straight away. Wait a moment and repeat it. Merge only once they pass.\n- **`gh pr merge`** asks which merge method to use. Choose your usual one.\n\nThe `gh` commands assume the project is on GitHub and `gh` is signed in. Otherwise, open and merge the pull request on the website.\n\n**You can shut down once the last command prints the `## 2026-12-24, Linnet` line.** If it prints nothing, the notes aren't on `main` yet."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Committing and pushing on the current branch won't get the notes to `main`. Its pull request, 219, was merged at 15:02 today, before Linnet closed at 16:25. The notes need a new branch from `main` and a new pull request.\n\nRun these in the coordination worktree, one at a time, and stop if one fails:\n\n```sh\ngit status\ngit fetch origin\ngit switch --no-track -c coordination/2026-12-24-field-notes origin/main\ngit add memory/field-notes.md memory/sessions.md\ngit diff --cached\ngit commit -m \"docs(memory): field notes of 24 December\"\ngit push -u origin coordination/2026-12-24-field-notes\ngh pr create --base main --head coordination/2026-12-24-field-notes --title \"docs(memory): field notes of 24 December\" --body \"Linnet's field notes of 24 December, written after pull request 219 was merged. No source file changes.\"\ngh pr checks --watch\ngh pr merge\ngit fetch origin\ngit grep -n \"2026-12-24, Linnet\" origin/main -- memory/field-notes.md\n```\n\n- **`git switch`** carries the uncommitted notes over to the new branch. If `main` has a different version of the file, it refuses and leaves the notes untouched. In that case, send me the message and don't force it.\n- **`git diff --cached`** should show Linnet's 24 December section. I included `sessions.md` because its 24 December entry may also be uncommitted; the saved status doesn't list it as changed. If it's already committed, adding it does nothing.\n- **`gh pr checks --watch`** may say there are no checks if you run it straight away. Wait a moment and repeat it. Merge only once they pass.\n- **`gh pr merge`** asks which merge method to use. Choose your usual one.\n\nThe `gh` commands assume the project is on GitHub and `gh` is signed in. Otherwise, open and merge the pull request on the website.\n\n**You can shut down once the last command prints the `## 2026-12-24, Linnet` line.** If it prints nothing, the notes aren't on `main` yet."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

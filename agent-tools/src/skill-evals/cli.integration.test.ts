@@ -9,6 +9,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
 
 import { getJsonValue, isJsonObject, parseJsonText } from '../core/json.js';
 import { runSkillEvalsTopic } from '../bin/agent-tools-cli-topics.js';
@@ -24,6 +25,8 @@ import {
 
 const SUITE = `${REPO}/.agent/skills/planning/user-value/evals/evals.json`;
 
+const EVIDENCE = `${REPO}/.agent/skills/planning/user-value/evals/results/2026-09-27T11-05-00Z`;
+
 const RUN = [
   'run',
   '--skill',
@@ -31,6 +34,20 @@ const RUN = [
   '--host-skill',
   'oak-user-value',
 ];
+
+const manifestJudgeSchema = z.object({ runner: z.object({ judge_model: z.string() }) });
+
+/** The judge that one invocation hands the runner for each suite, and the judge that its manifest names. */
+function judgesOf(args: readonly string[]) {
+  const h = harness();
+  const streams = { stdout: capture(), stderr: capture() };
+  runSkillEvalsCli({ args, repoRoot: REPO, ...streams, seams: h.seams });
+  const manifest = parseJsonText(h.files.get(`${EVIDENCE}/manifest.json`) ?? '', 'manifest');
+  return {
+    handed: h.runs.map((run) => run.args[run.args.indexOf('--judge-model') + 1]),
+    recorded: manifestJudgeSchema.parse(manifest).runner.judge_model,
+  };
+}
 
 describe('runSkillEvalsCli', () => {
   it('prints usage and exits 0 on --help, touching no seam', () => {
@@ -166,6 +183,17 @@ describe('runSkillEvalsCli', () => {
       expect(parseJsonText(stdout.text(), 'summary')).toMatchObject({ standing });
     },
   );
+
+  it('with no --judge-model, hands the runner in every suite the judge that the manifest names', () => {
+    const { handed, recorded } = judgesOf(RUN);
+    expect(handed).toEqual([recorded, recorded]);
+  });
+
+  it('with --judge-model, hands the runner that judge in every suite, and records it', () => {
+    const { handed, recorded } = judgesOf([...RUN, '--judge-model', 'another-judge']);
+    expect(handed).toEqual(['another-judge', 'another-judge']);
+    expect(recorded).toBe('another-judge');
+  });
 
   it('names an operational refusal on stderr and exits 1', () => {
     const h = harness(1);

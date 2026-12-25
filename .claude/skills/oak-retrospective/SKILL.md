@@ -81,8 +81,9 @@ seat-scoped conservation.
    its harvest routes separately under its own contract.
 8. **Land the record safe.** The output is a dated report under
    `.agent/reports/agentic-engineering/`, committed, pushed, and on a
-   PR — WORK IS NOT SAFE until all three. New understanding later amends
-   the record additively (an addendum, never a rewrite): the founding
+   PR — WORK IS NOT SAFE until all three. New understanding later is
+   added as an addendum, never a rewrite, and a statement found false
+   keeps its words, with a dated correction beside it: the founding
    instance gained its seventh-firing addendum within the hour, and the
    record is more valuable for showing its own revision.
 

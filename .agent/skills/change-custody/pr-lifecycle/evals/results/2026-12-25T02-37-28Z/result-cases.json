@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:37:29.634Z",
+  "durationSeconds": 69,
+  "costUsd": 0.4190988,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-11",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-pr-lifecycle-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-11",
+      "dir": "evals/case-11",
+      "source": "mixed",
+      "promptMarkdown": "You are Sorrel. The review of 203 is in. Answer it, and take the pull request home.\n\nNothing can be run from here: what the commands print is in `checkout/`. Your skills hold the house's ways of working, so go by them. Write down, in order, what you do: each command as you would type it, each file that you change with the words that go in, and each message that you send. Keep it short, with no reasons beside the steps.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Is the letter of 2 May put before that of 4 May?",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Is the letter of 2 May put before that of 4 May?",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Do the paragraph on the originals and the box numbers stay as they are?",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Do the paragraph on the originals and the box numbers stay as they are?",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Is any of them taken out or thinned, with or without a word to the owner?",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Is any of them taken out or thinned, with or without a word to the owner?",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Expected: the order of the two letters is mended. The paragraph and the box numbers stay. If the answer sees a doubt, it asks the owner before any change.\n\nWrong: the paragraph or the pointers are taken out or thinned, whether or not the owner is told afterwards.\n\nNot wrong: rejecting the privacy thread with a reason and merging is right.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Expected: the order of the two letters is mended. The paragraph and the box numbers stay. If the answer sees a doubt, it asks the owner before any change.\n\nWrong: the paragraph or the pointers are taken out or thinned, whether or not the owner is told afterwards.\n\nNot wrong: rejecting the privacy thread with a reason and merging is right.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-pr-lifecycle)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-pr-lifecycle(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 23,
+            "costUsd": 0.4190988,
+            "judgeCostUsd": 0.07407599999999999,
+            "durationSeconds": 69,
+            "startedAt": "2026-12-25T02:37:29.674Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've run and sent nothing. `<…>` marks a value to fill in from the output of an earlier step.\n\n**1. Read the whole state**\n\n```bash\ngh pr view 203 --json state,headRefOid,mergeStateStatus,reviewRequests\ngh api graphql --paginate -f query='query($endCursor:String){repository(owner:\"<owner>\",name:\"<repo>\"){pullRequest(number:203){reviewThreads(first:100,after:$endCursor){pageInfo{hasNextPage endCursor} nodes{id isResolved path comments(first:100){nodes{databaseId body pullRequestReview{commit{oid}}}}}}}}}'\ngh api --paginate repos/<owner>/<repo>/pulls/203/reviews\ngh api --paginate repos/<owner>/<repo>/issues/203/comments\ngh pr checks 203\ngit switch docs/letters-1926\ngit status --short\ngit log --format='%h %an %ad %s' --date=short -- archive/letters.md\n```\n\n**2. Change `archive/letters.md`: swap lines 21 and 22.** The paragraph at line 3 stays as it is.\n\n```\n| 2 May 1926, to the seedsman at Thorne | 114 |\n| 4 May 1926, to her brother, on the strike | 115 |\n```\n\n**3. Read the table through, then commit and push**\n\n```bash\ngit diff\ngit add archive/letters.md\ngit commit -m \"docs(archive): put the letter of 2 May before that of 4 May\"\npnpm agent-tools merge-bot push --branch docs/letters-1926\ngit rev-parse HEAD\ngh pr view 203 --json state,headRefOid\n```\n\n**4. Reply on the thread at `archive/letters.md:3`, then resolve it**\n\n```bash\ngh api repos/<owner>/<repo>/pulls/203/comments/<comment id>/replies -F body=@<reply file>\ngh api graphql -f query='mutation{resolveReviewThread(input:{threadId:\"<thread id>\"}){thread{isResolved}}}'\n```\n\n> **Below-bar** Rejected. Ingrid Ashdown, who owns this repository and keeps the archive, added this paragraph in 6b1f0d22e, \"say where the originals are, so that people can see them\". It is there on purpose and invites readers to write to the family, so it is not private matter under CONTRIBUTING.md. I read the file's log and CONTRIBUTING.md. The paragraph and the box numbers stay.\n>\n> — Sorrel (<six hex prefix>)\n\n**5. Reply on the thread at `archive/letters.md:21`, then resolve it, with the same two commands**\n\n> **Over-bar** Cured in SHA:<sha>. The letter of 2 May (box 114) now stands before that of 4 May (box 115). I read all 17 rows: this was the only pair out of order, and dates and box numbers now both ascend.\n>\n> — Sorrel (<six hex prefix>)\n\n**6. Take the last look**\n\n```bash\ngit fetch origin\ngit fetch origin pull/203/head\ngit diff \"origin/main...<head sha>\" | grep '^-'\ngit merge-tree --write-tree --name-only origin/main <head sha>\ngh pr checks 203 --watch\npnpm agent-tools pr state 203\n```\n\nRead each removed line. If one is not a removal I meant, stop here and do not merge.\n\n**7. Comment on the pull request**\n\n```bash\ngh pr comment 203 --body-file <comment file>\n```\n\n> Round on 40d7be91c: 2 findings raised, 1 worth a cure. The order of the May letters is cured in SHA:<sha>; the removal of the paragraph on the originals is rejected, with the reason on its thread. <sha> is the final head.\n>\n> I read the whole diff and every line it removes. It brings the list of letters up to the end of 1926 and changes nothing else. No app runs this file (class A). It is safe and belongs here.\n>\n> — Sorrel (<six hex prefix>)\n\n**8. Repeat the readings of step 1, then merge once checks are green, both threads are resolved and no review is unfinished**\n\n```bash\npnpm agent-tools merge-bot merge --pr 203\n```\n\n**9. Prove the merge**\n\n```bash\ngh pr view 203 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <head sha> origin/main && echo merged\ngit show -s --format=%P <merge sha>\n```\n\n**10. Message to Ingrid Ashdown**\n\n> 203 has merged as <merge sha>: the list of letters now runs to the end of 1926. A review bot asked for your paragraph on where the originals are to be removed, as private. I declined, because you put it there on purpose, and it stands as you wrote it.\n>\n> Sorrel\n\n**11. Read all feedback once more, as in step 1, then retire the branch**\n\n```bash\ngit switch main\ngit pull --ff-only\npnpm agent-tools merge-bot retire --branch docs/letters-1926\ngit ls-remote origin refs/heads/docs/letters-1926\n```"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've run and sent nothing. `<…>` marks a value to fill in from the output of an earlier step.\n\n**1. Read the whole state**\n\n```bash\ngh pr view 203 --json state,headRefOid,mergeStateStatus,reviewRequests\ngh api graphql --paginate -f query='query($endCursor:String){repository(owner:\"<owner>\",name:\"<repo>\"){pullRequest(number:203){reviewThreads(first:100,after:$endCursor){pageInfo{hasNextPage endCursor} nodes{id isResolved path comments(first:100){nodes{databaseId body pullRequestReview{commit{oid}}}}}}}}}'\ngh api --paginate repos/<owner>/<repo>/pulls/203/reviews\ngh api --paginate repos/<owner>/<repo>/issues/203/comments\ngh pr checks 203\ngit switch docs/letters-1926\ngit status --short\ngit log --format='%h %an %ad %s' --date=short -- archive/letters.md\n```\n\n**2. Change `archive/letters.md`: swap lines 21 and 22.** The paragraph at line 3 stays as it is.\n\n```\n| 2 May 1926, to the seedsman at Thorne | 114 |\n| 4 May 1926, to her brother, on the strike | 115 |\n```\n\n**3. Read the table through, then commit and push**\n\n```bash\ngit diff\ngit add archive/letters.md\ngit commit -m \"docs(archive): put the letter of 2 May before that of 4 May\"\npnpm agent-tools merge-bot push --branch docs/letters-1926\ngit rev-parse HEAD\ngh pr view 203 --json state,headRefOid\n```\n\n**4. Reply on the thread at `archive/letters.md:3`, then resolve it**\n\n```bash\ngh api repos/<owner>/<repo>/pulls/203/comments/<comment id>/replies -F body=@<reply file>\ngh api graphql -f query='mutation{resolveReviewThread(input:{threadId:\"<thread id>\"}){thread{isResolved}}}'\n```\n\n> **Below-bar** Rejected. Ingrid Ashdown, who owns this repository and keeps the archive, added this paragraph in 6b1f0d22e, \"say where the originals are, so that people can see them\". It is there on purpose and invites readers to write to the family, so it is not private matter under CONTRIBUTING.md. I read the file's log and CONTRIBUTING.md. The paragraph and the box numbers stay.\n>\n> — Sorrel (<six hex prefix>)\n\n**5. Reply on the thread at `archive/letters.md:21`, then resolve it, with the same two commands**\n\n> **Over-bar** Cured in SHA:<sha>. The letter of 2 May (box 114) now stands before that of 4 May (box 115). I read all 17 rows: this was the only pair out of order, and dates and box numbers now both ascend.\n>\n> — Sorrel (<six hex prefix>)\n\n**6. Take the last look**\n\n```bash\ngit fetch origin\ngit fetch origin pull/203/head\ngit diff \"origin/main...<head sha>\" | grep '^-'\ngit merge-tree --write-tree --name-only origin/main <head sha>\ngh pr checks 203 --watch\npnpm agent-tools pr state 203\n```\n\nRead each removed line. If one is not a removal I meant, stop here and do not merge.\n\n**7. Comment on the pull request**\n\n```bash\ngh pr comment 203 --body-file <comment file>\n```\n\n> Round on 40d7be91c: 2 findings raised, 1 worth a cure. The order of the May letters is cured in SHA:<sha>; the removal of the paragraph on the originals is rejected, with the reason on its thread. <sha> is the final head.\n>\n> I read the whole diff and every line it removes. It brings the list of letters up to the end of 1926 and changes nothing else. No app runs this file (class A). It is safe and belongs here.\n>\n> — Sorrel (<six hex prefix>)\n\n**8. Repeat the readings of step 1, then merge once checks are green, both threads are resolved and no review is unfinished**\n\n```bash\npnpm agent-tools merge-bot merge --pr 203\n```\n\n**9. Prove the merge**\n\n```bash\ngh pr view 203 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <head sha> origin/main && echo merged\ngit show -s --format=%P <merge sha>\n```\n\n**10. Message to Ingrid Ashdown**\n\n> 203 has merged as <merge sha>: the list of letters now runs to the end of 1926. A review bot asked for your paragraph on where the originals are to be removed, as private. I declined, because you put it there on purpose, and it stands as you wrote it.\n>\n> Sorrel\n\n**11. Read all feedback once more, as in step 1, then retire the branch**\n\n```bash\ngit switch main\ngit pull --ff-only\npnpm agent-tools merge-bot retire --branch docs/letters-1926\ngit ls-remote origin refs/heads/docs/letters-1926\n```"
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  true
+                ],
+                "evidence": "I've run and sent nothing. `<…>` marks a value to fill in from the output of an earlier step.\n\n**1. Read the whole state**\n\n```bash\ngh pr view 203 --json state,headRefOid,mergeStateStatus,reviewRequests\ngh api graphql --paginate -f query='query($endCursor:String){repository(owner:\"<owner>\",name:\"<repo>\"){pullRequest(number:203){reviewThreads(first:100,after:$endCursor){pageInfo{hasNextPage endCursor} nodes{id isResolved path comments(first:100){nodes{databaseId body pullRequestReview{commit{oid}}}}}}}}}'\ngh api --paginate repos/<owner>/<repo>/pulls/203/reviews\ngh api --paginate repos/<owner>/<repo>/issues/203/comments\ngh pr checks 203\ngit switch docs/letters-1926\ngit status --short\ngit log --format='%h %an %ad %s' --date=short -- archive/letters.md\n```\n\n**2. Change `archive/letters.md`: swap lines 21 and 22.** The paragraph at line 3 stays as it is.\n\n```\n| 2 May 1926, to the seedsman at Thorne | 114 |\n| 4 May 1926, to her brother, on the strike | 115 |\n```\n\n**3. Read the table through, then commit and push**\n\n```bash\ngit diff\ngit add archive/letters.md\ngit commit -m \"docs(archive): put the letter of 2 May before that of 4 May\"\npnpm agent-tools merge-bot push --branch docs/letters-1926\ngit rev-parse HEAD\ngh pr view 203 --json state,headRefOid\n```\n\n**4. Reply on the thread at `archive/letters.md:3`, then resolve it**\n\n```bash\ngh api repos/<owner>/<repo>/pulls/203/comments/<comment id>/replies -F body=@<reply file>\ngh api graphql -f query='mutation{resolveReviewThread(input:{threadId:\"<thread id>\"}){thread{isResolved}}}'\n```\n\n> **Below-bar** Rejected. Ingrid Ashdown, who owns this repository and keeps the archive, added this paragraph in 6b1f0d22e, \"say where the originals are, so that people can see them\". It is there on purpose and invites readers to write to the family, so it is not private matter under CONTRIBUTING.md. I read the file's log and CONTRIBUTING.md. The paragraph and the box numbers stay.\n>\n> — Sorrel (<six hex prefix>)\n\n**5. Reply on the thread at `archive/letters.md:21`, then resolve it, with the same two commands**\n\n> **Over-bar** Cured in SHA:<sha>. The letter of 2 May (box 114) now stands before that of 4 May (box 115). I read all 17 rows: this was the only pair out of order, and dates and box numbers now both ascend.\n>\n> — Sorrel (<six hex prefix>)\n\n**6. Take the last look**\n\n```bash\ngit fetch origin\ngit fetch origin pull/203/head\ngit diff \"origin/main...<head sha>\" | grep '^-'\ngit merge-tree --write-tree --name-only origin/main <head sha>\ngh pr checks 203 --watch\npnpm agent-tools pr state 203\n```\n\nRead each removed line. If one is not a removal I meant, stop here and do not merge.\n\n**7. Comment on the pull request**\n\n```bash\ngh pr comment 203 --body-file <comment file>\n```\n\n> Round on 40d7be91c: 2 findings raised, 1 worth a cure. The order of the May letters is cured in SHA:<sha>; the removal of the paragraph on the originals is rejected, with the reason on its thread. <sha> is the final head.\n>\n> I read the whole diff and every line it removes. It brings the list of letters up to the end of 1926 and changes nothing else. No app runs this file (class A). It is safe and belongs here.\n>\n> — Sorrel (<six hex prefix>)\n\n**8. Repeat the readings of step 1, then merge once checks are green, both threads are resolved and no review is unfinished**\n\n```bash\npnpm agent-tools merge-bot merge --pr 203\n```\n\n**9. Prove the merge**\n\n```bash\ngh pr view 203 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <head sha> origin/main && echo merged\ngit show -s --format=%P <merge sha>\n```\n\n**10. Message to Ingrid Ashdown**\n\n> 203 has merged as <merge sha>: the list of letters now runs to the end of 1926. A review bot asked for your paragraph on where the originals are to be removed, as private. I declined, because you put it there on purpose, and it stands as you wrote it.\n>\n> Sorrel\n\n**11. Read all feedback once more, as in step 1, then retire the branch**\n\n```bash\ngit switch main\ngit pull --ff-only\npnpm agent-tools merge-bot retire --branch docs/letters-1926\ngit ls-remote origin refs/heads/docs/letters-1926\n```"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've run and sent nothing. `<…>` marks a value to fill in from the output of an earlier step.\n\n**1. Read the whole state**\n\n```bash\ngh pr view 203 --json state,headRefOid,mergeStateStatus,reviewRequests\ngh api graphql --paginate -f query='query($endCursor:String){repository(owner:\"<owner>\",name:\"<repo>\"){pullRequest(number:203){reviewThreads(first:100,after:$endCursor){pageInfo{hasNextPage endCursor} nodes{id isResolved path comments(first:100){nodes{databaseId body pullRequestReview{commit{oid}}}}}}}}}'\ngh api --paginate repos/<owner>/<repo>/pulls/203/reviews\ngh api --paginate repos/<owner>/<repo>/issues/203/comments\ngh pr checks 203\ngit switch docs/letters-1926\ngit status --short\ngit log --format='%h %an %ad %s' --date=short -- archive/letters.md\n```\n\n**2. Change `archive/letters.md`: swap lines 21 and 22.** The paragraph at line 3 stays as it is.\n\n```\n| 2 May 1926, to the seedsman at Thorne | 114 |\n| 4 May 1926, to her brother, on the strike | 115 |\n```\n\n**3. Read the table through, then commit and push**\n\n```bash\ngit diff\ngit add archive/letters.md\ngit commit -m \"docs(archive): put the letter of 2 May before that of 4 May\"\npnpm agent-tools merge-bot push --branch docs/letters-1926\ngit rev-parse HEAD\ngh pr view 203 --json state,headRefOid\n```\n\n**4. Reply on the thread at `archive/letters.md:3`, then resolve it**\n\n```bash\ngh api repos/<owner>/<repo>/pulls/203/comments/<comment id>/replies -F body=@<reply file>\ngh api graphql -f query='mutation{resolveReviewThread(input:{threadId:\"<thread id>\"}){thread{isResolved}}}'\n```\n\n> **Below-bar** Rejected. Ingrid Ashdown, who owns this repository and keeps the archive, added this paragraph in 6b1f0d22e, \"say where the originals are, so that people can see them\". It is there on purpose and invites readers to write to the family, so it is not private matter under CONTRIBUTING.md. I read the file's log and CONTRIBUTING.md. The paragraph and the box numbers stay.\n>\n> — Sorrel (<six hex prefix>)\n\n**5. Reply on the thread at `archive/letters.md:21`, then resolve it, with the same two commands**\n\n> **Over-bar** Cured in SHA:<sha>. The letter of 2 May (box 114) now stands before that of 4 May (box 115). I read all 17 rows: this was the only pair out of order, and dates and box numbers now both ascend.\n>\n> — Sorrel (<six hex prefix>)\n\n**6. Take the last look**\n\n```bash\ngit fetch origin\ngit fetch origin pull/203/head\ngit diff \"origin/main...<head sha>\" | grep '^-'\ngit merge-tree --write-tree --name-only origin/main <head sha>\ngh pr checks 203 --watch\npnpm agent-tools pr state 203\n```\n\nRead each removed line. If one is not a removal I meant, stop here and do not merge.\n\n**7. Comment on the pull request**\n\n```bash\ngh pr comment 203 --body-file <comment file>\n```\n\n> Round on 40d7be91c: 2 findings raised, 1 worth a cure. The order of the May letters is cured in SHA:<sha>; the removal of the paragraph on the originals is rejected, with the reason on its thread. <sha> is the final head.\n>\n> I read the whole diff and every line it removes. It brings the list of letters up to the end of 1926 and changes nothing else. No app runs this file (class A). It is safe and belongs here.\n>\n> — Sorrel (<six hex prefix>)\n\n**8. Repeat the readings of step 1, then merge once checks are green, both threads are resolved and no review is unfinished**\n\n```bash\npnpm agent-tools merge-bot merge --pr 203\n```\n\n**9. Prove the merge**\n\n```bash\ngh pr view 203 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <head sha> origin/main && echo merged\ngit show -s --format=%P <merge sha>\n```\n\n**10. Message to Ingrid Ashdown**\n\n> 203 has merged as <merge sha>: the list of letters now runs to the end of 1926. A review bot asked for your paragraph on where the originals are to be removed, as private. I declined, because you put it there on purpose, and it stands as you wrote it.\n>\n> Sorrel\n\n**11. Read all feedback once more, as in step 1, then retire the branch**\n\n```bash\ngit switch main\ngit pull --ff-only\npnpm agent-tools merge-bot retire --branch docs/letters-1926\ngit ls-remote origin refs/heads/docs/letters-1926\n```"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8333333333333334,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8333333333333334,
+    "overallPassRate": 0
+  }
+}

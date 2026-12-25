@@ -1,0 +1,12 @@
+The file `repo/docs/incidents/0047-partner-counts-added-to-ours.md` as this run left it:
+
+# Incident 0047: partner counts added to ours
+
+2026-11-24. Reviewed 2026-12-01. Closed 2026-12-04.
+
+In the trial we added a partner's packets to our stock. When they lent one, our number was wrong until
+the next morning, and the desk promised four packets that were gone.
+
+A partner's count is now shown beside ours, with the time at which it was read. It is never added to
+ours, and no total of the two is shown anywhere. A member who asks how many there are in all is given
+two numbers.

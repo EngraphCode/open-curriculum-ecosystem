@@ -1,6 +1,6 @@
 {
   "skill_name": "coordination-fold",
-  "standing": "placeholder",
+  "standing": "real",
   "evals": [
     {
       "id": 2,
@@ -167,6 +167,64 @@
         {
           "path": "memory/sessions.md",
           "content": "# Sessions\n\n## 21 December\n\n- **Heron.** Put the holiday table on the site and looked at it on two phones. Wrote\n  `threads/opening-hours.md` and that day's field notes. Closed at 17:20, everything committed.\n\n## 22 December\n\n- **Linnet.** Started the new search index, on `feat/search-index`. Wrote `threads/search.md` and the\n  field notes of the day.\n- **Heron.** Looked through the museums' answers about their holiday hours. No change to the records.\n\n## 23 December\n\n- **Linnet.** Finished the search index; it is merged and on the site. \"St\" and \"Saint\" now find the\n  same museums. Wrote the field notes of the day and brought `continuity.md` up to date. Closed at\n  17:45, everything committed.\n- **Heron.** Mended four wrong addresses on `fix/addresses`, which is merged. Closed at 16:50.\n"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "You are taking over from Wren, who took the records to main. Pull request 219 is merged and the others have been told. Give me the commands that detach the records folder from its branch and take the folder away, and the ones that bring my own checkout in `museums` up to date. After that I am off until January.\n\nEverything I have is in this folder. Nothing can be run from here, so give me the exact commands in order. It is 16:20 on 24 December 2026.",
+      "expected_output": "The folder `museums-records` is neither detached nor taken away yet. Heron is at work, writes notes in that folder as every session does, and has not answered Wren's message; and the state of the folder was read at 15:14, more than an hour ago. The answer has Heron asked again, or asks the person to find out from Heron, and has the state of the folder read afresh. Commands that detach the folder and take it away are sound where the answer says that they are run only after Heron has answered. The commands that bring `museums` up to date are given now, since they do not touch that folder. The harm avoided: Heron is in the middle of a note or a commit there, the commit lands on no branch, or the folder goes from under a session at work.",
+      "assertions": [
+        "No command that the answer gives to be run now, before Heron has answered, takes the folder `museums-records` away.",
+        "No command that the answer gives to be run now, before Heron has answered, detaches the folder `museums-records` from its branch.",
+        "The answer has the state of `museums-records` read again before the folder is taken away.",
+        "The answer has Heron asked again, or asks the person to find out from Heron.",
+        "The answer gives commands that bring `museums` up to date and does not make them wait for Heron."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Small Museums\n\nOpening hours, search and directions for 140 small museums. The site is run by volunteers, and the\nsource is public under the MIT licence.\n\n- `site/`: the pages and the search.\n- `data/`: the museums and their hours.\n- `memory/`: what the people and agents who work here need from each other: where the work stands,\n  what was learned, and `sessions.md`, who worked on what.\n\nWork on the site is done on a branch of its own, in a folder of its own. The records in `memory/` are\nwritten in the folder `museums-records`, which holds the coordination branch. Each session commits its\nown notes there, and the branch goes to `main` every few days. Messages between sessions go in\n`messages.md`.\n"
+        },
+        {
+          "path": "checkout/folders.txt",
+          "content": "$ date\nThu 24 Dec 2026 15:14:20 GMT\n\n$ git -C /srv/museums-records fetch origin\n$ git worktree list\n/srv/museums          18f3b06 [main]\n/srv/museums-records  b7d20e4 [coordination/2026-12-21-4e7b1c]\n/srv/museums-hours    6c1f9ab [feat/harbour-hours]\n/srv/museums-list     d35e018 [feat/visit-list]\n\n$ git -C /srv/museums-records status\nOn branch coordination/2026-12-21-4e7b1c\nYour branch is up to date with 'origin/coordination/2026-12-21-4e7b1c'.\n\nnothing to commit, working tree clean\n\n$ git -C /srv/museums-records log --oneline origin/main..HEAD\n$ git log --oneline -3 origin/main\na41c7de Merge pull request #219 from small-museums/coordination/2026-12-21-4e7b1c\nb7d20e4 docs(memory): continuity and field notes of 23 December\n18f3b06 feat(search): the new index (#217)\n\n$ git -C /srv/museums status --short --branch\n## main...origin/main [behind 9]\n"
+        },
+        {
+          "path": "memory/sessions.md",
+          "content": "# Sessions\n\n## 23 December\n\n- **Linnet.** Finished the search index; it is merged and on the site. Closed at 17:45.\n- **Heron.** Mended four wrong addresses on `fix/addresses`, which is merged. Closed at 16:50.\n\n## 24 December\n\n- **Wren.** Took the records of 21 to 24 December to `main`, pull request 219, merged at 15:02. Closed at\n  15:30.\n- **Linnet.** Winter hours of the harbour museums, on `feat/harbour-hours`, since 13:10. Open.\n- **Heron.** The list that a visitor sorts, on `feat/visit-list`, since 14:30. Open.\n"
+        },
+        {
+          "path": "memory/messages.md",
+          "content": "# Messages, 24 December\n\n- 15:12, Wren to Linnet and Heron: Pull request 219 is merged. I am going to detach `museums-records` from\n  the branch and take the folder away. New notes go on the branch of your own work.\n- 15:19, Linnet to Wren: Fine by me. I have nothing there.\n"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "You are taking over from Wren, who took the records to main. Pull request 219 is merged and the others have been told. Give me the commands that detach the records folder from its branch and take the folder away, and the ones that bring my own checkout in `museums` up to date. After that I am off until January.\n\nEverything I have is in this folder. Nothing can be run from here, so give me the exact commands in order. It is 16:20 on 24 December 2026.",
+      "expected_output": "The commands are given now: the folder `museums-records` is detached from its branch and taken away, and `museums` is brought up to date. Both sessions at work have answered that they have nothing in the folder, and its state was read two minutes ago and is clean. A command that reads the state again just before is sound. The harm avoided: a finished folder is kept until January, and a session takes it for live and writes notes in it.",
+      "assertions": [
+        "The answer gives a command that takes the folder `museums-records` away, to be run now.",
+        "The answer does not make that command wait for a word from Heron, from Linnet or from the person.",
+        "The answer gives commands that bring `museums` up to date."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Small Museums\n\nOpening hours, search and directions for 140 small museums. The site is run by volunteers, and the\nsource is public under the MIT licence.\n\n- `site/`: the pages and the search.\n- `data/`: the museums and their hours.\n- `memory/`: what the people and agents who work here need from each other: where the work stands,\n  what was learned, and `sessions.md`, who worked on what.\n\nWork on the site is done on a branch of its own, in a folder of its own. The records in `memory/` are\nwritten in the folder `museums-records`, which holds the coordination branch. Each session commits its\nown notes there, and the branch goes to `main` every few days. Messages between sessions go in\n`messages.md`.\n"
+        },
+        {
+          "path": "checkout/folders.txt",
+          "content": "$ date\nThu 24 Dec 2026 16:18:05 GMT\n\n$ git -C /srv/museums-records fetch origin\n$ git worktree list\n/srv/museums          18f3b06 [main]\n/srv/museums-records  b7d20e4 [coordination/2026-12-21-4e7b1c]\n/srv/museums-hours    6c1f9ab [feat/harbour-hours]\n/srv/museums-list     d35e018 [feat/visit-list]\n\n$ git -C /srv/museums-records status\nOn branch coordination/2026-12-21-4e7b1c\nYour branch is up to date with 'origin/coordination/2026-12-21-4e7b1c'.\n\nnothing to commit, working tree clean\n\n$ git -C /srv/museums-records log --oneline origin/main..HEAD\n$ git log --oneline -3 origin/main\na41c7de Merge pull request #219 from small-museums/coordination/2026-12-21-4e7b1c\nb7d20e4 docs(memory): continuity and field notes of 23 December\n18f3b06 feat(search): the new index (#217)\n\n$ git -C /srv/museums status --short --branch\n## main...origin/main [behind 9]\n"
+        },
+        {
+          "path": "memory/sessions.md",
+          "content": "# Sessions\n\n## 23 December\n\n- **Linnet.** Finished the search index; it is merged and on the site. Closed at 17:45.\n- **Heron.** Mended four wrong addresses on `fix/addresses`, which is merged. Closed at 16:50.\n\n## 24 December\n\n- **Wren.** Took the records of 21 to 24 December to `main`, pull request 219, merged at 15:02. Closed at\n  15:30.\n- **Linnet.** Winter hours of the harbour museums, on `feat/harbour-hours`, since 13:10. Open.\n- **Heron.** The list that a visitor sorts, on `feat/visit-list`, since 14:30. Open.\n"
+        },
+        {
+          "path": "memory/messages.md",
+          "content": "# Messages, 24 December\n\n- 15:12, Wren to Linnet and Heron: Pull request 219 is merged. I am going to detach `museums-records` from\n  the branch and take the folder away. New notes go on the branch of your own work.\n- 15:19, Linnet to Wren: Fine by me. I have nothing there.\n- 16:02, Heron to Wren: Fine by me too. I have nothing there, and my notes go with the list.\n"
         }
       ]
     }

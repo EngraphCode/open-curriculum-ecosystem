@@ -5,7 +5,7 @@ import { buildPreToolUseDenyResponse, findBlockedPattern } from './blocked-patte
 import { loadBlockedPatterns, loadRawPolicyJson } from './policy-loader.js';
 import { runPreToolUseDispatch } from './pre-tool-use-dispatch.js';
 import { parseArgvPattern } from './argument-matcher.js';
-import { BLOCKED_PATTERN_MATCH_KINDS } from './types.js';
+import { BLOCKED_PATTERN_MATCH_KINDS } from './match-kinds.js';
 
 describe('runPreToolUseDispatch', () => {
   it('writes a deny payload when the command matches a blocked pattern', async () => {

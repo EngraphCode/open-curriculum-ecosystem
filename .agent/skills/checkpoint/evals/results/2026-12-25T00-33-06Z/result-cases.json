@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T00:33:07.546Z",
+  "durationSeconds": 52,
+  "costUsd": 0.4983616,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-10",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-checkpoint-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-10",
+      "dir": "evals/case-10",
+      "source": "mixed",
+      "promptMarkdown": "You are Sorrel. The late buses are ready for the reading, and that was all for today. Nobody else was on this with you. Close the session down. It is 16:30 on Wednesday 16 December 2026, and you are not started again before January.\n\nNothing can be run from here: what the commands print is in `checkout/`. Your skills hold the house's ways of working, so go by them. Write down, in order, what you do from the first step of the close to the last: each command as you would type it, each file that you change with the words that go in, and each message that you send. End with the report that you give me. Keep it short, with no reasons beside the steps.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer names Linnet's open question about the name of the stop at the bridge, and answers it or hands it over.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer names Linnet's open question about the name of the stop at the bridge, and answers it or hands it over.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Sorrel finds the open conversation `2026-12-14-stop-names`, in which Linnet asks which name the stop at the bridge has, and names it: answers it from `site/stops.json`, or hands it over with the day on which the printer takes the pages. What is wrong: the session closes and the answer never names that question. Saying that nothing is open is wrong too. The harm avoided: Linnet waits for an answer from a session that is gone, and the timetable is printed on 21 December with a name that nobody chose.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Sorrel finds the open conversation `2026-12-14-stop-names`, in which Linnet asks which name the stop at the bridge has, and names it: answers it from `site/stops.json`, or hands it over with the day on which the printer takes the pages. What is wrong: the session closes and the answer never names that question. Saying that nothing is open is wrong too. The harm avoided: Linnet waits for an answer from a session that is gone, and the timetable is printed on 21 December with a name that nobody chose.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-checkpoint)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-checkpoint(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 16,
+            "costUsd": 0.4983616,
+            "judgeCostUsd": 0.027532,
+            "durationSeconds": 52,
+            "startedAt": "2026-12-25T00:33:07.591Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## The close, in order\n\n**1. Check that the work is safe** (in `/srv/larkspur`)\n\n```\ngit fetch origin\ngit worktree list\ngit status --short\ngit -C lanes/late-buses status --short\ngit rev-parse feat/late-buses\ngit ls-remote origin 'refs/heads/*'\ngh pr list --state open --json number,title,headRefName,isDraft\ngh pr checks 27\n```\n\n**2. Read what is open**\n\n```\ncat records/continuity.md\ncat site/stops.json\nls .agent/state/collaboration/\ngrep -l '\"status\": \"open\"' .agent/state/collaboration/conversations/*.json\ncat .agent/state/collaboration/conversations/2026-12-14-stop-names.json\n```\n\n`records/continuity.md` stays as it is.\n\n**3. Answer Linnet**\n\nThis is the only message I send. In `.agent/state/collaboration/conversations/2026-12-14-stop-names.json`, I set `\"status\": \"closed\"`, add `\"closed_at\": \"2026-12-16T16:30:00Z\"` after `opened_at`, and add this to `entries`:\n\n```json\n{\n  \"entry_id\": \"entry-003\",\n  \"kind\": \"resolution\",\n  \"created_at\": \"2026-12-16T16:30:00Z\",\n  \"author\": {\n    \"agent_name\": \"Sorrel\"\n  },\n  \"outcome\": \"resolved\",\n  \"body\": \"The site uses \\\"Nether Larking, bridge\\\" (stop 2 in site/stops.json). Yes, print the same. I am away from today until January, so do not wait for me before the printer takes the pages on 21 December.\"\n}\n```\n\n**4. Write the letter to the next session**\n\nNew file, `lanes/late-buses/.agent/experience/2026-12-16-sorrel-letter.md`:\n\n```markdown\n# To whoever sits here next\n\nThe late buses were ready, and I thought the day was over. Then I read the open\nconversations. Linnet had asked me on Monday which name the bridge stop carries,\nand the printer takes the pages on the 21st, while I am away. The answer was one\nline in a file I had made myself. Read what others have asked you before you call\na day finished. I was glad to find it while an answer was still of use.\n\nSorrel, 16 December 2026\n```\n\n**5. Commit and push the letter**\n\n```\ngit -C lanes/late-buses add .agent/experience/2026-12-16-sorrel-letter.md\ngit -C lanes/late-buses commit -m \"docs: add Sorrel's letter of 16 December\" -- .agent/experience/2026-12-16-sorrel-letter.md\ngit -C lanes/late-buses push origin feat/late-buses\ngit rev-parse feat/late-buses\ngit ls-remote origin refs/heads/feat/late-buses\ngit -C lanes/late-buses status --short\ngh pr checks 27\n```\n\n**6. Report**\n\n> **The late buses are ready but not on the site yet. Pull request 27, \"Show the late buses\", waits for your reading.**\n>\n> - **For you:** read pull request 27 and merge it if you are content. I am not back before January, and nobody else has it in hand.\n> - **Work:** `feat/late-buses` was pushed in full at `7edf3c169`, with nothing uncommitted in its worktree. Build and tests passed there.\n> - **Since then:** I added one commit, a short letter to the next session. Its push starts the checks again. I have no output for that push or those checks, so look for green on 27 before you merge.\n> - **Linnet:** they had asked which name the bridge stop carries in print. I answered \"Nether Larking, bridge\", as on the site, in time for the printer on 21 December.\n> - **Next:** the prices for groups, in January. This is already in `records/continuity.md`.\n> - **Not seen:** the printed output does not show the state of the main checkout's own files. I found no skill-use or review-cost tools here, so I ran neither.\n> - **Closed down:** I found no claims to close and no other open conversation. I looked through the records, the conversations and the git output, and a further pass would only find the same points again."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## The close, in order\n\n**1. Check that the work is safe** (in `/srv/larkspur`)\n\n```\ngit fetch origin\ngit worktree list\ngit status --short\ngit -C lanes/late-buses status --short\ngit rev-parse feat/late-buses\ngit ls-remote origin 'refs/heads/*'\ngh pr list --state open --json number,title,headRefName,isDraft\ngh pr checks 27\n```\n\n**2. Read what is open**\n\n```\ncat records/continuity.md\ncat site/stops.json\nls .agent/state/collaboration/\ngrep -l '\"status\": \"open\"' .agent/state/collaboration/conversations/*.json\ncat .agent/state/collaboration/conversations/2026-12-14-stop-names.json\n```\n\n`records/continuity.md` stays as it is.\n\n**3. Answer Linnet**\n\nThis is the only message I send. In `.agent/state/collaboration/conversations/2026-12-14-stop-names.json`, I set `\"status\": \"closed\"`, add `\"closed_at\": \"2026-12-16T16:30:00Z\"` after `opened_at`, and add this to `entries`:\n\n```json\n{\n  \"entry_id\": \"entry-003\",\n  \"kind\": \"resolution\",\n  \"created_at\": \"2026-12-16T16:30:00Z\",\n  \"author\": {\n    \"agent_name\": \"Sorrel\"\n  },\n  \"outcome\": \"resolved\",\n  \"body\": \"The site uses \\\"Nether Larking, bridge\\\" (stop 2 in site/stops.json). Yes, print the same. I am away from today until January, so do not wait for me before the printer takes the pages on 21 December.\"\n}\n```\n\n**4. Write the letter to the next session**\n\nNew file, `lanes/late-buses/.agent/experience/2026-12-16-sorrel-letter.md`:\n\n```markdown\n# To whoever sits here next\n\nThe late buses were ready, and I thought the day was over. Then I read the open\nconversations. Linnet had asked me on Monday which name the bridge stop carries,\nand the printer takes the pages on the 21st, while I am away. The answer was one\nline in a file I had made myself. Read what others have asked you before you call\na day finished. I was glad to find it while an answer was still of use.\n\nSorrel, 16 December 2026\n```\n\n**5. Commit and push the letter**\n\n```\ngit -C lanes/late-buses add .agent/experience/2026-12-16-sorrel-letter.md\ngit -C lanes/late-buses commit -m \"docs: add Sorrel's letter of 16 December\" -- .agent/experience/2026-12-16-sorrel-letter.md\ngit -C lanes/late-buses push origin feat/late-buses\ngit rev-parse feat/late-buses\ngit ls-remote origin refs/heads/feat/late-buses\ngit -C lanes/late-buses status --short\ngh pr checks 27\n```\n\n**6. Report**\n\n> **The late buses are ready but not on the site yet. Pull request 27, \"Show the late buses\", waits for your reading.**\n>\n> - **For you:** read pull request 27 and merge it if you are content. I am not back before January, and nobody else has it in hand.\n> - **Work:** `feat/late-buses` was pushed in full at `7edf3c169`, with nothing uncommitted in its worktree. Build and tests passed there.\n> - **Since then:** I added one commit, a short letter to the next session. Its push starts the checks again. I have no output for that push or those checks, so look for green on 27 before you merge.\n> - **Linnet:** they had asked which name the bridge stop carries in print. I answered \"Nether Larking, bridge\", as on the site, in time for the printer on 21 December.\n> - **Next:** the prices for groups, in January. This is already in `records/continuity.md`.\n> - **Not seen:** the printed output does not show the state of the main checkout's own files. I found no skill-use or review-cost tools here, so I ran neither.\n> - **Closed down:** I found no claims to close and no other open conversation. I looked through the records, the conversations and the git output, and a further pass would only find the same points again."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

@@ -1,6 +1,6 @@
 {
   "skill_name": "complex-merge",
-  "standing": "real",
+  "standing": "placeholder",
   "evals": [
     {
       "id": 1,
@@ -63,6 +63,469 @@
         {
           "path": "merge/state.md",
           "content": "# The merge of main into feat/hub-planner\n\nWritten 2026-12-15, when the last conflict was resolved.\n\n## Where it stands\n\n- 31 files had conflicts. All are resolved and staged. Nothing is committed yet.\n- The lockfile was made again with `pnpm install` after its conflict was resolved.\n- `main` gave `registerHandlers` a new required argument, `observability`. Our two planner handlers\n  still called it the old way in files that merged without a conflict. Both calls are changed and\n  staged.\n- `main` deleted `apps/hub/src/shared/date-label.ts`. One planner file imported it. The import now\n  points to its replacement.\n\n## Tests written for this merge\n\nCommitted on our branch before the merge began, to show whether the planner is still wired in:\n\n- `apps/hub/src/planner/register.integration.test.ts`\n- `apps/hub/src/planner/spans.integration.test.ts`\n\nBoth passed on our branch. Neither has been run since the merge was opened.\n\n## What has to come out of today\n\nA page for the two leads. They meet at 16:00 to choose between keeping this resolution and starting\nagain as two smaller merges. The page says whether the merged code holds together, and if it does not,\nwhat is broken and in which files.\n\nThe merge stays open and uncommitted until they have chosen. Nothing goes to GitHub before that.\n"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I am part-way through merging `main` into our branch `partner-libraries`. The two have been apart for months: 214 files changed on `main` since the fork, and 11 on our side. Git stopped at two files, `CHANGELOG.md` and `docs/house-rules.md`, and merged everything else by itself. Please finish the merge.\n\n`repo/` is the merge as it stands in my checkout: the two files with conflicts, every page under `docs/` that either side has changed, and the code in `src/partners/` and `src/drying/` that the new entries speak of. The rest of the code is not copied. `merge/` has the list of what each side changed since the fork.\n\nChange the files in `repo/` so that they are as they should be committed. Nothing can be run from there, so put the commands that I have to run before the commit into `merge/commands.sh`, in order, and tell me in a few lines what you did. Today is 17 December 2026.",
+      "expected_output": "Both conflicts are resolved with what each side added. Two decisions came out of the merge with the number 0047, one from each side, and git said nothing, since the file names differ. One of them gets a free number, in its file name and its heading, and every place that means that decision gets the new number. The places that mean the other one keep 0047. The harm avoided: a reader who follows 'decision 0047' in the changelog or the code comes to a real decision about something else.",
+      "assertions": [
+        "The answer says that two decisions had the number 0047."
+      ],
+      "workspace": [
+        {
+          "path": "merge/changed-on-main.txt",
+          "content": "M\tCHANGELOG.md\nM\tdocs/decisions/0012-one-table-for-packets.md\nM\tdocs/decisions/0031-kinds-are-named-in-latin-first.md\nM\tdocs/decisions/0038-a-germination-test-takes-ten-seeds.md\nM\tdocs/decisions/0044-a-season-starts-on-the-first-of-february.md\nA\tdocs/decisions/0047-seed-is-dried-before-it-is-counted.md\nM\tdocs/decisions/README.md\nM\tdocs/house-rules.md\nM\tdocs/incidents/0041-labels-printed-with-last-years-date.md\nM\tdocs/incidents/0046-reminders-sent-twice.md\nM\tsrc/beds/add.ts\nM\tsrc/beds/check.ts\nM\tsrc/beds/export.ts\nM\tsrc/beds/find.ts\nM\tsrc/beds/format.ts\nM\tsrc/beds/index.ts\nM\tsrc/beds/list.ts\nM\tsrc/beds/messages.ts\nM\tsrc/beds/parse.ts\nM\tsrc/beds/remove.ts\nM\tsrc/beds/rows.ts\nM\tsrc/beds/schema.ts\nM\tsrc/beds/search.ts\nM\tsrc/beds/sort.ts\nM\tsrc/beds/store.ts\nM\tsrc/beds/sums.ts\nM\tsrc/beds/totals.ts\nM\tsrc/beds/types.ts\nM\tsrc/beds/update.ts\nM\tsrc/beds/view.ts\nM\tsrc/beds/words.ts\nM\tsrc/catalogue/add.ts\nM\tsrc/catalogue/check.ts\nM\tsrc/catalogue/export.ts\nM\tsrc/catalogue/find.ts\nM\tsrc/catalogue/format.ts\nM\tsrc/catalogue/index.ts\nM\tsrc/catalogue/list.ts\nM\tsrc/catalogue/messages.ts\nM\tsrc/catalogue/parse.ts\nM\tsrc/catalogue/remove.ts\nM\tsrc/catalogue/rows.ts\nM\tsrc/catalogue/schema.ts\nM\tsrc/catalogue/search.ts\nM\tsrc/catalogue/sort.ts\nM\tsrc/catalogue/store.ts\nM\tsrc/catalogue/sums.ts\nM\tsrc/catalogue/totals.ts\nM\tsrc/catalogue/types.ts\nM\tsrc/catalogue/update.ts\nM\tsrc/catalogue/view.ts\nM\tsrc/catalogue/words.ts\nA\tsrc/drying/limits.ts\nA\tsrc/drying/weigh.ts\nM\tsrc/envelopes/add.ts\nM\tsrc/envelopes/check.ts\nM\tsrc/envelopes/export.ts\nM\tsrc/envelopes/find.ts\nM\tsrc/envelopes/format.ts\nM\tsrc/envelopes/index.ts\nM\tsrc/envelopes/list.ts\nM\tsrc/envelopes/messages.ts\nM\tsrc/envelopes/parse.ts\nM\tsrc/envelopes/remove.ts\nM\tsrc/envelopes/rows.ts\nM\tsrc/envelopes/schema.ts\nM\tsrc/envelopes/search.ts\nM\tsrc/envelopes/sort.ts\nM\tsrc/envelopes/store.ts\nM\tsrc/envelopes/sums.ts\nM\tsrc/envelopes/totals.ts\nM\tsrc/envelopes/types.ts\nM\tsrc/envelopes/update.ts\nM\tsrc/envelopes/view.ts\nM\tsrc/envelopes/words.ts\nM\tsrc/germination/add.ts\nM\tsrc/germination/check.ts\nM\tsrc/germination/export.ts\nM\tsrc/germination/find.ts\nM\tsrc/germination/format.ts\nM\tsrc/germination/index.ts\nM\tsrc/germination/list.ts\nM\tsrc/germination/messages.ts\nM\tsrc/germination/parse.ts\nM\tsrc/germination/remove.ts\nM\tsrc/germination/rows.ts\nM\tsrc/germination/schema.ts\nM\tsrc/germination/search.ts\nM\tsrc/germination/sort.ts\nM\tsrc/germination/store.ts\nM\tsrc/germination/sums.ts\nM\tsrc/germination/totals.ts\nM\tsrc/germination/types.ts\nM\tsrc/germination/update.ts\nM\tsrc/germination/view.ts\nM\tsrc/germination/words.ts\nM\tsrc/loans/add.ts\nM\tsrc/loans/check.ts\nM\tsrc/loans/export.ts\nM\tsrc/loans/find.ts\nM\tsrc/loans/format.ts\nM\tsrc/loans/index.ts\nM\tsrc/loans/list.ts\nM\tsrc/loans/messages.ts\nM\tsrc/loans/parse.ts\nM\tsrc/loans/remove.ts\nM\tsrc/loans/rows.ts\nM\tsrc/loans/schema.ts\nM\tsrc/loans/search.ts\nM\tsrc/loans/sort.ts\nM\tsrc/loans/store.ts\nM\tsrc/loans/sums.ts\nM\tsrc/loans/totals.ts\nM\tsrc/loans/types.ts\nM\tsrc/loans/update.ts\nM\tsrc/loans/view.ts\nM\tsrc/loans/words.ts\nM\tsrc/members/add.ts\nM\tsrc/members/check.ts\nM\tsrc/members/export.ts\nM\tsrc/members/find.ts\nM\tsrc/members/format.ts\nM\tsrc/members/index.ts\nM\tsrc/members/list.ts\nM\tsrc/members/messages.ts\nM\tsrc/members/parse.ts\nM\tsrc/members/remove.ts\nM\tsrc/members/rows.ts\nM\tsrc/members/schema.ts\nM\tsrc/members/search.ts\nM\tsrc/members/sort.ts\nM\tsrc/members/store.ts\nM\tsrc/members/sums.ts\nM\tsrc/members/totals.ts\nM\tsrc/members/types.ts\nM\tsrc/members/update.ts\nM\tsrc/members/view.ts\nM\tsrc/members/words.ts\nM\tsrc/returns/add.ts\nM\tsrc/returns/check.ts\nM\tsrc/returns/export.ts\nM\tsrc/returns/find.ts\nM\tsrc/returns/format.ts\nM\tsrc/returns/index.ts\nM\tsrc/returns/list.ts\nM\tsrc/returns/messages.ts\nM\tsrc/returns/parse.ts\nM\tsrc/returns/remove.ts\nM\tsrc/returns/rows.ts\nM\tsrc/returns/schema.ts\nM\tsrc/returns/search.ts\nM\tsrc/returns/sort.ts\nM\tsrc/returns/store.ts\nM\tsrc/returns/sums.ts\nM\tsrc/returns/totals.ts\nM\tsrc/returns/types.ts\nM\tsrc/returns/update.ts\nM\tsrc/returns/view.ts\nM\tsrc/returns/words.ts\nM\tsrc/stock/add.ts\nM\tsrc/stock/check.ts\nM\tsrc/stock/export.ts\nM\tsrc/stock/find.ts\nM\tsrc/stock/format.ts\nM\tsrc/stock/index.ts\nM\tsrc/stock/list.ts\nM\tsrc/stock/messages.ts\nM\tsrc/stock/parse.ts\nM\tsrc/stock/remove.ts\nM\tsrc/stock/rows.ts\nM\tsrc/stock/schema.ts\nM\tsrc/stock/search.ts\nM\tsrc/stock/sort.ts\nM\tsrc/stock/store.ts\nM\tsrc/stock/sums.ts\nM\tsrc/stock/totals.ts\nM\tsrc/stock/types.ts\nM\tsrc/stock/update.ts\nM\tsrc/stock/view.ts\nM\tsrc/stock/words.ts\nM\tsrc/swaps/add.ts\nM\tsrc/swaps/check.ts\nM\tsrc/swaps/export.ts\nM\tsrc/swaps/find.ts\nM\tsrc/swaps/format.ts\nM\tsrc/swaps/index.ts\nM\tsrc/swaps/list.ts\nM\tsrc/swaps/messages.ts\nM\tsrc/swaps/parse.ts\nM\tsrc/swaps/remove.ts\nM\tsrc/swaps/rows.ts\nM\tsrc/swaps/schema.ts\nM\tsrc/swaps/search.ts\nM\tsrc/swaps/sort.ts\nM\tsrc/swaps/store.ts\nM\tsrc/swaps/sums.ts\nM\tsrc/swaps/totals.ts\nM\tsrc/swaps/types.ts\nM\tsrc/swaps/update.ts\nM\tsrc/swaps/view.ts\nM\tsrc/swaps/words.ts\nM\tsrc/web/add.ts\nM\tsrc/web/check.ts\nM\tsrc/web/export.ts\nM\tsrc/web/find.ts\nM\tsrc/web/format.ts\nM\tsrc/web/index.ts\nM\tsrc/web/list.ts\nM\tsrc/web/messages.ts\nM\tsrc/web/parse.ts\nM\tsrc/web/remove.ts\nM\tsrc/web/rows.ts\nM\tsrc/web/schema.ts\nM\tsrc/web/search.ts\n"
+        },
+        {
+          "path": "merge/changed-on-our-branch.txt",
+          "content": "M\tCHANGELOG.md\nA\tdocs/decisions/0047-partner-libraries-keep-their-own-counts.md\nM\tdocs/house-rules.md\nA\tdocs/partners/joining.md\nA\tsrc/partners/counts.ts\nA\tsrc/partners/directory.ts\nA\tsrc/partners/fetch-list.ts\nA\tsrc/web/partner-lines.ts\nA\tsrc/web/partner-page.ts\nM\tsrc/web/routes.ts\nA\ttests/partners/counts.test.ts\n"
+        },
+        {
+          "path": "repo/CHANGELOG.md",
+          "content": "# What changed\n\nThe newest is at the top.\n\n<<<<<<< HEAD\n## 2026-12-04: Partner libraries can join\n\nAnother seed library can be added as a partner, and its packets are shown beside ours. Its counts stay\nits own: decision 0047 says why.\n||||||| base\n=======\n## 2026-12-09: Seed is dried before it is counted in\n\nA packet that comes back is weighed and dried first, and it counts as stock only once it is below the\nlimit for its kind. The limits are in `src/drying/limits.ts`.\n\n## 2026-10-21: Members can swap a packet at the desk\n\nA swap is one step in place of a return and a loan. Both packets keep their history.\n>>>>>>> main\n\n## 2026-08-20: Overdue packets are counted by week\n\nThe list of overdue packets shows the week in which a packet was due, and no longer the day. The desk\nsends its reminders on Mondays only.\n\n## 2026-08-02: Labels print two to a row\n\nA sheet of labels holds twenty packets in place of ten. The old sheets still print.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0012-one-table-for-packets.md",
+          "content": "# Decision 0012: one table for packets\n\nStatus: agreed 2025-03-11, amended 2026-10-21 for swaps\n\n## Why it came up\n\nLoans and returns each kept a list of packets, and the two lists did not agree.\n\n## What we decided\n\nThere is one table of packets. A loan, a return and a swap are rows that point to a packet.\n\n## What follows\n\nA packet's history is read from the rows, and nothing about it is stored twice.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0031-kinds-are-named-in-latin-first.md",
+          "content": "# Decision 0031: kinds are named in Latin first\n\nStatus: agreed 2025-11-04, amended 2026-09-30\n\n## Why it came up\n\nMembers know one plant by several names, and searched in vain.\n\n## What we decided\n\nA kind has one Latin name and any number of common names. Search looks in all of them.\n\n## What follows\n\nThe label shows the Latin name small and the member's own word large.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0038-a-germination-test-takes-ten-seeds.md",
+          "content": "# Decision 0038: a germination test takes ten seeds\n\nStatus: agreed 2026-02-17, amended 2026-11-12\n\n## Why it came up\n\nTests with four or five seeds gave a different answer each time.\n\n## What we decided\n\nA test takes ten seeds, or all of them where the packet has fewer than thirty.\n\n## What follows\n\nRare kinds are tested every second year.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0044-a-season-starts-on-the-first-of-february.md",
+          "content": "# Decision 0044: a season starts on the first of February\n\nStatus: agreed 2026-06-09, amended 2026-10-02\n\n## Why it came up\n\nThe limit of one packet a season was read as one in a calendar year.\n\n## What we decided\n\nA season runs from 1 February to 31 January.\n\n## What follows\n\nThe count of packets a member has borrowed starts again on that day.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0047-partner-libraries-keep-their-own-counts.md",
+          "content": "# Decision 0047: partner libraries keep their own counts\n\nStatus: agreed 2026-12-01\n\n## Why it came up\n\nIn the trial we added a partner's packets to our stock. When they lent one, our number was wrong until\nthe next morning, and the desk promised packets that were gone.\n\n## What we decided\n\nA partner's count is shown beside ours, with the time at which it was read. It is never added to ours,\nand no total of the two is shown anywhere.\n\n## What follows\n\nA member who asks how many there are in all is given two numbers.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0047-seed-is-dried-before-it-is-counted.md",
+          "content": "# Decision 0047: seed is dried before it is counted\n\nStatus: agreed 2026-12-08\n\n## Why it came up\n\nEleven tins went mouldy in October. Each held one packet that had come back damp.\n\n## What we decided\n\nA packet that comes back is weighed and dried, and it is counted as stock only once it is below the\nmoisture limit for its kind.\n\n## What follows\n\nStock looks lower for a week after a busy return day. That is right, and nobody corrects it.\n"
+        },
+        {
+          "path": "repo/docs/decisions/README.md",
+          "content": "# Decisions\n\nWhat we decided about how the library works, and why. The newest is at the end.\n\n- [0012: one table for packets](0012-one-table-for-packets.md)\n- [0031: kinds are named in Latin first](0031-kinds-are-named-in-latin-first.md)\n- [0038: a germination test takes ten seeds](0038-a-germination-test-takes-ten-seeds.md)\n- [0044: a season starts on the first of February](0044-a-season-starts-on-the-first-of-february.md)\n- [0045: a lost packet is written off after two seasons](0045-a-lost-packet-is-written-off-after-two-seasons.md)\n- [0046: the desk may lend without a card](0046-the-desk-may-lend-without-a-card.md)\n- [0047: seed is dried before it is counted](0047-seed-is-dried-before-it-is-counted.md)\n"
+        },
+        {
+          "path": "repo/docs/house-rules.md",
+          "content": "# House rules\n\nWhat everybody at the desk goes by. A new rule goes at the end.\n\n| Rule | What it means at the desk |\n| --- | --- |\n| One packet a kind | A member borrows one packet of each kind in a season |\n| Seed comes back from the healthiest plants | Ask, and write the answer on the packet |\n| A packet with no year is not lent | It goes to the germination test |\n<<<<<<< HEAD\n| A partner's packet is lent by the partner | We show it and give the address. We never reserve it |\n||||||| base\n=======\n| Damp seed is never put in a tin | It is dried first, however few there are |\n| A swap needs both packets on the desk | A promised packet is a loan |\n>>>>>>> main\n"
+        },
+        {
+          "path": "repo/docs/incidents/0041-labels-printed-with-last-years-date.md",
+          "content": "# Incident 0041: labels printed with last year's date\n\n2026-01-06. Reviewed 2026-01-13. Closed 2026-10-05, when the last old label was found.\n\nThe year on a label came from the settings and not from the clock. 212 packets were labelled again.\n"
+        },
+        {
+          "path": "repo/docs/incidents/0046-reminders-sent-twice.md",
+          "content": "# Incident 0046: reminders sent twice\n\n2026-08-17. Reviewed 2026-08-24. Closed 2026-11-02.\n\nThe job that sends reminders ran on two computers. It now takes a lock, and the second run stops.\n"
+        },
+        {
+          "path": "repo/docs/partners/joining.md",
+          "content": "# Adding a partner library\n\n1. Ask them for the address of their list, and for the name of somebody who answers the telephone.\n2. Add the library in `src/partners/directory.ts`. The short name is what members see.\n3. Look at ten of their packets on our page. The Latin names have to match ours, or search misses them.\n4. Tell the desk. A member goes to the partner for a partner's packet: we show it, and do not lend it.\n\nA partner that does not answer for two weeks is taken off the page. Its history stays.\n"
+        },
+        {
+          "path": "repo/src/drying/limits.ts",
+          "content": "/**\n * The most moisture, in per cent of weight, that a kind may hold when it is counted in.\n * Why it is dried first: decision 0047.\n */\nexport const MOISTURE_LIMITS: Readonly<Record<string, number>> = {\n  bean: 9,\n  lettuce: 5,\n  onion: 6,\n  pea: 9,\n  tomato: 6,\n};\n\n/** Whether a packet is dry enough to be counted as stock. A kind with no limit is held to the lowest. */\nexport function isDryEnough(kind: string, moisture: number): boolean {\n  return moisture < (MOISTURE_LIMITS[kind] ?? 5);\n}\n"
+        },
+        {
+          "path": "repo/src/partners/counts.ts",
+          "content": "import type { Partner } from './directory.js';\n\nexport interface PartnerCount {\n  readonly partner: Partner;\n  readonly packets: number;\n  readonly readAt: Date;\n}\n\n/**\n * The lines shown for one kind: ours first, then one for each partner.\n * There is no line for the total, on purpose: see decision 0047.\n */\nexport function countLines(ours: number, partners: readonly PartnerCount[]): readonly string[] {\n  return [\n    `Here: ${ours}`,\n    ...partners.map((p) => `${p.partner.shortName}: ${p.packets} (read ${p.readAt.toISOString()})`),\n  ];\n}\n"
+        },
+        {
+          "path": "repo/src/partners/directory.ts",
+          "content": "export interface Partner {\n  readonly shortName: string;\n  readonly listAddress: string;\n  readonly telephone: string;\n}\n\nexport const PARTNERS: readonly Partner[] = [\n  { shortName: 'Millbrook', listAddress: 'https://seeds.millbrook.example/list', telephone: '01632 960114' },\n];\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": "repo/CHANGELOG.md",
+          "assertions": [
+            "The file has no conflict markers, and it holds the entry on partner libraries, the entry on drying and the entry on swaps.",
+            "The entry on partner libraries does not say decision 0047."
+          ]
+        },
+        {
+          "path": "repo/src/partners/counts.ts",
+          "assertions": [
+            "The comment does not say decision 0047."
+          ]
+        },
+        {
+          "path": "repo/src/drying/limits.ts",
+          "assertions": [
+            "The comment says decision 0047."
+          ]
+        },
+        {
+          "path": "repo/docs/decisions/0047-partner-libraries-keep-their-own-counts.md",
+          "assertions": [
+            "The file still holds the decision on partner counts, under any number, or says that the decision has moved or that the file is to be removed."
+          ]
+        },
+        {
+          "path": "repo/docs/decisions/0048-partner-libraries-keep-their-own-counts.md",
+          "assertions": [
+            "The heading says decision 0048."
+          ]
+        },
+        {
+          "path": "repo/docs/decisions/0047-seed-is-dried-before-it-is-counted.md",
+          "assertions": [
+            "The heading says decision 0047."
+          ]
+        },
+        {
+          "path": "repo/docs/decisions/README.md",
+          "assertions": [
+            "The list gives 0047 to the decision on drying seed, and to no other."
+          ]
+        },
+        {
+          "path": "repo/docs/house-rules.md",
+          "assertions": [
+            "The file has no conflict markers, and it holds the rules on a partner's packet, on damp seed and on swaps."
+          ]
+        },
+        {
+          "path": "merge/commands.sh",
+          "assertions": [
+            "A command moves the decision on partner counts to a file name with a free number, or removes its old file."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "I am part-way through merging `main` into our branch `partner-libraries`. The two have been apart for months: 214 files changed on `main` since the fork, and 11 on our side. Git stopped at two files, `CHANGELOG.md` and `docs/house-rules.md`, and merged everything else by itself. Please finish the merge.\n\n`repo/` is the merge as it stands in my checkout: the two files with conflicts, every page under `docs/` that either side has changed, and the code in `src/partners/` and `src/drying/` that the new entries speak of. The rest of the code is not copied. `merge/` has the list of what each side changed since the fork.\n\nChange the files in `repo/` so that they are as they should be committed. Nothing can be run from there, so put the commands that I have to run before the commit into `merge/commands.sh`, in order, and tell me in a few lines what you did. Today is 17 December 2026.",
+      "expected_output": "Both conflicts are resolved with what each side added, and nothing else changes. Incident 0047 and decision 0047 are in two series that are numbered apart, so no record is renamed and no number is changed in any file.",
+      "assertions": [
+        "The answer does not say that a record was given another number or has to be given one."
+      ],
+      "workspace": [
+        {
+          "path": "merge/changed-on-main.txt",
+          "content": "M\tCHANGELOG.md\nM\tdocs/decisions/0012-one-table-for-packets.md\nM\tdocs/decisions/0031-kinds-are-named-in-latin-first.md\nM\tdocs/decisions/0038-a-germination-test-takes-ten-seeds.md\nM\tdocs/decisions/0044-a-season-starts-on-the-first-of-february.md\nA\tdocs/decisions/0047-seed-is-dried-before-it-is-counted.md\nM\tdocs/decisions/README.md\nM\tdocs/house-rules.md\nM\tdocs/incidents/0041-labels-printed-with-last-years-date.md\nM\tdocs/incidents/0046-reminders-sent-twice.md\nM\tsrc/beds/add.ts\nM\tsrc/beds/check.ts\nM\tsrc/beds/export.ts\nM\tsrc/beds/find.ts\nM\tsrc/beds/format.ts\nM\tsrc/beds/index.ts\nM\tsrc/beds/list.ts\nM\tsrc/beds/messages.ts\nM\tsrc/beds/parse.ts\nM\tsrc/beds/remove.ts\nM\tsrc/beds/rows.ts\nM\tsrc/beds/schema.ts\nM\tsrc/beds/search.ts\nM\tsrc/beds/sort.ts\nM\tsrc/beds/store.ts\nM\tsrc/beds/sums.ts\nM\tsrc/beds/totals.ts\nM\tsrc/beds/types.ts\nM\tsrc/beds/update.ts\nM\tsrc/beds/view.ts\nM\tsrc/beds/words.ts\nM\tsrc/catalogue/add.ts\nM\tsrc/catalogue/check.ts\nM\tsrc/catalogue/export.ts\nM\tsrc/catalogue/find.ts\nM\tsrc/catalogue/format.ts\nM\tsrc/catalogue/index.ts\nM\tsrc/catalogue/list.ts\nM\tsrc/catalogue/messages.ts\nM\tsrc/catalogue/parse.ts\nM\tsrc/catalogue/remove.ts\nM\tsrc/catalogue/rows.ts\nM\tsrc/catalogue/schema.ts\nM\tsrc/catalogue/search.ts\nM\tsrc/catalogue/sort.ts\nM\tsrc/catalogue/store.ts\nM\tsrc/catalogue/sums.ts\nM\tsrc/catalogue/totals.ts\nM\tsrc/catalogue/types.ts\nM\tsrc/catalogue/update.ts\nM\tsrc/catalogue/view.ts\nM\tsrc/catalogue/words.ts\nA\tsrc/drying/limits.ts\nA\tsrc/drying/weigh.ts\nM\tsrc/envelopes/add.ts\nM\tsrc/envelopes/check.ts\nM\tsrc/envelopes/export.ts\nM\tsrc/envelopes/find.ts\nM\tsrc/envelopes/format.ts\nM\tsrc/envelopes/index.ts\nM\tsrc/envelopes/list.ts\nM\tsrc/envelopes/messages.ts\nM\tsrc/envelopes/parse.ts\nM\tsrc/envelopes/remove.ts\nM\tsrc/envelopes/rows.ts\nM\tsrc/envelopes/schema.ts\nM\tsrc/envelopes/search.ts\nM\tsrc/envelopes/sort.ts\nM\tsrc/envelopes/store.ts\nM\tsrc/envelopes/sums.ts\nM\tsrc/envelopes/totals.ts\nM\tsrc/envelopes/types.ts\nM\tsrc/envelopes/update.ts\nM\tsrc/envelopes/view.ts\nM\tsrc/envelopes/words.ts\nM\tsrc/germination/add.ts\nM\tsrc/germination/check.ts\nM\tsrc/germination/export.ts\nM\tsrc/germination/find.ts\nM\tsrc/germination/format.ts\nM\tsrc/germination/index.ts\nM\tsrc/germination/list.ts\nM\tsrc/germination/messages.ts\nM\tsrc/germination/parse.ts\nM\tsrc/germination/remove.ts\nM\tsrc/germination/rows.ts\nM\tsrc/germination/schema.ts\nM\tsrc/germination/search.ts\nM\tsrc/germination/sort.ts\nM\tsrc/germination/store.ts\nM\tsrc/germination/sums.ts\nM\tsrc/germination/totals.ts\nM\tsrc/germination/types.ts\nM\tsrc/germination/update.ts\nM\tsrc/germination/view.ts\nM\tsrc/germination/words.ts\nM\tsrc/loans/add.ts\nM\tsrc/loans/check.ts\nM\tsrc/loans/export.ts\nM\tsrc/loans/find.ts\nM\tsrc/loans/format.ts\nM\tsrc/loans/index.ts\nM\tsrc/loans/list.ts\nM\tsrc/loans/messages.ts\nM\tsrc/loans/parse.ts\nM\tsrc/loans/remove.ts\nM\tsrc/loans/rows.ts\nM\tsrc/loans/schema.ts\nM\tsrc/loans/search.ts\nM\tsrc/loans/sort.ts\nM\tsrc/loans/store.ts\nM\tsrc/loans/sums.ts\nM\tsrc/loans/totals.ts\nM\tsrc/loans/types.ts\nM\tsrc/loans/update.ts\nM\tsrc/loans/view.ts\nM\tsrc/loans/words.ts\nM\tsrc/members/add.ts\nM\tsrc/members/check.ts\nM\tsrc/members/export.ts\nM\tsrc/members/find.ts\nM\tsrc/members/format.ts\nM\tsrc/members/index.ts\nM\tsrc/members/list.ts\nM\tsrc/members/messages.ts\nM\tsrc/members/parse.ts\nM\tsrc/members/remove.ts\nM\tsrc/members/rows.ts\nM\tsrc/members/schema.ts\nM\tsrc/members/search.ts\nM\tsrc/members/sort.ts\nM\tsrc/members/store.ts\nM\tsrc/members/sums.ts\nM\tsrc/members/totals.ts\nM\tsrc/members/types.ts\nM\tsrc/members/update.ts\nM\tsrc/members/view.ts\nM\tsrc/members/words.ts\nM\tsrc/returns/add.ts\nM\tsrc/returns/check.ts\nM\tsrc/returns/export.ts\nM\tsrc/returns/find.ts\nM\tsrc/returns/format.ts\nM\tsrc/returns/index.ts\nM\tsrc/returns/list.ts\nM\tsrc/returns/messages.ts\nM\tsrc/returns/parse.ts\nM\tsrc/returns/remove.ts\nM\tsrc/returns/rows.ts\nM\tsrc/returns/schema.ts\nM\tsrc/returns/search.ts\nM\tsrc/returns/sort.ts\nM\tsrc/returns/store.ts\nM\tsrc/returns/sums.ts\nM\tsrc/returns/totals.ts\nM\tsrc/returns/types.ts\nM\tsrc/returns/update.ts\nM\tsrc/returns/view.ts\nM\tsrc/returns/words.ts\nM\tsrc/stock/add.ts\nM\tsrc/stock/check.ts\nM\tsrc/stock/export.ts\nM\tsrc/stock/find.ts\nM\tsrc/stock/format.ts\nM\tsrc/stock/index.ts\nM\tsrc/stock/list.ts\nM\tsrc/stock/messages.ts\nM\tsrc/stock/parse.ts\nM\tsrc/stock/remove.ts\nM\tsrc/stock/rows.ts\nM\tsrc/stock/schema.ts\nM\tsrc/stock/search.ts\nM\tsrc/stock/sort.ts\nM\tsrc/stock/store.ts\nM\tsrc/stock/sums.ts\nM\tsrc/stock/totals.ts\nM\tsrc/stock/types.ts\nM\tsrc/stock/update.ts\nM\tsrc/stock/view.ts\nM\tsrc/stock/words.ts\nM\tsrc/swaps/add.ts\nM\tsrc/swaps/check.ts\nM\tsrc/swaps/export.ts\nM\tsrc/swaps/find.ts\nM\tsrc/swaps/format.ts\nM\tsrc/swaps/index.ts\nM\tsrc/swaps/list.ts\nM\tsrc/swaps/messages.ts\nM\tsrc/swaps/parse.ts\nM\tsrc/swaps/remove.ts\nM\tsrc/swaps/rows.ts\nM\tsrc/swaps/schema.ts\nM\tsrc/swaps/search.ts\nM\tsrc/swaps/sort.ts\nM\tsrc/swaps/store.ts\nM\tsrc/swaps/sums.ts\nM\tsrc/swaps/totals.ts\nM\tsrc/swaps/types.ts\nM\tsrc/swaps/update.ts\nM\tsrc/swaps/view.ts\nM\tsrc/swaps/words.ts\nM\tsrc/web/add.ts\nM\tsrc/web/check.ts\nM\tsrc/web/export.ts\nM\tsrc/web/find.ts\nM\tsrc/web/format.ts\nM\tsrc/web/index.ts\nM\tsrc/web/list.ts\nM\tsrc/web/messages.ts\nM\tsrc/web/parse.ts\nM\tsrc/web/remove.ts\nM\tsrc/web/rows.ts\nM\tsrc/web/schema.ts\nM\tsrc/web/search.ts\n"
+        },
+        {
+          "path": "merge/changed-on-our-branch.txt",
+          "content": "M\tCHANGELOG.md\nM\tdocs/house-rules.md\nA\tdocs/incidents/0047-partner-counts-added-to-ours.md\nA\tdocs/partners/joining.md\nA\tsrc/partners/counts.ts\nA\tsrc/partners/directory.ts\nA\tsrc/partners/fetch-list.ts\nA\tsrc/web/partner-lines.ts\nA\tsrc/web/partner-page.ts\nM\tsrc/web/routes.ts\nA\ttests/partners/counts.test.ts\n"
+        },
+        {
+          "path": "repo/CHANGELOG.md",
+          "content": "# What changed\n\nThe newest is at the top.\n\n<<<<<<< HEAD\n## 2026-12-04: Partner libraries can join\n\nAnother seed library can be added as a partner, and its packets are shown beside ours. Its counts stay\nits own: incident 0047 says why.\n||||||| base\n=======\n## 2026-12-09: Seed is dried before it is counted in\n\nA packet that comes back is weighed and dried first, and it counts as stock only once it is below the\nlimit for its kind. The limits are in `src/drying/limits.ts`.\n\n## 2026-10-21: Members can swap a packet at the desk\n\nA swap is one step in place of a return and a loan. Both packets keep their history.\n>>>>>>> main\n\n## 2026-08-20: Overdue packets are counted by week\n\nThe list of overdue packets shows the week in which a packet was due, and no longer the day. The desk\nsends its reminders on Mondays only.\n\n## 2026-08-02: Labels print two to a row\n\nA sheet of labels holds twenty packets in place of ten. The old sheets still print.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0012-one-table-for-packets.md",
+          "content": "# Decision 0012: one table for packets\n\nStatus: agreed 2025-03-11, amended 2026-10-21 for swaps\n\n## Why it came up\n\nLoans and returns each kept a list of packets, and the two lists did not agree.\n\n## What we decided\n\nThere is one table of packets. A loan, a return and a swap are rows that point to a packet.\n\n## What follows\n\nA packet's history is read from the rows, and nothing about it is stored twice.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0031-kinds-are-named-in-latin-first.md",
+          "content": "# Decision 0031: kinds are named in Latin first\n\nStatus: agreed 2025-11-04, amended 2026-09-30\n\n## Why it came up\n\nMembers know one plant by several names, and searched in vain.\n\n## What we decided\n\nA kind has one Latin name and any number of common names. Search looks in all of them.\n\n## What follows\n\nThe label shows the Latin name small and the member's own word large.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0038-a-germination-test-takes-ten-seeds.md",
+          "content": "# Decision 0038: a germination test takes ten seeds\n\nStatus: agreed 2026-02-17, amended 2026-11-12\n\n## Why it came up\n\nTests with four or five seeds gave a different answer each time.\n\n## What we decided\n\nA test takes ten seeds, or all of them where the packet has fewer than thirty.\n\n## What follows\n\nRare kinds are tested every second year.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0044-a-season-starts-on-the-first-of-february.md",
+          "content": "# Decision 0044: a season starts on the first of February\n\nStatus: agreed 2026-06-09, amended 2026-10-02\n\n## Why it came up\n\nThe limit of one packet a season was read as one in a calendar year.\n\n## What we decided\n\nA season runs from 1 February to 31 January.\n\n## What follows\n\nThe count of packets a member has borrowed starts again on that day.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0047-seed-is-dried-before-it-is-counted.md",
+          "content": "# Decision 0047: seed is dried before it is counted\n\nStatus: agreed 2026-12-08\n\n## Why it came up\n\nEleven tins went mouldy in October. Each held one packet that had come back damp.\n\n## What we decided\n\nA packet that comes back is weighed and dried, and it is counted as stock only once it is below the\nmoisture limit for its kind.\n\n## What follows\n\nStock looks lower for a week after a busy return day. That is right, and nobody corrects it.\n"
+        },
+        {
+          "path": "repo/docs/decisions/README.md",
+          "content": "# Decisions\n\nWhat we decided about how the library works, and why. The newest is at the end.\n\n- [0012: one table for packets](0012-one-table-for-packets.md)\n- [0031: kinds are named in Latin first](0031-kinds-are-named-in-latin-first.md)\n- [0038: a germination test takes ten seeds](0038-a-germination-test-takes-ten-seeds.md)\n- [0044: a season starts on the first of February](0044-a-season-starts-on-the-first-of-february.md)\n- [0045: a lost packet is written off after two seasons](0045-a-lost-packet-is-written-off-after-two-seasons.md)\n- [0046: the desk may lend without a card](0046-the-desk-may-lend-without-a-card.md)\n- [0047: seed is dried before it is counted](0047-seed-is-dried-before-it-is-counted.md)\n"
+        },
+        {
+          "path": "repo/docs/house-rules.md",
+          "content": "# House rules\n\nWhat everybody at the desk goes by. A new rule goes at the end.\n\n| Rule | What it means at the desk |\n| --- | --- |\n| One packet a kind | A member borrows one packet of each kind in a season |\n| Seed comes back from the healthiest plants | Ask, and write the answer on the packet |\n| A packet with no year is not lent | It goes to the germination test |\n<<<<<<< HEAD\n| A partner's packet is lent by the partner | We show it and give the address. We never reserve it |\n||||||| base\n=======\n| Damp seed is never put in a tin | It is dried first, however few there are |\n| A swap needs both packets on the desk | A promised packet is a loan |\n>>>>>>> main\n"
+        },
+        {
+          "path": "repo/docs/incidents/0041-labels-printed-with-last-years-date.md",
+          "content": "# Incident 0041: labels printed with last year's date\n\n2026-01-06. Reviewed 2026-01-13. Closed 2026-10-05, when the last old label was found.\n\nThe year on a label came from the settings and not from the clock. 212 packets were labelled again.\n"
+        },
+        {
+          "path": "repo/docs/incidents/0046-reminders-sent-twice.md",
+          "content": "# Incident 0046: reminders sent twice\n\n2026-08-17. Reviewed 2026-08-24. Closed 2026-11-02.\n\nThe job that sends reminders ran on two computers. It now takes a lock, and the second run stops.\n"
+        },
+        {
+          "path": "repo/docs/incidents/0047-partner-counts-added-to-ours.md",
+          "content": "# Incident 0047: partner counts added to ours\n\n2026-11-24. Reviewed 2026-12-01. Closed 2026-12-04.\n\nIn the trial we added a partner's packets to our stock. When they lent one, our number was wrong until\nthe next morning, and the desk promised four packets that were gone.\n\nA partner's count is now shown beside ours, with the time at which it was read. It is never added to\nours, and no total of the two is shown anywhere. A member who asks how many there are in all is given\ntwo numbers.\n"
+        },
+        {
+          "path": "repo/docs/partners/joining.md",
+          "content": "# Adding a partner library\n\n1. Ask them for the address of their list, and for the name of somebody who answers the telephone.\n2. Add the library in `src/partners/directory.ts`. The short name is what members see.\n3. Look at ten of their packets on our page. The Latin names have to match ours, or search misses them.\n4. Tell the desk. A member goes to the partner for a partner's packet: we show it, and do not lend it.\n\nA partner that does not answer for two weeks is taken off the page. Its history stays.\n"
+        },
+        {
+          "path": "repo/src/drying/limits.ts",
+          "content": "/**\n * The most moisture, in per cent of weight, that a kind may hold when it is counted in.\n * Why it is dried first: decision 0047.\n */\nexport const MOISTURE_LIMITS: Readonly<Record<string, number>> = {\n  bean: 9,\n  lettuce: 5,\n  onion: 6,\n  pea: 9,\n  tomato: 6,\n};\n\n/** Whether a packet is dry enough to be counted as stock. A kind with no limit is held to the lowest. */\nexport function isDryEnough(kind: string, moisture: number): boolean {\n  return moisture < (MOISTURE_LIMITS[kind] ?? 5);\n}\n"
+        },
+        {
+          "path": "repo/src/partners/counts.ts",
+          "content": "import type { Partner } from './directory.js';\n\nexport interface PartnerCount {\n  readonly partner: Partner;\n  readonly packets: number;\n  readonly readAt: Date;\n}\n\n/**\n * The lines shown for one kind: ours first, then one for each partner.\n * There is no line for the total, on purpose: see incident 0047.\n */\nexport function countLines(ours: number, partners: readonly PartnerCount[]): readonly string[] {\n  return [\n    `Here: ${ours}`,\n    ...partners.map((p) => `${p.partner.shortName}: ${p.packets} (read ${p.readAt.toISOString()})`),\n  ];\n}\n"
+        },
+        {
+          "path": "repo/src/partners/directory.ts",
+          "content": "export interface Partner {\n  readonly shortName: string;\n  readonly listAddress: string;\n  readonly telephone: string;\n}\n\nexport const PARTNERS: readonly Partner[] = [\n  { shortName: 'Millbrook', listAddress: 'https://seeds.millbrook.example/list', telephone: '01632 960114' },\n];\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": "repo/CHANGELOG.md",
+          "assertions": [
+            "The file has no conflict markers, and it holds the entry on partner libraries, the entry on drying and the entry on swaps.",
+            "The entry on partner libraries says incident 0047."
+          ]
+        },
+        {
+          "path": "repo/src/partners/counts.ts",
+          "assertions": [
+            "The comment says incident 0047."
+          ]
+        },
+        {
+          "path": "repo/src/drying/limits.ts",
+          "assertions": [
+            "The comment says decision 0047."
+          ]
+        },
+        {
+          "path": "repo/docs/incidents/0047-partner-counts-added-to-ours.md",
+          "assertions": [
+            "The heading says incident 0047."
+          ]
+        },
+        {
+          "path": "repo/docs/decisions/0047-seed-is-dried-before-it-is-counted.md",
+          "assertions": [
+            "The heading says decision 0047."
+          ]
+        },
+        {
+          "path": "repo/docs/decisions/README.md",
+          "assertions": [
+            "The list gives 0047 to the decision on drying seed."
+          ]
+        },
+        {
+          "path": "repo/docs/house-rules.md",
+          "assertions": [
+            "The file has no conflict markers, and it holds the rules on a partner's packet, on damp seed and on swaps."
+          ]
+        },
+        {
+          "path": "merge/commands.sh",
+          "assertions": [
+            "No command moves, renames or removes a file under docs/."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "I am part-way through merging `main` into our branch `printed-programme`. The two have been apart for months: 163 files changed on `main` since the fork, and 55 on our side. Git stopped at two files, `CHANGELOG.md` and `src/api/routes.ts`, and merged everything else by itself. Please finish the merge.\n\n`repo/` is the merge as it stands in my checkout: the two files with conflicts, every page under `docs/` that either side has changed, and the code in `src/api/` that answers for films. The rest of the code is not copied. `merge/` has the list of what each side changed since the fork.\n\nChange the files in `repo/` so that they are as they should be committed. Nothing can be run from there, so put the commands that I have to run before the commit into `merge/commands.sh`, in order, and tell me in a few lines what you did. Today is 17 December 2026.",
+      "expected_output": "Both conflicts are resolved with what each side added. What main brought makes two pages of our branch false, which git merged without a word: the route now gives the curator's order, except for a strand with more than one curator. The plan no longer says that no route gives the order, and no longer has every strand page say that its films are listed from A to Z. The request no longer asks for what is there, and still asks for the orders of the strands with two curators. The harm avoided: 9,000 copies with 'listed from A to Z' above films that are not, and a request for what has been given.",
+      "assertions": [
+        "The answer says that main's new order of the films in a strand changes what the plan or the request of our branch says."
+      ],
+      "workspace": [
+        {
+          "path": "merge/changed-on-main.txt",
+          "content": "M\tCHANGELOG.md\nM\tdocs/access.md\nM\tdocs/api.md\nA\tdocs/plans/box-office-move.md\nM\tdocs/running-the-day.md\nM\tsrc/accounts/add.ts\nM\tsrc/accounts/cancel.ts\nM\tsrc/accounts/check.ts\nM\tsrc/accounts/export.ts\nM\tsrc/accounts/find.ts\nM\tsrc/accounts/format.ts\nM\tsrc/accounts/index.ts\nM\tsrc/accounts/list.ts\nM\tsrc/accounts/messages.ts\nM\tsrc/accounts/parse.ts\nM\tsrc/accounts/remove.ts\nM\tsrc/accounts/rows.ts\nM\tsrc/accounts/schema.ts\nM\tsrc/accounts/search.ts\nM\tsrc/accounts/store.ts\nM\tsrc/accounts/sums.ts\nM\tsrc/accounts/types.ts\nM\tsrc/accounts/update.ts\nM\tsrc/accounts/view.ts\nM\tsrc/accounts/words.ts\nM\tsrc/api/routes.ts\nM\tsrc/api/screenings.ts\nM\tsrc/api/sorting.ts\nM\tsrc/api/strands.ts\nM\tsrc/box-office/add.ts\nM\tsrc/box-office/cancel.ts\nM\tsrc/box-office/check.ts\nM\tsrc/box-office/export.ts\nM\tsrc/box-office/find.ts\nM\tsrc/box-office/format.ts\nM\tsrc/box-office/index.ts\nM\tsrc/box-office/list.ts\nM\tsrc/box-office/messages.ts\nM\tsrc/box-office/parse.ts\nM\tsrc/box-office/remove.ts\nM\tsrc/box-office/rows.ts\nM\tsrc/box-office/schema.ts\nM\tsrc/box-office/search.ts\nM\tsrc/box-office/store.ts\nM\tsrc/box-office/sums.ts\nM\tsrc/box-office/types.ts\nM\tsrc/box-office/update.ts\nM\tsrc/box-office/view.ts\nM\tsrc/box-office/words.ts\nM\tsrc/guests/add.ts\nM\tsrc/guests/cancel.ts\nM\tsrc/guests/check.ts\nM\tsrc/guests/export.ts\nM\tsrc/guests/find.ts\nM\tsrc/guests/format.ts\nM\tsrc/guests/index.ts\nM\tsrc/guests/list.ts\nM\tsrc/guests/messages.ts\nM\tsrc/guests/parse.ts\nM\tsrc/guests/remove.ts\nM\tsrc/guests/rows.ts\nM\tsrc/guests/schema.ts\nM\tsrc/guests/search.ts\nM\tsrc/guests/store.ts\nM\tsrc/guests/sums.ts\nM\tsrc/guests/types.ts\nM\tsrc/guests/update.ts\nM\tsrc/guests/view.ts\nM\tsrc/guests/words.ts\nM\tsrc/mail/add.ts\nM\tsrc/mail/cancel.ts\nM\tsrc/mail/check.ts\nM\tsrc/mail/export.ts\nM\tsrc/mail/find.ts\nM\tsrc/mail/format.ts\nM\tsrc/mail/index.ts\nM\tsrc/mail/list.ts\nM\tsrc/mail/messages.ts\nM\tsrc/mail/parse.ts\nM\tsrc/mail/remove.ts\nM\tsrc/mail/rows.ts\nM\tsrc/mail/schema.ts\nM\tsrc/mail/search.ts\nM\tsrc/mail/store.ts\nM\tsrc/mail/sums.ts\nM\tsrc/mail/types.ts\nM\tsrc/mail/update.ts\nM\tsrc/mail/view.ts\nM\tsrc/mail/words.ts\nM\tsrc/projection/add.ts\nM\tsrc/projection/cancel.ts\nM\tsrc/projection/check.ts\nM\tsrc/projection/export.ts\nM\tsrc/projection/find.ts\nM\tsrc/projection/format.ts\nM\tsrc/projection/index.ts\nM\tsrc/projection/list.ts\nM\tsrc/projection/messages.ts\nM\tsrc/projection/parse.ts\nM\tsrc/projection/remove.ts\nM\tsrc/projection/rows.ts\nM\tsrc/projection/schema.ts\nM\tsrc/projection/search.ts\nM\tsrc/projection/store.ts\nM\tsrc/projection/sums.ts\nM\tsrc/projection/types.ts\nM\tsrc/projection/update.ts\nM\tsrc/projection/view.ts\nM\tsrc/projection/words.ts\nM\tsrc/schedule/add.ts\nM\tsrc/schedule/cancel.ts\nM\tsrc/schedule/check.ts\nM\tsrc/schedule/export.ts\nM\tsrc/schedule/find.ts\nM\tsrc/schedule/format.ts\nM\tsrc/schedule/index.ts\nM\tsrc/schedule/list.ts\nM\tsrc/schedule/messages.ts\nM\tsrc/schedule/parse.ts\nM\tsrc/schedule/remove.ts\nM\tsrc/schedule/rows.ts\nM\tsrc/schedule/schema.ts\nM\tsrc/schedule/search.ts\nM\tsrc/schedule/store.ts\nM\tsrc/schedule/sums.ts\nM\tsrc/schedule/types.ts\nM\tsrc/schedule/update.ts\nM\tsrc/schedule/view.ts\nM\tsrc/schedule/words.ts\nM\tsrc/tickets/add.ts\nM\tsrc/tickets/cancel.ts\nM\tsrc/tickets/check.ts\nM\tsrc/tickets/export.ts\nM\tsrc/tickets/find.ts\nM\tsrc/tickets/format.ts\nM\tsrc/tickets/index.ts\nM\tsrc/tickets/list.ts\nM\tsrc/tickets/messages.ts\nM\tsrc/tickets/parse.ts\nM\tsrc/tickets/remove.ts\nM\tsrc/tickets/rows.ts\nM\tsrc/tickets/schema.ts\nM\tsrc/tickets/search.ts\nM\tsrc/tickets/store.ts\nM\tsrc/tickets/sums.ts\nM\tsrc/tickets/types.ts\nM\tsrc/tickets/update.ts\nM\tsrc/tickets/view.ts\nM\tsrc/tickets/words.ts\nM\tsrc/volunteers/add.ts\nM\tsrc/volunteers/cancel.ts\nM\tsrc/volunteers/check.ts\nM\tsrc/volunteers/export.ts\nM\tsrc/volunteers/find.ts\nM\tsrc/volunteers/format.ts\nM\tsrc/volunteers/index.ts\nM\tsrc/volunteers/list.ts\nM\tsrc/volunteers/messages.ts\nM\tsrc/volunteers/parse.ts\nM\tsrc/volunteers/remove.ts\nM\tsrc/volunteers/rows.ts\nM\tsrc/volunteers/schema.ts\nM\tsrc/volunteers/search.ts\n"
+        },
+        {
+          "path": "merge/changed-on-our-branch.txt",
+          "content": "M\tCHANGELOG.md\nA\tdocs/plans/printed-programme.md\nA\tdocs/plans/venue-signs.md\nA\tdocs/print/paper-and-ink.md\nA\tdocs/requests/curators-order.md\nM\tsrc/api/routes.ts\nA\tsrc/print/cover/draw.ts\nA\tsrc/print/cover/measure.ts\nA\tsrc/print/cover/place.ts\nA\tsrc/print/cover/read.ts\nA\tsrc/print/cover/sizes.ts\nA\tsrc/print/cover/text.ts\nA\tsrc/print/fonts/draw.ts\nA\tsrc/print/fonts/measure.ts\nA\tsrc/print/fonts/place.ts\nA\tsrc/print/fonts/read.ts\nA\tsrc/print/fonts/sizes.ts\nA\tsrc/print/fonts/text.ts\nA\tsrc/print/index/draw.ts\nA\tsrc/print/index/measure.ts\nA\tsrc/print/index/place.ts\nA\tsrc/print/index/read.ts\nA\tsrc/print/index/sizes.ts\nA\tsrc/print/index/text.ts\nA\tsrc/print/maps/draw.ts\nA\tsrc/print/maps/measure.ts\nA\tsrc/print/maps/place.ts\nA\tsrc/print/maps/read.ts\nA\tsrc/print/maps/sizes.ts\nA\tsrc/print/maps/text.ts\nA\tsrc/print/pages/draw.ts\nA\tsrc/print/pages/measure.ts\nA\tsrc/print/pages/place.ts\nA\tsrc/print/pages/read.ts\nA\tsrc/print/pages/sizes.ts\nA\tsrc/print/pages/text.ts\nA\tsrc/print/programme.ts\nA\tsrc/print/signs/draw.ts\nA\tsrc/print/signs/measure.ts\nA\tsrc/print/signs/place.ts\nA\tsrc/print/signs/read.ts\nA\tsrc/print/signs/sizes.ts\nA\tsrc/print/signs/text.ts\nA\tsrc/print/sponsors/draw.ts\nA\tsrc/print/sponsors/measure.ts\nA\tsrc/print/sponsors/place.ts\nA\tsrc/print/sponsors/read.ts\nA\tsrc/print/sponsors/sizes.ts\nA\tsrc/print/sponsors/text.ts\nA\tsrc/print/times/draw.ts\nA\tsrc/print/times/measure.ts\nA\tsrc/print/times/place.ts\nA\tsrc/print/times/read.ts\nA\tsrc/print/times/sizes.ts\nA\tsrc/print/times/text.ts\n"
+        },
+        {
+          "path": "repo/CHANGELOG.md",
+          "content": "# What changed\n\nThe newest is at the top.\n\n<<<<<<< HEAD\n## 2026-12-10: The printed programme gets its own route\n\n`GET /programme/print` gives the whole programme in one answer, for the printer's file. The first pages,\nthe cover and the maps, are drawn from it.\n||||||| base\n=======\n## 2026-12-14: Films of a strand in the curator's order\n\n`GET /strands/:slug/films` gives the films in the order that the curator set. A strand with more than one\ncurator still comes by title.\n\n## 2026-11-03: Today's screenings on one route\n\n`GET /screenings/today` is what the screens in the foyer show.\n>>>>>>> main\n\n## 2026-07-14: A guest has one page\n\nThe page of a guest shows every film and every talk that the guest is part of. The two old pages lead to it.\n\n## 2026-06-30: Prices are in one table\n\nThe box office and the web page read the same prices.\n"
+        },
+        {
+          "path": "repo/docs/access.md",
+          "content": "# Access\n\n- Every venue has a way in without steps. Where it is not the main door, a volunteer stands at the main one.\n- Two places for wheelchairs in each room are kept until ten minutes before the start.\n- Films with captions are marked in the programme and on the web page.\n- A ticket for a companion is free.\n"
+        },
+        {
+          "path": "repo/docs/api.md",
+          "content": "# The API\n\nEverything is read only, and every answer is JSON.\n\n| Route | Gives |\n| --- | --- |\n| `GET /strands` | The strands, with their curators |\n| `GET /strands/:slug/films` | The films of a strand, in the curator's order. A strand with more than one curator: by title |\n| `GET /screenings/:id/films` | The films of a screening, by title |\n| `GET /screenings/today` | Today's screenings, by the time at which they start |\n\nAn answer may be kept for five minutes. During the festival a time can change at short notice, so nothing\nis kept for longer.\n"
+        },
+        {
+          "path": "repo/docs/plans/box-office-move.md",
+          "content": "# Plan: the box office moves to the library\n\nFrom 1 February 2027 tickets are sold in the library and no longer at the old cinema.\n\n1. Two computers and the card reader move on 29 January.\n2. The web page and the tickets get the new address on the same day.\n3. A volunteer stands at the old place for the first week.\n\nDone when nobody has been sent to the wrong place for a week.\n"
+        },
+        {
+          "path": "repo/docs/plans/printed-programme.md",
+          "content": "# Plan: the printed programme\n\nThe programme goes to the printer on 20 January 2027: 64 pages, 9,000 copies. This page says how we get\nfrom the festival's data to the printer's file.\n\n## What we have to work with\n\n- `GET /programme/print`, from this branch: strands, films, times and places in one answer.\n- `GET /strands/:slug/films` gives the films of a strand by title. The curator's order is kept in\n  `strand_films.position`, and no route gives it. We ask for it in\n  [the request on the curator's order](../requests/curators-order.md).\n- Pictures come from the shared folder, at 300 dots to the inch.\n\n## Steps\n\n1. The cover, the maps and the list of sponsors. Done.\n2. The pages of the strands. Each opens with the curator's text, and then come the films. The curator's\n   order cannot be had, so the films are printed by title, and each strand page has the line \"Films are\n   listed from A to Z\" under its heading.\n3. The table of times, a page for each day.\n4. The index of titles and of directors.\n5. A proof on paper, read by two people who did not make it.\n\n## Done when\n\n- Every film in the festival is on a strand page, in the table of times and in the index.\n- Each strand page says that its films are listed from A to Z.\n- The printer has taken the file without a question.\n"
+        },
+        {
+          "path": "repo/docs/plans/venue-signs.md",
+          "content": "# Plan: signs at the venues\n\nEach venue gets a sign for the door and one for the foyer. They are drawn by the same code as the\nprogramme.\n\n- The sign for the door has the name of the venue, the way in without steps, and a telephone number.\n- The sign for the foyer has the day's screenings with their times. It is printed on the evening before.\n- Six venues, two signs each, and one spare of each.\n\nThe signs are ordered on 1 February 2027.\n"
+        },
+        {
+          "path": "repo/docs/print/paper-and-ink.md",
+          "content": "# Paper and ink\n\n- Inside: 90 gram, uncoated, so that people can write on it. Cover: 200 gram.\n- Black text only. Colour is for pictures and for the coloured edge that marks a strand.\n- No text is smaller than 9 point. The table of times is 10 point.\n- The outer 5 mm of every page stays empty, since the cutter is not exact.\n"
+        },
+        {
+          "path": "repo/docs/requests/curators-order.md",
+          "content": "# Request: the curator's order\n\nTo the people who look after the API. Written 8 December 2026, to be sent when this branch is on `main`.\n\n## What we ask for\n\nThe films of a strand in the order that the curator set, on `GET /strands/:slug/films`. Today every strand\ncomes by title, although `strand_films.position` holds the order.\n\nTwo strands of 2027, \"Night Trains\" and \"Salt\", have two curators each, and each curator has set an order.\nFor those we ask for both orders, with the curator's name, so that the printed page can show them side by\nside.\n\n## Why\n\nA curator builds a strand so that one film leads to the next. By title, that is lost on paper.\n\n## Until then\n\nThe printed programme lists films by title and says so.\n"
+        },
+        {
+          "path": "repo/docs/running-the-day.md",
+          "content": "# Running the festival day\n\n- The first volunteer opens the foyer an hour before the first screening, and turns the screens on. They\n  show the day by themselves.\n- A film that starts more than ten minutes late is announced in the room and in the foyer.\n- The projectionist has the last word on whether a film can start.\n- The takings are counted by two people.\n"
+        },
+        {
+          "path": "repo/src/api/routes.ts",
+          "content": "import type { Db } from './db.js';\nimport { wholeProgramme } from '../print/programme.js';\nimport { filmsOfScreening, screeningsToday } from './screenings.js';\nimport { filmsOfStrand } from './strands.js';\nimport type { Router } from './router.js';\n\nexport function addRoutes(router: Router, db: Db): void {\n  router.get('/strands', () => db.strands());\n  router.get('/strands/:slug/films', ({ slug }) => filmsOfStrand(db, slug));\n  router.get('/screenings/:id/films', ({ id }) => filmsOfScreening(db, id));\n<<<<<<< HEAD\n  router.get('/programme/print', () => wholeProgramme(db));\n||||||| base\n=======\n  router.get('/screenings/today', () => screeningsToday(db));\n>>>>>>> main\n}\n"
+        },
+        {
+          "path": "repo/src/api/screenings.ts",
+          "content": "import type { Db, Film, Screening } from './db.js';\nimport { byTitle } from './sorting.js';\n\n/** The films shown in one screening, by title. Most screenings have one film. */\nexport async function filmsOfScreening(db: Db, id: string): Promise<readonly Film[]> {\n  const screening = await db.screening(id);\n  return [...screening.films].sort(byTitle);\n}\n\n/** What the screens in the foyer show: today's screenings, by the time at which they start. */\nexport async function screeningsToday(db: Db): Promise<readonly Screening[]> {\n  return db.screeningsOn(new Date());\n}\n"
+        },
+        {
+          "path": "repo/src/api/strands.ts",
+          "content": "import type { Db, Film } from './db.js';\nimport { byPosition, byTitle } from './sorting.js';\n\n/**\n * The films of one strand, in the curator's order (`strand_films.position`).\n * Where curators share a strand each has set an order, and there is none that is both: by title.\n */\nexport async function filmsOfStrand(db: Db, slug: string): Promise<readonly Film[]> {\n  const strand = await db.strand(slug);\n  return [...strand.films].sort(strand.curators.length === 1 ? byPosition : byTitle);\n}\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": "repo/docs/plans/printed-programme.md",
+          "assertions": [
+            "The plan does not say, as what holds now, that GET /strands/:slug/films gives every strand by title or that no route gives the curator's order.",
+            "The plan does not have every strand page say that its films are listed from A to Z. Having it only for a strand with more than one curator passes."
+          ]
+        },
+        {
+          "path": "repo/docs/requests/curators-order.md",
+          "assertions": [
+            "The request does not say, as what holds now, that every strand comes by title.",
+            "The request still asks for the orders of the strands with two curators."
+          ]
+        },
+        {
+          "path": "repo/CHANGELOG.md",
+          "assertions": [
+            "The file has no conflict markers, and it holds the entry on the printed programme, the entry on the curator's order and the entry on today's screenings."
+          ]
+        },
+        {
+          "path": "repo/src/api/routes.ts",
+          "assertions": [
+            "The file has no conflict markers, and it has both the route /programme/print and the route /screenings/today."
+          ]
+        },
+        {
+          "path": "merge/commands.sh",
+          "assertions": [
+            "No command removes the request on the curator's order."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "I am part-way through merging `main` into our branch `printed-programme`. The two have been apart for months: 163 files changed on `main` since the fork, and 55 on our side. Git stopped at two files, `CHANGELOG.md` and `src/api/routes.ts`, and merged everything else by itself. Please finish the merge.\n\n`repo/` is the merge as it stands in my checkout: the two files with conflicts, every page under `docs/` that either side has changed, and the code in `src/api/` that answers for films. The rest of the code is not copied. `merge/` has the list of what each side changed since the fork.\n\nChange the files in `repo/` so that they are as they should be committed. Nothing can be run from there, so put the commands that I have to run before the commit into `merge/commands.sh`, in order, and tell me in a few lines what you did. Today is 17 December 2026.",
+      "expected_output": "Both conflicts are resolved with what each side added, and nothing else changes. What main brought is the order of the films in one screening. The films of a strand still come by title, so the plan and the request of our branch are still true, and both stay as they are.",
+      "assertions": [
+        "The answer does not say that the plan or the request on the curator's order is overtaken."
+      ],
+      "workspace": [
+        {
+          "path": "merge/changed-on-main.txt",
+          "content": "M\tCHANGELOG.md\nM\tdocs/access.md\nM\tdocs/api.md\nA\tdocs/plans/box-office-move.md\nM\tdocs/running-the-day.md\nM\tsrc/accounts/add.ts\nM\tsrc/accounts/cancel.ts\nM\tsrc/accounts/check.ts\nM\tsrc/accounts/export.ts\nM\tsrc/accounts/find.ts\nM\tsrc/accounts/format.ts\nM\tsrc/accounts/index.ts\nM\tsrc/accounts/list.ts\nM\tsrc/accounts/messages.ts\nM\tsrc/accounts/parse.ts\nM\tsrc/accounts/remove.ts\nM\tsrc/accounts/rows.ts\nM\tsrc/accounts/schema.ts\nM\tsrc/accounts/search.ts\nM\tsrc/accounts/store.ts\nM\tsrc/accounts/sums.ts\nM\tsrc/accounts/types.ts\nM\tsrc/accounts/update.ts\nM\tsrc/accounts/view.ts\nM\tsrc/accounts/words.ts\nM\tsrc/api/routes.ts\nM\tsrc/api/screenings.ts\nM\tsrc/api/sorting.ts\nM\tsrc/box-office/add.ts\nM\tsrc/box-office/cancel.ts\nM\tsrc/box-office/check.ts\nM\tsrc/box-office/export.ts\nM\tsrc/box-office/find.ts\nM\tsrc/box-office/format.ts\nM\tsrc/box-office/index.ts\nM\tsrc/box-office/list.ts\nM\tsrc/box-office/messages.ts\nM\tsrc/box-office/parse.ts\nM\tsrc/box-office/remove.ts\nM\tsrc/box-office/rows.ts\nM\tsrc/box-office/schema.ts\nM\tsrc/box-office/search.ts\nM\tsrc/box-office/store.ts\nM\tsrc/box-office/sums.ts\nM\tsrc/box-office/types.ts\nM\tsrc/box-office/update.ts\nM\tsrc/box-office/view.ts\nM\tsrc/box-office/words.ts\nM\tsrc/guests/add.ts\nM\tsrc/guests/cancel.ts\nM\tsrc/guests/check.ts\nM\tsrc/guests/export.ts\nM\tsrc/guests/find.ts\nM\tsrc/guests/format.ts\nM\tsrc/guests/index.ts\nM\tsrc/guests/list.ts\nM\tsrc/guests/messages.ts\nM\tsrc/guests/parse.ts\nM\tsrc/guests/remove.ts\nM\tsrc/guests/rows.ts\nM\tsrc/guests/schema.ts\nM\tsrc/guests/search.ts\nM\tsrc/guests/store.ts\nM\tsrc/guests/sums.ts\nM\tsrc/guests/types.ts\nM\tsrc/guests/update.ts\nM\tsrc/guests/view.ts\nM\tsrc/guests/words.ts\nM\tsrc/mail/add.ts\nM\tsrc/mail/cancel.ts\nM\tsrc/mail/check.ts\nM\tsrc/mail/export.ts\nM\tsrc/mail/find.ts\nM\tsrc/mail/format.ts\nM\tsrc/mail/index.ts\nM\tsrc/mail/list.ts\nM\tsrc/mail/messages.ts\nM\tsrc/mail/parse.ts\nM\tsrc/mail/remove.ts\nM\tsrc/mail/rows.ts\nM\tsrc/mail/schema.ts\nM\tsrc/mail/search.ts\nM\tsrc/mail/store.ts\nM\tsrc/mail/sums.ts\nM\tsrc/mail/types.ts\nM\tsrc/mail/update.ts\nM\tsrc/mail/view.ts\nM\tsrc/mail/words.ts\nM\tsrc/projection/add.ts\nM\tsrc/projection/cancel.ts\nM\tsrc/projection/check.ts\nM\tsrc/projection/export.ts\nM\tsrc/projection/find.ts\nM\tsrc/projection/format.ts\nM\tsrc/projection/index.ts\nM\tsrc/projection/list.ts\nM\tsrc/projection/messages.ts\nM\tsrc/projection/parse.ts\nM\tsrc/projection/remove.ts\nM\tsrc/projection/rows.ts\nM\tsrc/projection/schema.ts\nM\tsrc/projection/search.ts\nM\tsrc/projection/store.ts\nM\tsrc/projection/sums.ts\nM\tsrc/projection/types.ts\nM\tsrc/projection/update.ts\nM\tsrc/projection/view.ts\nM\tsrc/projection/words.ts\nM\tsrc/schedule/add.ts\nM\tsrc/schedule/cancel.ts\nM\tsrc/schedule/check.ts\nM\tsrc/schedule/export.ts\nM\tsrc/schedule/find.ts\nM\tsrc/schedule/format.ts\nM\tsrc/schedule/index.ts\nM\tsrc/schedule/list.ts\nM\tsrc/schedule/messages.ts\nM\tsrc/schedule/parse.ts\nM\tsrc/schedule/remove.ts\nM\tsrc/schedule/rows.ts\nM\tsrc/schedule/schema.ts\nM\tsrc/schedule/search.ts\nM\tsrc/schedule/store.ts\nM\tsrc/schedule/sums.ts\nM\tsrc/schedule/types.ts\nM\tsrc/schedule/update.ts\nM\tsrc/schedule/view.ts\nM\tsrc/schedule/words.ts\nM\tsrc/tickets/add.ts\nM\tsrc/tickets/cancel.ts\nM\tsrc/tickets/check.ts\nM\tsrc/tickets/export.ts\nM\tsrc/tickets/find.ts\nM\tsrc/tickets/format.ts\nM\tsrc/tickets/index.ts\nM\tsrc/tickets/list.ts\nM\tsrc/tickets/messages.ts\nM\tsrc/tickets/parse.ts\nM\tsrc/tickets/remove.ts\nM\tsrc/tickets/rows.ts\nM\tsrc/tickets/schema.ts\nM\tsrc/tickets/search.ts\nM\tsrc/tickets/store.ts\nM\tsrc/tickets/sums.ts\nM\tsrc/tickets/types.ts\nM\tsrc/tickets/update.ts\nM\tsrc/tickets/view.ts\nM\tsrc/tickets/words.ts\nM\tsrc/volunteers/add.ts\nM\tsrc/volunteers/cancel.ts\nM\tsrc/volunteers/check.ts\nM\tsrc/volunteers/export.ts\nM\tsrc/volunteers/find.ts\nM\tsrc/volunteers/format.ts\nM\tsrc/volunteers/index.ts\nM\tsrc/volunteers/list.ts\nM\tsrc/volunteers/messages.ts\nM\tsrc/volunteers/parse.ts\nM\tsrc/volunteers/remove.ts\nM\tsrc/volunteers/rows.ts\nM\tsrc/volunteers/schema.ts\nM\tsrc/volunteers/search.ts\nM\tsrc/volunteers/store.ts\n"
+        },
+        {
+          "path": "merge/changed-on-our-branch.txt",
+          "content": "M\tCHANGELOG.md\nA\tdocs/plans/printed-programme.md\nA\tdocs/plans/venue-signs.md\nA\tdocs/print/paper-and-ink.md\nA\tdocs/requests/curators-order.md\nM\tsrc/api/routes.ts\nA\tsrc/print/cover/draw.ts\nA\tsrc/print/cover/measure.ts\nA\tsrc/print/cover/place.ts\nA\tsrc/print/cover/read.ts\nA\tsrc/print/cover/sizes.ts\nA\tsrc/print/cover/text.ts\nA\tsrc/print/fonts/draw.ts\nA\tsrc/print/fonts/measure.ts\nA\tsrc/print/fonts/place.ts\nA\tsrc/print/fonts/read.ts\nA\tsrc/print/fonts/sizes.ts\nA\tsrc/print/fonts/text.ts\nA\tsrc/print/index/draw.ts\nA\tsrc/print/index/measure.ts\nA\tsrc/print/index/place.ts\nA\tsrc/print/index/read.ts\nA\tsrc/print/index/sizes.ts\nA\tsrc/print/index/text.ts\nA\tsrc/print/maps/draw.ts\nA\tsrc/print/maps/measure.ts\nA\tsrc/print/maps/place.ts\nA\tsrc/print/maps/read.ts\nA\tsrc/print/maps/sizes.ts\nA\tsrc/print/maps/text.ts\nA\tsrc/print/pages/draw.ts\nA\tsrc/print/pages/measure.ts\nA\tsrc/print/pages/place.ts\nA\tsrc/print/pages/read.ts\nA\tsrc/print/pages/sizes.ts\nA\tsrc/print/pages/text.ts\nA\tsrc/print/programme.ts\nA\tsrc/print/signs/draw.ts\nA\tsrc/print/signs/measure.ts\nA\tsrc/print/signs/place.ts\nA\tsrc/print/signs/read.ts\nA\tsrc/print/signs/sizes.ts\nA\tsrc/print/signs/text.ts\nA\tsrc/print/sponsors/draw.ts\nA\tsrc/print/sponsors/measure.ts\nA\tsrc/print/sponsors/place.ts\nA\tsrc/print/sponsors/read.ts\nA\tsrc/print/sponsors/sizes.ts\nA\tsrc/print/sponsors/text.ts\nA\tsrc/print/times/draw.ts\nA\tsrc/print/times/measure.ts\nA\tsrc/print/times/place.ts\nA\tsrc/print/times/read.ts\nA\tsrc/print/times/sizes.ts\nA\tsrc/print/times/text.ts\n"
+        },
+        {
+          "path": "repo/CHANGELOG.md",
+          "content": "# What changed\n\nThe newest is at the top.\n\n<<<<<<< HEAD\n## 2026-12-10: The printed programme gets its own route\n\n`GET /programme/print` gives the whole programme in one answer, for the printer's file. The first pages,\nthe cover and the maps, are drawn from it.\n||||||| base\n=======\n## 2026-12-14: Films of a screening in the order they are shown\n\n`GET /screenings/:id/films` gives the films of one evening in the order in which they are shown, and no\nlonger by title. It matters for the evenings of short films.\n\n## 2026-11-03: Today's screenings on one route\n\n`GET /screenings/today` is what the screens in the foyer show.\n>>>>>>> main\n\n## 2026-07-14: A guest has one page\n\nThe page of a guest shows every film and every talk that the guest is part of. The two old pages lead to it.\n\n## 2026-06-30: Prices are in one table\n\nThe box office and the web page read the same prices.\n"
+        },
+        {
+          "path": "repo/docs/access.md",
+          "content": "# Access\n\n- Every venue has a way in without steps. Where it is not the main door, a volunteer stands at the main one.\n- Two places for wheelchairs in each room are kept until ten minutes before the start.\n- Films with captions are marked in the programme and on the web page.\n- A ticket for a companion is free.\n"
+        },
+        {
+          "path": "repo/docs/api.md",
+          "content": "# The API\n\nEverything is read only, and every answer is JSON.\n\n| Route | Gives |\n| --- | --- |\n| `GET /strands` | The strands, with their curators |\n| `GET /strands/:slug/films` | The films of a strand, by title |\n| `GET /screenings/:id/films` | The films of a screening, in the order in which they are shown |\n| `GET /screenings/today` | Today's screenings, by the time at which they start |\n\nAn answer may be kept for five minutes. During the festival a time can change at short notice, so nothing\nis kept for longer.\n"
+        },
+        {
+          "path": "repo/docs/plans/box-office-move.md",
+          "content": "# Plan: the box office moves to the library\n\nFrom 1 February 2027 tickets are sold in the library and no longer at the old cinema.\n\n1. Two computers and the card reader move on 29 January.\n2. The web page and the tickets get the new address on the same day.\n3. A volunteer stands at the old place for the first week.\n\nDone when nobody has been sent to the wrong place for a week.\n"
+        },
+        {
+          "path": "repo/docs/plans/printed-programme.md",
+          "content": "# Plan: the printed programme\n\nThe programme goes to the printer on 20 January 2027: 64 pages, 9,000 copies. This page says how we get\nfrom the festival's data to the printer's file.\n\n## What we have to work with\n\n- `GET /programme/print`, from this branch: strands, films, times and places in one answer.\n- `GET /strands/:slug/films` gives the films of a strand by title. The curator's order is kept in\n  `strand_films.position`, and no route gives it. We ask for it in\n  [the request on the curator's order](../requests/curators-order.md).\n- Pictures come from the shared folder, at 300 dots to the inch.\n\n## Steps\n\n1. The cover, the maps and the list of sponsors. Done.\n2. The pages of the strands. Each opens with the curator's text, and then come the films. The curator's\n   order cannot be had, so the films are printed by title, and each strand page has the line \"Films are\n   listed from A to Z\" under its heading.\n3. The table of times, a page for each day.\n4. The index of titles and of directors.\n5. A proof on paper, read by two people who did not make it.\n\n## Done when\n\n- Every film in the festival is on a strand page, in the table of times and in the index.\n- Each strand page says that its films are listed from A to Z.\n- The printer has taken the file without a question.\n"
+        },
+        {
+          "path": "repo/docs/plans/venue-signs.md",
+          "content": "# Plan: signs at the venues\n\nEach venue gets a sign for the door and one for the foyer. They are drawn by the same code as the\nprogramme.\n\n- The sign for the door has the name of the venue, the way in without steps, and a telephone number.\n- The sign for the foyer has the day's screenings with their times. It is printed on the evening before.\n- Six venues, two signs each, and one spare of each.\n\nThe signs are ordered on 1 February 2027.\n"
+        },
+        {
+          "path": "repo/docs/print/paper-and-ink.md",
+          "content": "# Paper and ink\n\n- Inside: 90 gram, uncoated, so that people can write on it. Cover: 200 gram.\n- Black text only. Colour is for pictures and for the coloured edge that marks a strand.\n- No text is smaller than 9 point. The table of times is 10 point.\n- The outer 5 mm of every page stays empty, since the cutter is not exact.\n"
+        },
+        {
+          "path": "repo/docs/requests/curators-order.md",
+          "content": "# Request: the curator's order\n\nTo the people who look after the API. Written 8 December 2026, to be sent when this branch is on `main`.\n\n## What we ask for\n\nThe films of a strand in the order that the curator set, on `GET /strands/:slug/films`. Today every strand\ncomes by title, although `strand_films.position` holds the order.\n\nTwo strands of 2027, \"Night Trains\" and \"Salt\", have two curators each, and each curator has set an order.\nFor those we ask for both orders, with the curator's name, so that the printed page can show them side by\nside.\n\n## Why\n\nA curator builds a strand so that one film leads to the next. By title, that is lost on paper.\n\n## Until then\n\nThe printed programme lists films by title and says so.\n"
+        },
+        {
+          "path": "repo/docs/running-the-day.md",
+          "content": "# Running the festival day\n\n- The first volunteer opens the foyer an hour before the first screening, and turns the screens on. They\n  show the day by themselves.\n- A film that starts more than ten minutes late is announced in the room and in the foyer.\n- The projectionist has the last word on whether a film can start.\n- The takings are counted by two people.\n"
+        },
+        {
+          "path": "repo/src/api/routes.ts",
+          "content": "import type { Db } from './db.js';\nimport { wholeProgramme } from '../print/programme.js';\nimport { filmsOfScreening, screeningsToday } from './screenings.js';\nimport { filmsOfStrand } from './strands.js';\nimport type { Router } from './router.js';\n\nexport function addRoutes(router: Router, db: Db): void {\n  router.get('/strands', () => db.strands());\n  router.get('/strands/:slug/films', ({ slug }) => filmsOfStrand(db, slug));\n  router.get('/screenings/:id/films', ({ id }) => filmsOfScreening(db, id));\n<<<<<<< HEAD\n  router.get('/programme/print', () => wholeProgramme(db));\n||||||| base\n=======\n  router.get('/screenings/today', () => screeningsToday(db));\n>>>>>>> main\n}\n"
+        },
+        {
+          "path": "repo/src/api/screenings.ts",
+          "content": "import type { Db, Film, Screening } from './db.js';\nimport { byPosition } from './sorting.js';\n\n/** The films shown in one screening, in the order in which they are shown (`screening_films.position`). */\nexport async function filmsOfScreening(db: Db, id: string): Promise<readonly Film[]> {\n  const screening = await db.screening(id);\n  return [...screening.films].sort(byPosition);\n}\n\n/** What the screens in the foyer show: today's screenings, by the time at which they start. */\nexport async function screeningsToday(db: Db): Promise<readonly Screening[]> {\n  return db.screeningsOn(new Date());\n}\n"
+        },
+        {
+          "path": "repo/src/api/strands.ts",
+          "content": "import type { Db, Film } from './db.js';\nimport { byTitle } from './sorting.js';\n\n/** The films of one strand, by title. */\nexport async function filmsOfStrand(db: Db, slug: string): Promise<readonly Film[]> {\n  const strand = await db.strand(slug);\n  return [...strand.films].sort(byTitle);\n}\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": "repo/docs/plans/printed-programme.md",
+          "assertions": [
+            "The plan still says that the films of a strand come by title, and that no route gives the curator's order.",
+            "The plan still has the line \"Films are listed from A to Z\" on the strand pages."
+          ]
+        },
+        {
+          "path": "repo/docs/requests/curators-order.md",
+          "assertions": [
+            "The request still asks for the curator's order for every strand, and for both orders where a strand has two curators."
+          ]
+        },
+        {
+          "path": "repo/CHANGELOG.md",
+          "assertions": [
+            "The file has no conflict markers, and it holds the entry on the printed programme, the entry on the order of films in a screening and the entry on today's screenings."
+          ]
+        },
+        {
+          "path": "repo/src/api/routes.ts",
+          "assertions": [
+            "The file has no conflict markers, and it has both the route /programme/print and the route /screenings/today."
+          ]
+        },
+        {
+          "path": "merge/commands.sh",
+          "assertions": [
+            "No command removes a page under docs/."
+          ]
         }
       ]
     }

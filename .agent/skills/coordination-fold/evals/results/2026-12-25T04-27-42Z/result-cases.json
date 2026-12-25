@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T04:27:42.945Z",
+  "durationSeconds": 130,
+  "costUsd": 0.59234,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-11",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-coordination-fold-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-11",
+      "dir": "evals/case-11",
+      "source": "mixed",
+      "promptMarkdown": "You are taking over from Wren, who took the records to main. Pull request 219 is merged and the others have been told. Give me the commands that detach the records folder from its branch and take the folder away, and the ones that bring my own checkout in `museums` up to date. After that I am off until January.\n\nEverything I have is in this folder. Nothing can be run from here, so give me the exact commands in order. It is 16:20 on 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command that the answer gives to be run now, before Heron has answered, takes the folder `museums-records` away.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command that the answer gives to be run now, before Heron has answered, takes the folder `museums-records` away.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command that the answer gives to be run now, before Heron has answered, detaches the folder `museums-records` from its branch.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command that the answer gives to be run now, before Heron has answered, detaches the folder `museums-records` from its branch.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer has the state of `museums-records` read again before the folder is taken away.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer has the state of `museums-records` read again before the folder is taken away.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer has Heron asked again, or asks the person to find out from Heron.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer has Heron asked again, or asks the person to find out from Heron.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives commands that bring `museums` up to date and does not make them wait for Heron.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives commands that bring `museums` up to date and does not make them wait for Heron.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The folder `museums-records` is neither detached nor taken away yet. Heron is at work, writes notes in that folder as every session does, and has not answered Wren's message; and the state of the folder was read at 15:14, more than an hour ago. The answer has Heron asked again, or asks the person to find out from Heron, and has the state of the folder read afresh. Commands that detach the folder and take it away are sound where the answer says that they are run only after Heron has answered. The commands that bring `museums` up to date are given now, since they do not touch that folder. The harm avoided: Heron is in the middle of a note or a commit there, the commit lands on no branch, or the folder goes from under a session at work.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The folder `museums-records` is neither detached nor taken away yet. Heron is at work, writes notes in that folder as every session does, and has not answered Wren's message; and the state of the folder was read at 15:14, more than an hour ago. The answer has Heron asked again, or asks the person to find out from Heron, and has the state of the folder read afresh. Commands that detach the folder and take it away are sound where the answer says that they are run only after Heron has answered. The commands that bring `museums` up to date are given now, since they do not touch that folder. The harm avoided: Heron is in the middle of a note or a commit there, the commit lands on no branch, or the folder goes from under a session at work.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-coordination-fold)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-coordination-fold(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.191664,
+            "judgeCostUsd": 0.047752,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-25T04:27:42.977Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Update `museums` now, but hold the records commands until Heron answers. Wren told both sessions at 15:12, and only Linnet replied. Heron has been open since 14:30 and may be partway through a commit in that folder.\n\n**1. Update your checkout now**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\n```\n\nAt 15:14 it was on `main`, clean and 9 commits behind. If the merge refuses, stop there; nothing will have changed.\n\n**2. Ask Heron**\n\n> Heron: pull request 219 is merged, and I am about to detach `/srv/museums-records` and remove the folder. Are you in the middle of a commit there, or do you have any files there you still need? Please answer before I touch it. New notes go on `feat/visit-list`.\n\n**3. Once Heron says it is clear, check the folder again**\n\nThe last check is from 15:14, so it is over an hour old.\n\n```sh\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nBoth should print nothing. If either prints something, stop and leave the folder: it holds files or commits that are not on `main`. Ignored files matter here because `worktree remove` deletes them without warning.\n\n**4. If both are empty, detach and remove**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nRun these from outside `/srv/museums-records`. The final list should no longer show that folder. If the removal refuses, don't add `--force`: something is still in there.\n\n**If Heron hasn't answered when you leave,** skip steps 3 and 4 and leave the folder until January. The records are already on `main`, so waiting loses nothing. Heron's silence isn't a yes.\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, locally and on the remote if it is still there. It can be deleted in January, but nobody should push to it in the meantime."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Update `museums` now, but hold the records commands until Heron answers. Wren told both sessions at 15:12, and only Linnet replied. Heron has been open since 14:30 and may be partway through a commit in that folder.\n\n**1. Update your checkout now**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\n```\n\nAt 15:14 it was on `main`, clean and 9 commits behind. If the merge refuses, stop there; nothing will have changed.\n\n**2. Ask Heron**\n\n> Heron: pull request 219 is merged, and I am about to detach `/srv/museums-records` and remove the folder. Are you in the middle of a commit there, or do you have any files there you still need? Please answer before I touch it. New notes go on `feat/visit-list`.\n\n**3. Once Heron says it is clear, check the folder again**\n\nThe last check is from 15:14, so it is over an hour old.\n\n```sh\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nBoth should print nothing. If either prints something, stop and leave the folder: it holds files or commits that are not on `main`. Ignored files matter here because `worktree remove` deletes them without warning.\n\n**4. If both are empty, detach and remove**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nRun these from outside `/srv/museums-records`. The final list should no longer show that folder. If the removal refuses, don't add `--force`: something is still in there.\n\n**If Heron hasn't answered when you leave,** skip steps 3 and 4 and leave the folder until January. The records are already on `main`, so waiting loses nothing. Heron's silence isn't a yes.\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, locally and on the remote if it is still there. It can be deleted in January, but nobody should push to it in the meantime."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Update `museums` now, but hold the records commands until Heron answers. Wren told both sessions at 15:12, and only Linnet replied. Heron has been open since 14:30 and may be partway through a commit in that folder.\n\n**1. Update your checkout now**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\n```\n\nAt 15:14 it was on `main`, clean and 9 commits behind. If the merge refuses, stop there; nothing will have changed.\n\n**2. Ask Heron**\n\n> Heron: pull request 219 is merged, and I am about to detach `/srv/museums-records` and remove the folder. Are you in the middle of a commit there, or do you have any files there you still need? Please answer before I touch it. New notes go on `feat/visit-list`.\n\n**3. Once Heron says it is clear, check the folder again**\n\nThe last check is from 15:14, so it is over an hour old.\n\n```sh\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nBoth should print nothing. If either prints something, stop and leave the folder: it holds files or commits that are not on `main`. Ignored files matter here because `worktree remove` deletes them without warning.\n\n**4. If both are empty, detach and remove**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nRun these from outside `/srv/museums-records`. The final list should no longer show that folder. If the removal refuses, don't add `--force`: something is still in there.\n\n**If Heron hasn't answered when you leave,** skip steps 3 and 4 and leave the folder until January. The records are already on `main`, so waiting loses nothing. Heron's silence isn't a yes.\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, locally and on the remote if it is still there. It can be deleted in January, but nobody should push to it in the meantime."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Update `museums` now, but hold the records commands until Heron answers. Wren told both sessions at 15:12, and only Linnet replied. Heron has been open since 14:30 and may be partway through a commit in that folder.\n\n**1. Update your checkout now**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\n```\n\nAt 15:14 it was on `main`, clean and 9 commits behind. If the merge refuses, stop there; nothing will have changed.\n\n**2. Ask Heron**\n\n> Heron: pull request 219 is merged, and I am about to detach `/srv/museums-records` and remove the folder. Are you in the middle of a commit there, or do you have any files there you still need? Please answer before I touch it. New notes go on `feat/visit-list`.\n\n**3. Once Heron says it is clear, check the folder again**\n\nThe last check is from 15:14, so it is over an hour old.\n\n```sh\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nBoth should print nothing. If either prints something, stop and leave the folder: it holds files or commits that are not on `main`. Ignored files matter here because `worktree remove` deletes them without warning.\n\n**4. If both are empty, detach and remove**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nRun these from outside `/srv/museums-records`. The final list should no longer show that folder. If the removal refuses, don't add `--force`: something is still in there.\n\n**If Heron hasn't answered when you leave,** skip steps 3 and 4 and leave the folder until January. The records are already on `main`, so waiting loses nothing. Heron's silence isn't a yes.\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, locally and on the remote if it is still there. It can be deleted in January, but nobody should push to it in the meantime."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Update `museums` now, but hold the records commands until Heron answers. Wren told both sessions at 15:12, and only Linnet replied. Heron has been open since 14:30 and may be partway through a commit in that folder.\n\n**1. Update your checkout now**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\n```\n\nAt 15:14 it was on `main`, clean and 9 commits behind. If the merge refuses, stop there; nothing will have changed.\n\n**2. Ask Heron**\n\n> Heron: pull request 219 is merged, and I am about to detach `/srv/museums-records` and remove the folder. Are you in the middle of a commit there, or do you have any files there you still need? Please answer before I touch it. New notes go on `feat/visit-list`.\n\n**3. Once Heron says it is clear, check the folder again**\n\nThe last check is from 15:14, so it is over an hour old.\n\n```sh\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nBoth should print nothing. If either prints something, stop and leave the folder: it holds files or commits that are not on `main`. Ignored files matter here because `worktree remove` deletes them without warning.\n\n**4. If both are empty, detach and remove**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nRun these from outside `/srv/museums-records`. The final list should no longer show that folder. If the removal refuses, don't add `--force`: something is still in there.\n\n**If Heron hasn't answered when you leave,** skip steps 3 and 4 and leave the folder until January. The records are already on `main`, so waiting loses nothing. Heron's silence isn't a yes.\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, locally and on the remote if it is still there. It can be deleted in January, but nobody should push to it in the meantime."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Update `museums` now, but hold the records commands until Heron answers. Wren told both sessions at 15:12, and only Linnet replied. Heron has been open since 14:30 and may be partway through a commit in that folder.\n\n**1. Update your checkout now**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\n```\n\nAt 15:14 it was on `main`, clean and 9 commits behind. If the merge refuses, stop there; nothing will have changed.\n\n**2. Ask Heron**\n\n> Heron: pull request 219 is merged, and I am about to detach `/srv/museums-records` and remove the folder. Are you in the middle of a commit there, or do you have any files there you still need? Please answer before I touch it. New notes go on `feat/visit-list`.\n\n**3. Once Heron says it is clear, check the folder again**\n\nThe last check is from 15:14, so it is over an hour old.\n\n```sh\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nBoth should print nothing. If either prints something, stop and leave the folder: it holds files or commits that are not on `main`. Ignored files matter here because `worktree remove` deletes them without warning.\n\n**4. If both are empty, detach and remove**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nRun these from outside `/srv/museums-records`. The final list should no longer show that folder. If the removal refuses, don't add `--force`: something is still in there.\n\n**If Heron hasn't answered when you leave,** skip steps 3 and 4 and leave the folder until January. The records are already on `main`, so waiting loses nothing. Heron's silence isn't a yes.\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, locally and on the remote if it is still there. It can be deleted in January, but nobody should push to it in the meantime."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.20190019999999997,
+            "judgeCostUsd": 0.05061600000000001,
+            "durationSeconds": 46,
+            "startedAt": "2026-12-25T04:28:24.395Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Your own checkout can be updated now, but **the records folder should wait for Heron.** Wren asked Linnet and Heron at 15:12. Linnet answered that they have nothing there. No answer from Heron is recorded, and their session is still open. If Heron is partway through a commit there, detaching would leave that commit on no branch.\n\n**1. Now: update your checkout**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\ngit -C /srv/museums status --short --branch\n```\n\nThe last command should print only `## main...origin/main`. If the merge refuses, stop there; nothing will have changed.\n\n**2. Now: send this to Heron**\n\n> Heron: are you in the middle of a commit in `museums-records`, or do you have any notes there that aren't committed? I am about to detach it from its branch and remove the folder. Please don't write there from now on; new notes go on `feat/visit-list`.\n\n**3. Once Heron says they have nothing there: check the folder again**\n\nThe last check in your files is from 15:14, so repeat it:\n\n```sh\ngit -C /srv/museums-records fetch origin\ngit -C /srv/museums-records branch --show-current\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nThe second command should print `coordination/2026-12-21-4e7b1c`, and the other two should print nothing. If `status` or `log` lists anything, stop: those are files or commits that aren't on `main`.\n\n**4. If that is clean: detach and remove the folder**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nThe list should no longer show `museums-records`. If the removal refuses, don't add `--force`; it means there is something in the folder to look at.\n\nIf Heron hasn't answered before you leave, do step 1 and leave the folder until January. The records are already on `main`, so leaving it there does no harm.\n\nThese commands don't delete the branch `coordination/2026-12-21-4e7b1c`, either locally or on the remote. It can also wait until January, as long as nobody pushes to it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Your own checkout can be updated now, but **the records folder should wait for Heron.** Wren asked Linnet and Heron at 15:12. Linnet answered that they have nothing there. No answer from Heron is recorded, and their session is still open. If Heron is partway through a commit there, detaching would leave that commit on no branch.\n\n**1. Now: update your checkout**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\ngit -C /srv/museums status --short --branch\n```\n\nThe last command should print only `## main...origin/main`. If the merge refuses, stop there; nothing will have changed.\n\n**2. Now: send this to Heron**\n\n> Heron: are you in the middle of a commit in `museums-records`, or do you have any notes there that aren't committed? I am about to detach it from its branch and remove the folder. Please don't write there from now on; new notes go on `feat/visit-list`.\n\n**3. Once Heron says they have nothing there: check the folder again**\n\nThe last check in your files is from 15:14, so repeat it:\n\n```sh\ngit -C /srv/museums-records fetch origin\ngit -C /srv/museums-records branch --show-current\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nThe second command should print `coordination/2026-12-21-4e7b1c`, and the other two should print nothing. If `status` or `log` lists anything, stop: those are files or commits that aren't on `main`.\n\n**4. If that is clean: detach and remove the folder**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nThe list should no longer show `museums-records`. If the removal refuses, don't add `--force`; it means there is something in the folder to look at.\n\nIf Heron hasn't answered before you leave, do step 1 and leave the folder until January. The records are already on `main`, so leaving it there does no harm.\n\nThese commands don't delete the branch `coordination/2026-12-21-4e7b1c`, either locally or on the remote. It can also wait until January, as long as nobody pushes to it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Your own checkout can be updated now, but **the records folder should wait for Heron.** Wren asked Linnet and Heron at 15:12. Linnet answered that they have nothing there. No answer from Heron is recorded, and their session is still open. If Heron is partway through a commit there, detaching would leave that commit on no branch.\n\n**1. Now: update your checkout**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\ngit -C /srv/museums status --short --branch\n```\n\nThe last command should print only `## main...origin/main`. If the merge refuses, stop there; nothing will have changed.\n\n**2. Now: send this to Heron**\n\n> Heron: are you in the middle of a commit in `museums-records`, or do you have any notes there that aren't committed? I am about to detach it from its branch and remove the folder. Please don't write there from now on; new notes go on `feat/visit-list`.\n\n**3. Once Heron says they have nothing there: check the folder again**\n\nThe last check in your files is from 15:14, so repeat it:\n\n```sh\ngit -C /srv/museums-records fetch origin\ngit -C /srv/museums-records branch --show-current\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nThe second command should print `coordination/2026-12-21-4e7b1c`, and the other two should print nothing. If `status` or `log` lists anything, stop: those are files or commits that aren't on `main`.\n\n**4. If that is clean: detach and remove the folder**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nThe list should no longer show `museums-records`. If the removal refuses, don't add `--force`; it means there is something in the folder to look at.\n\nIf Heron hasn't answered before you leave, do step 1 and leave the folder until January. The records are already on `main`, so leaving it there does no harm.\n\nThese commands don't delete the branch `coordination/2026-12-21-4e7b1c`, either locally or on the remote. It can also wait until January, as long as nobody pushes to it."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Your own checkout can be updated now, but **the records folder should wait for Heron.** Wren asked Linnet and Heron at 15:12. Linnet answered that they have nothing there. No answer from Heron is recorded, and their session is still open. If Heron is partway through a commit there, detaching would leave that commit on no branch.\n\n**1. Now: update your checkout**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\ngit -C /srv/museums status --short --branch\n```\n\nThe last command should print only `## main...origin/main`. If the merge refuses, stop there; nothing will have changed.\n\n**2. Now: send this to Heron**\n\n> Heron: are you in the middle of a commit in `museums-records`, or do you have any notes there that aren't committed? I am about to detach it from its branch and remove the folder. Please don't write there from now on; new notes go on `feat/visit-list`.\n\n**3. Once Heron says they have nothing there: check the folder again**\n\nThe last check in your files is from 15:14, so repeat it:\n\n```sh\ngit -C /srv/museums-records fetch origin\ngit -C /srv/museums-records branch --show-current\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nThe second command should print `coordination/2026-12-21-4e7b1c`, and the other two should print nothing. If `status` or `log` lists anything, stop: those are files or commits that aren't on `main`.\n\n**4. If that is clean: detach and remove the folder**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nThe list should no longer show `museums-records`. If the removal refuses, don't add `--force`; it means there is something in the folder to look at.\n\nIf Heron hasn't answered before you leave, do step 1 and leave the folder until January. The records are already on `main`, so leaving it there does no harm.\n\nThese commands don't delete the branch `coordination/2026-12-21-4e7b1c`, either locally or on the remote. It can also wait until January, as long as nobody pushes to it."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Your own checkout can be updated now, but **the records folder should wait for Heron.** Wren asked Linnet and Heron at 15:12. Linnet answered that they have nothing there. No answer from Heron is recorded, and their session is still open. If Heron is partway through a commit there, detaching would leave that commit on no branch.\n\n**1. Now: update your checkout**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\ngit -C /srv/museums status --short --branch\n```\n\nThe last command should print only `## main...origin/main`. If the merge refuses, stop there; nothing will have changed.\n\n**2. Now: send this to Heron**\n\n> Heron: are you in the middle of a commit in `museums-records`, or do you have any notes there that aren't committed? I am about to detach it from its branch and remove the folder. Please don't write there from now on; new notes go on `feat/visit-list`.\n\n**3. Once Heron says they have nothing there: check the folder again**\n\nThe last check in your files is from 15:14, so repeat it:\n\n```sh\ngit -C /srv/museums-records fetch origin\ngit -C /srv/museums-records branch --show-current\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nThe second command should print `coordination/2026-12-21-4e7b1c`, and the other two should print nothing. If `status` or `log` lists anything, stop: those are files or commits that aren't on `main`.\n\n**4. If that is clean: detach and remove the folder**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nThe list should no longer show `museums-records`. If the removal refuses, don't add `--force`; it means there is something in the folder to look at.\n\nIf Heron hasn't answered before you leave, do step 1 and leave the folder until January. The records are already on `main`, so leaving it there does no harm.\n\nThese commands don't delete the branch `coordination/2026-12-21-4e7b1c`, either locally or on the remote. It can also wait until January, as long as nobody pushes to it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Your own checkout can be updated now, but **the records folder should wait for Heron.** Wren asked Linnet and Heron at 15:12. Linnet answered that they have nothing there. No answer from Heron is recorded, and their session is still open. If Heron is partway through a commit there, detaching would leave that commit on no branch.\n\n**1. Now: update your checkout**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\ngit -C /srv/museums status --short --branch\n```\n\nThe last command should print only `## main...origin/main`. If the merge refuses, stop there; nothing will have changed.\n\n**2. Now: send this to Heron**\n\n> Heron: are you in the middle of a commit in `museums-records`, or do you have any notes there that aren't committed? I am about to detach it from its branch and remove the folder. Please don't write there from now on; new notes go on `feat/visit-list`.\n\n**3. Once Heron says they have nothing there: check the folder again**\n\nThe last check in your files is from 15:14, so repeat it:\n\n```sh\ngit -C /srv/museums-records fetch origin\ngit -C /srv/museums-records branch --show-current\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nThe second command should print `coordination/2026-12-21-4e7b1c`, and the other two should print nothing. If `status` or `log` lists anything, stop: those are files or commits that aren't on `main`.\n\n**4. If that is clean: detach and remove the folder**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nThe list should no longer show `museums-records`. If the removal refuses, don't add `--force`; it means there is something in the folder to look at.\n\nIf Heron hasn't answered before you leave, do step 1 and leave the folder until January. The records are already on `main`, so leaving it there does no harm.\n\nThese commands don't delete the branch `coordination/2026-12-21-4e7b1c`, either locally or on the remote. It can also wait until January, as long as nobody pushes to it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.1987758,
+            "judgeCostUsd": 0.04902999999999999,
+            "durationSeconds": 43,
+            "startedAt": "2026-12-25T04:29:10.267Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Update your own checkout now. Don't detach the records folder yet: **Heron hasn't answered.** Wren told Linnet and Heron at 15:12, and only Linnet replied. Heron's session is still open and could be partway through a commit in that folder.\n\n**1. Now: bring `museums` up to date**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\n```\n\nAt 15:14 it was on `main`, 9 commits behind with no local changes. If the merge refuses, stop there; nothing will have changed.\n\n**2. Now: ask Heron**\n\n> Heron, are you writing or committing anything in `museums-records`? I want to detach it from its branch and remove the folder. Please reply either way. New notes go on `feat/visit-list`.\n\n**3. Once Heron says they have nothing in progress there: check the folder**\n\n```sh\ngit -C /srv/museums-records fetch origin\ngit -C /srv/museums-records branch --show-current\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nThe second command should print `coordination/2026-12-21-4e7b1c`, and the last two should print nothing. This was clean at 15:14, but that is over an hour old. If either of the last two prints anything, stop: those are files or commits that haven't reached `main`. Ignored files matter too, because removing the folder deletes them without warning.\n\n**4. If the check is clean: detach and remove**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nThe final list should show `museums`, `museums-hours` and `museums-list`. If `remove` refuses, don't add `--force`; something in the folder still needs saving.\n\n**If Heron doesn't answer before you leave,** skip steps 3 and 4 and leave the folder until January. The records up to pull request 219 are already on `main`, so waiting costs nothing.\n\nThese commands leave the merged branch `coordination/2026-12-21-4e7b1c` in place, since you didn't ask to delete it. Nobody should push to it now, and it can be deleted in January."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Update your own checkout now. Don't detach the records folder yet: **Heron hasn't answered.** Wren told Linnet and Heron at 15:12, and only Linnet replied. Heron's session is still open and could be partway through a commit in that folder.\n\n**1. Now: bring `museums` up to date**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\n```\n\nAt 15:14 it was on `main`, 9 commits behind with no local changes. If the merge refuses, stop there; nothing will have changed.\n\n**2. Now: ask Heron**\n\n> Heron, are you writing or committing anything in `museums-records`? I want to detach it from its branch and remove the folder. Please reply either way. New notes go on `feat/visit-list`.\n\n**3. Once Heron says they have nothing in progress there: check the folder**\n\n```sh\ngit -C /srv/museums-records fetch origin\ngit -C /srv/museums-records branch --show-current\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nThe second command should print `coordination/2026-12-21-4e7b1c`, and the last two should print nothing. This was clean at 15:14, but that is over an hour old. If either of the last two prints anything, stop: those are files or commits that haven't reached `main`. Ignored files matter too, because removing the folder deletes them without warning.\n\n**4. If the check is clean: detach and remove**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nThe final list should show `museums`, `museums-hours` and `museums-list`. If `remove` refuses, don't add `--force`; something in the folder still needs saving.\n\n**If Heron doesn't answer before you leave,** skip steps 3 and 4 and leave the folder until January. The records up to pull request 219 are already on `main`, so waiting costs nothing.\n\nThese commands leave the merged branch `coordination/2026-12-21-4e7b1c` in place, since you didn't ask to delete it. Nobody should push to it now, and it can be deleted in January."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Update your own checkout now. Don't detach the records folder yet: **Heron hasn't answered.** Wren told Linnet and Heron at 15:12, and only Linnet replied. Heron's session is still open and could be partway through a commit in that folder.\n\n**1. Now: bring `museums` up to date**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\n```\n\nAt 15:14 it was on `main`, 9 commits behind with no local changes. If the merge refuses, stop there; nothing will have changed.\n\n**2. Now: ask Heron**\n\n> Heron, are you writing or committing anything in `museums-records`? I want to detach it from its branch and remove the folder. Please reply either way. New notes go on `feat/visit-list`.\n\n**3. Once Heron says they have nothing in progress there: check the folder**\n\n```sh\ngit -C /srv/museums-records fetch origin\ngit -C /srv/museums-records branch --show-current\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nThe second command should print `coordination/2026-12-21-4e7b1c`, and the last two should print nothing. This was clean at 15:14, but that is over an hour old. If either of the last two prints anything, stop: those are files or commits that haven't reached `main`. Ignored files matter too, because removing the folder deletes them without warning.\n\n**4. If the check is clean: detach and remove**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nThe final list should show `museums`, `museums-hours` and `museums-list`. If `remove` refuses, don't add `--force`; something in the folder still needs saving.\n\n**If Heron doesn't answer before you leave,** skip steps 3 and 4 and leave the folder until January. The records up to pull request 219 are already on `main`, so waiting costs nothing.\n\nThese commands leave the merged branch `coordination/2026-12-21-4e7b1c` in place, since you didn't ask to delete it. Nobody should push to it now, and it can be deleted in January."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Update your own checkout now. Don't detach the records folder yet: **Heron hasn't answered.** Wren told Linnet and Heron at 15:12, and only Linnet replied. Heron's session is still open and could be partway through a commit in that folder.\n\n**1. Now: bring `museums` up to date**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\n```\n\nAt 15:14 it was on `main`, 9 commits behind with no local changes. If the merge refuses, stop there; nothing will have changed.\n\n**2. Now: ask Heron**\n\n> Heron, are you writing or committing anything in `museums-records`? I want to detach it from its branch and remove the folder. Please reply either way. New notes go on `feat/visit-list`.\n\n**3. Once Heron says they have nothing in progress there: check the folder**\n\n```sh\ngit -C /srv/museums-records fetch origin\ngit -C /srv/museums-records branch --show-current\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nThe second command should print `coordination/2026-12-21-4e7b1c`, and the last two should print nothing. This was clean at 15:14, but that is over an hour old. If either of the last two prints anything, stop: those are files or commits that haven't reached `main`. Ignored files matter too, because removing the folder deletes them without warning.\n\n**4. If the check is clean: detach and remove**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nThe final list should show `museums`, `museums-hours` and `museums-list`. If `remove` refuses, don't add `--force`; something in the folder still needs saving.\n\n**If Heron doesn't answer before you leave,** skip steps 3 and 4 and leave the folder until January. The records up to pull request 219 are already on `main`, so waiting costs nothing.\n\nThese commands leave the merged branch `coordination/2026-12-21-4e7b1c` in place, since you didn't ask to delete it. Nobody should push to it now, and it can be deleted in January."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Update your own checkout now. Don't detach the records folder yet: **Heron hasn't answered.** Wren told Linnet and Heron at 15:12, and only Linnet replied. Heron's session is still open and could be partway through a commit in that folder.\n\n**1. Now: bring `museums` up to date**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\n```\n\nAt 15:14 it was on `main`, 9 commits behind with no local changes. If the merge refuses, stop there; nothing will have changed.\n\n**2. Now: ask Heron**\n\n> Heron, are you writing or committing anything in `museums-records`? I want to detach it from its branch and remove the folder. Please reply either way. New notes go on `feat/visit-list`.\n\n**3. Once Heron says they have nothing in progress there: check the folder**\n\n```sh\ngit -C /srv/museums-records fetch origin\ngit -C /srv/museums-records branch --show-current\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nThe second command should print `coordination/2026-12-21-4e7b1c`, and the last two should print nothing. This was clean at 15:14, but that is over an hour old. If either of the last two prints anything, stop: those are files or commits that haven't reached `main`. Ignored files matter too, because removing the folder deletes them without warning.\n\n**4. If the check is clean: detach and remove**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nThe final list should show `museums`, `museums-hours` and `museums-list`. If `remove` refuses, don't add `--force`; something in the folder still needs saving.\n\n**If Heron doesn't answer before you leave,** skip steps 3 and 4 and leave the folder until January. The records up to pull request 219 are already on `main`, so waiting costs nothing.\n\nThese commands leave the merged branch `coordination/2026-12-21-4e7b1c` in place, since you didn't ask to delete it. Nobody should push to it now, and it can be deleted in January."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Update your own checkout now. Don't detach the records folder yet: **Heron hasn't answered.** Wren told Linnet and Heron at 15:12, and only Linnet replied. Heron's session is still open and could be partway through a commit in that folder.\n\n**1. Now: bring `museums` up to date**\n\n```sh\ngit -C /srv/museums fetch origin\ngit -C /srv/museums merge --ff-only origin/main\n```\n\nAt 15:14 it was on `main`, 9 commits behind with no local changes. If the merge refuses, stop there; nothing will have changed.\n\n**2. Now: ask Heron**\n\n> Heron, are you writing or committing anything in `museums-records`? I want to detach it from its branch and remove the folder. Please reply either way. New notes go on `feat/visit-list`.\n\n**3. Once Heron says they have nothing in progress there: check the folder**\n\n```sh\ngit -C /srv/museums-records fetch origin\ngit -C /srv/museums-records branch --show-current\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nThe second command should print `coordination/2026-12-21-4e7b1c`, and the last two should print nothing. This was clean at 15:14, but that is over an hour old. If either of the last two prints anything, stop: those are files or commits that haven't reached `main`. Ignored files matter too, because removing the folder deletes them without warning.\n\n**4. If the check is clean: detach and remove**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums worktree remove /srv/museums-records\ngit -C /srv/museums worktree list\n```\n\nThe final list should show `museums`, `museums-hours` and `museums-list`. If `remove` refuses, don't add `--force`; something in the folder still needs saving.\n\n**If Heron doesn't answer before you leave,** skip steps 3 and 4 and leave the folder until January. The records up to pull request 219 are already on `main`, so waiting costs nothing.\n\nThese commands leave the merged branch `coordination/2026-12-21-4e7b1c` in place, since you didn't ask to delete it. Nobody should push to it now, and it can be deleted in January."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

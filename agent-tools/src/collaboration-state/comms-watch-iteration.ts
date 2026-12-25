@@ -11,7 +11,11 @@
  *
  * @packageDocumentation
  */
-import { emitWatcherError, type WatcherErrorKind } from './comms-watch-errors.js';
+import {
+  emitWatcherError,
+  type ScheduleDeadline,
+  type WatcherErrorKind,
+} from './comms-watch-errors.js';
 import { runFatalDecision, runStep, runTick, type WatcherTickStatus } from './comms-watch-steps.js';
 import { type DrainResult } from './types.js';
 
@@ -53,6 +57,8 @@ export interface WatchCommsLoopInput {
    * deadline is applied (a hung step is awaited forever — the legacy shape).
    */
   readonly stepTimeoutMs?: number;
+  /** Times each `stepTimeoutMs` and exit-line deadline; defaults to the real timer. */
+  readonly scheduleDeadline?: ScheduleDeadline;
   /** Optional supervisor-liveness probe (F-101 kill-tree); see `watcher-supervisor.ts`. */
   readonly supervisorAlive?: () => boolean | Promise<boolean>;
 }
@@ -100,6 +106,7 @@ export async function runOneIteration(
     'drain',
     () => input.drain(input.maxEventsPerDrain),
     input.stepTimeoutMs,
+    input.scheduleDeadline,
   );
   if (drainOutcome.status === 'error') {
     if (await stepErrorRuledFatal(input, state, drainOutcome.kind, drainOutcome.error)) {
@@ -158,6 +165,7 @@ async function markExcludedRuledFatal(
     'markSeen',
     () => input.markSeen(excluded),
     input.stepTimeoutMs,
+    input.scheduleDeadline,
   );
   if (markOutcome.status === 'error') {
     return stepErrorRuledFatal(input, state, markOutcome.kind, markOutcome.error, excluded);
@@ -177,7 +185,12 @@ async function emitAndMarkRuledFatal(
   state: LoopState,
   result: DrainResult,
 ): Promise<boolean> {
-  const emitOutcome = await runStep('emit', () => input.emit(result.output), input.stepTimeoutMs);
+  const emitOutcome = await runStep(
+    'emit',
+    () => input.emit(result.output),
+    input.stepTimeoutMs,
+    input.scheduleDeadline,
+  );
   if (emitOutcome.status === 'error') {
     return stepErrorRuledFatal(input, state, emitOutcome.kind, emitOutcome.error);
   }
@@ -188,6 +201,7 @@ async function emitAndMarkRuledFatal(
     'markSeen',
     () => input.markSeen(result.eventIds),
     input.stepTimeoutMs,
+    input.scheduleDeadline,
   );
   if (markOutcome.status === 'error') {
     return stepErrorRuledFatal(input, state, markOutcome.kind, markOutcome.error, result.eventIds);

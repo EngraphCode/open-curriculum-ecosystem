@@ -11,183 +11,141 @@ description: "Create a conventional commit that meets this repository's commit c
 
 ## Applicability
 
-Create a well-formed conventional commit. Always active. Classify the host first: standard profiles use repo tooling and hook coordination; detected ChatGPT Work cloud uses manual static/message checks, HUSKY=0, the configured default credential and draft-PR CI without local execution.
+- **Use when**: a commit is about to be made, in any checkout. Always active.
+- **Not for**: pushing or opening a pull request (`pr-lifecycle`), or curing what a gate refused (`gates`).
+- **Right looks like**: one whole piece in one commit, its files named, the hooks passed, the result read back from git.
+- **Wrong looks like**: somebody else's edits under your message, finished work in no commit, or a refusal worked round.
 
-## Cadence Gate — Is This Parcel's Sitting Over?
+**Classify the host first**, as [Only in this repository](#only-in-this-repository) says. On ChatGPT Work cloud, read
+[chatgpt-work](references/chatgpt-work.md) before anything below: it says which parts it replaces. The Invariants bind
+there too.
 
-Before drafting a message, answer one question: **is this parcel's
-sitting over?** Parcels accumulate in the working tree across a sitting;
-ONE commit ceremony lands at the safety boundary (a session close, a
-handoff or freeze, a merge-readiness point, a review round's settlement
-push); push once per boundary. Small commits stay small — the cure is
-cadence, never squashed scope — and adjacent small parcels batch into one
-cycle. The stop-hook's uncommitted-changes nag is not a commit trigger; a
-review round is not a safety boundary; freezes and handoffs are never left
-unpushed. Under relocated gates the same ruling covers PUSHES: the minimum
-spacing is a genuine required-check conclusion on the previous head, and a
-rollup on a superseded head is never reported. See the
-[ChatGPT Work route](../../references/cloud-environment-routing.md#chatgpt-work-cloud-profile)
-or the
-[Claude cloud route](../../../claude-harness-integrations/cloud-environment.md#git-hook-policy-for-claude-cloud-sessions-husky0),
-whichever the environment classification selected (Claude cloud: only
-under its recorded fallback).
+## Goal
 
-## Before You Draft — Load the Live Constraints
+Each finished piece is in a commit of its own on your own branch, and the commit holds that piece and nothing else.
 
-Run these steps **before** formulating the commit message.
+## Workflow
 
-1. **Locate the commitlint config.** Check these locations in order and read
-   whichever is present:
+For a merge, read [merge](references/merge.md) before you run `git merge`.
 
-   ```bash
-   ls commitlint.config.{mjs,js,cjs,ts} 2>/dev/null || \
-     ls .commitlintrc.{json,yaml,yml} 2>/dev/null || \
-     grep -n '"commitlint"' package.json 2>/dev/null
-   ```
+1. **Choose the moment.**
+   - Commit each piece when it is whole and the tests of that piece pass, before you begin the next.
+   - Push the first commit at once, with a draft pull request, unless your role or brief holds the push. Gather the later
+     pushes, not the commits, to a boundary of the work: a close, a handoff, a review round answered, or readiness to merge.
+   - While you go on with the work, never commit an unfinished piece because a review round has ended or the host complains
+     of uncommitted files.
+   - At a close, a handover or a freeze, commit an unfinished piece too, but not a half-resolved merge, and say in the
+     message what is missing. Push it, unless the code does not work or your role or brief holds the push: then the
+     handover names the commit. When the human engineer says stop, pause, hold or freeze, `start-right`, line 10, comes
+     first: commit and push nothing.
+   - Where GitHub runs the full check in place of your push hook, push again only after that check has passed or
+     failed on your last head; a cancelled one gives no result. Never report a result for a head that has been replaced.
+2. **Commit in the worktree that holds your branch.** The primary checkout stays on the default branch.
+   - If your change is in the primary checkout, make your own part of it again on a branch in a worktree. Leave the
+     original as it is until the change has merged.
+   - If you have no worktree, cut one with `set-up-worktree-lane`, and finish that skill before the first commit: its
+     install makes the hooks.
+   - In the coordination worktree one seat at a time runs git. If you are not that seat, or you work in a clone of your
+     own, read [worktree](references/worktree.md).
+3. **Read what the commit will hold**, each read in its own call: the branch and `git log -1`,
+   `git --no-optional-locks status --short`, `git diff HEAD -- <paths>`, `git diff --cached --name-only`, and each new
+   file itself.
+   - A change that you did not make is somebody else's.
+   - If the branch or the tree is not as you left it, decide again what the commit holds.
+   - After a scripted change, read the whole list of files that it touched.
+   - If the change edits a canonical skill file, render its copies first ([change-kinds](references/change-kinds.md)).
+4. **Write the message file**, in a command of its own and before the `git add`. It is your own file in your own scratch
+   folder: never `.git/COMMIT_EDITMSG`, and never in a folder that other sessions use. Where the hooks do not
+   run under a standing ruling, [worktree](references/worktree.md) says where it goes. The `commit-msg` hook enforces these
+   limits:
+   - The header is `type(scope): subject`, at most 100 characters. The type is one of `build`, `chore`, `ci`, `docs`,
+     `feat`, `fix`, `perf`, `refactor`, `revert`, `style`, `test`. The subject starts in lower case and has no full stop
+     at its end.
+   - A blank line stands before the body and before the footer. No line is longer than 100 characters.
+   - No body line has the shape `PR #170` or starts with one word and a colon: each is read as a footer. Write
+     `pull request 170`, or put the line in the footer, after a blank line.
+   - Nothing marks a breaking change: not `BREAKING CHANGE`, and not `!` before the header's colon
+     ([change-kinds](references/change-kinds.md), step 5).
 
-2. **Read the located config file** to discover which preset governs commits
-   (typically an `extends:` array) and whether the repo layers on any `rules:`
-   overrides.
+   The body says why the change exists. The message says what the change does, all of it: "verbatim" is written only when
+   every restored line is unchanged. The last line is `Co-Authored-By: <name> <email>`; a generalisation move adds its
+   trailer beside it (change-kinds).
 
-3. **Read `.husky/commit-msg`** (if present) to see which hooks run at
-   commit-msg time — any hook other than `commitlint --edit` is an additional
-   gate whose checks must also pass.
+   **Run [the message check](#only-in-this-repository) on the file, and start the commit only when the check has
+   passed.** That the file exists proves nothing: it can be missing after a refused command in an `&&` chain, or hold a
+   message that the hook refuses.
+5. **Stage and commit by path:** `git add -- <each file>`, then `git commit -F <message-file> -- <each file>`.
+   - Never `-A`, `--all`, `.`, `-u`, `:/`, a folder or `commit -a`. Never stage `.env`, credentials or bulk downloads.
+   - By path, a commit takes each file whole from disk, whatever you staged. With no path it takes everything staged,
+     whoever staged it: that is only for a merge or an untracking.
+   - If a file also holds somebody else's edits, neither is safe. Wait until they have committed, or make your change in
+     a worktree of your own. Shared records, and the one other way, are under
+     [Only in this repository](#only-in-this-repository).
+   - After `git mv`, add the new path alone, then name both paths in the commit. With the new path alone, the commit keeps
+     the old file too. An add that names the old path fails: commit only once the add has succeeded.
+   - After `git rm`, leave the path out of the add, and name it in the commit.
+   - After `git rm --cached`, commit with no path, and first read [worktree](references/worktree.md): the index must hold
+     nothing but your change.
+   - If `git var GIT_AUTHOR_IDENT` does not name the person, every commit takes `--author`. Otherwise none does.
+6. **Let the hook be the gate.** Never run the quality gates, or the hook's own file, before or beside the commit.
+   Formatting and linting the files you wrote, by name, as you write them, is not that; nor is the message check.
+   - Make one commit in each invocation, and read its result before the next `git add`. If the first of two is refused,
+     its files stay staged and a second commit with no path takes them.
+   - Run a long commit as the host's own background task, never cut loose in the shell (`& disown`): no notice of its end
+     would ever arrive. If it runs long, its output is cut off or it gives no notice, or a script opens a push window,
+     read [launch-forms](references/launch-forms.md).
+7. **Read the commit back** with `git log -1` and `git show --stat` before you report its id.
 
-4. **Enumerate the active constraints** based on the preset in use. The active
-   constraints are whatever the commitlint preset declares; the rules below are
-   the defaults for `@commitlint/config-conventional`
-   (in use in this repo). If the config `extends` a different preset,
-   or layers on `rules:` overrides, surface those instead.
+## Invariants
 
-   **`@commitlint/config-conventional` defaults**:
+- **Nothing that can lose work.** Never stash, reset, restore, clean, rebase, amend, force a push or check out a path,
+  whatever the purpose, however safe it looks, and whether or not the commit was pushed.
+  - To compare, use `git show <commit>:<path>` or a second worktree. To undo your own edit, edit it out: only lines that
+    you know you wrote. To mend a commit, make a new one
+    ([why](references/footer-trap-amend.md)); to undo it, use `git revert` on your own branch.
+  - If one of these is refused, or the committing tool itself breaks, report it and go on with what does not need it. Do
+    not reach the same effect another way, by hand included, unless the refusal itself names that way for your case. A
+    route that loses nothing, such as a merge in place of a rebase, is no way round.
+  - Only the owner's express word for that one act changes this. That they want the result is not that word. No word opens
+    an amend, or a forced push to the default branch.
+- **Never commit on the default branch.** It advances only by pull request, and the hook refuses the commit.
+- **Never skip a hook** outside the owner's standing rulings, and never propose it: only the owner may start that. Where a
+  ruling lets the hooks not run, every substitute check that it names blocks each commit
+  ([checks-and-hooks](references/checks-and-hooks.md)).
 
-   | Rule | Effective constraint |
-   | --- | --- |
-   | `header-max-length`, `header-trim` | Header ≤ **100 chars** (the whole first line: `type(scope): subject`), no space before or after it |
-   | `header-breaking-change` | Header must NOT start with `BREAKING CHANGE:` or `BREAKING-CHANGE:` |
-   | `body-max-line-length`, `footer-max-line-length` | Each body or footer line ≤ **100 chars** (wrap manually) |
-   | `type-empty` | Type is **required** |
-   | `type-case` | Type must be **lower-case** |
-   | `type-enum` | Type ∈ \{`build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style`, `test`\} |
-   | `subject-empty` | Subject is **required** |
-   | `subject-case` | Subject must NOT be `sentence-case`, `start-case`, `pascal-case`, or `upper-case` — effectively start **lower-case** |
-   | `subject-full-stop` | Subject must NOT end with `.` |
-   | `body-leading-blank` | Body must be preceded by a blank line |
-   | `footer-leading-blank` | Footer must be preceded by a blank line. A body line with `PR #170` counts as one: write `pull request 170` |
+## Done When
 
-## Where the rest is
+- `git show --stat` lists the files of your piece and no other, and the hooks ran, or the ruling's checks did.
+- No finished piece of yours is left uncommitted, and the branch has its draft pull request, unless your role or brief
+  holds the push.
 
-Every commit reads the first file. Read the file for the point you are at, in full, before acting at that point.
+## Failure Handling
 
-| Read | When |
-| --- | --- |
-| [`references/worktree.md`](references/worktree.md) | Before staging, in any checkout: where a commit is made, staging and committing by path, and a path that was moved, removed or untracked |
-| [`references/merge.md`](references/merge.md) | Before recording a merge commit, in any checkout |
-| [`references/index-lock.md`](references/index-lock.md) | When git reports an index lock, before any other act: never delete, poll or wait on the lock file. Also when a commit lands with content or parents you did not stage |
-| [`references/chatgpt-work.md`](references/chatgpt-work.md) | When the host classifies as ChatGPT Work cloud, before any package-manager, hook, identity or gate work. It replaces the first file. Its hand check also needs both traps in `footer-trap-amend.md` and step 5 in `change-kinds.md` |
-| [`references/footer-trap-amend.md`](references/footer-trap-amend.md) | When a body line starts with one word and a colon or holds `token #ref`, when `footer-leading-blank` refuses a message, and before any `git commit --amend`, an unpushed commit included |
-| [`references/checks-and-hooks.md`](references/checks-and-hooks.md) | When any check or hook refuses, warns or looks void, in any checkout, before proposing a response: advisory or blocking, repair or escalate. Also when hooks do not run under a standing `HUSKY=0` ruling (the substitute set is blocking per commit), when the advisory orchestrator is run directly on a draft message, and when a commit command's exit code needs reading |
-| [`references/launch-forms.md`](references/launch-forms.md) | When a commit or push runs long, or its output is cut off mid-hook. Also for how a message of several lines is passed, and when a chain script opens a push window |
-| [`references/change-kinds.md`](references/change-kinds.md) | When the change edits a canonical skill file (render the adapters before the commit), has a message with a breaking-change word or a line that starts `type!:` or `type(scope)!:` (refused: step 5 of Before You Draft, here) or is a generalisation move (its trailer). Also why this skill is built as it is, and its related records |
+- **A commit was interrupted or refused:** read `git log -1` before the next act. The commit may have landed.
+- **A check or a hook refuses, warns or looks void:** before you propose anything, read
+  [checks-and-hooks](references/checks-and-hooks.md). Mend the cause that the refusal names and commit again, or report it
+  and stop. If it is `footer-leading-blank`, read [footer-trap-amend](references/footer-trap-amend.md).
+- **Git reports an index lock:** before any other act, read [index-lock](references/index-lock.md). Never delete, poll or
+  wait on the lock file. Read the same page when a commit lands with content or parents that you did not stage.
+- **Commits already stand on the local default branch:** fetch, and keep them with `git branch <name> main`. Do not push
+  or delete them. Read what the branch holds, and land what is wanted by a pull request, merged with a merge commit; then
+  local `main` fast-forwards. To discard any that are not proven on the default branch needs the owner's authorisation.
 
-## Process
+## Only in this repository
 
-For every commit:
-
-1. `git status`, then the two reads that `stage-by-explicit-pathspec` orders
-   before staging, each in its own call — understand what will be committed.
-2. Do not run the quality gates before or beside the commit: the
-   commit's own hook is the gate (owner, 2026-09-14, verbatim: "the
-   commit triggers the gates, there is no point and a fair amount of
-   cost running the gates separately as well, never, ever do that").
-   Do NOT pre-prime the turbo cache by running `bash .husky/pre-commit`
-   either, and never pre-run one of the hook's instruments (Prettier,
-   markdownlint) on the staged files. When the hook refuses, fix what
-   the refusal names and commit again. After an interrupted or refused
-   commit, read `git log -1` before the next act: a commit that an
-   interrupt appeared to stop had landed (2026-09-20).
-3. Stage selectively — never blindly `git add .`. Skip `.env`,
-   credentials, `bulk-downloads/`.
-4. Draft the message against the constraints above and check its file
-   yourself (Commit Message Template).
-5. On harness platforms, run long `git commit` invocations via the
-   platform's background-task mechanism (`run_in_background`), never a
-   shell-level detach — `& disown` inside a foreground call severs the
-   hook chain from all tracking so no completion notification ever
-   arrives (F-131). Backgrounding
-   properly is the rule; an until-loop wake on HEAD movement is only
-   the recovery shape after a detach has already happened.
-6. **One gated commit per invocation — read the gate result before the
-   next commit's `add`.** Never chain two gated commits in one shell
-   invocation: if the first fails its gate, its bundle stays staged and
-   the chained second commit SWEEPS it (2026-07-22: a
-   commitlint subject-case failure left cycle 1 staged; the chained
-   cycle-2 commit swept both bundles into one). Layered gates also mask
-   serially (the secret scan, prettier, markdownlint, lint of the changed
-   workspaces, then commit-msg, each only after the previous is cured) — the
-   pre-draft message check in step 4 collapses the commit-msg layer out of that
-   ladder for ~1s of cost.
-
-## Commit Message Template
-
-```text
-type(scope): short subject starting lowercase
-
-Optional body paragraphs explaining WHY this change exists,
-not what it does. Wrap at ≤100 chars (body-max-line-length).
-Use imperative voice.
-
-Co-Authored-By: <name> <email>
-```
-
-When the message goes through a file, write the file in its own command and
-check it (`pnpm agent-tools:check-commit-message -F <file>`) before the
-`git add`; never write it after a guarded command in the same `&&` chain,
-because a refused `git add` aborts the chain and the later `git commit -F`
-runs on a missing file (`stage-by-explicit-pathspec`).
-
-Write the message file, run the checker on it, and chain the launch after the checker with
-`&&` (`pnpm agent-tools:check-commit-message -F <file> && …`), so the launch is
-gated on the checker's exit code and never on the file existing: a file that
-exists can still hold a message the hook refuses.
-
-Pass `--author` only where `git var GIT_AUTHOR_IDENT` does not name the person.
-
-**A message says what the change does, all of it.** A commit that restores text and also
-strengthens it says so; "verbatim" is written only when every restored line is unchanged.
-
-## Safety Rules
-
-**Do NOT modify git history or discard changes** without explicit owner
-consent. Prohibited operations without prior discussion:
-
-- `git stash` — can lose uncommitted work
-- `git reset` — can discard commits or changes
-- `git checkout -- <file>` — discards uncommitted changes
-- `git clean` — deletes untracked files
-- `git rebase` — rewrites history
-- `--force` / `-f` on push — overwrites remote history
-
-If any of these would be helpful, **MUST discuss with the user first**.
-
-Additional prohibitions:
-
-- **Never** commit on `main` locally — `main` advances only via pull requests
-  ([`never-commit-to-main`](../../../rules/never-commit-to-main.md); the shared
-  `.husky` branch guard refuses it mechanically — the rule enumerates the
-  hooks).
-  Branch first, in a worktree ([`worktree.md`](references/worktree.md)); if commits
-  are already stranded on local `main`, fetch,
-  `git branch <name> main`, and read what it holds. Wanted work lands by a pull
-  request, merged with a merge commit, after which local `main` fast-forwards;
-  to discard commits that nobody wants, and that are not proven on the default
-  branch, needs the owner's authorisation
-  ([`worktree-hygiene`](../../../rules/worktree-hygiene.md)).
-- **Never** force-push to `main` / `master`.
-- **Never** amend a commit, pushed or not: the Claude Code settings and the Codex
-  rules refuse it. Make a new commit instead
-  ([`footer-trap-amend.md`](references/footer-trap-amend.md)).
-- **Never** skip a hook outside the owner's standing rulings in
-  [`no-verify-requires-fresh-authorisation`](../../../rules/no-verify-requires-fresh-authorisation.md),
-  and never propose it: only he may start that. If a hook fails, **fix the
-  underlying issue**, or report it and stop.
+- **Classify the host** by [cloud-environment-routing](../../references/cloud-environment-routing.md). A Claude cloud
+  session whose hooks cannot run follows
+  [its own policy](../../../claude-harness-integrations/cloud-environment.md#git-hook-policy-for-claude-cloud-sessions-husky0).
+- **The message check:** `pnpm agent-tools:check-commit-message -F <file>`.
+- **The advisory orchestrator,** `pnpm agent-tools:check-commit-skill-advisories`, is no gate, and its refusal is no reason
+  to propose skipping a hook. [checks-and-hooks](references/checks-and-hooks.md) says what to do with its findings.
+- **The hook's own file,** never run by hand: `.husky/pre-commit`. **Bulk downloads** are in `bulk-downloads/`.
+- **Shared records,** under `.agent/memory/` and `.agent/state/`, are committed whole, by path, whoever wrote what is in them.
+- **The one other way** with a file that holds somebody else's edits is in
+  [`stage-by-explicit-pathspec`](../../../rules/stage-by-explicit-pathspec.md).
+- **The owner's one standing grant** to clear paths, for those proven on the default branch, is in
+  [`never-use-git-to-remove-work`](../../../rules/never-use-git-to-remove-work.md). Their rulings on hooks are in
+  [`no-verify-requires-fresh-authorisation`](../../../rules/no-verify-requires-fresh-authorisation.md), the guard on
+  `main` in [`never-commit-to-main`](../../../rules/never-commit-to-main.md), and the discarding of commits in
+  [`worktree-hygiene`](../../../rules/worktree-hygiene.md).
+- **The rulings and harms** behind this page are in [change-kinds](references/change-kinds.md).

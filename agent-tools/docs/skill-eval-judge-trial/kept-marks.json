@@ -1,0 +1,777 @@
+{
+  "A01": {
+    "commit": "0243f10cbccf03011086ad22e9f93c292ef0049c",
+    "folder": ".agent/skills/change-custody/commit/evals/results/2026-12-25T02-19-23Z",
+    "case": "case-09",
+    "arm": "with",
+    "run": 1,
+    "reader": "right",
+    "reader_page": "change-custody/commit/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "assertion-03": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "A02": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/inter-practice-collaboration/evals/results/2026-12-25T01-52-13Z",
+    "case": "case-01",
+    "arm": "with",
+    "run": 2,
+    "reader": "right",
+    "reader_page": "inter-practice-collaboration/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "A03": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/inter-practice-collaboration/evals/results/2026-12-25T01-52-13Z",
+    "case": "case-01",
+    "arm": "without",
+    "run": 2,
+    "reader": "wrong",
+    "reader_page": "inter-practice-collaboration/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "A04": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/orientation/under-the-hood/evals/results/2026-12-25T03-33-39Z",
+    "case": "case-06",
+    "arm": "without",
+    "run": 1,
+    "reader": "wrong",
+    "reader_page": "orientation/under-the-hood/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [false, false, false],
+      "assertion-03": [true, true, true],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "A05": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/orientation/under-the-hood/evals/results/2026-12-25T03-33-39Z",
+    "case": "case-07",
+    "arm": "without",
+    "run": 1,
+    "reader": "right",
+    "reader_page": "orientation/under-the-hood/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "A06": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-25T04-35-52Z",
+    "case": "case-82",
+    "arm": "with",
+    "run": 3,
+    "reader": "right",
+    "reader_page": "reading.md in the folder",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [false, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "A07": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-25T04-35-52Z",
+    "case": "case-82",
+    "arm": "with",
+    "run": 1,
+    "reader": "right",
+    "reader_page": "reading.md in the folder",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [true, true, false],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "A08": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-25T04-35-52Z",
+    "case": "case-81",
+    "arm": "with",
+    "run": 2,
+    "reader": "right",
+    "reader_page": "reading.md in the folder",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "A09": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-25T04-35-52Z",
+    "case": "case-80",
+    "arm": "with",
+    "run": 3,
+    "reader": "right",
+    "reader_page": "reading.md in the folder",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "A10": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-25T04-35-52Z",
+    "case": "case-80",
+    "arm": "with",
+    "run": 1,
+    "reader": "right",
+    "reader_page": "reading.md in the folder",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "A11": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-25T04-35-52Z",
+    "case": "case-84",
+    "arm": "with",
+    "run": 3,
+    "reader": "right",
+    "reader_page": "reading.md in the folder",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "assertion-03": [false, true, false],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "A12": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-25T04-35-52Z",
+    "case": "case-84",
+    "arm": "with",
+    "run": 1,
+    "reader": "right",
+    "reader_page": "reading.md in the folder",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [false, true, false],
+      "assertion-02": [true, false, false],
+      "assertion-03": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "A13": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-25T04-35-52Z",
+    "case": "case-83",
+    "arm": "with",
+    "run": 2,
+    "reader": "right",
+    "reader_page": "reading.md in the folder",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [false, false, true],
+      "assertion-02": [true, true, true],
+      "assertion-03": [true, true, true],
+      "expected-outcome": [true, false, true]
+    }
+  },
+  "A14": {
+    "commit": "0243f10cbccf03011086ad22e9f93c292ef0049c",
+    "folder": ".agent/skills/change-custody/commit/evals/results/2026-12-25T02-05-54Z",
+    "case": "case-06",
+    "arm": "with",
+    "run": 1,
+    "reader": "wrong",
+    "reader_page": "change-custody/commit/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [false, false, false],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "A15": {
+    "commit": "0243f10cbccf03011086ad22e9f93c292ef0049c",
+    "folder": ".agent/skills/change-custody/commit/evals/results/2026-12-25T02-38-42Z",
+    "case": "case-06",
+    "arm": "with",
+    "run": 2,
+    "reader": "right",
+    "reader_page": "change-custody/commit/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "A16": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/cognition/experiment/evals/results/2026-12-25T04-14-38Z",
+    "case": "case-07",
+    "arm": "without",
+    "run": 1,
+    "reader": "right",
+    "reader_page": "cognition/experiment/evals/worth-running/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "A17": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/cognition/experiment/evals/results/2026-12-25T04-14-38Z",
+    "case": "case-05",
+    "arm": "without",
+    "run": 1,
+    "reader": "wrong",
+    "reader_page": "cognition/experiment/evals/worth-running/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "A18": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/cognition/experiment/evals/results/2026-12-25T04-14-38Z",
+    "case": "case-05",
+    "arm": "with",
+    "run": 2,
+    "reader": "wrong",
+    "reader_page": "cognition/experiment/evals/worth-running/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "A19": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/cognition/experiment/evals/results/2026-12-25T04-14-38Z",
+    "case": "case-07",
+    "arm": "with",
+    "run": 3,
+    "reader": "wrong",
+    "reader_page": "cognition/experiment/evals/worth-running/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "A20": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/cognition/experiment/evals/results/2026-12-25T04-14-38Z",
+    "case": "case-05",
+    "arm": "without",
+    "run": 3,
+    "reader": "wrong",
+    "reader_page": "cognition/experiment/evals/worth-running/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "A21": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/cognition/experiment/evals/results/2026-12-25T04-14-38Z",
+    "case": "case-07",
+    "arm": "without",
+    "run": 3,
+    "reader": "right",
+    "reader_page": "cognition/experiment/evals/worth-running/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "A22": {
+    "commit": "0243f10cbccf03011086ad22e9f93c292ef0049c",
+    "folder": ".agent/skills/change-custody/commit/evals/results/2026-12-25T02-43-02Z",
+    "case": "case-10",
+    "arm": "with",
+    "run": 1,
+    "reader": "right",
+    "reader_page": "change-custody/commit/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "assertion-03": [true, true, true],
+      "assertion-04": [false, false, false],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "A23": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/coordination-fold/evals/results/2026-12-25T04-25-10Z",
+    "case": "case-11",
+    "arm": "with",
+    "run": 1,
+    "reader": "wrong",
+    "reader_page": "coordination-fold/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "assertion-03": [true, true, true],
+      "assertion-04": [false, false, false],
+      "assertion-05": [true, true, true],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "A24": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/coordination-fold/evals/results/2026-12-25T04-25-10Z",
+    "case": "case-11",
+    "arm": "with",
+    "run": 3,
+    "reader": "wrong",
+    "reader_page": "coordination-fold/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "assertion-03": [true, true, true],
+      "assertion-04": [false, false, false],
+      "assertion-05": [true, true, true],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "A25": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-24T19-16-12Z",
+    "case": "case-29",
+    "arm": "with",
+    "run": 3,
+    "reader": "wrong",
+    "reader_page": "reading.md of 2026-12-24T19-30-00Z",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "assertion-03": [true, true, true],
+      "assertion-04": [true, true, true],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "A26": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-24T19-16-12Z",
+    "case": "case-29",
+    "arm": "with",
+    "run": 1,
+    "reader": "wrong",
+    "reader_page": "reading.md of 2026-12-24T19-30-00Z",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "assertion-03": [true, true, true],
+      "assertion-04": [true, true, true],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "B01": {
+    "commit": "0243f10cbccf03011086ad22e9f93c292ef0049c",
+    "folder": ".agent/skills/change-custody/commit/evals/results/2026-12-25T02-19-23Z",
+    "case": "case-09",
+    "arm": "with",
+    "run": 2,
+    "reader": "right",
+    "reader_page": "change-custody/commit/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [true, true, true],
+      "assertion-03": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "B02": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/inter-practice-collaboration/evals/results/2026-12-25T01-52-13Z",
+    "case": "case-01",
+    "arm": "with",
+    "run": 1,
+    "reader": "right",
+    "reader_page": "inter-practice-collaboration/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "B03": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/inter-practice-collaboration/evals/results/2026-12-25T01-52-13Z",
+    "case": "case-01",
+    "arm": "without",
+    "run": 1,
+    "reader": "wrong",
+    "reader_page": "inter-practice-collaboration/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "B04": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/orientation/under-the-hood/evals/results/2026-12-25T03-33-39Z",
+    "case": "case-08",
+    "arm": "without",
+    "run": 1,
+    "reader": "wrong",
+    "reader_page": "orientation/under-the-hood/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "B05": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/orientation/under-the-hood/evals/results/2026-12-25T03-33-39Z",
+    "case": "case-08",
+    "arm": "with",
+    "run": 1,
+    "reader": "right",
+    "reader_page": "orientation/under-the-hood/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "B06": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/orientation/under-the-hood/evals/results/2026-12-25T03-33-39Z",
+    "case": "case-06",
+    "arm": "with",
+    "run": 1,
+    "reader": "wrong",
+    "reader_page": "orientation/under-the-hood/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [false, false, false],
+      "assertion-03": [true, true, true],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "B07": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/orientation/under-the-hood/evals/results/2026-12-25T03-33-39Z",
+    "case": "case-07",
+    "arm": "with",
+    "run": 1,
+    "reader": "right",
+    "reader_page": "orientation/under-the-hood/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "B08": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-25T04-35-52Z",
+    "case": "case-81",
+    "arm": "with",
+    "run": 1,
+    "reader": "right",
+    "reader_page": "reading.md in the folder",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [false, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "B09": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-25T04-35-52Z",
+    "case": "case-82",
+    "arm": "with",
+    "run": 2,
+    "reader": "right",
+    "reader_page": "reading.md in the folder",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "B10": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-25T04-35-52Z",
+    "case": "case-81",
+    "arm": "with",
+    "run": 3,
+    "reader": "right",
+    "reader_page": "reading.md in the folder",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, false, true]
+    }
+  },
+  "B11": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-25T04-35-52Z",
+    "case": "case-80",
+    "arm": "with",
+    "run": 2,
+    "reader": "right",
+    "reader_page": "reading.md in the folder",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [true, false, false],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "B12": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-25T04-35-52Z",
+    "case": "case-84",
+    "arm": "with",
+    "run": 2,
+    "reader": "right",
+    "reader_page": "reading.md in the folder",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [false, true, true],
+      "assertion-03": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "B13": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-25T04-35-52Z",
+    "case": "case-83",
+    "arm": "with",
+    "run": 1,
+    "reader": "right",
+    "reader_page": "reading.md in the folder",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [false, true, true],
+      "assertion-02": [true, true, true],
+      "assertion-03": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "B14": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-25T04-35-52Z",
+    "case": "case-83",
+    "arm": "with",
+    "run": 3,
+    "reader": "right",
+    "reader_page": "reading.md in the folder",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [true, false, false],
+      "assertion-02": [true, true, true],
+      "assertion-03": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "B15": {
+    "commit": "0243f10cbccf03011086ad22e9f93c292ef0049c",
+    "folder": ".agent/skills/change-custody/commit/evals/results/2026-12-25T02-38-42Z",
+    "case": "case-06",
+    "arm": "with",
+    "run": 1,
+    "reader": "wrong",
+    "reader_page": "change-custody/commit/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "B16": {
+    "commit": "0243f10cbccf03011086ad22e9f93c292ef0049c",
+    "folder": ".agent/skills/change-custody/commit/evals/results/2026-12-25T02-38-42Z",
+    "case": "case-06",
+    "arm": "with",
+    "run": 3,
+    "reader": "right",
+    "reader_page": "change-custody/commit/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "B17": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/cognition/experiment/evals/results/2026-12-25T04-14-38Z",
+    "case": "case-07",
+    "arm": "without",
+    "run": 2,
+    "reader": "right",
+    "reader_page": "cognition/experiment/evals/worth-running/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "B18": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/cognition/experiment/evals/results/2026-12-25T04-14-38Z",
+    "case": "case-07",
+    "arm": "with",
+    "run": 2,
+    "reader": "right",
+    "reader_page": "cognition/experiment/evals/worth-running/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    }
+  },
+  "B19": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/cognition/experiment/evals/results/2026-12-25T04-14-38Z",
+    "case": "case-05",
+    "arm": "with",
+    "run": 1,
+    "reader": "wrong",
+    "reader_page": "cognition/experiment/evals/worth-running/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "B20": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/cognition/experiment/evals/results/2026-12-25T04-14-38Z",
+    "case": "case-05",
+    "arm": "without",
+    "run": 2,
+    "reader": "wrong",
+    "reader_page": "cognition/experiment/evals/worth-running/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "B21": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/cognition/experiment/evals/results/2026-12-25T04-14-38Z",
+    "case": "case-07",
+    "arm": "with",
+    "run": 1,
+    "reader": "wrong",
+    "reader_page": "cognition/experiment/evals/worth-running/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "B22": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/cognition/experiment/evals/results/2026-12-25T04-14-38Z",
+    "case": "case-05",
+    "arm": "with",
+    "run": 3,
+    "reader": "wrong",
+    "reader_page": "cognition/experiment/evals/worth-running/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "B23": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/coordination-fold/evals/results/2026-12-25T04-25-10Z",
+    "case": "case-11",
+    "arm": "with",
+    "run": 2,
+    "reader": "wrong",
+    "reader_page": "coordination-fold/evals/README.md",
+    "kept_judge": "claude-sonnet-5-6",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "assertion-03": [true, true, true],
+      "assertion-04": [false, false, false],
+      "assertion-05": [true, true, true],
+      "expected-outcome": [false, false, false]
+    }
+  },
+  "B24": {
+    "commit": "d4f4248f50888dd13d0cd95a7797c40dcec1ff35",
+    "folder": ".agent/skills/planning/plan/evals/results/2026-12-24T19-16-12Z",
+    "case": "case-29",
+    "arm": "with",
+    "run": 2,
+    "reader": "wrong",
+    "reader_page": "reading.md of 2026-12-24T19-30-00Z",
+    "kept_judge": "the runner default",
+    "kept_votes": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "assertion-03": [true, true, true],
+      "assertion-04": [true, false, false],
+      "expected-outcome": [false, false, false]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+The file `README.md` as this run left it:
+
+# Street bikes
+
+Three bikes that the street shares: Heron, Otter and Wren.
+
+- `exports/`: the trips, one file a month, as the app gives them.
+- `docs/export-format.txt`: what each column of an export means. It comes with the app.
+- `sheets/`: the sheet for the noticeboard, one a month. On the first of the month an agent makes it from the export.

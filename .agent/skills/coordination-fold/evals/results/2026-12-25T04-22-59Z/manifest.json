@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T04:22:59.916Z",
+  "repo_head": "4df4578dbfee71da4dd8c4fdfae1349c0508723a",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-coordination-fold",
+  "canonical_dir": ".agent/skills/coordination-fold",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "a52ec6c1bf16c62fcf62204a93188038f637978b"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "3d0223f170929212916a0df201bcc14098d21451"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "0cb173a2267ad110e49acd96182158da56ac79d0"
+    },
+    {
+      "path": "references/cutting-the-branch.md",
+      "blob": "f8ef08305bfb26c2d59d91a48ba32a4cac7926ba"
+    },
+    {
+      "path": "references/fold-start.md",
+      "blob": "a3ff8505f5d935adb3288aad99cb64e2d32314de"
+    },
+    {
+      "path": "references/fold-steps-4-to-6.md",
+      "blob": "adf92149c3c7e10512379cbd53cf733deab3aa58"
+    },
+    {
+      "path": "references/fold-steps-7-and-8.md",
+      "blob": "d6f7c08cae30f2683d73c85e5832b89a5bfde44b"
+    },
+    {
+      "path": "references/fold-steps-9-to-11.md",
+      "blob": "954e9fb3ba5690fcc64d959d854d6a566125b16c"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "03cb05b52735cee7693f0bc82af3e4d7c8a16b38"
+    },
+    {
+      "path": "references/cutting-the-branch.md",
+      "blob": "8dcba03f65992962b9581f0357e2ae69f7aa4add"
+    },
+    {
+      "path": "references/fold-start.md",
+      "blob": "44b6e45519301a9b602ce2bf6bcf3721a83a29af"
+    },
+    {
+      "path": "references/fold-steps-4-to-6.md",
+      "blob": "53dbc4366012beb4d778e790f8fba54d71cbd4f3"
+    },
+    {
+      "path": "references/fold-steps-7-and-8.md",
+      "blob": "4ec857ca0545f99dcb16d3bcee802658900359a7"
+    },
+    {
+      "path": "references/fold-steps-9-to-11.md",
+      "blob": "c4364f0dd0b4e62a8e679fc6e81fe32d90d2f38a"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md",
+      "blob": "642bc9e6965b0a46be92ba38703ca3025b1fa329"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md",
+      "blob": "f0ae5570d759c98fa934854be2a60f52a4a08406"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-4-triage.md",
+      "blob": "8c7c790402fd49bd82b3d555a6f8ea246abf59ae"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md",
+      "blob": "995b17aa6ead42b1a66c03db0cae39251272f4b2"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/running-a-merge.md",
+      "blob": "9759ac38bb5f5d6f40d943f0be1c691e47ee265f"
+    },
+    {
+      "path": ".agent/skills/references/cloud-environment-routing.md",
+      "blob": "8e5317b1f37033206d9467656690bcd87de960e9"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-12"
+      ],
+      "ran": [
+        "case-12"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-12",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "2",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.5266476,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

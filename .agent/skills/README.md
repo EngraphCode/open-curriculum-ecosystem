@@ -54,6 +54,8 @@ the discovery structure for the humans and agents navigating the corpus.
 Where a new capability lands — in this corpus, another audience set,
 or another lever entirely — is decided by
 [the capability landing decision procedure](../rules/capability-landing-decision-procedure.md).
+No new rule is written: what somebody asks for as a rule goes into a skill, or
+where [`author-skills`](lever-authoring/author-skills/SKILL-CANONICAL.md) sends it.
 
 ## Audience-set registry
 
