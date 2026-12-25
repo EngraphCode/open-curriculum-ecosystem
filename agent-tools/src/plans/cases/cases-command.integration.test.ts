@@ -44,6 +44,20 @@ describe('the run of the cases', () => {
     expect(errors).not.toContain('proof-kind has no case');
   });
 
+  it.each<[string, readonly string[]]>([
+    ['all are run', []],
+    ['the rule is chosen', ['--rule', 'proof-kind']],
+  ])('names a rule whose cases are in the file of another family, where %s', async (_, argv) => {
+    const cases = caseFiles[RULES] ?? '';
+    const { exitCode, errors } = await run(
+      { [RULES]: '{"cases":[]}', [`/repo/${CASES}/rules/agreed.json`]: cases },
+      ...argv,
+    );
+
+    expect(exitCode).toBe(1);
+    expect(errors).toContain('proof-kind has its cases in agreed.json, and its family is proofs');
+  });
+
   it.each<[string, Readonly<Record<string, string>>, string]>([
     [
       'a case that its rule lets pass',

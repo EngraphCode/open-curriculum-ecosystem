@@ -24,7 +24,8 @@ import { onOneLine } from '../print.js';
 import { readJson } from '../read-json.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from '../read-ontology.js';
 import { checkThemes } from '../themes.js';
-import { caseFile, groundFile, printFile, type GroundFacts, type RuleCases } from './case-form.js';
+import { caseFile, groundFile, printFile, type GroundFacts } from './case-form.js';
+import type { Choice, PlacedCases } from './choose-cases.js';
 import type { Ground } from './lay-case.js';
 import { runCases, type AllCases } from './run-cases.js';
 
@@ -32,16 +33,21 @@ import { runCases, type AllCases } from './run-cases.js';
 export const CASES_FOLDER = `${ONTOLOGY_FOLDER}/cases`;
 /** The themes of the repository that the base set is of. This repository's own are read beside them, so that the rules hold them too. */
 const BASE_THEMES = `${CASES_FOLDER}/themes.ttl`;
+/** How the name of a file of cases ends, after the name of its family. */
+const CASES_ENDING = '.json';
 
 const USAGE = `Usage: pnpm --filter @oaknational/agent-tools validate-planning-ontology [--rule <name>]...
 
 Runs every case in ${CASES_FOLDER}: for each rule, sets of plans that it has to
-refuse, and near twins of them that no rule may refuse. It fails too where a rule has no case. What the
-plans command prints of some of the sets is compared, word for word. Then it compares the list of themes with its page.
+refuse, and near twins of them that no rule may refuse. It fails too where a rule has no case, or has
+its cases in another file than <family>.json. What the plans command prints of some of the sets
+is compared, word for word. Then it compares the list of themes with its page.
+
+With --rule, only the cases that it chooses are run, over the base set, and nothing printed is compared.
 
 Options:
-  --rule <name>  Run the cases of this rule alone. May be given more than once.
-  --help         Print this.
+  --rule <name>    Run the cases of this rule. May be given more than once.
+  --help           Print this.
 
 Exit codes: 0 with every case as it says, 1 with one that is not, 2 when the check could not be made.`;
 
@@ -101,19 +107,20 @@ async function readGround(
 async function readRules(
   cwd: string,
   fileSystem: PlanFileSystem,
-): Promise<Result<readonly RuleCases[], CouldNotRunError>> {
+): Promise<Result<readonly PlacedCases[], CouldNotRunError>> {
   const folder = path.join(cwd, CASES_FOLDER, 'rules');
-  const files = await readTree(fileSystem, folder, (name) => name.endsWith('.json'));
+  const files = await readTree(fileSystem, folder, (name) => name.endsWith(CASES_ENDING));
   if (!files.ok) {
     return files;
   }
-  const cases: RuleCases[] = [];
+  const cases: PlacedCases[] = [];
   for (const file of files.value) {
     const read = readForm(file, caseFile);
     if (!read.ok) {
       return read;
     }
-    cases.push(...read.value.cases);
+    const family = file.path.slice(0, -CASES_ENDING.length);
+    cases.push(...read.value.cases.map((one) => ({ ...one, family })));
   }
   return ok(cases);
 }
@@ -140,14 +147,14 @@ async function readCases(
 
 async function checkCases(
   { cwd, fileSystem }: CommandInput,
-  only: readonly string[],
+  choice: Choice,
 ): Promise<CommandResult> {
   const ground = await readGround(cwd, fileSystem);
   if (!ground.ok) {
     return couldNotRun(ground.error);
   }
   const cases = await readCases(cwd, fileSystem);
-  const run = cases.ok ? await runCases(cases.value, ground.value, only) : cases;
+  const run = cases.ok ? await runCases(cases.value, ground.value, choice) : cases;
   if (!run.ok) {
     return couldNotRun(run.error);
   }
@@ -165,7 +172,10 @@ async function checkCases(
 export async function runCasesCommand(input: CommandInput): Promise<CommandResult> {
   const flags = parseFlags({
     args: [...input.argv],
-    options: { rule: { type: 'string', multiple: true }, help: { type: 'boolean' } },
+    options: {
+      rule: { type: 'string', multiple: true },
+      help: { type: 'boolean' },
+    },
   });
   if (!flags.ok) {
     return wronglyCalled(flags.error.message, USAGE);
@@ -173,7 +183,7 @@ export async function runCasesCommand(input: CommandInput): Promise<CommandResul
   if (flags.value.help === true) {
     return { exitCode: 0, output: [USAGE], errors: [] };
   }
-  const cases = await checkCases(input, flags.value.rule ?? []);
+  const cases = await checkCases(input, { rules: flags.value.rule ?? [] });
   if (cases.exitCode === 2) {
     return cases;
   }

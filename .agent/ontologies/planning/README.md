@@ -19,8 +19,11 @@ anything here, follow
 ## The families of rules
 
 Each rule that is a query is in one family: what is said of it is in `rules/<family>.ttl`, and its
-cases are in `cases/rules/<family>.json`. The other files there hold the cases of the rules that are shapes, and of
-the reading of a page.
+cases are in `cases/rules/<family>.json`. The rules that are shapes are in a family too, which has the name of their
+file in `shapes/`, and the faults that stop a page from being read are in the family `reading`. A rule whose cases are
+in the file of another family is refused by name.
+
+The families of the rules that are queries:
 
 | Family     | What its rules speak of                                              |
 | ---------- | -------------------------------------------------------------------- |
