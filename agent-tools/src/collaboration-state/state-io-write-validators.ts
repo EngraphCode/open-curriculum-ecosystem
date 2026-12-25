@@ -9,9 +9,7 @@ import { checkCollaborationSurfaceContract, type ContractSchemaId } from './surf
  * then Ajv schema validation of the same raw text. Owned here so state-io
  * stays a thin orchestration surface and every state-io write path for a
  * surface is provably the same composition (active-claims twice,
- * closed-claims and comms-event once each). The active-claims registry has
- * one OTHER writer with its own differently-composed gate:
- * commit-queue/registry.ts.
+ * closed-claims and comms-event once each).
  *
  * On a contract failure the Err arm carries the parser's ORIGINAL error
  * (`causeError`), never the check's path-prefixed wrapper; on malformed
@@ -33,10 +31,6 @@ export function closedClaimsWriteValidator(path: string): WriteValidator {
 
 export function commsEventWriteValidator(path: string): WriteValidator {
   return (text) => contractThenSchema('comms-event.schema.json', path, text);
-}
-
-export function commitQueueIntentWriteValidator(path: string): WriteValidator {
-  return (text) => contractThenSchema('commit-queue-intent.schema.json', path, text);
 }
 
 async function contractThenSchema(

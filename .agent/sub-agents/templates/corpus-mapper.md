@@ -1,4 +1,6 @@
 ---
+node: template
+role: runner
 description: Read-only leaf-signal extractor for the corpus-analysis map workflow stage. Dispatched exclusively via the Workflow agent() agentType option; never invoke for interactive delegation. Reads one time-contiguous window's corpus files in full and answers only through the schema-forced structured output call.
 platforms:
   - claude

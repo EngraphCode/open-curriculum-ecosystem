@@ -12,7 +12,6 @@ export function usage(): string {
     '  agent-identity',
     '  arc-metrics',
     '  collaboration-state',
-    '  commit-queue',
     '  branch-touched-files',
     '  context-cost',
     '  coordination',

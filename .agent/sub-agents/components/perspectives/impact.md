@@ -1,3 +1,7 @@
+---
+node: perspective
+---
+
 # Perspective: Impact
 
 - **Question**: Does the work serve the impact it exists for, and is that the right impact? Is it

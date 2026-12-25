@@ -1,4 +1,6 @@
 ---
+node: template
+role: implementer
 description: Only when started with a brief by the coordinator or a session with no coordinator on its computer. A builder, the Implementer variant of .agent/sub-agents/roles.md, on the strong tier that builds exploratory code, for one tightly briefed building job where the work is exploratory and has no framework to follow yet. It starts no workflow, and no agent but job-card runners and Cricket suites. Not for planning, a check before reliance, a review or volume work, which go to planner, adjudicator, reviewer and implementer.
 platforms:
   - claude

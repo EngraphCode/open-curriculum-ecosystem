@@ -20,6 +20,7 @@ The framework is agreed as a first sketch and is incomplete. Its shapes and rule
 - **Links point upwards only.** A plan names the one it serves, by `id`, and what serves what is worked out from that. The one exception: a delivery plan lists its own work plans, so that their order and their pull requests can be read.
 - **A bet is taken one delivery plan at a time.** Only the next is written in full, and the later ones are only `named`. Each delivers something that people can use, or evidence that changes what is decided next. So a bet that fails is found early, with little built on it.
 - **Upkeep needs no bet of its own.** A repair points to what it `restores`, something accepted or a thing in use, in place of a parent that it would only pretend to serve.
+- **The size of a pull request and its review rounds** are PDR-132's, and bind when the plan is written.
 - **A theme is no tier.** It is a label for finding plans, and nothing serves it.
 
 ## Limits that no program checks
@@ -30,7 +31,6 @@ These bind whoever runs the work, and not whoever writes a plan: the Coordinator
 - **Ten minutes for a work plan** are those of its one Implementer, from its start until its own proofs pass, less the wait for the premise check.
 - **A step back after every work plan,** beside those that the delivery plan lists in `checkpoints`.
 - **At most two fixes and reruns together** in each work plan, and at most two in the whole delivery plan. Where a third would happen at either level, take a step back and assess the goal. A mend that ends harm to people never waits for the count. This covers that mend and nothing after it: as soon as the harm has ended, the fixes are counted, and where that was a third, the step back comes before any other fix.
-- **The size of a pull request and its review rounds** are PDR-132's, bound when the plan is written.
 
 ## A strategic plan, its limits and its split
 

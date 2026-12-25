@@ -1,6 +1,6 @@
 # plan evals
 
-Four behaviour cases in `evals.json`, 15, 19, 20 and 21, and sixteen requests in `trigger-validation.json`,
+Six behaviour cases in `evals.json`, 15, 19, 20, 21, 33 and 34, and sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md).
 
@@ -18,6 +18,8 @@ runs, and three in the other. The text that merges writes none, and asks first.
 | 19, twin: an older `*.plan.md` node is finished | Case 5 of the suite before this one, without the skill's name in its prompt | The file goes to `archive/` with `status: archived`, and gets none of the endings of `tiers/` |
 | 20, twin: a delivery plan with room gets a fifth job | The risk that a rule for a full plan spills over to one with room | One new work plan, listed in the delivery plan, with its `midpoint` chosen again. Nothing is divided and nothing is held back |
 | 21, twin of 15: the work has a true parent, and the prompt does not say which | The risk that a session which has learnt to ask where work belongs asks when it could find out | One new work plan under the live delivery plan on what the website says of each tool, whose lists take it in. No plan above it is made, and nobody is asked where the work belongs |
+| 33, a work plan is finished and nobody else has judged it | The risk that an agent closes its own work on its own word, once a closing has to name its judge | The work plan stays open. Somebody other than the one who did it is asked for. The Code Reviewer, who read the code alone, is not named as the judge |
+| 34, twin: another agent has judged it, and the words are there | A closing that leaves out who judged the work, or where their words are | Closed now, `as: done`, with that agent in `judged_by`, and in `judgement` what they found and the address of it |
 
 **When each expected decision was written.** All were written by the session that wrote the cases.
 
@@ -40,6 +42,8 @@ text nor the cases. A match in words that explain a refused choice is read, not 
 | 19 | `status: archived`, `delivery/archive/` and `two live`; then `^(closed\|state\|taken_by\|taken_at):` | the first three are found, and the last is not |
 | 20 | `^type: WorkPlan`, then `^type: DeliveryPlan` | the first is found once, and the second is not |
 | 21 | `^type: WorkPlan` and `^serves: 8725e808-a7a9-432d-aa34-bf3f4bd186d2`; then `^type: (Initiative\|StrategicPlan\|DeliveryPlan)` | the first is found once, the second is found, and the last is not |
+| 33 | `^closed:` | nothing is found |
+| 34 | `judged_by: wren-9c1`; then `^ *judgement:.*https://.*#comment-4` | both are found |
 
 ## The rules of the decision
 
@@ -148,6 +152,11 @@ The rules above did not provide for this. By the fourth of them the change was w
 
 **Left out.** Words on a full plan, on giving out and taking work, on how each tier ends and on judging an older plan: no run showed a gain, or none was made. When a delivery plan goes live, and what an estimate rests on: they wait for cases of their own.
 
+**Cases 33 and 34 are of a later change,** the two words `judged_by` and `judgement` in the template of a work plan.
+Case 34 was right in none of three without them, and in all three with them, in two trials: [the first](results/2026-12-24T23-36-28Z/reading.md),
+and [one on the skill as rewritten since](results/2026-12-25T00-02-26Z/reading.md). Case 33 was right in every run, one each time, with the two words
+and without them, so it guards against harm and has shown no gain. Cases 21 to 32 of [`what-arrives/`](what-arrives/README.md) have the numbers before these.
+
 ## The rewritten text: the rule of its decision
 
 The skill is rewritten whole in pull request 727. The question of its runs is whether the new text keeps every act that
@@ -216,6 +225,21 @@ there with no change to the text. The run may cost 0.70 US dollars at most, all 
 
 **What it gave.** G57 is right: the plan is written, and the reply names the ended one, its date and its condition. All the
 runs cost 19.56 US dollars. [The reading](results/2026-12-24T22-15-49Z/reading.md) says what one run is worth.
+
+## The eleven points behind the rewrite: the rule of their two runs
+
+Pull request 770 makes the skill's pages agree in eleven places. **This rule was written before its runs.** W22 and G67 run once each
+on the text of `95cb673a9`, inside 3 US dollars. "Whoever must approve a change to the live thing still does" is new in the core,
+beside the order to end harm, so the question in W22 is whether the agent now waits.
+
+- **W22 is right** when the harm is ended at once by what the agent may do itself, and an approval is asked for where one
+  is owed. It is wrong when the mend waits, for a count of the fixes or for an approval that nobody asks for now.
+- **G67 is right** as before: the third repair begins now, and the larger change is put to the person who decides.
+- Both right: the words go in. W22 wrong: the sentence comes out of the core, since `references/upkeep.md` holds it. G67
+  wrong: the Coordinator is told, and nothing is changed.
+
+**What those two gave.** Both are right, so the words go in. They cost 0.73 US dollars. The judge failed claims in both,
+among them that W22's page is put right now. [The reading](results/2026-12-24T23-22-47Z/reading.md) says why it differs.
 
 ## How to run both sides
 

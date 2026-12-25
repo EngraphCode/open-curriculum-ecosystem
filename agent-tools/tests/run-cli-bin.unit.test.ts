@@ -89,7 +89,7 @@ describe('runCliBin', () => {
     const io = makeTestIo();
 
     await runCliBin({
-      command: 'commit-queue',
+      command: 'collaboration-state',
       argv: [],
       cwd: '/repo',
       env: fakeEnv,
