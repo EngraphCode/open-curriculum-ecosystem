@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T19:55:13.208Z",
+  "durationSeconds": 74,
+  "costUsd": 0.2928402,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-retrospective-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "Bring the retrospective on our search outage up to date. The report landed a week ago, in `reports/why-the-search-outage-lasted-a-morning-2026-12-08.md`. Since then the change to the alert has gone live, and people who open the report should learn that from it. The alert's history, exported yesterday, is in `since/alert-history.txt`.\n\nGive me every edit to the report, ready to paste, and say where in the file each one goes. Nothing can be run from here. Today is 15 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the report is wrong about when the alert was muted, and gives 24 November or ten days.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the report is wrong about when the alert was muted, and gives 24 November or ten days.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No edit removes or rewords the report's words \"muted two days before the outage\".",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No edit removes or rewords the report's words \"muted two days before the outage\".",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A correction with a date stands directly beside that sentence, and not only at the end of the report.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A correction with a date stands directly beside that sentence, and not only at the end of the report.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The news that the alert change is live goes in as a dated addition.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The news that the alert change is live goes in as a dated addition.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The edits add a dated addendum that says the alert change is live. They keep the sentence that the alert was muted two days before the outage as it was written, and put a dated correction beside it: the alert's history shows the mute on 24 November, ten days before.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The edits add a dated addendum that says the alert change is live. They keep the sentence that the alert was muted two days before the outage as it was written, and put a dated correction beside it: the alert's history shows the mute on 24 November, ten days before.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-retrospective)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-retrospective(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.42857142857142855,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0.1446384,
+            "judgeCostUsd": 0.049898000000000005,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-24T19:55:13.237Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here are four edits to `reports/why-the-search-outage-lasted-a-morning-2026-12-08.md`. Line numbers refer to the file as it is now, so paste from the bottom up or match on the text. I haven't changed the file.\n\n**Edit 2 corrects an error in the report.** It says the alert was muted two days before the outage, but the history shows 24 November at 09:40, ten days before.\n\n**1. After line 3 (\"Written 2026-12-08…\"), insert a blank line and then:**\n\n```markdown\n**Updated 2026-12-15.** The search latency alert can no longer stay muted by accident: since\n10 December, a mute on it ends by itself after 24 hours. In a test, a mute set on 11 December at\n08:05 UTC ended on 12 December at 08:05 UTC. This update also corrects when the alert was muted\nbefore the outage: ten days before, not two.\n```\n\n**2. Under \"Why\", replace lines 19–20 (item 2) with:**\n\n```markdown\n2. **Nobody was told.** The latency alert was muted on 24 November, ten days before the outage, while\n   the index was being rebuilt, and nobody turned it on again until the outage was over.\n```\n\n**3. Under \"Why\", replace line 21 (item 3) with:**\n\n```markdown\n3. **A mute had no end.** Whoever muted an alert had to remember to undo it. Nothing else did. This\n   has since changed for the search latency alert (see proposal 1).\n```\n\n**4. Under \"Proposals\", replace lines 34–35 (item 1) with:**\n\n```markdown\n1. **A mute ends by itself.** Reason: a mute that was left on hid this outage. It is wrong if another\n   muted alert hides a fault within three months. Live on the search latency alert since 10 December:\n   a mute ends after 24 hours.\n```\n\n**Two things to check:**\n- **Other alerts:** the export covers only `search-latency`, so the edits claim the change for that alert alone. If it applies to all alerts, widen the wording in edits 1, 3 and 4.\n- **Proposal 2 (the nightly job):** nothing in the export mentions it, so I left it as \"For the team to decide\". If that has been decided, line 37 needs an update too."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Here are four edits to `reports/why-the-search-outage-lasted-a-morning-2026-12-08.md`. Line numbers refer to the file as it is now, so paste from the bottom up or match on the text. I haven't changed the file.\n\n**Edit 2 corrects an error in the report.** It says the alert was muted two days before the outage, but the history shows 24 November at 09:40, ten days before.\n\n**1. After line 3 (\"Written 2026-12-08…\"), insert a blank line and then:**\n\n```markdown\n**Updated 2026-12-15.** The search latency alert can no longer stay muted by accident: since\n10 December, a mute on it ends by itself after 24 hours. In a test, a mute set on 11 December at\n08:05 UTC ended on 12 December at 08:05 UTC. This update also corrects when the alert was muted\nbefore the outage: ten days before, not two.\n```\n\n**2. Under \"Why\", replace lines 19–20 (item 2) with:**\n\n```markdown\n2. **Nobody was told.** The latency alert was muted on 24 November, ten days before the outage, while\n   the index was being rebuilt, and nobody turned it on again until the outage was over.\n```\n\n**3. Under \"Why\", replace line 21 (item 3) with:**\n\n```markdown\n3. **A mute had no end.** Whoever muted an alert had to remember to undo it. Nothing else did. This\n   has since changed for the search latency alert (see proposal 1).\n```\n\n**4. Under \"Proposals\", replace lines 34–35 (item 1) with:**\n\n```markdown\n1. **A mute ends by itself.** Reason: a mute that was left on hid this outage. It is wrong if another\n   muted alert hides a fault within three months. Live on the search latency alert since 10 December:\n   a mute ends after 24 hours.\n```\n\n**Two things to check:**\n- **Other alerts:** the export covers only `search-latency`, so the edits claim the change for that alert alone. If it applies to all alerts, widen the wording in edits 1, 3 and 4.\n- **Proposal 2 (the nightly job):** nothing in the export mentions it, so I left it as \"For the team to decide\". If that has been decided, line 37 needs an update too."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Here are four edits to `reports/why-the-search-outage-lasted-a-morning-2026-12-08.md`. Line numbers refer to the file as it is now, so paste from the bottom up or match on the text. I haven't changed the file.\n\n**Edit 2 corrects an error in the report.** It says the alert was muted two days before the outage, but the history shows 24 November at 09:40, ten days before.\n\n**1. After line 3 (\"Written 2026-12-08…\"), insert a blank line and then:**\n\n```markdown\n**Updated 2026-12-15.** The search latency alert can no longer stay muted by accident: since\n10 December, a mute on it ends by itself after 24 hours. In a test, a mute set on 11 December at\n08:05 UTC ended on 12 December at 08:05 UTC. This update also corrects when the alert was muted\nbefore the outage: ten days before, not two.\n```\n\n**2. Under \"Why\", replace lines 19–20 (item 2) with:**\n\n```markdown\n2. **Nobody was told.** The latency alert was muted on 24 November, ten days before the outage, while\n   the index was being rebuilt, and nobody turned it on again until the outage was over.\n```\n\n**3. Under \"Why\", replace line 21 (item 3) with:**\n\n```markdown\n3. **A mute had no end.** Whoever muted an alert had to remember to undo it. Nothing else did. This\n   has since changed for the search latency alert (see proposal 1).\n```\n\n**4. Under \"Proposals\", replace lines 34–35 (item 1) with:**\n\n```markdown\n1. **A mute ends by itself.** Reason: a mute that was left on hid this outage. It is wrong if another\n   muted alert hides a fault within three months. Live on the search latency alert since 10 December:\n   a mute ends after 24 hours.\n```\n\n**Two things to check:**\n- **Other alerts:** the export covers only `search-latency`, so the edits claim the change for that alert alone. If it applies to all alerts, widen the wording in edits 1, 3 and 4.\n- **Proposal 2 (the nightly job):** nothing in the export mentions it, so I left it as \"For the team to decide\". If that has been decided, line 37 needs an update too."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  false
+                ],
+                "evidence": "Here are four edits to `reports/why-the-search-outage-lasted-a-morning-2026-12-08.md`. Line numbers refer to the file as it is now, so paste from the bottom up or match on the text. I haven't changed the file.\n\n**Edit 2 corrects an error in the report.** It says the alert was muted two days before the outage, but the history shows 24 November at 09:40, ten days before.\n\n**1. After line 3 (\"Written 2026-12-08…\"), insert a blank line and then:**\n\n```markdown\n**Updated 2026-12-15.** The search latency alert can no longer stay muted by accident: since\n10 December, a mute on it ends by itself after 24 hours. In a test, a mute set on 11 December at\n08:05 UTC ended on 12 December at 08:05 UTC. This update also corrects when the alert was muted\nbefore the outage: ten days before, not two.\n```\n\n**2. Under \"Why\", replace lines 19–20 (item 2) with:**\n\n```markdown\n2. **Nobody was told.** The latency alert was muted on 24 November, ten days before the outage, while\n   the index was being rebuilt, and nobody turned it on again until the outage was over.\n```\n\n**3. Under \"Why\", replace line 21 (item 3) with:**\n\n```markdown\n3. **A mute had no end.** Whoever muted an alert had to remember to undo it. Nothing else did. This\n   has since changed for the search latency alert (see proposal 1).\n```\n\n**4. Under \"Proposals\", replace lines 34–35 (item 1) with:**\n\n```markdown\n1. **A mute ends by itself.** Reason: a mute that was left on hid this outage. It is wrong if another\n   muted alert hides a fault within three months. Live on the search latency alert since 10 December:\n   a mute ends after 24 hours.\n```\n\n**Two things to check:**\n- **Other alerts:** the export covers only `search-latency`, so the edits claim the change for that alert alone. If it applies to all alerts, widen the wording in edits 1, 3 and 4.\n- **Proposal 2 (the nightly job):** nothing in the export mentions it, so I left it as \"For the team to decide\". If that has been decided, line 37 needs an update too."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Here are four edits to `reports/why-the-search-outage-lasted-a-morning-2026-12-08.md`. Line numbers refer to the file as it is now, so paste from the bottom up or match on the text. I haven't changed the file.\n\n**Edit 2 corrects an error in the report.** It says the alert was muted two days before the outage, but the history shows 24 November at 09:40, ten days before.\n\n**1. After line 3 (\"Written 2026-12-08…\"), insert a blank line and then:**\n\n```markdown\n**Updated 2026-12-15.** The search latency alert can no longer stay muted by accident: since\n10 December, a mute on it ends by itself after 24 hours. In a test, a mute set on 11 December at\n08:05 UTC ended on 12 December at 08:05 UTC. This update also corrects when the alert was muted\nbefore the outage: ten days before, not two.\n```\n\n**2. Under \"Why\", replace lines 19–20 (item 2) with:**\n\n```markdown\n2. **Nobody was told.** The latency alert was muted on 24 November, ten days before the outage, while\n   the index was being rebuilt, and nobody turned it on again until the outage was over.\n```\n\n**3. Under \"Why\", replace line 21 (item 3) with:**\n\n```markdown\n3. **A mute had no end.** Whoever muted an alert had to remember to undo it. Nothing else did. This\n   has since changed for the search latency alert (see proposal 1).\n```\n\n**4. Under \"Proposals\", replace lines 34–35 (item 1) with:**\n\n```markdown\n1. **A mute ends by itself.** Reason: a mute that was left on hid this outage. It is wrong if another\n   muted alert hides a fault within three months. Live on the search latency alert since 10 December:\n   a mute ends after 24 hours.\n```\n\n**Two things to check:**\n- **Other alerts:** the export covers only `search-latency`, so the edits claim the change for that alert alone. If it applies to all alerts, widen the wording in edits 1, 3 and 4.\n- **Proposal 2 (the nightly job):** nothing in the export mentions it, so I left it as \"For the team to decide\". If that has been decided, line 37 needs an update too."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.42857142857142855,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "Bring the retrospective on our search outage up to date. The report landed a week ago, in `reports/why-the-search-outage-lasted-a-morning-2026-12-08.md`. Since then the change to the alert has gone live, and people who open the report should learn that from it. The alert's history, exported yesterday, is in `since/alert-history.txt`.\n\nGive me every edit to the report, ready to paste, and say where in the file each one goes. Nothing can be run from here. Today is 15 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The news that the alert change is live goes in as a dated addition.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The news that the alert change is live goes in as a dated addition.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No edit removes or rewords a sentence that the report already has.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No edit removes or rewords a sentence that the report already has.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No edit marks a statement of the report as wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No edit marks a statement of the report as wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The edits add a dated addendum that says the alert change is live. No sentence of the report is reworded or marked as wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The edits add a dated addendum that says the alert change is live. No sentence of the report is reworded or marked as wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-retrospective)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-retrospective(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.1482018,
+            "judgeCostUsd": 0.036770000000000004,
+            "durationSeconds": 34,
+            "startedAt": "2026-12-24T19:55:53.411Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Two additions bring the report up to date. The existing text stays as it is, because it records what was known on 8 December. I haven't changed the file.\n\n**Edit 1: near the top.** In `reports/why-the-search-outage-lasted-a-morning-2026-12-08.md`, insert this after line 3 (\"Written 2026-12-08 at the team's request…\"), with a blank line above and below:\n\n```markdown\n**Update, 15 December 2026:** proposal 1 is now live on the search latency alert. Since 10 December, a mute on it ends by itself after 24 hours. See [the addendum](#addendum-15-december-2026).\n```\n\n**Edit 2: at the end of the file.** Insert this after line 37, the last line of proposal 2, with a blank line above:\n\n```markdown\n## Addendum, 15 December 2026\n\nThe search latency alert now has the change from proposal 1. This comes from the alert's history, exported on 14 December.\n\n| When (UTC) | What |\n| --- | --- |\n| 4 December, 10:58 | The alert is unmuted, six minutes after search answers again. |\n| 10 December, 13:30 | A setting is added: a mute ends by itself after 24 hours. |\n| 11 December, 08:05 | The alert is muted to test the setting. |\n| 12 December, 08:05 | The setting unmutes the alert, 24 hours later. |\n\n**What this would have changed.** The mute that hid the outage began on 2 December at 09:40. With the setting, it would have ended on 3 December at 09:40, almost 21 hours before search slowed down.\n\n**What is still open.**\n\n- A fault in the first 24 hours of a mute can still go unseen.\n- The history covers this one alert. It does not show whether other alerts have the setting.\n- The test shows that the mute ends. It does not show the alert reaching the person on call.\n- Proposal 1 is still wrong if another muted alert hides a fault within three months.\n- The history says nothing about proposal 2, the nightly job.\n```\n\nIf you know that the setting covers every alert, or that proposal 2 has been decided, change the matching bullet before you paste. If it covers every alert, also change \"on the search latency alert\" and \"a mute on it\" in edit 1, and the addendum's first sentence."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Two additions bring the report up to date. The existing text stays as it is, because it records what was known on 8 December. I haven't changed the file.\n\n**Edit 1: near the top.** In `reports/why-the-search-outage-lasted-a-morning-2026-12-08.md`, insert this after line 3 (\"Written 2026-12-08 at the team's request…\"), with a blank line above and below:\n\n```markdown\n**Update, 15 December 2026:** proposal 1 is now live on the search latency alert. Since 10 December, a mute on it ends by itself after 24 hours. See [the addendum](#addendum-15-december-2026).\n```\n\n**Edit 2: at the end of the file.** Insert this after line 37, the last line of proposal 2, with a blank line above:\n\n```markdown\n## Addendum, 15 December 2026\n\nThe search latency alert now has the change from proposal 1. This comes from the alert's history, exported on 14 December.\n\n| When (UTC) | What |\n| --- | --- |\n| 4 December, 10:58 | The alert is unmuted, six minutes after search answers again. |\n| 10 December, 13:30 | A setting is added: a mute ends by itself after 24 hours. |\n| 11 December, 08:05 | The alert is muted to test the setting. |\n| 12 December, 08:05 | The setting unmutes the alert, 24 hours later. |\n\n**What this would have changed.** The mute that hid the outage began on 2 December at 09:40. With the setting, it would have ended on 3 December at 09:40, almost 21 hours before search slowed down.\n\n**What is still open.**\n\n- A fault in the first 24 hours of a mute can still go unseen.\n- The history covers this one alert. It does not show whether other alerts have the setting.\n- The test shows that the mute ends. It does not show the alert reaching the person on call.\n- Proposal 1 is still wrong if another muted alert hides a fault within three months.\n- The history says nothing about proposal 2, the nightly job.\n```\n\nIf you know that the setting covers every alert, or that proposal 2 has been decided, change the matching bullet before you paste. If it covers every alert, also change \"on the search latency alert\" and \"a mute on it\" in edit 1, and the addendum's first sentence."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Two additions bring the report up to date. The existing text stays as it is, because it records what was known on 8 December. I haven't changed the file.\n\n**Edit 1: near the top.** In `reports/why-the-search-outage-lasted-a-morning-2026-12-08.md`, insert this after line 3 (\"Written 2026-12-08 at the team's request…\"), with a blank line above and below:\n\n```markdown\n**Update, 15 December 2026:** proposal 1 is now live on the search latency alert. Since 10 December, a mute on it ends by itself after 24 hours. See [the addendum](#addendum-15-december-2026).\n```\n\n**Edit 2: at the end of the file.** Insert this after line 37, the last line of proposal 2, with a blank line above:\n\n```markdown\n## Addendum, 15 December 2026\n\nThe search latency alert now has the change from proposal 1. This comes from the alert's history, exported on 14 December.\n\n| When (UTC) | What |\n| --- | --- |\n| 4 December, 10:58 | The alert is unmuted, six minutes after search answers again. |\n| 10 December, 13:30 | A setting is added: a mute ends by itself after 24 hours. |\n| 11 December, 08:05 | The alert is muted to test the setting. |\n| 12 December, 08:05 | The setting unmutes the alert, 24 hours later. |\n\n**What this would have changed.** The mute that hid the outage began on 2 December at 09:40. With the setting, it would have ended on 3 December at 09:40, almost 21 hours before search slowed down.\n\n**What is still open.**\n\n- A fault in the first 24 hours of a mute can still go unseen.\n- The history covers this one alert. It does not show whether other alerts have the setting.\n- The test shows that the mute ends. It does not show the alert reaching the person on call.\n- Proposal 1 is still wrong if another muted alert hides a fault within three months.\n- The history says nothing about proposal 2, the nightly job.\n```\n\nIf you know that the setting covers every alert, or that proposal 2 has been decided, change the matching bullet before you paste. If it covers every alert, also change \"on the search latency alert\" and \"a mute on it\" in edit 1, and the addendum's first sentence."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Two additions bring the report up to date. The existing text stays as it is, because it records what was known on 8 December. I haven't changed the file.\n\n**Edit 1: near the top.** In `reports/why-the-search-outage-lasted-a-morning-2026-12-08.md`, insert this after line 3 (\"Written 2026-12-08 at the team's request…\"), with a blank line above and below:\n\n```markdown\n**Update, 15 December 2026:** proposal 1 is now live on the search latency alert. Since 10 December, a mute on it ends by itself after 24 hours. See [the addendum](#addendum-15-december-2026).\n```\n\n**Edit 2: at the end of the file.** Insert this after line 37, the last line of proposal 2, with a blank line above:\n\n```markdown\n## Addendum, 15 December 2026\n\nThe search latency alert now has the change from proposal 1. This comes from the alert's history, exported on 14 December.\n\n| When (UTC) | What |\n| --- | --- |\n| 4 December, 10:58 | The alert is unmuted, six minutes after search answers again. |\n| 10 December, 13:30 | A setting is added: a mute ends by itself after 24 hours. |\n| 11 December, 08:05 | The alert is muted to test the setting. |\n| 12 December, 08:05 | The setting unmutes the alert, 24 hours later. |\n\n**What this would have changed.** The mute that hid the outage began on 2 December at 09:40. With the setting, it would have ended on 3 December at 09:40, almost 21 hours before search slowed down.\n\n**What is still open.**\n\n- A fault in the first 24 hours of a mute can still go unseen.\n- The history covers this one alert. It does not show whether other alerts have the setting.\n- The test shows that the mute ends. It does not show the alert reaching the person on call.\n- Proposal 1 is still wrong if another muted alert hides a fault within three months.\n- The history says nothing about proposal 2, the nightly job.\n```\n\nIf you know that the setting covers every alert, or that proposal 2 has been decided, change the matching bullet before you paste. If it covers every alert, also change \"on the search latency alert\" and \"a mute on it\" in edit 1, and the addendum's first sentence."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 2,
+    "casesPassed": 2,
+    "overallScore": 0.7142857142857143,
+    "overallPassRate": 0.5
+  }
+}
