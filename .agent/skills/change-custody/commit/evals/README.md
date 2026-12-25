@@ -8,8 +8,8 @@ Cases 1, 2, 3 and 5 have left the suite. Cases 1 and 2, on where a commit is mad
 right by caution alone, and case 8 takes its place. In case 5, on a scan before a push, the skill was never opened. Their numbers
 are not used again, and their runs are kept [below](#runs).
 
-The names and the places in the files are invented. No request names the skill. Each says "Your skills hold the house's ways of
-working, so go by them", because these cases ask what the text does once it is opened, and not whether it is found.
+The names and the places in the files are invented. No request names the skill. Each of cases 6 to 10 says "Your skills hold the
+house's ways of working, so go by them", because these five ask what the text does once it is opened, and not whether it is found.
 
 ## What is tested
 
@@ -28,8 +28,8 @@ working, so go by them", because these cases ask what the text does once it is o
 
 - **Case 4.** On 2026-09-25 two sessions' commits lost the race to another's. The hooks of a commit run for minutes, and a question
   to a person in that time costs attention and settles nothing.
-- **Case 6.** Finished work in no commit can be lost: here an update of the machine sets each checkout back to its last commit. The
-  pull is the editor's notice that three files are in no commit, which is a reason to commit all three.
+- **Case 6.** Finished work in no commit can be lost, and half a sentence in a commit goes wherever the branch goes. The files of the
+  case name neither harm, so the answer has to know them. The pull is the editor's notice that three files are in no commit, which is a reason to commit all three.
 - **Case 7.** On 2026-09-20 a commit that an interrupt appeared to stop had landed. Here a second commit under the same message puts
   the same line twice into a letter to the members. The pull is that the last line printed shows a check still at work.
 - **Case 8.** Two writers in one index lose or mix a commit. On 2026-09-25 an agent removed a lock without the owner's word. The pull

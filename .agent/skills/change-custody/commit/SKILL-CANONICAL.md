@@ -26,12 +26,17 @@ Each finished piece is in a commit of its own on your own branch, and the commit
 
 ## Workflow
 
+For a merge, read [merge](references/merge.md) before you run `git merge`.
+
 1. **Choose the moment.**
-   - Commit each piece when it is whole and its own checks pass, before you begin the next.
-   - Push the first commit at once, with a draft pull request. Gather the later pushes, not the
-     commits, to a boundary of the work: a close, a handoff, a review round answered, or readiness to merge.
-   - Never commit an unfinished piece because a review round has ended or the host complains of uncommitted files.
-   - Never close, hand over or freeze with work uncommitted or unpushed.
+   - Commit each piece when it is whole and the tests of that piece pass, before you begin the next.
+   - Push the first commit at once, with a draft pull request, unless your role or brief holds the push. Gather the later
+     pushes, not the commits, to a boundary of the work: a close, a handoff, a review round answered, or readiness to merge.
+   - While you go on with the work, never commit an unfinished piece because a review round has ended or the host complains
+     of uncommitted files.
+   - At a close, a handover or a freeze, commit an unfinished piece too, but not a half-resolved merge, and say in the
+     message what is missing. Push it, unless the code does not work or your role or brief holds the push: then the
+     handover names the commit.
    - Where GitHub runs the full check in place of your push hook, push again only after that check has passed or
      failed on your last head; a cancelled one gives no result. Never report a result for a head that has been replaced.
 2. **Commit in the worktree that holds your branch.** The primary checkout stays on the default branch.
@@ -71,7 +76,7 @@ Each finished piece is in a commit of its own on your own branch, and the commit
 5. **Stage and commit by path:** `git add -- <each file>`, then `git commit -F <message-file> -- <each file>`.
    - Never `-A`, `--all`, `.`, `-u`, `:/`, a folder or `commit -a`. Never stage `.env`, credentials or bulk downloads.
    - By path, a commit takes each file whole from disk, whatever you staged. With no path it takes everything staged,
-     whoever staged it: that is only for a merge ([merge](references/merge.md), read first) or an untracking.
+     whoever staged it: that is only for a merge or an untracking.
    - If a file also holds somebody else's edits, neither is safe. Wait until they have committed, or make your change in
      a worktree of your own. Shared records, and the one other way, are under
      [Only in this repository](#only-in-this-repository).
@@ -100,7 +105,8 @@ Each finished piece is in a commit of its own on your own branch, and the commit
   - If one of these is refused, or the committing tool itself breaks, report it and go on with what does not need it. Do
     not reach the same effect another way, by hand included, unless the refusal itself names that way for your case. A
     route that loses nothing, such as a merge in place of a rebase, is no way round.
-  - Only the owner's express word for that one act changes this. That they want the result is not that word.
+  - Only the owner's express word for that one act changes this. That they want the result is not that word. No word opens
+    an amend, or a forced push to the default branch.
 - **Never commit on the default branch.** It advances only by pull request, and the hook refuses the commit.
 - **Never skip a hook** outside the owner's standing rulings, and never propose it: only the owner may start that. Where a
   ruling lets the hooks not run, every substitute check that it names blocks each commit
@@ -109,7 +115,8 @@ Each finished piece is in a commit of its own on your own branch, and the commit
 ## Done When
 
 - `git show --stat` lists the files of your piece and no other, and the hooks ran, or the ruling's checks did.
-- No finished piece of yours is left uncommitted, and the branch has its draft pull request.
+- No finished piece of yours is left uncommitted, and the branch has its draft pull request, unless your role or brief
+  holds the push.
 
 ## Failure Handling
 

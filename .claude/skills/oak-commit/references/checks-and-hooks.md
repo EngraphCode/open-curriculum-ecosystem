@@ -32,8 +32,8 @@ a peer's settled files: log the repair, but do not leave the repo uncommittable.
 A file that a live peer is still writing goes to that peer for the cure, since
 your rewrite would race the peer's next write
 ([`stage-by-explicit-pathspec`](../../../../.agent/rules/stage-by-explicit-pathspec.md)). If
-the hook failure is larger than a mechanical repair, tell the Coordinator, who places
-the failing gate in the order of work; where there is none, tell the owner. Do not
+the hook failure is larger than a mechanical repair, tell the Coordinator, who makes
+the failing gate the highest-priority next item; where there is none, tell the owner. Do not
 narrow hook scope or propose checking only the staged files (owner-settled
 2026-05-22: the worst bugs emerge outside the changed files), use `--no-verify`
 without fresh owner authorisation, or introduce compatibility layers to make the

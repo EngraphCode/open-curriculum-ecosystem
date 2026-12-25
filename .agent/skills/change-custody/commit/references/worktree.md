@@ -10,7 +10,8 @@ and names the paths to that seat.
 **A clone that only you use,** such as a cloud session's, commits on its own branch, as a worktree does.
 
 **The message file where the hooks do not run** under a standing ruling goes where
-[`cloud-environment.md`](../../../../claude-harness-integrations/cloud-environment.md) says, under the real git directory.
+[`cloud-environment.md`](../../../../claude-harness-integrations/cloud-environment.md) says, under the real git directory and
+under a name only you use.
 
 **The author and committer** come from the session's `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables.
 

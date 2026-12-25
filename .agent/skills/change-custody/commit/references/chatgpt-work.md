@@ -14,6 +14,13 @@ apply, as text. The Invariants still bind except for the
 exact standing `HUSKY=0` ruling recorded in
 [`no-verify-requires-fresh-authorisation`](../../../../rules/no-verify-requires-fresh-authorisation.md).
 
+Three orders of the main file change here:
+
+- **Step 3, the render.** Do not render; say in the pull request that the copies are not rendered.
+- **Steps 4 and 5, where they send you to `worktree.md`.** The message file goes in your own scratch folder. For an untrack, the
+  last paragraph of `worktree.md` still holds.
+- **Step 5, with the connector.** It falls away: name each file in the write.
+
 1. Check the proposed message by hand against the table under these steps, which
    holds the preset's rules; both
    `footer-leading-blank` traps, in `footer-trap-amend.md`; and, for every message, the marks of a
