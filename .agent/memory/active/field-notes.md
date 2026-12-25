@@ -942,6 +942,66 @@ lesson goes.
   verdict goes smoothly, so no agent would open a skill for it. The check has to stand inside an
   act that cannot be missed, such as handing work back.
 
+_Union note, 2026-12-25: the next two entries were written on the branch
+`coordination/2026-12-24-97fb99` against this page as it stood before its rotation of
+2026-12-24, and are carried here word for word._
+
+## 2026-12-24 — Alder spins Sapling (87ec99), Coordinator: the session's skill use
+
+Written by an Implementer from the Coordinator's judgements, which are the seat's report on itself.
+
+### Skill use
+
+- `skill:start-right` changed: asked for at the opening; its reading order found the live state
+  before any act.
+- `skill:checkpoint` changed: its work-safety evidence and its scan showed that the scripts by which
+  all sessions share the computer stood only in a temporary folder. They are saved now.
+- `skill:field-notes` missed: it is meant for every session from the first action, and it has no
+  recorded use in this one. Notes were written without it.
+- No skill was called, and one was wanted, for a design that would have let a counted set of weak
+  eval suites through a check. PDR-126 forbids that. The Implementer found it before anything was
+  built. The moment wanted a search of the decision records before the design, not after.
+- No skill was called, and one was wanted, for an edit that replaced a ratified sentence of the
+  validation strategy. A reader caught it (pull request 657), and the sentence was put back. The
+  moment wanted a comparison with the ratified text before the edit was handed over.
+- `skill-candidate:` making-and-changing-skills: make a new skill or change one, with its evals. The
+  work of this session on eval suites wanted it. `author-skills` covers some of this, but it is
+  under assessment, so no session is offered it.
+
+## 2026-12-24 — Callisto herds Radiance (d71bb0), Coordinator: the guard lane's close
+
+Two days, one lane, a session compacted many times. One instance each, but for the first, which is the
+second of its kind.
+
+- **A branch that stands on another waits for that one's merge before its own last push** (two
+  instances on one day). A pull request had taken in the head of another, and that one merged first.
+  GitHub then had two merge bases and called the second conflicting, where git merged it cleanly; its
+  required checks did not run. One merge of `main` cured it, at the price of one more push through the
+  whole check. Pull request 658, which stood on 652, is the second instance. What it changes: the last
+  push of the upper branch waits.
+- **A watch on a pull request's checks that starts straight after the push fails,** because no check is
+  registered yet, and its failure looks like a red check. What it changes: read that the checks are
+  listed for the new head, and then start the watch.
+- **A test with made-up paths was true on one kind of system only.** Four readings and the push's own
+  checks passed it, and GitHub's Windows job did not (658). What it changes: a test builds a path with
+  the same functions as the code that reads it.
+- **A summary of a compacted session reports promises as done.** Read back from the log at the close,
+  three small promises had not been kept, and no summary had said so. What it changes: `checkpoint`'s
+  promises sweep is done from the log, as the skill says, by one agent with nothing else to do.
+- **The reason in a final report was not the reason in the decision.** Work was left out by a stop rule,
+  and the report said that it was for the cost. What it changes: a reason is copied from the message in
+  which it was decided.
+
+### Skill use
+
+- `skill:checkpoint` changed: its order to read the promises from the log, and not from the summaries,
+  found the three.
+- `skill:start-right` confirmed: asked for at the opening, and again after a change of account.
+- `skill:field-notes` missed: it is meant for every session from the first action. The notes were written
+  at pauses, from memory, and some were first written at the close.
+- `skill:metacognition`, `skill:reason` and `skill:proportionality`: their texts were read and used for
+  the decision matrix, and no use was recorded, because they were opened as files.
+
 ## 2026-12-25 — an Implementer for Anvil tracks Brimstone (fcbd75): three tries in one round
 
 _Waits for:_ `.agent/skills/skill-canonical-template.md`, "The test of a real suite", on what

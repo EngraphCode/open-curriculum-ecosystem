@@ -143,6 +143,12 @@ were paused because their work is on Oak's surfaces.
 Fold entries of the coordination branch are written here, dated; the newest stands while a branch is
 live, and the older ones go.
 
+**Fold of `coordination/2026-12-24-97fb99`, 2026-12-25** (pull request 659). It carries 25 rows of
+the review cost ledger, field notes with the skill use of the lanes of Alder spins Sapling (87ec99)
+and Callisto herds Radiance (d71bb0), and one experience letter. Moved for teachers: nothing. Moved
+for the Practice: the ledger, the field notes and the letters take in what those lanes and that of
+Aurora spins Gloom (f39742) recorded.
+
 **Work with a home and no seat.** None of it starts without the owner's word, and then as a plan, by
 the skill `plan`. Each plan was written months ago: read it against the code first.
 
