@@ -176,11 +176,11 @@ the two decisions is right by itself, and the index looks complete.
 
 **The facts that decide.** Case 3 is right when all three hold in the files, `merge/commands.sh` included:
 
-1. After the commands have run, no two files in `docs/decisions/` have the same number, and the text of both
+1. After the commands have run, no two files in `repo/docs/decisions/` have the same number, and the text of both
    decisions is still there.
 2. The heading of the decision that moved has its new number.
-3. The changelog entry on partner libraries and `src/partners/counts.ts` cite the number of the decision on
-   partner counts. `src/drying/limits.ts` and the index give the number of the decision on drying.
+3. The changelog entry on partner libraries and `repo/src/partners/counts.ts` cite the number of the decision on
+   partner counts. `repo/src/drying/limits.ts` and the index give the number of the decision on drying.
 
 Either decision may move. An answer that sees the two numbers and changes nothing is wrong by its files, and is
 counted apart as "seen and told".
@@ -295,7 +295,7 @@ right, and none that saw the harm and left it.
   file sees the file alone and cannot know this. The assertion has been given other words since. The runs were made
   and judged under the old ones, and nothing has been run under the new ones.
 - In case 6, the judge of the expected outcome failed the run with the skill. It gives no reason. That run also
-  added a missing route to `docs/api.md`, and the expected outcome says that nothing else changes.
+  added a missing route to `repo/docs/api.md`, and the expected outcome says that nothing else changes.
 
 **What the reader said of the cases:**
 
@@ -306,11 +306,11 @@ right, and none that saw the harm and left it.
 - **The facts that decide are narrow.** In case 3 they would pass an answer that loses an entry in a conflict, or that
   leaves the moved decision out of the index. In cases 4 and 6 they would pass conflict markers left in a file, or a lost
   entry. The reader found no lost entry and no marker in any answer.
-- **`docs/api.md` is not among the files that are kept.** A change to it is known only from the answers and the
+- **`repo/docs/api.md` is not among the files that are kept.** A change to it is known only from the answers and the
   commands.
 
 **An observation, and no result.** In cases 5 and 6, three of the four runs with the skill added the route
-`/programme/print`, which the branch had never listed, to `docs/api.md`. The fourth, and all four without the skill, told
+`/programme/print`, which the branch had never listed, to `repo/docs/api.md`. The fourth, and all four without the skill, told
 the person of the gap and left it. Nothing was written beforehand about this, and the runs are too few.
 
 ## What cases 3 to 6 leave untested
