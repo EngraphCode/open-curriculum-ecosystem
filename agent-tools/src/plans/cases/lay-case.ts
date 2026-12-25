@@ -11,8 +11,9 @@ import { err, ok, type Result } from '@oaknational/result';
 import type { TextFile } from '../file-system.js';
 import type { PlaceFinder } from '../find-places.js';
 import type { OntologyFiles } from '../read-ontology.js';
+import { stampedTerms } from '../stamp-ontology.js';
 import type { Change, GroundFacts } from './case-form.js';
-import { agreedAsItStands, copyOf, replaceOnce, retitled, stamped } from './case-text.js';
+import { agreedAsItStands, copyOf, MINT, replaceOnce, retitled, stamped } from './case-text.js';
 
 /** What every case is laid over. */
 export interface Ground {
@@ -66,28 +67,43 @@ function inFile(
   return ok(undefined);
 }
 
-const ofTerms = (files: readonly TextFile[], path: string, text: string): readonly TextFile[] =>
-  files.map((file) => (file.path === path ? { path, text } : file));
-
-function inOntology(
-  laying: Laying,
-  { ontology: path, from, to }: Extract<Change, { ontology: string }>,
-): Result<undefined, string> {
-  const { context, terms, shapes, ruleQueries, versioned } = laying.ontology;
-  const file = [context, ...terms, ...shapes, ...ruleQueries].find((one) => one.path === path);
-  const changed = file === undefined ? err('is no file of it') : replaceOnce(file.text, from, to);
-  if (!changed.ok) {
-    return err(`the ontology: ${path} ${changed.error}`);
-  }
+/** The ontology with another text in one of its files. */
+function withFile(
+  { context, terms, shapes, ruleQueries, versioned }: OntologyFiles,
+  path: string,
+  text: string,
+): OntologyFiles {
   const put = (files: readonly TextFile[]): readonly TextFile[] =>
-    ofTerms(files, path, changed.value);
-  laying.ontology = {
-    context: context.path === path ? { path, text: changed.value } : context,
+    files.map((file) => (file.path === path ? { path, text } : file));
+  return {
+    context: context.path === path ? { path, text } : context,
     terms: put(terms),
     shapes: put(shapes),
     ruleQueries: put(ruleQueries),
     versioned: put(versioned),
   };
+}
+
+function inOntology(
+  laying: Laying,
+  { ontology: path, from, to }: Extract<Change, { ontology: string }>,
+): Result<undefined, string> {
+  const { context, terms, shapes, ruleQueries } = laying.ontology;
+  const file = [context, ...terms, ...shapes, ...ruleQueries].find((one) => one.path === path);
+  const changed = file === undefined ? err('is no file of it') : replaceOnce(file.text, from, to);
+  if (!changed.ok) {
+    return err(`the ontology: ${path} ${changed.error}`);
+  }
+  laying.ontology = withFile(laying.ontology, path, changed.value);
+  return ok(undefined);
+}
+
+function stampOntology(laying: Laying): Result<undefined, string> {
+  const terms = stampedTerms(laying.ontology.versioned, MINT);
+  if (!terms.ok) {
+    return err(`the ontology: ${terms.error}`);
+  }
+  laying.ontology = withFile(laying.ontology, terms.value.path, terms.value.text);
   return ok(undefined);
 }
 
@@ -133,6 +149,9 @@ function aboutRun(laying: Laying, change: Change): void {
 function make(laying: Laying, change: Change): Result<undefined, string> {
   if ('ontology' in change) {
     return inOntology(laying, change);
+  }
+  if ('stampOntology' in change) {
+    return stampOntology(laying);
   }
   if ('agree' in change) {
     laying.kept.add(`agreement of ${change.agree}`);

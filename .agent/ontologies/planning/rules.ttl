@@ -102,6 +102,11 @@ rule:carried-once a plan:Rule ;
   rdfs:comment "Counts, for each work plan, the pull requests of its delivery plan that carry it." ;
   sh:severity sh:Violation .
 
+rule:closed-lists-match a plan:Rule ;
+  dcterms:identifier "01a2af77-ce14-7881-8256-69503f3110b0" ;
+  rdfs:comment "Compares the closed list of each shape with the domains of the properties, both ways, and looks for a class that can have fields and has no closed list." ;
+  sh:severity sh:Violation .
+
 rule:decision-measured-first a plan:Rule ;
   dcterms:identifier "01a2aea3-130a-7984-a50b-b6f4be6cf455" ;
   rdfs:comment "Compares the work plan whose measurement settles a decision with those that this one waits for." ;
@@ -189,7 +194,7 @@ rule:ontology-levels a plan:Rule ;
 
 rule:ontology-properties a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa71-75d9-aa48-f5dee347ce39" ;
-  rdfs:comment "Reads the domain and the range of each property." ;
+  rdfs:comment "Reads the domain and the range of each property, and looks for an inverse of it." ;
   sh:severity sh:Violation .
 
 rule:ontology-rules a plan:Rule ;

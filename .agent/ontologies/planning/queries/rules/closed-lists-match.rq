@@ -1,0 +1,37 @@
+# Compares the closed list of each shape with the domains of the properties, both ways, and looks for a class that can have fields and has no closed list.
+# A property that another is a sub-property of, such as `holds`, is no field by itself.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    ?subject sh:targetClass ?class ;
+      (sh:ignoredProperties/rdf:rest*/rdf:first)|(sh:property/sh:path) ?field .
+    FILTER(?field != rdf:type)
+    MINUS { ?class rdfs:subClassOf*/^(rdfs:domain/(owl:unionOf/rdf:rest*/rdf:first)?) ?field }
+    BIND("is in the shape, and the class is not in its `rdfs:domain`" AS ?wrong)
+  } UNION {
+    ?subject sh:closed true ;
+      sh:targetClass ?class .
+    ?class rdfs:subClassOf*/^(rdfs:domain/(owl:unionOf/rdf:rest*/rdf:first)?) ?field .
+    FILTER NOT EXISTS { ?narrower rdfs:subPropertyOf ?field }
+    MINUS { ?subject (sh:ignoredProperties/rdf:rest*/rdf:first)|(sh:property/sh:path) ?field }
+    BIND("has the class in its `rdfs:domain`, and is not in the closed list of the shape" AS ?wrong)
+  } UNION {
+    ?class a owl:Class ;
+      rdfs:subClassOf*/^(rdfs:domain/(owl:unionOf/rdf:rest*/rdf:first)?) ?any .
+    FILTER(isIRI(?class))
+    FILTER NOT EXISTS { ?part rdfs:subClassOf ?class }
+    FILTER NOT EXISTS { ?shape sh:closed true ; sh:targetClass ?class }
+    BIND(?class AS ?subject)
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(REPLACE(STR(?class), "^.*#", "") AS ?name)
+  BIND(IF(BOUND(?wrong),
+    CONCAT("For the class `", ?name, "`, the property `", REPLACE(STR(?field), "^.*#", ""), "` ", ?wrong, ". Put it in both, or in neither."),
+    CONCAT("The class `", ?name, "` can have fields, and no shape closes it. Give it a shape with `sh:closed true` and the list of its fields.")) AS ?fault)
+  BIND(CONCAT(?fault, " The ontology is at fault, and no plan.") AS ?message)
+}

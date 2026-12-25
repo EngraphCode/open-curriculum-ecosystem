@@ -29,6 +29,8 @@ const change = z.union([
   z.strictObject({ repository: z.string() }),
   /** Change a file of the ontology itself. */
   z.strictObject({ ontology: z.string(), from: z.string(), to: z.string() }),
+  /** Give the ontology the version of its files as they stand after the changes before this one. */
+  z.strictObject({ stampOntology: z.literal(true) }),
 ]);
 
 export type Change = z.output<typeof change>;

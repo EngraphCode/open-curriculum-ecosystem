@@ -33,7 +33,10 @@ export function replaceOnce(text: string, from: string, to: string): Result<stri
 }
 
 /** A mint that gives the same each time, so that a case is the same in every run. */
-const MINT = { now: 0x1a2b0000000 * 16, digits: (count: number): string => '0'.repeat(count) };
+export const MINT = {
+  now: 0x1a2b0000000 * 16,
+  digits: (count: number): string => '0'.repeat(count),
+};
 
 /** The text with its agreement open, for the stamp to fill. */
 const agreedNow = (text: string): string => withAgreedVersion(text, () => 'new');

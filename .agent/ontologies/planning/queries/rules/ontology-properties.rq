@@ -1,4 +1,4 @@
-# Reads the domain and the range of each property.
+# Reads the domain and the range of each property, and looks for an inverse of it.
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
@@ -10,7 +10,9 @@ WHERE {
   FILTER(
     NOT EXISTS { ?subject rdfs:domain ?domain }
     || NOT EXISTS { ?subject rdfs:range ?range }
+    || EXISTS { ?subject owl:inverseOf ?inverse }
+    || EXISTS { ?inverse owl:inverseOf ?subject }
   )
   BIND(sh:Violation AS ?severity)
-  BIND("Each property of the ontology has its `rdfs:domain` and its `rdfs:range`. The ontology is at fault, and no plan." AS ?message)
+  BIND("Each property of the ontology has its `rdfs:domain` and its `rdfs:range`, and none has an `owl:inverseOf`, since a query reads a link backwards. The ontology is at fault, and no plan." AS ?message)
 }
