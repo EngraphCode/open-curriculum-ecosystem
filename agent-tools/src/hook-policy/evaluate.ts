@@ -1,4 +1,5 @@
 import { findBlockedPattern } from './blocked-patterns.js';
+import { unreadListNote } from './gh-closed-write.js';
 import {
   findAddedBlockedContent,
   findAddedScopedBlock,
@@ -25,7 +26,8 @@ import type {
  * @packageDocumentation
  */
 export type PolicyDecision =
-  | { readonly kind: 'allow' }
+  /** A pass; `note` is what the guard says of a command it could not judge whole. */
+  | { readonly kind: 'allow'; readonly note?: string }
   | { readonly kind: 'deny-bash-pattern'; readonly entry: BlockedPatternEntry }
   | { readonly kind: 'deny-content-pattern'; readonly pattern: string }
   | { readonly kind: 'deny-scoped-block'; readonly match: ScopedBlockMatch }
@@ -52,7 +54,8 @@ export interface ResolvedContentChange {
  * Evaluate one Bash command against the blocked-pattern section. The first
  * matching entry wins, in policy declaration order. `hasBot` says whether the
  * clone has a bot identity, and is asked only when a `gh` write needs one;
- * `place` says where the command runs.
+ * `place` says where the command runs. A pass carries a note where the list of
+ * closed repositories was needed and could not be read.
  */
 export function evaluateBashCommand(
   command: string,
@@ -64,7 +67,9 @@ export function evaluateBashCommand(
   if (entry !== null) {
     return { kind: 'deny-bash-pattern', entry };
   }
-  return { kind: 'allow' };
+  const closed = place?.closed;
+  const note = closed === undefined ? undefined : unreadListNote(command, closed);
+  return note === undefined ? { kind: 'allow' } : { kind: 'allow', note };
 }
 
 /**

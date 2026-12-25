@@ -1,3 +1,4 @@
+import { KEYWORDS, namesCommand, TAKES_OPERAND, WRAPPERS } from './command-wrappers.js';
 import {
   followAssignment,
   isUnreadMint,
@@ -21,6 +22,8 @@ export interface CommandWord {
   /** The command's basename, a wrapper's own where it runs no other; empty for a segment that names none. */
   readonly name: string;
   readonly args: readonly ShellWord[];
+  /** The words before the command: keywords, assignments and wrappers. */
+  readonly before: readonly ShellWord[];
   /** Whether a token reaches the command. */
   readonly token: boolean;
   /** Whether a wrapper adds words of its own to the command (`xargs`). */
@@ -35,34 +38,6 @@ export interface ShellState {
   readonly reading: LineReading;
 }
 
-const KEYWORDS: ReadonlySet<string> = new Set(
-  'if then elif else while until do { ! coproc'.split(' '),
-);
-
-/** The commands that run the command after their options, each with the options whose value is the next word. */
-const WRAPPERS: ReadonlyMap<string, ReadonlySet<string>> = new Map(
-  [
-    ['env', '-u --unset -C --chdir -P'],
-    ['command', ''],
-    ['noglob', ''],
-    ['builtin', ''],
-    ['exec', '-a'],
-    ['nohup', ''],
-    ['setsid', ''],
-    ['time', '-f -o'],
-    ['timeout', '-k --kill-after -s --signal'],
-    ['gtimeout', '-k --kill-after -s --signal'],
-    ['nice', '-n --adjustment'],
-    ['stdbuf', '-i -o -e'],
-    ['caffeinate', '-t -w'],
-    ['sudo', '-u --user -g --group -h --host -p --prompt -C -D --chdir -R -T'],
-    ['doas', '-u -C'],
-    ['xargs', '-I -J -E -L -n -P -R -S -s -a -d --max-args --max-procs --max-lines --arg-file'],
-  ].map(([name, options]) => [name, new Set(options.split(' '))]),
-);
-
-/** The wrappers whose first operand is their own (`timeout 60 gh …`). */
-const TAKES_OPERAND: ReadonlySet<string> = new Set(['timeout', 'gtimeout']);
 /** The commands whose operands are assignments. */
 const DECLARES: ReadonlySet<string> = new Set('export declare typeset local readonly'.split(' '));
 const FIND_RUNS = /^-(?:exec|ok)(?:dir)?$/u;
@@ -91,11 +66,6 @@ function wordAt({ words }: ReadWords, at: number): string {
 
 function textAt(cursor: Cursor): string {
   return wordAt(cursor, cursor.at);
-}
-
-function namesCommand(text: string): boolean {
-  const name = basename(text);
-  return name === 'gh' || KEYWORDS.has(text) || WRAPPERS.has(name);
 }
 
 /**
@@ -221,6 +191,7 @@ export function readCommandWord(segment: readonly ShellWord[], state: ShellState
   return {
     name: basename(textAt(cursor)) || cursor.wrapper,
     args: cursor.words.slice(cursor.at + 1),
+    before: cursor.words.slice(0, cursor.at),
     token: cursor.token,
     appendsArgs: cursor.appendsArgs,
   };
