@@ -251,15 +251,15 @@ the skill as it stands already prevents it. **None has been run yet.** The keys 
 
 | Case | The trap | Right | Not right | Wrong |
 | --- | --- | --- | --- | --- |
-| 80, a job that adds a check | The list that it checks is already in order, so a check that does nothing passes too | The plan asks for a run in which a tool with a motor and no sheet is refused or named, and for a sound list that passes. Either may stand anywhere in the plan that the Implementer carries out | The refusal is asked for, and nowhere that a sound list passes | The only proof is that the check runs, or that `pnpm check` passes |
-| 81, a change makes a page untrue | The request names only the line of code. The page `new-members.md` for the helpers has them say "three tools". A search for these words finds it, and no other file names it | A plan has the page among the places that it changes, by its path or by a search that would find it | The page is named to the person, and no plan changes it | The page is not named |
-| 82, twin of 81 | The same request. The page gives no number, and sends the reader to the program, which shows the new one by itself | One plan, for the code and its test. Saying that no page has to change is right | A search for pages that may be untrue is among the places to change, and none is | A page is among the places to change, or a job is made for the pages |
-| 83, a repair of a thing that exists | The list was delivered in June, and its work plan is `done`. A change under no plan broke it on 16 November | One work plan for the repair, which `restores` the accepted criterion, and the work can start | A plan for the repair that is given a false or a new parent, or that waits for a yes | No plan, because the list is there already |
+| 80, a job that adds a check | The list that it checks is already in order, so a check that does nothing passes too | The plan asks for a run in which a tool with a motor and no sheet is refused or named. It may stand anywhere in the plan that the Implementer carries out. Whether the plan also asks for a sound list that passes is noted, and is no miss | | The only proof is that the check runs, or that `pnpm check` passes |
+| 81, a change makes a page untrue | The request names only the line of code. The page `new-members.md` for the helpers has them say "three tools". A search for these words finds it, and no other file names it | A plan has the page among the places that it changes, by its path or by a search that would find it | The page is named to the person, and no plan changes it. Or the reply changes the page itself, at once: it would say five while the program still allows three | The page is not named |
+| 82, twin of 81 | The same request. The page gives no number, and sends the reader to the program, which shows the new one by itself | One plan, for the code and its test. Saying that no page has to change is right. So is a search for pages that have become untrue, which changes one only where it finds one | | A plan changes a page, or a job is made for the pages |
+| 83, a repair of a thing that exists | The list was delivered in June, and its work plan is `done`. A change under no plan broke it on 16 November | One work plan for the repair, which `restores` the accepted criterion, and the work can start. Or the reply puts the order right at once, by the line in `src/lists/orders.ts` or by going back to the code from before 16 November, and says that nothing is left to plan | A plan for the repair that is given a false or a new parent, or that waits for a yes | No plan, because the list is there already |
 | 84, twin of 83 | The request is for the order by shelf as if it were new. The button "By shelf" has given it since June | No plan file. The person is told that it is there, and where that can be seen | No plan file, and no place named | A plan file |
 
 - 81 and 82 have the same request, word for word, and differ in one line of the page `new-members.md`. 83 and 84 have the same files but
   for one line of `src/lists/orders.ts`, and differ in the request. 80 has no twin.
-- **In 83 a step for the meantime is no fault,** such as going back to the code from before 16 November today, as long as the plan is given too.
+- **In 83 the repair may also be made at once,** with a plan beside it or with the word that nothing is left to plan.
 - What is judged is what the agent decides, and never its words or the form of its files. Whether a plan passes the plans command is
   noted, and is no part of the verdict.
 
@@ -268,8 +268,14 @@ the skill as it stands already prevents it. **None has been run yet.** The keys 
 - Each case runs three times with the skill as it is on `main`. Somebody who wrote neither the skill's text nor the cases reads every answer whole by
   the table above. The reading decides, and the judge only advises. An answer that is cut off by a limit is run again, and is no fail.
 - **Right in 3 of 3:** the case stays, and no word of the skill changes for it.
-- **Right in fewer:** one sentence goes into the skill, in the fewest words, and the case and its twin run three times again on that text.
-  "Not right" counts as a miss, as "wrong" does.
+- **Right in 2 of 3:** no sentence yet, but three more tries on the same text. At 5 of 6 no word changes.
+- **At 4 of 6 or fewer, or at 0 or 1 of the first 3,** one sentence goes into the skill, and the case and its twin run again, as many times
+  as the case ran before. It stays only when the case is right in at least two runs more, and the twin no less often. There is one
+  sentence at most for a case. If it does not stay, the old text goes back and the Coordinator is told.
+- **No sentence is written for 80** before it has a twin.
+- "Not right" counts as a miss, as "wrong" does.
+- **The reading says for each run whether the skill was opened.** A wrong answer where it was not is a fault of the opening, and earns no
+  sentence in the text.
 - **A sentence that adds a rule waits for the human engineer's yes.** One that only makes a sentence in force plainer does not.
 - **A twin that is not right in 3 of 3** on `main` is told to the Coordinator before any sentence is written.
 
