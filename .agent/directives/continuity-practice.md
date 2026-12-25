@@ -257,7 +257,7 @@ plan, next safe step, active team expectation, validation state, and commit
 evidence.
 
 Write continuation records as current-state pointers, not as skill bodies.
-After a commit window lands, replace phrases such as "ready to land" with the
+After a commit lands, replace phrases such as "ready to land" with the
 actual commit evidence or an explicit unlanded state. A stale "ready to land"
 phrase after the work has committed is a continuity defect because the next
 session cannot tell whether it should stage work, verify a commit, or move on.
