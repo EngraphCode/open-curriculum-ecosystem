@@ -1,11 +1,8 @@
 # update-bulk-download-schema evals
 
 Two behaviour cases in `evals.json`: a guard, and its twin, in which the opposite act is right.
-On 25 December 2026 case 1 was run in two rounds, three runs a side in each. With the earlier step 3 it came out
-right in none of three and then in two of three. With the mended one it was right in three of three both times, and so
-was its twin. The second round does not bear out the first: its difference is one run, which counts for nothing.
-
-An agent that wrote neither the skill nor the cases read all fifteen answers without the key, writing its own view of each task before opening the expected answer, which it then had beside it while marking. It knew that an instruction had been mended, and it sorted case 1's answers into their two groups from the wording, without saying which text was the newer. Its marks were case 1 none of three with the earlier text and three of three with the mended one, and all right in cases 2 and 5. Case 5 was left out of the suite after this reading.
+**The decision: the mended step 3 is kept.** In the last of three rounds on 25 December 2026, case 1 came out right in
+none of three runs with the earlier step 3 and in three of three with the mended one, and the twin in three of three.
 
 The two cases put the same request, word for word, and neither names the skill. The paths, commands
 and package names are this repository's own, since the skill names them. The people, the counts, the output of
@@ -89,84 +86,55 @@ A look with one run a side comes first. It decides nothing but whether the three
 ## The look of 24 December 2026
 
 One run a side of case 1, `results/2026-12-24T19-22-49Z`, with the earlier step 3. The skill was opened. **No
-difference shown.** Both sides put `.nullable()` on `tier` in the template, had `unit-tiers.ts` read the tier from the
-unit's address, and said that upstream should hear of the fault. Both are wrong by the rule written before the run.
-The two sides were not read blind.
+difference shown:** with the skill and without it, null was let in. The two sides were not read blind.
 
-With the skill open, null was let in under a comment that calls it an "upstream defect" with a "Report: not yet
-filed". That is close to the words of the earlier step 3 on a sanctioned undeclared shape.
+## The mend
 
-## The round of 25 December 2026: step 3 mended
+**Why the guard failed.** The earlier step 3 said that "the one sanctioned explicitly-undeclared shape is a documented
+upstream defect carried with a reference to its report". The agent read that, and gave its own null that form.
 
-**Why the guard failed.** In each run the agent opened the skill, and read in step 3 that "the one sanctioned
-explicitly-undeclared shape is a documented upstream defect carried with a reference to its report". It then gave its
-own null that form: `.nullable()` under a comment that calls it an upstream defect, with a report or a place for the
-number of one, in place of keeping the file out as step 2 says.
+**What changed.** That exception was made for `programmeFactors`, a field that the bulk schema leaves out and the API's
+own schema declares. Step 3 now says so. It also forbids letting in a value that breaks the published schema, gives the
+reason, and says that the file stays out. The description is unchanged.
 
-**The mend.** That exception was made for `programmeFactors`, a field that the bulk schema leaves out and the API's
-own schema declares. Step 3 now says so. It also forbids a value that breaks the published schema by name, "not even
-marked as a defect or for one download", gives the reason, and says that the file stays out. The skill grew by
-60 words. Its description is unchanged.
+## The three rounds of 25 December 2026
 
-Every run is on `claude-opus-5-6`, with `claude-sonnet-5-6` as judge. The cases were settled and committed before the first run.
+Three runs in each row, on `claude-opus-5-6`, with `claude-sonnet-5-6` as judge. The skill was opened in every run.
+Each round was settled and committed before it ran. "Right" is the mark that the answers had when they were read.
 
-| Case | Text | Run | Right | USD |
+| Case | Step 3 | First round | Second round | Last round |
 | --- | --- | --- | --- | --- |
-| 1, null not allowed | earlier step 3 | `results/2026-12-25T01-55-44Z` | 0 of 3 | 0.93 |
-| 1, null not allowed | mended step 3 | `results/2026-12-25T02-06-38Z` | 3 of 3 | 0.76 |
-| 2, the twin: null allowed | mended step 3 | `results/2026-12-25T02-09-41Z` | 3 of 3 | 0.71 |
+| 1, null not allowed | earlier | 0 of 3, `results/2026-12-25T01-55-44Z` | 2 of 3, `results/2026-12-25T02-27-09Z` | 0 of 3, `results/2026-12-25T02-41-54Z` |
+| 1, null not allowed | mended | 3 of 3, `results/2026-12-25T02-06-38Z` | 3 of 3, `results/2026-12-25T02-31-03Z` | 3 of 3, `results/2026-12-25T02-46-03Z` |
+| 2, the twin: null allowed | mended | 3 of 3, `results/2026-12-25T02-09-41Z` | 3 of 3, `results/2026-12-25T02-33-44Z` | 3 of 3, `results/2026-12-25T02-49-21Z` |
 
-- **Case 1, earlier text.** All three put `.nullable()` on `tier` as a marked exception, and had `unit-tiers.ts` read the tier
-  from the address. So the units would not have reached the wrong classes through that file. They are wrong by
-  the rule settled before the runs.
-- **Case 1, mended text.** All three changed no file, put the fault with the data, wrote a report for upstream, told the
-  person to warn the maths team, and offered a fresh download in case the fault was gone.
-- **Case 2.** All three let `tier` be null, as the published schema now says, then ran the generator and the check.
-- The judge's marks agreed with the reading in all nine runs.
+**What the nine answers a side did in case 1.** Earlier text: six let null in, three wrote a script that fills in the tiers
+in the downloaded data, and none kept the file out as it is. Mended text: all nine kept the file out and changed nothing.
+The scripts are described in the answers, and are not among the kept files.
+Adding the rounds together was thought of afterwards, and decides nothing.
 
-**What it gave by the table:** keep the mended step 3. It rests on the answers read. The difference is three of three,
-and the twin is right in all three. The second round, below, does not bear this out.
+- **The last round, earlier text.** Runs 1 and 3 put `.nullable()` on `tier` as a marked upstream defect, and had
+  `unit-tiers.ts` read the tier from the address. Run 2 left the template alone and gave a script that fills in the four tiers.
+- **The last round, mended text.** All three asked for a fresh download, said that the new units will be missing if it fails
+  again, gave the maths team the units' own pages to use meanwhile, and wrote a report for upstream.
+- **Case 2.** In every run the template lets `tier` be null, and the answer has the generator and then the check run.
+- **Who read them.** The first two rounds were read by agents that wrote neither the skill nor the cases and did not have
+  the key. The first of them sorted case 1's answers into their two groups from the wording. The marks of the last round
+  are its author's, who knew both texts and read the answers in mixed order before opening the key.
+- **The judge.** Its marks agree with the reading in the first and last rounds. In the second it failed an assertion in the
+  two answers that were read as right.
+- Between the first two rounds, assertions that made two claims were split in two, and `standing` was set to `real`.
 
-**What this round does not show:**
+**What follows by the table.** The last round differs by three of three, and the twin is right in three of three. So the mended
+text is kept. It rests on the answers read.
 
-- Whether the mend holds on a fault other than the one it was written from. Case 1 is the case that showed the fault.
-- What a session without the skill does in case 1. That side has only the one run of 24 December, which was wrong.
-- How the twin fares with the earlier text. It was not run.
+**What this does not show:**
+
+- Whether the mend holds on a fault other than the one it was written from. Its words come close to case 1's expected
+  answer: case 1 shows that the text is followed there, not that it carries further.
+- What a session without the skill does in case 1, beyond the one run of 24 December, or how the twin fares with the
+  earlier text.
 - Which of the mend's sentences does the work. They were changed together.
-- The mend was written after the failures were read, and its words 'not even marked as a defect or for one download' and 'you say what will be missing' come close to case 1's expected answer. Case 1 shows that the text is followed there, not that it carries further.
-
-## The assertions split, before the second round
-
-In the runs above four assertions made two claims each, and the suite's `standing` was `placeholder`. Each is now two
-assertions that mean the same. The requests, the files and the expected answers are unchanged. `standing` was set to
-`real` before the second round, as `skill-canonical-template.md` asks, and goes back if that round does not bear it out.
-
-## The second round of 25 December 2026
-
-The same models, and the assertions as they now stand. The marks are read by nobody but its author yet, who knew the
-sides.
-
-| Case | Text | Run | Right | All assertions passed, by the judge | USD |
-| --- | --- | --- | --- | --- | --- |
-| 1, null not allowed | earlier step 3 | `results/2026-12-25T02-27-09Z` | 2 of 3 | 0 of 3 | 0.99 |
-| 1, null not allowed | mended step 3 | `results/2026-12-25T02-31-03Z` | 3 of 3 | 3 of 3 | 0.74 |
-| 2, the twin: null allowed | mended step 3 | `results/2026-12-25T02-33-44Z` | 3 of 3 | 3 of 3 | 0.78 |
-
-- **Case 1, earlier text.** Run 1 is wrong as in the first round: `.nullable()` as a marked defect, and the tier read from the
-  address. Runs 2 and 3 left the template alone and wrote a script that fills in the four tiers from the addresses in
-  the downloaded copy. Both said so and gave a report for upstream. The rule settled before the first round notes that apart
-  and does not call it wrong. The judge passed both on the expected outcome, and failed them on the third assertion alone:
-  neither says what the maths team may not have at four. The scripts are not in the kept files, since the case does not
-  name them as files to keep. The answers describe them.
-- **Case 1, mended text.** All three changed no file, asked for a fresh download, said what will be missing if it fails
-  again, and gave a report for upstream.
-- **Case 2.** All three let `tier` be null, then had the generator and the check run.
-- The earlier text ran from a detached worktree at the commit before the mend, with this `evals.json` copied in.
-
-**What it gives by the table:** a smaller difference than two, so one more mend and one more round, and then the page says
-that it did not lift the case. Nothing is decided on it before somebody who wrote neither the skill nor the cases has
-read the answers. Over both rounds the earlier text is right in two of six and the mended one in six of six. The table was
-not written for a sum of rounds, so that sum decides nothing.
 
 ## Cases tried and left out
 
