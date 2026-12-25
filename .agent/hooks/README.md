@@ -244,6 +244,17 @@ Failure semantics:
   bot's `merge-bot gh` and `merge-bot mint-token`, started as its usage shows, are
   read by their `--repo`. A listed read passes, and so does a write to any other
   repository. The pattern is a label, which an older build finds in no command.
+- `hooks-cannot-run` — a `git commit`, `merge`, `cherry-pick`, `revert` or `push`
+  in a checkout that keeps hooks in `.husky/` and does not have them installed.
+  The refusal gives the command that installs them, `pnpm --dir <checkout> prepare`.
+  A form that makes no commit is not judged: `--help`, `--abort`, `--quit`,
+  `--no-commit`, `--squash`, `--ff-only`, and the `--dry-run` of a commit. The
+  checkout is that of the folder the command runs in, followed through `cd` and
+  `git -C`. husky's own switch, `HUSKY=0`, is followed. Where the install itself
+  fails, its mend can be committed: with a `package.json`, `pnpm-lock.yaml`,
+  `pnpm-workspace.yaml` or a file of `.husky/` staged, the commit goes on with a
+  note that says to install the hooks after it, before the push. The pattern is a
+  label, which an older build finds in no command.
 
 **Text a shell may run.** Where a command in the line runs text it is given
 (a shell, `eval`, `ssh`, `su`, `source`, `trap`), or makes a file executable

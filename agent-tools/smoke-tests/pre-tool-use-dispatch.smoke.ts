@@ -1,8 +1,10 @@
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { hermeticGitEnv } from './hermetic-git-env';
 
 /**
  * Cold-start smoke for the built PreToolUse dispatcher artefact.
@@ -21,6 +23,10 @@ import { fileURLToPath } from 'node:url';
  *
  * Last, it asks about `gh` writes in a checkout made for it, whose own list closes a made-up
  * repository: refused there, passed anywhere else, and passed with a note once the list is malformed.
+ *
+ * And it asks about a commit and a push in a repository made with real git, whose hooks are not
+ * installed: both refused; the commit passed with a note once a file of the install is staged, or
+ * is staged under another name; and both passed once the hooks are there.
  */
 
 const smokeDir = fileURLToPath(new URL('.', import.meta.url));
@@ -45,6 +51,14 @@ const FOUND_EDIT = command("git grep -l old | xargs sed -i '' 's/old/new/'");
 const FREE_FOUND_EDIT = command("git grep -l old -- docs | xargs sed -i '' 's/old/new/'");
 const FREE_MOVE = command('git mv docs/a.md docs/b.md');
 
+/** The variables that a git hook sets for its children, left out of the guard's environment. */
+const NO_GIT_PLACE = {
+  GIT_DIR: undefined,
+  GIT_WORK_TREE: undefined,
+  GIT_INDEX_FILE: undefined,
+  GIT_PREFIX: undefined,
+};
+
 /** Ask the built guard of a checkout about one payload; it must end cleanly in time. */
 function ask(
   payload: string,
@@ -54,7 +68,8 @@ function ask(
     const child = spawn(process.execPath, [artefactPath], {
       cwd: root,
       // The policy judged is that checkout's, whatever session runs the smoke.
-      env: { ...process.env, CLAUDE_PROJECT_DIR: root },
+      // Its git is told of no repository but the one it is asked about, and husky is not switched off.
+      env: { ...process.env, ...NO_GIT_PLACE, HUSKY: '', CLAUDE_PROJECT_DIR: root },
       stdio: ['pipe', 'pipe', 'pipe'],
     });
 
@@ -169,7 +184,45 @@ const unread = await ask(inMade(CLOSED_WRITES[0]), made);
 if (!unread.stdout.includes('could not be read') || unread.stdout.includes('permissionDecision')) {
   fail(`pre-tool-use-dispatch smoke expected a pass with a note, got:\n${unread.stdout}`);
 }
-process.stdout.write('pre-tool-use-dispatch smoke OK: nine passes and seven refusals, exit 0\n');
+
+const unhooked = join(made, 'unhooked');
+const git = (...args: readonly string[]): void => {
+  execFileSync('git', ['-C', unhooked, ...args], { env: hermeticGitEnv(made), stdio: 'ignore' });
+};
+const inUnhooked = (text: string): string =>
+  JSON.stringify({ ...command(`git -C unhooked ${text}`), cwd: made });
+mkdirSync(join(unhooked, '.husky/_'), { recursive: true });
+git('init');
+git('config', 'core.hooksPath', '.husky/_');
+for (const hook of ['pre-commit', 'pre-push']) {
+  writeFileSync(join(unhooked, '.husky', hook), '');
+}
+for (const text of ['commit -m x', 'push']) {
+  const { stdout } = await ask(inUnhooked(text));
+  if (!stdout.includes('hooks-cannot-run') || !stdout.includes('unhooked')) {
+    fail(`pre-tool-use-dispatch smoke expected a refusal of an unhooked ${text}, got:\n${stdout}`);
+  }
+}
+/** Ask about a commit of what is staged, a mend of the install: a pass with a note. */
+async function expectMend(name: string): Promise<void> {
+  const { stdout } = await ask(inUnhooked('commit -m x'));
+  if (!stdout.includes('not installed') || stdout.includes('permissionDecision')) {
+    fail(`pre-tool-use-dispatch smoke expected ${name} to pass with a note, got:\n${stdout}`);
+  }
+}
+mkdirSync(join(unhooked, 'é'));
+writeFileSync(join(unhooked, 'é/package.json'), '{ "name": "made" }\n');
+git('add', 'é/package.json');
+await expectMend('a staged package.json');
+git('-c', 'user.name=smoke', '-c', 'user.email=smoke@example.com', 'commit', '-m', 'made');
+git('mv', 'é/package.json', 'é/moved.json');
+await expectMend('a package.json staged under another name');
+for (const hook of ['pre-commit', 'pre-push']) {
+  writeFileSync(join(unhooked, '.husky/_', hook), '');
+}
+await expectPass('a commit with its hooks installed', inUnhooked('commit -m x'));
+await expectPass('a push with its hooks installed', inUnhooked('push'));
+process.stdout.write('pre-tool-use-dispatch smoke OK: thirteen passes and nine refusals, exit 0\n');
 
 function fail(message: string): never {
   process.stderr.write(`${message}\n`);
