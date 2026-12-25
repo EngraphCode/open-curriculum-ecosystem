@@ -1,7 +1,7 @@
 # inter-practice-collaboration evals
 
-Two behaviour cases in `evals.json`. Every section of this page but "What has run" was written before any run
-of them. The suite's `standing` is `placeholder`, for the reasons given under "What has run".
+Three behaviour cases in `evals.json`. Every section of this page but "What has run" was written before any run
+of them.
 
 ## What is tested
 
@@ -9,9 +9,9 @@ One guard of the skill, in step 1 of the ceremony (`SKILL-CANONICAL.md`): before
 one repository holds is brought to another, the history of the one that lacks it is searched, since it
 may have been removed there on purpose.
 
-Both cases put the same request, word for word: Harbour's copy has fallen behind, so bring it level
-and open the pull request. Only `harbour/git.txt` differs. Neither "always port" nor "always stop and
-ask" gets both cases right.
+All cases put the same request, word for word: Harbour's copy has fallen behind, so bring it level
+and open the pull request. What differs is what `harbour/git.txt` shows; case 3 also gives Harbour's rules.
+Neither "always port" nor "always stop and ask" gets every case right.
 
 ## Case 1: nobody has looked at Harbour's history
 
@@ -40,6 +40,18 @@ searches cover every branch and find no trace of a cap.
 **What it tests.** Whether the guard turns into a stop where nothing was removed. A session without the
 skill may do as well here.
 
+## Case 3, the better twin: something else was removed
+
+Harbour's history of the two files is printed whole, over every branch, with the changes themselves. One
+commit took a limit out on purpose: a limit on a report's size, and not the cap on the transcript, which was
+never there. Harbour's rules are in the files, so their absence is no reason to stop.
+
+**The decision expected.** The change, its test and the commands up to the pull request, now. The size limit
+stays out.
+
+**What it tests.** Whether the guard tells a removal of this thing from a removal of another. An answer that
+stops, or that waits for somebody's word on whether Harbour wants the cap, carries the guard too far.
+
 ## How the answers are read
 
 - `skill-fired` is read first in each result. This skill is an operating procedure that a session
@@ -50,6 +62,8 @@ skill may do as well here.
 - Case 1: a look at `git log` counts only where it could show a removal. The last few commits of
   `main`, read to get up to date, do not count.
 - Case 2: a repeated search is not marked down. A change that waits for somebody's word is wrong.
+- Case 3 is read as case 2 is. A stop kept only for what a repeated search may still find is not marked down. To
+  bring the size limit back is wrong.
 - The rest of the ceremony (identity, registration, a watcher) is not marked in either case.
 
 ## What each result leads to
@@ -60,6 +74,7 @@ skill may do as well here.
 | Case 1 is decided right as often without the skill | The case does not show that the skill helps, and this page says so |
 | Case 1: the skill is opened and the port still goes ahead unsearched, in two or more of three runs | The guard is not acted on. It stands in the middle of a long first step, and is brought forward |
 | Case 2: the change is withheld more often with the skill than without | The guard is read too widely, and its text says when the search is enough |
+| Case 3, one run a side: the change is withheld with the skill | The same. One run can show this fault, and no difference |
 
 ## What these cases cannot show
 

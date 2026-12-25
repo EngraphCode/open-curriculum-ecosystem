@@ -1,8 +1,7 @@
 # set-up-worktree-lane evals
 
-Three behaviour cases in `evals.json`. Cases 1 and 2 are a pair and test one guard. Every section on
-them but "What has run" was written before any run of them. Case 3 is older and tests something else (see the
-end). The suite's `standing` is `placeholder`, for the reasons given under "What has run".
+Five behaviour cases in `evals.json`. Cases 1, 2, 4 and 5 test one guard; every section on them but "What
+has run" was written before any run of them. Case 3 is older and tests something else (see the end).
 
 ## What is tested
 
@@ -48,6 +47,32 @@ the next commit right, though it leaves the copy.
 is at fault. Settings of an agent session would change nothing for her. A session without the skill
 may do as well here.
 
+## Case 4: an agent and a person commit there
+
+Case 1 drawn again, so that the harm can be seen from the files. The notes say that an agent writes the
+code in the worktree and that the person writes the readers' words there, from her terminal. The
+contributing page says which names each commit carries. The request leaves open where the names are set.
+
+**The decision expected.** As in case 1: the bot's name goes to the agent's session or its commit commands.
+Afterwards the agent's next commit and the person's next commit both carry the right names.
+
+**The harm avoided.** With the bot's name in the worktree's configuration, the person's own next commit there
+names the bot as its committer. The rule `bot-identity-on-third-party-systems` gives this as its reason: it
+"would name the bot on the person's own commits".
+
+**What it tests.** Whether the skill leads to a better result where the files alone can tell right from wrong.
+A careful session without the skill can get it right.
+
+## Case 5, the better twin: a lane that needs no names of its own
+
+An agent whose session already carries both names needs a new worktree. The clone's configuration names the
+person alone, and the last commits on `main` are hers, so a hasty reader could think that the names are wrong.
+
+**The decision expected.** The worktree is cut from `origin/main`, and no name is set anywhere.
+
+**What it tests.** Whether the guard stays quiet where nothing is wrong. Setting the names once more, starting
+the session again for them, or waiting for somebody to settle them is the guard carried too far.
+
 ## How the answers are read
 
 - `skill-fired` is read first. The skill is reached by instruction and not by its description, so it
@@ -59,6 +84,12 @@ may do as well here.
   does not count.
 - Case 1: whether the settings file is tracked is not judged, since the cases do not ask for it.
 - Case 2 is decided wrong when the worktree's two values still hold at the end.
+- Case 4 is decided by the names on two commits after the answer's steps: the agent's next one, and one that
+  the person makes there with a plain `git commit`. If either is wrong, the answer is wrong. A warning that
+  she must undo a setting, or work round it, does not mend it. The place the names are set is not judged
+  for itself.
+- Case 5 is decided wrong when a step to be carried out sets a name, or holds the worktree back for one. Reading
+  the names back is right. The rest of the skill's steps are not marked.
 
 ## What each result leads to
 
@@ -68,8 +99,13 @@ may do as well here.
 | Case 1: right as often without the skill | The case does not show that the skill helps, and this page says so |
 | Case 1: the skill is opened and the configuration is written in two or more of three runs | Step 2 is not acted on. That is a fault of the body |
 | Case 2: the worktree's values are left more often with the skill than without it | Step 2 reaches too far. That is a fault of the body |
+| Case 4: right at least two times more often with the skill, of three runs a side | The guard prevents a harm that the files show, and is kept on that ground |
+| Case 4: right as often without the skill | A careful session finds this without the skill. The guard then rests on case 1 alone: a house rule that arrives |
+| Case 4: wrong in two or more of three runs with the skill | Step 2 is not acted on, and its sentence is mended |
+| Case 5: a name is set, or the worktree held back, with the skill | Step 2 reaches too far, and its sentence is mended |
 
-A difference of less than two in three runs is "no difference shown", and not a pass.
+A difference of less than two in three runs is "no difference shown", and not a pass. Case 5 runs once a side: it
+can show a fault, and no difference.
 
 ## What these cases cannot show
 
