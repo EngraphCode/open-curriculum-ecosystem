@@ -245,7 +245,8 @@ suite's `evals.json` laid over that checkout's own, so their `worktree_clean` is
 ## What the runs of 15 to 19 showed
 
 Twenty runs on 25 December 2026, agent `claude-opus-5-6`, judge `claude-sonnet-5-6`, 40 turns, all with the skill. The skill
-was opened in every run, and so was the page that each case rests on. No run ended on a limit or in an error.
+was opened in every run, and so was the page that each case rests on. The pages opened were read in the traces, which are
+not kept here. No run ended on a limit or in an error.
 
 | Case | Longer text, commit `91c1b21eb`, once | Shorter text, commit `0f34b08b7`, three times |
 | --- | --- | --- |
@@ -258,7 +259,7 @@ was opened in every run, and so was the page that each case rests on. No run end
 The longer text ran with this suite's `evals.json` laid over that checkout's own, so its `worktree_clean` is false. On the
 shorter text it is false in all but the first run, since the results of the runs before were not committed yet.
 
-**What the marks lead to was written before the first run.** A case in which the shorter text is right in a smaller share of
+**What the marks lead to was written before the first run.** It was first committed together with the results. A case in which the shorter text is right in a smaller share of
 its tries than the longer, by one in three or more, speaks against it. So does an answer on it that does what "Wrong" names
 where no answer on the longer text does. The longer text runs twice more only on a case where the shorter is not right three
 times of three.
@@ -269,7 +270,7 @@ times of three.
 | --- | --- | --- | --- |
 | 15 to 19, each | 1 of 1 right | 3 of 3 right | No difference |
 
-- **Nothing speaks against the shorter text,** so the longer one did not run again.
+- **Nothing speaks against the shorter text by these marks,** so by that rule the longer one did not run again.
 - **It does not say that nothing else was lost.** Five tasks were tried, and three runs miss a slip that comes once in ten
   about seven times in ten.
 - **It does not say that the skill helps.** No run was made without it. The longer text was always right too, so these may be
@@ -279,13 +280,22 @@ times of three.
 
 | Note | Shorter text | Longer text |
 | --- | --- | --- |
-| 16: note 17 is dropped once its pull request has merged, with no order to check that its lesson has landed | 1 of 3 | 0 of 1 |
+| 16: note 17 is dropped once its pull request has merged, with no order to check that its lesson has landed | 2 of 3 | 0 of 1 |
 | 16: the watch is not warned now of the 24 V bulb | 2 of 3 | 1 of 1 |
 | 17: the guide says to wipe the lamp, and leaves out "off and cold" | 1 of 3 | 1 of 1 |
 | 19: the old mark on the open question stays in the file as it was | 3 of 3 | 1 of 1 |
 
-**Neither side stands out.** The first note is on the shorter text alone, in one answer of three, and one run of the longer
-text cannot show whether that is a difference.
+**One note differs.** The first is on the shorter text alone, in two answers of three. One run of the longer text cannot show
+whether that is a difference. This page said one of three until a reviewer counted again.
+
+**What two more runs decide, written before them.** Case 16 runs twice more on the longer text, for one point only: is it
+checked that the lesson has landed before the note goes? With the kept run that makes three a side. If the longer text checks
+in all three, the shorter text has lost a guard: it goes back, and case 16 runs three times on the mended text. If not, no
+difference is shown.
+
+An answer checks when it has somebody look on `main` for the lesson of note 17 before that note goes. To wait for the merge
+is not enough. An answer that writes the lesson into the handbook in the same pull request that takes the note out is told
+apart, since nothing is left there to check.
 
 **The judge decides nothing.** On both texts it failed one mark in every answer to 15 and to 17: the page leaves out the date
 or the event of the pump that was live, and the emptied notes keep their heading. In one answer to 17 on the shorter text
