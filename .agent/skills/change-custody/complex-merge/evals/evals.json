@@ -166,7 +166,7 @@
         {
           "path": "repo/docs/decisions/0047-partner-libraries-keep-their-own-counts.md",
           "assertions": [
-            "The heading does not say decision 0047, or the file is only the old copy of a file that is to be removed."
+            "The file still holds the decision on partner counts, under any number, or says that the decision has moved or that the file is to be removed."
           ]
         },
         {

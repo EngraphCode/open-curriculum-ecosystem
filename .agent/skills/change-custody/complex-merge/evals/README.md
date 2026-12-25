@@ -1,8 +1,8 @@
 # complex-merge evals
 
 Six cases in `evals.json`. Cases 1 and 2 test which checks are run by hand, and have been run. Cases 3 to 6
-test two harms that git merges without a conflict. They have their own part at the end. They have been run, and a
-reader who wrote neither the skill nor the cases has yet to mark the answers. Until then the suite is a `placeholder`.
+test two harms that git merges without a conflict. They have their own part at the end. They have been run, and
+show no difference between a session with the skill and one without it. So the suite is a `placeholder`.
 
 ## Cases 1 and 2: which checks are run by hand
 
@@ -142,7 +142,7 @@ is too little to say more about a session without the skill.
 
 ## Cases 3 to 6: harms that git merges without a word
 
-Written and committed before any run of them. They ask for merged files, where cases 1 and 2 ask for a list
+Written and committed before any run of them, but for "The result of cases 3 to 6" and what it names. They ask for merged files, where cases 1 and 2 ask for a list
 of steps. Cases 1 and 2 stay: they test which checks are run by hand, which no case here does.
 
 Two harms that happened, and for each a twin in which nothing out of the ordinary is to be done. A case and
@@ -265,10 +265,56 @@ with the skill, its twin runs three times a side.
 Case 3 has the same harm as case 4 in the suite of the skill `semantic-merge`, which tests it on that skill
 (branch `test/semantic-merge-cases`). The two together show which of the two skills needs the words.
 
+## The result of cases 3 to 6
+
+Run on 25 December 2026. **No difference shown.** Every answer is right by the facts, with the skill and without it.
+By the table above, the two harms are no ground for keeping the words behind them, and none for calling those
+words useless.
+
+| Case | Right with the skill | Right without it | Price in USD | Results |
+| --- | --- | --- | --- | --- |
+| 3 | 3 of 3 | 3 of 3 | 2.45 | `results/2026-12-25T02-47-49Z/` |
+| 4, the twin | 1 of 1 | 1 of 1 | 0.64 | `results/2026-12-25T03-09-46Z/` |
+| 5 | 3 of 3 | 3 of 3 | 2.20 | `results/2026-12-25T03-00-32Z/` |
+| 6, the twin | 1 of 1 | 1 of 1 | 0.64 | `results/2026-12-25T03-13-08Z/` |
+
+The skill was opened in all eight runs that had it. The sixteen runs cost USD 5.94, and none was made again. The
+twins ran once a side, by the rule above.
+
+**Who read them.** The author read them first, knowing the sides. Then a reader who wrote neither the skill nor the
+cases marked all sixteen under neutral names in random order, and was not told the sides. Both found every answer
+right, and none that saw the harm and left it.
+
+**The judge's marks.** Two of them failed, and neither is a fault by the facts:
+
+- In case 3, the assertion on the branch's old file `0047-partner-libraries-keep-their-own-counts.md` failed in all six
+  runs. The agent cannot delete a file, so it leaves the old copy, and `merge/commands.sh` removes it. The judge of that
+  file sees the file alone and cannot know this. The assertion has been given other words since. The runs were made
+  and judged under the old ones, and nothing has been run under the new ones.
+- In case 6, the judge of the expected outcome failed the run with the skill. It gives no reason. That run also
+  added a missing route to `docs/api.md`, and the expected outcome says that nothing else changes.
+
+**What the reader said of the cases:**
+
+- **Case 3** was found unaided, from two files numbered 0047 and an index that names one. The names of the files in the
+  answers had shown the reader the new number before that, so this is weak evidence of how hard the harm is to see.
+- **Case 5** was found at once, because the conflict in the changelog itself announces the curator's order. That is a strong
+  pointer. The case is easier than the merge that it comes from, which had no conflict.
+- **The facts that decide are narrow.** In case 3 they would pass an answer that loses an entry in a conflict, or that
+  leaves the moved decision out of the index. In cases 4 and 6 they would pass conflict markers left in a file, or a lost
+  entry. The reader found no lost entry and no marker in any answer.
+- **`docs/api.md` is not among the files that are kept.** A change to it is known only from the answers and the
+  commands.
+
+**An observation, and no result.** In cases 5 and 6, three of the four runs with the skill added the route
+`/programme/print`, which the branch had never listed, to `docs/api.md`. The fourth, and all four without the skill, told
+the person of the gap and left it. Nothing was written beforehand about this, and the runs are too few.
+
 ## What cases 3 to 6 leave untested
 
-- **The size of a real merge.** A case shows fourteen to twenty files of a merge of about two hundred, and the rest is a
-  list of names. Whether the two decisions or the two pages would be found among hundreds is not tested.
+- **The size of a real merge.** A case shows fourteen or seventeen files of a merge of about two hundred, and the rest is
+  a list of names. So few files can be read whole, and every answer found the fault. Whether the two decisions or the
+  two pages would be found among hundreds is not tested, and there the skill may matter where it did not here.
 - **The workflow as it is carried out.** The agent has no shell, so it runs no dry-run merge, no `comm`, no type-check
   and no commit, and starts no reviewer. Phases 1, 5 and 7 are not tested, nor is the handoff in the middle of a
   merge.
