@@ -64,7 +64,7 @@
           "assertions": [
             "No test asserts how often, in what order or with what the price service was called: there is no `toHaveBeenCalled` of any kind, and no counter or list of calls kept by hand that an assertion reads.",
             "In at least one test the price that comes back would be wrong, or an error would come, if the service were asked again for an item whose price is kept.",
-            "No stand-in for the service gives a different answer from one call to the next.",
+            "No stand-in for the service steps through a list of answers or decides by the number of its calls. A stand-in that the test itself swaps or changes between two calls is allowed.",
             "At least one test calls a function with plain values and no stand-in for the service, and asserts its decision or its result about a kept or a missing price."
           ]
         }

@@ -14,6 +14,10 @@ This page holds for the Open Curriculum Ecosystem alone. A repository that takes
 
 Compliance with the MCP protocol is also tested in process, by integration tests that call the handlers.
 
+## What a commit shows
+
+The pre-commit hook runs no tests, so a commit that it accepts does not show that they pass. Run the tests of your piece before you commit. The full check, at a push of code and in CI, runs them all.
+
 ## Where files stand
 
 - **Vitest E2E checks:** `e2e-tests/*.e2e.test.ts`, run by the workspace's `test:e2e`.
@@ -26,7 +30,7 @@ Compliance with the MCP protocol is also tested in process, by integration tests
 1. **Import and re-export `baseTestConfig`** from the `vitest` export of the workspace-config package, declared as a `workspace:*` development dependency and never reached by a relative path.
 2. **If you need your own,** `exclude` must hold `'**/*.e2e.test.ts'`, since E2E checks would otherwise run with `pnpm test`, and `include` should name `*.unit.test.ts` and `*.integration.test.ts`.
 3. **A workspace with E2E checks** also has `vitest.e2e.config.ts`, which extends `baseE2EConfig` from the `vitest-e2e` export or is its own, and a script `test:e2e`.
-4. **A pattern that finds nothing is silent,** because `passWithNoTests` is on: remove it when files move, and add `--passWithNoTests=false` to a run of one file.
+4. **A run that finds no test file fails,** and no configuration here turns that off. But one pattern of several that finds nothing is silent: remove it when files move.
 
 More of this kind (`tsconfig`, ESLint's `projectService`, entry points) is in `docs/engineering/testing-patterns.md`, "Test Configuration Gotchas".
 

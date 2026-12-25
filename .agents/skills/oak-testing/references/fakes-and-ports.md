@@ -44,9 +44,7 @@ expect(slowService).toHaveBeenCalledTimes(1);
 const price = await priceOf('A4', {
   store: { get: () => 12 },
   service: {
-    fetch: () => {
-      throw new Error('the stored price was not used');
-    },
+    fetch: () => Promise.reject(new Error('the stored price was not used')),
   },
 });
 expect(price).toBe(12);

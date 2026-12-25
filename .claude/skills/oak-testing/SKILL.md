@@ -1,6 +1,6 @@
 ---
 name: oak-testing
-description: Design, write and judge tests with the code they describe. Use before you change what code does, or write, change, move, delete, review or debug a test, a fake or a test runner's set-up. Not for reading a gate's refusal (gates).
+description: Design code and its tests together. Use before you write a function, change behaviour, fix a bug, refactor, ship a command, server or package, or write, change, move, delete, judge or debug a test, fake or test runner. Not for gate refusals (gates).
 ---
 
 <!-- Generated from `.agent/skills/domain-craft/testing/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -9,7 +9,7 @@ description: Design, write and judge tests with the code they describe. Use befo
 
 ## Applicability
 
-- **Use when**: you will change what code does, a refactor included; you write, change, move, delete or judge a test; a test is flaky; you set up a test runner.
+- **Use when**: you will change what code does, a refactor or a new function included; you write, change, move, delete or judge a test; a test is failing or flaky; you set up a test runner; you ship a command, a server or a package.
 - **Not for**: words, configuration or types alone, where no behaviour changes; a commit or push that a gate refused (`gates`).
 - **Right looks like**: a test that could have been written before the code, and that fails when the behaviour is wrong.
 - **Wrong looks like**: a test that repeats the code's steps, an in-process test that touches the disk, or one that was loosened to get a pass.
@@ -28,7 +28,7 @@ Open the page for your act first, and another only when a step raises its questi
 | Choose the level of a proof, or name a test file                                                                               | [`which-kind-of-test`](../../../.agent/skills/domain-craft/testing/references/which-kind-of-test.md)           |
 | Write a fake, assert on what one recorded, or make a fixture                                                                   | [`fakes-and-ports`](../../../.agent/skills/domain-craft/testing/references/fakes-and-ports.md)                 |
 | Show that a test catches the fault, or doubt that it does                                                                      | [`does-it-bite`](../../../.agent/skills/domain-craft/testing/references/does-it-bite.md)                       |
-| Rewrite, delete or judge a test that exists, or find one flaky                                                                 | [`an-existing-test`](../../../.agent/skills/domain-craft/testing/references/an-existing-test.md)               |
+| Rewrite, delete or judge a test that exists, or find one failing or flaky                                                                 | [`an-existing-test`](../../../.agent/skills/domain-craft/testing/references/an-existing-test.md)               |
 | Ship a command, a server or a package                                                                                          | [`smoke-checks`](../../../.agent/skills/domain-craft/testing/references/smoke-checks.md)                       |
 | Set up a runner, or test a browser, the MCP protocol or a mutation                                                             | [`only-in-this-repository`](../../../.agent/skills/domain-craft/testing/references/only-in-this-repository.md) |
 
@@ -43,9 +43,10 @@ Open the page for your act first, and another only when a step raises its questi
    - Never add a flag or an environment variable for a test that could switch a guard off in production.
 4. **Write the test first, and see it fail for the right reason.** A defect gets the test that reproduces it. A refactor starts from passing tests, and adds the missing one first.
 5. **Use the simplest fake.** A unit test has none: values in, result out. An integration test has simple ones, passed in as arguments, that return a constant or record what the product sends out.
-6. **Write the code, refactor with the test green, and commit the two together.** Every commit ends with every test passing. If one commit cannot do that, the slice is too big.
-7. **Show that a test bites, if you add it for behaviour that exists already.** Change the code to the wrong behaviour, see exactly that test fail, and write the old text back by hand, never by a git command, which can lose work. The commit's body names the change and the result.
-8. **Have it reviewed** by `test-expert` before the commit. A green run, a killed mutant or a copied pattern does not show that a test is good.
+6. **Write the code, and refactor with the test green.**
+7. **Show that a test bites, if you add it for behaviour that exists already.** Change the code to the wrong behaviour, see exactly that test fail, and write the old text back by hand, never by a git command, which can lose work.
+8. **Have it reviewed** by `test-expert`. A green run, a killed mutant or a copied pattern does not show that a test is good.
+9. **Commit test and code together.** Every commit ends with every test passing. If one commit cannot do that, the slice is too big. After step 7, the commit's body names the change that you tried and its result.
 
 **With a test that exists,** this binds in every case:
 
@@ -81,7 +82,7 @@ These bind every test and have no exception. Code that already breaks one is a d
 **How a test is written.** It is held to the same standard as product code, if anything a higher one, and every rule for product code binds it. Product code may change freely while it satisfies a well-written test.
 
 - **No test is skipped, pending or conditional:** no `skipIf`, no branch around an assertion, no `catch` that swallows one, no fixture that varies with the machine. Mend the ambiguity in the product code. A table of literal cases is allowed.
-- **To narrow a type, use Vitest's `assert` with a message** (`assert(result.ok, 'why')`): it fails and never passes over. `expect` does not narrow. Often you can assert the whole value, with nothing to narrow.
+- **To guard a shape before the assertions, use a guard that fails with a message** and never passes over: Vitest's `assert(ok, 'why')`, which also narrows the type, or `expect(shape, 'why').toBe(ok)`. Often you can assert the whole value, with nothing to guard.
 - **A check that lacks what it needs,** such as a key, fails at once and says what to do.
 - **No logic in a test.** A large fixture, an allowlist or a helper with branches belongs in product code, where the test reads it.
 - **It imports only the code under test and simple fakes,** and never a factory or loader that reads configuration or does IO.
@@ -100,6 +101,7 @@ These bind every test and have no exception. Code that already breaks one is a d
 
 - **These rules refuse the test that you want.** Ask where the property lives. What no allowed fake can see is held by the structure, such as a type or the place of a call. What needs a real process that no test instance offers is observed once by hand and recorded on the pull request, with the commands and what was seen.
 - **A cure changes nothing that anybody can observe.** It can have no test of behaviour. Drop it, or record the decision.
+- **The fault is in configuration.** No product test proves its cure. Exercise the boundary where it acts once, when you cure it, and record what you saw. From then on it is held by how it is made: a declared setting, or a check that fails at once.
 - **A test would need a conditional because the code is meant to have two modes.** That is a question of design: take it to the coordinator before you write the test.
 - **A test run collides with something live on the same machine.** The harness adapts, for instance with a free port. The live surface never pauses, and the guard is never weakened.
 

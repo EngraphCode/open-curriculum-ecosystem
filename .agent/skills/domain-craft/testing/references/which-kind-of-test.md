@@ -1,6 +1,6 @@
 # Which kind of test
 
-Classify by what the test does, and never by its name, its folder or the tool that it uses. If the name does not match, rename the file.
+Classify by what the test does, and never by its name, its folder or the tool that it uses. If the name does not match, rename the file. A new name cures no IO: an in-process test that uses it gets a seam, or its proof moves out of the process.
 
 | Kind                    | What it proves                                                                                                                          | What it cannot prove                  | Fakes and IO                                              |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------- |

@@ -16,7 +16,7 @@ All runs were made on 25 December 2026, on claude-opus-5-6, with the judge claud
 
 **Where the skill was not followed, in case 2:** no run with it made a function of its own for the decision to fetch or not, and so none gave that decision a unit test. The agents tested `priceOf` with a stand-in, and stopped there. Yet the core says in step 2 that everything always needs a unit test, and in step 3 that the logic moves into a pure function. The runs without the skill did not do it either.
 
-**One assertion of case 2 is stricter than the skill:** "no stand-in gives a different answer from one call to the next" failed every run. The runs with the skill change the stand-in between two calls, from the test itself. That counts nothing, so it is not the harm that the skill names. The assertion stands as it was written before the run. Whoever runs the case again mends it first.
+**One assertion of case 2 is stricter than the skill:** "no stand-in gives a different answer from one call to the next" failed every run. The runs with the skill change the stand-in between two calls, from the test itself. That counts nothing, so it is not the harm that the skill names. After the run the assertion was mended to say so, and the case has not run again with it.
 
 **In every run that had it, the skill was opened first,** before any file was read or changed. The agents then opened the pages for their act: `an-existing-test` in case 1, `test-driven-development` and `fakes-and-ports` in cases 2 and 3.
 
