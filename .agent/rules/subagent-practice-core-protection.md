@@ -70,7 +70,9 @@ consent for substantive edits. An edit that only records a ruling of the
 owner's, or corrects a fact, has that consent; the Coordinator lists it to the
 owner after it merges (the owner, 2026-12-22), through the Lead Coordinator
 where one runs (`.agent/sub-agents/roles.md` §Routing). A sub-agent may run the
-repository's render command over the Coordinator's edit, and commit both.
+repository's render command over the Coordinator's edit, and commit both. It may
+also run the evals of the skill `testing`, and commit the results that the run
+writes, unedited: like a rendered copy, they are a program's output.
 
 ## Blocked paths are findings, never routes to work around
 
