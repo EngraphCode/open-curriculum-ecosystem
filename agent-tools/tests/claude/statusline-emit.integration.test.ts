@@ -31,6 +31,7 @@ function fakeDeps(): {
       appendEntry(path, payload, nowIso) {
         appended.push({ path, payload, nowIso });
       },
+      saveAllowance: () => undefined,
       render: () => 'RENDERED\n',
     },
   };
@@ -87,6 +88,21 @@ describe('emitStatusline', () => {
     expect(out.indexOf('PRACTICE_STATUSLINE_LOG_FILE')).toBeLessThan(
       out.indexOf('render exploded'),
     );
+  });
+
+  it('saves the allowance of a payload that renders even when rendering throws', () => {
+    const { deps } = fakeDeps();
+    const saved: (number | undefined)[] = [];
+    const saving: EmitDeps = {
+      ...deps,
+      saveAllowance: (inputs) => saved.push(inputs.fiveHourPercentage),
+      render: () => {
+        throw new Error('render exploded');
+      },
+    };
+    emitStatusline('not json {{{', saving);
+    emitStatusline('{"rate_limits":{"five_hour":{"used_percentage":7}}}', saving);
+    expect(saved).toEqual([7]);
   });
 
   it('renders cleanly with no logging and no warning under an unset environment', () => {

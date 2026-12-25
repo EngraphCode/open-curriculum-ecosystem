@@ -6,7 +6,7 @@
  * healthy (under 40%), peak (40 to 50%), past-peak (50 to 65%), mistake-prone
  * (65 to 80%), degraded (80% and above). The zone is INFORMATION: every zone's
  * advice is to carry on, with records current past the peak (PDR-063 §Context
- * readings never stop a seat). From 30% the advice adds PDR-052's deferral of
+ * readings never stop a seat). From 70% the advice adds PDR-052's deferral of
  * directive-file edits to the next compaction. Pure: no IO, no global state.
  *
  * @packageDocumentation
@@ -52,7 +52,7 @@ export function computeMetadata(input: {
   // Derive from the floored remaining so the two never disagree when occupancy
   // exceeds the window (a caller can pass a smaller window than the real one).
   const pctRemaining = roundTo1(percentage(remainingTokens, input.windowTokens));
-  // Classify on the exact figure: rounding 29.95% up to 30.0 must not cross a floor.
+  // Classify on the exact figure: rounding 69.996% up to 70.0 must not cross a floor.
   const { zone, advice } = classifyZone(exactPctUsed);
 
   return {
@@ -70,8 +70,8 @@ function percentage(used: number, window: number): number {
   return window <= 0 ? 0 : (used / window) * 100;
 }
 
-/** PDR-052's floor: directive-file edits wait for the next compaction from here. */
-const DIRECTIVE_EDIT_FLOOR_PCT = 30;
+/** PDR-052's limit: directive-file edits wait for the next compaction from here. */
+const DIRECTIVE_EDIT_FLOOR_PCT = 70;
 
 function classifyZone(pctUsed: number): ZoneAdvice {
   const { zone, advice } = zoneAdvice(pctUsed);

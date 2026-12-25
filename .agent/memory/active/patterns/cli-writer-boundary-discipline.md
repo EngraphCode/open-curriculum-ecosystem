@@ -4,7 +4,7 @@ polarity: pattern
 use_this_when: A command-line tool or hook is about to write a file whose path, name or content comes from a caller, a flag, an environment variable or another process — apply the three cells before the first pull request, not after review finds them
 category: code
 layer: general
-proven_in: "agent-tools: the atomic write in the collaboration-state writer (review round four, 2026-09-13); the link refusal in core/flag-path-resolve.ts; the two are not yet joined in one writer"
+proven_in: "agent-tools: the atomic write in the collaboration-state writer (review round four, 2026-09-13); the link refusal in core/flag-path-resolve.ts; the restatement-audit ledger command uses both"
 proven_date: 2026-09-13
 barrier:
   broadly_applicable: true
@@ -41,29 +41,22 @@ pull request.
    (`packages/sdks/graph-corpus-sdk/scripts/write-contained.ts` refuses the link count;
    2026-09-06).
 
-One race stays open in a Node.js writer. Between a containment check on a directory and the
-open of a path beneath it, another process can swap that directory for a symbolic link:
-`O_NOFOLLOW` covers only the final component, and `node:fs` has no `openat` to bind the
-verified directory. A finding of this kind is dispositioned as a residual under the stated
-threat model, not cured by one more check (one instance, 2026-09-06).
-
 ## Shape in agent-tools
 
 - The cells live in separate modules, read on 2026-10-01 and checked by `security-expert`. The
   atomic write is `collaboration-state/atomic-file.ts`: a synced sibling temporary file opened
   exclusively, then a rename (a hard link for an exclusive create), then a directory sync on
   POSIX, behind an injectable file-system seam so the behaviour is proved in process without real
-  IO (`tests-prove-behaviour-no-io-no-spawn`). That module holds no `lstat`. On POSIX its rename
-  replaces a link planted at the target and does not write through it, and its exclusive create
-  refuses one; it follows a link in any parent directory.
+  IO (`tests-prove-behaviour-no-io-no-spawn`). It promises two things:
+  each file is put in place whole, and a link at the file's own name is never written through
+  (the rename replaces it, and the exclusive create refuses it).
 - The link refusal for a caller-supplied write path is `resolveWriteTargetWithinRepo` in
   `core/flag-path-resolve.ts`: a dangling link at the target is refused, and so is a target or
   an existing ancestor that resolves outside the repository. `resolveReadPathWithinRepo` in the
   same module is the read side. `core/no-follow-read.ts` is a different thing: the no-follow
   open of a single file that the hook and adapter reads use.
-- A CLI that hands a caller-supplied path to the atomic writer without that resolver has the
-  atomic write only. The collaboration-state CLIs do this with `--active`, `--closed`,
-  `--comms-dir`, `--output` and `--file`; the gap is in the frictions register.
+- A caller of the atomic writer must check the folder first: pass a caller-supplied path through
+  that resolver before you hand it to the writer, as `restatement-audit/write-ledger.ts` does.
 - A new CLI that writes files under a caller-supplied name cites this pattern in its TSDoc and
   ships the three cells in its first pull request; the reviewer templates check for them.
 - Before writing a seam that reads or writes the tree, search the estate for its precedents

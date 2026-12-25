@@ -3,24 +3,19 @@ id: statusline-saves-account-allowance
 node_type: delivery
 name: "The status line saves the account's allowance where a seat can read it"
 overview: "Each session's status line saves the allowance figures the harness sends it to that session's own small file, and the guidance that tiers sub-agents tells a seat to read its file."
-status: sketch
-ratified_by: null
-ratified_date: null
-ratified_where: null
+status: ratified
+ratified_by: owner
+ratified_date: 2026-12-25
+ratified_where: "the owner's answer on a question card of 2026-12-25, 'Save it from the status line'"
 serves: agent-platform-citizenship
 impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-11-30
+last_updated: 2026-12-25
 ---
 
 # The status line saves the account's allowance where a seat can read it
-
-Future work. The owner, 2026-11-30, to the seat that wrote this node: "please plan the
-statusline enhancement as future work, but do not start it yet". Nothing here is built. The
-work starts at the owner's word, which is his ratification of this node, and nothing else
-releases it.
 
 ## Goal
 
@@ -65,17 +60,16 @@ account's allowance is used, and when each window resets, with one command.
 
 1. **Each session saves its own figures.** On every run that renders, the adapter writes one
    file for its session: the two windows it already extracts, `five_hour` and `seven_day`,
-   each present only if the payload carried it, each as `used_percentage` and `resets_at`,
-   under one `rate_limits` key, with `written_at`, the time of the save. The payload's four
-   numbers are each optional on their own, and what is saved for a window that carries one
-   of its two and not the other is not decided here: the first todo decides it. Each save mirrors
-   that session's payload and carries nothing forward from an earlier one, so the file
-   holds what that session's gauges show. It is built from the four numbers
-   `planStatuslineExecution` returns, so the payload is parsed once, as now. Nothing else
-   in the payload is saved.
+   each saved only when the payload gives its `used_percentage`, with `resets_at` when that
+   is present, under one `rate_limits` key, with `written_at`, the time of the save. When no
+   window has a `used_percentage`, nothing is saved. Each save mirrors that session's payload
+   and carries nothing forward from an earlier one. It is built from the four numbers
+   `planStatuslineExecution` returns, so the payload is parsed once. Nothing else in the
+   payload is saved.
 2. **Where.** `practice-statusline-allowance/<seed>.json` under the user's state home
    (`XDG_STATE_HOME`, or `.local/state` in the home directory), in a directory beside the
-   frame counters' (`statusline-frame-store.ts`). The name is the session's resolved seed
+   frame counters' (`statusline-frame-store.ts`), the directory and file for the owner only
+   (0700, 0600). The name is the session's resolved seed
    itself, unchanged, and a file is saved only for a seed of the harness's form: letters,
    digits, hyphens and underscores, at most 128 characters. The frame counters replace
    other characters, which lets two seeds share a name; here a seed outside the form saves
@@ -91,49 +85,40 @@ account's allowance is used, and when each window resets, with one command.
    each session, rewritten on every refresh. A file stays after its session ends, as the
    frame counters do, and the directory can be deleted at any time: a live session writes
    its file again on its next refresh.
-4. **A reader never sees half a file, and temporary files do not pile up.** The save
-   writes a
-   temporary file named for its session and its process, renames it over the session's
-   file, and first removes any other temporary file of its own session. A file of another
-   session is never touched: the names differ by session. Removing a temporary file that a
-   second run of the same session still holds costs that run its rename and loses nothing,
-   because the session saves again on its next refresh. A rename makes each write whole
-   and does not order two runs: where a cancelled run finishes after a later one, the file
-   holds the earlier payload, one update old, until the session's next refresh, which is
-   at most ten seconds on this repository's setting. The save takes no lock to prevent
-   that, because a lock is a way for a status line to hang. The store's seam is the frame
-   store's, with rename, list and remove added. Neither temp-and-rename writer the
-   repository has fits: `mcp-conformance/owner-only-write.ts` refuses a file that is not
-   owner-only and refuses a platform without POSIX modes, and
-   `collaboration-state/atomic-file.ts` is asynchronous and syncs to disk, where the status
-   line's emit and bin are synchronous and this state is thrown away and rebuilt. So this is
-   the frame store's write with a rename, and makes no claim of durability.
+4. **A reader never sees half a file.** The save writes one temporary file of a fixed name
+   for its session, `<seed>.json.tmp`, beside the session's file, and renames it over that
+   file. It lists and removes nothing, so it touches no file of another session. A rename
+   makes each write whole and does not order two runs: where a cancelled run finishes after
+   a later one, the file holds the earlier payload, one update old, until the session's next
+   refresh, which is at most ten seconds on this repository's setting. The save takes no
+   lock to prevent that, because a lock is a way for a status line to hang. The store's seam
+   is the frame store's, with rename added. Neither temp-and-rename writer the repository
+   has fits: `mcp-conformance/owner-only-write.ts` refuses a file that is not owner-only and
+   refuses a platform without POSIX modes, and `collaboration-state/atomic-file.ts` is
+   asynchronous and syncs to disk, where the status line's emit and bin are synchronous and
+   this state is thrown away and rebuilt. So this is the frame store's write with a rename,
+   and makes no claim of durability.
 5. **The bar is never disturbed, and a failed save is visible to the reader.** The save is
    synchronous and never throws: a failure is discarded at the adapter, as the frame
    store's and the payload log's are. A seat sees a failing save as no file, or as a `written_at`
    that has stopped: the reading instruction treats a file older than ten minutes, which
    is sixty refreshes, as no figure.
-6. **The reading instruction.** A short note in `.agent/claude-harness-integrations/`
-   gives the command, which reads the file named by the session id the session-identity
-   hook exports to shell tools (`PRACTICE_AGENT_SESSION_ID_CLAUDE`). The hook exports it
-   only where the harness gives it an environment file (`CLAUDE_ENV_FILE`), and the note
-   says what a seat without the variable does. It says when to read:
-   before a fan-out, and at each pull request boundary. It says what to do: state the
-   figures, or that there are none, in the fan-out's cost estimate or the report, and ask
-   for any figure a choice needs that the file lacks, by the route the session's rules give
-   for a question to the owner. And it says what counts as
-   no figure: no file, an old `written_at`, an absent window. The passage "Tier every leg
-   to its judgment weight" in `.agent/rules/fleet-design-review-before-expensive-fleets.md`
-   gains one sentence that points a seat on that harness at the note. The tool's README
-   section on the status line documents the file. Not known: what a clear does to the
-   seed. The adapter that names the file and the hook that exports the variable each take
-   a variable already set before the harness's id
+6. **The reading instruction.** A short paragraph in the status line section of
+   `agent-tools/README.md` documents the file and gives one `jq` command, which reads the
+   file named by the session id the session-identity hook exports to shell tools
+   (`PRACTICE_AGENT_SESSION_ID_CLAUDE`) and prints each window's share and reset time, with
+   `written_at`. It says what counts as no figure: no file, a `written_at` more than ten
+   minutes old, an absent window. The passage "Tier every leg to its judgment weight" in
+   `.agent/rules/fleet-design-review-before-expensive-fleets.md` gains one sentence that
+   points a seat at it. Not known: what a clear does to the seed. The adapter that names the
+   file and the hook that exports the variable each take a variable already set before the
+   harness's id
    (`agent-tools/src/claude/statusline-identity-input.ts`, and `resolveSeed` in
    `agent-tools/src/claude/session-identity-hook.ts`). If both processes still hold the old
    value after a clear, the session keeps its old file, which goes on advancing. If the
    adapter takes the new id and the shell keeps the old value, the shell names a file that
-   has stopped, and the seat reads no figure: a defect to cure in the hook before the note
-   lands. Criterion 7 observes which happens.
+   has stopped, and the seat reads no figure: a defect to cure in the hook. Criterion 6
+   observes which happens.
 
 Who touches a session's file: that session's status line runs, of which two can overlap
 when a cancelled run finishes late, and that session's seat reading it.
@@ -146,8 +131,7 @@ A shim hands the harness's input to the built adapter and reads none of it.
 The request reached this seat through another of the owner's sessions, which described the
 step as: the tracked shim writes the JSON it receives, unchanged, to
 `~/.claude/statusline-last.json` on each run, the path a user's own script may also write.
-This node keeps the purpose and differs in three ways. The owner can overrule any of them
-when he ratifies.
+This node keeps the purpose and differs in three ways.
 
 - **The adapter saves, not the shim.** The shim passes its input straight to the adapter
   and has no tests. No file under `.claude/` changes. The cost: the adapter runs only where
@@ -167,66 +151,46 @@ A user's own script, and the shared file it writes, are untouched and outside th
 
 ## Acceptance criteria (each with a proof)
 
-1. After a run, the session's file holds exactly the windows its payload carried, in the
-   closed shape, with the time of the save: both, one, or none. A payload that does not
-   parse, or resolves no seed of the harness's form, saves nothing. `repo-safe`: an
-   integration test of the save over an in-memory file system that reads the file's state
-   afterwards, beside the code and modelled on
-   `agent-tools/tests/claude/statusline-debug-log.integration.test.ts`.
+1. After a run, the session's file holds exactly the windows its payload gave a
+   `used_percentage` for, in the closed shape, with the time of the save: both or one, and
+   no save for none. A payload that does not parse, or resolves no seed of the harness's
+   form, saves nothing. `repo-safe`: an integration test of the save over an in-memory file
+   system that reads the file's state afterwards.
 2. A save for one session changes no file, and no temporary file, of another session.
    `repo-safe`: the same test, with a second session's file and temporary file in place.
 3. Every state of the session's file a reader can observe during a save parses as the
    closed shape. `repo-safe`: an integration test whose file system exposes each state
    the destination passes through, so a writer that truncates in place fails it.
-4. A temporary file an earlier run of the same session left is gone after the next save.
-   `repo-safe`: the same file system.
-5. With a file system that refuses every call, `emitStatusline` returns the same text as
+4. With a file system that refuses every call, `emitStatusline` returns the same text as
    without the save, and throws nothing. `repo-safe`: an integration test through
    `emitStatusline` with the real save over the failing file system.
-6. The path the adapter writes for a session seed is the documented one, and two seeds
+5. The path the adapter writes for a session seed is the documented one, and two seeds
    never share a path. `repo-safe`: a unit test of the pure path function: a literal path
-   for a seed of the harness's form, and no path for a seed outside it. The README and
-   the note are kept to that literal by review, and criterion 7 finds the real file
-   through the variable.
-7. In a session of this repository, in a built checkout, the session's file appears,
+   for a seed of the harness's form, and no path for a seed outside it. The README is kept
+   to that literal by review, and criterion 6 finds the real file through the variable.
+6. In a session of this repository, in a built checkout, the session's file appears,
    holds only `rate_limits` and `written_at`, and its `written_at` advances within one
    refresh. `owner-held`, because it is the state of a running installation: a seat on the
    owner's machine reads its file twice a refresh apart at the owner's word and records
-   the dated observation on the pull request of the first todo. No such file exists
-   before the work, so the observation can fail. The seat then observes a clear in that
-   session. It records the variable's value and the file's path before the clear and after
-   it, and whether they differ, and reads that the file the variable names after the clear
-   has a `written_at` that advances. That observation can fail too, and steps 2 and 6 say
-   what each outcome is.
-8. A reader given only the rule and the note is shown three cases and answers as follows:
-   a file with a window at eighty percent, where it states that figure and its reset time
-   in its estimate; no file, and a file an hour old, where for each it states in its
-   estimate that it has no figure. Any other answer is a defect in the text. `owner-held`,
-   because a read is not a test, validator or CI
-   check: the seat that opens the second pull request commissions a reader who wrote
-   neither text and records the answers and each correction on that pull request.
+   the dated observation on the pull request of the todo. No such file exists before the
+   work, so the observation can fail. The seat then observes a clear in that session. It
+   records the variable's value and the file's path before the clear and after it, and
+   whether they differ, and reads that the file the variable names after the clear has a
+   `written_at` that advances. That observation can fail too, and steps 2 and 6 say what
+   each outcome is.
 
 ## Todos
 
-Each declares the intake contract at open, because each carries prose, and stays within
-the default budget of two review rounds.
+It declares the intake contract at open, because it carries prose, and stays within the
+default budget of two review rounds.
 
-1. **The save.** One pull request. Tests first: the closed shape and the path function
-   (new, in `agent-tools/src/claude/`, with a unit test beside them); the per-session
-   store (new, with its integration test beside it); `statusline-emit.ts` (a new injected
-   dependency, called where the plan renders); `statusline-identity.ts` (the bin composes
-   it); `fakeDeps()` and new cases in the existing emit test; and the status line section
-   of `agent-tools/README.md`. About eight files. The ratified node
-   `arc-colour-statusline` has a story that edits the same bin, which is an overlap to
-   watch and no dependency.
-2. **The reading instruction.** The note and the rule's sentence, written by the seat with
-   the `author-rules` skill. One pull request. On
-   a machine where a per-user note already carries a reading instruction, that note is
-   retired when the tracked note lands. If criterion 7's observation of a clear finds the
-   shell naming a file that has stopped, the hook is cured first, in this todo, and the
-   note lands after it.
-
-The first is first because the second names a file that the first creates.
+1. **The save and its reading paragraph.** One pull request. Tests first: the path
+   function and the save (`statusline-allowance.ts`, new, in `agent-tools/src/claude/`,
+   with its unit and integration tests); `statusline-emit.ts` (a new injected dependency,
+   called where the plan renders); `statusline-identity.ts` (the bin composes it);
+   `fakeDeps()` and a new case in the existing emit test; and the status line section of
+   `agent-tools/README.md`. The ratified node `arc-colour-statusline` has a story that
+   edits the same bin, which is an overlap to watch and no dependency.
 
 ## Out of scope
 
@@ -248,7 +212,7 @@ The first is first because the second names a file that the first creates.
   and as `agent-tools/src/claude/statusline-owner-jobs.unit.test.ts` does; the runner
   includes test files under both `src/` and `tests/`. The status line runs the built
   adapter (`agent-tools/dist/src/claude/statusline-identity.js`), so the save fires in a
-  checkout only after its build, which is why criterion 7 names a built checkout. With no
+  checkout only after its build, which is why criterion 6 names a built checkout. With no
   build the shim exits silently and no file is written.
 - **Vendor literals.** Read on the vendor's status line page
   (`https://code.claude.com/docs/en/statusline`) on 2026-11-30: `rate_limits` appears for

@@ -598,6 +598,21 @@ context/usage percentages, and git location. Environment controls:
   restart the session; usage-segment diagnosis walkthrough:
   [troubleshooting §Statusline segments missing](../docs/operations/troubleshooting.md#statusline-segments-missing-or-payload-diagnosis).
 
+Each run that renders also saves the account's allowance figures that the
+harness sends it, to the session's own file,
+`<state home>/practice-statusline-allowance/<seed>.json` (the state home is
+`XDG_STATE_HOME`, or `~/.local/state`). The file holds each window that has a
+used share, its reset time where given, and `written_at`, and nothing else. A
+session reads its own with:
+
+```bash
+jq '{written_at, read_at: (now | todate), windows: (.rate_limits | map_values({used_percentage, resets_at_utc: (if .resets_at then (.resets_at | todate) else null end)}))}' "${XDG_STATE_HOME-$HOME/.local/state}/practice-statusline-allowance/$PRACTICE_AGENT_SESSION_ID_CLAUDE.json"
+```
+
+There is no figure where there is no file (an unset variable names none), where
+`written_at` is more than ten minutes before `read_at`, or for a window that is
+absent. The file holds no figure for any one model.
+
 Logos are data, in `src/claude/logos/`. To add one, or a holiday, write its
 data file there and list it in `src/claude/logos/index.ts`. A colour that no
 logo has used yet is one more line in `COLOURS`, in `src/claude/logo.ts`, which

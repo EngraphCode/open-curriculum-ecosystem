@@ -72,9 +72,9 @@ Every gate the entries cited was self-authored:
   (DUE-1) explicitly said *"PDR landing is itself directive-shaped
   work that requires <30% context, which this session does not
   have"*. But the entry's substance is a Practice-Core PDR — not a
-  directive-file edit. The 30% rule applies to directive-file
-  edits; PDR drafting is not directive-file editing. The gate
-  cited the wrong scope.
+  directive-file edit. The context-budget rule applies to
+  directive-file edits; PDR drafting is not directive-file
+  editing. The gate cited the wrong scope.
 - The **orchestrator-vs-gate cure** (DUE-2) said *"combined
   directive + script + skill scope exceeds this drain session's
   context budget; sequenced for next slot"*. Then was deferred

@@ -143,6 +143,8 @@
       "Bash(git worktree remove --force:*)",
       "Bash(git worktree remove -f:*)",
       "Bash(git worktree remove --f:*)",
+      "ExitWorktree(action:remove)",
+      "Bash(pnpm agent-tools:local-settings:*)",
       "Bash(rm -rf:*)",
       "Bash(rm -fr:*)",
       "Bash(rm -Rf:*)",

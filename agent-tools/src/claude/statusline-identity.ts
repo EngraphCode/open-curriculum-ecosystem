@@ -13,7 +13,9 @@
  * `PRACTICE_STATUSLINE_ENABLE_HOLIDAYS` turns holiday logos on. `logo-choice.ts`
  * decides, and the logos are data in `logos/`.
  * Setting `PRACTICE_STATUSLINE_LOG_FILE` to a `*.log` path appends each invocation's
- * raw stdin payload there for diagnosis (see `statusline-debug-log.ts`). The
+ * raw stdin payload there for diagnosis (see `statusline-debug-log.ts`).
+ * Each run that renders also saves the account's allowance figures to the
+ * session's own file (see `statusline-allowance.ts`). The
  * agent-identity name (PDR-027) comes from the function behind the
  * `agent-identity` CLI, called in this process: a start of that program costs
  * more than all the rest of a redraw. Git facts come from {@link gatherGitFacts}
@@ -51,6 +53,7 @@ import {
 import { localCalendarDay } from './logo-choice.js';
 import { type Logo } from './logo.js';
 import { BUILT_IN_LOGOS } from './logos/index.js';
+import { ALLOWANCE_STATE_DIR, saveAllowance } from './statusline-allowance.js';
 import { appendDebugLogEntry } from './statusline-debug-log.js';
 import { emitStatusline, type RenderInputs } from './statusline-emit.js';
 import { createFsFrameStore, LOGO_FRAME_STATE_DIR } from './statusline-frame-store.js';
@@ -82,6 +85,7 @@ process.stdin.on('end', () => {
       today: () => localCalendarDay(new Date()),
       catalogue: BUILT_IN_LOGOS,
       appendEntry: appendDebugLogEntry,
+      saveAllowance: (inputs, nowIso) => saveAllowance(inputs, nowIso, ALLOWANCE_STATE_DIR),
       render: renderFromInputs,
     }),
   );

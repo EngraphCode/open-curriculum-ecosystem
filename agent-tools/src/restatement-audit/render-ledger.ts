@@ -3,7 +3,7 @@
  * `fix-ledger.v1.json` + a human-readable `.md` rendering.
  *
  * @remarks
- * Pure functions — the CLI driver (`render-ledger-cli.ts`) owns reading the committed
+ * Pure functions — the writer (`write-ledger.ts`) owns reading the committed
  * meta-stage checkpoint and writing the files. Flagged rows render most-severe-first
  * (the only judgment call this module makes), then held-for-review rows; the summary
  * line counts every disposition — held included — so a clean audit reads "0 row(s)"
