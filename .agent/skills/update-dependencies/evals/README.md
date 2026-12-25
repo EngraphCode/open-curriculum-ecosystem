@@ -281,7 +281,7 @@ searched by word, and not read whole, for a harm behind each of the others. "The
 | Tools that disagree with each other | A real one, 2026-09-21: one tool's silence was given as an answer (`napkin-2026-09-25.md`, the entry of 17:19Z). It is the fault that case 6 tried with another tool, so there is no new case |
 | A comparison of the set of versions misses a move (of the ten) | Real, 2026-11-23, named under case 8, which asks for the same reading |
 | A privacy claim is tested on what is sent (of the ten) | Real, 2026-11-23 (`napkin-2026-11-28.md`). No case: such a change falls under the sign-off of case 4 |
-| A hold is declared, and not left to the lockfile | Real, twice: `d0af00b04` and `a5a2a21ff`. No case yet. It stands only in `references/whole-estate-triage.md`, which an ordinary update does not open |
+| A hold is declared, and not left to the lockfile | Real, twice: a range that only the lockfile held back was called a hold, and was then declared in `d0af00b04` (2026-11-23) and `a5a2a21ff` (2026-12-07). No case. The guard stands only in `references/whole-estate-triage.md`, which an ordinary update is not told to open. Whoever shortens the skill puts it where such an update meets it, or says why not |
 | The other six of the ten: a major on a production path, call sites, the survey of the root, the baseline, a changed configuration, a bump that fails its proof | No harm in this repository was found, so there is no case. The example given for call sites comes from another repository |
 
 ## What has run
