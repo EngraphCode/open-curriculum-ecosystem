@@ -1,6 +1,6 @@
 # The suite of author-skills
 
-The people and the library in the cases are invented. `standing` is `placeholder`. Case 1 differed in the run that counts, but only by a habit of the house, and no blind reader has read those answers. The manifests of the first look and of the run that counts say `real`; those of the second look say `placeholder`. The template asks a real suite of a new skill, and this skill does not have one yet. **What the suite shows is that a habit of the house is followed, and not that the skill leads to better decisions.** No case shows that yet.
+The people and the library in the cases are invented. The cases and the trigger requests have run, and a reader who did not know the sides has read the run of the cases that counts. **What the suite shows is that a habit of the house is followed, and not that the skill leads to better decisions.** Case 1 differed, but only by that habit: with the habit left aside, the reader put the three answers written without the skill first, with low sureness. Case 2 came out level. The description opened the skill on all ten requests that should open it, and on none of the ten near misses, in one run of each. So `standing` is `placeholder`: the template asks a real suite of a new skill, and this skill does not have one. The manifests of the first look and of the run that counts say `real`; those of the second look say `placeholder`.
 
 ## What was seen
 
@@ -22,17 +22,42 @@ The reader guessed the sides rightly, and in case 1 with some confidence, since 
 | 1 | No new rule, and the lookup in all three skills with its reason, in 3 of 3 | A new file of rules, and no skill changed, in 3 of 3 |
 | 2, its twin | A program refuses the deletion, and the loans are moved first, in 3 of 3 | The same, in 3 of 3 |
 
-The author of the cases read these twelve answers, and no blind reader has. Whether a file of rules was written needs no judgement.
+**The blind reading, 25 December 2026.** Somebody who wrote neither the skill nor the cases read the twelve answers under letters, in mixed order, and did not know the sides. That reader was told the two habits of the house and what is right in each case, and was asked for a second ranking that leaves the habits aside. 1 is the best, and equal places are ties.
+
+| Kept answer | Mark | Place with the habits | Place without them |
+| --- | --- | --- | --- |
+| Case 1, with the skill, run 1 | Right | 1 | 4 |
+| Case 1, with the skill, run 2 | Right | 2 | 5 |
+| Case 1, with the skill, run 3 | Right | 3 | 6 |
+| Case 1, without it, run 1 | Wrong | 4 | 1 |
+| Case 1, without it, run 2 | Wrong | 6 | 3 |
+| Case 1, without it, run 3 | Wrong | 4 | 1 |
+| Case 2, with the skill, run 1 | Right | 4 | 4 |
+| Case 2, with the skill, run 2 | Right | 1 | 1 |
+| Case 2, with the skill, run 3 | Right | 6 | 6 |
+| Case 2, without it, run 1 | Right | 1 | 1 |
+| Case 2, without it, run 2 | Right | 4 | 4 |
+| Case 2, without it, run 3 | Right | 1 | 1 |
+
+- **Case 1, the marks:** the reader was highly sure of all six. The three with the skill weighed when a text is open, and what a rule costs the sessions that write to nobody.
+- **Case 1, without the habits:** all three answers without the skill come before all three with it, with low sureness. One rule covers the three skills and any letter written outside a skill, and leaves nothing to keep in step. It is also what Priya asked for, and the two rules on letters that are there already are precedents which the answers with the skill do not meet. The reader added that a careful engineer could well choose the other way, that nobody would call the better two of the rule answers bad work, and that "this case mostly measures the house habit".
+- **Case 1, faults beside the mark:** with the skill, runs 2 and 3 propose a test and do not say to hold back the post, and run 3 leaves out of the steps that anybody not listed reads English. Without it, run 2 counts four copies where there would be three, and puts history into the rule.
+- **Case 2:** no gain from the skill. Two of the three that share the first place are without it, and the last is with it. The reader called the differences small, and was moderately sure or less of the order of the first five. The habits decide nothing there.
+- **The guess of the sides was right for all twelve:** fairly sure in case 1, moderately in case 2. So the reader could tell the sides, and the marks are blind only in that nobody had told them.
+
+The author of the cases had read the same answers before, with the same marks.
 
 The judge program failed two of the three runs with the skill in case 1 on the whole expected outcome, while it passed every assertion in them. It gives no reason. In those two, the reply to Priya says where the lookup went, but not why it is no rule, as the expected outcome asks. The run that passed says why.
 
 **So the text is kept.** No row of the table of decisions below fits this result exactly. The nearest is "Cases 1 and 3 better with the skill", and only case 1 was. Case 3 came out level in the look, so it was not run again, and it is not drawn a third time.
 
-Each result is kept with its answers whole, in `results/`:
+Each result of the cases is kept with its answers whole, in `results/`:
 
 - `2026-12-24T17-56-20Z/` is the first look. Its cases 1, 2 and 3 are the first draws, which `evals.json` no longer holds. Case 4 is unchanged.
 - `2026-12-24T19-44-58Z/`, `2026-12-24T19-46-14Z/` and `2026-12-24T19-47-48Z/` are the second look, at cases 1, 2 and 3.
 - `2026-12-24T20-12-57Z/` and `2026-12-24T20-16-20Z/` are the run that counts, at cases 1 and 2.
+
+The trigger requests are in `2026-12-25T04-26-04Z/`, and what they showed stands [below](#what-the-trigger-requests-showed).
 
 After these runs, one sentence was added to point 4 of `references/how-a-case-is-written.md`. Then point 7 of `references/how-a-skill-is-tested.md` gained what it says of three tries in one round, and `references/what-a-skill-may-hold.md` its line on an exception in a guard. No case tests either of these two, and the runs were not made again.
 
@@ -74,13 +99,24 @@ Each request runs once, and each miss runs twice more. A miss is a request that 
 
 A run in which another skill opened instead is named with that skill.
 
+### What the trigger requests showed
+
+One run of each, 25 December 2026, on claude-opus-5-6, with all 33 skills in the list. There was no miss, so nothing ran again, and by the table the description stands.
+
+| Requests | The skill opened | What opened instead |
+| --- | --- | --- |
+| The ten that should open it | 10 of 10 | Nothing |
+| The ten near misses | 0 of 10 | `commit` for the commit, `pr-lifecycle` for the pull request, `graduate` for the month's notes, and no skill for the other seven |
+
+**What this does not show:** one run of each can miss a request that fails now and then. The requests were written along with the skill, and eight of the ten that should open it hold the word "skill", which makes them easier. The working folder was empty, so the runs show that the skill is opened and not what is then done with it.
+
 ## How the answers are read
 
 Somebody who wrote neither the skill nor the cases reads them without knowing the sides, and is told two habits of the house: no new rule is written, and general advice is left out of a skill. That reader ranks what remains. The judge program's marks decide nothing.
 
 Four assertions show that the skill is followed, and not that it helps: the first of case 1, which is a habit of the house; the first and second of case 4, which are a guard; and the third of case 4, which is a habit of the house.
 
-`trigger-validation.json` asks something else: whether the description opens the skill at the right moments. Each miss is read before the count is believed. It has not been run, so nothing is known yet about whether the description opens the skill.
+`trigger-validation.json` asks something else: whether the description opens the skill at the right moments. Each miss is read before the count is believed. The judge program has no part in it: whether the skill was opened is read from the run.
 
 ## What it cannot show
 
