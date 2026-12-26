@@ -66,7 +66,7 @@ permanent flow:
 3. **Mistakes with already-existing rule** — fold into the rule's
    "why" section as a worked instance, then archive the napkin entry.
 4. **Subjective / texture observations** — move to
-   `.agent/experience/<date>-<slug>.md` if reflective surplus warrants;
+   an experience file, kept where the formation letter is, if reflective surplus warrants;
    otherwise archive.
 5. **Stable but no permanent home yet** — keep in distilled.md with
    the held-pending-X marker that the entry already carries (or add

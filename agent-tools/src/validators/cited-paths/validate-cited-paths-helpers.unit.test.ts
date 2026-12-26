@@ -34,7 +34,7 @@ describe('extractPathCitations', () => {
   it.each([
     ['a glob', '`.agent/rules/*.md`'],
     ['a placeholder segment', '`.agent/memory/operational/threads/<slug>.next-session.md`'],
-    ['a date placeholder', '`.agent/experience/YYYY-MM-DD-name.md`'],
+    ['a date placeholder', '`.agent/reports/YYYY-MM-DD-name.md`'],
     ['an ellipsis', '`.agent/skills/.../SKILL-CANONICAL.md`'],
     ['a template expression', '`.agent/state/${name}.json`'],
     ['a parent-directory segment', '`.agent/../secrets`'],

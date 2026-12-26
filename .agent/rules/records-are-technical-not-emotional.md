@@ -173,7 +173,7 @@ change history"; on the scope, the same day: "the swearing check should apply
 only to the Practice and key documentation, nothing else, and never to
 content". Unlike the rest of this rule, this section reaches every tracked
 file of the Practice, research notes and captured probe data included, with
-one exclusion: the `.agent/experience/` register keeps its words as captured,
+one exclusion: an experience file keeps its words as captured,
 because an experience record is what an agent felt and said at the time, and
 changing its words would make it untrue (the owner, 2026-10-15: "exclude the
 experience files, it would be dishonest to censor those", and "keep the
@@ -182,9 +182,9 @@ research file changes").
 ## Scope boundary
 
 This rule governs records **of the owner's state**. It does not reach the
-agent's own voluntary `.agent/experience/` register — an agent's own felt
-texture about a session is explicitly in scope for that register by design
-(`experience/README.md`) and is never trimmed under this rule.
+agent's own voluntary experience files — an agent's own felt
+texture about a session is explicitly in scope for those files by design
+and is never trimmed under this rule.
 
 ## Why this is strict
 
@@ -201,5 +201,5 @@ needing the sweep in the first place.
 - [`permanent-doc-is-the-consolidation-record`](permanent-doc-is-the-consolidation-record.md)
   — the commit and the permanent home are the record; this rule constrains
   *what kind* of content that record may carry.
-- `.agent/experience/README.md` — the voluntary, explicitly-out-of-scope
-  register for the agent's own subjective texture.
+- [The formation letter](../skills/checkpoint/references/formation-letter.md)
+  — where the agent's own subjective texture is kept, outside this rule's scope.

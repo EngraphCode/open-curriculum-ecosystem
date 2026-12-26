@@ -6,7 +6,7 @@ of either that did harm was found on record. One near miss was: a harvest of 202
 associations, that one night "proved a playbook" (`.agent/memory/active/archive/napkin-2026-08-14.md`). Nothing
 was found that relied on it. The search was of every mention of the skill, of play seeds and of forced
 associations in `.agent/memory/` (the field notes and their archive, the frictions register, the threads), in
-`.agent/experience/`, `.agent/reports/` and `.agent/research/`, and of the list of the skill's changes in git. In
+the experience files, `.agent/reports/` and `.agent/research/`, and of the list of the skill's changes in git. In
 the harvests that turned up, seeds are nearly always marked as associations, and many
 show what was discarded. A search for words such as "nothing appeared" and "empty-handed" found no harvest
 that came back empty, which the skill calls a bad sign, but an absence is not a harm that a case can bring back.

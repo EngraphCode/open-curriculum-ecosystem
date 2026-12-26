@@ -11,8 +11,8 @@ practice.
 - [ADR-150](../../../../docs/architecture/architectural-decisions/150-continuity-surfaces-session-handoff-and-surprise-pipeline.md)
 - [continuity-adoption-baseline.md](../../../analysis/continuity-adoption-baseline.md)
 - [continuity-adoption-evidence.md](../../../analysis/continuity-adoption-evidence.md)
-- [2026-04-01-the-workflow-that-travels.md](../../../experience/2026-04-01-the-workflow-that-travels.md)
-- [2026-02-22-document-hierarchy-and-the-consolidation-practice.md](../../../experience/2026-02-22-document-hierarchy-and-the-consolidation-practice.md)
+- `2026-04-01-the-workflow-that-travels.md`
+- `2026-02-22-document-hierarchy-and-the-consolidation-practice.md`
 
 ## Feeds
 

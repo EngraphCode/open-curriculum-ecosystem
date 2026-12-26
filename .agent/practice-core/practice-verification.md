@@ -239,8 +239,6 @@ and the Practice is structurally present but inert.
 These surfaces are optional, but their absence must be explicit and
 consistent across operational surfaces:
 
-- `.agent/experience/` — experiential records (referenced in
-  `practice.md` Artefact Map but not required for basic operation)
 - `.agent/reference/` — **curated reference tier** per
   [PDR-032](decision-records/PDR-032-reference-tier-as-curated-library.md):
   read-to-learn distillations of external substance (sources,

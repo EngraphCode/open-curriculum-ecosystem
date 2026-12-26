@@ -19,8 +19,8 @@ depth, and reintegration discipline.
 
 - reviewer-gateway-operations.md (`../../../practice-context/outgoing/reviewer-gateway-operations.md`)
 - production-reviewer-scaling.md (`../../../practice-context/outgoing/production-reviewer-scaling.md`)
-- [2026-03-10-the-reviewers-as-collaborators.md](../../../experience/2026-03-10-the-reviewers-as-collaborators.md)
-- [phase-5-sub-agents-collaboration.md](../../../experience/phase-5-sub-agents-collaboration.md)
+- `2026-03-10-the-reviewers-as-collaborators.md`
+- `phase-5-sub-agents-collaboration.md`
 
 ## Discoverability Research and Audits
 

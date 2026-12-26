@@ -109,7 +109,7 @@ an existing waiter baseline: read any pending batch before acknowledgement.
 - Earlier architecture context, dated and not revalidated here:
   [first-class Copilot support](../../reports/agentic-engineering/first-class-copilot-cli-practice-support-2026-07-24.md).
 - Formation letter:
-  [A message is not attention](../../experience/2026-09-21-whippoorwill-holds-frost-a-message-is-not-attention.md).
+  A message is not attention.
 - Canonical local events: `.agent/state/collaboration/comms/`; the report retains
   the seven key authored event bodies because this stream is not a tracked archive.
 - Exact experimental source, tests and waiter state:

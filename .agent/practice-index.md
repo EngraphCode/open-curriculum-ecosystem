@@ -183,12 +183,13 @@ work where portable doctrine is being exercised. Plans live under
 ### Experience records cited by Practice Core
 
 Practice-Core PDRs cite host-local experience records as subjective-experience
-witnesses for the portable doctrine. Experience records live under
-[`.agent/experience/`](experience/).
+witnesses for the portable doctrine. Experience records are kept where the
+[formation letter](skills/checkpoint/references/formation-letter.md) is, and not in
+this repository.
 
 | Experience record | Cited by Core | Subject |
 | --- | --- | --- |
-| [`2026-04-30-briny-the-frame-was-the-fix.md`](experience/2026-04-30-briny-the-frame-was-the-fix.md) | PDR-041 §Evidence + PDR-042 §Evidence | Subjective-experience witness for composition-obscurity investigation methodology and the signal-distinguishing pre-action gate |
+| `2026-04-30-briny-the-frame-was-the-fix.md` | PDR-041 §Evidence + PDR-042 §Evidence | Subjective-experience witness for composition-obscurity investigation methodology and the signal-distinguishing pre-action gate |
 
 ## Practice Decision Records
 
@@ -424,7 +425,6 @@ Representative execution surfaces:
 | [`.agent/plans/`](plans/)                                                                     | The `*.plan.md` nodes (ADR-216) — strategic, delivery, and runbook nodes, born-sketch until owner-ratified, with the schema contract and per-type templates; completed nodes under `archive/`; and under `tiers/` the plans governed by `.agent/ontologies/planning/` |
 | [`.agent/memory/`](memory/)                                                                   | Three-mode memory: [`active/`](memory/active/) (knowledge loop — field notes, patterns, archive), [`operational/`](memory/operational/) (continuity — repo-continuity, registers, threads), [`executive/`](memory/executive/) (contracts — artefact inventory, reviewer catalogue, platform-adapter matrix). See [`memory/README.md`](memory/README.md). |
 | [`.agent/state/`](state/)                                                                     | Live coordination state — shared communication log, active claims, closed claims, decision threads, sidebars, joint decisions, and escalations |
-| [`.agent/experience/`](experience/)                                                           | Experiential records across sessions                                        |
 | [`.agent/sub-agents/`](sub-agents/)                                                           | The roles (`roles.md`, a Core member), the guidance on roles and agents, and the agent definitions (components, templates) |
 | [`.agent/skills/`](skills/)                                                                   | Canonical skills (platform-agnostic)                                        |
 | [`.agent/research/`](research/)                                                               | Research documents and analysis                                             |
