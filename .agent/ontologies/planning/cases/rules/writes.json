@@ -1170,6 +1170,28 @@
               "to": "{sign-f}\n    path: example/shelf/list.md"
             }
           ]
+        },
+        {
+          "at": [
+            "example/.agent/plans/tiers/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "plansOf": "example",
+              "lieIn": ".agent/plans/tiers/"
+            },
+            {
+              "place": "example/.agent/plans/tiers/work-plans/list.md"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-f}\n    path: example/docs/guide.md",
+              "to": "{list-f}\n    path: example/.agent/plans/tiers/work-plans/list.md"
+            }
+          ],
+          "says": {
+            "example/.agent/plans/tiers/work-plans/list.md": "`find_first` names what is read before the work starts. `example/.agent/plans/tiers/work-plans/list.md` is this work plan itself, which holds no answer that is still to be found. Name the file that does."
+          }
         }
       ],
       "twins": [
@@ -1249,6 +1271,83 @@
             "in": "example/work-plans/sign.md",
             "from": "{sign-f}\n    path: example/docs/guide.md",
             "to": "{sign-f}\n    path: example/shelf/list.md"
+          }
+        ],
+        [
+          {
+            "plansOf": "example",
+            "lieIn": ".agent/plans/tiers/"
+          },
+          {
+            "place": "example/.agent/plans/tiers/work-plans/label.md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{list-f}\n    path: example/docs/guide.md",
+            "to": "{list-f}\n    path: example/.agent/plans/tiers/work-plans/label.md"
+          }
+        ],
+        [
+          {
+            "plansOf": "example",
+            "lieIn": ".agent/plans/tiers/"
+          },
+          {
+            "place": "example/work-plans/list.md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{list-f}\n    path: example/docs/guide.md",
+            "to": "{list-f}\n    path: example/work-plans/list.md"
+          }
+        ],
+        [
+          {
+            "plansOf": "example",
+            "lieIn": ".agent/plans/tiers/"
+          },
+          {
+            "place": "example/docs/.agent/plans/tiers/work-plans/list.md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{list-f}\n    path: example/docs/guide.md",
+            "to": "{list-f}\n    path: example/docs/.agent/plans/tiers/work-plans/list.md"
+          }
+        ],
+        [
+          {
+            "plansOf": "example",
+            "lieIn": ".agent/plans/tiers/"
+          },
+          {
+            "repository": "another"
+          },
+          {
+            "write": "another/planning-vision.md",
+            "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+          },
+          {
+            "listOf": "example",
+            "readWith": [
+              "example",
+              "another"
+            ]
+          },
+          {
+            "listOf": "another",
+            "readWith": [
+              "another",
+              "example"
+            ]
+          },
+          {
+            "place": "another/.agent/plans/tiers/work-plans/list.md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{list-f}\n    path: example/docs/guide.md",
+            "to": "{list-f}\n    path: another/.agent/plans/tiers/work-plans/list.md"
           }
         ]
       ]

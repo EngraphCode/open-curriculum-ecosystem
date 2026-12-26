@@ -2638,6 +2638,33 @@
               "to": "state: live\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/garden.md"
+          ],
+          "changes": [
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the shelf has yielded"
+            },
+            {
+              "do": "the second repair is live"
+            },
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "in": "example/delivery-plans/garden.md",
+              "from": "state: live\n",
+              "to": "state: live\nconflicts_with:\n  - id: {new9}\n    plan: {shelf}\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -2747,6 +2774,40 @@
           },
           {
             "do": "the garden tools have a strategic plan, with new work that is live"
+          }
+        ],
+        [
+          {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
+            "do": "the shelf has yielded"
+          },
+          {
+            "do": "the second repair is live"
+          },
+          {
+            "do": "the second repair and the shelf conflict"
+          },
+          {
+            "do": "the garden tools have a strategic plan, with new work that is live"
+          }
+        ],
+        [
+          {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
+            "do": "the shelf has yielded"
+          },
+          {
+            "do": "the second repair is live"
+          },
+          {
+            "do": "the second repair and the shelf conflict"
+          },
+          {
+            "do": "the same strategic plan has more new work that is live"
           }
         ]
       ]

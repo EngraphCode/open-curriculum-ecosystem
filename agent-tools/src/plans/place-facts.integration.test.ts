@@ -42,6 +42,41 @@ const places = placesIn(
 const graphOf = async (...lines: readonly string[]): Promise<PlanningGraph> =>
   graphSavedWith('\n', ...lines);
 
+/** The places that one work plan names of these, which are said to be its own file, as it lies in a folder of plans. */
+async function ownAmong(...paths: readonly string[]): Promise<readonly string[]> {
+  const text = [
+    ['---', `id: ${WORK_PLAN}`, 'type: WorkPlan', 'title: Paths', 'writes:'].join('\n'),
+    ...paths.map((path) => `  - ${JSON.stringify(path)}`),
+    '---\n\n# Paths\n\nIt names places.\n',
+  ].join('\n');
+  const plan = {
+    repository: 'alpha',
+    path: '.plans/work/one.md',
+    pathInGraph: 'work/one.md',
+    text,
+  };
+  const { quads } = unwrap(
+    await buildGraph(
+      { repositories: ['alpha'], plans: [plan], records: [], main: [], lists: NO_LISTS },
+      ontology,
+      places,
+    ),
+  );
+  const own = new Set(
+    quads
+      .filter(
+        ({ predicate, object }) =>
+          predicate.value === `${PLAN}fileOf` && object.value === `${PLAN_BASE}${WORK_PLAN}`,
+      )
+      .map(({ subject }) => subject.value),
+  );
+  return quads
+    .filter(
+      ({ subject, predicate }) => predicate.value === `${PLAN}placeName` && own.has(subject.value),
+    )
+    .map(({ object }) => object.value);
+}
+
 /** The same, of a file in which this ends each line. */
 async function graphSavedWith(end: string, ...lines: readonly string[]): Promise<PlanningGraph> {
   const typedText = [
@@ -108,6 +143,21 @@ describe('a place that is there', () => {
 
   it('is not found under another letter case, which another computer would not find', async () => {
     expect(valuesOf(await graphOf(typed('path', 'alpha/LAB/tools/')), 'foundAs')).toStrictEqual([]);
+  });
+});
+
+describe('the file of the plan itself', () => {
+  it('is known by its path from the top of its own repository', async () => {
+    expect(await ownAmong('alpha/.plans/work/one.md')).toStrictEqual(['alpha/.plans/work/one.md']);
+  });
+
+  it.each([
+    ['its path from the folder of plans', 'alpha/work/one.md'],
+    ['a file that ends as it does in another folder', 'alpha/lab/.plans/work/one.md'],
+    ['a file at the same path of another repository', 'beta/.plans/work/one.md'],
+    ['the folder that it lies in', 'alpha/.plans/work/'],
+  ])('is not %s', async (_what, path) => {
+    expect(await ownAmong(path)).toStrictEqual([]);
   });
 });
 

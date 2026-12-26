@@ -1378,6 +1378,13 @@ plan:foundAs a owl:DatatypeProperty ;
   rdfs:domain plan:Place ;
   rdfs:range xsd:string .
 
+plan:fileOf a owl:ObjectProperty ;
+  dcterms:identifier "01a2b3c1-77fd-70dc-ba74-c2f28361e10f" ;
+  rdfs:label "file of"@en ;
+  skos:definition "The plan, the decision record, the thing in use or the request whose own file this place is, by its path from the top of its repository."@en ;
+  rdfs:domain plan:Place ;
+  rdfs:range [ a owl:Class ; owl:unionOf ( plan:Plan plan:DecisionRecord plan:ThingInUse plan:Request ) ] .
+
 plan:PlaceFault a owl:Class ;
   dcterms:identifier "01a2b068-cd62-7e69-8cf3-ee72243f43fd" ;
   rdfs:label "Place fault"@en ;

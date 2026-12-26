@@ -167,6 +167,7 @@ plan:Place a owl:Class .
 plan:placeName a owl:DatatypeProperty .
 plan:placeKey a owl:DatatypeProperty .
 plan:foundAs a owl:DatatypeProperty .
+plan:fileOf a owl:ObjectProperty .
 plan:PlaceFault a owl:Class .
 plan:faultOf a owl:ObjectProperty .
 plan:faultIn a owl:ObjectProperty .
