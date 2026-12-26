@@ -346,14 +346,12 @@ portable thin-wrapper rule surface for platforms that scan `.agents/` directly.
 
 **Triggers that activate skills or directives:**
 
-| Trigger                          | What it activates                                                                                                                                 |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apply-architectural-principles` | All architectural principles via `.agent/rules/apply-architectural-principles.md`                                                                 |
-| `field-notes-always-active`      | `.agent/rules/field-notes-always-active.md`, a canonical rule that points onward to `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`      |
-| start-right at session open      | `AGENT.md`'s sentence ("All work MUST start with" a start-right skill), always loaded through `read-agent-md`; the former rule retired 2026-10-04 |
-| `follow-the-practice`            | Practice reading, which leads to skills                                                                                                           |
-| `invoke-code-experts`            | All registered reviewers via `.agent/memory/executive/invoke-code-experts.md`                                                                     |
-| `lint-after-edit`                | Lint checking                                                                                                                                     |
+| Trigger                          | What it activates                                                                                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apply-architectural-principles` | All architectural principles via `.agent/rules/apply-architectural-principles.md`                                                                                   |
+| `field-notes-always-active`      | `.agent/rules/field-notes-always-active.md`, a canonical rule that points onward to `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`                        |
+| start-right at session open      | `AGENT.md`'s sentence ("All work MUST start with" a start-right skill), which each platform's entry file sends every session to; the former rule retired 2026-10-04 |
+| `lint-after-edit`                | Lint checking                                                                                                                                                       |
 
 #### Trigger Content Contract
 

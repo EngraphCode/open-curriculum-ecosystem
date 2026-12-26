@@ -38,7 +38,7 @@ and what an agent does at each moment.
      prompt as soon as the review is done and the description states the
      claim, and start no new work until the question is answered. When the
      owner has said they are away, or the seat is unattended, do not prompt:
-     [`owner-attention-at-action-moments`](owner-attention-at-action-moments.md)
+     `owner-attention-at-action-moments`
      and [`unattended-seats-never-prompt`](unattended-seats-never-prompt.md)
      govern. Record the question on the pull request with a recommendation,
      keep the change held, take the next piece of work that needs no

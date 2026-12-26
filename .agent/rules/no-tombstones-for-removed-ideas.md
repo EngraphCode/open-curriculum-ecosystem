@@ -122,7 +122,7 @@ absorbing it:
 
 ## Related
 
-- [`rules-have-no-exceptions`](rules-have-no-exceptions.md) — a rule stated by
+- `rules-have-no-exceptions` — a rule stated by
   where it stops holding is the same negation pattern; this rule carries no
   exception clause for that reason.
 - [`replace-dont-bridge.md`](replace-dont-bridge.md) — the code-surface
@@ -132,5 +132,5 @@ absorbing it:
   write-time language discipline on doctrine surfaces.
 - [`no-moving-targets-in-permanent-docs.md`](no-moving-targets-in-permanent-docs.md)
   — adjacent permanent-doc write-time discipline.
-- [`knowledge-preservation-over-fitness-warnings.md`](knowledge-preservation-over-fitness-warnings.md)
+- `knowledge-preservation-over-fitness-warnings.md`
   — the boundary: genuine history is preserved; live-guidance memorials are not.

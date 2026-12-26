@@ -67,7 +67,7 @@ ruling. This row is evaluated before the general map, but it
 does not authorise reviews, merges, default-branch writes, protection bypasses,
 destructive/admin writes or work beyond the user's task. Content written under
 a displayed human credential still identifies itself as agent-authored under
-[`identify-as-agent-under-shared-credentials`](./identify-as-agent-under-shared-credentials.md).
+`identify-as-agent-under-shared-credentials`.
 
 ## Action (GitHub — the worked mechanics)
 
@@ -290,7 +290,7 @@ use it. Where the only available credential is the owner's (e.g. an MCP
 plugin OAuth'd as the owner), that is a **standing surfaced gap**: name it to
 the Director for cure at the integration level, mark agent-authored content
 per
-[`identify-as-agent-under-shared-credentials`](./identify-as-agent-under-shared-credentials.md),
+`identify-as-agent-under-shared-credentials`,
 and never treat the gap as licence — the cure is always moving the surface to
 a bot identity, not normalising the fallback.
 
@@ -386,7 +386,7 @@ rows; the second binds every write under a human credential, save a commit, whos
   posting one it has not earned.
 - **Content written under a human credential must state that an agent wrote
   it**, and name the seat, per
-  [`identify-as-agent-under-shared-credentials`](identify-as-agent-under-shared-credentials.md).
+  `identify-as-agent-under-shared-credentials`.
   The credential displays the human; the words must not let a reader conclude the
   human wrote them. The grant makes this requirement stronger, not weaker.
 - **The author-cannot-review intersection applies.** GitHub forbids the author of
@@ -512,10 +512,10 @@ graduate step that was missed.
 
 ## Related Surfaces
 
-- [`identify-as-agent-under-shared-credentials`](./identify-as-agent-under-shared-credentials.md)
+- `identify-as-agent-under-shared-credentials`
   — the content-marker discipline: now defence-in-depth for the permitted
   exceptional cases, for the operator rows of an estate's identity contract,
   and for seat-level attribution (the bot identity is shared by all seats, so
   content still names the acting agent per PDR-027).
-- [`rules-have-no-exceptions`](./rules-have-no-exceptions.md) — the exception
+- `rules-have-no-exceptions` — the exception
   path here is the owner's word, not agent judgment.

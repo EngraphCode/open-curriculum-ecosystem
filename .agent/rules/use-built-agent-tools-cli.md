@@ -158,5 +158,5 @@ recorded: "you shouldn't have asked").
   how the built-artefact contract is realised in the pnpm script surface.
 - [`claims-and-identity.md`](../skills/start-right/references/claims-and-identity.md) —
   what a session does when a name and its prefix do not agree.
-- [`use-agent-comms-log.md`](use-agent-comms-log.md) — comms-event author
+- `use-agent-comms-log.md` — comms-event author
   attribution depends on identity stability.

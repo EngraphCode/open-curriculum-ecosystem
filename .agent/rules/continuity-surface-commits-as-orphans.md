@@ -62,5 +62,5 @@ Graduated 2026-05-22 from `.agent/memory/operational/pending-graduations.md` can
 ## Cross-references
 
 - Composes with [the session handoff that `checkpoint` runs](../skills/checkpoint/references/session-handoff.md) step 8 (close collaboration lifecycle surfaces) — this rule extends the closeout contract with the orphan-commit disposition.
-- Composes with [`handoff-messages-self-contained.md`](handoff-messages-self-contained.md) — when the owner's word leaves the drift uncommitted.
+- Composes with `handoff-messages-self-contained.md` — when the owner's word leaves the drift uncommitted.
 - Adjacent to [PDR-063](../practice-core/decision-records/PDR-063-mid-cycle-retirement-protocol.md) — mid-cycle retirement hands off unfinished work; the continuity drift is committed and pushed first.
