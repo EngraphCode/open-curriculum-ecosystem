@@ -48,6 +48,120 @@
           "also": [
             "ontology-version at all plans"
           ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#onMain)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "  dcterms:identifier \"01a2afde-949e-7128-86a7-bc80b6e2a073\" ;\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "  dcterms:identifier \"01a2ae99-3b92-737a-8a63-cd4629087909\" ;\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "  dcterms:identifier \"01a2ae99-3b92-73ae-bc42-738a4df0857c\" ;\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#serves)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "  dcterms:identifier \"01a2ae99-3b98-702b-8973-f9f5ed0fee49\" ;\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#stopped)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "  dcterms:identifier \"01a2ae99-3b95-796e-a874-1ffba1ee1e5a\" ;\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#ontology-ids)"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/ontology.ttl",
+              "from": "  dcterms:identifier \"01a2ae9d-fa71-7aab-9adf-97a096b6e192\" ;\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/theme/lending)"
+          ],
+          "changes": [
+            {
+              "ontology": ".agent/ontologies/planning/cases/themes.ttl",
+              "from": "  dcterms:identifier \"01a2b000-0000-7000-8000-00000000e002\" ;\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/themes/example)"
+          ],
+          "changes": [
+            {
+              "ontology": ".agent/ontologies/planning/cases/themes.ttl",
+              "from": "  dcterms:identifier \"01a2b000-0000-7000-8000-00000000e001\" ;\n",
+              "to": ""
+            }
+          ]
         }
       ],
       "twins": [
@@ -56,6 +170,16 @@
             "ontology": "planning.ttl",
             "from": "01a2ae99-3b9c-74d5-9f3c-830acf20f080",
             "to": "01a2ae99-3b9c-74d5-9f3c-830acf20f081"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "01a2afde-949e-7128-86a7-bc80b6e2a073",
+            "to": "01a2afde-949e-7128-86a7-bc80b6e2a070"
           },
           {
             "stampOntology": true
