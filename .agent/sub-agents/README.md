@@ -65,11 +65,12 @@ codex:
 ---
 ```
 
-`omitClaudeMd: true` starts a Claude agent without the project's instructions and rules (Claude Code
-2.1.271 or later; it does nothing for a main session started with `--agent`). Declare it only for an
-agent whose template and prompt hold every limit it needs, as the `runner` variants do. The hooks and
-the permission rules of the session still bind the agent, and the instructions and rules of a folder
-below the one where the session started still load when the agent reads a file there.
+`omitClaudeMd: true` starts a Claude agent without the user's, the project's and the local
+instructions and rules; managed policy still loads (Claude Code 2.1.271 or later; it does nothing for
+a main session started with `--agent` or the `agent` setting). Declare it only for an agent whose
+template and prompt hold every limit it needs, as the `runner` variants do. The hooks and the
+permission rules of the session still bind the agent, and a subfolder's `CLAUDE.md`, and each rule
+whose `paths` match, still load when the agent works with a file there.
 
 Every pointer adapter whose agent has a shell also carries a few lines on running commands, after
 its closing prose. They are written once, as `SHELL_LINES` in
