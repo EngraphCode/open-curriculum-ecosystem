@@ -13,8 +13,8 @@ is past about 500 lines, before any of it is extracted, merged, archived or repl
    Remember" (in older notes), "Mistakes Made", "Key Insight", "Lessons" and their like. "What Was Done" is history: do not
    distil it.
 
-   b. **Decide** each by step 7b: it goes to its home, is dropped, or stays. Where it contradicts its home, investigate,
-   and verify before you overwrite. The more recent finding usually wins.
+   b. **Decide** each by step 7b: it goes to its home, goes to the register, is dropped, or stays. Where it
+   contradicts its home, investigate, and verify before you overwrite. The more recent finding usually wins.
 
    c. **Archive** the processed file as `.agent/memory/active/archive/field-notes-YYYY-MM-DD.md`, with a letter after
    the date for a second one that day. Never overwrite one.

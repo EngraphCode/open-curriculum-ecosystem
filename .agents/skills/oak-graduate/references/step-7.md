@@ -61,8 +61,9 @@ is amended, or a skill is written or amended.
    - **It is dropped:** it is wrong, spent, or already whole in its home. The commit message says which.
    - **It stays:** it is not yet stable, or its home has still to be made. A stable lesson with no home is a finding:
      classify it again, or make the missing home. A line `Waits for` under its heading says what it waits for: something
-     that will happen, never a date. A settled lesson whose home is known goes there in
-     this pass or, where that home cannot be written in this pass, to `pending-graduations.md`.
+     that will happen, never a date.
+   - **It goes to the register:** it is settled and its home is known, but that home cannot be written in this pass.
+     Write the entry in `pending-graduations.md`, then remove the note.
 
    "Stable and useful enough to place" is the bar. Pressure on the target file never defers a graduation. The homes are
    in [`ephemeral-to-permanent-homing.md`](../../../../.agent/memory/operational/ephemeral-to-permanent-homing.md). Where that
