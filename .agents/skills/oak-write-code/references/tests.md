@@ -15,6 +15,8 @@ test helper.
   instance of ours over its protocol. That one may use IO, and fakes too. Only its harness starts the system. Only its entry
   point reads the environment, which it checks, passes in and does not change.
 - **Prove what needs the network out of process,** in a check that CI, the deploy pipeline or an operator runs.
+- **Where a proof needs a real child process,** such as how it exits or takes a signal, make it once by hand and record what
+  you saw, or let a validator prove it on itself, outside the in-process run. Never in a test.
 - **Take no leave from older code.** That a test there reads a file is a fault to mend.
 
 ## The one red that you want
@@ -42,6 +44,8 @@ put no guard round the assertion.
 
 - **A unit test gets constants, and no fake.** An integration test gets simple fakes. One whose answer depends on its input
   meets the five conditions in the testing strategy.
+- **To check an effect,** read as a value the record that a simple fake kept of what the product sent out. Assert return
+  values, public behaviour or that record, and never which calls were made, how often or in what order.
 - **Use no complex helper that the test does not own,** and write none.
 - **Prove something about the product:** not the scaffolding, not types alone, not that a name equals itself, and not that a
   fake returns what it was told to.

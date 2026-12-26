@@ -79,7 +79,8 @@ Read each result, and not the exit code alone. Write the printed path where
 
 1. **Floors**: in `$scratch/pnpm-lock.yaml`, each package with an advisory is at
    or above its fix.
-2. **Holds**: each documented hold still holds there.
+2. **Holds**: each documented hold still holds there. Read the list first: `docs/engineering/build-system.md`,
+   "Dependency updates", gives each with how it is enforced and when it may be lifted.
 3. **Audit**: `pnpm --dir "$scratch" audit` shows only what was left on purpose.
 4. **Frozen install**: `CI=true pnpm install --frozen-lockfile` passes in the
    checkout, on the lockfile that you commit. It shows a lockfile left stale by

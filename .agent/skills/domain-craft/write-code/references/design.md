@@ -29,6 +29,8 @@ the plan supports it. Months went into tools on an axis that the data did not ha
   thing missing too: a page, an index or a generated file can have lost what the source holds. If
   the scan refutes the premise, mend the shape at its source, with no optional field, fallback or glue. A premise that the
   human engineer had approved goes back to them first.
+- **For Oak's curriculum data the real source is the bulk export,** and not a page, a generated corpus, JSON-LD or a PDF made
+  from it. Look there before you say that a relation is missing.
 - **Each contract, tool, resource, prompt, field and reviewer's condition cites** the plan, decision, schema or fact that
   assigns it. If the reason must be made up, strike it.
 - **A key that is present on every record is not thereby an identity:** does the source guarantee it unique? Place and

@@ -46,6 +46,8 @@ under.
    prose, so what rests on it drifts. [`references/design.md`](references/design.md) has the rest.
 4. **Write TypeScript as ES modules, and run it from source.** JavaScript exists only compiled from TypeScript, since no
    type check reads what is written by hand.
+   - Put new logic into a `.ts` module in a workspace's `src/`, where it is typed, linted and tested. A script or an entry
+     file only calls it.
    - No CommonJS anywhere: no `.cjs` file, no `require`, no `module.exports`.
    - No dynamic `import()`. One that must stay carries a recorded exemption where it stands.
    - A shim is a last resort. Where an entry point needs a built package, its TSDoc says so once.

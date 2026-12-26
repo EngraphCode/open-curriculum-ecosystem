@@ -85,7 +85,7 @@ distinct source.
 | **Licence / attribution**  | **Attribution REQUIRED.** When citing EEF data, include: _"Data derived from the EEF Teaching and Learning Toolkit, Education Endowment Foundation (<https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit>). All impact estimates, cost ratings, and evidence strength ratings are sourced from EEF publications. Users should consult the original EEF strand pages for full detail and the most current figures."_ |
 | **Credits**                | Original research: Higgins, S., Katsipataki, M., Kokotsaki, D., Coleman, R., Major, L.E., & Coe, R. EEF MCP server prototype: John Roberts (Oak National Academy).                                                                                                                                                                                                                                                                                       |
 
-**When you write or change a claim about the EEF data,** in a document, a comment, a plan or code:
+**When you write or change a claim about the EEF data,** which is `EEF_TOOLKIT_DATA` in the file above, in a document, a comment, a plan or code:
 
 - **Name its path in the data, or mark it as your own reasoning.** Leave out a claim that can do neither. Fields,
   values, vocabularies, mappings, relations and cardinalities are all such claims. That a key stage belongs to a phase,

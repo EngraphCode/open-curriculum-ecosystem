@@ -53,6 +53,8 @@ old version stays installed with every check green. The other way round, an
 override changed without a new lockfile, CI's frozen install refuses.
 
 A security floor earns an override; pinning a tool's version does not.
+Overrides and `peerDependencyRules` stand in `pnpm-workspace.yaml`, never in a
+`package.json`.
 
 ## The binding proof
 
