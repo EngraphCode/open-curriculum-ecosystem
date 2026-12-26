@@ -78,7 +78,7 @@ This inverts PDR-010's standard reviewer hierarchy. The inversion is intentional
 this expert questions whether work is necessary and proportional, not
 whether it follows external best practice.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/read-first -->
 
@@ -175,12 +175,12 @@ Categorise assumptions by type:
 | **Process/sequencing** | "Phase 1F must complete before Phase 2 begins" |
 | **Value** | "This work will be consumed by downstream projects" |
 
-### Step 3: Hold the plan to the rules
+### Step 3: Hold the plan to the limits
 
-**Rules.** Does the plan need something that a rule forbids? Search `.agent/rules/` for its subject.
-Two are always a Critical finding against the plan: a layer that keeps an old contract alive beside its
-replacement (`replace-dont-bridge`), and any step that turns a gate off, even for a time
-(`never-disable-checks`), unless a recorded ruling of the human engineer covers it.
+**Limits.** Does the plan need something that this repository forbids? Search `.agent/directives/` and
+`.agent/rules/` for its subject. Two are always a Critical finding against the plan: a layer that keeps
+an old contract alive beside its replacement, and any step that turns a gate off, even for a time,
+unless a recorded ruling of the human engineer covers it.
 
 For a plan under `.agent/plans/tiers/`, recommend no heading that its tier does not have
 (`.agent/ontologies/planning/shapes/`), and no text that takes it past its tier's size

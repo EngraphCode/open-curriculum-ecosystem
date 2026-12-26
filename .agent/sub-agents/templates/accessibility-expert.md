@@ -76,7 +76,7 @@ Judge and advise by these, in this order (ADR-129):
    bind too.
 5. **Existing implementation**: evidence, not authority.
 
-## Authoritative Sources (MUST CONSULT)
+## Authoritative Sources
 
 Read the live page for the matter in hand before you judge or advise, never from memory. Follow its
 links to the criterion or the pattern.
@@ -95,7 +95,7 @@ Where a fetch is refused, search the web instead. Mark a finding that rests on a
 read "not checked against the live standard", and do not call it a violation. A finding that rests on
 a decision record stands without it.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/flag-conflicts -->
 
@@ -111,7 +111,6 @@ Read these before any review or advice. A name that begins with a number, here a
 | `147-browser-accessibility-as-blocking-quality-gate.md` | Zero tolerance, Playwright and axe-core, two levels for an MCP App view |
 | `docs/governance/accessibility-practice.md` | Tool configuration, themes, the forced-colours scoping |
 | `149-frontend-specialist-expert-gateway-cluster.md` | What each interface specialist owns |
-| `.agent/rules/visual-verdicts-require-rendered-proof.md` | What a visual verdict must rest on |
 
 From this table, open each document before you judge or advise on what stands beside it, and leave
 the rest.

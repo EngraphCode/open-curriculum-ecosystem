@@ -147,14 +147,10 @@ as `Codex` / `unknown`.
 
 - [`agent-collaboration.md`](../../directives/agent-collaboration.md) —
   full working model and forward references.
-- [`use-agent-comms-log.md`](../../rules/use-agent-comms-log.md) —
-  shared-communication-log usage discipline.
 - `collaboration-state-write-safety.plan.md`
   — current write-safety implementation plan and CLI contract.
-- [`respect-active-agent-claims.md`](../../rules/respect-active-agent-claims.md)
-  — area-consultation tripwire.
-- [`register-active-areas-at-session-open.md`](../../rules/register-active-areas-at-session-open.md)
-  — active-claim registration discipline.
+- [`claims-and-identity.md`](../../skills/start-right/references/claims-and-identity.md)
+  — reading the registry and opening a claim before an edit.
 - [`conversation.schema.json`](../../../agent-tools/src/collaboration-state/schemas/conversation.schema.json)
   — decision-thread, sidebar, and joint-decision schema.
 - [`escalation.schema.json`](../../../agent-tools/src/collaboration-state/schemas/escalation.schema.json)

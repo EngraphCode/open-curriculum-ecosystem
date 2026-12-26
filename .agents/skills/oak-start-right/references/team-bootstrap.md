@@ -24,11 +24,9 @@ message has no `created_at`, so each team-start sent that way states the time `d
 before it was sent; that time decides wherever the earliest `created_at` would.
 
 Moves 1 and 2 install the team's visibility surface — incoming (the comms
-watcher) and outgoing (the heartbeat). Their _value_ is context-contingent
-per
-[`collaboration-is-value-contingent`](../../../../.agent/rules/collaboration-is-value-contingent.md):
-[`comms-all-channels-watcher`](../../../../.agent/rules/comms-all-channels-watcher.md) says when
-the monitor is needed, and a needed one is not skipped as ceremony; the outgoing
+watcher) and outgoing (the heartbeat). Each is worth its cost only where
+somebody acts on it. A monitor is needed while a live seat cannot be messaged directly, and a
+needed one is not skipped as ceremony; the outgoing
 heartbeat's value depends on a consumer — the PDR-078 §4 consumer-absent exemption suspends it
 when no consuming peer is observable (a solo session, or a live owner/coordinator
 detecting retirement directly), with n=2 owner-visible mode (PDR-082, Adopted)
@@ -78,8 +76,7 @@ a Codex one.
    is derived from the owner's words, whatever channel delivered them (a
    coordinator's relay of the owner's words is acted on as the standing
    default and gives way to the owner's own word, PDR-064 §Owner-probe
-   semantics; it is never the owner's permission for an act that needs it,
-   [`precedence-is-not-approval`](../../../../.agent/rules/precedence-is-not-approval.md)), and
+   semantics; it is never the owner's permission for an act that needs it), and
    from nothing else: a peer's own routing can narrow that boundary, never
    widen it, and a peer confirming a seat's reading of the owner's words is
    not evidence for the reading (a seat spent fifteen minutes on a widened
@@ -148,12 +145,10 @@ coordination rule in §1 and the cycle-overlap coordination rule below.
 Source-work starting BEFORE the inherited-tree gate-state is verified
 is the second failure mode this order exists to prevent — see `inherited-tree.md`.
 Silent agent retirement going undetected by the team is the third
-failure mode this order exists to prevent — see
-[`.agent/rules/liveness-heartbeat-cron.md`](../../../../.agent/rules/liveness-heartbeat-cron.md).
+failure mode this order exists to prevent: move 2 makes it visible.
 
-Before bundling work into one commit or push window, apply
-[`ship-independent-coordinate-dependent`](../../../../.agent/rules/ship-independent-coordinate-dependent.md):
-independently shippable fixes should land and expose their impact artefact
+Before bundling work into one commit or push window: independently
+shippable fixes should land and expose their impact artefact
 before coordination-dependent substance, unless the owner explicitly asks to
 optimise for a combined push. Where push-window hold lines are in use, a hold
 stands on the line alone until its push-done or release, even when the holder
@@ -181,9 +176,7 @@ Team start report:
 
 `Intended boundary` is a non-binding declaration of _where_ the agent expects
 to work; `Claim status` reports the live registry state. `Heartbeat cron
-status` reports the
-[`liveness-heartbeat-cron`](../../../../.agent/rules/liveness-heartbeat-cron.md)
-precondition's live state — the cron or monitor task id makes the
+status` reports move 2's live state — the cron or monitor task id makes the
 heartbeat surface auditable; `blocked by` explains any gap and the
 recovery plan. `Inherited working-tree status` is the agent's
 observation of `git status` at session open; the team uses these reports
