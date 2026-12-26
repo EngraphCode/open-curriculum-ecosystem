@@ -100,7 +100,7 @@ export function runSelect(graph: OpenGraph, query: string): Result<readonly Row[
  *
  * A value is written in the query as an address, `<urn:value:now>`, wherever a
  * term may stand, and is given by its name, `now`. A query is refused before it
- * runs when it asks another server, chooses among graphs, or would answer
+ * runs when it asks another server, does not say which graph it asks, or would answer
  * another way the next time, as with `NOW()`.
  *
  * @example

@@ -13,6 +13,7 @@ import { check } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlanningGraph } from '../build-graph.js';
+import { dataOf } from '../main-facts.js';
 import { placesOf } from '../places.js';
 import { XSD_DATE_TIME } from '../vocabulary.js';
 import type { RuleText } from './part.js';
@@ -50,7 +51,7 @@ export async function refusedByEach(
 ): Promise<Result<readonly Places[], string>> {
   const all = forms.map((rule, form) => renamed(rule, form));
   const found = await check({
-    data: graph.quads,
+    data: dataOf(graph),
     shapes: all.flatMap(({ shapes }) => shapes),
     ruleQueries: all.flatMap(({ ruleQueries }) => ruleQueries),
     values: { now: literal(now, namedNode(XSD_DATE_TIME)) },

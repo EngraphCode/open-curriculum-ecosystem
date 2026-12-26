@@ -19,7 +19,10 @@ import type { QueryValues } from './values.js';
  * What {@link check} is given.
  */
 export interface CheckInput {
-  /** The graph to check. All its graphs are read as one. */
+  /**
+   * The graph to check. What stands in a graph with a name is not checked, and only a rule query
+   * that asks for that graph by its name sees it.
+   */
   readonly data: readonly Quad[];
   /** The shapes, in SHACL Core. Every shape that one of them uses is among them. */
   readonly shapes: readonly Quad[];
@@ -67,7 +70,7 @@ async function checkAll(input: CheckInput): Promise<Result<readonly Finding[], G
   if (!rules.ok) {
     return rules;
   }
-  const data = toShapeGraph(input.data);
+  const data = toShapeGraph(input.data.filter(({ graph }) => graph.termType === 'DefaultGraph'));
   if (!data.ok) {
     return data;
   }

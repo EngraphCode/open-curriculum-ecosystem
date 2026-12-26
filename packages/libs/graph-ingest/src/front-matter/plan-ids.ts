@@ -6,6 +6,7 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
+import { leaveOut } from './leave-out.js';
 import type { FrontMatterMap, FrontMatterNode, PlanFault } from './types.js';
 
 export interface PlanIds {
@@ -80,6 +81,23 @@ function mapsIn(node: FrontMatterNode): readonly FrontMatterMap[] {
     return node.items.flatMap(mapsIn);
   }
   return node.kind === 'map' && node.fields.length > 0 ? [node] : [];
+}
+
+/** The front matter without each part that has no id, by which alone a part is known, and what they are. */
+export function withoutNamelessParts(frontMatter: FrontMatterMap): {
+  readonly frontMatter: FrontMatterMap;
+  readonly faults: readonly PlanFault[];
+} {
+  const { faults } = readPartIds(withoutPlanId(frontMatter));
+  return { frontMatter: leaveOut(frontMatter, { value: isNameless }), faults };
+}
+
+function isNameless(node: FrontMatterNode): boolean {
+  if (node.kind !== 'map' || node.fields.length === 0) {
+    return false;
+  }
+  const id = textOf(node.fields.find((field) => field.key === ID)?.value);
+  return id === undefined || !UUID_V7.test(id);
 }
 
 /** Every id that a file gives, its own first. */

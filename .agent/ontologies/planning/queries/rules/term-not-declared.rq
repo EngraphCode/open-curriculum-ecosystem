@@ -4,13 +4,14 @@ PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sd: <http://www.w3.org/ns/sparql-service-description#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   ?subject plan:namesTerm ?term .
   FILTER NOT EXISTS {
-    VALUES ?kind { owl:Ontology owl:Class owl:ObjectProperty owl:DatatypeProperty plan:Rule }
+    VALUES ?kind { owl:Ontology owl:Class owl:ObjectProperty owl:DatatypeProperty plan:Rule sd:Graph }
     ?term a ?kind .
   }
   FILTER NOT EXISTS { ?term rdf:type/rdfs:subClassOf+ plan:ListedValue }
@@ -23,6 +24,7 @@ WHERE {
       "http://www.w3.org/2002/07/owl#"
       "http://www.w3.org/2004/02/skos/core#"
       "http://www.w3.org/ns/shacl#"
+      "http://www.w3.org/ns/sparql-service-description#"
       "urn:value:"
     }
     FILTER(STRSTARTS(STR(?term), ?start))

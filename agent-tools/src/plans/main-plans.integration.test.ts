@@ -1,0 +1,371 @@
+/** Proves, from source and over a tree in memory, what today's plans are compared with, and that no plan of main goes unread in silence. */
+
+import { ok } from '@oaknational/result';
+import { describe, expect, it } from 'vitest';
+
+import type { GitRunner } from '../coordination/git.js';
+import type { CommandResult } from './command-result.js';
+import { runPlansCommand } from './command.js';
+import { endedWith, gitOver, type GitTree } from './test-helpers/git.js';
+import { ontologyTree } from './test-helpers/ontology-tree.js';
+import { deliveryPlanText, NOW, WORK_PLAN, workPlanText } from './test-helpers/samples.js';
+import { treeOf, withSlashes } from './test-helpers/tree.js';
+import { RULE_BASE } from './vocabulary.js';
+
+type Tree = Readonly<Record<string, string>>;
+
+const LISTS = '.agent/plans/repositories.json';
+const TIERS = '.agent/plans/tiers';
+const SHAPES = '/repo/.agent/ontologies/planning/shapes';
+const OTHER_ID = '01900000-0000-7000-8000-0000000000aa';
+
+const listsWith = (notReal: readonly string[]): string =>
+  JSON.stringify({
+    read_with: ['alpha'],
+    left_to_another_check: [],
+    not_real: notReal.map((folder) => ({ folder, reason: 'invented for a guide' })),
+  });
+
+/** A rule that is broken wherever the id that a plan had is known, and says which it was. */
+const TELLS_ID = `@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rule: <${RULE_BASE}> .
+rule:had-id a sh:NodeShape ; sh:targetClass plan:WorkPlan ; sh:property rule:had-this-id .
+rule:had-this-id a sh:PropertyShape ; sh:path plan:idBefore ;
+  sh:not [ sh:hasValue "${WORK_PLAN}" ] ; sh:message "it had this id" .
+`;
+
+const asOnMain: Tree = {
+  [LISTS]: listsWith([]),
+  [`${TIERS}/delivery-plan.md`]: deliveryPlanText,
+  [`${TIERS}/work-plan.md`]: workPlanText(),
+};
+
+const inAlpha = (tree: Tree): Tree =>
+  Object.fromEntries(Object.entries(tree).map(([file, text]) => [`/alpha/${file}`, text]));
+
+interface Setting extends Pick<GitTree, 'moved' | 'says'> {
+  readonly today?: Tree;
+  readonly onMain?: Tree;
+  readonly watch?: (args: readonly string[]) => void;
+}
+
+/** The files of main but one. */
+const mainWithout = (gone: string): Tree =>
+  Object.fromEntries(Object.entries(asOnMain).filter(([file]) => file !== gone));
+
+/** Run over `alpha`, with these files today and those on main. */
+async function run({
+  today = asOnMain,
+  onMain = asOnMain,
+  watch = () => undefined,
+  ...git
+}: Setting): Promise<CommandResult> {
+  const files = { ...ontologyTree, [`${SHAPES}/had-id.ttl`]: TELLS_ID, ...inAlpha(today) };
+  const runs = gitOver({ tops: ['/alpha/'], files, onMain, ...git });
+  const runGit: GitRunner = (args, cwd) => {
+    watch(args);
+    return runs(args, cwd);
+  };
+  const result = await runPlansCommand({
+    argv: ['--root', `alpha=/alpha/${TIERS}`],
+    cwd: '/repo',
+    mint: { now: Date.parse(NOW), digits: (count) => '0'.repeat(count) },
+    fileSystem: { ...treeOf(files), writeFile: async () => undefined },
+    runGit,
+  });
+  return { ...result, errors: result.errors.map(withSlashes) };
+}
+
+/** The commit whose files are read as those of main. */
+async function comparedWith(says: Setting['says']): Promise<readonly string[]> {
+  const commits: string[] = [];
+  const { errors } = await run({
+    says,
+    watch: (args) => {
+      if (args[0] === 'ls-tree') {
+        commits.push(args.at(-1) ?? '');
+      }
+    },
+  });
+  expect(errors).toStrictEqual([]);
+  return commits;
+}
+
+const AT_MAIN = { 'merge-base': ok('head\n') };
+const ON_MAIN = { ...AT_MAIN, '--symbolic-full-name': ok('refs/heads/main\n') };
+const DETACHED = { ...AT_MAIN, '--symbolic-full-name': ok('HEAD\n') };
+
+describe('the commit of main that plans are compared with', () => {
+  it.each<[string, Setting['says'], string]>([
+    ['on a branch, where it left main', {}, 'base'],
+    ['on a branch with no commit yet, the one it was cut from', AT_MAIN, 'head'],
+    ['on main itself, the one before the merge', ON_MAIN, 'first'],
+    ['with a commit of main checked out, the one before that', DETACHED, 'first'],
+    [
+      'on main after a commit that is no merge, the one before it',
+      { ...ON_MAIN, 'rev-list': ok('head only\n') },
+      'only',
+    ],
+  ])('is, %s', async (_, says, commit) => {
+    expect(await comparedWith(says)).toStrictEqual([commit]);
+  });
+
+  it('is none where main begins with the commit that is checked out', async () => {
+    expect(await comparedWith({ ...ON_MAIN, 'rev-list': ok('head\n') })).toStrictEqual([]);
+  });
+
+  it.each<[string, Setting['says'], RegExp]>([
+    [
+      'main is not there',
+      { 'origin/main^{commit}': endedWith(128) },
+      /^no-main-branch: .*git fetch origin/u,
+    ],
+    [
+      'the clone is shallow',
+      { '--is-shallow-repository': ok('true\n') },
+      /^shallow-clone: .*--unshallow.*fetch-depth: 0/u,
+    ],
+    [
+      'nothing is in common with main',
+      { 'merge-base': endedWith(1) },
+      /^no-merge-base: .*--against/u,
+    ],
+    [
+      'the branch left main at two commits',
+      { 'merge-base': ok('one\ntwo\n') },
+      /^many-merge-bases: .*Merge origin\/main into the branch/u,
+    ],
+    [
+      'main merged two branches at once',
+      { ...ON_MAIN, 'rev-list': ok('head first second third\n') },
+      /^many-parents: .*--against/u,
+    ],
+  ])('is refused where %s, with what to do', async (_, says, said) => {
+    const { exitCode, errors } = await run({ says });
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(said);
+  });
+
+  it.each<[string, Setting['says']]>([
+    ['whether the clone is whole', { '--is-shallow-repository': endedWith(128) }],
+    ['which commit is checked out', { 'HEAD^{commit}': endedWith(128) }],
+    ['where the branch left main', { 'merge-base': endedWith(128) }],
+    ['which branch is checked out', { ...AT_MAIN, '--symbolic-full-name': endedWith(128) }],
+    ['what was merged', { ...ON_MAIN, 'rev-list': endedWith(128) }],
+    ['which files main had', { 'ls-tree': endedWith(128) }],
+    ['what changed since', { diff: endedWith(128) }],
+  ])('is refused where git fails to say %s', async (_, says) => {
+    const { exitCode, errors } = await run({ says });
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(/^main-not-read: .*git status/u);
+  });
+});
+
+const work = `${TIERS}/work-plan.md`;
+const outside = 'docs/pages/work-plan.md';
+const hadId = (path: string): string => `(alpha/${path}): had-this-id: it had this id`;
+
+describe('the print', () => {
+  it('says which commit the plans were compared with', async () => {
+    const { output } = await run({});
+
+    expect(output).toContain('alpha: compared with main as it stood at base');
+    expect(output.join('\n')).not.toMatch(/today's (?:form|lists)/u);
+  });
+
+  it('says that nothing was compared where main begins with the commit that is checked out', async () => {
+    const { output } = await run({ says: { ...ON_MAIN, 'rev-list': ok('head\n') } });
+
+    expect(output.join('\n')).toMatch(/^alpha: compared with nothing/mu);
+  });
+
+  it('says that the lists of today were used where main has none', async () => {
+    const { output } = await run({ onMain: mainWithout(LISTS) });
+
+    expect(output.join('\n')).toMatch(/^alpha: main has no .*repositories\.json there/mu);
+  });
+});
+
+describe('the id that a plan had on main', () => {
+  it.each<[string, Setting, string]>([
+    ['as it stands', {}, 'work-plan.md'],
+    [
+      'where it stood in quotes',
+      { onMain: { ...asOnMain, [work]: workPlanText().replace(WORK_PLAN, `"${WORK_PLAN}"`) } },
+      'work-plan.md',
+    ],
+    [
+      'where another line of the page starts as an id does',
+      { onMain: { ...asOnMain, [work]: workPlanText().replace('id: ', '# a note\nid: ') } },
+      'work-plan.md',
+    ],
+    [
+      'where the plan was moved',
+      {
+        today: { ...asOnMain, [work]: '', [`${TIERS}/new/plan.md`]: workPlanText() },
+        moved: { [work]: `${TIERS}/new/plan.md` },
+      },
+      'new/plan.md',
+    ],
+    [
+      'where the plan lies outside the folder of plans',
+      { today: { ...asOnMain, [work]: '', [outside]: workPlanText() }, moved: { [work]: outside } },
+      '../../../docs/pages/work-plan.md',
+    ],
+  ])('is known %s', async (_, { today, ...setting }, path) => {
+    const there = Object.fromEntries(
+      Object.entries(today ?? asOnMain).filter(([, text]) => text !== ''),
+    );
+    const { output, errors } = await run({ ...setting, today: there });
+
+    expect(errors).toStrictEqual([]);
+    expect(output.join('\n')).toContain(hadId(path));
+  });
+
+  it('is none for a plan that main did not have', async () => {
+    const { exitCode } = await run({ onMain: mainWithout(work) });
+
+    expect(exitCode).toBe(0);
+  });
+});
+
+describe('a plan on main', () => {
+  it.each<[string, Tree, RegExp]>([
+    ['has bad front matter', { [work]: '---\ntitle: [\n---\n' }, /work-plan\.md: /u],
+    ['has no front matter', { [work]: 'only words' }, /work-plan\.md: /u],
+    ['has no id', { [work]: workPlanText().replace(`id: ${WORK_PLAN}\n`, '') }, /work-plan\.md: /u],
+    ['lies elsewhere and is broken', { [outside]: '---\ntype: WorkPlan\n' }, /docs\/pages/u],
+    ['has a type that nobody knows', { [outside]: '---\ntype: Wrok\ncriteria: a\n---\n' }, /type/u],
+    ['has the id of another', { [outside]: workPlanText() }, /is taken by/u],
+  ])('is refused where it %s, also when today it is mended', async (_, more, said) => {
+    const { exitCode, errors } = await run({ onMain: { ...asOnMain, ...more } });
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(
+      /^unreadable-on-main: alpha: main at base .*To run the change that mends it, .*--against/u,
+    );
+    expect(errors.join('\n')).toMatch(said);
+  });
+
+  const old = workPlanText()
+    .replace('title:', 'judged_by: somebody\ntitle:')
+    .replace('---\n\n#', '---\n\n<b>Old</b>\n\n## Gone\n\nWords.\n\n#');
+
+  it.each<[string, Tree, readonly string[]]>([
+    [
+      'has fields and a page of another form',
+      { [work]: old },
+      [
+        `Write the terms (alpha/${work}) does not have today's form`,
+        'judged_by is not a field here',
+        'No plan has the heading "Gone"',
+        'Compared as it was typed: Line 16: HTML is written here',
+      ],
+    ],
+    [
+      'has a type that nobody knows, and an id',
+      { [work]: '', [outside]: workPlanText().replace('type: WorkPlan', 'type: Wrok') },
+      [`(alpha/${outside}) does not have today's form`, 'type "Wrok"'],
+    ],
+    [
+      'has no type, and an id',
+      { [work]: '', [outside]: workPlanText().replace('type: WorkPlan\n', '') },
+      ['it has `criteria`, which only a plan has, and no known `type`'],
+    ],
+  ])('is read as far as it goes where it %s, and the print names what', async (_, more, said) => {
+    const onMain = Object.fromEntries(
+      Object.entries({ ...asOnMain, ...more }).filter(([, text]) => text !== ''),
+    );
+    const moved = { [outside]: work };
+    const { output, errors } = await run({ onMain, moved });
+    const print = output.join('\n');
+
+    expect(errors).toStrictEqual([]);
+    expect(print).toContain('Errors (1)');
+    expect(print).toContain(hadId('work-plan.md'));
+    said.forEach((words) => {
+      expect(print).toContain(words);
+    });
+  });
+
+  it('is no measure for the plan here, whose fault is refused all the same', async () => {
+    const both = { ...asOnMain, [work]: old };
+    const { exitCode, output } = await run({ today: both, onMain: both });
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain('No rule was run');
+  });
+
+  it('is refused where git does not give its text', async () => {
+    const { exitCode, errors } = await run({
+      onMain: { ...asOnMain, [work]: 'other' },
+      says: { show: endedWith(128) },
+    });
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(/^main-not-read: git does not say what .* held at base/u);
+  });
+
+  it('may link to a plan that is in no file there, since that may be in another repository', async () => {
+    const { errors } = await run({ onMain: mainWithout(`${TIERS}/delivery-plan.md`) });
+
+    expect(errors).toStrictEqual([]);
+  });
+
+  it('is not read where the lists of main left its folder out, whatever today says', async () => {
+    const drawn = { 'docs/drawn/a.md': '---\ntype: WorkPlan\n' };
+    const { errors } = await run({
+      onMain: { ...asOnMain, ...drawn, [LISTS]: listsWith(['docs/drawn/']) },
+    });
+
+    expect(errors).toStrictEqual([]);
+  });
+
+  it('is not read where main has no lists yet and those of today leave its folder out', async () => {
+    const drawn = { 'docs/drawn/a.md': '---\ntype: WorkPlan\n' };
+    const { errors, output } = await run({
+      today: { ...asOnMain, ...drawn, [LISTS]: listsWith(['docs/drawn/']) },
+      onMain: { ...mainWithout(LISTS), ...drawn },
+    });
+
+    expect(errors).toStrictEqual([]);
+    expect(output.join('\n')).toContain('docs/drawn/: invented for a guide (main does not have');
+  });
+
+  it.each<[string, Setting]>([
+    [
+      'its folder is put on a list',
+      {
+        today: { ...asOnMain, 'docs/a.md': withOtherIds(), [LISTS]: listsWith(['docs/']) },
+        onMain: { ...asOnMain, 'docs/a.md': withOtherIds() },
+      },
+    ],
+    [
+      'it is moved to a folder that was on one',
+      {
+        today: { ...asOnMain, 'docs/a.md': withOtherIds(), [LISTS]: listsWith(['docs/']) },
+        onMain: { ...asOnMain, 'a.md': withOtherIds(), [LISTS]: listsWith(['docs/']) },
+        moved: { 'a.md': 'docs/a.md' },
+      },
+    ],
+  ])('is refused where %s, since nothing would say that it went', async (_, setting) => {
+    const { exitCode, errors } = await run(setting);
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(/^hidden-plan: alpha: .*docs\/a\.md.*Take the entry out/u);
+  });
+
+  it.each(['{}', '{'])('is refused where the lists on main are %s', async (text) => {
+    const { exitCode, errors } = await run({ onMain: { ...asOnMain, [LISTS]: text } });
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(/^bad-lists-on-main: .*--against/su);
+  });
+});
+
+function withOtherIds(): string {
+  return deliveryPlanText.replace(/^id: .*$/mu, `id: ${OTHER_ID}`);
+}

@@ -15,6 +15,7 @@ export type { PageForms } from './page-form.js';
 export { splitFile } from './split-file.js';
 export { PLAN_FILE_ERROR_NAMES } from './types.js';
 export type {
+  FileFault,
   FrontMatterError,
   FrontMatterGraph,
   FrontMatterOptions,

@@ -50,6 +50,16 @@ that `planning.ttl` declares between two nodes. It is refused where it names a t
 an answer without a node, and where it asks for what a relation makes, itself among them: none sees what another gives,
 so their order changes nothing.
 
+## What main held
+
+The plans of the main branch stand in a graph of their own, `plan:onMain`, and nowhere else. A plan has the same address
+there as in the plans that are checked, so a rule compares the two: `GRAPH plan:onMain { ?plan plan:title ?was }`. A shape,
+and a query that does not name that graph, sees nothing of it. Inside `GRAPH` there are the plans of main alone, with the
+marks and the derived relations of them, and not the ontology or the places: what is asked of those stands outside.
+
+In a case, main held nothing until a change says `"mainHeldThis": true`. It then held the plans as the changes before that
+one leave them, and the changes after it are today's.
+
 ## Running the cases
 
 `pnpm planning-ontology:check` runs every case, as CI does. While you work on some of the rules, run theirs alone:

@@ -15,6 +15,8 @@ export const PLANNING = ONTOLOGY;
 
 /** What every term of the ontology starts with. */
 export const PLAN = `${ONTOLOGY}#`;
+/** The graph of what main held. */
+export const ON_MAIN = `${PLAN}onMain`;
 
 /** The address under which each plan, and each part of one, stands by its `id`. */
 export const PLAN_BASE = `${ONTOLOGY}/`;

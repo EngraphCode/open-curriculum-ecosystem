@@ -12,17 +12,22 @@ import { ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
 import { placesIn, type PlaceFinder } from './find-places.js';
-import { idsBefore } from './id-before.js';
+import { readMain, type OnMain, type Reading } from './main-plans.js';
 import type { ReadLists } from './print-lists.js';
 import type { Asked } from './read-flags.js';
-import { checkoutOf, readCheckout, type Sources } from './read-lists.js';
+import { checkoutOf, readCheckout, type Sources as TodaysSources } from './read-lists.js';
 import { readRecords } from './read-records.js';
-import { readRoots, type Checkout, type PlanSet, type Root } from './read-roots.js';
+import { readRoots, type PlanSet, type Root } from './read-roots.js';
+
+/** What today's plans and those of main are read from. */
+type Sources = TodaysSources & Reading;
 
 export interface Gathered {
   readonly plans: PlanSet;
   readonly places: PlaceFinder;
   readonly lists: readonly ReadLists[];
+  /** What main held of each repository. */
+  readonly main: readonly OnMain[];
 }
 
 /** A repository with its plans, those of its folder of plans and those that lie elsewhere. */
@@ -31,24 +36,7 @@ interface Read {
   readonly top: string;
   readonly lists: ReadLists;
   readonly plans: PlanSet['plans'];
-}
-
-/** Give each plan the id that its file had. */
-function withIdsBefore(
-  plans: PlanSet['plans'],
-  { top, plansFolder }: Checkout,
-  { against, runGit }: Sources,
-): Result<PlanSet['plans'], CouldNotRunError> {
-  const before = idsBefore(top, against, runGit);
-  if (!before.ok) {
-    return before;
-  }
-  return ok(
-    plans.map((plan) => {
-      const idBefore = before.value.get(posix.join(plansFolder, plan.path));
-      return idBefore === undefined ? plan : { ...plan, idBefore };
-    }),
-  );
+  readonly main: OnMain;
 }
 
 /** Read what the checkout of a root holds beside the plans in its folder of plans, and put all its plans together. */
@@ -68,14 +56,30 @@ async function readAround(
   if (!found.ok) {
     return found;
   }
-  const { lists, elsewhere } = found.value;
-  const others = elsewhere.map(({ path, text }) => ({
-    repository,
-    path: posix.relative(plansFolder, path),
+  const { lists, elsewhere, texts } = found.value;
+  const ofFolder = inFolder.map(({ path, text }) => ({
+    path: posix.join(plansFolder, path),
     text,
   }));
-  const plans = withIdsBefore([...inFolder, ...others], checkout.value, sources);
-  return plans.ok ? ok({ repository, top, lists, plans: plans.value }) : plans;
+  const main = await readMain(
+    {
+      repository,
+      checkout: checkout.value,
+      lists: lists.lists,
+      texts: new Map([...ofFolder, ...texts].map(({ path, text }) => [path, text])),
+    },
+    sources,
+  );
+  if (!main.ok) {
+    return main;
+  }
+  const { folders, ids } = main.value;
+  const plans = [...ofFolder, ...elsewhere].map(({ path, text }) => {
+    const plan = { repository, path: posix.relative(plansFolder, path), text };
+    const idBefore = ids.get(path);
+    return idBefore === undefined ? plan : { ...plan, idBefore };
+  });
+  return ok({ repository, top, lists: { ...lists, onMain: folders }, plans, main: main.value });
 }
 
 /** Read all that is asked for. Nothing is judged while any of it is missing. */
@@ -110,8 +114,10 @@ export async function gather(
       repositories: inFolders.value.repositories,
       plans: all.flatMap(({ plans }) => plans),
       records: records.value,
+      main: all.map(({ main }) => main.graph),
     },
     places: placesIn(checkouts, fileSystem),
     lists: all.map(({ lists }) => lists),
+    main: all.map(({ main }) => main),
   });
 }

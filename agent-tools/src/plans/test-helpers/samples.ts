@@ -119,6 +119,7 @@ const PREFIXES = `
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rule: <${RULE_BASE}> .
+@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 `;
 
@@ -134,6 +135,7 @@ plan:WorkPlan a owl:Class ; rdfs:subClassOf plan:Plan .
 plan:readsRepository a owl:DatatypeProperty .
 plan:readsFilesOf a owl:DatatypeProperty .
 plan:findsPlace a owl:DatatypeProperty .
+plan:onMain a sd:Graph .
 plan:intent rdfs:label "Intent"@en ; rdfs:subPropertyOf plan:section .
 plan:hasCriterion plan:onlyInPlans true ; rdfs:subPropertyOf plan:holds ; rdfs:range plan:Criterion .
 `;

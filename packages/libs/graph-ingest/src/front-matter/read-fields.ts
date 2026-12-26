@@ -3,25 +3,15 @@
  * nodes. Everything that the JSON-LD processor would change or drop without a
  * word is refused here, where its key and its line are still known.
  *
- * YAML quotes whole lines of the source in its own messages. None is passed on,
- * because a message is printed where the file itself may not be shown.
- *
  * @packageDocumentation
  */
 
-import { err, ok, type Result } from '@oaknational/result';
-import {
-  isMap,
-  isNode,
-  isScalar,
-  isSeq,
-  LineCounter,
-  parseDocument,
-  type YAMLError,
-  type YAMLMap,
-} from 'yaml';
+import { ok, type Result } from '@oaknational/result';
+import { isMap, isNode, isScalar, isSeq, type YAMLMap } from 'yaml';
 
 import { keyFault, type KeyFault } from './key-fault.js';
+import { leaveOut } from './leave-out.js';
+import { readRoot } from './read-root.js';
 import { saysSomething } from './says-something.js';
 import type {
   FrontMatterField,
@@ -30,14 +20,8 @@ import type {
   FrontMatterScalar,
   PlanFault,
 } from './types.js';
-import { HASH_TEXT_LOST, hashTextsIn, isHashText, lossIn, markBefore } from './yaml-losses.js';
+import { HASH_TEXT_LOST, hashTextsIn, isHashText, lossIn } from './yaml-losses.js';
 
-const QUOTES_HELP =
-  'A text goes in quotes when it holds a colon and a space, or starts with a quote, a bracket or a mark such as @, * or a backtick.';
-/** The faults of YAML that quotes do not mend. */
-const INDENT_FAULTS: ReadonlySet<string> = new Set(['TAB_AS_INDENT', 'BAD_INDENT']);
-/** What YAML calls a second set of fields. */
-const SECOND_FIELDS = 'MULTIPLE_DOCS';
 const IN_BRACKETS =
   'opens with a curly bracket: write each field on a line of its own, indented under its key, or put the value in quotes if it is text';
 const UNSEEN_TEXT =
@@ -51,6 +35,18 @@ interface Walk {
   /** Every key, in the order of the file. */
   readonly keys: Holder[];
   readonly faults: PlanFault[];
+  /** Each field that was read, and does not hold what its author typed. */
+  readonly untrue: Holder[];
+  /** The faults of a field that is typed twice, which YAML gives no meaning. */
+  readonly twice: PlanFault[];
+}
+
+/** The fields, without those that have a fault, and every fault. */
+export interface ReadFields {
+  readonly fields: FrontMatterMap;
+  readonly faults: readonly PlanFault[];
+  /** Those of the faults that leave it open what the file says. */
+  readonly unreadable: readonly PlanFault[];
 }
 
 /** What a fault is laid on: a key, and the line of the key or of its value. */
@@ -60,7 +56,7 @@ interface Holder {
 }
 
 /**
- * Read the fields of the front matter, or every fault in them.
+ * Read the fields of the front matter with every fault in them, or say why there are none to read.
  *
  * @param yaml - the lines between the two marks
  * @param headings - every heading a page may have, none of which is a field
@@ -68,52 +64,27 @@ interface Holder {
 export function readFields(
   yaml: string,
   headings: readonly string[],
-): Result<FrontMatterMap, readonly PlanFault[]> {
-  const lineCounter = new LineCounter();
-  // The first line of the YAML is the second of the file.
-  const lineOf = (offset: number): number => lineCounter.linePos(offset).line + 1;
-  // A repeated key is found by the walk, which can name it.
-  const document = parseDocument(yaml, { lineCounter, prettyErrors: false, uniqueKeys: false });
-  const problem = document.errors[0] ?? document.warnings[0];
-  if (problem !== undefined) {
-    const message = unreadable(problem, yaml, lineOf);
-    return err([{ name: 'bad-front-matter', message, cause: problem }]);
+): Result<ReadFields, readonly PlanFault[]> {
+  const document = readRoot(yaml);
+  if (!document.ok) {
+    return document;
   }
-  const root = rootMap(document.contents, lineOf);
-  if (!root.ok) {
-    return root;
-  }
-  const walk: Walk = { yaml, lineOf, headings: new Set(headings), keys: [], faults: [] };
-  const fields = readMap(root.value, walk, false);
+  const { root, lineOf } = document.value;
+  const walk: Walk = {
+    yaml,
+    lineOf,
+    headings: new Set(headings),
+    keys: [],
+    faults: [],
+    untrue: [],
+    twice: [],
+  };
+  const fields = readMap(root, walk, false);
   refuseHashTexts(walk);
-  return walk.faults.length === 0 ? ok(fields) : err(walk.faults);
-}
-
-/** The fields of the file, where they are written as fields. */
-function rootMap(contents: unknown, lineOf: Walk['lineOf']): Result<YAMLMap, readonly PlanFault[]> {
-  if (contents === null) {
-    return err([{ name: 'no-front-matter', message: 'The front matter holds no field.' }]);
-  }
-  if (!isMap(contents)) {
-    const message = 'The front matter must be fields, each a key and its value.';
-    return err([{ name: 'bad-front-matter', message }]);
-  }
-  if (contents.flow === true) {
-    const line = lineOf(contents.range?.[0] ?? 0);
-    const message = `Line ${line}: the front matter opens with a curly bracket. Write each field on a line of its own, with no brackets round them.`;
-    return err([{ name: 'bad-front-matter', message }]);
-  }
-  return ok(contents);
-}
-
-/** Say where YAML cannot be read, and how to mend it. */
-function unreadable({ code, pos }: YAMLError, yaml: string, lineOf: Walk['lineOf']): string {
-  if (code === SECOND_FIELDS) {
-    const line = lineOf(markBefore(yaml, pos[0]) ?? pos[0]);
-    return `Line ${line}: a line that starts with three dots or three dashes ends the fields here, and those after it would be lost. Take that line out, so that all the fields stand together.`;
-  }
-  const help = INDENT_FAULTS.has(code) ? '' : ` ${QUOTES_HELP}`;
-  return `Line ${lineOf(pos[0])}: the YAML cannot be read (${code}).${help}`;
+  const { faults, untrue, twice } = walk;
+  const isUntrue = ({ key, line }: Holder): boolean =>
+    untrue.some((holder) => holder.key === key && holder.line === line);
+  return ok({ fields: leaveOut(fields, { field: isUntrue }), faults, unreadable: twice });
 }
 
 /** Lay each comment that reads as text on the last key before it, whose value it may belong to. */
@@ -124,6 +95,7 @@ function refuseHashTexts(walk: Walk): void {
       const message = `Line ${line}: the front matter ${HASH_TEXT_LOST}.`;
       walk.faults.push({ name: 'bad-value', message });
     } else {
+      walk.untrue.push(holder);
       refuse(walk, 'bad-value', { key: holder.key, line }, HASH_TEXT_LOST);
     }
   }
@@ -141,9 +113,10 @@ function readMap(map: YAMLMap, walk: Walk, isPart: boolean): FrontMatterMap {
       continue;
     }
     if (seen.has(holder.key)) {
-      refuse(walk, 'bad-front-matter', holder, 'is typed twice');
+      walk.twice.push(refuse(walk, 'bad-front-matter', holder, 'is typed twice'));
     }
     if (isPart && holder.key === OF_THE_FILE) {
+      walk.untrue.push(holder);
       refuse(walk, 'program-key', holder, 'belongs to the file alone: leave it out here');
     }
     seen.add(holder.key);
@@ -244,7 +217,9 @@ function isScalarValue(value: unknown): value is FrontMatterScalar['value'] {
   return typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean';
 }
 
-function refuse(walk: Walk, name: PlanFault['name'], holder: Holder, what: string): void {
+function refuse(walk: Walk, name: PlanFault['name'], holder: Holder, what: string): PlanFault {
   const message = `Line ${holder.line}: ${holder.key} ${what}.`;
-  walk.faults.push({ name, message, key: holder.key });
+  const fault = { name, message, key: holder.key };
+  walk.faults.push(fault);
+  return fault;
 }

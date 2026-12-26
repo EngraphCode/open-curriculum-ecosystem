@@ -67,19 +67,8 @@ describe('the lists of a repository', () => {
       'alpha: read with alpha, beta',
       'alpha: left to another check, 1 in .agent/plans/older/: the check of last year',
       'alpha: not real, and passed over, 1 in docs/drawn/: invented for a guide (main does not have this entry)',
-      '',
+      'alpha: compared with main as it stood at base',
     ]);
-  });
-
-  it('tell every entry as new where the lists on main cannot be read', async () => {
-    const { output } = await runWith(
-      JSON.stringify({ ...NO_ENTRY, left_to_another_check: [older], not_real: [drawn] }),
-      {
-        onMain: '{}',
-      },
-    );
-
-    expect(output.join('\n')).toContain('(main does not have this entry)');
   });
 
   it('name a folder with its slash or without it', async () => {

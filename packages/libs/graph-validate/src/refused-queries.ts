@@ -10,11 +10,17 @@ interface RefusedWord {
   readonly word: RegExp;
   /** An address may follow the word, and so a name that is written against it. */
   readonly takesName: boolean;
+  /** What may follow the word, where something may. */
+  readonly mayPrecede?: (after: string) => boolean;
   readonly error: GraphError;
 }
 
 const NAME_ADVICE =
   'If this is the prefix of a name, put a full stop between the name and the group after it.';
+
+/** Whether a part of a query is one whole address, or a name that stands for one. */
+const isOneAddress = (text: string): boolean =>
+  /^<./u.test(text) || (text.includes(':') && !text.startsWith('_:'));
 
 const REFUSED_WORDS: readonly RefusedWord[] = [
   {
@@ -26,11 +32,21 @@ const REFUSED_WORDS: readonly RefusedWord[] = [
     },
   },
   {
-    word: /graph|from/i,
+    word: /graph/i,
+    takesName: false,
+    mayPrecede: isOneAddress,
+    error: {
+      name: 'graph-refused',
+      message:
+        'The query says GRAPH and not which one, so it would read every graph that has a name. Write the address of one graph after the word.',
+    },
+  },
+  {
+    word: /from/i,
     takesName: true,
     error: {
       name: 'graph-refused',
-      message: `The query chooses among graphs, by GRAPH or FROM. All the data is one graph here, so it would find nothing. Leave the word out. ${NAME_ADVICE}`,
+      message: `The query puts another graph in the place of the data, by FROM. Leave the word out, and name a graph inside the query with GRAPH. ${NAME_ADVICE}`,
     },
   },
   {
@@ -73,9 +89,13 @@ export function otherForm(word: string): GraphError {
  * does `SERVICEex:a {`. A name whose prefix holds the word is a name, unless
  * what can only come after the keyword follows it.
  */
-function holds({ word, takesName }: RefusedWord, text: string, after: string): boolean {
+function holds(refused: RefusedWord, text: string, after: string): boolean {
+  const { word, takesName, mayPrecede } = refused;
   const [start = '', ...rest] = text.split(':');
   const isName = rest.length > 0;
+  if (mayPrecede?.(after) === true) {
+    return false;
+  }
   return word.test(start) && (!isName || (takesName && /^(\{|where|from)/i.test(after)));
 }
 

@@ -18,6 +18,7 @@ import {
 } from '../build-graph.js';
 import type { Change, RuleCases } from '../cases/case-form.js';
 import { layCase, type Ground } from '../cases/lay-case.js';
+import { readMain } from '../cases/read-main.js';
 import type { CouldNotRunError } from '../command-result.js';
 import type { NotMade, Part, PartSeen } from './part.js';
 import { readParts, type RuleParts } from './read-parts.js';
@@ -95,7 +96,15 @@ async function graphOf(
   if (!ontology.ok) {
     return err(ontology.error.message);
   }
-  const graph = await buildGraph({ plans, records, repositories }, ontology.value, places);
+  const main = await readMain(laid.value, ontology.value);
+  if (!main.ok) {
+    return main;
+  }
+  const graph = await buildGraph(
+    { plans, records, repositories, main: main.value },
+    ontology.value,
+    places,
+  );
   return graph.ok ? graph : err(graph.error.map(({ message }) => message).join(' '));
 }
 

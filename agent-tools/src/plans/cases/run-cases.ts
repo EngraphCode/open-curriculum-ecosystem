@@ -17,6 +17,7 @@ import type { OntologyFiles } from '../read-ontology.js';
 import type { Change, PrintCase, RuleCases } from './case-form.js';
 import { chooseCases, familiesOf, type Choice, type PlacedCases } from './choose-cases.js';
 import { layCase, type Ground } from './lay-case.js';
+import { readMain } from './read-main.js';
 
 /** What the rules are read from, kept from one case to the next where no case changes them. */
 class Ontologies {
@@ -52,8 +53,12 @@ async function checkSet(
   if (!ontology.ok) {
     return err(ontology.error.message);
   }
+  const main = await readMain(laid.value, ontology.value);
+  if (!main.ok) {
+    return main;
+  }
   const checked = await checkPlans(
-    { plans, records, repositories },
+    { plans, records, repositories, main: main.value },
     ontology.value,
     places,
     ground.facts.now,
