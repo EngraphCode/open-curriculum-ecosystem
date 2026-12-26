@@ -443,7 +443,7 @@ value-first/malleable-artefacts. [`schema-first-execution.md`](../../../../direc
 test+product cycles landing atomically; each G-unit's describing surface is the tool's wire
 envelope (e2e `tools/list` + anchored `structuredContent`).
 
-The [`plan-body-first-principles-check`](../../../../rules/plan-body-first-principles-check.md)
+The [`plan-body-first-principles-check`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md)
 fired at the 2026-06-09 restructure: the **shape** — every bounded shape is grounded in verified
 data (the seam-analysis report §1.4), and the falsified keywords premise was corrected rather
 than built on; the **landing path** — each deliverable is one small PR with the gate chain green

@@ -96,7 +96,7 @@ caught. Two owner decisions followed:
 ## Landing unit (plan-body first-principles check)
 
 This plan has **two** landing-unit shapes; the
-[`plan-body-first-principles-check`](../../../rules/plan-body-first-principles-check.md) shape clause
+[`plan-body-first-principles-check`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md) shape clause
 fires to distinguish them:
 
 - **WS1.1 is product code** (TypeScript in `agent-tools`): the schema + validator land as **TDD

@@ -1002,7 +1002,7 @@ before edits.
 
 Before every prescribed test, implementation, doctrine edit, or completion
 claim, apply
-[the five-clause check](../../../rules/plan-body-first-principles-check.md):
+[the five-clause check](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md):
 
 1. **Shape:** unit tests prove pure Oak policy; command smoke/E2E proves real
    nested tools outside Vitest; no test merely asserts vendor configuration.

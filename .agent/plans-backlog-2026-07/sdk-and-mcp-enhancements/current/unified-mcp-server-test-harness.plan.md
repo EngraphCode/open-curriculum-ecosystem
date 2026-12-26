@@ -270,7 +270,7 @@ Telemetry is proven post-release (live Sentry), not by an acceptance id here.
 
 ## Plan-Body First-Principles Check
 
-Per [`plan-body-first-principles-check.md`](../../../rules/plan-body-first-principles-check.md):
+Per [`plan-body-first-principles-check.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md):
 
 - **WS0 (landing-path/vendor-literal)**: the harness spawns the real `dist` entry,
   talks only over the socket; verify MCP SDK client call shapes against installed

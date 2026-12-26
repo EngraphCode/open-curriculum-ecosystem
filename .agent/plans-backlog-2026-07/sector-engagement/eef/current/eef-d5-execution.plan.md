@@ -387,7 +387,7 @@ the live `get-prior-knowledge-graph` / `get-misconception-graph` tools; `rank` /
 
 ## Plan-body first-principles check
 
-Per [`plan-body-first-principles-check`](../../../../rules/plan-body-first-principles-check.md):
+Per [`plan-body-first-principles-check`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md):
 the **shape** clause fired at the WS1.2 factory-signature decision (the closed
 shape is confirmed, not opened to speculative configurability). The
 **landing-path** clause is honoured by the single-green-commit discipline

@@ -131,7 +131,7 @@ Until all three fire, this plan stays in `future/`. The trigger is not a date; i
 
 ## Plan-Body First-Principles Check (Pre-Promotion)
 
-Per [`.agent/rules/plan-body-first-principles-check.md`](../../../rules/plan-body-first-principles-check.md):
+Per [`.agent/rules/plan-body-first-principles-check.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md):
 
 - **Shape clause**: The plan's shape (inventory → canonical-path decision per class → delete-not-bridge → enrichment seam where required) is mandated by `replace-don't-bridge`, `single source of truth`, and the schema-first cardinal rule. It is not a shape invented for this instance.
 - **Landing-path clause**: The landing path is `apps/oak-search-cli/`. No cross-workspace surgery is required; the consolidation is contained within one workspace plus the search SDK / sdk-codegen consumers if the inventory uncovers a generator-level concern.

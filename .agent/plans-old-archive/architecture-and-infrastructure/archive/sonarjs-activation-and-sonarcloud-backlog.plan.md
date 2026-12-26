@@ -627,7 +627,7 @@ After all phases complete (or after the final ship if scope reduced), run `/jc-c
 - *(updated 2026-04-29)* `gate-off-fix-gate-on` was originally
   framed here as a pattern candidate. Owner has since rejected it
   as an **anti-pattern** — quality gates are NEVER disabled. See
-  [`never-disable-checks.md`](../../../rules/never-disable-checks.md)
+  [`never-disable-checks.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/never-disable-checks.md)
   rule and [`principles.md` §Code Quality](../../../directives/principles.md#code-quality)
   amendment. This plan is **not** an instance of the anti-pattern:
   the sonarjs gate is currently inactive by inheritance (the

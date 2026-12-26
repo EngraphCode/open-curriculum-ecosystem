@@ -12,7 +12,7 @@ deliverable: it ratifies names, types, and policy. D5 builds the new graph-core
 layer fresh as TDD cycles; D6 implements the two Zod calls. No source code
 changes here.
 
-Grounding rule ([`eef-corpus-grounding`](../../../../rules/eef-corpus-grounding.md)):
+Grounding rule ([`eef-corpus-grounding`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/eef-corpus-grounding.md)):
 every corpus claim below cites an `EEF_TOOLKIT_DATA` source path (the
 [D2 source-path table](eef-d2-source-path-table.md) is the canonical citation
 surface); concepts that are the invoking agent's reasoning are tagged
