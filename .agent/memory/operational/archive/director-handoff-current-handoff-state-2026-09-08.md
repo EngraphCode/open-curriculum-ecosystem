@@ -586,7 +586,7 @@ Fold correction (2026-08-11 ~14:3xZ): #852 had already merged at 13:10:40Z (`52b
 > live" — an admission the content cannot be trusted, bolted onto content that
 > keeps growing. That structure is the drift mechanism the owner keeps catching.
 > I did NOT trim it tonight, deliberately:
-> [`knowledge-preservation-over-fitness-warnings`](../../../rules/knowledge-preservation-over-fitness-warnings.md)
+> [`knowledge-preservation-over-fitness-warnings`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/knowledge-preservation-over-fitness-warnings.md)
 > forbids shrinking a memory surface to satisfy a line count, and forbids
 > archiving unprocessed content — every block needs a disposition first. **The
 > rotation is a real curation pass for a successor with budget**: read each

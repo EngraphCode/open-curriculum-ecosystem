@@ -198,7 +198,7 @@ capture. The chosen shape:
 
 ## Plan-Body First-Principles Check
 
-Per [`plan-body-first-principles-check`](../../../rules/plan-body-first-principles-check.md):
+Per [`plan-body-first-principles-check`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md):
 
 - **Shape**: WS-4 grounds the validator against the live register vocabulary and the
   filesystem/git (recompute), not against prose status strings (record).

@@ -174,7 +174,7 @@ finalised only on promotion to `current/` or `active/`.
 
 - [principles.md](../../../directives/principles.md) — especially
   "no compatibility layers", "remove dead code", and the first question.
-- [replace-dont-bridge.md](../../../rules/replace-dont-bridge.md) —
+- [replace-dont-bridge.md](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/replace-dont-bridge.md) —
   the specific tripwire against preserving old script shapes behind new
   command surfaces.
 - [ADR-133](../../../../docs/architecture/architectural-decisions/133-cli-resource-lifecycle-management.md)

@@ -217,14 +217,14 @@ Before doing anything substantive:
 - **Test-first for every CLI / helper fix.** No audit-shaped tests.
   See B-01 entry in the parent plan.
 - **No --no-verify.** Per
-  [`no-verify-requires-fresh-authorisation`](../../../rules/no-verify-requires-fresh-authorisation.md);
+  [`no-verify-requires-fresh-authorisation`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/no-verify-requires-fresh-authorisation.md);
   fresh owner authorisation per commit, only on completed
   understanding never accumulated friction.
 - **Stage by explicit pathspec.** Per
-  [`stage-by-explicit-pathspec`](../../../rules/stage-by-explicit-pathspec.md);
+  [`stage-by-explicit-pathspec`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/stage-by-explicit-pathspec.md);
   no `git add -A` or `git add .`.
 - **No speed pressure.** Per
-  [`no-speed-pressure`](../../../rules/no-speed-pressure.md). This
+  [`no-speed-pressure`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/no-speed-pressure.md). This
   session is doctrine-shaped work; the urge to skip the substrate is
   the diagnostic.
 - **Architectural-excellence shapes only.** Per

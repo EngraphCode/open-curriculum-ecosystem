@@ -321,7 +321,7 @@ its block condition, markdownlint + relevant gates green.
 
 [`principles.md`](../../../../directives/principles.md) (replace-don't-bridge,
 knowledge-preservation, no-moving-targets),
-[`never-use-git-to-remove-work`](../../../../rules/never-use-git-to-remove-work.md)
+[`never-use-git-to-remove-work`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/never-use-git-to-remove-work.md)
 (archive by move, never delete), plan conventions in
 [`templates/README.md`](../../../../plans/templates/README.md) and the
 [`/oak-plan` skill](../../../../skills/planning/plan/SKILL-CANONICAL.md).

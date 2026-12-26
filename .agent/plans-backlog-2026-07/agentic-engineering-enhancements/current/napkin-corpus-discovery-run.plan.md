@@ -219,7 +219,7 @@ graduate-or-decide reads recall as confidence-in-the-instrument.
 
 ## Plan-body first-principles check
 
-Per [`plan-body-first-principles-check`](../../../rules/plan-body-first-principles-check.md): the
+Per [`plan-body-first-principles-check`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md): the
 **shape clause** fires at `author-grain-and-longitudinal-prompts` and `harden-run-orchestration` — if a
 fix appears to need `aggregation-recall.ts`/`aggregation-adjudication.ts`/`aggregation-verdict.ts`,
 the diagnosis is wrong; stop and re-ground (the math is FROZEN). The **landing-path clause** fires at

@@ -257,7 +257,7 @@ enum _membership_ remains survey-may-add (additive only).
 
 **Durable, repo · model LOCKED · `awaiting` values owner-signed (SURVEY-MAY-ADD-VALUES).**
 There is **no open-ended "paused" state.** The repo's own doctrine
-([`no-hedging-vocabulary.md`](../rules/no-hedging-vocabulary.md)) is explicit:
+([`no-hedging-vocabulary.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/no-hedging-vocabulary.md)) is explicit:
 work is either a live deliverable with _named dependencies and an owner-agreed
 gate_, or it is removed by owner decision — there is no indefinite holding
 state. A bare `paused` flag fails this twice: it has no intrinsic exit, and it

@@ -138,7 +138,7 @@ Three of its properties are the ones these proposals treat as things to build:
   That is P2's independence requirement and the authority-indeterminacy measure listed under P4.
 - **A deterministic disposition layer.** The voters never emit a disposition — code computes it,
   citing
-  [`validators-must-recompute-not-just-record`](../../rules/validators-must-recompute-not-just-record.md).
+  [`validators-must-recompute-not-just-record`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/validators-must-recompute-not-just-record.md).
   That is the responsibility split this document proposes for validators, already enforced.
 
 Neither this document nor the parent report had cited the fleet. Two consequences follow.

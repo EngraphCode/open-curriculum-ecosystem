@@ -184,7 +184,7 @@ Load-bearing decisions feeding this programme. Outbound links only; no content d
 - A §6 backlog item is authorised, completes, or is removed.
 - A new ADR enters or supersedes the §7 decision register.
 
-**Plan-body first-principles check** (per [`.agent/rules/plan-body-first-principles-check.md`](../../rules/plan-body-first-principles-check.md)) fires at every refresh boundary:
+**Plan-body first-principles check** (per [`.agent/rules/plan-body-first-principles-check.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md)) fires at every refresh boundary:
 
 - **Shape** — is each indexed item a Programme concern, or has it drifted into the index without belonging here?
 - **Landing-path** — do every referenced path and link resolve?
