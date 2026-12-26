@@ -1124,18 +1124,6 @@
               "to": "## Intent\n\nWrite.\n\n## Who gains"
             }
           ]
-        },
-        {
-          "at": [
-            "example/work-plans/list.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "title: List the tools\n",
-              "to": "title: List the tools\nstopping_criteria:\n  - id: {new1}\n    text: There are no tools.\n"
-            }
-          ]
         }
       ],
       "twins": [
@@ -1144,6 +1132,13 @@
             "in": "example/work-plans/list.md",
             "from": "title: List the tools\n",
             "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nstopping_criteria:\n  - id: {new1}\n    text: There are no tools.\n"
           }
         ]
       ]

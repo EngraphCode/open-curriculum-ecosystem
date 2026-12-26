@@ -58,7 +58,7 @@ rule:job-card-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:title plan:hasVersion
-    plan:hasTheme plan:serves plan:estimateMinutes plan:writes plan:hasStep plan:hasCriterion plan:hasDecisionRecord plan:hasDocument
+    plan:hasTheme plan:serves plan:estimateMinutes plan:writes plan:hasStep plan:hasCriterion plan:hasStoppingCriterion plan:hasDecisionRecord plan:hasDocument
     plan:whoGains
     plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
     plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath

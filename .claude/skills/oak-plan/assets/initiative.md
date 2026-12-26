@@ -67,6 +67,13 @@ criteria:
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
+# What ends the work before its criteria are met.
+# Such as `- text: ...`.
+stopping_criteria:
+  - id: new
+    # The words of the criterion.
+    # A stopping criterion has one `text`: what ends the work early.
+    text:
 # The human engineer's agreement to this plan: when he gave it, and to which text.
 # An initiative has one `agreed` at most. His agreement to it starts no work: that needs his agreement to a strategic plan or a delivery plan under it.
 agreed:

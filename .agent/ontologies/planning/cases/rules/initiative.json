@@ -395,18 +395,6 @@
               "to": "## Who gains\n\nAll.\n\n## For whom"
             }
           ]
-        },
-        {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
-          "changes": [
-            {
-              "in": "example/initiatives/borrowing.md",
-              "from": "title: Neighbours borrow before they buy\n",
-              "to": "title: Neighbours borrow before they buy\nstopping_criteria:\n  - id: {new1}\n    text: Nobody borrows for a year.\n"
-            }
-          ]
         }
       ],
       "twins": [
@@ -415,6 +403,13 @@
             "in": "example/initiatives/borrowing.md",
             "from": "title: Neighbours borrow before they buy\n",
             "to": "title: Neighbours borrow before they buy\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "title: Neighbours borrow before they buy\n",
+            "to": "title: Neighbours borrow before they buy\nstopping_criteria:\n  - id: {new1}\n    text: Nobody borrows for a year.\n"
           }
         ]
       ]

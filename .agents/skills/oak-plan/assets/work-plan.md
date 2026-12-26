@@ -131,6 +131,13 @@ criteria:
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
+# What ends the work before its criteria are met.
+# Such as `- text: ...`.
+stopping_criteria:
+  - id: new
+    # The words of the criterion.
+    # A stopping criterion has one `text`: what ends the work early.
+    text:
 # A plan of the same level that has to be done before this one can start.
 # The `plan` of each entry of `waits_for` is the `id` of another work plan.
 # Such as `- plan: ...`.
