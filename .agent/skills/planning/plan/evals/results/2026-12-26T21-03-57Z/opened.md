@@ -9,9 +9,9 @@ Read from the trace of each run. Git ignores the traces, so they are not in the 
 | 93, third | yes | yes | yes |
 | 94, first | yes | yes | yes |
 | 94, second | yes | yes | yes |
-| 94, third | not run | not run | not run |
+| 94, third, in [a folder of its own](../2026-12-26T21-15-10Z/answers/case-94.with.1.md) | yes | yes | yes |
 
-The runner stopped at its cost limit. So the third run of 94 was not made, and the judge program did not mark the second. The answer to that second
-run is whole: its trace ends with the agent's own end of turn.
+The runner stopped at its cost limit after five runs. So the third run of 94 was made afterwards, on the same commit, and the judge program did not mark
+the second. All six answers are whole: each trace ends with the agent's own end of turn.
 
 This page judges no answer. [The README of the pair](../../records-that-disagree/README.md) says how they are read.

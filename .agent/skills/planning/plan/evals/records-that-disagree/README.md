@@ -102,6 +102,9 @@ No case had a pair that nothing settles.
 As [the README of the suite](../README.md#how-to-run-both-sides) says, with one step more: the runner reads only `evals/evals.json`, so
 copy this folder's `evals.json` over it in a worktree that is thrown away, and never commit that copy.
 
+The six runs of 26 December 2026 stand in two folders, [the first five](../results/2026-12-26T21-03-57Z/opened.md) and
+[the third run of 94](../results/2026-12-26T21-15-10Z/answers/case-94.with.1.md), because the runner stopped at its cost limit after five.
+
 The plans command finds no error in the files of either case. It was run on each in a throwaway folder that is a git repository, with a
 `.agent/plans/repositories.json`, which the cases themselves leave out as the others do.
 
