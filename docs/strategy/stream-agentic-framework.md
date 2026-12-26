@@ -88,5 +88,8 @@ See the [measures checkpoint](measures.md).
 > getting better at delivering Oak's goals.** Internal improvement in how we build and curate
 > maps straight onto the external goals it amplifies (better, faster delivery of the teacher and
 > ecosystem streams), and the outward framework serves the ecosystem goal in its own right. No
-> separate rationale is needed: the transformation is how we deliver the mission work, and it is
-> worth sharing in its own right.
+> separate rationale is needed; the vision already carries it — the transformation is "how we
+> deliver the mission work" and "worth sharing in its own right".
+>
+> _Dated amendment (2026-12-26): the human engineer ordered the vision page removed. The reason
+> stands in the words quoted here._

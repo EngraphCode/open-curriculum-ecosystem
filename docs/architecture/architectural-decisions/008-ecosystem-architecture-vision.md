@@ -4,6 +4,9 @@
 
 Deprecated (Historical context only)
 
+Amended 2026-12-26: under "Supersession", the strategy corpus takes the place of the vision page,
+because the human engineer ordered that page removed. No decision changes.
+
 ## Supersession
 
 This ADR is retained as historical context only.

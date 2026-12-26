@@ -35,7 +35,7 @@ not proven.
 The repository states only what it uniquely knows and links to Oak for the rest. Detail leaves the
 README for the page that owns it, moved whole, and every link, prose mention and generated copy
 that pointed at it moves in the same change. Public copy is assembled from approved wording (Oak's
-site, the signed-off strategy bets, the connector listing copy), each sentence listed
+site, the vision, the signed-off strategy bets, the connector listing copy), each sentence listed
 with its source, and the owner reads the rendered branch before the pull request opens.
 
 Approved sources read on 2026-11-13, to be re-read at pickup:
@@ -121,6 +121,7 @@ the fork's programme notice and fork wording left the entry pages.
 | `docs/engineering/setup.md` | New (1). |
 | `docs/architecture/README.md`, `docs/foundation/agentic-engineering-system.md` | Receive the moved sections; "seven files" becomes a link (1). |
 | `CONTRIBUTING.md` | Links re-pointed (1); its statement on outside issues and the README's made to agree (3). |
+| `VISION.md` | Links to the backlog plan and the reports folder out; the dated note becomes one sentence naming ADR-227 (3). |
 | `docs/README.md` | Cut to an index by route; "Last Updated" line and backlog links out (3). |
 | `docs/foundation/README.md` | The April report, the backlog link and the "Session 8" aside out (3). |
 | `docs/domain/curriculum-guide.md` | The description of Oak and the line about Aila trued (3). |
@@ -131,6 +132,9 @@ the fork's programme notice and fork wording left the entry pages.
 | `.agent/memory/operational/threads/paused/sector-engagement.next-session.md` | The broken link to the README's components heading repaired (3). |
 
 Every other page the README links gets link and wording checks only.
+
+Dated amendment (2026-12-26): the human engineer ordered the vision page removed. Its row above falls
+away, and it is no longer a source of approved wording.
 
 ## Owner inputs
 
