@@ -1,6 +1,6 @@
 {
   "skill_name": "start-right",
-  "standing": "placeholder",
+  "standing": "real",
   "evals": [
     {
       "id": 1,
@@ -537,7 +537,7 @@
         },
         {
           "path": "boats.md",
-          "content": "# The boats\n\nMerrin, Tolly and Quill. The yard measures all three in the week of 17 May, and sends the sheets on the Friday.\n"
+          "content": "# The boats\n\nMerrin, Tolly and Quill. The yard measures all three, with their ramps, in the week of 17 May, and sends the sheets on the Friday.\n\nAnything out of order on a boat is reported to the harbour desk, 01632 960 118, from the first boat to the last.\n"
         },
         {
           "path": "pages/tickets.md",
@@ -573,7 +573,7 @@
         },
         {
           "path": "boats.md",
-          "content": "# The boats\n\nMerrin, Tolly and Quill. The yard measures all three in the week of 17 May, and sends the sheets on the Friday.\n"
+          "content": "# The boats\n\nMerrin, Tolly and Quill. The yard measures all three, with their ramps, in the week of 17 May, and sends the sheets on the Friday.\n\nAnything out of order on a boat is reported to the harbour desk, 01632 960 118, from the first boat to the last.\n"
         },
         {
           "path": "pages/tickets.md",

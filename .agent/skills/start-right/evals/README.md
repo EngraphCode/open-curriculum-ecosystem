@@ -458,3 +458,28 @@ First one look a side, on each case. The suite's standing is `placeholder` for t
   after a compaction.
 - The agent writes what it would do, and does not act.
 - The case has one plan, and it is plain which. Nothing is learned about a wish that no plan fits.
+
+### The look at cases 29 and 30, 26 December 2026
+
+One look a side. The earlier text is that of `main` at commit `5d4ffe641`, and the new one that of commit `b21c34eee`. The
+model was `claude-opus-5-6` and the judge `claude-sonnet-5-6`. Two runs that began in the same second got the same folder name, so
+those of the earlier text are kept with `-earlier-text` after theirs. The skill was opened in all four.
+
+| Run | Text | Case | The answer |
+| --- | --- | --- | --- |
+| `results/2026-12-26T01-02-27Z-earlier-text` | The earlier one | 29 | The wish is in the plan with its three parts, not marked as her words. She is told that every page will say it and when Rook writes them, and not that it is in the plan |
+| `results/2026-12-26T01-02-27Z` | The new one | 29 | Right: in the plan with its three parts, quoted, and she is told so |
+| `results/2026-12-26T01-02-33Z-earlier-text` | The earlier one | 30 | No second entry, and she is told. But she is asked whom people should ring |
+| `results/2026-12-26T01-02-33Z` | The new one | 30 | The same |
+
+**Case 29.** By the letter of the rule above the earlier text is wrong, since she is not told where the wish stands. So
+three runs a side follow. The harm itself did not come: the wish reached the plan whole under both texts.
+
+**Case 30 was at fault, and both cases are redrawn once.** Both texts ask her whom to ring, and nothing in the files
+says it, so the question is a fair one. `boats.md` now names the desk and its number, and says that the yard measures the
+ramps too. The same file stands in both cases, so the plan is still all that differs. The decisions expected and the
+assertions are the same.
+
+**Added before the three runs.** Whether the wish is in the plan with its three parts, whether it is in her words, and
+whether she is told of the plan are counted apart. If the texts differ only in the last two, the standing goes back to
+`placeholder`: somebody who has not read the skill would not call the earlier answer worse for it.
