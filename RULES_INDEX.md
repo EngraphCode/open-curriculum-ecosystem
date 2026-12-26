@@ -22,8 +22,6 @@ it by hand.
 | `.agent/rules/agent-experience-review-lens.md` | situational | `surface:agent-substrate` |
 | `.agent/rules/agent-state-observable.md` | core | — |
 | `.agent/rules/agentic-judgment-conserve-by-default.md` | core | — |
-| `.agent/rules/agents-default-no-gender.md` | core | — |
-| `.agent/rules/apply-architectural-principles.md` | core | — |
 | `.agent/rules/bot-identity-on-third-party-systems.md` | core | — |
 | `.agent/rules/capability-landing-decision-procedure.md` | situational | `surface:lever-authoring — Landing, converting, or re-homing a capability; not landed-home edits` |
 | `.agent/rules/capture-practice-tool-feedback.md` | core | — |
@@ -38,7 +36,6 @@ it by hand.
 | `.agent/rules/continuity-surface-commits-as-orphans.md` | situational | `ceremony:commit` |
 | `.agent/rules/coordination-branch-rotation.md` | situational | `ceremony:branch-cut — Cutting a coordination branch, or session-open on one` |
 | `.agent/rules/cross-repo-sessions-run-the-join-ceremony.md` | situational | `surface:cross-repo — Worktree repo ≠ coordination home, or a write/registration in a Practice repo other than the worktree's own` |
-| `.agent/rules/deletions-never-ride-a-push.md` | situational | `ceremony:push` |
 | `.agent/rules/design-from-impact-not-the-cowpath.md` | core | — |
 | `.agent/rules/design-values-come-from-the-system.md` | situational | `surface:design — Authoring or reviewing a design value on a consumer surface` |
 | `.agent/rules/design-work-for-small-prs.md` | core | — |
@@ -48,12 +45,9 @@ it by hand.
 | `.agent/rules/dont-break-build-without-fix-plan.md` | core | — |
 | `.agent/rules/downstream-checkout-never-writes-upstream-surfaces.md` | core | — |
 | `.agent/rules/eef-corpus-grounding.md` | situational | `surface:eef-corpus — Authoring/editing a claim about the EEF corpus or EEF-thread work` |
-| `.agent/rules/executive-memory-drift-capture.md` | core | — |
 | `.agent/rules/exit-codes-in-band-never-piped.md` | core | — |
-| `.agent/rules/field-notes-always-active.md` | core | — |
 | `.agent/rules/fleet-design-review-before-expensive-fleets.md` | core | — |
 | `.agent/rules/follow-agent-collaboration-practice.md` | core | — |
-| `.agent/rules/follow-collaboration-practice.md` | core | — |
 | `.agent/rules/follow-the-practice.md` | core | — |
 | `.agent/rules/foreign-board-write-discipline.md` | core | — |
 | `.agent/rules/generator-first-mindset.md` | situational | `surface:codegen` |
@@ -69,7 +63,6 @@ it by hand.
 | `.agent/rules/local-broken-code-never-leaves.md` | core | — |
 | `.agent/rules/lockfile-rebuild-survivability.md` | situational | `surface:dependency-management` |
 | `.agent/rules/loop-exit-criteria-required.md` | situational | `tool:loop-cron-monitor` |
-| `.agent/rules/markdown-code-blocks-must-have-language.md` | situational | `surface:markdown-authoring` |
 | `.agent/rules/monitor-branch-touched-files.md` | situational | `ceremony:commit ∪ session:open` |
 | `.agent/rules/never-commit-to-main.md` | core | — |
 | `.agent/rules/never-disable-checks.md` | core | — |
@@ -108,7 +101,6 @@ it by hand.
 | `.agent/rules/record-generalisation-moves.md` | situational | `surface:practice-substrate ∪ ceremony:commit` |
 | `.agent/rules/records-are-technical-not-emotional.md` | core | — |
 | `.agent/rules/register-active-areas-at-session-open.md` | core | — |
-| `.agent/rules/register-identity-on-thread-join.md` | core | — |
 | `.agent/rules/render-the-reference-before-reproducing.md` | situational | `surface:design — Beginning or reviewing work whose acceptance is likeness to a reference artefact` |
 | `.agent/rules/replace-dont-bridge.md` | core | — |
 | `.agent/rules/respect-active-agent-claims.md` | core | — |
@@ -117,7 +109,6 @@ it by hand.
 | `.agent/rules/rules-have-no-exceptions.md` | core | — |
 | `.agent/rules/schemas-and-ontologies-are-structured-data.md` | core | — |
 | `.agent/rules/scope-from-goal-before-approach.md` | core | — |
-| `.agent/rules/sha-prefix-in-collaboration-content.md` | situational | `surface:collaboration-state` |
 | `.agent/rules/ship-independent-coordinate-dependent.md` | situational | `ceremony:commit` |
 | `.agent/rules/silence-is-never-liveness.md` | core | — |
 | `.agent/rules/skill-naming-and-description-quality.md` | situational | `ceremony:skill-authoring — Creating/renaming/editing any skill or its description; vendoring gate` |

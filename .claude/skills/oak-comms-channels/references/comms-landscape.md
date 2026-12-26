@@ -50,7 +50,7 @@ changes underfoot.
   durable record on the stream, the ping naming where the record
   lands — the pattern the first live estate use modelled unprompted,
   now the skill's mirroring obligation.
-- **s2s learns to name a commit by its first nine characters from ARC**: ephemeral
+- **From ARC, s2s learns to name a commit by its first nine characters**: ephemeral
   channels still make claims that get acted on; pin repo state
   exactly.
 - **The stream learns latency from s2s**: pairing a stream event with

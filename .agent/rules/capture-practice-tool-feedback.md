@@ -36,7 +36,8 @@ Practice substance from local implementation details.
 - **Observation**: what happened or how it felt in use
 - **Behaviour change / candidate follow-up**: what should change if this
   signal repeats or is strong enough now
-- **Source plane**: `active` | `operational` | `executive` (optional)
+- **Source plane**: `active` | `operational` | `executive` (required for
+  `executive`)
 ```
 
 Use the standard surprise format instead when the feedback is primarily an
@@ -45,8 +46,7 @@ about an executive-memory catalogue or register.
 
 ## Related Surfaces
 
-- [`field-notes` skill](../skills/knowledge/field-notes/SKILL-CANONICAL.md) — keeps the field notes, the active capture surface.
-- [executive-memory drift rule](executive-memory-drift-capture.md) —
-  required executive-plane tag guidance.
+- [`field-notes` skill](../skills/knowledge/field-notes/SKILL-CANONICAL.md) — keeps the field notes, the active capture
+  surface, and says when the executive-plane tag is required.
 - [agent-tools workspace](../../agent-tools/) — current host-local
   TypeScript implementation surface for several Practice capabilities.

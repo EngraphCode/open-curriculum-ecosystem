@@ -4,6 +4,24 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-26 — nine rules and one decision record are retired
+
+- **The change.** The rules `deletions-never-ride-a-push`, `sha-prefix-in-collaboration-content`,
+  `markdown-code-blocks-must-have-language`, `field-notes-always-active`, `agents-default-no-gender`,
+  `register-identity-on-thread-join`, `apply-architectural-principles`,
+  `follow-collaboration-practice` and `executive-memory-drift-capture` are removed.
+  PDR-114 is removed: the Practice does not tell agents whether or not to follow a skill.
+  PDR-061 has a note: the pronoun default stands in the entry files, and no longer in a rule file.
+- **Why.** The human engineer agreed on 2026-12-25 to the removal of the first six, and decided on
+  2026-12-26 that every rule goes and that what is useful in it moves to skills. A program refuses
+  what the first and third forbid, and the secret scan's refusal says how a commit id is written. The
+  entry files hold the duty to write field notes and the default on pronouns. The commit skill and the
+  page on claims and identity hold the identity row. The last three repeated other texts:
+  `principles.md`, `AGENT.md` and `user-collaboration.md` hold what two of them said, and the
+  field-notes skill now says when a note carries the executive-plane tag, and why.
+- **What a receiving repo does.** It removes each rule only once its own checks and texts hold what
+  that rule protects.
+
 ## [open-curriculum-ecosystem] 2026-12-26 — the entry files carry a few texts, and a row's name is always written
 
 - **The change.** PDR-009 and PDR-124: an entry file may carry, beside its pointer, the few short

@@ -2960,9 +2960,8 @@ commit SHA and the closing plan reference.
 - **Read 2026-10-01**: The rule's `globs` list only
   `.agent/state/collaboration/**` and `.agent/collaboration/**`, so it does not load when the
   napkin, a thread record or a plan node is written.
-- **Status**: partially-addressed. Settled 2026-12-24: the rule no longer requires the mark; a
-  commit id is written by its first nine characters. Open: the rule's `globs` still miss the field
-  notes, the thread records and the plans.
+- **Status**: settled. Since 2026-12-24 the mark is not required: a commit id is written by its
+  first nine characters. The rule is retired, and the secret scan reads every file.
 
 ### F-196 — the stale-claims sweep reads a live seat as stale when its loop bumps comms only
 

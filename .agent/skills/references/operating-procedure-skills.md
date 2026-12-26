@@ -72,17 +72,17 @@ went on that reading.
 
 | Skill | Reached from |
 | --- | --- |
-| `commit` | directive `AGENT`; rule `capability-landing-decision-procedure`, `identify-as-agent-under-shared-credentials` and 4 more; reference `cloud-environment-routing` |
+| `commit` | directive `AGENT`; rule `capability-landing-decision-procedure`, `identify-as-agent-under-shared-credentials` and 3 more; reference `cloud-environment-routing` |
 | `comms-channels` | rule `channel-by-audience-lifetime-and-consumer`; workflow `graduate`, `start-right` |
 | `complex-merge` | rule `capability-landing-decision-procedure`, `pre-merge-divergence-analysis` |
 | `concept-exploration` | directive `principles`; rule `route-blocks-and-questions-to-coordinator` |
-| `graduate` | directive `agent-collaboration`, `continuity-practice`, `operationalisation-contract`; rule `executive-memory-drift-capture`, `per-user-memory-is-a-buffer` and 2 more; workflow `start-right`, `checkpoint` |
+| `graduate` | directive `agent-collaboration`, `continuity-practice`, `operationalisation-contract`; rule `per-user-memory-is-a-buffer`, `permanent-doc-is-the-consolidation-record`; workflow `start-right`, `checkpoint` |
 | `coordination-fold` | rule `coordination-branch-rotation`, `stage-by-explicit-pathspec` |
 | `cricket` | directive `AGENT`; rule `invoke-code-experts`; workflow `start-right` |
 | `gates` | directive `validation-strategy`; rule `lint-after-edit` |
 | `inter-practice-collaboration` | rule `cross-repo-sessions-run-the-join-ceremony` |
 | `metacognition` | a practice, not a procedure; directive `principles`; workflow `start-right`, `checkpoint` |
-| `field-notes` | rule `capability-landing-decision-procedure`, `capture-practice-tool-feedback`; the entry files `CLAUDE.md` and `AGENTS.md` |
+| `field-notes` | rule `capability-landing-decision-procedure`, `capture-practice-tool-feedback`, `per-user-memory-is-a-buffer`; the entry files `CLAUDE.md` and `AGENTS.md` |
 | `pr-lifecycle` | rule `worktree-hygiene`, `design-work-for-small-prs`, `one-pr-per-leaf-issue` and 4 more; workflow `start-right`, `checkpoint` |
 | `proportionality` | directive `principles`; rule `design-work-for-small-prs` |
 | `reason` | directive `principles`; skill `metacognition`; workflow `start-right`, `checkpoint` |
