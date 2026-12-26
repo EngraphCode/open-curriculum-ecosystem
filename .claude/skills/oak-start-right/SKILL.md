@@ -140,7 +140,7 @@ Open each page below whole at its moment, before you act, and again after a comp
 
 - `tdd-as-design.md` and `testing-strategy.md`, in `.agent/directives/`: before you change what code
   does, or write, change, move, delete or judge a test.
-- `RULES_INDEX.md`, the rules and what calls for each: before a kind of act new to this
+- `RULES_INDEX.md`, the rules and what calls for each: before an act new to this
   session.
 - `orientation.md`, there too: when you decide where a text belongs, or two pages disagree.
 
