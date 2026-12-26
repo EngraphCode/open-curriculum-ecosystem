@@ -8,7 +8,7 @@ Part of [the `plan` skill](../SKILL.md). Read this when the work is one of these
 - **It changes a live setting or shared state:** for each step, what forbids it, what races it, what it leaves behind, and what its literal words allow; and everything that reads or writes the same thing, scheduled jobs included.
 - **It is a job card:** five answers from somebody who did not write it, before the first run. The check passes a card that would fail them, and two runners then bring back two results. Where an answer is no, the card is replaced by a better one.
   1. Does the step with `recognises` ask one question and no second?
-  2. Would two runners mark a thing on the border alike? It helps to give one worked example of each mark, made up and not among the things.
+  2. Would two runners mark a thing on the border alike? The card gives one worked example of each mark, made up and not among the things.
   3. Does a proof look at what the card made, and not only show that a program ran?
   4. Is the form of what comes back exact: what stands in it, in which order, and what is left out?
   5. Does each command read only what the card names, and write only what `writes` names, with no variable, pattern or gap left to fill?
