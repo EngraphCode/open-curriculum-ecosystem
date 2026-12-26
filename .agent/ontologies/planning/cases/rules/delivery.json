@@ -1,4 +1,128 @@
 {
+  "steps": {
+    "the shelf, which is live, has its place after the book": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "place: 2\n",
+        "to": "place: 3\n"
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "state: live\nkind: new work\nplace: 1\n",
+        "to": "state: live\nkind: new work\nplace: 2\n"
+      },
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "place: 3\n",
+        "to": "place: 1\n"
+      },
+      {
+        "agree": "example/delivery-plans/shelf.md"
+      }
+    ],
+    "a further plan has its place after the book, and is written in full": [
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-1.md",
+        "title": "More of it 1"
+      },
+      {
+        "copy": "example/work-plans/label.md",
+        "to": "example/work-plans/more-1.md",
+        "title": "The job of more-1"
+      },
+      {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "state: named\nkind: new work\nplace: 2",
+        "to": "state: written\nkind: new work\nplace: 3"
+      },
+      {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "after two open mornings.\n",
+        "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "plan: {shelf}",
+        "to": "plan: b0000009-0000-7000-8000-00000000002a"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+        "to": "  - example/shelf/more-1.md"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+        "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "state: done",
+        "to": "state: open"
+      }
+    ],
+    "the shelf has one stage, with a pull request for the label and the list and one for the sign": [
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+        "to": "      - id: {pr2}\n        place: 2\n"
+      }
+    ],
+    "the list has a pull request of its own, between the two": [
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "          - id: {pr1w2}\n            plan: {list}\n",
+        "to": "      - id: {new1}\n        place: 2\n        work_plans:\n          - id: {pr1w2}\n            plan: {list}\n"
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "      - id: {pr2}\n        place: 2\n",
+        "to": "      - id: {pr2}\n        place: 3\n"
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "  - id: {k5}\n    when: before pull request\n",
+        "to": "  - id: {new2}\n    when: before pull request\n    before:\n      id: {new3}\n      pull_request: {new1}\n  - id: {k5}\n    when: before pull request\n"
+      }
+    ],
+    "the midpoint of the shelf is after the label": [
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "    when: midpoint\n",
+        "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {label}\n"
+      }
+    ],
+    "the midpoint of the shelf is after the list": [
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "    when: midpoint\n",
+        "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
+      }
+    ],
+    "the midpoint of the shelf is after the sign": [
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "    when: midpoint\n",
+        "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {sign}\n"
+      }
+    ],
+    "the shelf has two jobs, each in a pull request of its own, and no sign": [
+      {
+        "remove": "example/work-plans/sign.md"
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "          - id: {pr1w2}\n            plan: {list}\n",
+        "to": ""
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "          - id: {pr2w}\n            plan: {sign}\n",
+        "to": "          - id: {pr1w2}\n            plan: {list}\n"
+      }
+    ]
+  },
   "cases": [
     {
       "rule": "pull-request-carries-own",
@@ -348,6 +472,306 @@
             "in": "example/delivery-plans/shelf.md",
             "from": "      pull_request: {pr1}\n  - id: {k5}\n    when: before pull request\n    before:\n      id: {k5b}\n      pull_request: {pr2}",
             "to": "      pull_request: {pr2}\n  - id: {k5}\n    when: before pull request\n    before:\n      id: {k5b}\n      pull_request: {pr1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "written-out-of-turn",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/more-1.md"
+          ],
+          "changes": [
+            {
+              "do": "a further plan has its place after the book, and is written in full"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/more-1.md"
+          ],
+          "changes": [
+            {
+              "do": "a further plan has its place after the book, and is written in full"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "place: 2\n",
+              "to": "place: 1\n"
+            }
+          ],
+          "also": [
+            "place-taken-twice at example/delivery-plans/shelf.md",
+            "place-taken-twice at example/delivery-plans/book.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "do": "the shelf, which is live, has its place after the book"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "do": "the shelf, which is live, has its place after the book"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: yielded\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "a further plan has its place after the book, and is written in full"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "place: 2\n",
+            "to": "place: 4\n"
+          }
+        ],
+        [
+          {
+            "do": "a further plan has its place after the book, and is written in full"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "state: named\n",
+            "to": "state: stopped\nwhy: The shelf is enough.\nreconsider_when: A tool is lost.\nunmet:\n  - id: {new1}\n    criterion: {book-c}\n"
+          }
+        ],
+        [
+          {
+            "do": "a further plan has its place after the book, and is written in full"
+          },
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/garden.md",
+            "title": "The garden tools"
+          },
+          {
+            "in": "example/strategic-plans/garden.md",
+            "from": "place: 1\n",
+            "to": "place: 2\n"
+          },
+          {
+            "agree": "example/strategic-plans/garden.md"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "plan: {strat}\n",
+            "to": "plan: b000000b-0000-7000-8000-000000000009\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "criterion: {strat-c2}\n",
+            "to": "criterion: b000000b-0000-7000-8000-00000000000d\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "midpoint-in-the-middle",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "do": "the shelf has one stage, with a pull request for the label and the list and one for the sign"
+            },
+            {
+              "do": "the list has a pull request of its own, between the two"
+            },
+            {
+              "do": "the midpoint of the shelf is after the label"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "do": "the shelf has one stage, with a pull request for the label and the list and one for the sign"
+            },
+            {
+              "do": "the list has a pull request of its own, between the two"
+            },
+            {
+              "do": "the midpoint of the shelf is after the sign"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "do": "the shelf has one stage, with a pull request for the label and the list and one for the sign"
+            },
+            {
+              "do": "the shelf has two jobs, each in a pull request of its own, and no sign"
+            },
+            {
+              "do": "the midpoint of the shelf is after the list"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the shelf has one stage, with a pull request for the label and the list and one for the sign"
+          },
+          {
+            "do": "the list has a pull request of its own, between the two"
+          },
+          {
+            "do": "the midpoint of the shelf is after the list"
+          }
+        ],
+        [
+          {
+            "do": "the shelf has one stage, with a pull request for the label and the list and one for the sign"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "          - id: {pr1w2}\n            plan: {list}\n",
+            "to": ""
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "          - id: {pr2w}\n            plan: {sign}\n",
+            "to": "          - id: {pr1w2}\n            plan: {list}\n          - id: {pr2w}\n            plan: {sign}\n"
+          },
+          {
+            "do": "the midpoint of the shelf is after the label"
+          }
+        ],
+        [
+          {
+            "do": "the shelf has one stage, with a pull request for the label and the list and one for the sign"
+          },
+          {
+            "do": "the shelf has two jobs, each in a pull request of its own, and no sign"
+          },
+          {
+            "do": "the midpoint of the shelf is after the label"
+          }
+        ],
+        [
+          {
+            "do": "the shelf has one stage, with a pull request for the label and the list and one for the sign"
+          },
+          {
+            "do": "the list has a pull request of its own, between the two"
+          },
+          {
+            "copy": "example/work-plans/label.md",
+            "to": "example/work-plans/hook.md",
+            "title": "Fix the hooks"
+          },
+          {
+            "in": "example/work-plans/hook.md",
+            "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/hook.md"
+          },
+          {
+            "in": "example/work-plans/hook.md",
+            "from": "b0000009-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-000000000035\n    path: example/shelf/hook.md"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "          - id: {pr1w}\n            plan: {label}\n",
+            "to": "          - id: {pr1w}\n            plan: {label}\n          - id: {new4}\n            plan: b0000009-0000-7000-8000-000000000018\n"
+          },
+          {
+            "do": "the midpoint of the shelf is after the label"
+          }
+        ],
+        [
+          {
+            "do": "the shelf has one stage, with a pull request for the label and the list and one for the sign"
+          },
+          {
+            "do": "the list has a pull request of its own, between the two"
+          },
+          {
+            "copy": "example/work-plans/label.md",
+            "to": "example/work-plans/hook.md",
+            "title": "Fix the hooks"
+          },
+          {
+            "in": "example/work-plans/hook.md",
+            "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/hook.md"
+          },
+          {
+            "in": "example/work-plans/hook.md",
+            "from": "b0000009-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-000000000035\n    path: example/shelf/hook.md"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "      - id: {new1}\n        place: 2\n",
+            "to": "      - id: {new5}\n        place: 2\n        work_plans:\n          - id: {new4}\n            plan: b0000009-0000-7000-8000-000000000018\n      - id: {new1}\n        place: 3\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "      - id: {pr2}\n        place: 3\n",
+            "to": "      - id: {pr2}\n        place: 4\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {k5}\n    when: before pull request\n",
+            "to": "  - id: {new6}\n    when: before pull request\n    before:\n      id: {new7}\n      pull_request: {new5}\n  - id: {k5}\n    when: before pull request\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    when: midpoint\n",
+            "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: b0000009-0000-7000-8000-000000000018\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n        work_plans:\n          - id: {pr2w}\n            plan: {sign}\n",
+            "to": "          - id: {pr2w}\n            plan: {sign}\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {k5}\n    when: before pull request\n    before:\n      id: {k5b}\n      pull_request: {pr2}\n",
+            "to": ""
+          },
+          {
+            "do": "the midpoint of the shelf is after the sign"
           }
         ]
       ]
