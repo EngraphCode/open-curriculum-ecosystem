@@ -23,7 +23,7 @@ strategy that resolves its conflict semantics;
 validation evidence:
 [`graph-team-first-worktree-run-analysis-2026-06-10.md`](../../../.agent/reports/graph-team-first-worktree-run-analysis-2026-06-10.md)
 §1 and §6.
-Operationalised by the rules `stage-by-explicit-pathspec`,
+Operationalised by the `commit-and-push` skill, the rules
 `important-state-not-in-temp-files`, and `agent-state-observable`, and by the
 machine-local-path enforcement surface (principles.md §No machine-local paths;
 the `validate-no-machine-local-paths` repo-validator and write hook).
@@ -73,7 +73,7 @@ the registry wins, never the branch's.**
   ([ADR-199](199-comms-event-rotation-phenotype.md)'s instance tier).
 - Tracked records, such as those under `.agent/memory/` and the decision threads in
   `.agent/state/collaboration/conversations/`, are not written in the home. They are committed on the branch of the work they belong to, or on a coordination branch in a worktree of
-  its own (the rule `coordination-branch-rotation`).
+  its own (the `coordination-fold` skill).
 - Collaboration tooling must resolve shared-state operations to the coordination home by default,
   regardless of which linked worktree invokes it. A deliberate alternate home remains an
   explicit caller choice through `--repo-root` or the declared

@@ -22,7 +22,7 @@ barrier:
 > **POLARITY: ANTI-PATTERN.** This entry names a *failure mode to avoid*,
 > not a shape to repeat. Named by the update-lane seat on 2026-08-04 after
 > four instances in one day; the enforcing clause is
-> [`verify-dont-trust` §Name the Instrument](../../../rules/verify-dont-trust.md),
+> [`verify-dont-trust` §Name the Instrument](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/verify-dont-trust.md),
 > and this file is that clause's concept node: the shape, its variants, and the
 > longitudinal evidence that it recurs despite the clause.
 

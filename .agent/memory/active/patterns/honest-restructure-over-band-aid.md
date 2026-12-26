@@ -209,11 +209,11 @@ discipline it encodes, then absorb that discipline into the design.
 
 ## Adjacent rules + patterns
 
-- [`local-broken-code-never-leaves`](../../../rules/local-broken-code-never-leaves.md):
+- [`local-broken-code-never-leaves`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/local-broken-code-never-leaves.md):
   the rule establishing that broken local state must be cured before
   push. This pattern is the response-shape when the cure has more
   than one viable path.
-- [`dont-break-build-without-fix-plan`](../../../rules/dont-break-build-without-fix-plan.md):
+- [`dont-break-build-without-fix-plan`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/dont-break-build-without-fix-plan.md):
   the doctrine that all quality gates are blocking always. This
   pattern is how to respond to the gates without paying the
   band-aid debt later.

@@ -443,7 +443,7 @@ clear and actionable.
 `apps/oak-curriculum-mcp-streamable-http/src/env.ts:7,31` and
 `apps/oak-search-cli/src/env.ts:18,31` both consume it today. The
 mechanism that satisfies
-[`dont-break-build-without-fix-plan`](../../../.agent/rules/dont-break-build-without-fix-plan.md)
+[`dont-break-build-without-fix-plan`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/dont-break-build-without-fix-plan.md)
 is the *deferral itself* — WS5 close is the FINAL act, after both
 apps migrate. The `@deprecated` JSDoc tag added in this WS is a
 *discovery signal* for human reviewers (it does not produce a
@@ -577,7 +577,7 @@ deletion of `SentryEnvSchema` happens here, after the Search CLI's
 `packages/core/env/src/schemas/sentry.ts` and the orphaned test file
 `packages/core/env/tests/schemas/sentry.unit.test.ts` is the FINAL act
 of WS5, not the FIRST act of WS3. Per
-[`dont-break-build-without-fix-plan`](../../../.agent/rules/dont-break-build-without-fix-plan.md)
+[`dont-break-build-without-fix-plan`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/dont-break-build-without-fix-plan.md)
 schemas may not be deleted while consumers exist; deletion runs only
 after both apps have migrated.
 
@@ -914,7 +914,7 @@ work.
 **Correction note (architecture-reviewer-betty Q5)**: the original
 plan body did not name a pre-merge divergence step despite a 30-commit
 divergence on `feat/eef_exploration`. Per
-[`pre-merge-divergence-analysis.md`](../../../.agent/rules/pre-merge-divergence-analysis.md),
+[`pre-merge-divergence-analysis.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/pre-merge-divergence-analysis.md),
 divergence at this scale must be analysed before merge to catch
 silent post-merge type breaks Git cannot detect. The execution lives
 in the parent plan's ARC C1; this WS9.5 entry exists so a reader of
@@ -1072,12 +1072,12 @@ the mandatory-always trigger to a permanent rule:
 - [`unknown-is-type-destruction`](../../../.agent/rules/unknown-is-type-destruction.md) — typed registry; no `unknown` blobs
 - [`use-result-pattern`](../../../.agent/rules/use-result-pattern.md) — env resolution Result with warnings channel
 - [`documentation-hygiene`](../../../.agent/rules/documentation-hygiene.md) — TSDoc + README + ADR amendments
-- [`lint-after-edit`](../../../.agent/rules/lint-after-edit.md)
+- [`lint-after-edit`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/lint-after-edit.md)
 - [`generator-first-mindset`](../../../.agent/rules/generator-first-mindset.md) — Zod-first; types flow from schema
-- [`dont-break-build-without-fix-plan`](../../../.agent/rules/dont-break-build-without-fix-plan.md) — every commit type-checks individually
+- [`dont-break-build-without-fix-plan`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/dont-break-build-without-fix-plan.md) — every commit type-checks individually
 - [`apply-architectural-principles`](../../../.agent/rules/apply-architectural-principles.md)
-- [`never-disable-checks`](../../../.agent/rules/never-disable-checks.md)
-- [`no-warning-toleration`](../../../.agent/rules/no-warning-toleration.md)
+- [`never-disable-checks`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/never-disable-checks.md)
+- [`no-warning-toleration`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/no-warning-toleration.md)
 
 **ADRs**:
 

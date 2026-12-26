@@ -36,7 +36,7 @@ Reconstructing it from artefacts is re-deriving what the team already knows.
 When the question is about ownership, canonical-state location, or lane
 boundaries, **route it to the coordinator first.** Reserve first-hand
 investigation for *verifying* their answer (per
-[`calibrate-verification-to-stakes`](../../../rules/verify-dont-trust.md)), not
+[`calibrate-verification-to-stakes`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/verify-dont-trust.md)), not
 for reconstructing what coordination already knows.
 
 ## Distinct from its neighbours

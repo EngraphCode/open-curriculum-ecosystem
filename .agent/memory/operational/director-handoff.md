@@ -156,7 +156,7 @@ conveniences, never the only home.
    first-hand; the processes verified by id; owner items held for the record while the owner is
    absent; then drive on.
 4. **The fold wake**: a one-shot scheduled prompt at the rotation trigger the
-   [`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md) rule sets, whose text
+   [`coordination-fold`](../../skills/coordination-fold/SKILL-CANONICAL.md) skill sets, whose text
    names the coordination branch and its pull request, says `date -u` first and recompute before
    acting, and runs the `coordination-fold` skill's ceremony, with plain calls, from the checkout
    that holds the branch;

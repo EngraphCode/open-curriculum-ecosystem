@@ -76,10 +76,10 @@ before the redesign search is the failure mode this pattern names.
 
 ## Adjacent
 
-- [`never-use-git-to-remove-work`](../../../rules/never-use-git-to-remove-work.md)
+- [`never-use-git-to-remove-work`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/never-use-git-to-remove-work.md)
   and [`rules-have-no-exceptions`](../../../rules/rules-have-no-exceptions.md) —
   the safety rules this protects; the redesign keeps them intact.
-- [`no-verify-requires-fresh-authorisation`](../../../rules/no-verify-requires-fresh-authorisation.md)
+- [`no-verify-requires-fresh-authorisation`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/no-verify-requires-fresh-authorisation.md)
   — the same shape: dissolve the need to skip the gate (fix the gate input)
   before asking to bypass it.
 - The cowpath anti-pattern (per-user memory `feedback_cowpath_anti_pattern`) —

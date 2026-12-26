@@ -845,7 +845,7 @@ first amendment's single fail-open clause and eliminates the separate
 build topology changes (e.g. nested roots, per-workspace version
 sourcing), the "current is a deterministic defect" claim needs
 revisiting. The stderr diagnostic on row 5 is the structured
-operator-visible signal per `.agent/rules/no-warning-toleration.md` §3
+operator-visible signal per `.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md`
 (Vercel build logs are the structured-signal capture surface; the
 script does not silently swallow the diagnostic).
 

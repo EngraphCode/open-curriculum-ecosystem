@@ -43,7 +43,7 @@ after you have established the firing is a genuine false match — which is rare
 
 - [[feedback_hook_failures_are_questions]] — understand what a failing gate
   asks before engineering past it.
-- [`hook-policy-substring-discipline`](../../../rules/hook-policy-substring-discipline.md)
+- [`hook-policy-substring-discipline`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/hook-policy-substring-discipline.md)
   — the policy-authoring side of the same surface.
 - [[feedback_no_sed_bypass_for_edit_failures]] — reaching for a bypass tool is
   the tell.

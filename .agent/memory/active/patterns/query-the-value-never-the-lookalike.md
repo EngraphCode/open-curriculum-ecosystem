@@ -144,7 +144,7 @@ Worked instances, all read first-hand:
 discriminator.** A `get()` that answers "what is the value" while refusing "was
 this chosen or defaulted" has moved its own ambiguity into every caller, and each
 caller pays for it separately and invisibly. The same reasoning is why
-[`validators-must-recompute-not-just-record`](../../../rules/validators-must-recompute-not-just-record.md)
+[`validators-must-recompute-not-just-record`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/validators-must-recompute-not-just-record.md)
 prefers a computed answer to a stored one, and why
 `generator-first-mindset` (`generator-first-mindset.md`, a file OCE holds) fixes the
 generator rather than its output.
@@ -165,7 +165,7 @@ firing on this exact class.
 - [`observation-that-does-not-bear-on-the-claim`](observation-that-does-not-bear-on-the-claim.md)
   — the sibling failure in the step from output to claim; shape 3 above is shared
   between them.
-- [`verify-dont-trust`](../../../rules/verify-dont-trust.md) — the action-moment
+- [`verify-dont-trust`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/verify-dont-trust.md) — the action-moment
   rule surface, including § Name the Instrument and § Claims Crossing Boundaries.
 - [`wrapped-exit-codes-false-green`](wrapped-exit-codes-false-green.md) — the
   same substitution on a command's exit status.

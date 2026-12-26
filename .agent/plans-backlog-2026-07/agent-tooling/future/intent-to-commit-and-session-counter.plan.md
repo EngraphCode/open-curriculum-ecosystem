@@ -20,7 +20,7 @@ that primitive.
 [`agent-collaboration.md`](../../../directives/agent-collaboration.md);
 [`active-claims.schema.json`](../../../../agent-tools/src/collaboration-state/schemas/active-claims.schema.json);
 [`closed-claims.schema.json`](../../../../agent-tools/src/collaboration-state/schemas/closed-claims.schema.json);
-[`commit/SKILL-CANONICAL.md`](../../../skills/change-custody/commit/SKILL-CANONICAL.md);
+[`commit/SKILL-CANONICAL.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/skills/change-custody/commit/SKILL-CANONICAL.md);
 [`register-active-areas-at-session-open.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/register-active-areas-at-session-open.md);
 `consolidate-docs.md § 7e` (`../../../commands/consolidate-docs.md`);
 [`field-notes.md`](../../../memory/active/field-notes.md);

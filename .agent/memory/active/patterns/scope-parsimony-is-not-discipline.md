@@ -68,7 +68,7 @@ simpler if the system changed?) before fitting the work to it.
   landed shape *because it landed*; scope-parsimony refuses a right shape *because the
   narrower one is defensible*. Both substitute procedural legitimacy for
   principle-compliance.
-- [`never-disable-checks`](../../../rules/never-disable-checks.md) §Configuring a check
+- [`never-disable-checks`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/never-disable-checks.md) §Configuring a check
   to express the architecture is not disabling it — the boundary-config instance of the
   same regime at lint altitude (2026-07-08); this pattern generalises it to plans,
   workspaces, and auth surfaces.

@@ -30,7 +30,7 @@ agent cannot resolve it without either:
   closeout into a coordination event), or
 - bypassing the gate (`--no-verify`) — which requires fresh per-commit
   owner authorisation per the standing
-  [`no-verify-requires-fresh-authorisation`](../../rules/no-verify-requires-fresh-authorisation.md)
+  [`no-verify-requires-fresh-authorisation`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/no-verify-requires-fresh-authorisation.md)
   rule.
 
 Neither resolution is a "fix"; both are coordination acts. The pattern is
@@ -81,9 +81,9 @@ plan. The protocol's WS0 installed:
   directive naming the agent-to-agent working model;
 - the shared communication log at `.agent/state/collaboration/shared-comms-log.md` where
   agents declare their intent before non-trivial edits;
-- the [`dont-break-build-without-fix-plan`](../../rules/dont-break-build-without-fix-plan.md)
+- the [`dont-break-build-without-fix-plan`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/dont-break-build-without-fix-plan.md)
   rule operationalising cross-agent gate-recovery discipline;
-- the [`respect-active-agent-claims`](../../rules/respect-active-agent-claims.md)
+- the [`respect-active-agent-claims`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/respect-active-agent-claims.md)
   rule firing as a session-open tripwire requiring consultation of the
   discovery surface before operating in another agent's area.
 
@@ -125,12 +125,12 @@ plus napkin entries.
 
 - [`agent-collaboration.md`](../../directives/agent-collaboration.md) §Don't
   Break the Build Without a Fix Plan.
-- [`dont-break-build-without-fix-plan.md`](../../rules/dont-break-build-without-fix-plan.md)
+- [`dont-break-build-without-fix-plan.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/dont-break-build-without-fix-plan.md)
   — the rule operationalising cross-agent gate-recovery.
 - `gate-recovery-cadence.plan.md`
   — the active plan whose `## Intent` and `## Recovery Sequence` point 2
   the rule cites verbatim.
-- [`no-verify-requires-fresh-authorisation.md`](../../rules/no-verify-requires-fresh-authorisation.md)
+- [`no-verify-requires-fresh-authorisation.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/no-verify-requires-fresh-authorisation.md)
   — the per-commit fresh-authorisation discipline that constrains
   bypass-as-resolution.
 - [`active/patterns/README.md`](../active/patterns/README.md) — sibling

@@ -353,7 +353,7 @@ portable thin-wrapper rule surface for platforms that scan `.agents/` directly.
 | start-right at session open      | `AGENT.md`'s sentence ("All work MUST start with" a start-right skill), always loaded through `read-agent-md`; the former rule retired 2026-10-04 |
 | `follow-the-practice`            | Practice reading, which leads to skills                                                                                                           |
 | `invoke-code-experts`            | All registered reviewers via `.agent/memory/executive/invoke-code-experts.md`                                                                     |
-| `lint-after-edit`                | Lint checking                                                                                                                                     |
+| `lint-after-edit`                | Lint checking; retired, see `.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md`                                     |
 
 #### Trigger Content Contract
 

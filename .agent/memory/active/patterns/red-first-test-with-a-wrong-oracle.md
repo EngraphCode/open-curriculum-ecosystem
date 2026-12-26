@@ -53,6 +53,6 @@ real-system capture before it counts as evidence.
 - [`testing-strategy`](../../../directives/testing-strategy.md) §Prove
   behaviour — the umbrella; this pattern is the failure mode red-first
   discipline alone does not reach.
-- [`verify-dont-trust`](../../../rules/verify-dont-trust.md) §Name the
+- [`verify-dont-trust`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/verify-dont-trust.md) §Name the
   Instrument — the test IS an instrument; this pattern is instrument-naming
   applied to the test's own oracle.

@@ -104,10 +104,10 @@ rather than adding a superficial bypass.
 
 ## Composition
 
-- [`local-broken-code-never-leaves`](../../../rules/local-broken-code-never-leaves.md)
+- [`local-broken-code-never-leaves`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/local-broken-code-never-leaves.md)
   names the invariant that broken code is not an acceptable resting
   state.
-- [`dont-break-build-without-fix-plan`](../../../rules/dont-break-build-without-fix-plan.md)
+- [`dont-break-build-without-fix-plan`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/dont-break-build-without-fix-plan.md)
   names the cross-agent coupling: whole-tree breakage blocks peers.
 - [`honest-restructure-over-band-aid`](honest-restructure-over-band-aid.md)
   names the positive response shape when the gate is surfacing a real
