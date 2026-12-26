@@ -58,14 +58,16 @@ export interface UnwrittenProof {
   readonly criterion: string;
 }
 
-/** A plan or a job card that restores a thing in use, and that goes ahead or has ended with no agreement to it. */
+/** Upkeep that goes ahead or has ended with no agreement of its own. */
 export interface WithoutAgreement {
   readonly plan: PlanName;
   /** The word for the kind of the work, such as `bug fix`. */
   readonly kind: string;
   readonly state: string;
-  /** What it restores. */
+  /** The thing in use that it restores, or the strategic plan that holds the criterion. */
   readonly thing: PlanName;
+  /** Whether it goes ahead under the agreement to that strategic plan. */
+  readonly isCovered: boolean;
 }
 
 /** A request of a register, as far as it is counted. */
@@ -192,15 +194,16 @@ export function readWithoutAgreement(
   const thing = readName(row, origins, 'without-an-agreement.rq', ['thing', 'thingTitle']);
   const kind = textOf(row, 'kind');
   const state = textOf(row, 'state');
+  const covered = textOf(row, 'covered');
   if (!plan.ok) {
     return plan;
   }
   if (!thing.ok) {
     return thing;
   }
-  return kind === undefined || state === undefined
-    ? badRow('without-an-agreement.rq', 'no ?kind or no ?state')
-    : ok({ plan: plan.value, kind, state, thing: thing.value });
+  return kind === undefined || state === undefined || covered === undefined
+    ? badRow('without-an-agreement.rq', 'no ?kind, no ?state or no ?covered')
+    : ok({ plan: plan.value, kind, state, thing: thing.value, isCovered: covered === 'true' });
 }
 
 export function readRequest(row: Row): Result<RequestRow, AnswerError> {

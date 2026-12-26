@@ -46,7 +46,7 @@ unmet:
 # `new work`: Work that changes what a thing is for, or what its users can do.
 # `critical advisory`: Upkeep that answers a published advisory, rated critical, by the smallest change that removes the exposure.
 # `bug fix`: Upkeep that restores behaviour that worked before. Putting right the plan's own work is no bug fix.
-# `maintenance`: Upkeep that answers a change outside, other than a critical advisory, or that removes what nothing uses.
+# `maintenance`: Upkeep that keeps a thing in use working while nothing is broken, such as following a change outside, other than a critical advisory, or removing what nothing uses. It changes nothing about what the thing is for or what its users can do: work that does is new work.
 kind:
 # The plan one level up, for the sake of which this plan exists.
 # `serves` has one entry, whose `plan` is the `id` of one strategic plan.
@@ -190,7 +190,7 @@ conflicts_with:
     # The `id` of the plan that the link leads to.
     # A link has one `plan`: the `id` of the plan that it leads to.
     plan:
-# The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan or a job card by itself.
+# The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself.
 # A delivery plan has one `agreed` at most. Work goes on under a delivery plan that is agreed, or whose strategic plan is agreed.
 agreed:
   id: new

@@ -13,7 +13,7 @@ import path from 'node:path';
 import { ok, type Result } from '@oaknational/result';
 
 import type { GitRunner } from '../coordination/git.js';
-import { askAnswers, askRequests, readAnswerQueries } from './answer-queries.js';
+import { askAnswers, askUnderErrors, readAnswerQueries } from './answer-queries.js';
 import {
   formsOf,
   hasRules,
@@ -34,7 +34,7 @@ import { gather, mayHaveNone, type Gathered } from './gather.js';
 import { inOrder } from './in-order.js';
 import { repositoryLists } from './list-facts.js';
 import { planWordsOf } from './plan-words.js';
-import { printAnswers, printRequests } from './print-answers.js';
+import { printAnswers, printUnderErrors } from './print-answers.js';
 import { printAlone, printLists } from './print-lists.js';
 import { printMain } from './print-main.js';
 import { onOneLine, printCheck, printDerived } from './print.js';
@@ -89,21 +89,21 @@ async function answerLines(
   return ok(apart(sections));
 }
 
-/** The lines of what is known of the requests also where a plan breaks a rule. */
-async function requestLines(
+/** The lines of what is known also where a plan breaks a rule. */
+async function linesUnderErrors(
   graph: PlanningGraph,
   { cwd, fileSystem }: PlansCommandInput,
 ): Promise<Result<readonly string[], CouldNotRunError>> {
   const queries = await readAnswerQueries(cwd, fileSystem);
-  const requests = queries.ok ? askRequests(graph, queries.value) : queries;
-  if (!requests.ok) {
-    return requests;
+  const known = queries.ok ? askUnderErrors(graph, queries.value) : queries;
+  if (!known.ok) {
+    return known;
   }
-  const { requests: held, requestsNotLookedUp } = printRequests(requests.value);
-  return ok(apart([held, requestsNotLookedUp]));
+  const printed = printUnderErrors(known.value);
+  return ok(apart([printed.requests, printed.requestsNotLookedUp, printed.withoutAgreement]));
 }
 
-/** What stands under the errors. With no graph nothing is known, and with an error the requests alone. */
+/** What stands under the errors. With no graph nothing is known, and with an error the requests and the upkeep with no agreement of its own. */
 async function linesUnder(
   graph: PlanningGraph | undefined,
   isRight: boolean,
@@ -113,7 +113,7 @@ async function linesUnder(
   if (graph === undefined) {
     return ok([]);
   }
-  return isRight ? answerLines(graph, withMap, input) : requestLines(graph, input);
+  return isRight ? answerLines(graph, withMap, input) : linesUnderErrors(graph, input);
 }
 
 /** What a check of plans leaves behind: the roots, what is wrong, and the answers where nothing is. */

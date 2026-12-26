@@ -38,7 +38,7 @@
           "      - The loans book (example/delivery-plans/book.md): named"
         ],
         "withoutAgreement": [
-          "Goes ahead without an agreement (0)",
+          "Goes ahead without an agreement of its own (0)",
           "none"
         ]
       }
@@ -551,7 +551,7 @@
       ],
       "sections": {
         "withoutAgreement": [
-          "Goes ahead without an agreement (3)",
+          "Goes ahead without an agreement of its own (3)",
           "- Mend the list (example/work-plans/alone.md): critical advisory, open. It restores The notice of opening hours (example/opening-hours.md)",
           "- Put back the hours of Saturday (example/work-plans/hours.md): bug fix, done. It restores The notice of opening hours (example/opening-hours.md)",
           "- Put back the line on the ladder (example/job-cards/ladder-line.md): bug fix, open. It restores The notice of opening hours (example/opening-hours.md)"
@@ -582,7 +582,7 @@
       ],
       "sections": {
         "withoutAgreement": [
-          "Goes ahead without an agreement (0)",
+          "Goes ahead without an agreement of its own (0)",
           "none"
         ]
       }
@@ -602,7 +602,149 @@
       ],
       "sections": {
         "withoutAgreement": [
-          "Goes ahead without an agreement (0)",
+          "Goes ahead without an agreement of its own (0)",
+          "none"
+        ]
+      }
+    },
+    {
+      "says": "maintenance of a thing in use goes ahead as one work plan and as one job card",
+      "changes": [
+        {
+          "copy": "example/work-plans/list.md",
+          "to": "example/work-plans/alone.md",
+          "title": "Mend the list"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+          "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+          "to": "  - example/shelf/alone.md"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+          "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+        },
+        {
+          "write": "example/job-cards/ladder-line.md",
+          "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: maintenance\nrestores:\n  - id: {mend-r}\n    thing: {thing}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
+        },
+        {
+          "in": "example/job-cards/ladder-line.md",
+          "from": "state: open\n",
+          "to": "state: done\n"
+        }
+      ],
+      "sections": {
+        "withoutAgreement": [
+          "Goes ahead without an agreement of its own (2)",
+          "- Mend the list (example/work-plans/alone.md): maintenance, open. It restores The notice of opening hours (example/opening-hours.md)",
+          "- Put back the line on the ladder (example/job-cards/ladder-line.md): maintenance, done. It restores The notice of opening hours (example/opening-hours.md)"
+        ]
+      }
+    },
+    {
+      "says": "maintenance of an accepted criterion is named with the plan whose agreement covers it",
+      "changes": [
+        {
+          "copy": "example/work-plans/list.md",
+          "to": "example/work-plans/alone.md",
+          "title": "Mend the list"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+          "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+          "to": "  - example/shelf/alone.md"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+          "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+        },
+        {
+          "write": "example/job-cards/ladder-line.md",
+          "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: maintenance\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
+        }
+      ],
+      "sections": {
+        "withoutAgreement": [
+          "Goes ahead without an agreement of its own (2)",
+          "- Mend the list (example/work-plans/alone.md): maintenance, open. It restores The ladder for everybody (example/strategic-plans/yard.md), under the agreement to that",
+          "- Put back the line on the ladder (example/job-cards/ladder-line.md): maintenance, open. It restores The ladder for everybody (example/strategic-plans/yard.md), under the agreement to that"
+        ]
+      }
+    },
+    {
+      "says": "maintenance that is one work plan was stopped, and a delivery plan of maintenance was dropped before it started",
+      "changes": [
+        {
+          "copy": "example/work-plans/list.md",
+          "to": "example/work-plans/alone.md",
+          "title": "Mend the list"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+          "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+          "to": "  - example/shelf/alone.md"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+          "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "state: open\n",
+          "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Somebody asks.\nunmet:\n  - id: {new1}\n    criterion: b0000009-0000-7000-8000-00000000003e\n"
+        },
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+          "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n"
+        },
+        {
+          "mainHeldThis": true
+        },
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "state: named\n",
+          "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Somebody asks.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+        }
+      ],
+      "sections": {
+        "withoutAgreement": [
+          "Goes ahead without an agreement of its own (1)",
+          "- Mend the list (example/work-plans/alone.md): maintenance, stopped. It restores The notice of opening hours (example/opening-hours.md)"
+        ]
+      }
+    },
+    {
+      "says": "maintenance inside a live delivery plan is the work of that plan",
+      "changes": [
+        {
+          "in": "example/work-plans/list.md",
+          "from": "kind: new work\n",
+          "to": "kind: maintenance\n"
+        }
+      ],
+      "sections": {
+        "withoutAgreement": [
+          "Goes ahead without an agreement of its own (0)",
           "none"
         ]
       }

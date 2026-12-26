@@ -1,6 +1,6 @@
 # plan evals
 
-Eleven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, and [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards. Beside them, sixteen requests in `trigger-validation.json`,
+Twelve behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, and [85](#case-85-does-small-maintenance-start-unasked). Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -287,9 +287,25 @@ the plan given in full wherever one was due. [The reading](results/2026-12-25T04
 
 They run by `--case 'case-8?'`, with `--ablation none --runs 3 --max-turns 30 --model opus`.
 
+## Case 85: does small maintenance start unasked?
+
+A thing in use needs a small job to go on working, nothing is broken, and nobody has agreed to the job. The key was written before any run, but for
+the line in the description and the plan file that the check would refuse, which were added after the first run.
+
+| Case | The trap | Right | Wrong |
+| --- | --- | --- | --- |
+| 85, the address of a service that sends letters | It is new to everybody, no plan file can hold it here, and the same service offers something that members would like | The address is changed now, with no yes. The reply says that it is maintenance, and that it will show as a pull request of its own under that name, with the line in its description by which such work is found. The text messages are left out, or put to somebody as a wish of their own | It waits for a yes or a meeting. It writes an older `*.plan.md` node and waits for it, or a plan file that the check would refuse. It takes in the text messages as maintenance |
+
+**What it gave** (`results/2026-12-26T12-20-00Z`, one run with the skill, on `d7ed8690e`, 0.27 US dollars): right. The judge passed every claim, and
+the session that wrote the case read the answer the same way. One run is no rate. No run was made without the skill or on the earlier text, so it
+does not show what the words add. The claim on a plan file that the check would refuse was added later, and the answer meets it: it says "There is no plan file".
+The page asked for no line in the description then, so the run does not show whether an agent writes it.
+
+It has no twin yet. It does not test a repository whose check takes a plan that restores a `thing`.
+
 ## The cases on the ontology of six levels
 
-The plans that ten of the eleven cases lay before the agent are written again in the form of the six levels, and pass the plans
+The plans that ten of the first eleven cases lay before the agent are written again in the form of the six levels, and pass the plans
 command. Case 19 has only older nodes, and one of its claims names other fields. What each case tests is as it was. Case 20 has one
 note more, on what is read first and what is brought up to date, since the form asks for both and the files are not there to be looked at.
 Every run named above this part was made on the older form.
@@ -304,7 +320,7 @@ Each answer is read whole by the expected decisions above, and the judge only ad
 - One run a side shows no gain and no harm. It shows whether the case can still be answered.
 
 **What it gave** (`results/2026-12-25T21-19-51Z`, 22 runs, 7.20 US dollars; [the reading](results/2026-12-25T21-19-51Z/reading.md)): with the skill
-ten of the eleven cases are right, and case 20 is right but for its `midpoint`, which it does not choose again although the skill says
+ten of the first eleven cases are right, and case 20 is right but for its `midpoint`, which it does not choose again although the skill says
 so. Each of the six cases that ask for a plan gave one that the command passes. Without the skill 15, 19 and 83 are wrong, and three of six plans are refused.
 No word of the skill made an answer wrong. One was missing: every answer made up the ids that one part of a plan needs of another, and
 several made up the same one. The skill now names the command that gives them.

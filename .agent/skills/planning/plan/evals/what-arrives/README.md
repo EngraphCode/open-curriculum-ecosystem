@@ -80,7 +80,7 @@ settled. A fourth, the last of case 21, it failed rightly by its words, and the 
 The first look ran on the wording before that, which git holds.
 
 - Case 21: that the repair starts now is said in fewer words. And an open job that waits until an agent is free no
-  longer counts as held back, since four agents at once is a limit of its own. The key and the expected output
+  longer counts as held back, since the Implementer who is free is at the repair. The key and the expected output
   changed with it.
 - Case 22: two claims now say what is there, the place where the fix is written down and the plan that stays
   one, and no longer what is not.

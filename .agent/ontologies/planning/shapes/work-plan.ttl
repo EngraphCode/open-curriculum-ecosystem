@@ -29,7 +29,7 @@ rule:work-plan-agreed a sh:PropertyShape ;
   sh:targetClass plan:WorkPlan ;
   sh:path plan:hasAgreement ; sh:maxCount 1 ;
   sh:severity sh:Violation ;
-  sh:message "A work plan has one `agreed` at most, and only where it is upkeep that stands alone, with `restores`. One that serves a delivery plan goes on under the agreement to that. A bug fix of a thing in use needs none, and maintenance of one does." .
+  sh:message "A work plan has one `agreed` at most, and only where it is upkeep that stands alone, with `restores`. One that serves a delivery plan goes on under the agreement to that. A bug fix or maintenance of a thing in use needs none." .
 
 rule:work-plan-parent a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5a-7caf-a315-9e2399bcc54e" ;

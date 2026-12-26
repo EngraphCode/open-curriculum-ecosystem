@@ -67,13 +67,15 @@ export interface MapNode {
   readonly under: readonly MapNode[];
 }
 
-/** What stands of the requests, which is known also where a plan breaks a rule. */
-export interface RequestAnswers {
+/** What is known also where a plan breaks a rule. */
+export interface AnswersUnderErrors {
   readonly requests: readonly RequestRow[];
   readonly requestsNotLookedUp: readonly UnknownRequest[];
+  /** Those of one thing stand together. */
+  readonly withoutAgreement: readonly WithoutAgreement[];
 }
 
-export interface Answers extends RequestAnswers {
+export interface Answers extends AnswersUnderErrors {
   readonly inProgress: readonly LivePlan[];
   /** In the order in which the work is to be taken up. */
   readonly ready: readonly PlanName[];
@@ -81,34 +83,41 @@ export interface Answers extends RequestAnswers {
   readonly nobodyActing: readonly NobodyActing[];
   readonly yielded: readonly YieldedPlan[];
   readonly unwrittenProofs: readonly UnwrittenProof[];
-  /** Those of one thing stand together. */
-  readonly withoutAgreement: readonly WithoutAgreement[];
   readonly map: readonly MapNode[];
 }
 
 /** The rows, read. */
-interface ReadAnswers extends RequestAnswers {
+interface ReadAnswers extends AnswersUnderErrors {
   readonly candidates: readonly PlanName[];
   readonly blocked: readonly BlockedRow[];
   readonly livePlans: readonly LivePlan[];
   readonly idle: readonly PlanName[];
   readonly yielded: readonly YieldedPlan[];
   readonly unwrittenProofs: readonly UnwrittenProof[];
-  readonly withoutAgreement: readonly WithoutAgreement[];
   readonly map: readonly MapRow[];
 }
 
-/** Read the rows on the requests. */
-export function readRequestAnswers(
-  { requests, requestsNotLookedUp }: Pick<AnswerRows, keyof RequestAnswers>,
+/** Read the rows on what is known also where a plan breaks a rule. */
+export function readUnderErrors(
+  rows: Pick<AnswerRows, keyof AnswersUnderErrors>,
   origins: Origins,
-): Result<RequestAnswers, AnswerError> {
-  const read = readRows(requests, origins, readRequest);
-  if (!read.ok) {
-    return read;
+): Result<AnswersUnderErrors, AnswerError> {
+  const requests = readRows(rows.requests, origins, readRequest);
+  if (!requests.ok) {
+    return requests;
   }
-  const unknown = readRows(requestsNotLookedUp, origins, readUnknownRequest);
-  return unknown.ok ? ok({ requests: read.value, requestsNotLookedUp: unknown.value }) : unknown;
+  const unknown = readRows(rows.requestsNotLookedUp, origins, readUnknownRequest);
+  if (!unknown.ok) {
+    return unknown;
+  }
+  const upkeep = readRows(rows.withoutAgreement, origins, readWithoutAgreement);
+  return upkeep.ok
+    ? ok({
+        requests: requests.value,
+        requestsNotLookedUp: unknown.value,
+        withoutAgreement: upkeep.value,
+      })
+    : upkeep;
 }
 
 /** Read the rows on what waits for somebody: nobody acting, a place that was yielded, a proof that nobody writes. */
@@ -131,9 +140,9 @@ function readWaiting(
 }
 
 function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, AnswerError> {
-  const requests = readRequestAnswers(rows, origins);
-  if (!requests.ok) {
-    return requests;
+  const known = readUnderErrors(rows, origins);
+  if (!known.ok) {
+    return known;
   }
   const candidates = readRows(rows.candidates, origins, (row) =>
     readName(row, origins, 'candidates.rq'),
@@ -153,19 +162,14 @@ function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, Answer
   if (!waiting.ok) {
     return waiting;
   }
-  const withoutAgreement = readRows(rows.withoutAgreement, origins, readWithoutAgreement);
-  if (!withoutAgreement.ok) {
-    return withoutAgreement;
-  }
   const map = readRows(rows.map, origins, readMapRow);
   return map.ok
     ? ok({
-        ...requests.value,
+        ...known.value,
         ...waiting.value,
         candidates: candidates.value,
         blocked: blocked.value,
         livePlans: livePlans.value,
-        withoutAgreement: withoutAgreement.value,
         map: map.value,
       })
     : map;

@@ -90,7 +90,8 @@ async function errorsOf(...plans: readonly string[]): Promise<readonly string[]>
     fileSystem: { ...treeOf(files), writeFile: async () => undefined },
   });
   expect(errors).toStrictEqual([]);
-  return output.slice(output.indexOf('') + 2);
+  const faults = output.slice(output.indexOf('') + 2);
+  return faults.slice(0, faults.indexOf(''));
 }
 
 const nowhere = (title: string, file: number): string =>

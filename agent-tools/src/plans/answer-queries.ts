@@ -9,7 +9,7 @@ import path from 'node:path';
 import { select, withGraph, type OpenGraph, type Row } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
-import { answersOf, readRequestAnswers, type Answers, type RequestAnswers } from './answers.js';
+import { answersOf, readUnderErrors, type Answers, type AnswersUnderErrors } from './answers.js';
 import type { PlanningGraph } from './build-graph.js';
 import { dataOf } from './main-facts.js';
 import type { CouldNotRunError } from './command-result.js';
@@ -106,20 +106,25 @@ function ask(
   return known.ok ? withGraph(dataOf(graph), (open) => askEach(open, queries)) : known;
 }
 
-const ON_REQUESTS: ReadonlySet<QueryName> = new Set(['requests', 'requests-not-looked-up']);
+const UNDER_ERRORS: ReadonlySet<QueryName> = new Set([
+  'requests',
+  'requests-not-looked-up',
+  'without-an-agreement',
+]);
 
-const requestRows = (rows: RowsOfQueries): Record<keyof RequestAnswers, readonly Row[]> => ({
+const underErrorRows = (rows: RowsOfQueries): Record<keyof AnswersUnderErrors, readonly Row[]> => ({
   requests: rows.get('requests') ?? [],
   requestsNotLookedUp: rows.get('requests-not-looked-up') ?? [],
+  withoutAgreement: rows.get('without-an-agreement') ?? [],
 });
 
-/** Ask what stands of the requests alone, which is known also where a plan breaks a rule. */
-export function askRequests(
+/** Ask only what is known also where a plan breaks a rule: the requests, and the upkeep with no agreement of its own. */
+export function askUnderErrors(
   graph: PlanningGraph,
   queries: AnswerQueries,
-): Result<RequestAnswers, CouldNotRunError> {
-  const rows = ask(graph, new Map([...queries].filter(([name]) => ON_REQUESTS.has(name))));
-  return rows.ok ? readRequestAnswers(requestRows(rows.value), graph.origins) : rows;
+): Result<AnswersUnderErrors, CouldNotRunError> {
+  const rows = ask(graph, new Map([...queries].filter(([name]) => UNDER_ERRORS.has(name))));
+  return rows.ok ? readUnderErrors(underErrorRows(rows.value), graph.origins) : rows;
 }
 
 /** Ask every answer query of the plans of one run, and join what they say. */
@@ -134,14 +139,13 @@ export function askAnswers(
   const rowsOf = (name: QueryName): readonly Row[] => rows.value.get(name) ?? [];
   return answersOf(
     {
-      ...requestRows(rows.value),
+      ...underErrorRows(rows.value),
       candidates: rowsOf('candidates'),
       blocked: rowsOf('blocked'),
       livePlans: rowsOf('live-plans'),
       idle: rowsOf('idle'),
       yielded: rowsOf('yielded'),
       unwrittenProofs: rowsOf('unwritten-proofs'),
-      withoutAgreement: rowsOf('without-an-agreement'),
       map: rowsOf('map'),
     },
     graph.origins,
