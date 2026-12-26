@@ -5,12 +5,16 @@
  * @packageDocumentation
  */
 
+import { posix } from 'node:path';
+
 import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { ok, type Result } from '@oaknational/result';
 
-import { readTree, type PlanFileSystem, type ReadError } from './file-system.js';
+import type { CouldNotRunError } from './command-result.js';
+import { readTree } from './file-system.js';
 import { isMarkdown, isRecordText } from './find-plans.js';
-import type { Root } from './read-roots.js';
+import { checkoutOf, type Sources } from './read-lists.js';
+import { planIn, type Root } from './read-roots.js';
 
 /**
  * Read every decision record and thing in use under each folder: each Markdown file, at any depth,
@@ -19,18 +23,26 @@ import type { Root } from './read-roots.js';
  */
 export async function readRecords(
   roots: readonly Root[],
-  fileSystem: PlanFileSystem,
-): Promise<Result<readonly PlanText[], ReadError>> {
+  sources: Pick<Sources, 'fileSystem' | 'runGit'>,
+): Promise<Result<readonly PlanText[], CouldNotRunError>> {
   const records: PlanText[] = [];
-  for (const { repository, folder } of roots) {
-    const files = await readTree(fileSystem, folder, isMarkdown);
+  for (const root of roots) {
+    const files = await readTree(sources.fileSystem, root.folder, isMarkdown);
     if (!files.ok) {
       return files;
     }
+    const checkout = checkoutOf(root, sources);
+    if (!checkout.ok) {
+      return checkout;
+    }
+    const { plansFolder } = checkout.value;
     records.push(
       ...files.value
         .filter(({ text }) => isRecordText(text))
-        .map((file) => ({ repository, ...file, isRecord: true })),
+        .map(({ path, text }) => ({
+          ...planIn(root.repository, checkout.value, { path: posix.join(plansFolder, path), text }),
+          isRecord: true,
+        })),
     );
   }
   return ok(records);

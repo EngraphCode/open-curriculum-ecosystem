@@ -116,7 +116,7 @@ describe('the check of plans', () => {
         WAITS_FOR_TERMS,
         '',
         'Errors (1)',
-        '- Write the terms (alpha/work-plan.md) at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]',
+        '- Write the terms (alpha/plans/work-plan.md) at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]',
       ],
       errors: [],
       written: {},
@@ -138,10 +138,10 @@ describe('the check of plans', () => {
         'none',
         '',
         'In progress (1)',
-        '- The terms (alpha/delivery-plan.md): 1 open, 0 done, 0 stopped',
+        '- The terms (alpha/plans/delivery-plan.md): 1 open, 0 done, 0 stopped',
         '',
         'Ready (1)',
-        '- Write the terms (alpha/work-plan.md)',
+        '- Write the terms (alpha/plans/work-plan.md)',
         '',
         'Not ready (0)',
         'none',
@@ -150,8 +150,8 @@ describe('the check of plans', () => {
         'none',
         '',
         'What serves what (2)',
-        '- The terms (alpha/delivery-plan.md)',
-        '  - Write the terms (alpha/work-plan.md)',
+        '- The terms (alpha/plans/delivery-plan.md)',
+        '  - Write the terms (alpha/plans/work-plan.md)',
       ],
     });
   });
@@ -167,7 +167,7 @@ describe('the check of plans', () => {
 
     expect(exitCode).toBe(1);
     expect(output).toContain(
-      '- Write the terms (alpha/work-plan.md): agreed-later: it is agreed at a time that is still to come',
+      '- Write the terms (alpha/plans/work-plan.md): agreed-later: it is agreed at a time that is still to come',
     );
   });
 
@@ -178,7 +178,7 @@ describe('the check of plans', () => {
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toMatch(
-      /- alpha\/work-plan\.md: no-front-matter: .*\n\nNo rule was run, and which work is ready is not known\.$/u,
+      /- alpha\/plans\/work-plan\.md: no-front-matter: .*\n\nNo rule was run, and which work is ready is not known\.$/u,
     );
   });
 
@@ -224,8 +224,28 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       'alpha=/records',
     );
 
-    expect(output.join('\n')).toContain('- alpha/hours.md: ');
+    expect(output.join('\n')).toContain('- alpha/records/hours.md: ');
     expect(output.join('\n')).not.toContain('other.md');
+  });
+
+  it('tells the fault of a record from that of a plan with the same path in its own folder', async () => {
+    const shapes = shapesFile(
+      'things.ttl',
+      `rule:has-path a sh:PropertyShape ; sh:targetSubjectsOf plan:readFrom ;
+        sh:path plan:path ; sh:minCount 1 ; sh:message "it has a path" .`,
+    );
+    const files = {
+      ...ontologyTree,
+      ...plans,
+      [`${IN}/shapes/things.ttl`]: shapes.text,
+      '/records/delivery-plan.md': `---\nid: ${CRITERION.replace(/3$/u, '9')}\ntype: ThingInUse\n---\n`,
+    };
+    const argv = ['--root', 'alpha=/plans', '--records', 'alpha=/records'];
+
+    const { output } = await runPlans(files, ...argv);
+
+    expect(output).toContain('- alpha/records/delivery-plan.md: has-path: it has a path');
+    expect(output).toContain('- The terms (alpha/plans/delivery-plan.md): has-path: it has a path');
   });
 
   it('names each root as it was given, and every file in them that cannot be read, at once', async () => {
@@ -242,8 +262,8 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       ...comparedWithMain('beta'),
       '',
       'Errors (2)',
-      expect.stringMatching(/^- alpha\/a\.md: no-front-matter: /u),
-      expect.stringMatching(/^- beta\/b\.md: no-front-matter: /u),
+      expect.stringMatching(/^- alpha\/one\/a\.md: no-front-matter: /u),
+      expect.stringMatching(/^- beta\/two\/b\.md: no-front-matter: /u),
     ]);
   });
 });
@@ -283,7 +303,9 @@ describe('the plans of its own repository', () => {
     const { output } = await runPlans(files);
 
     expect(output[0]).toBe('open-curriculum-ecosystem = .agent/plans/tiers');
-    expect(output.join('\n')).toMatch(/^- open-curriculum-ecosystem\/bad\.md: no-front-matter/mu);
+    expect(output.join('\n')).toMatch(
+      /^- open-curriculum-ecosystem\/\.agent\/plans\/tiers\/bad\.md: no-front-matter/mu,
+    );
   });
 });
 
@@ -374,7 +396,7 @@ describe('what the command writes', () => {
     expect(first.output).toStrictEqual([
       'alpha: read with alpha, beta',
       'Stamped 1 of 1 plans',
-      '- alpha/a.md',
+      '- alpha/plans/a.md',
     ]);
     expect(first.written['/plans/a.md']).toMatch(
       /^---\nid: [0-9a-f-]{36}\nversion: [0-9a-f-]{36}\n/u,
@@ -407,11 +429,11 @@ describe('what the command writes', () => {
     expect(output).toStrictEqual([
       'alpha: read with alpha, beta',
       'Stamped 1 of 3 plans',
-      '- alpha/a.md',
+      '- alpha/plans/a.md',
       '',
       'Not stamped (2)',
-      expect.stringMatching(/^- alpha\/b\.md: bad-front-matter: .*line 3/iu),
-      '- alpha/c.md: unknown-key: Line 4: colour is not a field here.',
+      expect.stringMatching(/^- alpha\/plans\/b\.md: bad-front-matter: .*line 3/iu),
+      '- alpha/plans/c.md: unknown-key: Line 4: colour is not a field here.',
     ]);
   });
 
@@ -444,7 +466,7 @@ describe('what the command writes', () => {
       'alpha: read with alpha',
       'alpha: not real, and passed over, 1 in old/: They are examples.',
       'Stamped 1 of 1 plans',
-      '- alpha/../docs/a.md',
+      '- alpha/docs/a.md',
     ]);
   });
 

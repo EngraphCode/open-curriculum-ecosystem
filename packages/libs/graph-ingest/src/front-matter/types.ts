@@ -13,8 +13,10 @@ import type { PageForms } from './page-form.js';
 export interface PlanText {
   /** The name given to the root that the file was read from. */
   readonly repository: string;
-  /** The file's path from that root. It is passed through and never read. */
+  /** The file's path, by which a fault names it. It is passed through and never read. */
   readonly path: string;
+  /** The path that the graph is told, where that is another. */
+  readonly pathInGraph?: string;
   readonly text: string;
   /** The id that this file had before, there or where it was moved from, where that is known. */
   readonly idBefore?: string;

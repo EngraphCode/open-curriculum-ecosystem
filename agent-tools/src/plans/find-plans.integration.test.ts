@@ -42,11 +42,11 @@ const faulty = workPlanText({ proofKind: 'reading' });
 
 describe('a plan', () => {
   it.each([
-    ['in a folder of records', '/alpha/records/old/a.md', '../../../records/old/a.md'],
-    ['in the README of the folder of plans', `${PLANS}/README.md`, 'README.md'],
-    ['in a README elsewhere', '/alpha/docs/README.md', '../../../docs/README.md'],
-    ['beside the folder of plans', '/alpha/.agent/plans/a.md', '../a.md'],
-    ['under another ending of Markdown', '/alpha/docs/a.MARKDOWN', '../../../docs/a.MARKDOWN'],
+    ['in a folder of records', '/alpha/records/old/a.md', 'records/old/a.md'],
+    ['in the README of the folder of plans', `${PLANS}/README.md`, '.agent/plans/tiers/README.md'],
+    ['in a README elsewhere', '/alpha/docs/README.md', 'docs/README.md'],
+    ['beside the folder of plans', '/alpha/.agent/plans/a.md', '.agent/plans/a.md'],
+    ['under another ending of Markdown', '/alpha/docs/a.MARKDOWN', 'docs/a.MARKDOWN'],
   ])('is read %s', async (_, file, named) => {
     const { exitCode, output } = await run({ [file]: faulty });
 

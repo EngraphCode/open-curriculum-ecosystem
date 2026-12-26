@@ -42,6 +42,8 @@ type AddedValue = string | number | string[] | { [key: string]: AddedValue };
 /** What the program found out about one file. */
 export interface FileFacts {
   readonly origin: PlanOrigin;
+  /** The path that the graph is told, where it is not that of the origin. */
+  readonly pathInGraph?: string;
   readonly page: Omit<PageFacts, 'forms'>;
   readonly frontMatterCharacters: number;
   /** The id that the file had before, where the caller knows of one. */
@@ -58,7 +60,7 @@ export function addedByProgram(facts: FileFacts): Record<string, AddedValue> {
     ...(facts.isRecord ? {} : aboutPlan(facts)),
     ...(heading === undefined ? {} : { [PAGE_HEADING]: heading }),
     [READ_FROM]: repository,
-    [FILE_PATH]: path,
+    [FILE_PATH]: facts.pathInGraph ?? path,
   };
   return { [PAGE]: page };
 }

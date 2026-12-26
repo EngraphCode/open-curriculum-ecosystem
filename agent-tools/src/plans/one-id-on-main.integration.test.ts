@@ -95,7 +95,7 @@ describe('one id on main in two repositories', () => {
 
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toMatch(
-      /^one-id-twice-on-main: .*alpha\/work-plan\.md and beta\/work-plan\.md/u,
+      /^one-id-twice-on-main: .*alpha\/.agent\/plans\/tiers\/work-plan\.md and beta\/.agent\/plans\/tiers\/work-plan\.md/u,
     );
     expect(errors.join('\n')).toContain(id);
   });
@@ -149,7 +149,7 @@ describe('a plan that went from one repository to another, both merged', () => {
 
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toMatch(
-      /^one-id-twice-on-main: .*alpha\/work-plan\.md and beta\/moved\.md/u,
+      /^one-id-twice-on-main: .*alpha\/.agent\/plans\/tiers\/work-plan\.md and beta\/.agent\/plans\/tiers\/moved\.md/u,
     );
   });
 });

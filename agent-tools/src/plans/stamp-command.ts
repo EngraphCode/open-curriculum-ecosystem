@@ -20,7 +20,7 @@ import { printLists } from './print-lists.js';
 import { onOneLine, section } from './print.js';
 import type { Sources } from './read-lists.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
-import { fromPlans, type Root } from './read-roots.js';
+import { planIn, type Root } from './read-roots.js';
 import { stamp } from './stamp.js';
 import { stampedVersion } from './stamp-ontology.js';
 import type { Mint } from './uuid-v7.js';
@@ -59,7 +59,7 @@ export async function stampPlans(
   const found = all.value.flatMap(({ repository, checkout, plans }) =>
     plans.map((file) => ({
       file: path.join(checkout.top, file.path),
-      plan: { repository, path: fromPlans(checkout, file.path), text: file.text },
+      plan: planIn(repository, checkout, file),
     })),
   );
   const written: string[] = [];

@@ -249,16 +249,16 @@ describe('the print', () => {
 
 describe('the id that a plan had on main', () => {
   it.each<[string, Setting, string]>([
-    ['as it stands', {}, 'work-plan.md'],
+    ['as it stands', {}, work],
     [
       'where it stood in quotes',
       { onMain: { ...asOnMain, [work]: workPlanText().replace(WORK_PLAN, `"${WORK_PLAN}"`) } },
-      'work-plan.md',
+      work,
     ],
     [
       'where another line of the page starts as an id does',
       { onMain: { ...asOnMain, [work]: workPlanText().replace('id: ', '# a note\nid: ') } },
-      'work-plan.md',
+      work,
     ],
     [
       'where the plan was moved',
@@ -266,12 +266,12 @@ describe('the id that a plan had on main', () => {
         today: { ...asOnMain, [work]: '', [`${TIERS}/new/plan.md`]: workPlanText() },
         moved: { [work]: `${TIERS}/new/plan.md` },
       },
-      'new/plan.md',
+      `${TIERS}/new/plan.md`,
     ],
     [
       'where the plan lies outside the folder of plans',
       { today: { ...asOnMain, [work]: '', [outside]: workPlanText() }, moved: { [work]: outside } },
-      '../../../docs/pages/work-plan.md',
+      outside,
     ],
   ])('is known %s', async (_, { today, ...setting }, path) => {
     const there = Object.fromEntries(
@@ -287,7 +287,7 @@ describe('the id that a plan had on main', () => {
     const today = { ...asOnMain, [work]: workPlanText().replace(WORK_PLAN, OTHER_ID) };
     const { output } = await run({ today, says: { diff: ok('') } });
 
-    expect(output.join('\n')).toContain(hadId('work-plan.md'));
+    expect(output.join('\n')).toContain(hadId(work));
   });
 
   it('is none for a plan that main did not have', async () => {
@@ -355,7 +355,7 @@ describe('a plan on main', () => {
       'has fields and a page of another form',
       { [work]: old },
       [
-        "Write the terms (alpha/work-plan.md) does not have today's form",
+        `Write the terms (alpha/${work}) does not have today's form`,
         'judged_by is not a field here',
         'No plan has the heading "Gone"',
         'Compared as it was typed: Line 16: HTML is written here',
@@ -364,7 +364,7 @@ describe('a plan on main', () => {
     [
       'has a type that nobody knows, and an id',
       { [work]: '', [outside]: workPlanText().replace('type: WorkPlan', 'type: Wrok') },
-      [`(alpha/../../../${outside}) does not have today's form`, 'type "Wrok"'],
+      [`(alpha/${outside}) does not have today's form`, 'type "Wrok"'],
     ],
     [
       'has no type, and an id',
@@ -381,7 +381,7 @@ describe('a plan on main', () => {
 
     expect(errors).toStrictEqual([]);
     expect(print).toContain('Errors (1)');
-    expect(print).toContain(hadId('work-plan.md'));
+    expect(print).toContain(hadId(work));
     said.forEach((words) => {
       expect(print).toContain(words);
     });
@@ -413,7 +413,7 @@ describe('a plan on main', () => {
     const { output, errors } = await run({ onMain: { ...pages, ...asOnMain } });
 
     expect(errors).toStrictEqual([]);
-    expect(output.join('\n')).toContain(hadId('work-plan.md'));
+    expect(output.join('\n')).toContain(hadId(work));
   });
 
   it('may link to a plan that is in no file there, since that may be in another repository', async () => {

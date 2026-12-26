@@ -45,7 +45,7 @@ export function checkoutOf(
   if (!asked.ok) {
     return err({
       name: 'no-checkout',
-      message: `${folder} is in no checkout of git, so neither the lists of its repository nor its other files can be read. Give a folder of plans that is in one.`,
+      message: `${folder} is in no checkout of git, so neither the lists of its repository nor its other files can be read. Give a folder that is in one.`,
       cause: asked.error,
     });
   }

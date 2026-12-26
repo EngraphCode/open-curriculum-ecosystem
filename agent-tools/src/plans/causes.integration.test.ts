@@ -92,9 +92,9 @@ describe('the faults that follow from another', () => {
 
     expect(errors).toStrictEqual([
       'Errors (2)',
-      '- Two (alpha/1.md): leads-up: It leads nowhere',
+      '- Two (alpha/plans/1.md): leads-up: It leads nowhere',
       '  Mend that first. What follows from it, and ends with it (1):',
-      '  - One (alpha/0.md): leads-up: It leads nowhere',
+      '  - One (alpha/plans/0.md): leads-up: It leads nowhere',
     ]);
   });
 
@@ -107,9 +107,9 @@ describe('the faults that follow from another', () => {
 
     expect(errors).toStrictEqual([
       'Errors (3)',
-      '- Odd (alpha/0.md): odd: It is odd',
-      '- Two (alpha/1.md): leads-up: It leads nowhere',
-      '- Odd (alpha/2.md): odd: It is odd',
+      '- Odd (alpha/plans/0.md): odd: It is odd',
+      '- Two (alpha/plans/1.md): leads-up: It leads nowhere',
+      '- Odd (alpha/plans/2.md): odd: It is odd',
     ]);
   });
 });

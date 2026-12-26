@@ -32,7 +32,7 @@ const DIST = join(HERE, '..', 'dist', 'src');
 const PLANS = join(DIST, 'bin', 'plans.js');
 const CASES = join(DIST, 'validators', 'planning-ontology', 'validate-planning-ontology.js');
 const FAULT =
-  '- Write the terms (alpha/work-plan.md) at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]';
+  '- Write the terms (alpha/plans/work-plan.md) at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]';
 const CASE_FILE = '.agent/ontologies/planning/cases/rules/proofs.json';
 
 const LISTS = {

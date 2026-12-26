@@ -16,6 +16,7 @@ import {
   readTree,
   type PlanFileSystem,
   type ReadError,
+  type TextFile,
 } from './file-system.js';
 
 /** Where a folder of plans is in the checkout that holds it. */
@@ -27,11 +28,14 @@ export interface Checkout {
 }
 
 /**
- * The path of a file from the folder of plans, by which it is known, today and on main alike, so that
- * the two paths of a plan differ only where it was moved.
+ * A plan of a checkout, today or on main. A person is told its path from the top of the checkout. The
+ * rules, which hold the form of the paths of each level, are told the path from the folder of plans.
  */
-export const fromPlans = ({ plansFolder }: Checkout, fromTop: string): string =>
-  posix.relative(plansFolder, fromTop);
+export const planIn = (
+  repository: string,
+  { plansFolder }: Checkout,
+  { path, text }: TextFile,
+): PlanText => ({ repository, path, pathInGraph: posix.relative(plansFolder, path), text });
 
 /** A repository's name, and the folder that holds its plans. */
 export interface Root {

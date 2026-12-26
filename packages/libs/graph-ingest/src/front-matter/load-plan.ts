@@ -21,6 +21,7 @@ import type { PlanFault, PlanOrigin, TypedValue } from './types.js';
 /** A file whose fields, page and ids could be read. */
 export interface ReadPlan extends PlanFileParts {
   readonly origin: PlanOrigin;
+  readonly pathInGraph?: string;
   readonly idBefore?: string;
   readonly isRecord: boolean;
   readonly ids: PlanIds;

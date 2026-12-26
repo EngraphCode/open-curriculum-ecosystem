@@ -85,7 +85,7 @@ async function readPlans(
 }
 
 function readPlan(
-  { repository, path, text, idBefore, isRecord = false }: PlanText,
+  { repository, path, pathInGraph, text, idBefore, isRecord = false }: PlanText,
   { headings, asFarAsItGoes = false }: FrontMatterOptions,
 ): Result<ReadPlan, readonly FrontMatterError[]> {
   const origin = { repository, path };
@@ -96,7 +96,7 @@ function readPlan(
   }
   const ids = readPlanIds(read.value.frontMatter);
   return ids.ok
-    ? ok({ leftOut: [], ...read.value, origin, ids: ids.value, idBefore, isRecord })
+    ? ok({ leftOut: [], ...read.value, origin, pathInGraph, ids: ids.value, idBefore, isRecord })
     : inFile(origin, ids);
 }
 

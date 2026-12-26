@@ -17,7 +17,7 @@ import type { ReadLists } from './print-lists.js';
 import type { Asked } from './read-flags.js';
 import type { Sources as TodaysSources } from './read-lists.js';
 import { readRecords } from './read-records.js';
-import { fromPlans, type PlanSet, type Root } from './read-roots.js';
+import { planIn, type PlanSet, type Root } from './read-roots.js';
 
 /** What today's plans and those of main are read from. */
 type Sources = TodaysSources & Reading;
@@ -51,8 +51,8 @@ async function withMain(
     return main;
   }
   const { folders, ids } = main.value;
-  const plans = found.plans.map(({ path, text }) => {
-    const plan = { repository, path: fromPlans(checkout, path), text };
+  const plans = found.plans.map((file) => {
+    const plan = planIn(repository, checkout, file);
     const idBefore = ids.get(plan.path);
     return idBefore === undefined ? plan : { ...plan, idBefore };
   });
@@ -70,7 +70,7 @@ export async function gather(
   if (!found.ok) {
     return found;
   }
-  const records = await readRecords(asked.records, fileSystem);
+  const records = await readRecords(asked.records, sources);
   if (!records.ok) {
     return records;
   }

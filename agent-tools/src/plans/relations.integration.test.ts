@@ -75,7 +75,7 @@ describe('a derived relation', () => {
     const { exitCode, output } = await run({ 'carries.rq': RELATION });
 
     expect(exitCode).toBe(1);
-    expect(output.join('\n')).toMatch(/alpha\/delivery-plan\.md.*it carries another/u);
+    expect(output.join('\n')).toMatch(/alpha\/plans\/delivery-plan\.md.*it carries another/u);
   });
 
   it('has the number of its facts printed, also where it made none', async () => {

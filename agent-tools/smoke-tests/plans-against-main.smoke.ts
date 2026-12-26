@@ -24,7 +24,7 @@ const HERE = fileURLToPath(new URL('.', import.meta.url));
 const PLANS = join(HERE, '..', 'dist', 'src', 'bin', 'plans.js');
 const WORK_PLAN = 'plans/work-plan.md';
 const FAULT = `Errors (1)
-- Lire (alpha/work-plan.md): retitled: on main it was Écrire at work-plan.md
+- Lire (alpha/plans/work-plan.md): retitled: on main it was Écrire at work-plan.md
 `;
 
 const RETITLED = `PREFIX plan: <https://example.org/oce/planning#>
