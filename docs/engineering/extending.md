@@ -241,6 +241,7 @@ CLIs.
 
 Regardless of what you are adding:
 
+- **Ask who will interact with it directly** — if learners would, read [ADR-234](../architecture/architectural-decisions/234-no-direct-learner-surface-before-a-safeguarding-programme.md) before you start
 - **Write tests first** — TDD at all levels (unit, integration, E2E where applicable)
 - **Types flow from the schema** — Do not create ad-hoc types; derive from generated contracts
 - **Fail fast** — Validate inputs, return `Result<T, E>`, never silently ignore errors
