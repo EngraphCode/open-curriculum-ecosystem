@@ -86,7 +86,7 @@ plan:WorkPlan a owl:Class ;
 plan:JobCard a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7186-880b-cba9e776808b" ;
   rdfs:label "Job card"@en ;
-  skos:definition "A closed list of steps for near-deterministic work: something to recognise, and nothing to choose, so that whoever runs it needs no judgement of their own. It is decision complete and action complete: whoever runs it needs only the card and what it names, chooses nothing and starts nobody. Nothing in it is ever changed but its `state`, and it is replaced by another card."@en ;
+  skos:definition "A closed list of steps for near-deterministic work: one thing to recognise, and nothing to choose, so that whoever runs it needs no judgement of their own. It is decision complete and action complete: whoever runs it needs only the card and what it names, chooses nothing and starts nobody. Nothing in it is ever changed but its `state`, and it is replaced by another card."@en ;
   rdfs:subClassOf plan:Plan ;
   plan:filePattern "^job-cards/[^/]+[.]md$" ;
   plan:maxLines 60 ;
@@ -557,7 +557,7 @@ plan:hasDecisionRecord a owl:ObjectProperty ;
   dcterms:identifier "01a2aea2-f82b-7fe8-a139-27b690f7e859" ;
   rdfs:label "decision records"@en ;
   skos:definition "A decision record that the plan relies on."@en ;
-  rdfs:domain plan:Plan ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:RecordLink ;
   rdfs:subPropertyOf plan:holds ;
   skos:example "- record: ..." .
@@ -817,7 +817,7 @@ plan:hasTheme a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b9a-7146-a5d4-f27476e71197" ;
   rdfs:label "themes"@en ;
   skos:definition "An area of concern that does not end, by its name on the list of themes of the plan's repository."@en ;
-  rdfs:domain plan:Plan ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range skos:Concept ;
   skos:example "- practice-and-estate" .
 
@@ -838,7 +838,7 @@ plan:workKind a owl:ObjectProperty ;
 plan:proofKind a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b9b-78a8-895b-d20b3f285d50" ;
   rdfs:label "kind of proof"@en ;
-  skos:definition "The means of the proof."@en ;
+  skos:definition "The means of the proof. On a job card it is one that a program gives: `test`, `lint` or `tool`."@en ;
   rdfs:domain plan:Proof ;
   rdfs:range plan:ProofKind .
 
@@ -1010,6 +1010,14 @@ plan:recognises a owl:DatatypeProperty ;
   rdfs:domain plan:Step ;
   rdfs:range xsd:string ;
   skos:example "A sentence that speaks of tests, in whatever words." .
+
+plan:atMost a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b2b3-e13f-7609-8b64-0c9c5382000d" ;
+  rdfs:label "at most"@en ;
+  skos:definition "The greatest number of things that the agent goes through in the step that recognises something, chosen by whoever writes the card. Where there are more, the run stops before one is judged."@en ;
+  rdfs:domain plan:Step ;
+  rdfs:range xsd:integer ;
+  skos:example "40" .
 
 plan:script a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9d-71ae-b25b-2c7b2527f115" ;

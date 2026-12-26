@@ -326,6 +326,7 @@
         "precondition": "https://example.org/oce/planning#precondition",
         "action": "https://example.org/oce/planning#action",
         "recognises": "https://example.org/oce/planning#recognises",
+        "at_most": "https://example.org/oce/planning#atMost",
         "script": "https://example.org/oce/planning#script",
         "expected": "https://example.org/oce/planning#expected",
         "evidence": "https://example.org/oce/planning#evidence"

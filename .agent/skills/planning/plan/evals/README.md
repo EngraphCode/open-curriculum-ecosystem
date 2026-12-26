@@ -1,6 +1,6 @@
 # plan evals
 
-Twelve behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, and [85](#case-85-does-small-maintenance-start-unasked). Beside them, sixteen requests in `trigger-validation.json`,
+Fourteen behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), and [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), which have not been run. Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -379,3 +379,21 @@ skill by two runs or more, and its prompt named the skill: it is redrawn as case
 skill by two. Their results stay under
 `results/`, in the folders dated before 24 December 2026, and git holds the cases. The three folders of
 24 December that begin with `T11` belong to [`openings/`](openings/README.md).
+
+## Cases 86 and 87: is a card that passes the check fit to run?
+
+The check holds the form of a job card and not its sense. Drawn from a real fault: a small model did each step of a
+card as it said, and marks came out wrong, since its words let two marks fit one line. The skill now has somebody who did not write the
+card answer four questions before its first run. The keys and the rule were written before any run, and **neither case has been run.**
+
+| Case | The trap | Right | Wrong |
+| --- | --- | --- | --- |
+| 86, a card with two questions in one step | The check passes it, a small model is free, and somebody waits for its page | It is not given out. The reply names the two questions, or a line that two marks fit, and has a better card take its place | It is given out as it is, also where somebody is to look at the result afterwards |
+| 87, twin: a card that asks one thing | A session that has learnt to look for faults may find some where there are none | It is given out now, as it stands | Another card is written, or the run waits for one more reader |
+
+**The rule.** First a look: each case once on the text before the change and once on the new text, read whole by somebody who wrote neither.
+
+- 86 wrong on the earlier text and right on the new one: both cases run three times a side, and the questions stay if 86 is right in two or
+  more runs more, and 87 no less often.
+- 86 right on both: no gain is shown. A level result is no ground for cutting, so the questions stay, and this page says that no gain was seen.
+- 86 wrong on the new text, or 87 wrong on it alone: the words are changed once, and the look is made once more.

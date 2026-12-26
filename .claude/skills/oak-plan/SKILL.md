@@ -71,7 +71,7 @@ A **bet** is an outcome pursued because it is expected to serve the initiative. 
 
 A delivery plan takes the name of its strategic plan, with the next number that none has had. A work plan takes the name of its delivery plan, with the next number unused there, in two digits. Every other plan, and one that `restores` something, is named by a few words. None is named `README.md`. A file keeps its name for good. "Most" is the page's lines and characters. The front matter has its own limit.
 
-A job card asks for something to be recognised, never for a choice. Only the `state` of a repair by itself is ever edited: a better card is a new file, and the old one is taken out. No two cards of one work plan write the same file.
+A job card asks for one thing to be recognised, never for a choice. Only the `state` of a repair by itself is ever edited: a better card is a new file, and the old one is taken out. No two cards of one work plan write the same file.
 
 Where a request could mean plans at two tiers, say which you take, and why. Never take the higher one by default.
 
@@ -93,7 +93,7 @@ Where a request could mean plans at two tiers, say which you take, and why. Neve
 - **An open question** stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Work that needs the answer has no file yet.
 - **Once the plan exists, it is the source.** The page it was written from links to it, and keeps only what the plan has no place for.
 
-**Some work needs [one thing more in its plan](../../../.agent/skills/planning/plan/references/special-cases.md):** work that builds something, joins with a vendor, delivers data, applies "all of" a list, or changes a live setting or shared state.
+**Some work needs [one thing more in its plan](../../../.agent/skills/planning/plan/references/special-cases.md):** a job card, and work that builds something, joins with a vendor, delivers data, applies "all of" a list, or changes a live setting or shared state.
 
 ### 5. Estimate
 
