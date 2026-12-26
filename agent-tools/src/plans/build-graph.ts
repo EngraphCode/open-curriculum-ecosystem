@@ -12,7 +12,6 @@ import {
   type FrontMatterError,
   type PlanOrigin,
 } from '@oaknational/graph-ingest/front-matter';
-import { parseTurtle } from '@oaknational/graph-ingest/turtle';
 import {
   derive,
   type GraphError,
@@ -27,6 +26,7 @@ import { markFacts, marksOf, markTermsOf, type MarkTerms } from './marks.js';
 import { placeFacts } from './place-facts.js';
 import { QUERY_ENDING, type OntologyFiles } from './read-ontology.js';
 import type { PlanSet } from './read-roots.js';
+import { readThemes, readTurtle, type OntologyError } from './read-turtle.js';
 import { readRelations } from './relations.js';
 import { markFact, ruleFacts, rulesInShapes } from './rule-facts.js';
 import { classesOfParts, heldFacts, partFacts, runFacts } from './run-facts.js';
@@ -58,13 +58,6 @@ export interface PlanningOntology {
   readonly ruleQueries: readonly RuleQuery[];
 }
 
-/** A file of the ontology that is not Turtle. */
-export interface OntologyError {
-  readonly name: 'bad-turtle';
-  /** Opens with the file's path. */
-  readonly message: string;
-}
-
 /** A relation that could not be derived. The fault is in the ontology, or in the engine, and in no plan. */
 export interface RelationError extends Omit<GraphError, 'name'> {
   readonly name: 'bad-relation';
@@ -86,24 +79,6 @@ export interface PlanningGraph {
    * terms is not in the graph, and no rule can ask for it.
    */
   readonly withoutTerm: readonly string[];
-}
-
-/** Read each file by itself, as Turtle, and put their statements together. The first that is not Turtle is the error. */
-export function readTurtle(files: readonly TextFile[]): Result<readonly Quad[], OntologyError> {
-  const quads: Quad[] = [];
-  for (const { path, text } of files) {
-    const parsed = parseTurtle(text);
-    if (!parsed.ok) {
-      const { error } = parsed;
-      const why =
-        error.kind === 'turtle-syntax'
-          ? error.message
-          : `a ${error.termType} cannot be the ${error.position} of a statement`;
-      return err({ name: 'bad-turtle', message: `${path}: ${why}` });
-    }
-    quads.push(...parsed.value.dataset);
-  }
-  return ok(quads);
 }
 
 /** The label of each property that is a section of the page. */
@@ -136,6 +111,10 @@ export function readOntology(
   if (!terms.ok) {
     return terms;
   }
+  const themes = readThemes(files.themes);
+  if (!themes.ok) {
+    return themes;
+  }
   const shapes = readTurtle(files.shapes);
   if (!shapes.ok) {
     return shapes;
@@ -147,7 +126,12 @@ export function readOntology(
   const ruleQueries = files.ruleQueries.map((file) => toRuleQuery(file, RULE_BASE));
   return ok({
     context: files.context.text,
-    terms: [...terms.value, ...ruleFacts(shapes.value, ruleQueries), markFact(files.versioned)],
+    terms: [
+      ...terms.value,
+      ...themes.value,
+      ...ruleFacts(shapes.value, ruleQueries),
+      markFact(files.versioned),
+    ],
     classes: classesOfParts(terms.value),
     markTerms: markTermsOf(terms.value),
     headings: headingsOf(terms.value),

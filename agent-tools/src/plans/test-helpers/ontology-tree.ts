@@ -20,7 +20,7 @@ const filesIn = (
 ): Tree =>
   Object.fromEntries(files.map(({ path, text }) => [`${ONTOLOGY}/${folder}${path}`, text]));
 
-const THEME = `<https://example.org/t> a <http://www.w3.org/2004/02/skos/core#Concept> ;
+const THEME = `<https://example.org/oce/theme/soil> a <http://www.w3.org/2004/02/skos/core#Concept> ;
   <http://www.w3.org/2000/01/rdf-schema#label> "soil" ;
   <http://www.w3.org/2004/02/skos/core#definition> "What seeds grow in" .`;
 

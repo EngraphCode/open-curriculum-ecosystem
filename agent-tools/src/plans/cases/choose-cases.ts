@@ -9,9 +9,10 @@ import { posix } from 'node:path';
 import { PLAN_FILE_ERROR_NAMES } from '@oaknational/graph-ingest/front-matter';
 import { ok, type Result } from '@oaknational/result';
 
-import { readTurtle, ruleName, ruleNames, type PlanningOntology } from '../build-graph.js';
+import { ruleName, ruleNames, type PlanningOntology } from '../build-graph.js';
 import type { CouldNotRunError } from '../command-result.js';
 import type { OntologyFiles } from '../read-ontology.js';
+import { readTurtle } from '../read-turtle.js';
 import { rulesInShapes } from '../rule-facts.js';
 import { RULE_BASE } from '../vocabulary.js';
 import type { RuleCases } from './case-form.js';

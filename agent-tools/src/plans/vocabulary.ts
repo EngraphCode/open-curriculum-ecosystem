@@ -35,6 +35,8 @@ export const RDFS_LABEL = `${RDFS}label`;
 export const RDFS_RANGE = `${RDFS}range`;
 export const RDFS_SUB_CLASS_OF = `${RDFS}subClassOf`;
 export const RDFS_SUB_PROPERTY_OF = `${RDFS}subPropertyOf`;
+/** What every term of SKOS starts with. */
+export const SKOS = 'http://www.w3.org/2004/02/skos/core#';
 /** What every term of SHACL starts with. */
 export const SHACL = 'http://www.w3.org/ns/shacl#';
 

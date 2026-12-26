@@ -36,10 +36,12 @@ interface RuleFiles {
 export interface OntologyFiles extends Omit<RuleFiles, 'families' | 'relations'> {
   readonly context: TextFile;
   /**
-   * The file of terms, that of the version, each family of rules, and the themes. Each is read by
-   * itself, as Turtle.
+   * The file of terms, that of the version, and each family of rules. Each is read by itself, as
+   * Turtle.
    */
   readonly terms: readonly TextFile[];
+  /** Each list of themes, as Turtle. It holds a scheme and its concepts, and nothing else. */
+  readonly themes: readonly TextFile[];
   /**
    * Every file whose text the version of the ontology is of, the queries of {@link RELATIONS} among
    * them. The themes are each repository's own.
@@ -184,7 +186,8 @@ export async function readOntologyFiles(
   const { shapes, ruleQueries, families, relations } = rules.value;
   return ok({
     context: context.value,
-    terms: [...own.value, ...families, ...themes.value],
+    terms: [...own.value, ...families],
+    themes: themes.value,
     versioned: [context.value, ...own.value, ...families, ...shapes, ...ruleQueries, ...relations],
     shapes,
     ruleQueries,

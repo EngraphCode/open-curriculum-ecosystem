@@ -174,6 +174,7 @@ const ruleQueries = [{ path: 'agreed-later.rq', text: AGREED_LATER }];
 export const ontologyFiles: OntologyFiles = {
   context,
   terms,
+  themes: [],
   shapes,
   ruleQueries,
   versioned: [context, ...terms, ...shapes, ...ruleQueries],

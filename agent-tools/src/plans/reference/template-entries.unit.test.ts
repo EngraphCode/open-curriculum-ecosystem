@@ -26,6 +26,7 @@ function ontologyOf(terms: string, shapes: string, words: object): PlanningOntol
     readOntology({
       context: { path: 'context.jsonld', text: JSON.stringify({ '@context': words }) },
       terms: [{ path: 'terms.ttl', text: `${PREFIXES}${terms}` }],
+      themes: [],
       shapes: [{ path: 'shapes.ttl', text: `${PREFIXES}${shapes}` }],
       ruleQueries: [],
       versioned: [],

@@ -39,8 +39,8 @@ describe('the folders of rules', () => {
           { path: 'planning.ttl' },
           { path: 'version.ttl' },
           { path: 'rules/order.ttl', text: 'order' },
-          { path: `${ONTOLOGY_FOLDER}/themes.ttl` },
         ],
+        themes: [{ path: `${ONTOLOGY_FOLDER}/themes.ttl` }],
       },
     });
   });

@@ -8,10 +8,11 @@ import type { Quad } from '@oaknational/graph-core/term';
 import type { RuleQuery } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
-import { readTurtle, ruleNames, toRuleQuery, type PlanningOntology } from '../build-graph.js';
+import { ruleNames, toRuleQuery, type PlanningOntology } from '../build-graph.js';
 import type { CouldNotRunError } from '../command-result.js';
 import type { TextFile } from '../file-system.js';
 import type { OntologyFiles } from '../read-ontology.js';
+import { readTurtle } from '../read-turtle.js';
 import { RULE_BASE } from '../vocabulary.js';
 import type { NotMade, Part, RuleText } from './part.js';
 import { partsOfQuery } from './query-parts.js';
