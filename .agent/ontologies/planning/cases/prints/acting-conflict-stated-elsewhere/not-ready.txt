@@ -1,7 +1,0 @@
-Not ready (3)
-- Labels that carry the light (alpha/work-plans/work-plan-4.md)
-  - waits for The search itself (alpha/work-plans/work-plan-2.md): the three steps as the search uses them
-- Find the cold evenings (beta/work-plans/work-plan-10.md)
-  - conflicts with The search itself (alpha/work-plans/work-plan-2.md), which is taken: the list of towns, which both change
-- Send one message (beta/work-plans/work-plan-11.md)
-  - waits for Find the cold evenings (beta/work-plans/work-plan-10.md): the evenings that are cold

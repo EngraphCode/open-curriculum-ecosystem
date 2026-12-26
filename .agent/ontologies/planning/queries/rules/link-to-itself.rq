@@ -1,0 +1,10 @@
+# Compares each plan with the plans that it shares an interface with or conflicts with.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject (plan:sharesInterfaceWith|plan:conflictsWith)/plan:toPlan ?subject .
+  BIND(sh:Violation AS ?severity)
+  BIND("A plan neither shares an interface with itself nor conflicts with itself. Give the `id` of the other plan." AS ?message)
+}

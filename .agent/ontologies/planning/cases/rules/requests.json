@@ -1,0 +1,59 @@
+{
+  "cases": [
+    {
+      "rule": "request-replaced-later",
+      "refused": [
+        {
+          "at": [
+            "example/find-by-name.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-name.md",
+              "from": "standing: open\n",
+              "to": "standing: open\nreplaced_by: {request}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-name.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-name.md",
+              "from": "standing: open\n",
+              "to": "standing: open\nreplaced_by: {request-old}\n"
+            },
+            {
+              "in": "example/find-by-number.md",
+              "from": "replaced_by: {request}\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-number.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-number.md",
+              "from": "at: 2026-01-02T09:00:00Z",
+              "to": "at: 2026-01-05T10:30:00Z"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/find-by-number.md",
+            "from": "at: 2026-01-02T09:00:00Z",
+            "to": "at: 2026-01-05T10:29:59Z"
+          }
+        ]
+      ]
+    }
+  ]
+}

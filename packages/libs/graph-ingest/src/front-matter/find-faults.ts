@@ -18,14 +18,13 @@ export type Judge = (plan: ExpandedPlan) => Pick<PlanFault, 'name' | 'message'> 
 
 /** Try each value alone and give the faults, each message once. */
 export async function findFaults(
-  id: string,
   frontMatter: FrontMatterMap,
   context: PlanContext,
   judge: Judge,
 ): Promise<readonly PlanFault[]> {
   const faults = new Map<string, PlanFault>();
   for (const leaf of leavesOf(frontMatter)) {
-    const fault = await faultOf(leaf, id, context, judge);
+    const fault = await faultOf(leaf, context, judge);
     if (fault !== undefined) {
       faults.set(fault.message, fault);
     }
@@ -33,15 +32,15 @@ export async function findFaults(
   return [...faults.values()];
 }
 
-async function faultOf(
+/** Try one value alone, and say what is wrong with it. */
+export async function faultOf(
   leaf: FrontMatterLeaf,
-  id: string,
   context: PlanContext,
   judge: Judge,
 ): Promise<PlanFault | undefined> {
   const { key, line, single } = leaf;
   const said = single.kind === 'scalar' ? `${key} ${JSON.stringify(single.value)}` : key;
-  const alone = await expandPlan(id, leaf.alone, context);
+  const alone = await expandPlan(leaf.alone, context);
   if (alone.ok) {
     const fault = judge(alone.value);
     return fault && { ...fault, key, message: `Line ${line}: ${said} ${fault.message}.` };
@@ -63,8 +62,8 @@ const LOSSES: readonly (readonly [Loss, string])[] = [
     'list',
     'is an empty list: write at least one entry, or leave the field out where the form does not ask for it',
   ],
-  ['date', 'is not a real date, written as 2026-12-20 is'],
-  ['time', 'is not a real date and time, written as 2026-12-20T13:21:47Z is'],
+  ['date', 'is not a real date, written as 2001-02-03 is'],
+  ['time', 'is not a real date and time, written as 2001-02-03T04:05:06Z is'],
   ['fraction', 'has more than nine digits after the point: write nine at most'],
   ['zone', 'has no zone: write the zone, such as Z'],
   ['word', NO_ADDRESS],

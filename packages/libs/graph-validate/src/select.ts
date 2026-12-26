@@ -3,9 +3,9 @@
  */
 
 import { err, ok, type Result } from '@oaknational/result';
-import { Store } from 'oxigraph';
 
 import { engineFailure } from './engine-failure.js';
+import { withStore } from './engine-store.js';
 import { OpenGraph } from './open-graph.js';
 import { readQuery, type QueryPart } from './query-text.js';
 import { otherForm, refuseQuery } from './refused-queries.js';
@@ -59,14 +59,16 @@ export function prepareSelect(query: string, values: QueryValues): Result<string
  * a graph with nothing in it.
  */
 export function columnsOf(query: string): Result<readonly string[], GraphError> {
-  try {
-    const table = new Store().query(query, { results_format: 'tsv' });
-    return typeof table === 'string'
-      ? ok(table.split('\n', 1).join('').split('\t'))
-      : err(otherForm('another word'));
-  } catch (error) {
-    return err(engineFailure(error, 'The query could not be read'));
-  }
+  return withStore((store) => {
+    try {
+      const table = store.query(query, { results_format: 'tsv' });
+      return typeof table === 'string'
+        ? ok(table.split('\n', 1).join('').split('\t'))
+        : err(otherForm('another word'));
+    } catch (error) {
+      return err(engineFailure(error, 'The query could not be read'));
+    }
+  });
 }
 
 /** Run a query that has been prepared. */
@@ -98,7 +100,7 @@ export function runSelect(graph: OpenGraph, query: string): Result<readonly Row[
  *
  * A value is written in the query as an address, `<urn:value:now>`, wherever a
  * term may stand, and is given by its name, `now`. A query is refused before it
- * runs when it asks another server, chooses among graphs, or would answer
+ * runs when it asks another server, does not say which graph it asks, or would answer
  * another way the next time, as with `NOW()`.
  *
  * @example

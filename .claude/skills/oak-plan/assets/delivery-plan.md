@@ -3,194 +3,224 @@
 # Then take out these comments and those of the page.
 # Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
-# For a plan that is only named, keep `id`, `type`, `title`, `themes`, `state`, `serves` or `restores`, and, where it serves, `place` and `advances`, and of the page only the title, the summary and Intent.
-# A random UUID in lower case, written once, such as `uuidgen` gives.
-id:
+# Leave each `id: new` as it is: `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`. Only where another plan, or another line of this file, points to that id, write it now, in both places: `pnpm agent-tools:plans --ids 5` prints five new ones.
+# With `state: named`, leave out `checkpoints` and `stages`: only the next delivery plan is written in full.
+id: new
 type: DeliveryPlan
-# The name by which people know the plan. To a reader who knows nothing else of the plan, it says what the plan does or, on a vision, what the repository is for. It is also the heading at the top of the page, letter for letter.
-# A delivery plan has exactly one `title`, in words. Put one that is a number in quotes.
+# The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
+# A plan has exactly one `title`, in words.
 title:
-# The categories a plan carries, as a list of concepts from its repository's list of themes, for discovering and reasoning about intent. A theme is not something a plan serves. The list is `.agent/ontologies/planning/themes.ttl`, in the repository that the plans command is run in. The command knows no other list, so a plan of another repository leaves `themes` out.
-# Each of the `themes` is a name from the repository's list of themes. Write the name alone, or take out the entry that is none.
+# The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
+# A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
+version:
+# An area of concern that does not end, by its name on the list of themes of the plan's repository.
+# Such as `- practice-and-estate`.
 themes:
   -
-# Where the plan is in its life now.
-# A delivery plan has exactly one `state`: named, written, live, done or stopped. Mend this first: until then, this plan is judged as one written in full.
+# What is now intended of the plan.
+# The `state` is one of: `named`, `written`, `live`, `yielded`, `done`, `stopped`.
 # `named`: Placed in its strategic plan's order with its intent, and not yet written in full.
-# `written`: Written in full, and not yet open for its work plans to be taken.
-# `live`: Open for its work plans to be taken, whether or not one has been, and not ended.
-# `done`: Ended with every one of its criteria met.
-# `stopped`: Ended by a decision before every one of its criteria was met.
+# `written`: Written in full, and not started.
+# `live`: Open for its work.
+# `yielded`: Started, and out of its live place until the upkeep that took the place has ended.
+# `done`: Ended with every criterion met.
+# `stopped`: Ended before every criterion was met.
 state:
-# Why the work was stopped, and which of its criteria are not met.
-# A delivery plan with `state: stopped` has one `why`, in words: why the work was stopped and which criteria are not met. One in any other state has none. Add it, mend it or take it out.
+# Why the plan was dropped.
+# A plan with `state: stopped` or `state: retired` has exactly one `why`, and any other plan has none.
+# Such as `The service that it was for has closed.`.
 why:
-# What would change the decision to stop the work.
-# A delivery plan with `state: stopped` has one `reconsider_when`, in words: what would change the decision to stop. Name something that a reader could notice has happened, such as "the supplier offers it at no charge", and not "if needed". One in any other state has none. Add it, mend it or take it out.
+# What would change the decision to drop the plan, as something that a reader could see has happened.
+# A plan with `state: stopped` or `state: retired` has exactly one `reconsider_when`, and any other plan has none.
+# Such as `The service opens again.`.
 reconsider_when:
-# The plan's position in the order in which its parent's plans are taken up, counted from 1.
-# A delivery plan with `serves` has one `place`: a whole number, counted from 1, for its turn among the delivery plans of its strategic plan. One without `serves` has none. Add it, mend it, take it out, or write the `serves` that is missing.
-place:
-# The plan's parent, at the tier above, for the sake of which it exists. A delivery plan or a work plan has either this or `restores`, and not both. What a plan is served by is worked out from these links, and never written except to place a work plan in a stage, at the midpoint or in a pull request.
-# `serves` is the `id` of one strategic plan, and of nothing else: not a plan of another tier, a theme, a file name or a second parent.
-serves:
-# What upkeep puts right or keeps, in place of a parent: an accepted criterion of a strategic plan, or the thing in use. A plan has either this or `serves`, and not both.
-# `restores` is for `kind: bug fix`, `kind: critical advisory` or `kind: maintenance`, and is one thing: a criterion of a strategic plan with `accepted: true`, as the `id` of the plan and its own, such as <id>#c1, or the thing in use, as pkg:npm/name or its web address. Mend it, or write `serves` in its place.
-restores:
-# Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds, and so does that plan's `upkeep`. A job card states its own.
-# A delivery plan that is more than named has exactly one `kind`: new work, critical advisory, bug fix or maintenance.
-# `new work`: Work that changes what a thing is for, or what its users can do, agents and maintainers included.
-# `critical advisory`: Upkeep that answers a published advisory, rated critical, on something in use, by the smallest change that removes the exposure.
-# `bug fix`: Upkeep that restores behaviour that worked before and no longer does, whatever broke it. The behaviour worked before the plan began: putting right the plan's own work is not a bug fix.
-# `maintenance`: Upkeep that answers a change outside, other than a critical advisory, made after the thing was accepted and while the accepted behaviour still holds; or that removes what nothing uses.
+# Each criterion of this plan that is not met, in a plan that is stopped. Any other plan has none.
+# Such as `- criterion: ...`.
+unmet:
+  - id: new
+    # The `id` of the criterion that the link leads to.
+    # A link has one `criterion`: the `id` of the criterion that it leads to.
+    criterion:
+# Whether the work is new or is upkeep.
+# The `kind` is one of: `new work`, `critical advisory`, `bug fix`, `maintenance`.
+# `new work`: Work that changes what a thing is for, or what its users can do.
+# `critical advisory`: Upkeep that answers a published advisory, rated critical, by the smallest change that removes the exposure.
+# `bug fix`: Upkeep that restores behaviour that worked before. Putting right the plan's own work is no bug fix.
+# `maintenance`: Upkeep that answers a change outside, other than a critical advisory, or that removes what nothing uses.
 kind:
-# The fact that calls for this work, when it is a critical advisory or maintenance. It stands in the same plan as the `kind` that it explains. A work plan that leaves `kind` to its delivery plan leaves this out too, and that plan's reason holds for it.
-# A delivery plan of `kind: critical advisory` or `kind: maintenance` has one `upkeep`, the reason for the work. One of new work or a bug fix, or with no `kind`, has none. Add it, take it out, or mend the `kind`.
-upkeep:
-  # Where the advisory is published.
-  # The `upkeep` of a critical advisory has one `source`, in words or as an address: where the advisory is published. That of maintenance has none. Add it, mend it or take it out.
-  source:
-  # The severity that the advisory's publisher gave it.
-  # The `upkeep` of a critical advisory has one `rating`, in words: the severity that its publisher gave it. That of maintenance has none. Add it, mend it or take it out.
-  rating:
-  # What changed, beyond the control of those who maintain the thing, after it was accepted.
-  # The `upkeep` of maintenance has either `changed_outside`, one text that says what changed, or `unused`, and not both. That of a critical advisory has neither. Add it, mend it or take it out.
-  changed_outside:
-  # What the work removes because nothing uses it.
-  # `unused`, in the `upkeep` of maintenance, is one text: what the work removes because nothing uses it. The `upkeep` of a critical advisory has none. Mend it or take it out.
-  unused:
-# A criterion by which the plan is judged complete.
-# A delivery plan that is more than named has `criteria`: at least one, each with its `id`, its `text` and its `proofs`.
-criteria:
-  - id: "#c1"
-    # The words of the criterion.
-    # A criterion has exactly one `text`, in words: what is true once the work is complete.
-    text:
-    # A proof that the criterion needs before it counts as met.
-    # A criterion has no `proofs`. Give it at least one, with its `kind` and what it `shows`.
-    proofs:
-      # How the proof is decided.
-      # A proof has exactly one `kind`: test, measurement, reading or owner. Look for the proof with none, with two, or with another word.
-      # `test`: A program gives the verdict itself, whatever it compares.
-      # `measurement`: A program or a person takes a figure or a list, and somebody then sets it against what the criterion asks.
-      # `reading`: A named reader, who is not the owner, judges against criteria written beforehand.
-      # `owner`: Only the owner can decide it.
-      - kind:
-        # What will be seen if the criterion is met, said before the work begins.
-        # A proof has exactly one `shows`, in words: what will be seen if the criterion is met.
-        shows:
-        # The role whose judgement decides a proof that is a reading.
-        # A proof of `kind: reading` names one `reader`, the role that judges it, in words, and a proof of any other kind has none. Add it, mend it or take it out.
-        reader:
-# A criterion of its strategic plan that a delivery plan is meant to bring nearer to being met. It states an aim, and not what was achieved. The `id` of each criterion stands under `criteria` in the file of the strategic plan that this plan serves. A plan with `serves` has at least one, but one of maintenance need not have any. A plan without `serves` has none.
-# Such as `- <the id of the strategic plan>#c1`.
+# The plan one level up, for the sake of which this plan exists.
+# `serves` has one entry, whose `plan` is the `id` of one strategic plan.
+serves:
+  id: new
+  # The `id` of the plan that the link leads to.
+  # A link has one `plan`: the `id` of the plan that it leads to.
+  plan:
+# What upkeep puts right or keeps, in place of `serves`: a criterion of a strategic plan, or a thing in use.
+# `restores` has one entry at most: the `criterion` of a strategic plan, or a `thing` in use, by its `id`.
+restores:
+  id: new
+  # The `id` of the criterion that the link leads to.
+  # An entry of `restores` has either one `criterion` or one `thing`, by its `id`.
+  criterion:
+  # The `id` of the thing in use that the link leads to.
+  # An entry of `restores` has either one `criterion` or one `thing`, by its `id`.
+  thing:
+# The critical advisory, by its number or its address on a public list of advisories.
+# A plan with `restores` and `kind: critical advisory` has exactly one `advisory`, and any other plan has none.
+# Such as `https://github.com/advisories/GHSA-c2qf-rxjj-qqgw`.
+advisory:
+# The position in the order of its parent, counted from 1.
+# A delivery plan with `serves` has one `place`, a whole number from 1, and one with `restores` has none.
+place:
+# A criterion of its strategic plan that this delivery plan is meant to bring nearer.
+# A delivery plan of new work names in `advances` at least one criterion of its strategic plan, and one with `restores` has no `advances`.
 advances:
-  -
-# A review of this plan or of its work. A review that every work plan of a delivery plan has is stated by `work_plan_reviews` and nowhere else. A review of a single work plan is stated by that work plan, which states all of its reviews when it restores something.
-# A delivery plan that is more than named has `reviews`: at least one, each with its `perspective`, `reviewer` and `moment`.
-reviews:
-  # The question that the review asks, or the standpoint it takes.
-  # A review has exactly one `perspective`, in words: the question that it asks.
-  - perspective:
-    # The role that makes the review and, where it matters, how capable an agent holds it.
-    # A review has exactly one `reviewer`, in words: the role that makes it.
-    reviewer:
-    # The point in the work at which the review is made.
-    # A review has exactly one `moment`, in words: the point in the work at which it is made.
-    moment:
-    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
-    # The `pull_request` of a review is one pull request: its web address or, before it is open, the `id` of the delivery plan that holds it with its own after it, in quotes, such as "<id>#A". Only in that delivery plan itself is its own `id` enough, such as "#A". Leave it out of a review that is not of one alone.
-    pull_request:
-# The owner's agreement to this plan. Work starts only under an agreed strategic plan or delivery plan. For upkeep that `restores` a criterion, an agreed initiative is enough, and upkeep of a thing in use needs no agreement. New work that serves a repair is not upkeep.
-# A delivery plan has at most one `agreed`, with its `at` and its `where`. Keep one.
-agreed:
-  # The time at which the owner agreed, read from the record of the words.
-  # `agreed` has exactly one `at`: the time of the agreement with its zone, such as 2026-12-20T13:21:47Z. Without it, leave out `agreed`.
-  at:
-  # The place in which the owner's words of agreement are kept, so that they can be read.
-  # `agreed` has exactly one `where`, in words: the place where the words of the agreement are kept. Without it, leave out `agreed`.
-  where:
-# A review that every work plan of the delivery plan has, stated once here and not on each.
-# A delivery plan that is more than named has `work_plan_reviews`: at least one review that each of its work plans gets, with its `perspective`, `reviewer` and `moment`.
-work_plan_reviews:
-  # The question that the review asks, or the standpoint it takes.
-  # A review has exactly one `perspective`, in words: the question that it asks.
-  - perspective:
-    # The role that makes the review and, where it matters, how capable an agent holds it.
-    # A review has exactly one `reviewer`, in words: the role that makes it.
-    reviewer:
-    # The point in the work at which the review is made.
-    # A review has exactly one `moment`, in words: the point in the work at which it is made.
-    moment:
-    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
-    # The `pull_request` of a review is one pull request: its web address or, before it is open, the `id` of the delivery plan that holds it with its own after it, in quotes, such as "<id>#A". Only in that delivery plan itself is its own `id` enough, such as "#A". Leave it out of a review that is not of one alone.
-    pull_request:
-# The role that briefs each agent working under the delivery plan, except one that runs a job card, and makes every step back. Who gives out a job card is stated by the card.
-# A delivery plan that is more than named has exactly one `briefed_by`, in words: the role that briefs the agents who work under it.
-briefed_by:
-# A checkpoint the delivery plan keeps. A step back follows every work plan without being listed; listing the first work plan says that its step back also judges it as a sample of the rest.
-# A delivery plan that is more than named has `checkpoints`: at least one, and each of them first work plan, tripwire, midpoint or pull request.
-# `first work plan`: When the first work plan has ended, taken as a sample of the rest.
-# `tripwire`: When a limit that was set as a warning is passed, such as an estimate.
-# `midpoint`: When the point set as the middle of the delivery plan is reached.
-# `pull request`: When a pull request is ready, and before it opens.
+  - id: new
+    # The `id` of the criterion that the link leads to.
+    # A link has one `criterion`: the `id` of the criterion that it leads to.
+    criterion:
+# What is true once the plan is complete.
+# It has at least one of `criteria`, with its `id`, its `text` and its `proofs`.
+criteria:
+  - id: new
+    # The words of the criterion.
+    # A criterion has one `text`: what is true once the plan is complete.
+    text:
+    # What shows that the criterion is met. In a work plan and a job card each one that a program gives, a `test`, a `lint` or a `tool`, is in place before the rest of the work starts, in the file that it `runs`.
+    # A criterion has at least one of `proofs`, with its `id`, its `kind` and what it `shows`.
+    proofs:
+      - id: new
+        # The means of the proof.
+        # The `kind` of a proof is one of: `test`, `lint`, `tool`, `observation`, `human judgement`.
+        # `test`: A test of behaviour passes.
+        # `lint`: A linter, a type checker or a formatter passes.
+        # `tool`: Another program gives the answer.
+        # `observation`: An agent looks, and judges what it sees by the criterion.
+        # `human judgement`: Only the human engineer can decide it.
+        kind:
+        # What will be seen if the criterion is met, said before the work begins.
+        # A proof has one `shows`: what will be seen if the criterion is met.
+        shows:
+        # The file that makes the proof when it is run, as its repository and its path from there: the test, the configuration of the linter, or the program.
+        # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
+        # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
+        runs:
+# What ends the work before its criteria are met. A delivery plan has at least one. In any other plan give one where something could show that the work is not worth finishing, and otherwise take the field out.
+# It has at least one of `stopping_criteria`, with its `id` and its `text`.
+# Such as `- text: ...`.
+stopping_criteria:
+  - id: new
+    # The words of the criterion.
+    # A stopping criterion has one `text`: what ends the work early.
+    text:
+# A moment at which the work stops and it is asked whether it is still the right work.
+# A delivery plan states its `checkpoints`: one `after first work plan`, at least one `tripwire`, and one `before pull request` for each pull request. One with `state: named` has none yet, and one that is stopped before it is written in full has none.
 checkpoints:
-  -
-# The one or two parts into which the delivery plan's work falls, in order: a list with one list of work plans for each. A delivery plan that is more than named has them. Only a work plan that has a file is listed, and its `serves` is this plan. The boundary between two stages is the midpoint.
-# Such as `- [<the id of a work plan>, <the id of another>]`.
+  - id: new
+    # The moment of the checkpoint.
+    # The `when` of a checkpoint is one of: `after first work plan`, `tripwire`, `midpoint`, `before pull request`.
+    # `after first work plan`: When the first work plan has ended.
+    # `tripwire`: When a stopping criterion of the plan is met.
+    # `midpoint`: Between the two stages or, in a plan of one stage and more than one work plan, after the work plan that it names.
+    # `before pull request`: When a pull request is ready, and before it opens.
+    when:
+    # The work plan after which the work stops: the first one or, in a plan of one stage, the one whose end is the midpoint.
+    # A checkpoint has one `after` at most.
+    after:
+      id: new
+      # The `id` of the plan that the link leads to.
+      # A link has one `plan`: the `id` of the plan that it leads to.
+      plan:
+    # The stopping criterion of this plan that is the limit of a tripwire.
+    # A checkpoint has one `limit` at most.
+    limit:
+      id: new
+      # The `id` of the stopping criterion that the link leads to.
+      # A link has one `stopping_criterion`: the `id` of the one that it leads to.
+      stopping_criterion:
+    # The pull request before which the work stops.
+    # A checkpoint has one `before` at most.
+    before:
+      id: new
+      # The `id` of the pull request that the link leads to.
+      # A link has one `pull_request`: the `id` of the one that it leads to.
+      pull_request:
+# The one or two parts into which the work falls. With two, the midpoint is the boundary between them.
+# A delivery plan has one or two `stages`. One with `state: named` has none yet, and one that is stopped before it is written in full has none. Where more are needed, split the plan.
 stages:
-  -
-# In a delivery plan of one stage that lists more than one work plan, and in no other, the work plan whose end is the middle of the work. It is chosen among those listed in `stages`, which have a file. Work plans that have no file yet are not counted, so it may change when one is added.
-# Such as `<the id of a work plan in the stages>`.
-midpoint:
-# The pull requests by which the delivery plan's work is merged: a list, in the order of merging.
-# A delivery plan that is more than named has `pull_requests`: a list of at least one, in the order of merging. An empty list is refused.
-pull_requests:
-  - id: "#A"
-    # The repository concerned: the one a vision is for, which is the one that holds its file, the one a pull request is made to, or the one a changed place is in.
-    # Each of the `pull_requests` has exactly one `repository`, by its name alone, with no owner before it, such as open-curriculum-ecosystem.
-    # Such as `open-curriculum-ecosystem`.
-    repository:
-    # The risk of the changes that the pull request carries.
-    # Each of the `pull_requests` has exactly one `risk`: plain, ordinary or high.
-    # `plain`: A small change, fix or not, whose whole effect can be seen in the change itself, on which little else relies, and which guards nothing.
-    # `ordinary`: A change that is neither plain nor high.
-    # `high`: A change on which much else relies when it is merged, so that a mistake would spread, or one that guards something, such as a check or a hook. What later work will build on it does not count.
-    risk:
-    # A work plan whose changes the pull request carries. Only a work plan that has a file is listed. Each pull request has at least one, so leave a pull request out until one of its work plans has a file. A pull request that only records an answer lists the work plan that waits for it.
-    # Each of the `pull_requests` has `work_plans`: the `id` of one work plan or more, and of nothing else.
-    work_plans:
-      -
-# The edges that this plan states, as a list of edges. An edge of a delivery plan holds for each work plan that serves it, other than one that the edge points to. An empty list says that this plan states none, which is not the same as saying nothing.
-# A delivery plan that is more than named has `edges`: a list of what it waits for or shares with another plan. Write `edges: []` where it states none.
-edges:
-  # Which of the relations the edge states.
-  # An edge has exactly one `kind`: ordering, interface or conflict. Look for the edge with none, with two, or with another word.
-  # `ordering`: This work needs a result of the other before it can start.
-  # `interface`: One of the two provides a contract that the other uses, so both hold to it, and neither waits for the other. If one waits, it is an ordering.
-  # `conflict`: Both change the same files or resources, so they cannot run at the same time.
-  - kind:
-    # The delivery plan or work plan to which the edge runs.
-    # An edge has either a `plan`, the `id` of one delivery plan or work plan, or a `pull_request`, and not both. Look for the edge with neither, with both, or with a `plan` of another tier.
+  - id: new
+    # The position in the order of its parent, counted from 1.
+    # Each has one `place`, a whole number from 1, without quotes.
+    place:
+    # The pull requests by which the work of the stage is merged.
+    # A stage has at least one of `pull_requests`.
+    pull_requests:
+      - id: new
+        # The position in the order of its parent, counted from 1.
+        # Each has one `place`, a whole number from 1, without quotes.
+        place:
+        # A work plan whose changes the pull request carries.
+        # A pull request carries at least one of `work_plans`.
+        work_plans:
+          - id: new
+            # The `id` of the plan that the link leads to.
+            # A link has one `plan`: the `id` of the plan that it leads to.
+            plan:
+# A plan of the same level that has to be done before this one can start.
+# The `plan` of each entry of `waits_for` is the `id` of another delivery plan.
+# Such as `- plan: ...`.
+waits_for:
+  - id: new
+    # The `id` of the plan that the link leads to.
+    # A link has one `plan`: the `id` of the plan that it leads to.
     plan:
-    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
-    # The `pull_request` of an edge is one pull request: its web address or, before it is open, the `id` of its delivery plan with its own after it, such as <id>#A.
-    pull_request:
-    # What passes between the two: the result waited for in an ordering, the contract shared across an interface, or the place both change in a conflict.
-    # An edge has exactly one `result`, in words: what is waited for, what the two share, or what both write.
-    result:
-# An open issue that is judged at the end of this delivery plan, before its `state` says that it has ended. An issue that has been judged leaves the list, and the message of the commit that takes it out says what became of it. One that is judged at another point stands on the page it is about, and not here. A plan with no open issue leaves the field out.
-# Such as `- { seen: The search lists a packet twice, evidence: notes/fourth-meeting.md, reader: Coordinator }`.
-issues:
-  # What was seen that may be wrong.
-  # An issue has exactly one `seen`, in words: what was seen that may be wrong.
-  - seen:
-    # Where what was seen can be seen again, such as a file, a page or the output of a run.
-    # An issue has exactly one `evidence`, in words or as an address: where it can be seen.
-    evidence:
-    # The role that judges the issue: whether it becomes work or is dropped.
-    # An issue has exactly one `reader`, in words: the role that judges it.
-    reader:
+# A plan of the same level with which this one keeps to one contract. Neither waits for the other.
+# The `plan` of each entry of `shares_interface_with` is the `id` of another delivery plan.
+# Such as `- plan: ...`.
+shares_interface_with:
+  - id: new
+    # The `id` of the plan that the link leads to.
+    # A link has one `plan`: the `id` of the plan that it leads to.
+    plan:
+# A plan of the same level that changes the same place, so that the two cannot run at once.
+# The `plan` of each entry of `conflicts_with` is the `id` of another delivery plan.
+# Such as `- plan: ...`.
+conflicts_with:
+  - id: new
+    # The `id` of the plan that the link leads to.
+    # A link has one `plan`: the `id` of the plan that it leads to.
+    plan:
+# The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan or a job card by itself.
+# A delivery plan has one `agreed` at most. Work goes on under a delivery plan that is agreed, or whose strategic plan is agreed.
+agreed:
+  id: new
+  # The time of the agreement, read from the record of the human engineer's words.
+  # `agreed` has one `at`, a time with its zone, such as 2001-02-03T04:05:06Z.
+  at:
+  # The version of what was agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
+  # `agreed` has one `version`: that of what was agreed to.
+  version:
+# Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one.
+# Such as `- request: ...`.
+requests:
+  - id: new
+    # The `id` of the request that the link leads to.
+    # An entry of `requests` has one `request`: the `id` of the request, a UUIDv7 in lower case, copied from the register of requests. A plan that answers two requests has two entries.
+    request:
+# A decision record that the plan relies on.
+# Such as `- record: ...`.
+decision_records:
+  - id: new
+    # The `id` of the decision record that the link leads to.
+    # A link has one `record`: the `id` of the decision record that it leads to.
+    record:
+# Another document that the plan relies on.
+# Such as `- path: open-curriculum-ecosystem/docs/guide.md`.
+documents:
+  - id: new
+    # A file or a folder, as its repository and its path from there, with no pattern in it.
+    # A link has one `path`: the repository, `/` and the path from there.
+    path:
 ---
 
 #
@@ -198,40 +228,18 @@ issues:
 <!--
 The title, the same as `title` above, letter for letter.
 Under it, one paragraph with no labels, about 80 words: the change, then why it matters, then how it will be done, about a sentence each. Write it for somebody who has nothing else open. No section below repeats it.
-On a plan that is only named, say of how it will be done only what is known so far.
 -->
 
 ## Intent
 
 <!--
-What the delivery plan takes on and what it leaves to others, beyond what the summary says. On a plan that is only named, also what is open and what it waits for.
-A delivery plan has a section `## Intent` with text in it, also when it is only named. Add the heading, or write the text under it.
+What the delivery is to bring about.
+The page has the heading `## Intent`, with what the delivery is to bring about under it.
 -->
 
 ## Who gains
 
 <!--
-Each user, among them the people and agents who work on the thing, and what that user can do once the work is complete.
-A delivery plan that is more than named has a section `## Who gains` with text in it: each user, and what they can then do. Add the heading, or write the text under it.
--->
-
-## Riskiest assumption
-
-<!--
-The belief that would do most to undo the delivery plan if it were wrong, and the work plan that tests it.
-A delivery plan that is more than named has a section `## Riskiest assumption` with text in it: the assumption, and the work plan that tests it. Add the heading, or write the text under it.
--->
-
-## When it stops
-
-<!--
-What would end the work before its criteria are met, or the reason that nothing would.
-A delivery plan that is more than named has a section `## When it stops` with text in it: what would end the work early. Add the heading, or write the text under it.
--->
-
-## Settled here
-
-<!--
-Decisions that this plan makes and that no other section or field of it holds, each with its reason. On a work plan, a decision stands here or in Inputs, and never in both. Also an open question that belongs under no other heading, a work plan that waits without a file, and what a strategic plan waits for.
-The section `## Settled here` is empty. Write what belongs under it, or take out the heading.
+Each user, and what they can then do. Users include the people and the agents who work here.
+The page has the heading `## Who gains`, with each user and what they can then do under it.
 -->

@@ -1,0 +1,43 @@
+# What each work plan that has not ended cannot run beside. One row for each other plan:
+#
+# - `waits`: a plan that must end before it has not ended, or was dropped and is waited for by name, by it or by
+#   its delivery plan. Of a delivery plan and its work plans, the delivery plan alone is named;
+# - `conflicts`: it, or its delivery plan, conflicts with another such work plan or with that one's delivery plan.
+#   One plan states a conflict, and it is read from both.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?plan ?title ?reason ?other ?otherTitle
+WHERE {
+  {
+    ?plan a plan:WorkPlan ;
+      plan:state ?now ;
+      ^plan:mustEndBefore ?other .
+    FILTER(
+      NOT EXISTS { ?other plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+      || (
+        EXISTS { ?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
+        && (
+          EXISTS { ?other a plan:DeliveryPlan }
+          || EXISTS { ?plan (plan:waitsFor|(plan:hasDecision/plan:measuredBy))/plan:toPlan ?other }
+        )
+      )
+    )
+    FILTER NOT EXISTS { ?other plan:serves/plan:toPlan/plan:mustEndBefore ?plan }
+    BIND("waits" AS ?reason)
+  } UNION {
+    ?plan a plan:WorkPlan ;
+      plan:state ?now ;
+      (plan:serves/plan:toPlan)?/((plan:conflictsWith/plan:toPlan)|(^plan:toPlan/^plan:conflictsWith)) ?against .
+    ?other a plan:WorkPlan ;
+      plan:state ?then ;
+      (plan:serves/plan:toPlan)? ?against .
+    FILTER NOT EXISTS { ?then rdf:type/rdfs:subClassOf* plan:EndedState }
+    BIND("conflicts" AS ?reason)
+  }
+  FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState }
+  ?plan plan:title ?title .
+  ?other plan:title ?otherTitle .
+}
+ORDER BY ?plan ?reason ?other

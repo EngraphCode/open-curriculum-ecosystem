@@ -1,0 +1,11 @@
+# Compares the criteria that a delivery plan advances with those of the strategic plan that it serves.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:advances/plan:toCriterion ?criterion .
+  FILTER NOT EXISTS { ?subject plan:serves/plan:toPlan/plan:hasCriterion ?criterion }
+  BIND(sh:Violation AS ?severity)
+  BIND("Each `criterion` in `advances` is one of the strategic plan that this delivery plan serves." AS ?message)
+}

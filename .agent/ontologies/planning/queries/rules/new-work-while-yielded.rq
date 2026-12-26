@@ -1,0 +1,34 @@
+# Looks for a delivery plan that has yielded, for each one of new work that is live in the same strategic plan, or that was not live on the main branch and has a place that the other could take.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:DeliveryPlan ;
+    plan:state plan:live ;
+    plan:workKind plan:newWork .
+  ?other a plan:DeliveryPlan ;
+    plan:state plan:yielded ;
+    plan:title ?title ;
+    plan:readFrom ?repository ;
+    plan:filePath ?file .
+  FILTER(
+    EXISTS {
+      ?subject plan:serves/plan:toPlan ?above .
+      ?other plan:serves/plan:toPlan ?above .
+    }
+    # A place that the waiting plan could not take, since its strategic plan has another live one, is free for new work.
+    || (NOT EXISTS {
+        ?other plan:serves/plan:toPlan ?above .
+        ?beside a plan:DeliveryPlan ;
+          plan:state plan:live ;
+          plan:serves/plan:toPlan ?above .
+      }
+      && NOT EXISTS {
+        GRAPH plan:onMain { ?subject plan:state ?before }
+        FILTER(?before IN (plan:live, plan:yielded))
+      })
+  )
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("This delivery plan is new work and has a live place that another waits for: \"", ?title, "\" (", ?repository, "/", ?file, ") has yielded its place to upkeep, and could take this one. Put this plan back to the `state` that it had, `named` or `written`. Make it `live` when that one is `live` again or has ended.") AS ?message)
+}

@@ -1,0 +1,12 @@
+# Compares the appetite of each strategic plan with the one that the main branch has for it.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  GRAPH plan:onMain { ?subject plan:appetite ?before }
+  ?subject plan:appetite ?now .
+  FILTER(?now > ?before)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("The `appetite` is ", STR(?now), " here, and ", STR(?before), " on the main branch. It is set once, before the work starts, so that work which does not pay ends in time. It may be lowered and is never raised, by a new agreement of the human engineer either. Put back ", STR(?before), ". When that many delivery plans have started, end this strategic plan. What is still worth doing goes into another strategic plan, with an agreement of its own.") AS ?message)
+}

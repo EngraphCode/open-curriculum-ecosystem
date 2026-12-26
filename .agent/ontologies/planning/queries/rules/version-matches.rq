@@ -1,0 +1,14 @@
+# Compares the last fifteen digits of the version with the text mark of the plan.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:hasVersion ?version .
+  ?marks plan:markOf ?subject ;
+    plan:textMark ?mark .
+  BIND(STRAFTER(STR(?version), "/planning/version/") AS ?uuid)
+  FILTER(CONCAT(SUBSTR(?uuid, 20, 4), SUBSTR(?uuid, 25)) != CONCAT("8", ?mark))
+  BIND(sh:Violation AS ?severity)
+  BIND("The text of this file has changed and its `version` has not. Run `pnpm agent-tools:plans --stamp` with the same roots." AS ?message)
+}

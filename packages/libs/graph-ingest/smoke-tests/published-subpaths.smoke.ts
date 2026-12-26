@@ -66,7 +66,7 @@ const fromJsonLd = await published['./jsonld-compatible']({
 });
 assert.ok(fromJsonLd.ok);
 
-const id = '11111111-1111-4111-8111-111111111111';
+const id = '01900000-0000-7000-8000-000000000001';
 const fromFrontMatter = await published['./front-matter'](
   [{ repository: 'one', path: 'plan.md', text: `---\nid: ${id}\ntitle: One\n---\n\nText.\n` }],
   {
@@ -75,12 +75,11 @@ const fromFrontMatter = await published['./front-matter'](
         '@vocab': 'https://example.test/terms#',
         id: '@id',
         page: '@nest',
-        held_in: { '@id': 'https://example.test/terms#heldIn', '@type': '@id' },
       },
     }),
     base: 'https://example.test/plans/',
     headings: [],
   },
 );
-assert.ok(fromFrontMatter.ok);
+assert.ok(fromFrontMatter.ok, JSON.stringify(fromFrontMatter));
 assert.ok(fromFrontMatter.value.quads.some(({ object }) => object.value === 'One'));

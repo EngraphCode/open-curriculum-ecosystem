@@ -1,0 +1,28 @@
+# Reads each address that a rule, an answer or a relation names, and compares it with what the ontology declares and with the list of the terms that it borrows.
+# A term of the ontology itself is declared, and never borrowed. A reason is a text that is more than spaces.
+# An address that begins with `urn:value:` stands for a value that the program gives, such as the time.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sd: <http://www.w3.org/ns/sparql-service-description#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:namesTerm ?term .
+  # A `MINUS` is worked out once for all the terms, and a `NOT EXISTS` again for each of them.
+  MINUS {
+    VALUES ?kind { owl:Ontology owl:Class owl:ObjectProperty owl:DatatypeProperty plan:Rule sd:Graph }
+    ?term a ?kind .
+  }
+  MINUS { ?term rdf:type/rdfs:subClassOf+ plan:ListedValue }
+  FILTER NOT EXISTS {
+    ?term a plan:BorrowedTerm ; rdfs:comment ?reason .
+    FILTER(!STRSTARTS(STR(?term), "https://example.org/oce/planning#"))
+    FILTER(isLiteral(?reason) && REGEX(STR(?reason), "\\S"))
+  }
+  FILTER(!STRSTARTS(STR(?term), "urn:value:"))
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("This rule or query names `", STR(?term), "`, which the ontology does not declare, so what asks for it finds nothing. Write the name as `planning.ttl` has it, or declare it there. A term of another vocabulary is in `borrowed-terms.ttl`, with its reason in words as its `rdfs:comment`. The ontology is at fault, and no plan.") AS ?message)
+}

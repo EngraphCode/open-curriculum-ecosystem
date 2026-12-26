@@ -7,13 +7,21 @@
 
 import type { Quad } from '@oaknational/graph-core/term';
 
+import type { PageForms } from './page-form.js';
+
 /** One file, as its caller read it. */
 export interface PlanText {
   /** The name given to the root that the file was read from. */
   readonly repository: string;
-  /** The file's path from that root. It is passed through and never read. */
+  /** The file's path, by which a fault names it. It is passed through and never read. */
   readonly path: string;
+  /** The path that the graph is told, where that is another. */
+  readonly pathInGraph?: string;
   readonly text: string;
+  /** The id that this file had before, there or where it was moved from, where that is known. */
+  readonly idBefore?: string;
+  /** True for a file that is no plan, whose page may have any headings. */
+  readonly isRecord?: boolean;
 }
 
 export interface FrontMatterOptions {
@@ -23,6 +31,20 @@ export interface FrontMatterOptions {
   readonly base: string;
   /** Every level-two heading that any plan may have. Each is a term of the context. */
   readonly headings: readonly string[];
+  /**
+   * True for files as they stood at another time, which may not have today's form. What that form
+   * cannot take is then left out and named, and the rest is read. A link to none of the files is no
+   * fault, since they may be a part of the set. A file with no front matter, with YAML that cannot
+   * be read, with no id or with the id of another is refused all the same.
+   */
+  readonly asFarAsItGoes?: boolean;
+  /** True where the files are only a part of the set, so that a link to none of them is no fault. */
+  readonly isPartOfSet?: boolean;
+  /**
+   * The fields, by the word that is typed, whose link may lead to something that none of the files
+   * gives. Such a link is no fault here, so whoever reads the graph has to say that it leads nowhere.
+   */
+  readonly mayLeadOutside?: ReadonlySet<string>;
 }
 
 /** Where a subject was written. */
@@ -31,15 +53,41 @@ export interface PlanOrigin {
   readonly path: string;
 }
 
+/** A single value of the front matter, under the field that it is typed in. */
+export interface TypedValue {
+  readonly key: string;
+  readonly value: string;
+  /** The line of the file on which the value starts, counted from 1. */
+  readonly line: number;
+}
+
+/** The values of one file. */
+export interface TypedFile extends PlanOrigin {
+  readonly values: readonly TypedValue[];
+}
+
 export interface FrontMatterGraph {
   readonly quads: readonly Quad[];
   /**
-   * The file of every subject, and of every part that is only pointed to, by
-   * its value. A nameless part is among them, by its label. The labels are
-   * unique in one graph, and differ from one run to the next.
+   * The file of every subject, by its address.
    */
   readonly origins: ReadonlyMap<string, PlanOrigin>;
+  /** What a reader sees of the page of every plan, by the plan's address. */
+  readonly pages: ReadonlyMap<string, PageForms>;
+  /** What each file gives in its front matter, and on which lines. */
+  readonly typed: readonly TypedFile[];
+  /** What is not in today's form in files that are read as far as they go. None in any others. */
+  readonly leftOut: readonly LeftOutField[];
 }
+
+/** A fault, with the file that it is in. */
+export type FileFault = PlanFault & PlanOrigin;
+
+/** A field or a section that is left out of what a file says, or a fault of a page that is read as it was typed. */
+export type LeftOutField = FileFault & {
+  /** The address that the context has for it. One that lacks its `id` is known by the field that it stands in. */
+  readonly property?: string;
+};
 
 /**
  * A fault in what the loader was given. `bad-context` and `bad-repository`
@@ -53,7 +101,7 @@ export type FrontMatterError =
       /** The name that can be no part of an address. */
       readonly repository: string;
     } & Caused)
-  | (PlanFault & PlanOrigin);
+  | FileFault;
 
 interface Caused {
   /**
@@ -82,21 +130,31 @@ interface Caused {
  * gives. Text that is no such id is not taken for a broken link.
  *
  * `unclosed-block` is a fenced block or a comment without its end.
+ *
+ * `long-row` is a row of a table with more cells than its header, which Markdown leaves out.
+ *
+ * `raw-html` is any HTML on a plan's page but a comment.
  */
-export type PlanFileErrorName =
-  | 'no-front-matter'
-  | 'bad-front-matter'
-  | 'second-front-matter'
-  | 'bad-id'
-  | 'duplicate-id'
-  | 'unknown-key'
-  | 'program-key'
-  | 'heading-as-field'
-  | 'bad-value'
-  | 'links-nowhere'
-  | 'unknown-heading'
-  | 'repeated-heading'
-  | 'unclosed-block';
+export type PlanFileErrorName = (typeof PLAN_FILE_ERROR_NAMES)[number];
+
+/** The names of them all, so that a caller can hold itself to a case of each. */
+export const PLAN_FILE_ERROR_NAMES = [
+  'no-front-matter',
+  'bad-front-matter',
+  'second-front-matter',
+  'bad-id',
+  'duplicate-id',
+  'unknown-key',
+  'program-key',
+  'heading-as-field',
+  'bad-value',
+  'links-nowhere',
+  'unknown-heading',
+  'repeated-heading',
+  'unclosed-block',
+  'long-row',
+  'raw-html',
+] as const;
 
 /** A fault in one file, before the file is named beside it. */
 export interface PlanFault extends Caused {
@@ -104,6 +162,8 @@ export interface PlanFault extends Caused {
   readonly message: string;
   /** The field, the heading or the id at fault, where there is one. */
   readonly key?: string;
+  /** The fields that `key` stands in, the outermost first, where it stands in any. */
+  readonly under?: readonly string[];
 }
 
 /** One value of the front matter, as its author typed it. */

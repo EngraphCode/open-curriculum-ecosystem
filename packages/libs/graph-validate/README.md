@@ -9,12 +9,27 @@ reads no file and prints nothing.
 - **`check({ data, shapes, ruleQueries, values })`** checks a graph against its
   rules. Each finding names its rule, its severity, its subject and its message. The engine's `conforms` is not passed
   on, because engines disagree on it where a severity is not one of SHACL's own.
-- **`openGraph(data)`** makes a graph ready to be queried, once for any number of
-  queries.
+- **`withGraph(data, use)`** makes a graph ready to be queried, hands it to `use` for any
+  number of queries, and gives its memory back when `use` ends. A query after that is an error.
 - **`select(graph, query, values)`** runs a SPARQL `SELECT` and returns its rows.
   The query names a value as an address, `<urn:value:now>`, wherever a term may
   stand. A value that is asked for and not given is refused, and so is one that
   is given and not asked for.
+- **`addressesOf(query)`** gives every address that the text of a query names, each whole, so that a
+  caller can ask whether each is declared.
+- **`readyRelations(queries, vocabulary)` and `derive(data, relations)`** give the statements
+  that SPARQL `CONSTRUCT` queries make of a graph, to be put beside it before its rules
+  are run.
+  - A relation makes statements between two variables, and nothing else. What each made comes back
+    under its name, also where that is nothing.
+  - One that names an address that the vocabulary does not have is refused, and so is one that
+    gives an answer with a node missing. Neither ever makes nothing in silence.
+  - One that asks a graph with a name, by `GRAPH`, is refused, since what it makes would stand
+    among the data as if it came from there.
+  - Every relation is asked of the graph as it was handed over, so their order changes
+    nothing. One that asks for what a relation makes, itself among them, is refused.
+    Under a variable in the place of a property it finds what was handed over, and
+    nothing that is derived.
 - **A number or a time may come back in another spelling.** The query engine
   holds the value and not how it was written, so `"01"^^xsd:integer` comes back
   as `"1"^^xsd:integer`.
@@ -32,8 +47,12 @@ reads no file and prints nothing.
   the shapes are first read by a closed table of terms, and a statement that
   speaks of SHACL and is not in its place there is refused.
 - **A query reads the graph it is given, and answers the same way each time.**
-  `SERVICE`, `GRAPH`, `FROM`, `NOW()`, `RAND()`, `UUID()`, `STRUUID()` and
+  `SERVICE`, `FROM`, `NOW()`, `RAND()`, `UUID()`, `STRUUID()` and
   `BNODE()` are refused. The time is a value: `<urn:value:now>`.
+- **What stands in a graph with a name is seen only by a query that asks for it.** No shape checks
+  it, and no query finds it but inside `GRAPH <the name> { ... }`. Inside, nothing else is found.
+  `GRAPH` with a variable is refused, since it would read every such graph. A name that no
+  statement has finds nothing, and gives no error.
 - **Write each address in a query whole and without escapes**, and put a space
   after each "less than" sign. Where a `<` could be read in two ways the query is
   refused. A word with a character escape in it, such as `\u0053`, is refused too.
@@ -59,8 +78,7 @@ reads no file and prints nothing.
     each.
 - **With no shapes and no rule queries, `check` gives no findings** and no error.
 
-A graph comes in as an array of `graph-core` quads, and all its graphs are read
-as one.
+A graph comes in as an array of `graph-core` quads.
 
 ### What a shape may hold
 

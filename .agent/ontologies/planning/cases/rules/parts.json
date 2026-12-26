@@ -1,0 +1,1708 @@
+{
+  "cases": [
+    {
+      "rule": "criterion-text",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    text: The page holds every tool.\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    text: The page holds every tool.\n",
+            "to": "    text: The page holds each tool.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "criterion-proofs",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "    proofs:\n      - id: {init-p}\n        kind: observation\n        shows: The loans book names more than half of the households.\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "        shows: The loans book names more than half of the households.\n",
+            "to": "        shows: The loans book names more than half of the households.\n      - id: {new1}\n        kind: observation\n        shows: Most of them say so.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "criterion-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    text: The page holds every tool.\n",
+              "to": "    text: The page holds every tool.\n    place: 1\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "        shows: The loans book names more than half of the households.\n",
+            "to": "        shows: The loans book names more than half of the households.\n      - id: {new1}\n        kind: observation\n        shows: Most of them say so.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "repository-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/vision.md",
+              "from": "  id: {repo}\n",
+              "to": "  id: {repo}\n  title: The street\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/vision.md",
+            "from": "  id: {repo}\n",
+            "to": "  id: {new1}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "decision-question",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    question: In which order do the tools stand?\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    question: In which order do the tools stand?\n",
+            "to": "    question: How do the tools stand?\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "decision-answer",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    answer: By name.\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    answer: By name.\n",
+            "to": "    answer: By name, from A to Z.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "decision-measured-by",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: By name.\n    measured_by:\n      - id: {new1}\n        plan: {list}\n      - id: {new2}\n        plan: {label}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "    answer: By name.\n",
+            "to": "    answer: By name.\n    measured_by:\n      - id: {new1}\n        plan: {list}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "decision-measured-by-work-plan",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: By name.\n    measured_by:\n      id: {new1}\n      plan: {book}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "    answer: By name.\n",
+            "to": "    answer: By name.\n    measured_by:\n      id: {new1}\n      plan: {list}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "decision-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    question: In which order do the tools stand?\n",
+              "to": "    question: In which order do the tools stand?\n    title: Which?\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    answer: By name.\n",
+            "to": "    answer: By name.\n  - id: {new1}\n    question: Who writes it?\n    answer: One neighbour.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "stopping-criterion-text",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    text: Nobody has used it after two open mornings.\n",
+            "to": "    text: Nobody has used it after three open mornings.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "stopping-criterion-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": "    text: Nobody has used it after two open mornings.\n    title: An empty book.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    text: Nobody has used it after two open mornings.\n",
+            "to": "    text: Nobody has used it after two open mornings.\n  - id: {new1}\n    text: The shelf is stolen.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "proof-kind",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "        kind: observation\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "        kind: observation\n",
+            "to": "        kind: human judgement\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "proof-shows",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "        shows: The loans book names more than half of the households.\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "        shows: The loans book names more than half of the households.\n",
+            "to": "        shows: Most of them say so.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "proof-runs",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: [example/tests/page.test.ts, example/scripts/pairs.ts]\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "        runs: example/tests/page.test.ts\n",
+            "to": "        runs: example/scripts/pairs.ts\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "proof-runs-no-page",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: example/docs/guide.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "place": "example/docs/GUIDE.MD"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: example/docs/GUIDE.MD\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "place": "example/docs/guide.md.test.ts"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "        runs: example/tests/page.test.ts\n",
+            "to": "        runs: example/docs/guide.md.test.ts\n"
+          }
+        ],
+        [
+          {
+            "place": "example/scripts/readmd"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "        runs: example/tests/page.test.ts\n",
+            "to": "        runs: example/scripts/readmd\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "proof-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "        shows: The loans book names more than half of the households.\n",
+              "to": "        shows: The loans book names more than half of the households.\n        text: Seen.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "        shows: The loans book names more than half of the households.\n",
+            "to": "        shows: Most of them say so.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "agreement-at",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "    at: 2026-01-06T09:00:00Z\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "    at: 2026-01-06T09:00:00Z\n",
+            "to": "    at: 2026-01-05T09:00:00Z\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "agreement-version",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
+              "to": "    at: 2026-01-06T09:00:00Z\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "    at: 2026-01-06T09:00:00Z\n",
+            "to": "    at: 2026-01-05T09:00:00Z\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "agreement-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "    at: 2026-01-06T09:00:00Z\n",
+              "to": "    at: 2026-01-06T09:00:00Z\n    title: Yes.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "    at: 2026-01-06T09:00:00Z\n",
+            "to": "    at: 2026-01-05T09:00:00Z\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "checkpoint-moment",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    when: after first work plan\n    after:\n      id: {k1a}\n      plan: {label}\n",
+              "to": "    when: after first work plan\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    when: tripwire\n    limit:\n      id: {k2l}\n      stopping_criterion: {shelf-s}\n",
+              "to": "    when: tripwire\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {k3}\n    when: midpoint\n",
+              "to": "  - id: {k3}\n    when: midpoint\n    limit:\n      id: {new1}\n      stopping_criterion: {shelf-s}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    when: tripwire\n    limit:\n      id: {k2l}\n      stopping_criterion: {shelf-s}\n",
+              "to": "    when: tripwire\n    limit:\n      id: {k2l}\n      stopping_criterion: {shelf-s}\n    after:\n      id: {new1}\n      plan: {list}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "      id: {k2l}",
+            "to": "      id: {new1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "checkpoint-when",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {k3}\n    when: midpoint\n",
+              "to": "  - id: {k3}\n    when: [midpoint, tripwire]\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {k3}",
+            "to": "  - id: {new1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "checkpoint-after",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    when: after first work plan\n    after:\n      id: {k1a}\n      plan: {label}\n",
+              "to": "    when: after first work plan\n    after:\n      - id: {k1a}\n        plan: {label}\n      - id: {new1}\n        plan: {list}\n"
+            }
+          ],
+          "also": [
+            "checkpoint-moment at example/delivery-plans/shelf.md",
+            "first-work-plan-first at example/delivery-plans/shelf.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    when: after first work plan\n    after:\n      id: {k1a}\n      plan: {label}\n",
+            "to": "    when: after first work plan\n    after:\n      - id: {k1a}\n        plan: {label}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "checkpoint-limit",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    when: tripwire\n    limit:\n      id: {k2l}\n      stopping_criterion: {shelf-s}\n",
+              "to": "    when: tripwire\n    limit:\n      - id: {k2l}\n        stopping_criterion: {shelf-s}\n      - id: {new1}\n        stopping_criterion: {shelf-s}\n"
+            }
+          ],
+          "also": [
+            "checkpoint-moment at example/delivery-plans/shelf.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    when: tripwire\n    limit:\n      id: {k2l}\n      stopping_criterion: {shelf-s}\n",
+            "to": "    when: tripwire\n    limit:\n      - id: {k2l}\n        stopping_criterion: {shelf-s}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "checkpoint-before",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    before:\n      id: {k5b}\n      pull_request: {pr2}\n",
+              "to": "    before:\n      - id: {k5b}\n        pull_request: {pr2}\n      - id: {new1}\n        pull_request: {pr1}\n"
+            }
+          ],
+          "also": [
+            "checkpoint-moment at example/delivery-plans/shelf.md",
+            "pull-request-checkpoint at example/delivery-plans/shelf.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    before:\n      id: {k5b}\n      pull_request: {pr2}\n",
+            "to": "    before:\n      - id: {k5b}\n        pull_request: {pr2}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "checkpoint-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {k3}\n    when: midpoint\n",
+              "to": "  - id: {k3}\n    when: midpoint\n    title: Halfway.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {k3}",
+            "to": "  - id: {new1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "stage-place",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {st2}\n    place: 2\n",
+              "to": "  - id: {st2}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {st2}",
+            "to": "  - id: {new1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "stage-pull-requests",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n",
+              "to": "  - id: {new1}\n    place: 3\nagreed:\n"
+            }
+          ],
+          "also": [
+            "delivery-plan-stages at example/delivery-plans/shelf.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {st2}",
+            "to": "  - id: {new1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "stage-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {st2}\n    place: 2\n",
+              "to": "  - id: {st2}\n    place: 2\n    title: The sign.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {st2}",
+            "to": "  - id: {new1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "pull-request-place",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      - id: {pr2}\n        place: 1\n",
+              "to": "      - id: {pr2}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {st1}",
+            "to": "  - id: {new1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "pull-request-work-plans",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n",
+              "to": "      - id: {new1}\n        place: 2\nagreed:\n"
+            }
+          ],
+          "also": [
+            "pull-request-checkpoint at example/delivery-plans/shelf.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "          - id: {pr2w}",
+            "to": "          - id: {new1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "pull-request-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      - id: {pr2}\n        place: 1\n",
+              "to": "      - id: {pr2}\n        place: 1\n        title: The sign.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "          - id: {pr2w}",
+            "to": "          - id: {new1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "step-place",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n",
+              "to": "  - id: {card-2}\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "  - id: {card-1}\n",
+            "to": "  - id: {new1}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "step-precondition",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n",
+              "to": "  - id: {card-2}\n    place: 2\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n",
+            "to": "  - id: {card-2}\n    place: 2\n    precondition: The pairs stand on lines.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "step-action",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n",
+              "to": "  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n",
+            "to": "  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark every pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "step-expected",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n",
+              "to": "  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    evidence: The marked pairs.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n",
+            "to": "  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Every pair has a mark or none.\n    evidence: The marked pairs.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "step-evidence",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n",
+              "to": "  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n",
+            "to": "  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The pairs with a mark.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "step-recognises",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    recognises: Two names for one tool.\n",
+              "to": "    recognises: [Two names for one tool., One name for two tools.]\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    recognises: Two names for one tool.\n",
+            "to": "    recognises: Two words for one tool.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "step-script",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    script: example/scripts/pairs.ts\n",
+              "to": "    script: [example/scripts/pairs.ts, example/tests/page.test.ts]\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    script: example/scripts/pairs.ts\n",
+            "to": "    script: example/tests/page.test.ts\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "step-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    recognises: Two names for one tool.\n",
+              "to": "    recognises: Two names for one tool.\n    title: Look.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    recognises: Two names for one tool.\n",
+            "to": "    recognises: Two words for one tool.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "plan-link-plan",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    plan: {label}\n",
+              "to": "    plan: {label}\n  - id: {new1}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-w}\n    plan: {label}",
+              "to": "{list-w}\n    plan: [{label}, {sign}]"
+            }
+          ],
+          "also": [
+            "wait-cycle at example/work-plans/list.md",
+            "wait-cycle at example/work-plans/sign.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - id: {list-w}\n",
+            "to": "  - id: {new1}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "plan-link-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    plan: {label}\n",
+              "to": "    plan: {label}\n    title: The labels.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - id: {list-w}\n",
+            "to": "  - id: {new1}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "criterion-link-criterion",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    criterion: {strat-c}\n",
+              "to": "    criterion: {strat-c}\n  - id: {new1}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    criterion: {strat-c}\n",
+            "to": "    criterion: {strat-c}\n  - id: {new1}\n    criterion: {strat-c2}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "criterion-link-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    criterion: {strat-c}\n",
+              "to": "    criterion: {strat-c}\n    title: Loans.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    criterion: {strat-c}\n",
+            "to": "    criterion: {strat-c}\n  - id: {new1}\n    criterion: {strat-c2}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "request-link-request",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: [{request}, {request-old}]\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: by-name\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: 99999999-9999-4999-8999-99999999999d\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          }
+        ],
+        [
+          {
+            "remove": "example/find-by-name.md"
+          },
+          {
+            "remove": "example/find-by-number.md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "request-link-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n    title: The names.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "stopping-criterion-link-stopping-criterion",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    when: tripwire\n    limit:\n      id: {k2l}\n      stopping_criterion: {shelf-s}\n",
+              "to": "    when: tripwire\n    limit:\n      id: {k2l}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "      id: {k2l}",
+            "to": "      id: {new1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "stopping-criterion-link-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      stopping_criterion: {shelf-s}\n",
+              "to": "      stopping_criterion: {shelf-s}\n      title: Nobody.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "      id: {k2l}",
+            "to": "      id: {new1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "pull-request-link-pull-request",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    before:\n      id: {k5b}\n      pull_request: {pr2}\n",
+              "to": "    before:\n      id: {k5b}\n"
+            }
+          ],
+          "also": [
+            "pull-request-checkpoint at example/delivery-plans/shelf.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "      id: {k5b}",
+            "to": "      id: {new1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "pull-request-link-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      pull_request: {pr2}\n",
+              "to": "      pull_request: {pr2}\n      title: The sign.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "      id: {k5b}",
+            "to": "      id: {new1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "record-link-record",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: {record}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "record-link-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: {record}\n    title: By name.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: {record}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "file-link-path",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: [example/docs/guide.md, example/docs/]\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "file-link-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n    title: The guide.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "restored-link-one",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\n    thing: {thing}"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ],
+          "also": [
+            "path-to-vision at example/work-plans/alone.md",
+            "not-agreed at example/work-plans/alone.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          }
+        ],
+        [
+          {
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "restored-link-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\n    title: The hours.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Compares the repository of an initiative with the repository of the vision that it serves.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:Initiative ;
+    plan:readFrom ?own ;
+    plan:serves/plan:toPlan ?vision .
+  ?vision a plan:Vision ;
+    plan:readFrom ?other .
+  FILTER(?other != ?own)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("This initiative serves ", STR(?vision), ", the vision of `", ?other, "`, and its own file is in `", ?own, "`. An initiative serves the vision of the repository that holds it. Put the `id` of that vision in `serves`, or write the initiative in `", ?other, "`.") AS ?message)
+}

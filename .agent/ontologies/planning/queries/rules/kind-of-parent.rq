@@ -1,0 +1,14 @@
+# Compares the kind of a work plan with the kind of the delivery plan that it serves.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:WorkPlan ;
+    plan:workKind ?kind ;
+    plan:serves/plan:toPlan ?parent .
+  ?parent plan:workKind ?above .
+  FILTER(?kind != ?above && !(?above = plan:newWork && ?kind = plan:maintenance))
+  BIND(sh:Violation AS ?severity)
+  BIND("The `kind` of a work plan is that of its delivery plan, or `maintenance` that new work there needs." AS ?message)
+}

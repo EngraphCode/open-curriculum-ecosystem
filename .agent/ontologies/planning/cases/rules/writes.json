@@ -1,0 +1,1048 @@
+{
+  "texts": {
+    "the page that the list writes": "  - example/shelf/list.md\n",
+    "the guide that a job writes": "  - example/docs/guide.md\n",
+    "how long the card takes": "estimate_minutes: 2\n"
+  },
+  "steps": {
+    "the sign does not wait for the list, and stands in the same stage": [
+      {
+        "in": "example/work-plans/sign.md",
+        "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+        "to": ""
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+        "to": "      - id: {pr2}\n        place: 2\n"
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "    when: midpoint\n",
+        "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
+      },
+      {
+        "agree": "example/delivery-plans/shelf.md"
+      }
+    ],
+    "a second live delivery plan, with a job of its own": [
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-1.md",
+        "title": "More of it 1"
+      },
+      {
+        "copy": "example/work-plans/label.md",
+        "to": "example/work-plans/more-1.md",
+        "title": "The job of more-1"
+      },
+      {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "state: named\nkind: new work\nplace: 2",
+        "to": "state: live\nkind: bug fix"
+      },
+      {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "kind: bug fix\nserves:\n  - id: b0000009-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b0000009-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
+        "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
+      },
+      {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "after two open mornings.\n",
+        "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "plan: {shelf}",
+        "to": "plan: b0000009-0000-7000-8000-00000000002a"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+        "to": "  - example/shelf/more-1.md\n  - example/docs/guide.md"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "state: done",
+        "to": "state: open"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "kind: new work",
+        "to": "kind: bug fix"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "rule": "one-relation-each",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nconflicts_with:\n  - id: {new1}\n    plan: {label}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nshares_interface_with:\n  - id: {new1}\n    plan: {sign}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "title: Put up the sign\n",
+              "to": "title: Put up the sign\nconflicts_with:\n  - id: {new1}\n    plan: {label}\nshares_interface_with:\n  - id: {new2}\n    plan: {label}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: By name.\n    measured_by:\n      id: {new8}\n      plan: {label}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "title: Put up the sign\n",
+              "to": "title: Put up the sign\nconflicts_with:\n  - id: {new1}\n    plan: {label}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "title: Put up the sign\n",
+            "to": "title: Put up the sign\nconflicts_with:\n  - id: {new1}\n    plan: {label}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "writes-together",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "do": "the sign does not wait for the list, and stands in the same stage"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "do": "the sign does not wait for the list, and stands in the same stage"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - example/docs/guide.md\n",
+              "to": "  - example/docs/\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "do": "the sign does not wait for the list, and stands in the same stage"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "  - example/docs/guide.md\n",
+              "to": "  - example/docs/\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md",
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "do": "a second live delivery plan, with a job of its own"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            },
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/beside.md",
+              "title": "Mend the names"
+            },
+            {
+              "in": "example/work-plans/beside.md",
+              "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+            },
+            {
+              "in": "example/work-plans/beside.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/beside.md",
+              "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md",
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: written\n"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: done\n",
+              "to": "state: open\n"
+            },
+            {
+              "do": "the sign does not wait for the list, and stands in the same stage"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "do": "the sign does not wait for the list, and stands in the same stage"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{{the guide that a job writes}}",
+              "to": "  - example/docs\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "do": "the sign does not wait for the list, and stands in the same stage"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the guide that a job writes}}",
+              "to": "  - example/docs\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "do": "the sign does not wait for the list, and stands in the same stage"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{{the guide that a job writes}}",
+              "to": "  - example/docs/GUIDE.md\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+            "to": "      - id: {pr2}\n        place: 2\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    when: midpoint\n",
+            "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": "shares_interface_with:\n  - id: {sign-w}\n    plan: {list}\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "  - example/docs/guide.md\n",
+            "to": "  - example/docs/sign.md\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "{sign-u}\n    path: example/docs/guide.md",
+            "to": "{sign-u}\n    path: example/docs/sign.md"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+            "to": "      - id: {pr2}\n        place: 2\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    when: midpoint\n",
+            "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
+          }
+        ],
+        [
+          {
+            "do": "the sign does not wait for the list, and stands in the same stage"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - example/docs/guide.md\n",
+            "to": "  - example/docs/guide.md\n  - example/shelf/sign.mdx\n  - example/pictures/\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "  - example/docs/guide.md\n",
+            "to": "  - example/docs/sign.md\n  - example/shelf/list.mdx\n  - example/signs/\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "{sign-u}\n    path: example/docs/guide.md",
+            "to": "{sign-u}\n    path: example/docs/sign.md"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: yielded\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "do": "a second live delivery plan, with a job of its own"
+          }
+        ],
+        [
+          {
+            "do": "a second live delivery plan, with a job of its own"
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "state: live\nkind: bug fix",
+            "to": "state: written\nkind: bug fix"
+          }
+        ],
+        [
+          {
+            "do": "a second live delivery plan, with a job of its own"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "title: The shelf and its list\n",
+            "to": "title: The shelf and its list\nconflicts_with:\n  - id: {new1}\n    plan: b0000009-0000-7000-8000-00000000002a\n"
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
+          }
+        ],
+        [
+          {
+            "do": "a second live delivery plan, with a job of its own"
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "title: More of it 1\n",
+            "to": "title: More of it 1\nconflicts_with:\n  - id: {new1}\n    plan: {shelf}\n"
+          }
+        ],
+        [
+          {
+            "do": "the sign does not wait for the list, and stands in the same stage"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nconflicts_with:\n  - id: {new1}\n    plan: {sign}\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/label.md",
+            "from": "state: done\n",
+            "to": "state: open\n"
+          }
+        ],
+        [
+          {
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/count.md",
+            "title": "Count the tools"
+          },
+          {
+            "in": "example/work-plans/count.md",
+            "from": "  - example/shelf/list.md\n",
+            "to": "  - example/shelf/count.md\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "waits_for:\n",
+            "to": "waits_for:\n  - id: {new1}\n    plan: b0000009-0000-7000-8000-000000000025\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "          - id: {pr1w2}\n",
+            "to": "          - id: {new2}\n            plan: b0000009-0000-7000-8000-000000000025\n          - id: {pr1w2}\n"
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/label.md",
+            "from": "state: done\n",
+            "to": "state: open\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
+            "to": ""
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n  - id: {new1}\n    plan: {label}\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "update-after-within",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-u}\n    path: example/docs/guide.md",
+              "to": "{list-u}\n    path: example/tests/page.test.ts"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - example/docs/guide.md\n",
+            "to": "  - example/docs/\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{list-u}\n    path: example/docs/guide.md",
+            "to": "{list-u}\n    path: example/docs/names.md"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{the guide that a job writes}}",
+            "to": "  - example/docs\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "card-writes-within",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/labels.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - example/shelf\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "{{how long the card takes}}",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/shelfmark.md\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "estimate_minutes: 2\n",
+            "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - example/shelf\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "{{how long the card takes}}",
+            "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "cards-write-apart",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+            },
+            {
+              "copy": "example/job-cards/which-names.md",
+              "to": "example/job-cards/other.md",
+              "title": "Find which tools are lost"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - example/shelf\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "{{how long the card takes}}",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+            },
+            {
+              "copy": "example/job-cards/which-names.md",
+              "to": "example/job-cards/other.md",
+              "title": "Find which tools are broken"
+            },
+            {
+              "in": "example/job-cards/other.md",
+              "from": "  - example/shelf/list.md\n",
+              "to": "  - example/shelf\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - example/shelf\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "{{how long the card takes}}",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf\n"
+            },
+            {
+              "copy": "example/job-cards/which-names.md",
+              "to": "example/job-cards/other.md",
+              "title": "Find which tools are lost"
+            },
+            {
+              "in": "example/job-cards/other.md",
+              "from": "  - example/shelf\n",
+              "to": "  - example/shelf/list.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "{{how long the card takes}}",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+            },
+            {
+              "copy": "example/job-cards/which-names.md",
+              "to": "example/job-cards/other.md",
+              "title": "Find which tools are lost"
+            },
+            {
+              "in": "example/job-cards/other.md",
+              "from": "  - example/shelf/list.md\n",
+              "to": "  - example/shelf/LIST.md\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "estimate_minutes: 2\n",
+            "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+          },
+          {
+            "copy": "example/job-cards/which-names.md",
+            "to": "example/job-cards/other.md",
+            "title": "Find which tools are lost"
+          },
+          {
+            "in": "example/job-cards/other.md",
+            "from": "  - example/shelf/list.md",
+            "to": "  - example/docs/guide.md"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - example/shelf\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "{{how long the card takes}}",
+            "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+          },
+          {
+            "copy": "example/job-cards/which-names.md",
+            "to": "example/job-cards/other.md",
+            "title": "Find which tools are lost"
+          },
+          {
+            "in": "example/job-cards/other.md",
+            "from": "  - example/shelf/list.md\n",
+            "to": "  - example/shelf/list.md.bak\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "reads-first-what-is-there",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-f}\n    path: example/docs/guide.md",
+              "to": "{list-f}\n    path: example/docs/old.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-f}\n    path: example/docs/guide.md",
+              "to": "{list-f}\n    path: example/shelf/list.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "place": "example/work-plans/list.md"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-f}\n    path: example/docs/guide.md",
+              "to": "{list-f}\n    path: example/work-plans/list.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-f}\n    path: example/docs/guide.md",
+              "to": "{list-f}\n    path: example/docs/old.md"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{sign-f}\n    path: example/docs/guide.md",
+              "to": "{sign-f}\n    path: example/docs/*"
+            }
+          ],
+          "also": [
+            "path-form at example/work-plans/sign.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-f}\n    path: example/docs/guide.md",
+              "to": "{list-f}\n    path: example/docs/old.md"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{sign-f}\n    path: example/docs/guide.md",
+              "to": "{sign-f}\n    path: another/docs/guide.md"
+            }
+          ],
+          "also": [
+            "repository-not-read at example/work-plans/sign.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "  - example/shelf/labels.md\n",
+              "to": "  - example/new\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-f}\n    path: example/docs/guide.md",
+              "to": "{list-f}\n    path: example/new/page.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "  - example/shelf/labels.md\n",
+              "to": "  - example/new\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-f}\n    path: example/docs/guide.md",
+              "to": "{list-f}\n    path: example/new/page.md"
+            },
+            {
+              "copy": "example/job-cards/which-names.md",
+              "to": "example/job-cards/other.md",
+              "title": "Find which labels are lost"
+            },
+            {
+              "in": "example/job-cards/other.md",
+              "from": "plan: {list}",
+              "to": "plan: {label}"
+            },
+            {
+              "in": "example/job-cards/other.md",
+              "from": "estimate_minutes: 2\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/new/page.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - example/new\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{sign-f}\n    path: example/docs/guide.md",
+              "to": "{sign-f}\n    path: example/newer/page.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+              "to": "      - id: {pr2}\n        place: 2\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    when: midpoint\n",
+              "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{sign-f}\n    path: example/docs/guide.md",
+              "to": "{sign-f}\n    path: example/shelf/list.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{sign-f}\n    path: example/docs/guide.md",
+              "to": "{sign-f}\n    path: example/shelf/list.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "place": "example/shelf/list.md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{list-f}\n    path: example/docs/guide.md",
+            "to": "{list-f}\n    path: example/shelf/list.md"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "{sign-f}\n    path: example/docs/guide.md",
+            "to": "{sign-f}\n    path: example/shelf/list.md"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - example/new\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "{sign-f}\n    path: example/docs/guide.md",
+            "to": "{sign-f}\n    path: example/new/page.md"
+          }
+        ],
+        [
+          {
+            "do": "a second live delivery plan, with a job of its own"
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "title: More of it 1\n",
+            "to": "title: More of it 1\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "state: live\nkind: bug fix",
+            "to": "state: written\nkind: bug fix"
+          },
+          {
+            "in": "example/work-plans/more-1.md",
+            "from": "b000000a-0000-7000-8000-000000000032\n    path: example/docs/guide.md",
+            "to": "b000000a-0000-7000-8000-000000000032\n    path: example/shelf/list.md"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{list-f}\n    path: example/docs/guide.md",
+            "to": "{list-f}\n    path: example/docs/old.md"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "{sign-f}\n    path: example/docs/guide.md",
+            "to": "{sign-f}\n    path: example/shelf/list.md"
+          }
+        ]
+      ]
+    }
+  ]
+}

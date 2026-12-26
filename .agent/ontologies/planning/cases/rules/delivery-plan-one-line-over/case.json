@@ -1,9 +1,0 @@
-{
-  "rows": [129],
-  "breaks": {
-    "over-size": {
-      "severity": "error",
-      "places": ["beta/delivery-plans/delivery-plan-6.md"]
-    }
-  }
-}

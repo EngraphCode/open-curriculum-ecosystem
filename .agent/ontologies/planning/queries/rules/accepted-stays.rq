@@ -1,0 +1,45 @@
+# Compares the criteria of each plan that ends here with what it promised with those that the main branch has for the same plan: the text of each, and what each of its proofs is and shows.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:state ?now .
+  ?now rdf:type/rdfs:subClassOf* plan:EndedState .
+  FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:DroppedState }
+  GRAPH plan:onMain { ?subject plan:state ?was }
+  # From then on, `stays-as-main-has-it` holds it.
+  FILTER NOT EXISTS { ?was rdf:type/rdfs:subClassOf* plan:EndedState }
+  {
+    GRAPH plan:onMain {
+      ?subject plan:hasCriterion ?criterion .
+      ?criterion plan:text ?text ; plan:hasProof ?proof .
+      ?proof plan:proofKind ?kind ; plan:shows ?shows .
+    }
+    FILTER NOT EXISTS {
+      ?subject plan:hasCriterion ?criterion .
+      ?criterion plan:text ?text ; plan:hasProof ?proof .
+      ?proof plan:proofKind ?kind ; plan:shows ?shows .
+    }
+    BIND("the main branch has this, and here it is gone or changed" AS ?found)
+  } UNION {
+    ?subject plan:hasCriterion ?criterion .
+    ?criterion plan:text ?text ; plan:hasProof ?proof .
+    ?proof plan:proofKind ?kind ; plan:shows ?shows .
+    FILTER NOT EXISTS {
+      GRAPH plan:onMain {
+        ?subject plan:hasCriterion ?criterion .
+        ?criterion plan:text ?text ; plan:hasProof ?proof .
+        ?proof plan:proofKind ?kind ; plan:shows ?shows .
+      }
+    }
+    BIND("this is here, and the main branch does not have it so" AS ?found)
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT(
+    "This plan ends here, and it ends with the criteria and the proofs that the main branch has for it. ",
+    "But ", ?found, ": the criterion \"", ?text, "\", with the proof \"", ?shows, "\". Put the criterion and its proofs back, word for word. ",
+    "If one of them has to change, merge that first, with the plan as it was, and end the plan in a later change.") AS ?message)
+}

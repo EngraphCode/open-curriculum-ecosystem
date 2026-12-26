@@ -1,0 +1,12 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What one request says of another.
+
+rule:request-replaced-later a plan:Rule ;
+  dcterms:identifier "01a2b0de-6d9b-785b-844a-5ddb6156bfec" ;
+  rdfs:comment "Compares the times of the wordings of a request that was replaced with those of the request that took its place." ;
+  sh:severity sh:Violation .

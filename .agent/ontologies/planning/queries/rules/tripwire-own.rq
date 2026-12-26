@@ -1,0 +1,11 @@
+# Compares the limit of each tripwire with the stopping criteria of the plan.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:hasCheckpoint/plan:limitedBy/plan:toStoppingCriterion ?limit .
+  FILTER NOT EXISTS { ?subject plan:hasStoppingCriterion ?limit }
+  BIND(sh:Violation AS ?severity)
+  BIND("The `limit` of a `tripwire` is one of the `stopping_criteria` of this same plan." AS ?message)
+}

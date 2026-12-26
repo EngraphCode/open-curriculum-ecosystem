@@ -1,8 +1,0 @@
-@prefix owl:  <http://www.w3.org/2002/07/owl#> .
-@prefix plan: <https://example.org/oce/planning#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-
-plan:Programme a owl:Class ; rdfs:subClassOf plan:Plan ; plan:folder "programmes" ; plan:maxLines 10 ; plan:maxCharacters 2000 .
-
-# The `type` in the plan's front matter does not reach a class with no label, so it is said here.
-<https://example.org/oce/planning/b8493f12-230b-4f6b-b850-c750efcf43ad> a plan:Programme .

@@ -1,0 +1,17 @@
+# Compares the places that a job card changes with those of the work plan that it serves.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:JobCard ;
+    plan:serves/plan:toPlan ?work ;
+    plan:writes ?where .
+  [] plan:placeName ?where ; plan:placeKey ?here .
+  FILTER NOT EXISTS {
+    ?work plan:writes/^plan:placeName/plan:placeKey ?there .
+    FILTER(STRSTARTS(?here, ?there))
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("The card changes `", ?where, "`, and its work plan does not. Name the place in the `writes` of the work plan, or take it out here.") AS ?message)
+}

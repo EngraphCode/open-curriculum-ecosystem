@@ -1,0 +1,353 @@
+{
+  "cases": [
+    {
+      "rule": "pull-request-carries-own",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "            plan: {sign}\n",
+              "to": "            plan: {sign}\n          - id: {new1}\n            plan: {book}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "            plan: {sign}\n",
+              "to": "            plan: {sign}\n          - id: {new1}\n            plan: b0000009-0000-7000-8000-000000000025\n"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "          - id: {pr1w2}\n            plan: {list}\n",
+            "to": "          - id: {new3}\n            plan: {list}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "carried-once",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "          - id: {pr1w2}\n            plan: {list}\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "            plan: {list}\n",
+              "to": "            plan: {list}\n          - id: {new1}\n            plan: {sign}\n"
+            }
+          ],
+          "also": [
+            "wait-cycle at example/work-plans/sign.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "          - id: {pr1w2}\n            plan: {list}\n",
+            "to": "          - id: {new3}\n            plan: {list}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "midpoint-placed",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {k3}\n    when: midpoint\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+              "to": "      - id: {pr2}\n        place: 2\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    when: midpoint\n",
+              "to": "    when: midpoint\n    after:\n      id: {new1}\n      plan: {list}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    when: midpoint\n",
+              "to": "    when: midpoint\n  - id: {new1}\n    when: midpoint\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+              "to": "      - id: {pr2}\n        place: 2\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    when: midpoint\n",
+              "to": "    when: midpoint\n    after:\n      id: {new1}\n      plan: {book}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+            "to": "      - id: {pr2}\n        place: 2\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    when: midpoint\n",
+            "to": "    when: midpoint\n    after:\n      id: {new1}\n      plan: {list}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "first-work-plan-first",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      id: {k1a}\n      plan: {label}",
+              "to": "      id: {k1a}\n      plan: {list}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      id: {k1a}\n      plan: {label}",
+              "to": "      id: {k1a}\n      plan: {sign}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: By name.\n    measured_by:\n      id: {new8}\n      plan: {list}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+              "to": "      - id: {pr2}\n        place: 2\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    when: midpoint\n",
+              "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      id: {k1a}\n      plan: {label}",
+              "to": "      id: {k1a}\n      plan: {sign}"
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "          - id: {pr1w}\n            plan: {label}\n          - id: {pr1w2}\n            plan: {list}",
+            "to": "          - id: {pr1w2}\n            plan: {list}\n          - id: {pr1w}\n            plan: {label}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "tripwire-own",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      stopping_criterion: {shelf-s}\n",
+              "to": "      stopping_criterion: {book-s}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    text: Nobody has used it after two open mornings.\n",
+            "to": "    text: Nobody has used it after two open mornings.\n  - id: {new1}\n    text: The shelf is stolen.\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "      stopping_criterion: {shelf-s}\n",
+            "to": "      stopping_criterion: {new1}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "pull-request-checkpoint",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {k5}\n    when: before pull request\n    before:\n      id: {k5b}\n      pull_request: {pr2}\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      pull_request: {pr2}\n",
+              "to": "      pull_request: {pr1}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      pull_request: {pr2}\n",
+              "to": "      pull_request: {pr2}\n  - id: {new1}\n    when: before pull request\n    before:\n      id: {new2}\n      pull_request: {pr2}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "      pull_request: {pr1}\n  - id: {k5}\n    when: before pull request\n    before:\n      id: {k5b}\n      pull_request: {pr2}",
+            "to": "      pull_request: {pr2}\n  - id: {k5}\n    when: before pull request\n    before:\n      id: {k5b}\n      pull_request: {pr1}"
+          }
+        ]
+      ]
+    }
+  ]
+}

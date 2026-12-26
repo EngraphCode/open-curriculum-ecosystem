@@ -16,11 +16,9 @@ import {
 } from './command-result.js';
 import { readOne } from './file-system.js';
 import { THEMES_PATH } from './read-ontology.js';
-import { RDF_TYPE, RDFS_LABEL } from './vocabulary.js';
+import { RDF_TYPE, RDFS_LABEL, SKOS } from './vocabulary.js';
 
 const PAGE = '.agent/plans/impact-areas.md';
-
-const SKOS = 'http://www.w3.org/2004/02/skos/core#';
 
 /** A row of the page's table: the area in backticks, and what it covers. */
 const AREA_ROW = /^\|\s*`([^`]+)`\s*\|(.*)\|\s*$/u;

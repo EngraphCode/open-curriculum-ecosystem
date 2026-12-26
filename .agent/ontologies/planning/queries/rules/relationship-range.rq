@@ -1,0 +1,28 @@
+# Compares the class of what each relationship leads to with the range that the ontology gives it, but for a theme, which theme-not-listed compares with its list, and for a request that was not read.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  # Each value is looked at once, and not once for each thing that has it.
+  {
+    SELECT DISTINCT ?relationship ?range ?value
+    WHERE {
+      ?relationship a owl:ObjectProperty ;
+        rdfs:range ?range .
+      FILTER(isIRI(?range) && ?relationship != plan:hasTheme)
+      ?any ?relationship ?value .
+      FILTER NOT EXISTS { ?value rdf:type/rdfs:subClassOf* ?range }
+      # A run that reads no register of requests cannot tell whether the request is there.
+      FILTER(?relationship != plan:toRequest || EXISTS { ?value a ?class })
+    }
+  }
+  ?holder ?relationship ?value .
+  ?subject plan:readFrom ?repository ;
+    ((plan:hasCriterion|plan:hasCheckpoint|plan:hasStage|plan:hasDecision)?/(plan:hasPullRequest)?/(plan:serves|plan:restores|plan:advances|plan:waitsFor|plan:sharesInterfaceWith|plan:conflictsWith|plan:answersRequest|plan:hasDecisionRecord|plan:hasProof|plan:carries|plan:comesAfter|plan:limitedBy|plan:comesBefore|plan:measuredBy)?) ?holder .
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("The value `", REPLACE(STR(?value), "^.*[/#]", ""), "` of `", REPLACE(STR(?relationship), "^.*#", ""), "` is no ", REPLACE(STR(?range), "^.*#", ""), ". Give the `id`, or a word of the closed list, that belongs there.") AS ?message)
+}

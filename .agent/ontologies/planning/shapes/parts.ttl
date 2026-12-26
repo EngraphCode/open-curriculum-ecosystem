@@ -1,0 +1,525 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What stands inside a plan, and inside a part of one.
+
+rule:repository-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa5e-7b49-84a0-3911b496a385" ;
+  rdfs:comment "Compares each field and heading of the repository with the ones that it may have." ;
+  sh:targetClass plan:Repository ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This repository has a field that belongs elsewhere. It has its `id` and no other, since the place of the file says which repository it is. Take the rest out." .
+
+rule:criterion-text a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5e-74ff-8bec-1d061d92340b" ;
+  rdfs:comment "Reads `text` of each criterion." ;
+  sh:targetClass plan:Criterion ;
+  sh:path plan:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "A criterion has one `text`: what is true once the plan is complete." .
+
+rule:criterion-proofs a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5f-7df0-b5e0-19139522f833" ;
+  rdfs:comment "Reads `proofs` of each criterion." ;
+  sh:targetClass plan:Criterion ;
+  sh:path plan:hasProof ; sh:minCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A criterion has at least one of `proofs`, with its `id`, its `kind` and what it `shows`." .
+
+rule:criterion-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa5f-79c7-b05a-f27708919204" ;
+  rdfs:comment "Compares each field and heading of the criterion with the ones that it may have." ;
+  sh:targetClass plan:Criterion ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:text plan:hasProof
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This criterion has a field that belongs elsewhere. It has `id`, `text`, `proofs` and no other." .
+
+rule:decision-question a sh:PropertyShape ;
+  dcterms:identifier "01a2aea3-12fe-787f-8a6e-17e68b1f3022" ;
+  rdfs:comment "Reads `question` of each decision." ;
+  sh:targetClass plan:Decision ;
+  sh:path plan:question ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "A decision has one `question`: what had to be decided." .
+
+rule:decision-answer a sh:PropertyShape ;
+  dcterms:identifier "01a2aea3-12fe-7bd9-afdf-77f0b996d053" ;
+  rdfs:comment "Reads `answer` of each decision." ;
+  sh:targetClass plan:Decision ;
+  sh:path plan:answer ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "A decision has one `answer`: what is decided or, where a measurement settles it, what is decided for each result." .
+
+rule:decision-measured-by a sh:PropertyShape ;
+  dcterms:identifier "01a2aea3-12ff-7216-bd37-458745705915" ;
+  rdfs:comment "Reads `measured_by` of each decision." ;
+  sh:targetClass plan:Decision ;
+  sh:path plan:measuredBy ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A decision has one `measured_by` at most: the work plan whose measurement settles it." .
+
+rule:decision-measured-by-work-plan a sh:PropertyShape ;
+  dcterms:identifier "01a2b090-fc1a-79c8-8333-eb9a64c6f1fe" ;
+  rdfs:comment "Reads the level of the plan that `measured_by` leads to." ;
+  sh:targetClass plan:Decision ;
+  sh:path ( plan:measuredBy plan:toPlan ) ; sh:class plan:WorkPlan ;
+  sh:severity sh:Violation ;
+  sh:message "The `plan` of `measured_by` is the `id` of a work plan, the one whose measurement settles the decision." .
+
+rule:decision-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa5f-7d09-bf7e-dbbb8ffc9c30" ;
+  rdfs:comment "Compares each field and heading of the decision with the ones that it may have." ;
+  sh:targetClass plan:Decision ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:question plan:answer plan:measuredBy
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This decision has a field that belongs elsewhere. It has `id`, `question`, `answer`, `measured_by` and no other." .
+
+rule:stopping-criterion-text a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5f-7be8-9723-dcfb68d2525b" ;
+  rdfs:comment "Reads `text` of each stopping criterion." ;
+  sh:targetClass plan:StoppingCriterion ;
+  sh:path plan:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "A stopping criterion has one `text`: what ends the work early." .
+
+rule:stopping-criterion-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa5f-7e09-a8d4-865e8344688b" ;
+  rdfs:comment "Compares each field and heading of the stopping criterion with the ones that it may have." ;
+  sh:targetClass plan:StoppingCriterion ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:text
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This stopping criterion has a field that belongs elsewhere. It has `id`, `text` and no other." .
+
+rule:proof-kind a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa60-7712-afab-5dba64b7cf6a" ;
+  rdfs:comment "Reads `kind` of each proof." ;
+  sh:targetClass plan:Proof ;
+  sh:path plan:proofKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:ProofKind ;
+  sh:severity sh:Violation ;
+  sh:message "The `kind` of a proof is one of: `test`, `lint`, `tool`, `observation`, `human judgement`." .
+
+rule:proof-shows a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa60-7fea-8c4b-1ba549f6fbae" ;
+  rdfs:comment "Reads `shows` of each proof." ;
+  sh:targetClass plan:Proof ;
+  sh:path plan:shows ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "A proof has one `shows`: what will be seen if the criterion is met." .
+
+rule:proof-runs a sh:PropertyShape ;
+  dcterms:identifier "01a2aea3-12ff-7e69-bea8-58e9c3b58a67" ;
+  rdfs:comment "Counts `runs` of each proof." ;
+  sh:targetClass plan:Proof ;
+  sh:path plan:runs ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A proof has one `runs` at most: the repository, `/` and the path of the file from there." .
+
+rule:proof-runs-no-page a sh:PropertyShape ;
+  dcterms:identifier "01a2b112-4714-7bac-8505-046e91c46890" ;
+  rdfs:comment "Reads the ending of the file that each proof runs." ;
+  sh:targetClass plan:Proof ;
+  sh:path plan:runs ; sh:not [ sh:pattern "\\.[Mm][Dd]$" ] ;
+  sh:severity sh:Violation ;
+  sh:message "A page cannot be run, so it proves nothing by itself. Give in `runs` the test, the configuration or the program that is run. Where somebody has to read the page, the `kind` is `observation`, with no `runs`." .
+
+rule:proof-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa60-709e-872a-e2410a2edab3" ;
+  rdfs:comment "Compares each field and heading of the proof with the ones that it may have." ;
+  sh:targetClass plan:Proof ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:proofKind plan:shows plan:runs
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This proof has a field that belongs elsewhere. It has `id`, `kind`, `shows`, `runs` and no other." .
+
+rule:agreement-at a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa60-7adf-8acc-d69794dade7e" ;
+  rdfs:comment "Reads `at` of each agreement." ;
+  sh:targetClass plan:Agreement ;
+  sh:path plan:agreedAt ; sh:minCount 1 ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "`agreed` has one `at`, a time with its zone, such as 2001-02-03T04:05:06Z." .
+
+rule:agreement-version a sh:PropertyShape ;
+  dcterms:identifier "01a2aea3-12ff-71a4-88ca-49e0c1f37acf" ;
+  rdfs:comment "Reads `version` of each agreement." ;
+  sh:targetClass plan:Agreement ;
+  sh:path plan:agreesTo ; sh:minCount 1 ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "`agreed` has one `version`: that of what was agreed to." .
+
+rule:agreement-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa60-7b25-8862-1f26e40e3db6" ;
+  rdfs:comment "Compares each field and heading of the agreement with the ones that it may have." ;
+  sh:targetClass plan:Agreement ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:agreedAt plan:agreesTo
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This agreement has a field that belongs elsewhere. It has `id`, `at`, `version` and no other." .
+
+rule:checkpoint-moment a sh:NodeShape ;
+  dcterms:identifier "01a2aea3-12ff-7506-be8f-5edf31fd0575" ;
+  rdfs:comment "Compares the moment of the checkpoint with what it links to." ;
+  sh:targetClass plan:Checkpoint ;
+  sh:or (
+    [ sh:property
+      [ sh:path plan:checkpointKind ; sh:hasValue plan:afterFirstWorkPlan ] ,
+      [ sh:path plan:comesAfter ; sh:minCount 1 ; sh:maxCount 1 ] ,
+      [ sh:path plan:limitedBy ; sh:maxCount 0 ] ,
+      [ sh:path plan:comesBefore ; sh:maxCount 0 ] ]
+    [ sh:property
+      [ sh:path plan:checkpointKind ; sh:hasValue plan:tripwire ] ,
+      [ sh:path plan:comesAfter ; sh:maxCount 0 ] ,
+      [ sh:path plan:limitedBy ; sh:minCount 1 ; sh:maxCount 1 ] ,
+      [ sh:path plan:comesBefore ; sh:maxCount 0 ] ]
+    [ sh:property
+      [ sh:path plan:checkpointKind ; sh:hasValue plan:midpoint ] ,
+      [ sh:path plan:limitedBy ; sh:maxCount 0 ] ,
+      [ sh:path plan:comesBefore ; sh:maxCount 0 ] ]
+    [ sh:property
+      [ sh:path plan:checkpointKind ; sh:hasValue plan:beforePullRequest ] ,
+      [ sh:path plan:comesAfter ; sh:maxCount 0 ] ,
+      [ sh:path plan:limitedBy ; sh:maxCount 0 ] ,
+      [ sh:path plan:comesBefore ; sh:minCount 1 ; sh:maxCount 1 ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "Each checkpoint says where it stands: `after first work plan` has `after`, a `tripwire` has `limit`, `before pull request` has `before`, and a `midpoint` has `after` or, with two stages, nothing. It has no other." .
+
+rule:checkpoint-when a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa60-7e26-b470-2fb7d051cd4c" ;
+  rdfs:comment "Reads `when` of each checkpoint." ;
+  sh:targetClass plan:Checkpoint ;
+  sh:path plan:checkpointKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:CheckpointKind ;
+  sh:severity sh:Violation ;
+  sh:message "The `when` of a checkpoint is one of: `after first work plan`, `tripwire`, `midpoint`, `before pull request`." .
+
+rule:checkpoint-after a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa61-7b1d-bd0e-0ddbfc967fb7" ;
+  rdfs:comment "Reads `after` of each checkpoint." ;
+  sh:targetClass plan:Checkpoint ;
+  sh:path plan:comesAfter ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A checkpoint has one `after` at most." .
+
+rule:checkpoint-limit a sh:PropertyShape ;
+  dcterms:identifier "01a2aea3-1300-74c5-b31c-c3393aba9075" ;
+  rdfs:comment "Reads `limit` of each checkpoint." ;
+  sh:targetClass plan:Checkpoint ;
+  sh:path plan:limitedBy ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A checkpoint has one `limit` at most." .
+
+rule:checkpoint-before a sh:PropertyShape ;
+  dcterms:identifier "01a2aea3-1300-7dad-8535-aadcbbb8e5ba" ;
+  rdfs:comment "Reads `before` of each checkpoint." ;
+  sh:targetClass plan:Checkpoint ;
+  sh:path plan:comesBefore ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A checkpoint has one `before` at most." .
+
+rule:checkpoint-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa61-79e4-bd11-e4d577daff13" ;
+  rdfs:comment "Compares each field and heading of the checkpoint with the ones that it may have." ;
+  sh:targetClass plan:Checkpoint ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:checkpointKind plan:comesAfter plan:limitedBy plan:comesBefore
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This checkpoint has a field that belongs elsewhere. It has `id`, `when`, `after`, `limit`, `before` and no other." .
+
+rule:stage-place a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa61-7864-a799-6533d695d973" ;
+  rdfs:comment "Reads `place` of each stage." ;
+  sh:targetClass plan:Stage ;
+  sh:path plan:place ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ;
+  sh:severity sh:Violation ;
+  sh:message "Each has one `place`, a whole number from 1, without quotes." .
+
+rule:stage-pull-requests a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa61-7e9f-94d7-2e67d7698d93" ;
+  rdfs:comment "Reads `pull_requests` of each stage." ;
+  sh:targetClass plan:Stage ;
+  sh:path plan:hasPullRequest ; sh:minCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A stage has at least one of `pull_requests`." .
+
+rule:stage-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa61-79f4-b2df-822fc91cbd09" ;
+  rdfs:comment "Compares each field and heading of the stage with the ones that it may have." ;
+  sh:targetClass plan:Stage ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:place plan:hasPullRequest
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This stage has a field that belongs elsewhere. It has `id`, `place`, `pull_requests` and no other." .
+
+rule:pull-request-place a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa62-709b-a60e-e2de82ead293" ;
+  rdfs:comment "Reads `place` of each pull request." ;
+  sh:targetClass plan:PullRequest ;
+  sh:path plan:place ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ;
+  sh:severity sh:Violation ;
+  sh:message "Each has one `place`, a whole number from 1, without quotes." .
+
+rule:pull-request-work-plans a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa62-783a-abc8-394023690670" ;
+  rdfs:comment "Reads `work_plans` of each pull request." ;
+  sh:targetClass plan:PullRequest ;
+  sh:path plan:carries ; sh:minCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A pull request carries at least one of `work_plans`." .
+
+rule:pull-request-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa62-723f-bc21-a71c854910fa" ;
+  rdfs:comment "Compares each field and heading of the pull request with the ones that it may have." ;
+  sh:targetClass plan:PullRequest ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:place plan:carries
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This pull request has a field that belongs elsewhere. It has `id`, `place`, `work_plans` and no other." .
+
+rule:step-place a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa62-7baf-9486-34d4647c2dbc" ;
+  rdfs:comment "Reads `place` of each step." ;
+  sh:targetClass plan:Step ;
+  sh:path plan:place ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ;
+  sh:severity sh:Violation ;
+  sh:message "Each has one `place`, a whole number from 1, without quotes." .
+
+rule:step-precondition a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa63-7ca9-9bab-0674a0694ae5" ;
+  rdfs:comment "Reads `precondition` of each step." ;
+  sh:targetClass plan:Step ;
+  sh:path plan:precondition ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "A step has one `precondition`: what is true before it." .
+
+rule:step-action a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa63-7185-a3da-457b870b94fd" ;
+  rdfs:comment "Reads `action` of each step." ;
+  sh:targetClass plan:Step ;
+  sh:path plan:action ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "A step has one `action`: what is done." .
+
+rule:step-recognises a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa63-7f29-9a71-a5bb876a7580" ;
+  rdfs:comment "Reads `recognises` of each step." ;
+  sh:targetClass plan:Step ;
+  sh:path plan:recognises ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "A step has one `recognises` at most: what the agent has to recognise, and no program could." .
+
+rule:step-script a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa64-7f23-af12-6f83a3ae509e" ;
+  rdfs:comment "Counts `script` of each step." ;
+  sh:targetClass plan:Step ;
+  sh:path plan:script ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A step has one `script` at most: the repository, `/` and the path of the program from there." .
+
+rule:step-expected a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa64-79a6-aa61-7c0f81dd33d4" ;
+  rdfs:comment "Reads `expected` of each step." ;
+  sh:targetClass plan:Step ;
+  sh:path plan:expected ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "A step has one `expected`: the state that it leaves." .
+
+rule:step-evidence a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa64-7055-84d4-ccd5d2a68b0f" ;
+  rdfs:comment "Reads `evidence` of each step." ;
+  sh:targetClass plan:Step ;
+  sh:path plan:evidence ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "A step has one `evidence`: what comes back from it." .
+
+rule:step-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa64-72be-b895-c1a98c1275f6" ;
+  rdfs:comment "Compares each field and heading of the step with the ones that it may have." ;
+  sh:targetClass plan:Step ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:place plan:precondition plan:action plan:recognises plan:script plan:expected plan:evidence
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This step has a field that belongs elsewhere. It has `id`, `place`, `precondition`, `action`, `recognises`, `script`, `expected`, `evidence` and no other." .
+
+rule:plan-link-plan a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa64-7900-8b65-aad61cae9aab" ;
+  rdfs:comment "Reads `plan` of each plan link." ;
+  sh:targetClass plan:PlanLink ;
+  sh:path plan:toPlan ; sh:minCount 1 ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A link has one `plan`: the `id` of the plan that it leads to." .
+
+rule:plan-link-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa64-7820-b322-e74c44c7e0c6" ;
+  rdfs:comment "Compares each field and heading of the plan link with the ones that it may have." ;
+  sh:targetClass plan:PlanLink ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:toPlan
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This plan link has a field that belongs elsewhere. It has `id`, `plan` and no other." .
+
+rule:criterion-link-criterion a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa65-7bf3-8072-01e13bdb07e8" ;
+  rdfs:comment "Reads `criterion` of each criterion link." ;
+  sh:targetClass plan:CriterionLink ;
+  sh:path plan:toCriterion ; sh:minCount 1 ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A link has one `criterion`: the `id` of the criterion that it leads to." .
+
+rule:criterion-link-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa65-7b8c-8d5b-9b779972d17d" ;
+  rdfs:comment "Compares each field and heading of the criterion link with the ones that it may have." ;
+  sh:targetClass plan:CriterionLink ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:toCriterion
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This criterion link has a field that belongs elsewhere. It has `id`, `criterion` and no other." .
+
+rule:restored-link-one a sh:NodeShape ;
+  dcterms:identifier "01a2aeb8-0b0c-7dd5-8eae-2437547c29cd" ;
+  rdfs:comment "Counts what each link to something restored leads to." ;
+  sh:targetClass plan:RestoredLink ;
+  sh:xone (
+    [ sh:property [ sh:path plan:toCriterion ; sh:minCount 1 ; sh:maxCount 1 ] , [ sh:path plan:toThing ; sh:maxCount 0 ] ]
+    [ sh:property [ sh:path plan:toThing ; sh:minCount 1 ; sh:maxCount 1 ] , [ sh:path plan:toCriterion ; sh:maxCount 0 ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "An entry of `restores` has either one `criterion` or one `thing`, by its `id`." .
+
+rule:restored-link-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2aeb8-0b0c-7a6e-8929-ffd1195d817a" ;
+  rdfs:comment "Compares each field and heading of the link to something restored with the ones that it may have." ;
+  sh:targetClass plan:RestoredLink ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:toCriterion plan:toThing
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This entry of `restores` has a field that belongs elsewhere. It has `id`, one of `criterion` and `thing`, and no other." .
+
+rule:request-link-request a sh:PropertyShape ;
+  dcterms:identifier "01a2b0de-6d9b-75e9-88d3-ade45669c681" ;
+  rdfs:comment "Reads `request` of each request link, and the form of the id in it." ;
+  sh:targetClass plan:RequestLink ;
+  sh:path plan:toRequest ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" ;
+  sh:severity sh:Violation ;
+  sh:message "An entry of `requests` has one `request`: the `id` of the request, a UUIDv7 in lower case, copied from the register of requests. A plan that answers two requests has two entries." .
+
+rule:request-link-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2b0de-6d9b-7875-8d9d-07f66fbb5b75" ;
+  rdfs:comment "Compares each field of the request link with the ones that it may have." ;
+  sh:targetClass plan:RequestLink ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:toRequest
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This entry of `requests` has a field that belongs elsewhere. It has `id`, `request` and no other, since what was asked stands in the register of requests." .
+
+rule:stopping-criterion-link-stopping-criterion a sh:PropertyShape ;
+  dcterms:identifier "01a2aea3-1300-7fa9-8ec3-a7b011c3f061" ;
+  rdfs:comment "Reads `stopping_criterion` of each stopping criterion link." ;
+  sh:targetClass plan:StoppingCriterionLink ;
+  sh:path plan:toStoppingCriterion ; sh:minCount 1 ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A link has one `stopping_criterion`: the `id` of the one that it leads to." .
+
+rule:stopping-criterion-link-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2aea3-1300-792c-a365-e67a8d92814c" ;
+  rdfs:comment "Compares each field and heading of the stopping criterion link with the ones that it may have." ;
+  sh:targetClass plan:StoppingCriterionLink ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:toStoppingCriterion
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This stopping criterion link has a field that belongs elsewhere. It has `id`, `stopping_criterion` and no other." .
+
+rule:pull-request-link-pull-request a sh:PropertyShape ;
+  dcterms:identifier "01a2aea3-1300-7996-be4d-b7c362f8ad35" ;
+  rdfs:comment "Reads `pull_request` of each pull request link." ;
+  sh:targetClass plan:PullRequestLink ;
+  sh:path plan:toPullRequest ; sh:minCount 1 ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A link has one `pull_request`: the `id` of the one that it leads to." .
+
+rule:pull-request-link-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2aea3-1301-7e71-a9ee-a482d9eddc69" ;
+  rdfs:comment "Compares each field and heading of the pull request link with the ones that it may have." ;
+  sh:targetClass plan:PullRequestLink ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:toPullRequest
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This pull request link has a field that belongs elsewhere. It has `id`, `pull_request` and no other." .
+
+rule:record-link-record a sh:PropertyShape ;
+  dcterms:identifier "01a2aea3-1301-7042-8a85-159b5befff73" ;
+  rdfs:comment "Reads `record` of each record link." ;
+  sh:targetClass plan:RecordLink ;
+  sh:path plan:toRecord ; sh:minCount 1 ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A link has one `record`: the `id` of the decision record that it leads to." .
+
+rule:record-link-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2aea3-1301-7b1e-b308-19fee24425a2" ;
+  rdfs:comment "Compares each field and heading of the record link with the ones that it may have." ;
+  sh:targetClass plan:RecordLink ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:toRecord
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This record link has a field that belongs elsewhere. It has `id`, `record` and no other." .
+
+rule:file-link-path a sh:PropertyShape ;
+  dcterms:identifier "01a2aea3-1301-7a9a-a20e-a42ebb3133a3" ;
+  rdfs:comment "Counts `path` of each file link." ;
+  sh:targetClass plan:FileLink ;
+  sh:path plan:path ; sh:minCount 1 ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A link has one `path`: the repository, `/` and the path from there." .
+
+rule:file-link-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2aea3-1301-7ae4-9c42-b9635fde73b2" ;
+  rdfs:comment "Compares each field and heading of the file link with the ones that it may have." ;
+  sh:targetClass plan:FileLink ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:path
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This file link has a field that belongs elsewhere. It has `id`, `path` and no other." .

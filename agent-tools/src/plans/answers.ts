@@ -1,7 +1,6 @@
 /**
- * What is in progress, what was taken long ago, which work is ready, what blocks
- * the rest, and what is stated with nobody acting on it: the rows of the answer
- * queries, joined.
+ * What the requests are, what is in progress, which work is ready, what the rest waits for, what is stated with
+ * nobody acting on it, which proofs nobody writes yet, what goes ahead with no agreement, and what serves what: the rows of the answer queries, joined.
  *
  * What a query already says is not judged again here.
  *
@@ -12,175 +11,234 @@ import type { Row } from '@oaknational/graph-validate';
 import { ok, type Result } from '@oaknational/result';
 
 import {
+  readBlocked,
   readLivePlan,
-  readNamed,
+  readMapRow,
+  readName,
+  readRequest,
   readRows,
-  readServes,
-  readTaken,
+  readUnknownRequest,
+  readUnwrittenProof,
+  readWithoutAgreement,
+  readYielded,
   type AnswerError,
+  type BlockedRow,
   type LivePlan,
-  type NamedPlan,
+  type MapRow,
   type Origins,
   type PlanName,
-  type ServesRow,
-  type TakenRow,
+  type RequestRow,
+  type UnknownRequest,
+  type UnwrittenProof,
+  type WithoutAgreement,
+  type YieldedPlan,
 } from './answer-rows.js';
-import { readBlocked, type BlockedRow, type Blocker } from './blocked-rows.js';
-import { mapOf, type PlanMap } from './plan-map.js';
-import { stillPlans, type StillPlan } from './still-plans.js';
 
 /** The rows of the answer queries. */
 export interface AnswerRows {
+  readonly requests: readonly Row[];
+  readonly requestsNotLookedUp: readonly Row[];
   readonly candidates: readonly Row[];
-  /** Those of every `blocked-*.rq`. */
   readonly blocked: readonly Row[];
   readonly livePlans: readonly Row[];
-  readonly taken: readonly Row[];
-  readonly acting: readonly Row[];
-  readonly serves: readonly Row[];
+  readonly idle: readonly Row[];
+  readonly yielded: readonly Row[];
+  readonly unwrittenProofs: readonly Row[];
+  readonly withoutAgreement: readonly Row[];
+  readonly map: readonly Row[];
 }
 
-/** A work plan that is taken, and by whom and since when. */
-export interface TakenWork {
-  readonly plan: PlanName;
-  readonly detail: string;
-}
-
-/** A live delivery plan, with three counts of its work plans (not taken; taken; closed), and those that are taken. */
-interface LiveWork {
-  readonly plan: PlanName;
-  readonly notTaken: number;
-  readonly taken: number;
-  readonly closed: number;
-  readonly work: readonly TakenWork[];
-}
-
-/** What is taken, under the live delivery plans and under none. */
-interface InProgress {
-  readonly live: readonly LiveWork[];
-  readonly apart: readonly TakenWork[];
-}
-
-/** A work plan and each thing that blocks it. */
+/** A work plan, and each plan that it cannot run beside. */
 export interface NotReady {
   readonly plan: PlanName;
-  readonly blockers: readonly Blocker[];
+  readonly blockers: readonly BlockedRow[];
 }
 
 /** A plan that is stated, and why nobody acts on it. */
 export interface NobodyActing {
   readonly plan: PlanName;
-  readonly why: { readonly reason: 'no-live-plan' } | StillPlan['why'];
+  readonly why: 'nothing-ready' | 'all-ended' | 'no-live-plan';
 }
 
-/** What is in progress, the answers to the two questions, and the map. */
-export interface Answers {
-  readonly inProgress: InProgress;
-  /** What somebody has to ask about; it is in progress too. */
-  readonly takenLongAgo: readonly TakenWork[];
+/** A plan, with the plans that stand under it. */
+export interface MapNode {
+  readonly plan: PlanName;
+  readonly state: string | undefined;
+  readonly under: readonly MapNode[];
+}
+
+/** What stands of the requests, which is known also where a plan breaks a rule. */
+export interface RequestAnswers {
+  readonly requests: readonly RequestRow[];
+  readonly requestsNotLookedUp: readonly UnknownRequest[];
+}
+
+export interface Answers extends RequestAnswers {
+  readonly inProgress: readonly LivePlan[];
   /** In the order in which the work is to be taken up. */
   readonly ready: readonly PlanName[];
   readonly notReady: readonly NotReady[];
   readonly nobodyActing: readonly NobodyActing[];
-  readonly map: PlanMap;
+  readonly yielded: readonly YieldedPlan[];
+  readonly unwrittenProofs: readonly UnwrittenProof[];
+  /** Those of one thing stand together. */
+  readonly withoutAgreement: readonly WithoutAgreement[];
+  readonly map: readonly MapNode[];
 }
 
 /** The rows, read. */
-interface ReadAnswers {
-  readonly candidates: readonly NamedPlan[];
+interface ReadAnswers extends RequestAnswers {
+  readonly candidates: readonly PlanName[];
   readonly blocked: readonly BlockedRow[];
   readonly livePlans: readonly LivePlan[];
-  readonly taken: readonly TakenRow[];
-  readonly acting: readonly NamedPlan[];
-  readonly serves: readonly ServesRow[];
+  readonly idle: readonly PlanName[];
+  readonly yielded: readonly YieldedPlan[];
+  readonly unwrittenProofs: readonly UnwrittenProof[];
+  readonly withoutAgreement: readonly WithoutAgreement[];
+  readonly map: readonly MapRow[];
+}
+
+/** Read the rows on the requests. */
+export function readRequestAnswers(
+  { requests, requestsNotLookedUp }: Pick<AnswerRows, keyof RequestAnswers>,
+  origins: Origins,
+): Result<RequestAnswers, AnswerError> {
+  const read = readRows(requests, origins, readRequest);
+  if (!read.ok) {
+    return read;
+  }
+  const unknown = readRows(requestsNotLookedUp, origins, readUnknownRequest);
+  return unknown.ok ? ok({ requests: read.value, requestsNotLookedUp: unknown.value }) : unknown;
+}
+
+/** Read the rows on what waits for somebody: nobody acting, a place that was yielded, a proof that nobody writes. */
+function readWaiting(
+  rows: AnswerRows,
+  origins: Origins,
+): Result<Pick<ReadAnswers, 'idle' | 'yielded' | 'unwrittenProofs'>, AnswerError> {
+  const idle = readRows(rows.idle, origins, (row) => readName(row, origins, 'idle.rq'));
+  if (!idle.ok) {
+    return idle;
+  }
+  const yielded = readRows(rows.yielded, origins, readYielded);
+  if (!yielded.ok) {
+    return yielded;
+  }
+  const proofs = readRows(rows.unwrittenProofs, origins, readUnwrittenProof);
+  return proofs.ok
+    ? ok({ idle: idle.value, yielded: yielded.value, unwrittenProofs: proofs.value })
+    : proofs;
 }
 
 function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, AnswerError> {
-  const candidates = readRows(rows.candidates, (row) => readNamed(row, 'candidates.rq', origins));
+  const requests = readRequestAnswers(rows, origins);
+  if (!requests.ok) {
+    return requests;
+  }
+  const candidates = readRows(rows.candidates, origins, (row) =>
+    readName(row, origins, 'candidates.rq'),
+  );
   if (!candidates.ok) {
     return candidates;
   }
-  const blocked = readRows(rows.blocked, (row) => readBlocked(row, origins));
+  const blocked = readRows(rows.blocked, origins, readBlocked);
   if (!blocked.ok) {
     return blocked;
   }
-  const livePlans = readRows(rows.livePlans, (row) => readLivePlan(row, origins));
+  const livePlans = readRows(rows.livePlans, origins, readLivePlan);
   if (!livePlans.ok) {
     return livePlans;
   }
-  const taken = readRows(rows.taken, (row) => readTaken(row, origins));
-  if (!taken.ok) {
-    return taken;
+  const waiting = readWaiting(rows, origins);
+  if (!waiting.ok) {
+    return waiting;
   }
-  const acting = readRows(rows.acting, (row) => readNamed(row, 'acting.rq', origins));
-  if (!acting.ok) {
-    return acting;
+  const withoutAgreement = readRows(rows.withoutAgreement, origins, readWithoutAgreement);
+  if (!withoutAgreement.ok) {
+    return withoutAgreement;
   }
-  const serves = readRows(rows.serves, (row) => readServes(row, origins));
-  return serves.ok
+  const map = readRows(rows.map, origins, readMapRow);
+  return map.ok
     ? ok({
+        ...requests.value,
+        ...waiting.value,
         candidates: candidates.value,
         blocked: blocked.value,
         livePlans: livePlans.value,
-        taken: taken.value,
-        acting: acting.value,
-        serves: serves.value,
+        withoutAgreement: withoutAgreement.value,
+        map: map.value,
       })
-    : serves;
-}
-
-const toWork = ({ name, detail }: TakenRow): TakenWork => ({ plan: name, detail });
-
-/** What is taken, each under the live delivery plans that it is counted in. */
-function inProgressOf({ livePlans, taken }: ReadAnswers): InProgress {
-  const live = new Set(livePlans.map(({ address }) => address));
-  return {
-    live: livePlans.map((plan) => ({
-      plan: plan.name,
-      notTaken: plan.open,
-      taken: plan.taken,
-      closed: plan.closed,
-      work: taken.filter(({ under }) => under === plan.address).map(toWork),
-    })),
-    apart: taken.filter(({ under }) => under === undefined || !live.has(under)).map(toWork),
-  };
+    : map;
 }
 
 /**
- * Join the rows of the answer queries.
- *
- * A blocked row about a work plan that is no candidate is passed over: that one
- * is taken or closed, or is in no live plan, so it is neither ready nor not.
+ * Say of each candidate whether it is ready. Of two that conflict, the first in the order of the
+ * work is ready, and the other is not until that one has ended.
  */
+function judge(
+  candidates: readonly PlanName[],
+  blocked: readonly BlockedRow[],
+): Pick<Answers, 'ready' | 'notReady'> {
+  const ready: PlanName[] = [];
+  const notReady: NotReady[] = [];
+  const isAhead = ({ address }: PlanName): boolean =>
+    ready.some((other) => other.address === address);
+  for (const plan of candidates) {
+    const blockers = blocked.filter(
+      (row) => row.plan.address === plan.address && (row.reason === 'waits' || isAhead(row.other)),
+    );
+    if (blockers.length === 0) {
+      ready.push(plan);
+    } else {
+      notReady.push({ plan, blockers });
+    }
+  }
+  return { ready, notReady };
+}
+
+/** The live delivery plans in which nothing can be done, and the active strategic plans with none. */
+function nobodyActing(
+  { idle, livePlans, map }: ReadAnswers,
+  ready: readonly PlanName[],
+): readonly NobodyActing[] {
+  const parents = new Map(map.map(({ plan, parent }) => [plan.address, parent]));
+  const withReady = new Set(ready.map(({ address }) => parents.get(address)));
+  const still = livePlans.filter(({ plan }) => !withReady.has(plan.address));
+  return [
+    ...idle.map((plan): NobodyActing => ({ plan, why: 'no-live-plan' })),
+    ...still.map(({ plan, open }): NobodyActing => ({
+      plan,
+      why: open === 0 ? 'all-ended' : 'nothing-ready',
+    })),
+  ];
+}
+
+/** Every plan under what it stands under, from each vision down, in the order of the rows. */
+function mapOf(rows: readonly MapRow[]): readonly MapNode[] {
+  const under = (parent: string | undefined): readonly MapNode[] =>
+    rows
+      .filter((row) => row.parent === parent)
+      .map(({ plan, state }) => ({ plan, state, under: under(plan.address) }));
+  return under(undefined);
+}
+
+/** Join the rows of the answer queries over plans that break no rule. */
 export function answersOf(rows: AnswerRows, origins: Origins): Result<Answers, AnswerError> {
   const read = readAll(rows, origins);
   if (!read.ok) {
     return read;
   }
-  const { acting, serves, taken } = read.value;
-  const unserved = acting.map(({ name }): NobodyActing => ({
-    plan: name,
-    why: { reason: 'no-live-plan' },
-  }));
-  const candidates = new Map(read.value.candidates.map(({ address, name }) => [address, name]));
-  const blocked = read.value.blocked.filter(({ plan }) => candidates.has(plan));
-  const work = [...candidates].map(([address, name]) => ({
-    address,
-    plan: name,
-    blockers: blocked.filter(({ plan }) => plan === address).map(({ blocker }) => blocker),
-  }));
-  const ready = work.filter(({ blockers }) => blockers.length === 0);
-  const still = stillPlans({
-    ...read.value,
-    blocked,
-    ready: new Set(ready.map(({ address }) => address)),
-  });
+  const { ready, notReady } = judge(read.value.candidates, read.value.blocked);
   return ok({
-    inProgress: inProgressOf(read.value),
-    takenLongAgo: taken.filter(({ longAgo }) => longAgo).map(toWork),
-    ready: ready.map(({ plan }) => plan),
-    notReady: work.filter(({ blockers }) => blockers.length > 0),
-    nobodyActing: [...unserved, ...still],
-    map: mapOf(serves),
+    requests: read.value.requests,
+    requestsNotLookedUp: read.value.requestsNotLookedUp,
+    inProgress: read.value.livePlans,
+    ready,
+    notReady,
+    nobodyActing: nobodyActing(read.value, ready),
+    yielded: read.value.yielded,
+    unwrittenProofs: read.value.unwrittenProofs,
+    withoutAgreement: read.value.withoutAgreement,
+    map: mapOf(read.value.map),
   });
 }

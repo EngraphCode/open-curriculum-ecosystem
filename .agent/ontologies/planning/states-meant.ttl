@@ -1,0 +1,40 @@
+@prefix answer: <https://example.org/oce/planning-answers#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+
+# Which states a shape, an answer or a relation means by their names, where it means those and no kind of state, and why.
+# A rule that is a query has this beside the rest that is said of it, in `rules/`. An answer is `answer:<name>`, and a
+# relation is `https://example.org/oce/planning-relations#<name>`.
+
+rule:delivery-plan-checkpoints plan:meansState plan:named , plan:stopped .
+[] a owl:Axiom ; owl:annotatedSource rule:delivery-plan-checkpoints ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:named ;
+  plan:meansStateBecause "A delivery plan that is only named may be without its checkpoints, which are written with the rest of it." .
+[] a owl:Axiom ; owl:annotatedSource rule:delivery-plan-checkpoints ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:stopped ;
+  plan:meansStateBecause "A delivery plan may be stopped before it was written in full, and is then without its checkpoints." .
+
+rule:delivery-plan-stages plan:meansState plan:named , plan:stopped .
+[] a owl:Axiom ; owl:annotatedSource rule:delivery-plan-stages ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:named ;
+  plan:meansStateBecause "A delivery plan that is only named may be without its stages, which are written with the rest of it." .
+[] a owl:Axiom ; owl:annotatedSource rule:delivery-plan-stages ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:stopped ;
+  plan:meansStateBecause "A delivery plan may be stopped before it was written in full, and is then without its stages." .
+
+answer:candidates plan:meansState plan:live .
+[] a owl:Axiom ; owl:annotatedSource answer:candidates ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
+  plan:meansStateBecause "Only a plan that has its live place gives out work." .
+
+answer:live-plans plan:meansState plan:live , plan:open , plan:reopened , plan:done , plan:stopped .
+[] a owl:Axiom ; owl:annotatedSource answer:live-plans ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
+  plan:meansStateBecause "The print has a line for each live place." .
+[] a owl:Axiom ; owl:annotatedSource answer:live-plans ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:open ;
+  plan:meansStateBecause "The line has the number of its work plans that are open, by that name." .
+[] a owl:Axiom ; owl:annotatedSource answer:live-plans ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:reopened ;
+  plan:meansStateBecause "One that is opened again is counted with those that are open." .
+[] a owl:Axiom ; owl:annotatedSource answer:live-plans ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:done ;
+  plan:meansStateBecause "The line has the number of its work plans that are done, by that name." .
+[] a owl:Axiom ; owl:annotatedSource answer:live-plans ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:stopped ;
+  plan:meansStateBecause "The line has the number of its work plans that were stopped, by that name." .
+
+answer:yielded plan:meansState plan:yielded .
+[] a owl:Axiom ; owl:annotatedSource answer:yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;
+  plan:meansStateBecause "The print has a line for each plan that has `yielded`, since no rule can tell which of the live plans should have." .

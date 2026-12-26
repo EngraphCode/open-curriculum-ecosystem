@@ -1,0 +1,21 @@
+# Follows the path up from each plan, by what it serves and by what it restores, and looks for a vision at its end. A thing in use leads to the vision of the repository that holds it.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a/rdfs:subClassOf plan:Plan .
+  FILTER NOT EXISTS { ?subject a plan:Vision }
+  FILTER NOT EXISTS {
+    ?subject ((plan:serves/plan:toPlan)|(plan:restores/plan:toCriterion/^plan:hasCriterion))+ ?top .
+    ?top a plan:Vision .
+  }
+  FILTER NOT EXISTS {
+    ?subject (plan:serves/plan:toPlan)*/plan:restores/plan:toThing/plan:readFrom ?repository .
+    ?visionOfIt a plan:Vision ;
+      plan:readFrom ?repository .
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND("No path leads from this plan up to a vision. Mend `serves` or `restores` here, or in a plan above it." AS ?message)
+}

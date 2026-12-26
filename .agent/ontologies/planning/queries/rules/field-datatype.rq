@@ -1,0 +1,16 @@
+# Compares the type of the value of each field with the one that the ontology gives it.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?field a owl:DatatypeProperty ;
+    rdfs:range ?range .
+  ?holder ?field ?value .
+  FILTER(!isLiteral(?value) || DATATYPE(?value) != ?range)
+  ?holder a ?class .
+  BIND(?holder AS ?subject)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("A value of `", REPLACE(STR(?field), "^.*#", ""), "` is no ", REPLACE(STR(?range), "^.*#", ""), ". Write text in quotes, and a number without them.") AS ?message)
+}

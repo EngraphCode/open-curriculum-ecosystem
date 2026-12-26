@@ -1,0 +1,17 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What has to stay on the main branch, which is the memory of every rule that compares.
+
+rule:started-left-main a plan:Rule ;
+  dcterms:identifier "01a2b104-aa1e-7b38-8db4-764afec2c0aa" ;
+  rdfs:comment "Looks, for each plan that had started or ended on the main branch and is gone, whether it had ended, and whether the strategic plan that it was of, or what it restored, is gone too." ;
+  sh:severity sh:Violation .
+
+rule:stays-as-main-has-it a plan:Rule ;
+  dcterms:identifier "01a2b15f-8f5a-7846-940e-d9d0241a7c8a" ;
+  rdfs:comment "Compares each property that the ontology says stays, always, once the plan has started or once it has ended, with what the main branch has for it: in a plan, in a criterion of it, in a proof of that, and in an entry that leads to a request." ;
+  sh:severity sh:Violation .
