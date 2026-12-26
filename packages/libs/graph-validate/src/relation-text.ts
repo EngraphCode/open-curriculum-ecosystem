@@ -8,7 +8,7 @@ import { readQuery, type QueryPart } from './query-text.js';
 import type { GraphError } from './types.js';
 
 /** One statement that a relation makes of each row: two variables, and the address between them. */
-export interface MadeStatement {
+interface MadeStatement {
   readonly subject: string;
   readonly predicate: string;
   readonly object: string;
