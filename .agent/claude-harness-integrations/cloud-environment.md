@@ -175,8 +175,8 @@ Conditions that keep the policy honest:
      Its path-safety contract only accepts files under the real git
      directory: resolve with `git rev-parse --absolute-git-dir` (in a linked
      worktree `.git` is a file) and make the draft **your own** — a
-     shared fixed name races between agents on one worktree (the commit
-     skill, `worktree.md`) — e.g.
+     shared fixed name races between agents on one worktree (the commit-and-push
+     skill, step 4) — e.g.
      `"$(git rev-parse --absolute-git-dir)/COMMIT_MSG_<a name only you use>"`.
 
   4. **Pre-push secret scan** (`.husky/pre-push` runs gitleaks before

@@ -129,7 +129,7 @@ Scan for:
 - A workspace's gate scripts take the task names in `turbo.json` (`type-check`, not `typecheck`).
   A new gate's bare name verifies and its `:fix` form applies; the older root names stay as they
   are. The root `package.json` and
-  the gates skill enumerate the live gate set; a workspace carries only the task gates the
+  the commit-and-push skill enumerate the live gate set; a workspace carries only the task gates the
   root pipeline runs. No hidden `test:ci` duplicates, no workspace copies of root gates.
 - Every cited script exists; `package.json` entries reference files that exist and create no
   circular `pnpm check` loop.

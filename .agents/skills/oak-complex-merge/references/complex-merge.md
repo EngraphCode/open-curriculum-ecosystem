@@ -187,7 +187,7 @@ handlers. Read the other branch's wrapped handlers for the canonical pattern.
    the checks that decide it, and no others
 3. Invoke specialist reviewers on the merge result
 4. Commit the merge. First read
-   [`commit`'s page on merge commits](../../../../.agent/skills/change-custody/commit/references/merge.md). Stage by
+   [`commit-and-push`'s page on merge commits](../../../../.agent/skills/change-custody/commit-and-push/references/before-a-merge-commit.md). Stage by
    path every fix made since the conflicts were resolved, then read:
 
    ```bash

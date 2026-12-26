@@ -92,7 +92,7 @@ canonical gates, this routing decision reopens.
 - [`AGENT.md`](../../directives/AGENT.md) — fires this classification before command guidance.
 - [`set-up-worktree-lane`](../set-up-worktree-lane/SKILL-CANONICAL.md) —
   applies the profile while creating a lane.
-- [`commit`](../change-custody/commit/SKILL-CANONICAL.md) — owns the
+- [`commit-and-push`](../change-custody/commit-and-push/SKILL-CANONICAL.md) — owns the
   profile's commit path and manual message check.
 - [`no-verify-requires-fresh-authorisation`](../../rules/no-verify-requires-fresh-authorisation.md)
   — records the exact standing `HUSKY=0` scope.

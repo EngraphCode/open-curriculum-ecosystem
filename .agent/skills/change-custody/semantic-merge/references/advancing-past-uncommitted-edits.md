@@ -12,7 +12,7 @@ work, whatever the purpose. What to do instead depends on whose checkout holds t
 there, then `git merge --no-commit --no-ff origin/<base>`, which stops before the commit even
 where git finds no conflict. Conflict markers show only the entries git could not combine:
 resolve those as a concept union, review the whole of every memory file that both sides changed,
-then commit (`commit`, `references/merge.md`). This is the path that surfaces the divergence for
+then commit (`commit-and-push`, `references/before-a-merge-commit.md`). This is the path that surfaces the divergence for
 hand-merge rather than hiding it behind a silent auto-merge. The
 coordination worktree is this case for the one seat that runs git in it
 (`coordination-branch-rotation` clause 5).

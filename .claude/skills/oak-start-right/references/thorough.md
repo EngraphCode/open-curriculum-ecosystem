@@ -19,7 +19,7 @@ Enforce this file's directives in the current session before substantial work. I
    the rules and the relevant thread record for thread
    state.
 4. Convert the workflow content into active commitments for this session:
-   - let the hooks run the quality gates, and read and cure a refusal through the `gates` skill;
+   - let the hooks run the quality gates, and read and cure a refusal through the `commit-and-push` skill;
    - read the foundation again at each step back of the plan you work under;
    - enforce reviewer invocation discipline per `invoke-code-experts`;
    - check live claims, comms, and git state before edits or a commit.
@@ -105,7 +105,7 @@ Codex sessions with `CODEX_THREAD_ID` available must use the derived
 `SessionStart` hooks may inject the same block as developer context, but the
 preflight command remains the correctness check.
 
-Before staging or committing, use the always-active commit skill. Commit in a
+Before staging or committing, use the always-active commit-and-push skill. Commit in a
 worktree: the primary checkout stays on the default branch, and the hook refuses
 a commit there.
 
@@ -194,7 +194,7 @@ gates on a pull request that changes only Markdown (ADR-121). Never run
 them by hand beside the hooks (owner, 2026-09-14, verbatim: "the commit
 triggers the gates, there is no point and a fair amount of cost running the
 gates separately as well, never, ever do that"). The sequence is the
-[gates skill](../../../../.agent/skills/change-custody/gates/SKILL-CANONICAL.md): `pnpm check`
+[commit-and-push skill](../../../../.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md): `pnpm check`
 unrolled one leg per line, then the host's gates outside it; read a failure
 there. Caching details are in @docs/engineering/build-system.md.
 

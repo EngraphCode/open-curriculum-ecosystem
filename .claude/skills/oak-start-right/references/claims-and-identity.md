@@ -70,6 +70,6 @@ or collaboration state as `Codex` / `unknown`; use the derived `agent_name` and
 `session_id_prefix`. Codex `SessionStart` hooks may inject the same block as
 developer context, but the preflight command remains the correctness check.
 
-Before staging or committing, which a Coordinator leaves to a delegate, use the always-active commit skill. Commit in a
+Before staging or committing, which a Coordinator leaves to a delegate, use the always-active commit-and-push skill. Commit in a
 worktree: the primary checkout stays on the default branch, and the hook refuses
 a commit there.

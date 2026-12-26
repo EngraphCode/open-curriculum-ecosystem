@@ -5,27 +5,25 @@ anything else on the main page. It is part of [the skill `commit-and-push`](../S
 
 ## ChatGPT Work Cloud Fast Path
 
-Before package-manager, hook, identity or gate work, use the tri-state
-classification in
-[`cloud-environment-routing.md`](../../../references/cloud-environment-routing.md).
-When it selects ChatGPT Work, use this section instead of these parts of the
-main page: step 2, the message check in step 4, step 6 (this page's own rule on identity holds there), step 7, and in
-step 9 the command for the push and how it is run. It also stands instead of the local-gate instructions on the other pages. The
-limits in step 4 still apply, as text. The Invariants still bind except for the
-exact standing `HUSKY=0` ruling recorded in
-[`no-verify-requires-fresh-authorisation`](../../../../rules/no-verify-requires-fresh-authorisation.md),
-and Invariant 8 is met by the credential that point 3 below names.
+Before package-manager, hook, identity or gate work, use the tri-state classification in
+[`cloud-environment-routing.md`](../../../references/cloud-environment-routing.md). When it selects ChatGPT Work, use this
+section instead of these parts of the main page: step 2, the message check in step 4, step 6 (this page's own rule on
+identity holds there), step 7, and in step 9 the command for the push and how it is run. It also stands instead of the
+local-gate instructions on the other pages. The limits in step 4 still apply, as text. The Invariants still bind except for
+the exact standing `HUSKY=0` ruling recorded in
+[`no-verify-requires-fresh-authorisation`](../../../../rules/no-verify-requires-fresh-authorisation.md), and Invariant 8 is
+met by the credential that point 3 below names.
 
 Five orders of the main page change here:
 
 - **Step 1, the tests.** None runs here: commit when the piece is whole. The draft's `run-quality-gates` check is the proof.
-- **The render of a changed skill** ("Only in this repository"). Do not render; say in the pull request that the copies are not
-  rendered.
-- **Step 5, for an untrack.** After `git rm --cached`, commit with no path: while the file is on disk, a commit that names it keeps
-  it tracked, even where `.gitignore` lists it. Such a commit takes all that is staged, so first read
-  `git diff --cached --name-status`: it must hold nothing but your change. If it holds other work of yours, commit that first, by
-  path: the untrack stays staged. If it holds somebody else's, wait until they have committed, or untrack the file in a
-  worktree of your own.
+- **The render of a changed skill** ("Only in this repository"). Do not render; say in the pull request that the copies are
+  not rendered.
+- **Step 5, for an untrack.** After `git rm --cached`, commit with no path: while the file is on disk, a commit that names
+  it keeps it tracked, even where `.gitignore` lists it. Such a commit takes all that is staged, so first read
+  `git diff --cached --name-status`: it must hold nothing but your change. If it holds other work of yours, commit that
+  first, by path: the untrack stays staged. If it holds somebody else's, wait until they have committed, or untrack the file
+  in a worktree of your own.
 - **Step 5, with the connector.** It falls away: name each file in the write.
 - **Step 9, the proof.** Nothing is seen to work here before the push. Say beforehand that `run-quality-gates` will show it.
 
@@ -116,5 +114,5 @@ wrap anew:
 (`feat!:`, `feat(scope)!:`). Describe such a change in the body in other words. A deliberate major version is a person's
 decision.
 
-**A change that makes the Practice more general** has its `Practice-Generalisation:` trailer beside `Co-Authored-By`, as the main
-page says.
+**A change that makes the Practice more general** has its `Practice-Generalisation:` trailer beside `Co-Authored-By`, as the
+main page says.

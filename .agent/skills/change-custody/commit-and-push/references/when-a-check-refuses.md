@@ -14,8 +14,10 @@ part of [the skill `commit-and-push`](../SKILL-CANONICAL.md), whose Invariants b
   (`as`, `any`, `!`) or ignored error.
 - **Never propose to narrow a check to the staged files,** and add no layer that only makes it pass. The worst faults show
   outside the files that changed.
-- **Do nothing that can lose work to get out of a refusal:** no stash, reset, restore, clean, rebase, amend or forced push, and no checkout of a path, whatever the purpose, pushed or not, and however safe it looks. The files are still there, and still staged. Only the
-  human engineer's express word for that one act changes this. That he wants the result is not that word, and no word opens an amend, or a forced push to the default branch.
+- **Do nothing that can lose work to get out of a refusal:** no stash, reset, restore, clean, rebase, amend or forced push,
+  and no checkout of a path, whatever the purpose, pushed or not, and however safe it looks. The files are still there, and
+  still staged. Only the human engineer's express word for that one act changes this. That he wants the result is not that
+  word, and no word opens an amend, or a forced push to the default branch.
 
 ## The steps
 
@@ -28,43 +30,43 @@ part of [the skill `commit-and-push`](../SKILL-CANONICAL.md), whose Invariants b
    - Mend a fault in a file that nobody is changing, and tell its owner. If the file also holds their uncommitted edits, mend
      it on disk and do not commit it.
    - If the check itself is wrong, mend the check, and do not go round it.
-3. **Add each mended file again by name, then commit or push again.** That run is the proof, and no other is made by hand. The
-   checks begin again from the start, and one that has passed can uncover the next.
+3. **Add each mended file again by name, then commit or push again.** That run is the proof, and no other is made by hand.
+   The checks begin again from the start, and one that has passed can uncover the next.
 
-**A failure larger than a mechanical repair** goes to the Coordinator before any other work, or to the human engineer where there
-is no Coordinator.
+**A failure larger than a mechanical repair** goes to the Coordinator before any other work, or to the human engineer where
+there is no Coordinator.
 
 ## Commands that mend
 
 - **One that mends the whole repository** (`pnpm fix`, `pnpm fix:docs`, `pnpm lint:fix`, `pnpm format:root`,
-  `pnpm markdownlint:root`) is only for mending what was refused, and proves nothing. It runs only while no live peer's file that
-  it covers is uncommitted.
+  `pnpm markdownlint:root`) is only for mending what was refused, and proves nothing. It runs only while no live peer's file
+  that it covers is uncommitted.
 - **Otherwise mend the settled files by name:** `pnpm exec prettier --write --ignore-unknown -- <files>` and
   `pnpm exec markdownlint-cli2 --fix --no-globs -- <files>`.
-- **Before `pnpm markdownlint:root`, `pnpm format:root`, `pnpm fix` or `pnpm fix:docs`,** reword each line of prose that begins with `+`,
-  `-`, `*`, `1.` or `#` and a space. They can make it a list item or a heading.
+- **Before `pnpm markdownlint:root`, `pnpm format:root`, `pnpm fix` or `pnpm fix:docs`,** reword each line of prose that
+  begins with `+`, `-`, `*`, `1.` or `#` and a space. They can make it a list item or a heading.
 - **Before you add a mended file,** read its difference: the add takes everything in it, somebody else's edits too.
 
 ## Refusals that are easily misread
 
-- **An advisory finding blocks nothing.** Mend what your change brought in. Record the rest, never dismiss it, and never answer it by
-  skipping a hook.
-- **`HELD` from the review-cost gate is a decision to make, and not a fault.** Decide whether another round is worth its cost.
-  If it is, write that in the form that the refusal gives, one line for each push past the budget, in the worktree that
-  pushes, and push again.
+- **An advisory finding blocks nothing.** Mend what your change brought in. Record the rest, never dismiss it, and never
+  answer it by skipping a hook.
+- **`HELD` from the review-cost gate is a decision to make, and not a fault.** Decide whether another round is worth its
+  cost. If it is, write that in the form that the refusal gives, one line for each push past the budget, in the worktree
+  that pushes, and push again.
 - **`gitleaks` is missing, or the scan did not pass and gave no list:** mend that first.
 - **A value that looks like a secret:** run `git cat-file -t <its first nine characters>`.
   - If it prints `commit`, it is a commit id. Write only those nine characters, or take it out of a permanent document.
   - If it prints anything else, or fails, treat it as a secret: take it out, add the file again and commit again.
-- **`footer-leading-blank`:** a line of the body reads as a footer. It opens with one word and a colon, often only because the
-  text was wrapped there, or it holds a form such as `PR #170`. Reword or wrap it anew, and look at the start of every line. A
-  warning refuses here as an error does.
+- **`footer-leading-blank`:** a line of the body reads as a footer. It opens with one word and a colon, often only because
+  the text was wrapped there, or it holds a form such as `PR #170`. Reword or wrap it anew, and look at the start of every
+  line. A warning refuses here as an error does.
 - **The message check printed nothing, or only its usage:** do not test the checker with a bad message. Run it once more with
   `-F <file>`. The `commit-msg` hook reads every message too.
 
 ## On GitHub
 
 - **An ordinary red is mended as above,** from the log of the check on your last head.
-- **A cause outside the repository,** such as a download that was down, is not answered with a change to the code. The check is
-  run again once the cause has passed, by `pr-lifecycle`.
+- **A cause outside the repository,** such as a download that was down, is not answered with a change to the code. The check
+  is run again once the cause has passed, by `pr-lifecycle`.
 - **A cancelled run is no result.** Push again only after the check has passed or failed on your last head.

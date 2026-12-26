@@ -183,7 +183,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   2026-07-21): a commit-msg failure (e.g. a >100-char subject) reads
   like a gate failure until the final `husky - <hook> script failed`
   line is read literally. Read that line before diagnosing; the
-  pre-draft `check-commit-message` step in the commit skill collapses
+  pre-draft `check-commit-message` step in the commit-and-push skill collapses
   the whole layer.
 
 ## 2026-07-30 consolidation batch (each measured first-hand in the 07-24→30 window)

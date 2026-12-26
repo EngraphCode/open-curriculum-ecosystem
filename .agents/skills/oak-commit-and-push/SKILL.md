@@ -45,14 +45,16 @@ description: Commit finished work, push it, and mend what a check refuses, on Gi
 5. **Do not touch git's lock file:** do not remove it or wait on it, and do nothing to the process that holds it.
    - If a process holds it, wait for that process to end. If none does, try once more.
    - If it is still locked, or the process hangs, take it to a person.
+   - Only the human engineer may allow its removal, once you have shown that no git process runs.
 6. **What a check or a guard refuses is not done another way,** by hand included, unless the refusal itself names that way
    for your case.
    - Report it, and go on with what does not need it. The same holds if the tool that commits or pushes breaks.
    - A route that loses nothing, such as a merge in place of a rebase, is no way round.
-   - No check is loosened or switched off to get through.
+   - No check is loosened or switched off to get through. Never propose to narrow a check to the staged files.
+   - A command that mends the whole repository runs only while no live peer's file that it covers is uncommitted.
 7. **Stage no secret, key or bulk download,** and no `.env` file.
-8. **Write nothing on GitHub under a person's name where a bot stands for us.** If the bot fails, stop and say so. On
-   ChatGPT Work cloud, that host's page says whose sign-in is used.
+8. **In the acts of this skill, write nothing on GitHub under a person's name where a bot stands for us.** If the bot fails,
+   stop and say so. On ChatGPT Work cloud, that host's page says whose sign-in is used.
 9. **Delete no remote branch by a push.**
 10. **When the human engineer says stop, pause, hold or freeze,** commit and push nothing.
 11. **Mark no breaking change in the message:** not `BREAKING CHANGE` in any letter case, with a space or a hyphen, and no
@@ -68,7 +70,8 @@ description: Commit finished work, push it, and mend what a check refuses, on Gi
 2. **Work in the worktree that holds your branch.** The primary checkout stays on the default branch.
    - If your change is there, make your part of it again in a worktree, and leave the original until the change has merged.
    - If you have no worktree, make one with `set-up-worktree-lane`, whose install brings the hooks.
-   - In the coordination worktree one seat at a time runs git. If that is not you, run none, and name your files to that seat.
+   - In the coordination worktree one seat at a time runs git. If that is not you, run none, and name your files to that
+     seat.
 3. **Read what the commit will hold,** each read in its own call: the branch and `git log -1`,
    `git --no-optional-locks status --short`, `git diff HEAD -- <paths>`, `git diff --cached --name-only`, and each new file.
    - If anything is not as you left it, decide again what the commit holds.
@@ -138,8 +141,8 @@ Read the page whole, before you act at that point.
 
 - **Which host this is:** `bash .agent/setup/is-chatgpt-work-cloud.sh` exits 0 on ChatGPT Work cloud, and
   `bash .agent/setup/is-claude-cloud.sh` on Claude cloud. An exit of 1 means only "not this one", and any other is a fault
-  that stops you. ChatGPT Work cloud has the page above. On Claude cloud every hook runs; where one cannot, follow
-  [its own policy](../../../.agent/claude-harness-integrations/cloud-environment.md#git-hook-policy-for-claude-cloud-sessions-husky0).
+  that stops you. ChatGPT Work cloud has the page above. On Claude cloud every hook runs; where one cannot, follow [its own
+  policy](../../../.agent/claude-harness-integrations/cloud-environment.md#git-hook-policy-for-claude-cloud-sessions-husky0).
 - **The message check:** `pnpm agent-tools:check-commit-message -F <file>`. The types are `build`, `chore`, `ci`, `docs`,
   `feat`, `fix`, `perf`, `refactor`, `revert`, `style` and `test`.
 - **The push:** `pnpm agent-tools merge-bot push --branch <name>`, never a plain `git push`. Only where the checkout has no

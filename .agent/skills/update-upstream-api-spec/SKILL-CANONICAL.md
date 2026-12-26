@@ -48,7 +48,7 @@ alignment (MCP-462, PR #735).
    judged against what it does, do not put the new upstream text into the
    correction, do not take the correction out, and do not turn the test
    green: say what you could not check, and leave the test red. For this test
-   alone, that wins over the order in `gates` to fix every issue: name the
+   alone, that wins over the order in `commit-and-push` to fix every issue: name the
    red in your report, and neither push nor merge while it stands. Only the
    person who asked can choose to turn it green unchecked, once you have put
    the risk to them.

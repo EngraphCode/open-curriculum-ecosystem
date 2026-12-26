@@ -5,20 +5,21 @@ Read this when the status, the difference or the staged list shows a change that
 
 ## What you never do here
 
-- **A change that you did not make is somebody else's.** Do not commit, unstage, undo or tidy it, however old it looks. There are
-  two exceptions: shared records, which the main page names under "Only in this repository", and a fault that a check names in a file that nobody is
-  changing now. Mend that fault and tell its owner, but if the file also holds their uncommitted edits, mend it on disk and do
-  not commit it.
-- **Do nothing that can lose work:** no stash, reset, restore, clean, rebase, amend or forced push, and no checkout of a path,
-  whatever the purpose, pushed or not, and however safe it looks. `git reset HEAD`, which only unstages, is banned too. Only the human
-  engineer's express word for that one act changes this. That he wants the result is not that word, and no word opens an amend, or a forced push to the default branch.
+- **A change that you did not make is somebody else's.** Do not commit, unstage, undo or tidy it, however old it looks.
+  There are two exceptions: shared records, which the main page names under "Only in this repository", and a fault that a
+  check names in a file that nobody is changing now. Mend that fault and tell its owner, but if the file also holds their
+  uncommitted edits, mend it on disk and do not commit it.
+- **Do nothing that can lose work:** no stash, reset, restore, clean, rebase, amend or forced push, and no checkout of a
+  path, whatever the purpose, pushed or not, and however safe it looks. `git reset HEAD`, which only unstages, is banned
+  too. Only the human engineer's express word for that one act changes this. That he wants the result is not that word, and
+  no word opens an amend, or a forced push to the default branch.
 - **What a guard refuses here is not done another way,** by hand included, unless the refusal itself names that way for your
   case.
 
 ## Which files hold what
 
-First read `git --no-optional-locks status --short`, `git diff --cached --name-only` and `git diff HEAD -- <your files>`. Read
-each new file itself, since the difference leaves it out.
+First read `git --no-optional-locks status --short`, `git diff --cached --name-only` and `git diff HEAD -- <your files>`.
+Read each new file itself, since the difference leaves it out.
 
 | Your files | What you do |
 | --- | --- |
@@ -26,8 +27,8 @@ each new file itself, since the difference leaves it out.
 | One of them also holds somebody else's edits | Neither form of commit is safe. Wait until they have committed, or make your change in a worktree of your own |
 
 - **A commit that names its files takes each one whole from disk,** with everything that anybody wrote in it.
-- **A commit that names no file takes all that is staged,** whoever staged it, even what they stage while your hook runs. Joining
-  the add and the commit with `&&` does not close that gap.
+- **A commit that names no file takes all that is staged,** whoever staged it, even what they stage while your hook runs.
+  Joining the add and the commit with `&&` does not close that gap.
 - **Too much is staged?** Leave it staged, and commit your own files by name. Do not wait for a clean staged list, and build
   nothing to get round it.
 - **Told to commit all but one agent's work?** Judge each doubtful file by its difference, and never by its name.
