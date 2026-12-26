@@ -7,7 +7,7 @@
 
 import path from 'node:path';
 
-import { mapErr, ok, type Result } from '@oaknational/result';
+import { err, mapErr, ok, type Result } from '@oaknational/result';
 import type { z } from 'zod';
 
 import { parseFlags } from '../../core/parse-flags.js';
@@ -35,6 +35,7 @@ import {
 import type { Choice, PlacedCases } from './choose-cases.js';
 import type { Ground } from './lay-case.js';
 import { runCases, type AllCases } from './run-cases.js';
+import { withBlocks } from './shared-blocks.js';
 
 /** Where the cases are, from the repository's root. */
 export const CASES_FOLDER = `${ONTOLOGY_FOLDER}/cases`;
@@ -129,8 +130,12 @@ async function readRules(
     if (!read.ok) {
       return read;
     }
+    const whole = withBlocks(read.value);
+    if (!whole.ok) {
+      return err({ name: 'bad-case', message: `${file.path}: ${whole.error}.` });
+    }
     const family = file.path.slice(0, -CASES_ENDING.length);
-    cases.push(...read.value.cases.map((one) => ({ ...one, family })));
+    cases.push(...whole.value.map((one) => ({ ...one, family })));
   }
   return ok(cases);
 }

@@ -59,7 +59,8 @@ rule and one state, so a state that is added needs a reason too. The rule `state
 
 Each plan, record and part has a `plan:MarkOfPart` beside it, with its `plan:textMark`. It is worked out from what is
 stated and not from how the file is typed, in one way for today and for `plan:onMain`, so a rule finds what changed by
-comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`.
+comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`,
+which is of all but the `state`. An agreement to a delivery plan that is only named carries a `plan:outlineMark`.
 `--stamp` writes both. The program that runs the cases stamps each plan that a case changes, so a case says only what it
 changes.
 
@@ -102,6 +103,10 @@ A plan there may have an older form. What of it cannot be read is left out, and 
 `GRAPH plan:onMain { ?plan plan:leftOut plan:hasAgreement }` finds a plan whose agreement was there and could not be read,
 and `plan:leftOutWord` gives the word of a field that has no property today.
 
+When a plan there was agreed is said twice, whatever form that had: `plan:agreedAtTyped` is the time as it was typed, and
+`plan:agreedAtLatest` the latest moment that it can mean, since a day alone, or a time without a zone, may be later than
+it looks. A rule that asks whether an agreement is later compares it with the second.
+
 So a rule on something that was taken out asks three things of main: that it had it, that `plan:leftOut` names its
 property, and that there is any `plan:leftOutWord`. The word cannot be told to be another thing's: a field that was
 renamed since gives only its old word, and a second front matter only "something under no field". This finds each plan
@@ -122,6 +127,19 @@ SELECT ?plan WHERE {
 
 In a case, main held nothing until a change says `"mainHeldThis": true`. It then held the plans as the changes before that
 one leave them, and the changes after it are today's.
+
+## Writing a case
+
+A case says only what it changes in the base set, and a block that several cases of a file share stands once, at the
+head of that file, under a name in plain words that says what the block does:
+
+- `texts` holds texts. A change names one in its `from`, `to` or `text`, as `{{shelf agreed}}`.
+- `steps` holds rows of changes. A case names one among its changes, as `{ "do": "the book is written out" }`.
+
+A name with one curly bracket on each side, such as `{shelf}`, is that of an id in `cases/ground.json`. A name that the
+file does not have is refused, and so are a block that no case uses and a text that names another. When a block is
+wanted for the second time, move it to the head of the file. `cases/rules/agreed.json` is written so, with each
+change on a line of its own.
 
 ## Running the cases
 

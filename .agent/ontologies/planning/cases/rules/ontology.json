@@ -50,6 +50,13 @@
           ]
         },
         {
+          "at": ["in no plan (https://example.org/oce/planning#advisory)"],
+          "changes": [
+            { "ontology": "planning.ttl", "from": "\"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;", "to": "\"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" , \"01a2ae99-3b9c-74d5-9f3c-830acf20f081\" ;" },
+            { "stampOntology": true }
+          ]
+        },
+        {
           "at": [
             "in no plan (https://example.org/oce/planning#onMain)"
           ],
@@ -1941,6 +1948,51 @@
               "stampOntology": true
             }
           ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aMark)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:MarkOfPart a owl:Class ;",
+              "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:agreementMark \"0123456789abcde\" , \"0123456789abcdf\" .\n\nplan:MarkOfPart a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aMark)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:MarkOfPart a owl:Class ;",
+              "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:outlineMark \"0123456789abcde\" , \"0123456789abcdf\" .\n\nplan:MarkOfPart a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aMark)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:MarkOfPart a owl:Class ;",
+              "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:outlineMark \"0123\" .\n\nplan:MarkOfPart a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [
@@ -1948,7 +2000,7 @@
           {
             "ontology": "planning.ttl",
             "from": "plan:MarkOfPart a owl:Class ;",
-            "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:agreementMark \"0123456789abcde\" , \"0123456789abcdf\" .\n\nplan:MarkOfPart a owl:Class ;"
+            "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:agreementMark \"0123456789abcde\" ; plan:outlineMark \"0123456789abcdf\" .\n\nplan:MarkOfPart a owl:Class ;"
           },
           {
             "stampOntology": true
@@ -1980,7 +2032,7 @@
           {
             "ontology": "planning.ttl",
             "from": "plan:MarkOfPart a owl:Class ;",
-            "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:agreementMark \"0123456789abcde\" , \"0123456789abcdf\" .\n\nplan:MarkOfPart a owl:Class ;"
+            "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:agreementMark \"0123456789abcde\" ; plan:outlineMark \"0123456789abcdf\" .\n\nplan:MarkOfPart a owl:Class ;"
           },
           {
             "stampOntology": true

@@ -138,8 +138,8 @@ describe('a stamp', () => {
     expect(await stamp(text)).toMatch(/^version: [0-9a-f-]{36}$/mu);
   });
 
-  it('makes an agreement to a strategic plan one to its state, and to no other plan', async () => {
-    expect(await agreedAs('StrategicPlan', 'active')).not.toBe(
+  it('leaves the state out of an agreement, at every level', async () => {
+    expect(await agreedAs('StrategicPlan', 'active')).toBe(
       await agreedAs('StrategicPlan', 'sketch'),
     );
     expect(await agreedAs('DeliveryPlan', 'live')).toBe(await agreedAs('DeliveryPlan', 'written'));
@@ -163,9 +163,6 @@ describe('a stamp', () => {
   it('reads a type in quotes as the same type without them', async () => {
     const card = await stamp(PLAN.replace('WorkPlan', '"JobCard"'));
 
-    expect(await agreedAs('"StrategicPlan"', 'active')).not.toBe(
-      await agreedAs('"StrategicPlan"', 'sketch'),
-    );
     expect(await agreedAs('"DeliveryPlan"', 'live')).toBe(
       await agreedAs('"DeliveryPlan"', 'written'),
     );

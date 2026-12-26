@@ -34,6 +34,7 @@ plan:MarkOfPart a owl:Class .
 plan:markOf a owl:ObjectProperty .
 plan:textMark a owl:DatatypeProperty .
 plan:agreementMark a owl:DatatypeProperty .
+plan:outlineMark a owl:DatatypeProperty .
 `;
 const relation = {
   path: 'queries/relations/carries.rq',

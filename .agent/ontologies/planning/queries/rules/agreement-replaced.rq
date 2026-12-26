@@ -1,0 +1,51 @@
+# Compares the agreement of each plan with the one that the main branch has for the same plan, and each agreement with the plans that it is of there.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+# "something under no field" is what main held in a second front matter, where an agreement may have stood.
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    GRAPH plan:onMain {
+      { ?subject plan:hasAgreement ?was }
+      UNION
+      { ?subject plan:leftOut plan:hasAgreement }
+      UNION
+      { ?subject plan:leftOutWord ?old . FILTER(STRSTARTS(?old, "agreed") || ?old = "something under no field") }
+    }
+    ?subject a ?level .
+    # The same agreement, in every part. A mark is of what could be read, so what could not be is asked for too.
+    FILTER NOT EXISTS {
+      ?subject plan:hasAgreement ?same .
+      ?mark plan:markOf ?same ; plan:textMark ?text .
+      GRAPH plan:onMain { ?subject plan:hasAgreement ?same . ?mark plan:textMark ?text }
+      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:leftOut plan:hasAgreement } }
+      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:leftOutWord ?word } FILTER(STRSTARTS(?word, "agreed") || ?word = "something under no field") }
+    }
+    # The same agreement, which had no id there: that time and no other, of the same text, with nothing else unread that could have been a part of either.
+    FILTER NOT EXISTS {
+      ?subject plan:hasAgreement/plan:agreedAt ?time .
+      ?marks plan:markOf ?subject ; plan:agreementMark ?covered .
+      GRAPH plan:onMain { ?subject plan:leftOut plan:hasAgreement ; plan:agreedAtTyped ?typed . ?marks plan:agreementMark ?covered }
+      FILTER(STR(?time) = ?typed)
+      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:agreedAtTyped ?another } FILTER(?another != ?typed) }
+      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:hasAgreement ?known } }
+      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:leftOut ?unread } FILTER(?unread != plan:hasAgreement) }
+      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:leftOutWord ?left } }
+    }
+    # One with an id of its own, later than the latest moment that any time typed there can mean.
+    FILTER NOT EXISTS {
+      ?subject plan:hasAgreement ?new .
+      ?new plan:agreedAt ?at .
+      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:hasAgreement ?new } }
+      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:agreedAtLatest ?before } FILTER(?at <= ?before) }
+    }
+    BIND("On the main branch this plan has an agreement of the human engineer, or something that cannot be read and may have been one. Here it is gone or changed, and no later one takes its place. An agreement stays exactly as it is until he agrees again. If `agreed` on the main branch has the form of today, put it back as it is there. If all that it lacks is an `id`, and the plan still says what it says there, write it as one entry with `id: new`, in `at` the time exactly as it stands there, and `version: new`. In every other case, such as a time without a zone, a day alone, or a plan that has to change, ask him to agree to the plan as it now stands. Then write that agreement in place of the old one, with `id: new`, the time of his words in `at`, and `version: new`. That time has to be later than the old one, and an old day alone lasts until it has ended everywhere in the world. Then run `pnpm agent-tools:plans --stamp`." AS ?message)
+  } UNION {
+    ?subject plan:hasAgreement ?moved .
+    GRAPH plan:onMain { ?other plan:hasAgreement ?moved }
+    FILTER(?other != ?subject)
+    BIND("The agreement in this plan is one that the human engineer gave to another plan, as the main branch shows. An agreement is to one plan, and does not move to another. Take it out of this plan. If this plan needs his agreement, ask him for it, and write it with `id: new`, the time of his words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`." AS ?message)
+  }
+  BIND(sh:Violation AS ?severity)
+}

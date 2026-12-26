@@ -1076,7 +1076,14 @@ plan:textMark a owl:DatatypeProperty ;
 plan:agreementMark a owl:DatatypeProperty ;
   dcterms:identifier "01a2b00e-29db-765d-8ce1-f0814a1eab00" ;
   rdfs:label "agreement mark"@en ;
-  skos:definition "A mark that an agreement to a plan can carry. One is the text mark with `state` left out too. The other is of the outline alone, which is all that a plan that is only named has: its title, its parent, its place, its intent and the criteria that it advances. An agreement to a strategic plan carries the text mark instead, since it is an agreement to its state too."@en ;
+  skos:definition "The mark that an agreement to a plan carries: the text mark with `state` left out too, so that every part of the plan is in it, its stages and its checkpoints among them. A part has none."@en ;
+  rdfs:domain plan:MarkOfPart ;
+  rdfs:range xsd:string .
+
+plan:outlineMark a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b027-9a7b-7bb8-907e-68ab5ed6add3" ;
+  rdfs:label "outline mark"@en ;
+  skos:definition "The mark that an agreement carries to a delivery plan that was only named when he agreed. It is of the outline alone: its title, its parent, its place, its intent and the criteria that it advances. A part has none."@en ;
   rdfs:domain plan:MarkOfPart ;
   rdfs:range xsd:string .
 
@@ -1218,6 +1225,21 @@ plan:leftOutWord a owl:DatatypeProperty ;
   rdfs:domain rdfs:Resource ;
   rdfs:range xsd:string ;
   skos:example "judged_by" .
+
+plan:agreedAtTyped a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b040-012b-7e21-8f3d-3bfa0b6543eb" ;
+  rdfs:label "agreed at, as typed"@en ;
+  skos:definition "A time that a plan of the main branch gave under a field whose word begins with `agreed`, as it was typed, also where the form of that field cannot be read today. It stands in `plan:onMain` alone, so no shape lets a plan of today have it."@en ;
+  rdfs:domain rdfs:Resource ;
+  rdfs:range xsd:string ;
+  skos:example "2026-01-07" .
+
+plan:agreedAtLatest a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b040-012b-7346-b673-34470330d784" ;
+  rdfs:label "agreed at the latest"@en ;
+  skos:definition "The latest moment that such a time can mean: a day alone lasts to its end, and a time without a zone is that of the last zone in the world to reach it. An agreement is known to be later only where it is after this. It stands in `plan:onMain` alone, so no shape lets a plan of today have it."@en ;
+  rdfs:domain rdfs:Resource ;
+  rdfs:range xsd:dateTime .
 
 # ---------------- what is said of a rule
 

@@ -27,6 +27,8 @@ export interface ReadPlan extends PlanFileParts {
   readonly ids: PlanIds;
   /** What is not in today's form, in a file that is read as far as it goes. */
   readonly leftOut: readonly PlanFault[];
+  /** All that was typed, in a file that is read as far as it goes. */
+  readonly typed?: readonly TypedValue[];
 }
 
 export interface LoadedPlan {
@@ -80,7 +82,7 @@ export async function loadPlan(
     origin,
     address: context.base + plan.ids.plan,
     forms: plan.page.forms,
-    values: typedValues(frontMatter),
+    values: plan.typed ?? typedValues(frontMatter),
     quads,
     subjects: [...quads.map(({ subject }) => subject.value), ...parts],
     leftOut: plan.leftOut,

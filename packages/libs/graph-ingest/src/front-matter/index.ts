@@ -26,4 +26,5 @@ export type {
   PlanOrigin,
   PlanText,
   TypedFile,
+  TypedValue,
 } from './types.js';

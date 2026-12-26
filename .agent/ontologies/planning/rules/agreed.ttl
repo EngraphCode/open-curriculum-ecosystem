@@ -1,4 +1,5 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix plan: <https://example.org/oce/planning#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rule: <https://example.org/oce/planning-shapes#> .
@@ -13,10 +14,18 @@ rule:agreed-ahead a plan:Rule ;
 
 rule:agreed-text a plan:Rule ;
   dcterms:identifier "01a2aea3-130a-75e2-8552-f257782ca91a" ;
-  rdfs:comment "Compares the mark in the version that was agreed with the marks of the plan as it stands and of its outline, for each plan that has not ended. For a strategic plan, `state` is in the mark." ;
+  rdfs:comment "Compares the mark in the version that was agreed with that of the plan as it now stands without its `state`, for each plan, ended or not. For a delivery plan that is only named, or whose agreement the main branch has already, the mark of its outline will do." ;
+  plan:meansState plan:named ;
   sh:severity sh:Violation .
+[] a owl:Axiom ; owl:annotatedSource rule:agreed-text ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:named ;
+  plan:meansStateBecause "A plan that is `named` is no more than its outline, so an agreement to it is to that." .
 
 rule:not-agreed a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa71-75bd-8aac-bfed8c91c78f" ;
   rdfs:comment "Follows the path up from each delivery plan that is live or has yielded, and from each open work plan that stands by itself, and looks for an agreement to it or to a delivery plan or strategic plan above it. A critical advisory on a thing in use needs none." ;
+  sh:severity sh:Violation .
+
+rule:agreement-replaced a plan:Rule ;
+  dcterms:identifier "01a2b022-8ee4-705e-96ad-63dbeb3b072c" ;
+  rdfs:comment "Compares the agreement of each plan, in every part, with the one that the main branch has for the same plan, and where they differ asks for another `id` and a later `at`. An agreement that could not be read there in full counts as another. One that had no `id` there is the same only with the same time as it was typed, for the same text, and where nothing else of the plan there was left unread. It compares the plans of the agreement too. Whether an agreement has the mark of the present text is for `agreed-text`." ;
   sh:severity sh:Violation .

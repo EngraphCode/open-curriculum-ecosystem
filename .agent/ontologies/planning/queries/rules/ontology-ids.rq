@@ -18,21 +18,19 @@ WHERE {
   }
   FILTER(isIRI(?subject))
   {
-    SELECT ?subject (COUNT(DISTINCT ?id) AS ?ids)
-    WHERE {
-      ?subject a ?any .
-      OPTIONAL {
-        ?subject dcterms:identifier ?id .
-        FILTER(REGEX(STR(?id), "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"))
-      }
+    ?subject a ?any .
+    FILTER NOT EXISTS {
+      ?subject dcterms:identifier ?id .
+      FILTER(REGEX(STR(?id), "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"))
     }
-    GROUP BY ?subject
-  }
-  FILTER(?ids != 1 || EXISTS {
+  } UNION {
+    ?subject dcterms:identifier ?one , ?more .
+    FILTER(!sameTerm(?one, ?more))
+  } UNION {
     ?subject dcterms:identifier ?own .
     ?other dcterms:identifier ?own .
     FILTER(?other != ?subject)
-  })
+  }
   BIND(sh:Violation AS ?severity)
   BIND("This part of the ontology needs one `dcterms:identifier`, a UUIDv7 in lower case that nothing else has. The ontology is at fault, and no plan." AS ?message)
 }

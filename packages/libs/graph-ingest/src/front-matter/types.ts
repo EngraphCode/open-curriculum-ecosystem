@@ -51,6 +51,8 @@ export interface PlanOrigin {
 /** A single value of the front matter, under the field that it is typed in. */
 export interface TypedValue {
   readonly key: string;
+  /** The fields that `key` stands in, the outermost first. Given for a file that is read as far as it goes. */
+  readonly under?: readonly string[];
   readonly value: string;
   /** The line of the file on which the value starts, counted from 1. */
   readonly line: number;
@@ -69,7 +71,10 @@ export interface FrontMatterGraph {
   readonly origins: ReadonlyMap<string, PlanOrigin>;
   /** What a reader sees of the page of every plan, by the plan's address. */
   readonly pages: ReadonlyMap<string, PageForms>;
-  /** What each file gives in its front matter, and on which lines. */
+  /**
+   * What each file gives in its front matter, and on which lines. Of a file that is read as far as it
+   * goes it is all that was typed, with what is left out of the statements and a second front matter.
+   */
   readonly typed: readonly TypedFile[];
   /** What is not in today's form in files that are read as far as they go. None in any others. */
   readonly leftOut: readonly LeftOutField[];
