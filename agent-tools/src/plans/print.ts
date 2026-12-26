@@ -4,6 +4,7 @@
  * @packageDocumentation
  */
 
+import type { Causes } from './causes.js';
 import type { PlanCheck, PlanFault } from './check-plans.js';
 import { inOrder } from './in-order.js';
 import { placeName } from './places.js';
@@ -33,11 +34,12 @@ export function onOneLine(text: string): string {
 
 /** One fault on one line. */
 function faultLine(fault: PlanFault): string {
-  const { place, part, title, heldBy, rule, message, field } = fault;
-  const titled = title === undefined ? '' : ` (${title})`;
+  const { part, title, heldBy, rule, message, field } = fault;
+  const place = fault.inWords ?? fault.place;
+  const named = title === undefined ? place : `${title} (${place})`;
   const inFile = part === undefined ? '' : ` at ${part}`;
   const plan = placeName({
-    place: `${place}${titled}${inFile}`,
+    place: `${named}${inFile}`,
     ...(heldBy !== undefined && { heldBy }),
   });
   const at = field === undefined ? '' : ` [${field}]`;
@@ -53,16 +55,35 @@ export function section(
   return [`${title} (${count})`, ...(lines.length === 0 ? ['none'] : lines)];
 }
 
-function faultLines(faults: readonly PlanFault[]): readonly string[] {
+const byPlace = (a: PlanFault, b: PlanFault): number =>
+  inOrder(a.place, b.place) || inOrder(faultLine(a), faultLine(b));
+
+/** Each fault that follows from nothing, the one with the most that follow first, and those under it. */
+function faultLines(faults: readonly PlanFault[], causes: Causes): readonly string[] {
+  const under = (cause: PlanFault): readonly PlanFault[] =>
+    faults.filter((fault) => causes.get(fault) === cause).toSorted(byPlace);
   return faults
-    .toSorted((a, b) => inOrder(a.place, b.place) || inOrder(faultLine(a), faultLine(b)))
-    .map(faultLine);
+    .filter((fault) => !causes.has(fault))
+    .map((cause) => ({ cause, following: under(cause) }))
+    .toSorted((a, b) => b.following.length - a.following.length || byPlace(a.cause, b.cause))
+    .flatMap(({ cause, following }) => [
+      faultLine(cause),
+      ...(following.length === 0
+        ? []
+        : [
+            `  Mend that first. What follows from it, and ends with it (${String(following.length)}):`,
+          ]),
+      ...following.map((fault) => `  ${faultLine(fault)}`),
+    ]);
 }
 
 const NO_RULE_RUN = 'No rule was run, and which work is ready is not known.';
 
 /** The errors of a check, under a heading with their count. */
-export function printCheck({ rulesRan, faults }: PlanCheck): readonly string[] {
-  const errors = section('Errors', faultLines(faults));
+export function printCheck(
+  { rulesRan, faults }: PlanCheck,
+  causes: Causes = new Map(),
+): readonly string[] {
+  const errors = section('Errors', faultLines(faults, causes), String(faults.length));
   return rulesRan ? errors : [...errors, '', NO_RULE_RUN];
 }

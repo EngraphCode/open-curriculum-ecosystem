@@ -69,6 +69,8 @@ export interface RelationError extends Omit<GraphError, 'name'> {
 /** The plans of one run as one graph, with the terms of the ontology in it. */
 export interface PlanningGraph {
   readonly quads: readonly Quad[];
+  /** All of them but the relations that are derived. */
+  readonly stated: readonly Quad[];
   /** The file of every plan and of every part of one, by its value. */
   readonly origins: ReadonlyMap<string, PlanOrigin>;
   /** The address of each file's own plan or record, and of none of its parts. */
@@ -164,6 +166,18 @@ export function ruleNames({ shapes, ruleQueries }: PlanningOntology): readonly s
   );
 }
 
+/** A graph with other statements in it, and the relations derived from them again. */
+export function withStated<T extends Omit<PlanningGraph, 'quads' | 'stated'>>(
+  graph: T,
+  stated: readonly Quad[],
+  relations: readonly ReadyRelation[],
+): Result<T & Pick<PlanningGraph, 'quads' | 'stated'>, RelationError> {
+  const derived = derive(stated, relations);
+  return derived.ok
+    ? ok({ ...graph, stated, quads: [...stated, ...derived.value] })
+    : err({ ...derived.error, name: 'bad-relation' });
+}
+
 /**
  * Make one graph of the plans, the decision records, the terms of the ontology, what the
  * program finds out about the run, and the relations that are derived from all of these.
@@ -188,14 +202,7 @@ export async function buildGraph(
     ...quads,
     ...partFacts(quads, classes),
   ];
-  const derived = mapErr(derive(stated, relations), (error) => [
-    { ...error, name: 'bad-relation' as const },
-  ]);
-  if (!derived.ok) {
-    return derived;
-  }
-  return ok({
-    quads: [...stated, ...derived.value],
+  const graph = {
     origins,
     wholes: new Set(
       quads
@@ -203,5 +210,6 @@ export async function buildGraph(
         .map(({ subject }) => subject.value),
     ),
     words: wordsOf(context),
-  });
+  };
+  return mapErr(withStated(graph, stated, relations), (error) => [error]);
 }
