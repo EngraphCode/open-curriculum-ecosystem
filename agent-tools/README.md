@@ -579,8 +579,10 @@ The Claude Code statusline is rendered by the built adapter
 `dist/src/claude/statusline-identity.js`, invoked via the project shim
 `.claude/scripts/statusline-identity.mjs` (configured in
 `.claude/settings.json` `statusLine`). It reads the JSON payload Claude
-Code passes on stdin and renders identity, coordination glyphs, model,
-context/usage percentages, and git location. Environment controls:
+Code passes on stdin and renders identity, marks, model, context/usage percentages,
+and git location. What each mark means is in
+[Developer Experience](../docs/engineering/developer-experience.md#what-the-rows-show).
+Environment controls:
 
 - `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`,
   `jcdotnet`, `engraph` or `practice`. Unset or blank, there is no logo. A name

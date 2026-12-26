@@ -13,8 +13,7 @@ your own active claim through the collaboration-state helper when available,
 and leave an artefact proving the registry was
 consulted. When the session is playing a named coordination role
 (director, peer, marshal, curator, implementer, ...), pass it via
-`--role <role>` on `claims open` so peers and glance surfaces (such as
-the statusline session-shape indicators) can resolve the team shape from
+`--role <role>` on `claims open` so peers and glance surfaces can resolve the team shape from
 the registry; the vocabulary is open and honest-by-convention. If no
 entries other than your own exist and the comms log shows no live peer,
 the session is solo: record your claim, read the registry and the log once

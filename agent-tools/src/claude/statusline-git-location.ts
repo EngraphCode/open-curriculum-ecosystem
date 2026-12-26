@@ -156,7 +156,7 @@ export type CoordinationBranch =
   | { readonly kind: 'error'; readonly detail: string };
 
 /**
- * Resolve the coordination branch to render from the team shape, the primary
+ * Resolve the coordination branch to render from the primary
  * checkout's branch and name, and this session's working branch and worktree name.
  *
  * Each coordination token is shown only when it diverges from its working-side
