@@ -12,7 +12,7 @@ todos:
     content: "Cross-session analysis: at the next /jc-consolidate-docs after the third E1 session, aggregate [E1]-tagged napkin entries; tally strengthening / weakening / falsifying observations per primitive; propose graduation, replacement, or amendment."
     status: pending
   - id: e1-reflect
-    content: "Subjective reflection: optional after each session, recommended after the third pairing's session — capture in .agent/experience/<date>-<agent>-<theme>.md if texture-shifts emerge."
+    content: "Subjective reflection: optional after each session, recommended after the third pairing's session — capture in an experience file, kept where the formation letter is, if texture-shifts emerge."
     status: pending
   - id: e2-author-when-runnable
     content: "E2 (adversarial timestamp drift probe) — author prompts when a session is specifically scoped to test cure (vi); do NOT run E2 instrumentation during ARC A1/B0 work."
@@ -126,7 +126,7 @@ for the hypothesis. It does not govern:
 | Capture mechanism | `[E1]`-tagged napkin entries per session, structured surprise format, classified per falsification-criteria. |
 | Per-session analysis | At session-close, the agent classifies each observation as falsifying / weakening / strengthening which primitive. |
 | Cross-session analysis | At `/jc-consolidate-docs` after the third E1 session, aggregate and tally per primitive. |
-| Reflection cadence | Light per-session (the napkin entry). Deep at consolidation. Subjective (`.agent/experience/`) optional per session, recommended after the third pairing. |
+| Reflection cadence | Light per-session (the napkin entry). Deep at consolidation. Subjective (an experience file) optional per session, recommended after the third pairing. |
 | Graduation criteria | Multiple strengthening observations across distinct sessions and pairings; zero falsifying. Owner approval required before graduating to ADR/PDR/rule. |
 | Falsification criteria | Multiple instances across distinct sessions falsify (per `falsification-criteria.md`). Amendment to hypothesis is amendment-only; owner approval required before rollback of any already-graduated doctrine. |
 | Plan revision cadence | As evidence accumulates. Revisions land as plan-body amendments after each consolidation cycle that produces graduations or falsifications. No fixed schedule. |
