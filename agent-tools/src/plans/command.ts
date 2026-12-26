@@ -83,6 +83,7 @@ async function answerLines(
     printed.nobodyActing,
     printed.yielded,
     printed.unwrittenProofs,
+    printed.withoutAgreement,
     ...(withMap ? [printed.map] : []),
   ];
   return ok(apart(sections));

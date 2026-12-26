@@ -537,7 +537,7 @@ plan:hasWording a owl:ObjectProperty ;
 plan:hasAgreement a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-7da2-ace1-f8e4cb98adb2" ;
   rdfs:label "agreed"@en ;
-  skos:definition "The human engineer's agreement to this plan: when he gave it, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan by itself."@en ;
+  skos:definition "The human engineer's agreement to this plan: when he gave it, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan or a job card by itself."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:Agreement ;
   rdfs:subPropertyOf plan:holds .

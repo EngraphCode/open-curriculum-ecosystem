@@ -1,6 +1,6 @@
 /**
  * What the requests are, what is in progress, which work is ready, what the rest waits for, what is stated with
- * nobody acting on it, which proofs nobody writes yet, and what serves what: the rows of the answer queries, joined.
+ * nobody acting on it, which proofs nobody writes yet, what goes ahead with no agreement, and what serves what: the rows of the answer queries, joined.
  *
  * What a query already says is not judged again here.
  *
@@ -19,6 +19,7 @@ import {
   readRows,
   readUnknownRequest,
   readUnwrittenProof,
+  readWithoutAgreement,
   readYielded,
   type AnswerError,
   type BlockedRow,
@@ -29,6 +30,7 @@ import {
   type RequestRow,
   type UnknownRequest,
   type UnwrittenProof,
+  type WithoutAgreement,
   type YieldedPlan,
 } from './answer-rows.js';
 
@@ -42,6 +44,7 @@ export interface AnswerRows {
   readonly idle: readonly Row[];
   readonly yielded: readonly Row[];
   readonly unwrittenProofs: readonly Row[];
+  readonly withoutAgreement: readonly Row[];
   readonly map: readonly Row[];
 }
 
@@ -78,6 +81,8 @@ export interface Answers extends RequestAnswers {
   readonly nobodyActing: readonly NobodyActing[];
   readonly yielded: readonly YieldedPlan[];
   readonly unwrittenProofs: readonly UnwrittenProof[];
+  /** Those of one thing stand together. */
+  readonly withoutAgreement: readonly WithoutAgreement[];
   readonly map: readonly MapNode[];
 }
 
@@ -89,6 +94,7 @@ interface ReadAnswers extends RequestAnswers {
   readonly idle: readonly PlanName[];
   readonly yielded: readonly YieldedPlan[];
   readonly unwrittenProofs: readonly UnwrittenProof[];
+  readonly withoutAgreement: readonly WithoutAgreement[];
   readonly map: readonly MapRow[];
 }
 
@@ -147,6 +153,10 @@ function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, Answer
   if (!waiting.ok) {
     return waiting;
   }
+  const withoutAgreement = readRows(rows.withoutAgreement, origins, readWithoutAgreement);
+  if (!withoutAgreement.ok) {
+    return withoutAgreement;
+  }
   const map = readRows(rows.map, origins, readMapRow);
   return map.ok
     ? ok({
@@ -155,6 +165,7 @@ function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, Answer
         candidates: candidates.value,
         blocked: blocked.value,
         livePlans: livePlans.value,
+        withoutAgreement: withoutAgreement.value,
         map: map.value,
       })
     : map;
@@ -227,6 +238,7 @@ export function answersOf(rows: AnswerRows, origins: Origins): Result<Answers, A
     nobodyActing: nobodyActing(read.value, ready),
     yielded: read.value.yielded,
     unwrittenProofs: read.value.unwrittenProofs,
+    withoutAgreement: read.value.withoutAgreement,
     map: mapOf(read.value.map),
   });
 }

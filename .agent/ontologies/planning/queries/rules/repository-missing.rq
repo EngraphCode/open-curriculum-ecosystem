@@ -1,4 +1,4 @@
-# Compares the repositories that the lists name with those whose plans were read, and looks, for each two that were read, whether a path of lists leads from one to the other, in the lists of today or in those of the main branch.
+# Compares the repositories that the lists name with those whose plans were read, and looks, for each two that were read, whether a path of lists leads from one to the other, in the lists of today, in those of the main branch, or over from the one to the other once.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -15,8 +15,11 @@ WHERE {
       WHERE {
         ?run plan:readsRepository ?repository , ?away .
         FILTER NOT EXISTS { ?repository (^(plan:listOf|plan:readWith)/(plan:listOf|plan:readWith))+ ?away }
-        # A name that leaves a list does so in a run that still reads its repository.
-        FILTER NOT EXISTS { GRAPH plan:onMain { ?repository (^(plan:listOf|plan:readWith)/(plan:listOf|plan:readWith))+ ?away } }
+        # A name that leaves a list does so in a run that still reads its repository, and another may come in the same
+        # change. So a path may go over once between the lists of today and those of the main branch. Each repository has
+        # a list today, which ties it to itself, so a path through the lists of the main branch alone is one of these.
+        FILTER NOT EXISTS { ?repository (^(plan:listOf|plan:readWith)/(plan:listOf|plan:readWith))+ ?middle . GRAPH plan:onMain { ?middle (^(plan:listOf|plan:readWith)/(plan:listOf|plan:readWith))+ ?away } }
+        FILTER NOT EXISTS { ?away (^(plan:listOf|plan:readWith)/(plan:listOf|plan:readWith))+ ?middle . GRAPH plan:onMain { ?middle (^(plan:listOf|plan:readWith)/(plan:listOf|plan:readWith))+ ?repository } }
       }
       GROUP BY ?repository
     }

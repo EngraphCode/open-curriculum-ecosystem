@@ -126,6 +126,12 @@
         "from": "{{new work for the shelf}}",
         "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
       }
+    ],
+    "the notice of opening hours gets its line on Saturday back": [
+      {
+        "write": "example/work-plans/hours.md",
+        "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- A household knows before it leaves home whether the library is open.\n"
+      }
     ]
   },
   "cases": [
@@ -327,6 +333,37 @@
               "to": "state: stopped\n{{why it was dropped}}"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/more.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
+            },
+            {
+              "do": "the book is written out, with a work plan of its own"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "agreed:\n",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/delivery-plans/book.md"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000030\n    plan: {book}",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000030\n    thing: {thing}"
+            }
+          ]
         }
       ],
       "twins": [
@@ -381,12 +418,7 @@
         ],
         [
           {
-            "do": "a second work plan like that of the list"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "{{new work for the shelf}}",
-            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
+            "do": "the notice of opening hours gets its line on Saturday back"
           }
         ],
         [
@@ -401,12 +433,12 @@
         ],
         [
           {
-            "do": "a second work plan like that of the list"
+            "do": "the notice of opening hours gets its line on Saturday back"
           },
           {
-            "in": "example/work-plans/alone.md",
-            "from": "{{new work for the shelf}}",
-            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+            "in": "example/work-plans/hours.md",
+            "from": "    thing: {thing}\n",
+            "to": "    thing: {thing}\nagreed:\n  - id: {hours-agreed}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
           }
         ],
         [
@@ -435,6 +467,45 @@
             "in": "example/work-plans/alone.md",
             "from": "{{new work for the shelf}}",
             "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+          }
+        ],
+        [
+          {
+            "do": "the notice of opening hours gets its line on Saturday back"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/hours.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    text: Nobody has used it after two open mornings.\n",
+            "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
+          },
+          {
+            "do": "the book is written out, with a work plan of its own"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "agreed:\n",
+            "to": ""
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/delivery-plans/book.md"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000030\n    plan: {book}",
+            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000030\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
           }
         ]
       ]

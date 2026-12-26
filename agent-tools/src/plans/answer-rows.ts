@@ -58,6 +58,16 @@ export interface UnwrittenProof {
   readonly criterion: string;
 }
 
+/** A plan or a job card that restores a thing in use, and that goes ahead or has ended with no agreement to it. */
+export interface WithoutAgreement {
+  readonly plan: PlanName;
+  /** The word for the kind of the work, such as `bug fix`. */
+  readonly kind: string;
+  readonly state: string;
+  /** What it restores. */
+  readonly thing: PlanName;
+}
+
 /** A request of a register, as far as it is counted. */
 export interface RequestRow {
   readonly repository: string;
@@ -172,6 +182,25 @@ export function readUnwrittenProof(
   return kind === undefined || criterion === undefined
     ? badRow('unwritten-proofs.rq', 'no ?kind or no ?criterion')
     : ok({ plan: plan.value, file: textOf(row, 'file'), kind, criterion });
+}
+
+export function readWithoutAgreement(
+  row: Row,
+  origins: Origins,
+): Result<WithoutAgreement, AnswerError> {
+  const plan = readName(row, origins, 'without-an-agreement.rq');
+  const thing = readName(row, origins, 'without-an-agreement.rq', ['thing', 'thingTitle']);
+  const kind = textOf(row, 'kind');
+  const state = textOf(row, 'state');
+  if (!plan.ok) {
+    return plan;
+  }
+  if (!thing.ok) {
+    return thing;
+  }
+  return kind === undefined || state === undefined
+    ? badRow('without-an-agreement.rq', 'no ?kind or no ?state')
+    : ok({ plan: plan.value, kind, state, thing: thing.value });
 }
 
 export function readRequest(row: Row): Result<RequestRow, AnswerError> {
