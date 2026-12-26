@@ -18,16 +18,18 @@ import { readJson } from './read-json.js';
 
 const id = z.uuidv7('give a UUIDv7 in lower case').lowercase('give a UUIDv7 in lower case');
 
+const at = z.union([z.iso.datetime({ offset: true }), z.iso.date()], {
+  error:
+    'give the whole time of the words with its zone, such as 2001-02-03T04:05:06Z, or the day alone, such as 2001-02-03, where no time is known',
+});
+
 const request = z.object({
   id,
   wordings: z
     .array(
       z.object({
         id,
-        at: z.union([z.iso.datetime({ offset: true }), z.iso.date()], {
-          error:
-            'give the whole time of the words with its zone, such as 2001-02-03T04:05:06Z, or the day alone, such as 2001-02-03, where no time is known',
-        }),
+        at,
         words: z.string(),
       }),
     )
@@ -38,8 +40,37 @@ const request = z.object({
 
 type Request = z.output<typeof request>;
 
+/** The messages of one source over a time, and whether somebody has looked in each for a request. */
+const stretch = z.object({
+  source: z.string().min(1),
+  from: at,
+  /** Where it is left out, the stretch has not ended. */
+  to: at.optional(),
+  goneThrough: z.boolean(),
+});
+
+export type Stretch = z.output<typeof stretch>;
+
 /** What is read of a register. The rest of it is for the check that the register has of its own. */
-const register = z.object({ requirements: z.array(request) });
+const register = z.object({
+  requirements: z.array(request),
+  stretches: z.array(stretch).optional(),
+});
+
+/** What a register holds, and what it does not. */
+export interface RegisterRead {
+  readonly repository: string;
+  /** How many requests it holds. */
+  readonly holds: number;
+  /** Each stretch of messages that nobody has gone through, or nothing where the register does not speak of them. */
+  readonly notGoneThrough: readonly Stretch[] | undefined;
+}
+
+/** The requests of a repository, each as a file, and its register where it names one. */
+export interface RequestsRead {
+  readonly requests: readonly PlanText[];
+  readonly register: RegisterRead | undefined;
+}
 
 /** The first id that stands twice in the register. */
 function idHeldTwice(requests: readonly Request[]): string | undefined {
@@ -107,9 +138,9 @@ interface WhoseRegister {
 export async function readRequests(
   { repository, top, lists: { register_of_requests: file } }: WhoseRegister,
   fileSystem: PlanFileSystem,
-): Promise<Result<readonly PlanText[], CouldNotRunError>> {
+): Promise<Result<RequestsRead, CouldNotRunError>> {
   if (file === undefined) {
-    return ok([]);
+    return ok({ requests: [], register: undefined });
   }
   const place = `${repository}/${file}`;
   const read = await readOne(fileSystem, top, file);
@@ -126,17 +157,23 @@ export async function readRequests(
   if (!held.ok) {
     return err({ name: 'bad-register', message: held.error.message });
   }
-  const { requirements } = held.value;
+  const { requirements, stretches } = held.value;
   const why = whyBadTogether(requirements);
-  return why === undefined
-    ? ok(
-        requirements.map((one) => ({
-          repository,
-          path: `${file}, request ${one.id}`,
-          pathInGraph: file,
-          text: frontMatterOf(one),
-          isRecord: true,
-        })),
-      )
-    : err({ name: 'bad-register', message: `${place}: ${why}` });
+  if (why !== undefined) {
+    return err({ name: 'bad-register', message: `${place}: ${why}` });
+  }
+  return ok({
+    requests: requirements.map((one) => ({
+      repository,
+      path: `${file}, request ${one.id}`,
+      pathInGraph: file,
+      text: frontMatterOf(one),
+      isRecord: true,
+    })),
+    register: {
+      repository,
+      holds: requirements.length,
+      notGoneThrough: stretches?.filter(({ goneThrough }) => !goneThrough),
+    },
+  });
 }

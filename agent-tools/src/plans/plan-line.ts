@@ -6,6 +6,7 @@
 
 import type { PlanName } from './answer-rows.js';
 import { onOneLine } from './print.js';
+import type { RegisterRead } from './read-requests.js';
 
 export const planText = ({ place, title }: PlanName): string => `${title} (${place})`;
 
@@ -21,4 +22,6 @@ export const LIST_UNDER_ERRORS =
 export interface ListContext {
   /** Whether a plan breaks a rule, so that a plan may be missing from the list. */
   readonly isUnderErrors: boolean;
+  /** Each register of requests that was read. */
+  readonly registers: readonly RegisterRead[];
 }

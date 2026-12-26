@@ -15,6 +15,10 @@ export const registerFiles = {
     register_of_requests: 'asked/requests.json',
   }),
   '/asked/requests.json': JSON.stringify({
+    stretches: [
+      { source: 'letters', from: '2026-01-01', to: '2026-01-02', goneThrough: true },
+      { source: 'visits', from: '2026-01-01T09:00:00Z', goneThrough: false },
+    ],
     requirements: [
       {
         id: REQUEST,
@@ -25,8 +29,11 @@ export const registerFiles = {
   }),
 };
 
-/** The three parts of the list of that register. */
+/** What the register holds and does not hold, and the three parts of its list. */
 export const LISTED = [
+  'The register of alpha holds 1. Nobody has gone through all of these messages, so a request in them may be missing:',
+  '- visits, from 2026-01-01T09:00:00Z on',
+  '',
   'Open, and no plan takes it (1)',
   `- 2026-01-01T09:00:00Z: "${WORDS}" (${REQUEST})`,
   '',

@@ -309,12 +309,12 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
 describe('the list of every request', () => {
   const withRegister = { ...ontologyTree, ...plans, ...registerFiles };
 
-  it('is printed where it is asked for, and else nobody is shown the words', async () => {
+  it('opens with what it does not hold, is printed where it is asked for, and else nobody is shown the words', async () => {
     const asked = await runPlans(withRegister, '--root', 'alpha=/plans', '--requests');
     const notAsked = await runPlans(withRegister, '--root', 'alpha=/plans');
 
     expect(asked.exitCode).toBe(0);
-    expect(asked.output.join('\n')).toContain(`Every request (1)\n\n${LISTED}\n\nIn progress`);
+    expect(asked.output.join('\n')).toContain(`Every request (1)\n${LISTED}\n\nIn progress`);
     expect(notAsked.output).toContain('Requests (1)');
     expect(notAsked.output.join('\n')).not.toContain(WORDS);
   });
@@ -329,7 +329,7 @@ describe('the list of every request', () => {
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toContain(
-      `Every request (1)\nA plan with an error may be missing from this list, or be on it although it is refused.\n\n${LISTED}`,
+      `Every request (1)\nA plan with an error may be missing from this list, or be on it although it is refused.\n${LISTED}`,
     );
   });
 });

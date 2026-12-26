@@ -63,11 +63,11 @@ const rootLines = (roots: readonly AskedRoot[]): readonly string[] =>
 const apart = (sections: readonly (readonly string[])[]): readonly string[] =>
   sections.flatMap((lines) => (lines.length === 0 ? [] : ['', ...lines]));
 
-/** Which part of the print a person asks for by an option. */
-type Options = Pick<Asked, 'withMap' | 'withRequests'>;
+/** Which part of the print a person asks for by an option, and the registers that a list speaks of. */
+type Options = Pick<Asked, 'withMap' | 'withRequests'> & Pick<Gathered, 'registers'>;
 
 /** The lists that are printed always, with those whose option was given. */
-const listsAskedFor = ({ withRequests }: Options): readonly ListName[] =>
+const listsAskedFor = ({ withRequests }: Pick<Options, 'withRequests'>): readonly ListName[] =>
   LIST_NAMES.filter((name) => withRequests || listOf(name).option !== 'requests');
 
 /** The lines of the answers, with an empty one before each section. */
@@ -77,7 +77,9 @@ async function answerLines(
   { cwd, fileSystem }: PlansCommandInput,
 ): Promise<Result<readonly string[], CouldNotRunError>> {
   const queries = await readAnswerQueries(cwd, fileSystem);
-  const asked = queries.ok ? askAnswers(graph, queries.value, listsAskedFor(options)) : queries;
+  const asked = queries.ok
+    ? askAnswers(graph, queries.value, listsAskedFor(options), options.registers)
+    : queries;
   if (!asked.ok) {
     return asked;
   }
@@ -106,7 +108,9 @@ async function linesUnderErrors(
   { cwd, fileSystem }: PlansCommandInput,
 ): Promise<Result<readonly string[], CouldNotRunError>> {
   const queries = await readAnswerQueries(cwd, fileSystem);
-  const known = queries.ok ? askUnderErrors(graph, queries.value, listsAskedFor(options)) : queries;
+  const known = queries.ok
+    ? askUnderErrors(graph, queries.value, listsAskedFor(options), options.registers)
+    : queries;
   if (!known.ok) {
     return known;
   }
@@ -132,13 +136,13 @@ async function linesUnder(
 /** What a check of plans leaves behind: the roots, what is wrong, and the answers where nothing is. */
 async function report(
   checked: PlanCheck,
-  { lists, main }: Pick<Gathered, 'lists' | 'main'>,
+  { lists, main, registers }: Pick<Gathered, 'lists' | 'main' | 'registers'>,
   asked: Asked,
   input: PlansCommandInput,
 ): Promise<CommandResult> {
   const { faults, graph } = checked;
   const isRight = faults.length === 0;
-  const answers = await linesUnder(graph, isRight, asked, input);
+  const answers = await linesUnder(graph, isRight, { ...asked, registers }, input);
   if (!answers.ok) {
     return couldNotRun(answers.error);
   }
@@ -156,7 +160,7 @@ async function report(
 }
 
 async function checkGathered(
-  { plans, places, lists, main }: Gathered,
+  { plans, places, lists, main, registers }: Gathered,
   ontology: PlanningOntology,
   asked: Asked,
   input: PlansCommandInput,
@@ -169,7 +173,7 @@ async function checkGathered(
   }
   return checked.value.rulesRan && !hasRules(ontology)
     ? couldNotRun(noRuleIn(ONTOLOGY_FOLDER))
-    : report(checked.value, { lists, main }, asked, input);
+    : report(checked.value, { lists, main, registers }, asked, input);
 }
 
 async function runOver(asked: Asked, input: PlansCommandInput): Promise<CommandResult> {

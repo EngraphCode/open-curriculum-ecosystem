@@ -18,6 +18,7 @@ import {
 } from './answer-rows.js';
 import { LIST_UNDER_ERRORS, planText, type ListContext } from './plan-line.js';
 import { onOneLine, section } from './print.js';
+import type { RegisterRead, Stretch } from './read-requests.js';
 
 /** A plan that takes a request. A vision and a decision record have no state. */
 interface Taker {
@@ -33,6 +34,8 @@ export interface RequestLine {
   /** The time of the words, or the day alone. */
   readonly at: string;
   readonly words: string;
+  /** The id of the request that took its place. */
+  readonly later: string | undefined;
   readonly taker: Taker | undefined;
 }
 
@@ -58,7 +61,7 @@ export function readRequestLine(row: Row, origins: Origins): Result<RequestLine,
   }
   return id === undefined || standing === undefined || at === undefined || words === undefined
     ? badRow(QUERY, 'no ?id, no ?standing, no ?at or no ?words')
-    : ok({ id, standing, at, words, taker: taker.value });
+    : ok({ id, standing, at, words, later: textOf(row, 'later'), taker: taker.value });
 }
 
 /** A request, with all its rows together. */
@@ -79,13 +82,25 @@ function takerLine({ plan, state }: Taker): string {
   return `taken by ${planText(plan)}${where}`;
 }
 
+const standingLine = (standing: string, later: string | undefined): string =>
+  later === undefined ? standing : `${standing}, since ${later} took its place`;
+
+/** What a plan is told that names a request whose place another took. */
+const replacedLine = (id: string, later: string): string =>
+  `each plan here names ${id}. Read ${later}, which took its place, and name that one if the plan answers it`;
+
 function listed(id: string, rows: readonly RequestLine[]): ListedRequest {
-  const standing = rows[0]?.standing ?? '';
+  const { standing = '', later: replacing } = rows[0] ?? {};
   const takers = new Set(
     rows.flatMap(({ taker }) => (taker === undefined ? [] : takerLine(taker))),
   );
-  const [first, ...later] = new Set(rows.map(saidAt));
-  const under = [...later, ...takers, ...(standing === OPEN ? [] : [standing])];
+  const [first, ...others] = new Set(rows.map(saidAt));
+  const under = [
+    ...others,
+    ...(standing === OPEN ? [] : [standingLine(standing, replacing)]),
+    ...takers,
+    ...(replacing === undefined || takers.size === 0 ? [] : [replacedLine(id, replacing)]),
+  ];
   return {
     id,
     standing,
@@ -118,19 +133,39 @@ function byRequest(rows: readonly RequestLine[]): ReadonlyMap<string, readonly R
   return requests;
 }
 
+function stretchLine({ source, from, to }: Stretch): string {
+  const end = to === undefined ? 'on' : `to ${to}`;
+  return onOneLine(`- ${source}, from ${from} ${end}`);
+}
+
+/** What a register holds, and which messages may hold a request that is not in it. */
+function registerLines({ repository, holds, notGoneThrough }: RegisterRead): readonly string[] {
+  const held = `The register of ${repository} holds ${String(holds)}.`;
+  if (notGoneThrough === undefined) {
+    return [`${held} It does not say which messages have been gone through.`];
+  }
+  return notGoneThrough.length === 0
+    ? [`${held} It names no messages that nobody has gone through.`]
+    : [
+        `${held} Nobody has gone through all of these messages, so a request in them may be missing:`,
+        ...notGoneThrough.map(stretchLine),
+      ];
+}
+
 /** Print every request once, in the order in which each was first asked. */
 export function printRequestList(
   rows: readonly RequestLine[],
-  { isUnderErrors }: ListContext,
+  { isUnderErrors, registers }: ListContext,
 ): readonly string[] {
   const requests = [...byRequest(rows)].map(([id, own]) => listed(id, own));
-  if (requests.length === 0) {
+  if (requests.length === 0 && registers.length === 0) {
     return section(EVERY, []);
   }
   const open = requests.filter(({ standing }) => standing === OPEN);
   return [
     `${EVERY} (${String(requests.length)})`,
     ...(isUnderErrors ? [LIST_UNDER_ERRORS] : []),
+    ...registers.flatMap(registerLines),
     ...part(
       'Open, and no plan takes it',
       open.filter(({ isTaken }) => !isTaken),

@@ -490,7 +490,62 @@
           "- 2026-01-01: \"Be kind.\" (01a2b000-0000-7000-8000-000000000f05)",
           "  - holds for all work",
           "- 2026-01-02T09:00:00Z: \"Every tool has a number.\" (01a2b0de-6d9b-7a45-83f6-87bd9f5a4ab0)",
-          "  - settled"
+          "  - settled, since 01a2b0de-6d9b-7edc-841a-d65c3f4129fa took its place"
+        ]
+      }
+    },
+    {
+      "says": "a plan names a request whose place a later one took, and is told of both",
+      "changes": [
+        {
+          "in": "example/work-plans/list.md",
+          "from": "title: List the tools\n",
+          "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request-old}\n"
+        }
+      ],
+      "sections": {
+        "requestList": [
+          "Every request (2)",
+          "",
+          "Open, and no plan takes it (1)",
+          "- 2026-01-03T09:00:00Z: \"Every tool stands under its name.\" (01a2b0de-6d9b-7edc-841a-d65c3f4129fa)",
+          "  - 2026-01-05T10:30:00Z: \"Under the name, so that a visitor finds it.\"",
+          "",
+          "Open, and a plan takes it (0)",
+          "none",
+          "",
+          "Settled, or holds for all work (1)",
+          "- 2026-01-02T09:00:00Z: \"Every tool has a number.\" (01a2b0de-6d9b-7a45-83f6-87bd9f5a4ab0)",
+          "  - settled, since 01a2b0de-6d9b-7edc-841a-d65c3f4129fa took its place",
+          "  - taken by List the tools (example/work-plans/list.md): open",
+          "  - each plan here names 01a2b0de-6d9b-7a45-83f6-87bd9f5a4ab0. Read 01a2b0de-6d9b-7edc-841a-d65c3f4129fa, which took its place, and name that one if the plan answers it"
+        ]
+      }
+    },
+    {
+      "says": "a plan names the later request, and is told nothing of the one before it",
+      "changes": [
+        {
+          "in": "example/work-plans/list.md",
+          "from": "title: List the tools\n",
+          "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
+        }
+      ],
+      "sections": {
+        "requestList": [
+          "Every request (2)",
+          "",
+          "Open, and no plan takes it (0)",
+          "none",
+          "",
+          "Open, and a plan takes it (1)",
+          "- 2026-01-03T09:00:00Z: \"Every tool stands under its name.\" (01a2b0de-6d9b-7edc-841a-d65c3f4129fa)",
+          "  - 2026-01-05T10:30:00Z: \"Under the name, so that a visitor finds it.\"",
+          "  - taken by List the tools (example/work-plans/list.md): open",
+          "",
+          "Settled, or holds for all work (1)",
+          "- 2026-01-02T09:00:00Z: \"Every tool has a number.\" (01a2b0de-6d9b-7a45-83f6-87bd9f5a4ab0)",
+          "  - settled, since 01a2b0de-6d9b-7edc-841a-d65c3f4129fa took its place"
         ]
       }
     },
