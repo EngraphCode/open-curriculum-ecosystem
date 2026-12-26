@@ -75,17 +75,37 @@ function differences(found: ReadonlySet<string>, wanted: ReadonlySet<string>): r
   ].toSorted(inOrder);
 }
 
+/** What a set has to be refused for, and what the messages have to hold. */
+interface Wanted {
+  readonly faults: readonly string[];
+  /** For a fault, by its name, its message. */
+  readonly says: Readonly<Record<string, string>>;
+}
+
+const NOTHING: Wanted = { faults: [], says: {} };
+
+/** Each message that is not as the case has it, as a line. */
+const saidOtherwise = (faults: readonly PlanFault[], says: Wanted['says']): readonly string[] =>
+  typeSafeEntries(says).flatMap(([name, wanted]) =>
+    faults
+      .filter((fault) => nameOf(fault) === name && fault.message !== wanted)
+      .map(({ message }) => `is told by ${name}: ${message}`),
+  );
+
 /** Lay one set and say, under its name, how what is refused differs from what is wanted. */
 async function judge(
   name: string,
   changes: readonly Change[],
-  wanted: readonly string[],
+  { faults, says }: Wanted,
   ground: Ground,
   ontologies: Ontologies,
 ): Promise<readonly string[]> {
   const checked = await checkSet(ground, changes, ontologies);
   const wrong = checked.ok
-    ? differences(new Set(checked.value.faults.map(nameOf)), new Set(wanted))
+    ? [
+        ...differences(new Set(checked.value.faults.map(nameOf)), new Set(faults)),
+        ...saidOtherwise(checked.value.faults, says),
+      ]
     : [`cannot be run: ${checked.error}`];
   return wrong.map((line) => `${name} ${line}`);
 }
@@ -96,14 +116,20 @@ async function runRule(
   ontologies: Ontologies,
 ): Promise<readonly string[]> {
   const wrong: string[] = [];
-  for (const [index, { at, changes, also }] of refused.entries()) {
-    const wanted = [...at.map((place) => `${rule} at ${place}`), ...also];
+  for (const [index, { at, changes, also, says }] of refused.entries()) {
+    const nameAt = (place: string): string => `${rule} at ${place}`;
+    const wanted = {
+      faults: [...at.map(nameAt), ...also],
+      says: Object.fromEntries(
+        typeSafeEntries(says).map(([place, message]) => [nameAt(place), message]),
+      ),
+    };
     const name = `${rule}, refused ${String(index + 1)},`;
     wrong.push(...(await judge(name, changes, wanted, ground, ontologies)));
   }
   for (const [index, changes] of twins.entries()) {
     const name = `${rule}, twin ${String(index + 1)},`;
-    wrong.push(...(await judge(name, changes, [], ground, ontologies)));
+    wrong.push(...(await judge(name, changes, NOTHING, ground, ontologies)));
   }
   return wrong;
 }
@@ -160,7 +186,7 @@ async function judgeAll(
   ground: Ground,
   ontologies: Ontologies,
 ): Promise<readonly string[]> {
-  const wrong = [...(await judge('The base set', [], [], ground, ontologies))];
+  const wrong = [...(await judge('The base set', [], NOTHING, ground, ontologies))];
   for (const one of rules) {
     wrong.push(...(await runRule(one, ground, ontologies)));
   }

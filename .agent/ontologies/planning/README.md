@@ -181,6 +181,9 @@ file does not have is refused, and so are a block that no case uses and a text t
 wanted for the second time, move it to the head of the file. `cases/rules/agreed.json` is written so, with each
 change on a line of its own.
 
+A refusal is compared by its rule and its place alone. Where a part of the rule is there for what the message says, `says`
+gives for a place the message of the rule there, word for word. The program that takes out parts compares it too.
+
 ## Running the cases
 
 `pnpm planning-ontology:check` runs every case, as CI does. While you work on some of the rules, run theirs alone:

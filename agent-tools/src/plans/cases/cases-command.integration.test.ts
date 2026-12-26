@@ -159,6 +159,11 @@ WHERE { ?subject plan:title ?is . GRAPH plan:onMain { ?subject plan:title ?was }
       'proof-kind, refused 1, is refused by agreed-later at alpha/work-plan.md',
     ],
     [
+      'a message that is not word for word',
+      casesOf('proof-kind', { ...BAD_PROOF, says: { 'alpha/work-plan.md': 'It is wrong.' } }),
+      'proof-kind, refused 1, is told by proof-kind at alpha/work-plan.md: the kind of a proof is test',
+    ],
+    [
       'a twin that is refused',
       casesOf('proof-kind', BAD_PROOF, BAD_PROOF.changes),
       'proof-kind, twin 1, is refused by proof-kind at alpha/work-plan.md',

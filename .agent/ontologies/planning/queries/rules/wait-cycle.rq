@@ -12,8 +12,9 @@ WHERE {
       WHERE {
         ?subject plan:mustEndBefore+ ?subject .
         FILTER NOT EXISTS { ?subject plan:serves/plan:toPlan ?above . ?above plan:mustEndBefore+ ?above }
-        ?subject a ?level ; plan:mustEndBefore+ ?member .
-        ?member a ?level ; plan:mustEndBefore+ ?subject .
+        ?subject plan:mustEndBefore+ ?member .
+        ?member plan:mustEndBefore+ ?subject .
+        FILTER NOT EXISTS { ?member plan:serves/plan:toPlan ?over . ?over plan:mustEndBefore+ ?over }
       }
       ORDER BY ?one
     }

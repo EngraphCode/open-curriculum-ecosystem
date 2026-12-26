@@ -369,6 +369,23 @@ describe('the parts of a query', () => {
     ]);
   });
 
+  it('finds a case for what changes the message alone where the case has the message', async () => {
+    const counts = `SELECT ?subject ?severity ?message WHERE {
+      { SELECT ?subject (COUNT(?word) AS ?words) WHERE {
+          ${TITLE} FILTER(${READ}) VALUES ?word { "a" "b" } FILTER(?word != "b")
+        } GROUP BY ?subject }
+      BIND(sh:Violation AS ?severity) BIND(STR(?words) AS ?message) }`;
+    const files = {
+      [`/repo/${ONTOLOGY}/queries/rules/tried.rq`]: `PREFIX plan: <${PLAN}>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+${counts}`,
+    };
+    const looked = { ...OTHER_TITLE, says: { [WORK]: '1' } };
+
+    expect(withNoCase(await run(files, [OTHER_TITLE]))).toContain('filter: FILTER(?word != "b")');
+    expect(withNoCase(await run(files, [looked]))).not.toContain('filter: FILTER(?word != "b")');
+  });
+
   it('gives the line and the column that a part starts on', async () => {
     const { errors } = await run(query(`${TITLE}\nFILTER(${READ})\nFILTER(isLiteral(?title))`), [
       OTHER_TITLE,
