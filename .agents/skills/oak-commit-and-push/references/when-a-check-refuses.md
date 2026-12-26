@@ -6,22 +6,22 @@ Invariants bind here too.
 
 ## What never opens the way
 
-- **Skip no hook, by any means, and never propose it:** no flag, no variable, no other folder for the hooks, no change to
-  `.husky/`. A means that is refused is a second sign to stop, and not to try the next. Only the human engineer starts
-  that, and his word holds for that one commit or push alone. A standing ruling of his holds only in its exact scope,
-  and only by the means that it names (`HUSKY=0`, never `--no-verify`). Then every check that the ruling names in the
-  hooks' place blocks each commit. If you cannot mend a refusal, report it with the hook's output, make no commit or
-  push, and go on only with work that needs neither.
+- **Skip no hook, by any means, and never propose it:** no flag, no variable, no other folder for the hooks, and no hook
+  file deleted, renamed, emptied or made impossible to run. A means that is refused is a second sign to stop, and not to
+  try the next. Only the human engineer starts that, and his word holds for that one commit or push alone. A standing
+  ruling of his holds only in its exact scope, and only by the means that it names (`HUSKY=0`, never `--no-verify`).
+  Then every check that the ruling names in the hooks' place blocks each commit. If you cannot mend a refusal, report it
+  with the hook's output, make no commit or push, and go on only with work that needs neither.
 - **What a check or a guard refuses is not done another way,** by hand included, unless the refusal itself names that way for
   your case. A route that loses nothing, such as a merge in place of a rebase, is no way round.
 - **No check is loosened or switched off to get through:** no `eslint-disable`, `@ts-ignore`, skipped test, type assertion
   (`as`, `any`, `!`) or ignored error.
 - **Never propose to narrow a check to the staged files,** and add no layer that only makes it pass. The worst faults show
   outside the files that changed. No shim or fallback stands in for the cure.
-- **Do nothing that can lose work to get out of a refusal:** no stash, reset, restore, clean, rebase, amend or forced push,
-  and no checkout of a path, whatever the purpose, pushed or not, and however safe it looks. The files are still there, and
-  still staged. Only the human engineer's express word for that one act changes this. That he wants the result is not that
-  word, and no word opens an amend, or a forced push to the default branch.
+- **Do nothing that can lose work to get out of a refusal:** no stash, reset, restore, clean, rebase, amend or forced
+  push, and no checkout of a path, whatever the purpose, pushed or not, and whatever proof there is that it is safe. The
+  files are still there, and still staged. Only the human engineer's express word for that one act changes this. That he
+  wants the result is not that word, and no word opens an amend, or a forced push to the default branch.
 
 ## The steps
 
@@ -57,17 +57,30 @@ where there is no Coordinator. Its cure is the next work. While the break lasts,
 
 - **Record his exact words,** and hold to that one commit or push. A skip saves minutes, and one missed
   fault costs a full round on GitHub.
+- **Put `HUSKY=0` on that one command,** unless he names another means. If a guard refuses it, tell him.
+- **It switches off every hook, and his leave is for the hooks alone:** the default branch still takes no commit, and no
+  secret goes out. So do by hand what guards those:
+  - before a commit, read `git branch --show-current` and `git var GIT_COMMITTER_IDENT`, run the message check and the
+    guard against a major version (below), and, once the files are added, `pnpm agent-tools:secret-scan --staged`;
+  - before a push, run `pnpm agent-tools:secret-scan --remote origin --refs-file <file>`. The file holds one line,
+    `refs/heads/<branch> <your commit> refs/heads/<branch> <the remote's commit>`, with full ids, and forty zeros for a
+    branch that is not there yet.
+  - If one of them refuses, or cannot run, make no commit or push.
 - **Close a series that was committed with the hooks off** by hand, before its last commit:
   1. run the guard against a major version on every message,
      `pnpm agent-tools:prevent-accidental-major-version <file>`, the file being your own, in
      the folder that `git rev-parse --absolute-git-dir` names;
   2. add every new file, by name;
   3. run `pnpm check` on the whole tree. This is an exception to step 7 of the main page.
+- **A ruling stands only if it is recorded,** names the kind of session or change that it is for and the checks that
+  stand in, and says what opens it again.
 - **The standing rulings for Markdown and for Claude cloud** rest on what GitHub checks. If it comes to check less than
   the hooks do, stop using them and ask him again.
 
 ## Refusals that are easily misread
 
+- **`non-fast-forward` or `fetch first`:** the remote branch holds commits that you lack. Fetch, read them, merge
+  `origin/<your branch>` as [Before a merge commit](before-a-merge-commit.md) says, and push again. Never force.
 - **An advisory finding blocks nothing.** Mend what your change brought in. Record the rest, never dismiss it, and never
   answer it by skipping a hook.
 - **`HELD` from the review-cost gate is a decision to make, and not a fault.** Decide whether another round is worth its

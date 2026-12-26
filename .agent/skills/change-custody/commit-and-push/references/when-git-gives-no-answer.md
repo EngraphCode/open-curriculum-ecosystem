@@ -10,9 +10,9 @@ branch, or with content or parents that you did not stage. It is part of [the sk
   the process that holds it. Only the human engineer may allow its removal, asked anew for each lock, once you have shown
   that no git process runs.
 - **Do nothing that can lose work:** no stash, reset, restore, clean, rebase, amend or forced push, and no checkout of a
-  path, whatever the purpose, pushed or not, and however safe it looks. Only the human engineer's express word for that one
-  act changes this. That he wants the result is not that word, and no word opens an amend, or a forced push to the default
-  branch.
+  path, whatever the purpose, pushed or not, and whatever proof there is that it is safe. Only the human engineer's
+  express word for that one act changes this. That he wants the result is not that word, and no word opens an amend, or
+  a forced push to the default branch.
 - **Skip no hook, by any means, and never propose it,** because it is slow or gave no answer. Only the human engineer starts
   that, and his word holds for that one commit or push alone. A standing ruling of his holds only in its exact scope, and
   only by the means that it names (`HUSKY=0`, never `--no-verify`). Then every check that the ruling names in the hooks'
@@ -72,4 +72,5 @@ reset or rebase.
 3. **If the second is empty and the first holds only your own commits,** move the intended branch forward:
    `git fetch . <tip>:<intended>`, or `git merge --ff-only <tip>` in the worktree where that branch is checked out.
 4. **Otherwise** cherry-pick your commits onto the intended branch, in that branch's own worktree.
-5. Leave the other branch as it is, until its owner agrees to move it.
+5. Do not push the other branch. Tell its owner at once which commits are yours, and leave it as it is until they agree
+   to move it.

@@ -6,22 +6,23 @@ Invariants bind here too.
 
 ## What you never do here
 
-- **A change that you did not make is somebody else's.** Before you move or delete a file, read its difference, its age and
-  whose it is. That git ignores a folder does not make it yours. If the file holds edits of somebody else's, leave it and
-  tell them.
+- **A change that you did not make is somebody else's.** Before you move or delete a file, read its difference, its age
+  and whose it is. That git ignores a folder does not make it yours. If the file holds edits of somebody else's, leave
+  it and tell them, but for the grant at the end of this page.
 - **Never force a removal.** Where `git rm` stops at a file, that file holds work that is in no commit. Leave it, and find
   out whose it is. What a guard refuses is not done another way, by hand included, unless the refusal itself names that way
   for your case.
 - **Do nothing that can lose work:** no stash, reset, restore, clean, rebase, amend or forced push, and no checkout of a
-  path, to bring back a file, to undo a move or for any other purpose, pushed or not, and however safe it looks. Undo a move
-  that is not committed by moving the file back. Undo a commit with `git revert`, on your own branch. Only the human
-  engineer's express word for that one act changes this. That he wants the result is not that word, and no word opens an
-  amend, or a forced push to the default branch.
+  path, to bring back a file, to undo a move or for any other purpose, pushed or not, and whatever proof there is that
+  it is safe. Undo a move that is not committed by moving the file back. Undo a commit with `git revert`, on your own
+  branch. Only the human engineer's express word for that one act changes this. That he wants the result is not that
+  word, and no word opens an amend, or a forced push to the default branch.
 - **A file that you did not mean to make** is not deleted unasked, even if you made it. Name it, with its path, its size
-  and how it came there, and ask. Only the drafts that you made on purpose in this session are yours to delete.
+  and how it came there, and ask. Of files that are in no commit, only the drafts that you made on purpose in this
+  session are yours to delete.
 - **Before you delete or undo many files at once,** print the list and read it. Search for the form of an import and not
   for a bare path, which also matches comments. For a range, read `git diff --stat` of exactly that range: one with two
-  dots mixes in the other side's changes.
+  dots mixes in the other side's changes, so use three (`A...B`).
 
 When you remove work, write what went and why in the field notes, or the next agent builds it again. In a message, say
 that a text was restored "verbatim" only when every restored line is unchanged.
@@ -64,18 +65,23 @@ you did not mean.
 ## To clear a path that the default branch already holds
 
 The human engineer has given a standing grant for this. It covers a path whose content is proved to be kept: the same on
-the freshly fetched default branch, landed there and since changed, or kept in another tracked file. The banned commands
-stay banned: you only write forward.
+the freshly fetched default branch, landed there and since changed, or kept in another tracked file. It is an exception
+to Invariants 1 and 4, for that path alone. The banned commands stay banned: you only write forward.
 
-1. Show the proof for each path in a table. One path without proof keeps the whole worktree out of the grant.
-2. Bring the path to what `HEAD` holds:
-   - **A regular file** (`! test -L <path> && test -f <path>`): make a new file beside it, with
-     `mktemp "$(dirname <path>)/.proven.XXXXXX"`, write `git show HEAD:<path>` into that, and `mv` it over the path. Never
-     redirect into the path itself, which also writes over a second hard link.
-   - **A symlink:** `ln -sfn` to the target that `HEAD` names.
-   - **The mode,** from `git ls-tree HEAD -- <path>`: `chmod 755` for `100755`, and `chmod 644` for `100644`.
-   - **The staged state:** `git add <path>`.
+1. Show the proof for each path in a table: for what is on disk, for what is staged if that differs, and with the hash
+   that `git hash-object <path>` prints. One path without proof keeps the whole worktree out of the grant.
+2. Bring the path to what `HEAD` holds, one path at a time:
+   - **A regular file, on disk and in `HEAD`** (`! test -L <path> && test -f <path>`): make a new file beside it, with
+     `mktemp "$(dirname <path>)/.proven.XXXXXX"`, and write `git show HEAD:<path>` into that. Give it the mode that
+     `git ls-tree HEAD -- <path>` names: `chmod 755` for `100755`, `chmod 644` for `100644`. Only if `git show` exits 0,
+     and `git hash-object <path>` still prints the hash in your table, `mv` the new file over the path. Never redirect
+     into the path itself, which also writes over a second hard link.
+   - **A symlink, on disk and in `HEAD`** (`test -L <path>`, and the mode `120000`): `ln -sfn` to the target that
+     `git show HEAD:<path>` prints. Over a regular file this command destroys it.
+   - Then `git add <path>`.
    - **A path that `HEAD` does not hold:** `git rm --cached <path>` if it is staged, then move the file to your scratch
-     folder. Never delete it.
+     folder, under a name that nothing there has. Never delete it, and never force the removal.
+   - **Anything else,** a missing file, a changed type or a changed hash included: write nothing over the path, and
+     report it.
 3. `git status --porcelain -- <path>` must print nothing. If it prints anything, report the path with its proof, and try
    nothing else.
