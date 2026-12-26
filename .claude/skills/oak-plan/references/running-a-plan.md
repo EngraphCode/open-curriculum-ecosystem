@@ -12,7 +12,7 @@ Part of [the `plan` skill](../SKILL.md). Read this when you hold a delivery plan
 ## Take each job
 
 1. **Run the plans command, and take the first job of your plan under `Ready`.** If none is there, `Not ready` names what each one waits for, and [the page on waiting](waiting.md) says what can be done.
-2. **See that nobody has it.** A started job is still printed as ready, so look at the open branches and pull requests.
+2. **See that nobody has it.** A started job is still printed, so look at the open branches and pull requests.
 3. **Start one agent for the job. Its brief is the page of the work plan:** the path of the file and the checkout or commit that holds it, with what `roles.md` asks of every brief, and nothing that adds to the job. If the job needs more, mend the page and commit it first. If you may start no Implementer, do the job yourself.
 4. **Test a job card before its first run.** It gives a made-up example of each mark or outcome, and somebody who did not write it answers [its five questions](special-cases.md). Where nobody else can, run a copy on a few of the things and read what comes back.
 5. **A job card goes to a runner,** once what it needs is there. The whole prompt is the path of the card, and the root of each other repository that it names. Take `runner-haiku-medium`. Whoever has the work plan starts it, or you where they cannot.
@@ -31,6 +31,6 @@ Part of [the `plan` skill](../SKILL.md). Read this when you hold a delivery plan
 ## Step back, and take the next
 
 1. **Step back after each job, and at each of the plan's `checkpoints`:** one answers for all that fall on one moment. Ask whether the work still serves what the plan is for, and decide: go on, reshape it or stop. Write the decision and its reason on the pull request.
-2. **Open the pull request as a draft at its first job,** and mark it ready for review when every work plan that it carries in `stages` has ended. Carry it to its merge by the skill `pr-lifecycle`.
+2. **Open the pull request as a draft at its first job,** and mark it ready when every work plan that it carries in `stages` has ended. Carry it to its merge by the skill `pr-lifecycle`.
 3. **Go on with the next job.** Run the command again first.
 4. **When no job is left, end the delivery plan** by [the page on ending](ending-a-plan.md), in the pull request of the last job if the command allows it. Its own criteria are read as those of a job are.

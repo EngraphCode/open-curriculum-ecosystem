@@ -496,3 +496,7 @@ session that wrote the cases, which knew the sides, and by nobody else.
 
 **The decision: the three sentences stay.** The one on fixes changed the count in both looks at case 90, and case 91 shows no slackening by it.
 Case 90 shows no gain on the files, and case 92 none on the commands: they stay by the rule. One run a side proves no gain.
+
+**After the review and the trial,** the sentence on fixes also leaves out a runner that stopped before any proof ran, and a card that is replaced. Cases 90 and 91
+were run once each on that text, and both are right (`results/2026-12-26T20-35-41Z`, `results/2026-12-26T20-36-26Z`). Neither has a card in it, so they show only that the
+rest of the count held. The session that changed the words read the answers.
