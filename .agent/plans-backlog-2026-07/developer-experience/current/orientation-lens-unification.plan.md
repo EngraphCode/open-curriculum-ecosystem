@@ -232,7 +232,7 @@ walk); there is no product code under test here.
 
 Re-read first-hand the three current skills, `PDR-112`, `AGENT.md §Orientation
 Requests`, and this plan (they may have changed). Run the
-[plan-body first-principles check](../../../rules/plan-body-first-principles-check.md):
+[plan-body first-principles check](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md):
 confirm the three skills still match this plan's description and the unify
 decision still holds; emit a `Goal · In · Out` scope artefact. Confirm
 sub-decision 1 (lens name) with the owner, or take its default. The
@@ -391,7 +391,7 @@ reopened and continuity reflects the unified lens; archived plan cross-reference
 - [ADR-117](../../../../docs/architecture/architectural-decisions/117-plan-templates-and-components.md)
   and [PDR-018](../../../practice-core/decision-records/PDR-018-planning-discipline.md)
   — plan architecture and discipline.
-- [`present-verdicts-not-menus`](../../../rules/present-verdicts-not-menus.md) and
+- [`present-verdicts-not-menus`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/present-verdicts-not-menus.md) and
   `onboard-me`'s not-a-menu greeting contract — the conversational discernment.
 - `principles.md` first question — _could it be simpler?_ One lens is simpler than
   two-plus-a-guess.

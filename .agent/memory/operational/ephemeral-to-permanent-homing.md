@@ -51,15 +51,15 @@ of these:
 | System behaviour documentation                                 | READMEs in the relevant workspace                                               |
 | Technical reference (data shapes, APIs, edge cases)            | TSDoc in source files or workspace READMEs                                      |
 | Operator runbooks, deployment context, on-call material        | `docs/operations/*.md` (host-local operations docs)                             |
-| **Learned doctrine** awaiting its permanent home (settled; home not yet written) | `.agent/memory/operational/pending-graduations.md` (flow-control register — graduate into the rule/PDR/ADR/skill/role template/check/code/doc, then remove the entry; never a home for future work, proposals, or questions) |
+| **Learned doctrine** awaiting its permanent home (settled; home not yet written) | `.agent/memory/operational/pending-graduations.md` (flow-control register — graduate into the PDR/ADR/skill/role template/check/code/doc, then remove the entry; never a home for future work, proposals, or questions) |
 | **Strategic, genuinely-open** architectural / design question (lenses do not resolve it; not blocking) | `.agent/memory/operational/open-questions.md` (flow-control register — answered/withdrawn entries are removed, the answer lives in its home) |
 | **Future work** / a build to do later (including trigger-gated "do X when Y") | a plan, by the skill `plan`, or it is not done, with the reason — NOT pending-graduations, and no list of later |
 | **Operational "what next" / where-are-we** | `.agent/memory/operational/repo-continuity.md` (Next Safe Steps) or the owning thread record — NOT open-questions |
 | **A decision met in the work** | made as `.agent/directives/principles.md` §Decision Lenses says and recorded as made in the owning plan or thread record; what that section reserves for the owner is asked at the moment it gates the work, and the answer is recorded in the same place |
 | **Proposal / feasibility finding** (a design awaiting owner GO) | `.agent/reports/` or `.agent/research/`, which becomes a plan once the owner has agreed to it |
 | **Tooling / ergonomics gap** | the frictions register (`.agent/memory/operational/frictions-register.md`)     |
-| Repo-wide canonical rules / principles                         | `.agent/directives/principles.md` or rule files at `.agent/rules/`              |
-| Always-applied agent operational rules                         | `.agent/rules/*.md` with platform adapters at `.claude/rules/`, `.agents/rules/` |
+| Repo-wide principles                                           | `.agent/directives/principles.md`                                               |
+| What an agent does or leaves undone at one moment              | The skill, role template or check that is open at that moment, chosen by the five questions of `author-skills`, `references/where-a-requirement-goes.md` |
 | Subjective experience (texture, what work was like)            | An experience file, kept where the letter is (`.agent/skills/checkpoint/references/formation-letter.md`), never in this repository |
 | A lesson not yet stable enough to graduate                     | It stays in `.agent/memory/active/field-notes.md`, by `graduate` step 7b        |
 | Inbound Practice exchange (incoming sender→this-repo)          | `.agent/practice-core/incoming/` (transient; integrate per PDR-007 / PDR-024 then clear) |

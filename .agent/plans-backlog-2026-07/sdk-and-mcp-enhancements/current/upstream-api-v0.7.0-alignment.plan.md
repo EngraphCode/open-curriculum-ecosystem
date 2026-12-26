@@ -572,7 +572,7 @@ git status --short
 
 ## Plan-Body First-Principles Check
 
-Per [`.agent/rules/plan-body-first-principles-check.md`](../../../rules/plan-body-first-principles-check.md):
+Per [`.agent/rules/plan-body-first-principles-check.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md):
 
 - **Shape clause**: this plan's shape (one atomic commit covering codegen + consumer alignment) is mandated by the Cardinal Rule, not invented for this instance. Future v0.x.0 → v0.(x+1).0 plans will mirror it.
 - **Landing-path clause**: the landing path is `feat/mcp-graph-support-foundation` (current working branch; the in-flight graph work depends on the cascade clearing). After cascade clears, the branch resumes its primary purpose.

@@ -1639,7 +1639,7 @@ figure is an approximate metric for framework design — agents make
 their own contextual decisions, but the ceiling guides what may
 join the reliable-load tier and what must move to on-demand.
 
-[30pct-budget]: ../../../rules/directive-file-context-budget.md
+[30pct-budget]: https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/directive-file-context-budget.md
 
 The current corpus violates this budget by a significant margin even
 before measurement: the 62 canonical rules alone are ~55k tokens, and

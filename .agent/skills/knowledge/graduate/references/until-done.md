@@ -36,7 +36,7 @@ Before substantive work:
      half for records dense with ids and numbers), and set the sum against the headroom. What does not fit gets a
      context of its own at the outset, and is never started and abandoned. After a compaction, price again before you
      repeat a plan to the owner.
-   - **Edits to `.agent/directives/` come last, in a context below 70 %** (`directive-file-context-budget`). If a due
+   - **Edits to `.agent/directives/` come last, in a context below 70 %.** If a due
      entry in `pending-graduations.md` targets a directive, tell the owner at the start which context will make those
      edits, and reserve their price: the directives read in full, plus the edits. Read the figure again after a fold's
      last push and before the first directive edit. When the headroom reaches the reservation with an earlier stage
@@ -57,7 +57,7 @@ Before substantive work:
      never just "continue".
 8. **Load another skill only when its moment comes.** A retrospective comes first only when an arc has ended since the
    last consolidation and its cost or shape surprised; otherwise it follows the pass, at the owner's word. Remove
-   tombstones you meet in the surfaces you edit (`no-tombstones-for-removed-ideas`).
+   tombstones you meet in the surfaces you edit.
 
 ## Completion Contract
 
@@ -128,7 +128,7 @@ too. Land its memory-surface items as soon as extraction is finished: they ride 
 pull request of their own.
 
 **The pass goes before the fold of the coordination branch,** unless the folding seat decides otherwise at the rotation
-trigger, and says so on the stream (`coordination-branch-rotation`).
+trigger, and says so on the stream.
 
 ## Closeout Shape
 
@@ -143,5 +143,5 @@ does not move them as not moving them. Then:
 - any fitness file still worse than soft, as a live signal, and what it points to;
 - the verdict: `complete` only if the contract is satisfied, otherwise `pending`.
 
-The commits and the permanent homes are the record (`permanent-doc-is-the-consolidation-record`): no ledger, no counts
+The commits and the permanent homes are the record: no ledger, no counts
 of what was moved, no before/after inventory or fitness table, no provenance pointers.

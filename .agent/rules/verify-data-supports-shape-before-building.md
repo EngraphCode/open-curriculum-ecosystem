@@ -56,7 +56,7 @@ is wrong — correct it at the data contract, governing plan, or design; do not
 bridge the gap with optional fields, fallback handlers, glue, crosswalks, or a
 parallel structure ([`replace-dont-bridge`](replace-dont-bridge.md)). A refuted
 premise that the owner had approved is re-surfaced for owner re-decision
-([`owner-attention-at-action-moments`](owner-attention-at-action-moments.md)),
+(`owner-attention-at-action-moments`),
 not silently reshaped.
 
 ## Failure mode this prevents

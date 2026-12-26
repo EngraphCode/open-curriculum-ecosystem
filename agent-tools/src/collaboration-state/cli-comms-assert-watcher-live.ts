@@ -55,7 +55,7 @@ export async function assertWatcherLive(
       err(
         new Error(
           `${verdict.reason}. Arm the all-channels comms watcher as start-right's team bootstrap move 1, before ` +
-            `coordinating or opening a claim (see .agent/rules/comms-all-channels-watcher.md). ` +
+            `coordinating or opening a claim (see .agent/reference/comms-watch-mechanism.md). ` +
             `Heartbeat expected at ${heartbeatFile}.`,
         ),
       ),

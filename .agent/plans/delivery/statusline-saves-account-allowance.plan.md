@@ -108,8 +108,8 @@ account's allowance is used, and when each window resets, with one command.
    file named by the session id the session-identity hook exports to shell tools
    (`PRACTICE_AGENT_SESSION_ID_CLAUDE`) and prints each window's share and reset time, with
    `written_at`. It says what counts as no figure: no file, a `written_at` more than ten
-   minutes old, an absent window. The passage "Tier every leg to its judgment weight" in
-   `.agent/rules/fleet-design-review-before-expensive-fleets.md` gains one sentence that
+   minutes old, an absent window. The passage "When You Start Several Agents" in
+   `.agent/sub-agents/templates/coordinator.md` gains one sentence that
    points a seat at it. Not known: what a clear does to the seed. The adapter that names the
    file and the hook that exports the variable each take a variable already set before the
    harness's id

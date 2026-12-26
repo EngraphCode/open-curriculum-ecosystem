@@ -13,7 +13,7 @@
  *   agent. **Incidental visibility, not a change to the agent's work
  *   contract**: observed events do not impose action on the agent. They
  *   exist so the broad-awareness contract per
- *   `.agent/rules/comms-all-channels-watcher.md` holds — agents apply
+ *   `.agent/reference/comms-watch-mechanism.md` holds — agents apply
  *   relevance triage in their own reasoning, not at the watcher boundary.
  * - `lifecycle`: structured lifecycle moment (session, claim, consolidation).
  *

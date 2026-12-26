@@ -31,9 +31,7 @@ All three must land within one window (one commit, or one tightly
 sequenced set with peers paused). A relocation that stops after step 1
 breaks canonical comms and tooling **team-wide** until the trailing steps
 complete: peers' watchers watch a dead directory, CLIs write to a decoy,
-and the failure is silent (see the comms decoy-directory class in
-[`comms-all-channels-watcher`](../../../rules/comms-all-channels-watcher.md)
-§Known Silent-Failure Class).
+and the failure is silent.
 
 Before the move, enumerate readers with a literal-path sweep; after it,
 prove one end-to-end read/write through the new location before declaring

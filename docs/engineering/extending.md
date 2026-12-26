@@ -97,7 +97,7 @@ Core packages live in `packages/core/` and provide foundational abstractions.
 
 **Relevant ADRs**: [ADR-041](../architecture/architectural-decisions/041-workspace-structure-option-a.md) (workspace structure)
 
-## Adding a Rule, Skill, Command, or Sub-agent
+## Adding a Skill, Command, or Sub-agent
 
 Rules, skills, commands, and sub-agents follow the three-layer artefact model
 (canonical content in `.agent/`, thin platform adapters in
@@ -112,50 +112,12 @@ released in [oaknational/oak-ai-plugins](https://github.com/oaknational/oak-ai-p
 
 **Always create the canonical file first** under `.agent/`, then generate the
 platform adapters (`pnpm portability:fix` for a rule or a sub-agent,
-`pnpm skills:generate` for a skill); the pre-push hook runs `pnpm portability:check` over the set. A
-canonical rule names the ADR(s) or PDR(s) it operationalises in an
-"Operationalises …" line under its title (ADR-131's loop: new rules cite their
-source decision). A new rule is one authored file: the canonical
-`.agent/rules/<name>.md` with its frontmatter declaration —
-`classification: core` or `situational`; a one-line `description` that meets
-`skill-naming-and-description-quality`; and for a situational rule its
-`trigger` and, where the trigger is a file-surface match, its `globs` (the
-closed shape is `agent-tools/src/rule-declarations/rule-declaration.ts`).
-`pnpm portability:fix` renders its `RULES_INDEX.md` row, its
-`.agents/rules/<name>.md` adapter and its Claude adapter from the declaration. The Claude
-adapter is a line of `.claude/rules/_every-session.md` or, for a rule with `globs`, the file
-`.claude/rules/<name>.md`.
-`pnpm portability:check` recomputes them byte for byte: none of the three is
-edited by hand, and a hand edit reads as drift (2026-09-09: one push refused for
-the two adapter pieces the seat had not authored; the generator retires that
-class).
+`pnpm skills:generate` for a skill); the pre-push hook runs `pnpm portability:check` over the set.
 
-A `trigger` is one token from the four families a loader can recognise —
-`surface:<name or glob>` (a file surface; `globs` names its patterns),
-`tool:<name>` (a tool call or command class), `session:<shape>` (a session
-shape known at bootstrap) or `ceremony:<step>` (a named workflow step) —
-optionally followed by `—` and a short gloss; `globs` is a YAML list, empty
-when the trigger is not file-shaped. A core rule carries only
-`classification: core` and `description`. For example:
-
-```yaml
----
-classification: situational
-description: One sentence of what the rule is for.
-trigger: surface:test-authoring — Authoring or editing a test
-globs:
-  - '**/*.test.ts'
----
-```
-
-Classify `core` when in doubt; a rule is `situational` only when its trigger
-is precisely nameable as one of the four tokens and its substance would
-otherwise inflate the baseline directive load (`directive-file-context-budget`).
-Moving a rule between classifications is a `new-rule-vs-pdr-clause`-style
-decision with a commit explaining the change. Put the load-bearing compliance
-mechanics — the command, the ordering constraint, the thing that must be
-true — in the rule's trigger-first opening, where a truncated or non-loader
-read still reaches them; worked instances and rationale go below.
+**No new rule is written.** What would have been one becomes a line in a skill, on a page or in a check: the skill
+[`author-skills`](../../.agent/skills/lever-authoring/author-skills/SKILL-CANONICAL.md) says which. A rule that still
+stands is corrected in `.agent/rules/<name>.md`, and `pnpm portability:fix` renders its row in `RULES_INDEX.md` and its
+adapters from the front matter; none of these is edited by hand.
 
 **Landing a new skill is a two-gate operation, and the second gate may be
 owner-keyed.** Gate one: the canonical file plus its generated platform adapters
@@ -187,7 +149,7 @@ not a new surface. Do **not** create a runbook directory or a parallel invocable
 Route it by the skill-load-budget triage:
 
 1. **Invocable and frequent** → author it as a **skill** (the sole invocable-workflow
-   surface; see "Adding a Rule, Skill, …" above). The skill body _is_ the runbook.
+   surface; see "Adding a Skill, …" above). The skill body _is_ the runbook.
 2. **Read on demand (rare trigger)** → a **reference doc** under `docs/operations/`
    (or the relevant workspace `docs/`), e.g. the Elasticsearch ingest-lifecycle or
    deployment runbooks.

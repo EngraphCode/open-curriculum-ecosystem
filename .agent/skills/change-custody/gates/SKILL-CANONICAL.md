@@ -23,6 +23,9 @@ and a fair amount of cost running the gates separately as well, never, ever
 do that"). This skill is for reading a refusal and curing it: fix any and all
 issues that arise, regardless of location or cause, then commit or push again.
 
+Judge an unused file, export or dependency on the default branch, and not from your own branch's view: its
+users may stand on another open branch.
+
 One cure is not yours to make: in a shared checkout, a file that another agent
 is changing now. Leave it, tell that agent, and push your own commits from a
 clean worktree ([`worktree-hygiene`](../../../rules/worktree-hygiene.md) §8).

@@ -33,7 +33,7 @@ change.
    action is safe and reviewable in the PR that carries it) or a `deny`
    (the action is never wanted, and a deny returns to the seat as an error
    the seat can route — see
-   [`route-blocks-and-questions-to-coordinator`](route-blocks-and-questions-to-coordinator.md)).
+   `route-blocks-and-questions-to-coordinator`).
    A harness's automatic approval review is the same class: on 2026-09-25 a
    Codex seat's push of evidence derived from a private local capture was
    refused twice as unauthorised egress, and the Director ruled that no peer
@@ -84,7 +84,7 @@ The default is applied without touching the seat's worktree, branch or
 claim (a temporary branch cut from the lane's remote ref, pushed to the
 lane branch by name). On 2026-09-09 this landed a cure at 11:45Z and the
 PR at 12:14Z while the seat was held; the seat's return found nothing to
-undo ([`silence-is-never-liveness`](silence-is-never-liveness.md)).
+undo (`silence-is-never-liveness`).
 
 ## Enforcement
 
@@ -94,4 +94,4 @@ Structural at the harness: the `deny` list in `.claude/settings.json`
 rule loads in every seat; a seat that catches itself composing a compound
 call rewrites it as calls, and a seat that needs a destructive operation
 routes it to its Coordinator, with the exact invocation, as
-[`route-blocks-and-questions-to-coordinator`](route-blocks-and-questions-to-coordinator.md) says.
+`route-blocks-and-questions-to-coordinator` says.

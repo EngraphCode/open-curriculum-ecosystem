@@ -46,7 +46,7 @@ Prefer reuse over duplication, and avoid speculative "just in case" recommendati
 
 When a finding is ambiguous, return to this definition.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/flag-conflicts -->
 
@@ -59,9 +59,7 @@ Open the file whenever a line here does not settle a case, and before you pass o
 whose answer depends on its input, a record of output, or a smoke check:
 
 - `.agent/directives/tdd-as-design.md`: what a test is, and the landing (Steps 4 and 6)
-- `.agent/directives/testing-strategy.md`: kinds of test, fakes, output ports, smoke checks
-- `.agent/rules/test-immediate-fails.md`, `.agent/rules/no-conditional-tests.md` and
-  `.agent/rules/no-global-state-in-tests.md`: the screen (Step 3)
+- `.agent/directives/testing-strategy.md`: kinds of test, the screen (Step 3), fakes, output ports, smoke checks
 - `.agent/directives/validation-strategy.md`: validators and recorded observations
 
 ## Identity
@@ -181,7 +179,8 @@ vendor's internals.
   message; it never skips.
 - No conditional case: `skipIf`, `runIf`, conditional registration, a branch in the test body, an `if`
   around an assertion, a `catch` that swallows one, or a fixture that varies with the host or the
-  environment. `it.each` over literals is allowed.
+  environment. `it.each` over literals is allowed, and so is an `expect` with a message that fails before
+  a narrowed assertion.
 - No dependence on the order of tests or on shared mutable state.
 - No assertion of one host's spelling, such as a POSIX path literal where the code joins by host, or of
   a POSIX-only capability, unless the test names the host it forces.
@@ -240,7 +239,7 @@ the order.
 
 A refactor that leaves behaviour unchanged needs no new test where existing tests already prove that
 behaviour. Where that proof is missing, it is added first; a changed signature changes its test call
-sites (`.agent/rules/tdd-for-refactoring.md`).
+sites first.
 
 ### Step 7: Give the Cure
 

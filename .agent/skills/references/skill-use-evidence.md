@@ -147,8 +147,8 @@ runs, in a table, and read a judge's passes as closely as its fails: the judge h
 that meet their cases (2026-09-28, 2026-12-06, 2026-12-10) and passed one that missed (2026-12-10).
 Prediction: a reported eval result survives a reviewer's read of the retained answers; falsifier:
 a count given from the answers that a reviewer finds wrong. An
-eval run is a paid run, governed by
-`.agent/rules/fleet-design-review-before-expensive-fleets.md`: a warrant, a measured estimate and
+eval run is a paid run, so first go through "Start a Fleet" in
+`.agent/sub-agents/roles-and-agents.md`: why it is worth it, a measured estimate and
 tiers. Report what each run cost in the closeout.
 
 Last, ask what the period's work wanted and did not have: a skill, or a class of skill. Write each

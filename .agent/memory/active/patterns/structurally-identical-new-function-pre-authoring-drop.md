@@ -43,8 +43,8 @@ existing function, not in a parallel function.
 
 ## Cross-References
 
-- `.agent/rules/pre-execution-code-expert-review-per-loop-cycle.md` —
-  the gateway where this check fires.
+- `.agent/memory/executive/invoke-code-experts.md`, "A `/loop` cycle" —
+  the review where this check is made.
 - `.agent/skills/oak-plan/` — the plan-authoring surface that
   benefits from this check.
 - This pattern now carries the live trigger: a clear answer from the decision

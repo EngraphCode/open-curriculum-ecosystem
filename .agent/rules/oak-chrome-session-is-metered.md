@@ -42,7 +42,7 @@ only when a needed interaction finds the meter drained.
 
 ## Related surfaces
 
-- [`collaboration-is-value-contingent.md`](collaboration-is-value-contingent.md)
+- `collaboration-is-value-contingent.md`
   — the consumer test this rule instantiates for a metered external surface.
 - [`bot-identity-on-third-party-systems.md`](bot-identity-on-third-party-systems.md)
   — identity discipline on the same class of third-party surfaces.

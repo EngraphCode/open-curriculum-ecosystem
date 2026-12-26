@@ -20,7 +20,7 @@ Provenance: this rule operationalises that owner ruling directly (recorded
 as ruling 20 in the Director sitting block of 2026-07-29, archived verbatim
 at `.agent/memory/operational/archive/director-handoff-current-handoff-state-2026-09-08.md`
 since 2026-09-08), routed
-through [`new-rule-vs-pdr-clause`](new-rule-vs-pdr-clause.md) at minting —
+through `new-rule-vs-pdr-clause` at minting —
 a standing behavioural rule, not a PDR clause, because it binds every
 authoring/review act on consumer surfaces rather than a governance
 decision. It applies the design-token doctrine home
@@ -71,7 +71,7 @@ compliant shape.
 - The design-showcase programme ticket and the hub true-up ticket
   (historical anchors, 2026-07-29: MCP-371 and MCP-372) — the enforcement
   carriers when this rule was minted.
-- [`invoke-code-experts`](invoke-code-experts.md) — the reviewer roster whose
+- `invoke-code-experts` — the reviewer roster whose
   `design-system-expert` row carries this axis.
 - [`no-moving-targets-in-permanent-docs`](no-moving-targets-in-permanent-docs.md)
   — the same single-source-of-truth principle applied to prose.

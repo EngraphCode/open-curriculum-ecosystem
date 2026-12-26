@@ -71,9 +71,9 @@ missing) · `UNHOMED` (no home; queued S3) · `EXPIRED`/`SUPERSEDED`/`EXECUTED`
 | R8 | avoid WAF skip rules (JR, owner-quoted) | owner-relayed | INFP-4; kin rule `never-disable-checks` |
 | R10 | hold project goals, not activity | owner-verbatim | MCP-355 (commission verbatim + design sketch) |
 | R11 | DoD in every ticket + strict change ceremony | owner-verbatim | MCP-356 |
-| R13 | additions never subtract capabilities | owner-verbatim | `.agent/rules/scope-from-goal-before-approach.md` §Standing capabilities are in the IN set |
+| R13 | additions never subtract capabilities | owner-verbatim | `start-right`, `commitments` question 5 |
 | R16 | review-ratchet two-axis, tally ~4 rounds | owner-verbatim | pr-lifecycle skill (PDR-140 §Decision; the ratchet clauses of Phase 4) |
-| R17 | blocking owner asks are ALWAYS cards | owner-verbatim | `.agent/rules/owner-attention-at-action-moments.md` §Blocking asks are ALWAYS cards |
+| R17 | blocking owner asks are ALWAYS cards | owner-verbatim | `start-right`, line 5 and `putting-a-question` |
 | R18 | colleagues run on trust, never chased | owner-verbatim | `.agent/memory/executive/owner-signal-interpretation.md` §Colleagues Run on Trust, Never Pursuit |
 | R19 | lane handovers get wrap-grade ceremony | owner-verbatim | PDR-063 + session-handoff/wrap skills |
 | R20 | every consumed value from the design system | owner-verbatim | rule `design-values-come-from-the-system` |

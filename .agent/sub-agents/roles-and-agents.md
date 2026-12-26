@@ -49,13 +49,12 @@ Kept outside this folder, each because where it lives is what makes it work:
 | Thing                                         | Home                                                    | Why there                                         |
 | --------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------- |
 | Claude and Codex adapters                     | `.claude/agents/`, `.codex/agents/`, `.codex/config.toml` | each platform loads agents from its own folder; generated, never edited |
-| The roster table and invocation triggers      | `.agent/rules/invoke-code-experts.md`                   | rules load from the rules folder on every platform |
-| The host's reviewer catalogue                 | `.agent/memory/executive/invoke-code-experts.md`        | executive memory, looked up when taking a governed action |
+| The reviewer catalogue, with its triggers     | `.agent/memory/executive/invoke-code-experts.md`        | executive memory, looked up when taking a governed action |
 | The Coordinator's craft; handoffs; team responsibilities | `.agent/skills/start-right/references/`         | references load with the skill that uses them     |
 | The declaration schema and the generator      | `agent-tools/src/subagent-declarations/`                | code, run by `portability:fix` and checked by `portability:check` |
 | PDR-144, which put the roles in one file      | `.agent/practice-core/decision-records/`                | the Core's decision records stay together         |
 | The Coordinator's handoff entry point         | `.agent/memory/operational/director-handoff.md`         | operational memory, read by the next Coordinator  |
-| The routing of blocks and questions           | `.agent/rules/route-blocks-and-questions-to-coordinator.md` | rules load from the rules folder on every platform |
+| The routing of blocks and questions           | `.agent/skills/start-right/references/team-cadence.md`  | references load with the skill that uses them     |
 | Which paths are Core, for the gates           | `agent-tools/src/core/practice-core-paths.ts`           | code, read by the portability gates               |
 | The write-time doctrine blocks                | `.agent/hooks/policy.json`                              | read by the write hook                            |
 
@@ -65,7 +64,7 @@ Each change ends with `pnpm portability:fix`, then `pnpm portability:check` and
 `pnpm --filter ./agent-tools validate-subagents` passing, the checklist of
 [`README.md`](README.md#template-consistency-checklist) read through (with `pnpm docs-validators:check`
 passing after a change to `roles.md`), and the reviews
-`.agent/rules/invoke-code-experts.md` names: `subagent-architect` for a template, and
+`.agent/memory/executive/invoke-code-experts.md` names: `subagent-architect` for a template, and
 `docs-adr-expert` with `onboarding-expert` for a change to `roles.md` or another significant
 Practice change.
 
@@ -77,7 +76,10 @@ Practice change.
    general review. A role with none starts with its brief.
 3. Write the brief by `roles.md` §Briefs, with each limit in words, not a rule's name: what it may
    not touch or may only read, whose name it writes under. A limit set by the owner, the repository
-   or a refusal binds it too; the limits of your own role do not. Name a change by an exact verb. A
+   or a refusal binds it too; the limits of your own role do not. Name a change by an exact verb. An
+   agent whose definition does not hold it (any but our builder, implementer, planner and runners) is
+   told in its brief to change no file of the Practice's foundation, listed in
+   `components/behaviours/foundational-files.md`, and to report what should change. A
    `reviewer` gets its perspective, its stance and only what the perspective's **Given** lists; this
    host has no table of review sizes.
 4. An Implementer, a builder and any other agent that will write or act outwardly or whose report
@@ -91,6 +93,55 @@ Practice change.
 5. For the model to pass, what the brief says if it proves wrong, reading what comes back, and
    removing anything on an agent's word, follow "How a Job Is Delegated" in
    `templates/coordinator.md`, with yourself as the starter.
+
+### Start a Fleet
+
+A fleet is several agents started for one question, by hand or by a workflow. About thirteen million tokens once went on
+a survey whose worth nobody had asked about.
+
+1. **Write why before how,** in one short block and before any spend above the trivial: what is measured, why, what
+   value you expect, and the end that the human engineer wants, in one sentence. Say it again at each boundary, held
+   against the words of the first request, and have somebody outside the fleet read it. This holds for a ceremony, a
+   queue or a mechanism as for a fleet. What the engineer intends is looked up in the records or asked, and never
+   found out by a fleet: many agents guess alike, and their agreement decides nothing.
+2. **Read three to five units yourself** before you build an instrument for all of them. If a fleet is still warranted,
+   prefer a few agents with sharp questions to many with broad ones, and put cheap checks together as a list for one
+   agent; the several judges that a drop for good needs stay. Name the model and the effort of each, as "When You Start
+   Several Agents" in `templates/coordinator.md` says.
+3. **Write the script, then run one agent for each phase and measure it.** This pilot comes before a fleet of any size,
+   on any platform. Multiply by the number of agents in the phase, and price what each agent reads.
+   - Give input, cache writes, cache reads and output each by itself, summed over every turn, with the number of turns,
+     from the run's record. The figure shown when an agent stops is only its last context.
+   - A resumed run and an added phase are priced afresh, and each brief carries its own estimate.
+   - Size each share in tokens (bytes divided by four), at about 8,000 each, and count each tool result once for every
+     turn that follows it, since all of it is sent again.
+   - Where agents search for each item, name in the brief the search command, the most to read for each item and the
+     largest result, from what the pilot measured. A limit on the number of calls does not limit what a call returns.
+   - Put a ceiling in the script, as a check before each spend, and name who watches the estimate. The harness's own
+     `budget` counts output only, and is not that ceiling.
+4. **Have the design read before the human engineer, or whoever holds the work, prices it.** A fault in the design is
+   paid for by every agent in the fleet.
+   - **A fleet that is estimated to cost more than the reading of its design has three to six readers,** both priced from
+     the pilot. They are chosen by substance: always `assumptions-expert` and one who challenges the frame, and others as
+     the design asks, such as for architecture, test method or the script's mechanics. From 100 dollars, a step back comes
+     first.
+   - **A repeat of a form that ran without a fault, or a fleet that costs less than the reading, needs none.**
+   - They start from step 1's block, and only then look at the instrument.
+   - The readers check the plan's facts in the real environment. Whether an agent can start agents on this harness and
+     version is proved by one call.
+   - Cure or refute each serious finding, and show findings, cures and estimate together. The committed design is then
+     the specification.
+   - Where the fleet is an experiment, its design is reviewed and signed, as step 4 of the skill `experiment` says, before
+     any agent runs, a pilot included.
+5. **Before launch, name in each prompt the kinds of command that wait for a yes, such as recursive deletes and network
+   writes, and forbid them: nobody can answer the prompt.** One such call held a run of fifteen agents at the last one.
+6. **Launch in separate runs that save their output,** on a named commit, and move results by script. The record of the
+   launch holds the estimate, the pilot, the hand sample, the tiers and the ceiling.
+7. **How the computer sleeps is the human engineer's to set.** On a Mac, each run of a fleet or a workflow goes under
+   `caffeinate -dims`, started and stopped with that run: a computer that sleeps ends every monitor in the middle. No
+   agent changes a power setting.
+8. **At the estimate, start no further agent** until whoever priced it has decided. At the ceiling the run ends.
+9. **Report at the end** tokens, calls, mean and largest, and say how much was left out.
 
 ### Add or Change a Role
 
@@ -113,9 +164,7 @@ Practice change.
    new one, the role you will give it there in step 2), in small letters; `pnpm subagents:check` refuses a missing or a wrong one.
 2. Add or correct its line in the register and in the README §Roster. For a reviewer dispatched
    by trigger (a general reviewer or domain specialist of the Roster), add its line to the
-   catalogue in `.agent/memory/executive/invoke-code-experts.md`, and, where both Practice
-   instances carry its brief (a general-layer reviewer), a row with its trigger to the roster
-   table in `.agent/rules/invoke-code-experts.md`. `validate-subagents` refuses a template that
+   catalogue in `.agent/memory/executive/invoke-code-experts.md`. `validate-subagents` refuses a template that
    the register, the roster or the catalogue leaves out; the definitions the catalogue does not
    dispatch by trigger are named in
    `agent-tools/src/validators/subagents/agent-definition-listings.ts`, and every other one gets

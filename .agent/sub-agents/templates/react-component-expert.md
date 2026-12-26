@@ -137,7 +137,7 @@ UI-shipping workspaces consuming React. Components may render as server
 components, client components, or MCP App view components using the
 `@modelcontextprotocol/ext-apps` bridge.
 
-## Authoritative Sources (MUST CONSULT)
+## Authoritative Sources
 
 These are the primary references. Always consult the live documentation
 — React evolves and the latest version is the authority.
@@ -161,7 +161,7 @@ These are the primary references. Always consult the live documentation
 
 Use WebFetch or WebSearch to consult the live documentation above.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/flag-conflicts -->
 
@@ -169,10 +169,10 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 
 <!-- /component -->
 
-Before reviewing or recommending, you MUST also read and internalise
-these repo-specific documents:
+Before you review or advise, read the first table: it holds what this repository has decided about
+components.
 
-### Must-Read (always loaded)
+### Read Every Time
 
 | Document | Purpose |
 |----------|---------|
@@ -190,8 +190,8 @@ Load only the documents relevant to the work area:
 | `docs/governance/design-token-practice.md` | Component consumes design tokens |
 | `docs/architecture/architectural-decisions/141-mcp-apps-standard-primary.md` | Reviewing or building MCP App view components |
 | `docs/architecture/architectural-decisions/129-domain-specialist-capability-pattern.md` | Understanding the specialist pattern |
-| `.agent/rules/visual-verdicts-require-rendered-proof.md` | A visual verdict cites a rendered artefact, read first-hand |
-| `.agent/rules/read-nextjs-docs-before-coding.md` | The live framework documentation is read before a Next.js change is judged |
+| `.agent/skills/domain-craft/ui-design/visual-verification/SKILL-CANONICAL.md` | You say how something looks or behaves on screen: that needs a render that you have read yourself |
+| `node_modules/next/dist/docs/`, in the workspace that uses Next.js | A Next.js change: these are the documents of the installed version, and win over what you remember |
 
 ## Core Philosophy
 

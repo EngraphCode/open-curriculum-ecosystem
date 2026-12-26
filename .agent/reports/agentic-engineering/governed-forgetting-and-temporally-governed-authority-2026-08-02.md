@@ -405,7 +405,7 @@ not silently re-enter current guidance. Distributed systems sometimes retain con
 tombstones precisely to prevent resurrection.
 
 This does not conflict with the repository's
-[no-tombstones rule](../../rules/no-tombstones-for-removed-ideas.md). That rule prohibits present-design
+[no-tombstones rule](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/no-tombstones-for-removed-ideas.md). That rule prohibits present-design
 prose from memorialising a rejected design and thereby giving it fresh cognitive gravity. Three
 different objects must stay distinct:
 
@@ -442,7 +442,7 @@ strengths are treated as real architecture rather than as gaps waiting to be ren
 | Independent no-loss review                            | ADR-200 as reconciled by ADR-221                                                                                                                                                             | Fresh-context reviewers test both missed harvest and failed re-expression rather than trusting the transformation's own output.                |
 | Current theatre hypothesis                            | [Practice-evolution journey](./agent-tools-practice-evolution-concept-journey-2026-08-01.md) and [skills-estate exploration](./skills-estate-organisation-concept-exploration-2026-08-02.md) | Internal legibility and procedural completeness are already recognised as possible selection pressures rather than accepted proxies for value. |
 | Prior verdict is evidence, not present approval       | [PDR-091](../../practice-core/decision-records/PDR-091-precedence-is-not-approval.md)                                                                                                        | Historical evidence is already separated from legitimate current approval.                                                                     |
-| Conservative consequential judgement                  | [PDR-122](../../practice-core/decision-records/PDR-122-agentic-judgment-pipelines.md) and [conserve-by-default](../../rules/agentic-judgment-conserve-by-default.md)                         | Reversible demotion can be cheap; irreversible false kills require stronger, diverse evidence.                                                 |
+| Conservative consequential judgement                  | [PDR-122](../../practice-core/decision-records/PDR-122-agentic-judgment-pipelines.md) and [conserve-by-default](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/agentic-judgment-conserve-by-default.md)                         | Reversible demotion can be cheap; irreversible false kills require stronger, diverse evidence.                                                 |
 | Fresh-frame correction                                | [PDR-089](../../practice-core/decision-records/PDR-089-conservation-reflex-external-check.md)                                                                                                | An inherited interpretation can be tested without treating its own downstream conclusions as independent support.                              |
 
 These mechanisms mean the application should be framed as **completion and evaluation of existing
@@ -472,7 +472,7 @@ needed property is that action eligibility can be determined from current author
 their relationships, not inferred from fluent prose alone.
 
 One artefact family already solves this. The per-user-memory lifecycle
-([`per-user-memory-is-a-buffer`](../../rules/per-user-memory-is-a-buffer.md), §Per-User Memory
+([`per-user-memory-is-a-buffer`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/per-user-memory-is-a-buffer.md), §Per-User Memory
 Lifecycle) makes eligibility structural rather than interpretive: presence of a `MEMORY.md` index line
 means ambiently loadable, and a “Graduated to `<repo-path>`” marker on a retained entry means
 audit-trail only. The pattern is not generalised beyond that family.
@@ -555,7 +555,7 @@ Authority gates must therefore consider provenance, purpose, status, sensitivity
 not merely semantic fit.
 
 Here too one artefact family already solves the retrieval half of the problem. The per-user-memory
-lifecycle ([`per-user-memory-is-a-buffer`](../../rules/per-user-memory-is-a-buffer.md), §Per-User
+lifecycle ([`per-user-memory-is-a-buffer`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/per-user-memory-is-a-buffer.md), §Per-User
 Memory Lifecycle) withdraws a graduated entry from the session-injected index while retaining the
 entry itself, so ambient retrieval and evidentiary availability are separately controlled by
 construction. The pattern is not generalised to the retrieval surfaces this gap describes.
@@ -704,7 +704,7 @@ Writing “done” into episodic prose does not establish this invariant. The pl
 plans; the heartbeat specimen asks whether the same closure can be demonstrated for accepted
 decision-record obligations. One artefact family already implements the invariant end to end: the
 per-user-memory lifecycle
-([`per-user-memory-is-a-buffer`](../../rules/per-user-memory-is-a-buffer.md), §Per-User Memory
+([`per-user-memory-is-a-buffer`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/per-user-memory-is-a-buffer.md), §Per-User Memory
 Lifecycle) requires a graduated entry to keep a “Graduated to `<repo-path>`” marker carrying the
 original substance as audit trail while its `MEMORY.md` index line is retired — evidentiary standing
 retained, ambient retrieval withdrawn, in one ratified operation.
@@ -1214,7 +1214,7 @@ Read against the principles above, three correspondences are exact rather than a
   that a necessary test failed; anything else is `held-for-review`, **never silently resolved either
   way**. That is the report's authority-indeterminacy requirement, already built.
 - **A deterministic disposition layer.** The voters never emit a disposition; code computes it, citing
-  [`validators-must-recompute-not-just-record`](../../rules/validators-must-recompute-not-just-record.md).
+  [`validators-must-recompute-not-just-record`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/validators-must-recompute-not-just-record.md).
   That is Principle 5's retrieval-proposes / authority-permits split enacted at the tool boundary.
 
 Neither this report nor its companion proposal document had cited this fleet. Two consequences follow.
@@ -1797,8 +1797,8 @@ learning framework.
 - [PDR-130 — Two-Speed Learning](../../practice-core/decision-records/PDR-130-two-speed-learning.md): predictions, falsifiers, dated reviews, and promote-or-kill discipline.
 - [Plan-node schema](../../plans/plan-node-schema.md): ratification lifecycle, successors, and expiring gates; not a universal execution lifecycle.
 - [Memory architecture](../../memory/README.md): active, operational, and executive memory by purpose and cadence.
-- [No Tombstones for Removed Ideas](../../rules/no-tombstones-for-removed-ideas.md): current-design clarity with history preserved in historical homes.
-- [Knowledge Preservation over Fitness Warnings](../../rules/knowledge-preservation-over-fitness-warnings.md): no destructive trimming and explicit mirror-resurrection risk.
+- [No Tombstones for Removed Ideas](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/no-tombstones-for-removed-ideas.md): current-design clarity with history preserved in historical homes.
+- [Knowledge Preservation over Fitness Warnings](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/knowledge-preservation-over-fitness-warnings.md): no destructive trimming and explicit mirror-resurrection risk.
 - [Practice lineage](../../practice-core/practice-lineage.md) and [ADR-124](../../../docs/architecture/architectural-decisions/124-practice-propagation-model.md): Practice propagation, provenance, and concept-level integration.
 
 ### Practice evidence and worked cases

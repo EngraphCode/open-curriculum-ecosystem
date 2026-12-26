@@ -15,7 +15,7 @@ live probes of `get-eef-evidence` on `oak-prod`; a 24-agent research workflow
 confirmed, three partially-true with corrections applied below, zero refuted;
 three verifiers failed on an API session limit and their claims were
 re-adjudicated first-hand by the author). Grounding follows
-[`eef-corpus-grounding`](../../../../rules/eef-corpus-grounding.md): every corpus
+[`eef-corpus-grounding`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/eef-corpus-grounding.md): every corpus
 claim cites an `EEF_TOOLKIT_DATA` source path or file:line; items marked
 *agent-side* are the author's inference, not corpus data.
 

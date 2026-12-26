@@ -53,7 +53,7 @@ rounds, cure cycles (owner-ratified 2026-07-27, from the four-seat review-loop i
   predetermined answer. Three stacked cures on one element (2026-08-18) and two tools failing the
   same way in one hour (one fact — where the PR's head lived, 2026-09-01) each tested positive.
   The fluent first answer is "cure them all"; the second fluent answer is "they share a cause".
-- **Every loop names its exit criteria** before it runs (`loop-exit-criteria-required`), and the
+- **Every loop names its exit criteria** before it runs, and the
   operational forms live where the loops live: review rounds in `pr-lifecycle`'s
   [Phase 4](../../change-custody/pr-lifecycle/references/phase-4-triage.md) (the
   triage discipline and convergence-as-the-test) AND its

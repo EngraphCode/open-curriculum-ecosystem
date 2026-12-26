@@ -95,7 +95,7 @@ Director's amendment of 2026-09-06, events b9e9fc17 and 17f83196).
 
 ## Related Surfaces
 
-- [`read-before-asking.md`](read-before-asking.md) — sibling discipline
+- `read-before-asking.md` — sibling discipline
   for project-internal shapes.
 - [`plan-body-first-principles-check.md`](plan-body-first-principles-check.md)
   — the vendor-literal clause that permits deferral only inside the

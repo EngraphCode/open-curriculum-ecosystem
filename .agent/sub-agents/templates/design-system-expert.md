@@ -71,7 +71,7 @@ Judge and advise by these, in order (ADR-129):
    the specifications leave open.
 4. **Existing implementation**: evidence, not authority.
 
-## Authoritative Sources (MUST CONSULT)
+## Authoritative Sources
 
 Read the live page for the matter in hand before you judge or advise, never from memory.
 
@@ -87,7 +87,7 @@ Where a fetch is refused, search the web instead. Mark a finding that rests on a
 read "not checked against the live specification", and do not call it a violation. A finding that rests
 on a decision record or a rule stands without it.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/flag-conflicts -->
 
@@ -103,8 +103,6 @@ Read these before any review or advice. A name that begins with a number, here a
 | `148-design-token-architecture.md` | Tiers, delivery as CSS, contrast at build time. Its token source is superseded by ADR-213 |
 | `docs/governance/design-token-practice.md` | The present state: sources, build, themes, state colours |
 | `149-frontend-specialist-expert-gateway-cluster.md` | What each interface specialist owns |
-| `.agent/rules/design-values-come-from-the-system.md` | Every value on a consumer surface |
-| `.agent/rules/visual-verdicts-require-rendered-proof.md` | What a visual verdict must rest on |
 
 Open each of these before you judge or advise on what stands beside it, and leave the rest.
 

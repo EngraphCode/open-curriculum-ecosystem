@@ -315,12 +315,12 @@ probes per the predecessor matrix.
 - **Test-first for every CLI / helper / hook fix.** Atomic test +
   product landing. No audit-shaped tests.
 - **No `--no-verify`** per
-  [`no-verify-requires-fresh-authorisation`](../../../rules/no-verify-requires-fresh-authorisation.md);
+  [`no-verify-requires-fresh-authorisation`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/no-verify-requires-fresh-authorisation.md);
   fresh per-commit owner authorisation on completed understanding.
 - **Stage by explicit pathspec; commit by explicit pathspec** per
-  [`stage-by-explicit-pathspec`](../../../rules/stage-by-explicit-pathspec.md).
+  [`stage-by-explicit-pathspec`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/stage-by-explicit-pathspec.md).
 - **No speed pressure** per
-  [`no-speed-pressure`](../../../rules/no-speed-pressure.md). This
+  [`no-speed-pressure`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/no-speed-pressure.md). This
   session is the final landing in a doctrine-shaped arc; the urge
   to skip the test-first substrate is the diagnostic.
 - **No moving targets in permanent docs** — counts, SHAs,

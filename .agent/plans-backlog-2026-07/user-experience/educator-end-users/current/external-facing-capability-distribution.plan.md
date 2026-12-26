@@ -190,7 +190,7 @@ the discovery parent (layer map), `consolidate-docs` supersession discipline, an
 
 ## Plan-body first-principles check
 
-Fires per [`../../../../rules/plan-body-first-principles-check.md`](../../../../rules/plan-body-first-principles-check.md):
+Fires per [`../../../../rules/plan-body-first-principles-check.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md):
 **shape** — `current/` executable is correct: mapping a live corpus of decisions
 has no blocking external dependency. **landing-path** — one docs commit producing
 the coherent corpus; each todo ends markdownlint/link green. **vendor-literal** —

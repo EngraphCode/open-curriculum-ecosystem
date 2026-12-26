@@ -7,7 +7,7 @@
 ADR-038 (Compilation-Time Type Embedding) (`../../../../docs/architecture/architectural-decisions/038-compilation-time-type-embedding.md`);
 [`principles.md` §No shims, no hacks, no workarounds](../../../directives/principles.md);
 [PDR-038 (Stated Principles Require Structural Enforcement)](../../../practice-core/decision-records/PDR-038-stated-principles-require-structural-enforcement.md);
-[`hook-policy-substring-discipline`](../../../rules/hook-policy-substring-discipline.md)
+[`hook-policy-substring-discipline`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/hook-policy-substring-discipline.md)
 
 ## Problem and Intent
 

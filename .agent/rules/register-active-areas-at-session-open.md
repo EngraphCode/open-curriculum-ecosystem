@@ -39,7 +39,7 @@ Codex sessions with `CODEX_THREAD_ID` available must derive a named
   `"scanned registry: <N> active claims, no overlap with my areas"`.
   The `notes` value is the artefact. Where every live peer can be messaged
   directly, open the claim with `--direct-messaging` in place of a live comms
-  watcher ([`comms-all-channels-watcher`](comms-all-channels-watcher.md)).
+  watcher (`comms-all-channels-watcher`).
 - **(b) Overlap with another agent's active claim** — consult the shared
   communication log at `.agent/state/collaboration/shared-comms-log.md`
   and any open decision-thread files for context, then decide how to
@@ -129,7 +129,7 @@ registry. The rule converts a discoverable convention into an active,
 always-applied tripwire at session open.
 
 This rule is the second tripwire in the agent-collaboration family. The first
-is [`use-agent-comms-log`](use-agent-comms-log.md) (append on intent); this
+is `use-agent-comms-log` (append on intent); this
 rule structures the *area-of-work* signal so subsequent agents do not have to
 read free-form prose to decide whether their plan overlaps a peer's.
 
@@ -203,7 +203,7 @@ coordination cycle.
 - [`escalation.schema.json`](../../agent-tools/src/collaboration-state/schemas/escalation.schema.json)
   and [`escalations/`](../state/collaboration/escalations/) — owner-facing
   unresolved case records.
-- [`use-agent-comms-log.md`](use-agent-comms-log.md) — shared-communication-log usage
+- `use-agent-comms-log.md` — shared-communication-log usage
   rule; sibling tripwire on intent declaration.
 - [`respect-active-agent-claims.md`](respect-active-agent-claims.md) —
   scope-discipline rule that this registration rule operationalises.

@@ -28,7 +28,7 @@ describe('isCorePath', () => {
   });
 
   it('refuses a file outside the Core, including a look-alike prefix', () => {
-    expect(isCorePath('.agent/rules/practice-core-portability.md')).toBe(false);
+    expect(isCorePath('.agent/rules/x.md')).toBe(false);
     expect(isCorePath('.agent/practice-core-archive/x.md')).toBe(false);
     expect(isCorePath('docs/architecture/decision-records/001-x.md')).toBe(false);
   });

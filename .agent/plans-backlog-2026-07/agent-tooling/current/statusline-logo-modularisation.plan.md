@@ -861,7 +861,7 @@ retrospective coverage.
 
 ## Plan-body first-principles check
 
-> See [`.agent/rules/plan-body-first-principles-check.md`](../../../rules/plan-body-first-principles-check.md)
+> See [`.agent/rules/plan-body-first-principles-check.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md)
 
 - **Shape clause** fires at WS3.3: the shim shape is being replaced, not patched —
   verify the dynamic-import bootstrap is the minimum irreducible logic before

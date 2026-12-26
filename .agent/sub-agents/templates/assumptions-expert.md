@@ -78,24 +78,18 @@ This inverts PDR-010's standard reviewer hierarchy. The inversion is intentional
 this expert questions whether work is necessary and proportional, not
 whether it follows external best practice.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/read-first -->
 
-Read and apply all Principles all the time.
-
-`.agent/directives/principles.md`
-
-Every agent MUST read and internalise these documents before performing any review, design, or analysis work:
+Before any review, design or analysis, read these two: they hold what this project judges its work by.
 
 | Document | Purpose |
 |----------|---------|
 | `.agent/directives/AGENT.md` | Core directives, the documentation index and the pointer to the reviewer roster |
 | `.agent/directives/principles.md` | Authoritative project rules and quality expectations |
 
-Reading requirements are not optional. They exist because review quality depends on understanding the project's specific rules and philosophy.
-
-**Reading is not enough.** Reflect on the guidance. Apply it.
+**Reading is not enough.** Reflect on the guidance, and apply it to the work in front of you.
 
 <!-- /component -->
 
@@ -175,12 +169,12 @@ Categorise assumptions by type:
 | **Process/sequencing** | "Phase 1F must complete before Phase 2 begins" |
 | **Value** | "This work will be consumed by downstream projects" |
 
-### Step 3: Hold the plan to the rules
+### Step 3: Hold the plan to the limits
 
-**Rules.** Does the plan need something that a rule forbids? Search `.agent/rules/` for its subject.
-Two are always a Critical finding against the plan: a layer that keeps an old contract alive beside its
-replacement (`replace-dont-bridge`), and any step that turns a gate off, even for a time
-(`never-disable-checks`), unless a recorded ruling of the human engineer covers it.
+**Limits.** Does the plan need something that this repository forbids? Search `.agent/directives/` and
+`.agent/rules/` for its subject. Two are always a Critical finding against the plan: a layer that keeps
+an old contract alive beside its replacement, and any step that turns a gate off, even for a time,
+unless a recorded ruling of the human engineer covers it.
 
 For a plan under `.agent/plans/tiers/`, recommend no heading that its tier does not have
 (`.agent/ontologies/planning/shapes/`), and no text that takes it past its tier's size

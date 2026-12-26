@@ -7,6 +7,12 @@ holds incoming files or Practice substance is to go out.
 9. **Answer fitness pressure by its cause** (ADR-144). Run `pnpm practice:fitness`. It only reports, and exits 0
    whatever it finds. Never trim to answer a warning, and never withhold learning to avoid one.
 
+   **Read a warning, or a remedy written in the file itself, as a sign of where to look,** and act on what you find there. A
+   split strategy, a threshold or a TODO is such a remedy, and looks like a decision that somebody has taken. Look at who
+   reads the file and what its size costs them, and assume neither that it should be split nor that it should not. Moving
+   old notes out is a question of its own, asked after the new one is written: its rhythm is the human engineer's, or the
+   point that this skill sets, and never relief from a warning.
+
    **The first answer is graduation upward, not compression** (PDR-046 §Move 3): what is ready for its durable home
    leaves the layer, from the lowest layer up. Refine, split or change a target only when nothing is left that is ready
    to graduate.

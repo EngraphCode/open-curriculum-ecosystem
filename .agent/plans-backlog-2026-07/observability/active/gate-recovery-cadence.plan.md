@@ -28,7 +28,7 @@ todos:
 > **Status: Completed execution plan.** All execution todos are completed
 > (per the frontmatter). The green-gate invariant this plan recovered has
 > graduated to durable doctrine in
-> [`dont-break-build-without-fix-plan.md`](../../../rules/dont-break-build-without-fix-plan.md),
+> [`dont-break-build-without-fix-plan.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/dont-break-build-without-fix-plan.md),
 > which now owns it directly — a plan cites the rule, never the reverse
 > (PDR-105 reference-direction). This plan no longer holds an authority role
 > and is archivable on the next consolidation pass.
@@ -200,7 +200,7 @@ continues.
 
 ## Cross-references
 
-- [`.agent/rules/dont-break-build-without-fix-plan.md`](../../../rules/dont-break-build-without-fix-plan.md)
+- [`.agent/rules/dont-break-build-without-fix-plan.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/dont-break-build-without-fix-plan.md)
   — operationalises this plan's `## Intent` and `## Recovery Sequence` point 2
   for the cross-agent context introduced by
   [`.agent/directives/agent-collaboration.md`](../../../directives/agent-collaboration.md).

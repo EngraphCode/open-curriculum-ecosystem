@@ -179,13 +179,15 @@ priority-and-framing conscience check, never a substitute for an artefact review
 
 Agent workflow CLIs live in [agent-tools](../../agent-tools/README.md). Use
 root scripts such as `pnpm agent-tools:claude-agent-ops health` from the repo
-root.
+root. Before you design, change or review one, or a hook, a watcher or a check
+that agents use, read
+[the shared rules for agent tools](../../docs/engineering/agent-tools-rules.md).
 
 Agent artefacts follow ADR-125's three-layer model: canonical content in
 `.agent/`, thin platform adapters, and platform entrypoints. See
 [artefact-inventory.md](../memory/executive/artefact-inventory.md) and
 [docs/engineering/extending.md](../../docs/engineering/extending.md) before
-adding rules, skills, commands, sub-agents, adapters, or ADRs.
+adding skills, commands, sub-agents, adapters, or ADRs.
 
 Use the [commit skill canonical](../skills/change-custody/commit/SKILL-CANONICAL.md) for
 commits. It enumerates live commitlint constraints and validates the drafted

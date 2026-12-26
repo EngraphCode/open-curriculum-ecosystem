@@ -41,7 +41,7 @@ for reconstructing what coordination already knows.
 
 ## Distinct from its neighbours
 
-- [`read-before-asking`](../../../rules/read-before-asking.md) targets asking
+- [`putting-a-question`](../../../skills/start-right/references/putting-a-question.md) targets asking
   *before* reading available context. Here the context is another agent's to
   give, not a file to read — so the inverse failure (reading/archaeology to
   avoid asking) is the one that bites.

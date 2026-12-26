@@ -2,8 +2,7 @@
 
 /**
  * Core ADR-citation validator: no file under `.agent/practice-core/` carries
- * an ADR identifier (PDR-105's portability axis; the `practice-core-portability`
- * rule).
+ * an ADR identifier (PDR-105's portability axis).
  *
  * Scans every tracked Core file for the written ADR citation and refuses each
  * one it finds (see the helpers module for what counts as a citation). The gate
@@ -42,8 +41,8 @@ function reportCitations(citations: readonly CoreCitation[]): void {
   }
   writeErrorLine('');
   writeErrorLine(
-    'The Core travels to repositories where the ADR does not exist (PDR-105; the ' +
-      'practice-core-portability rule). Name the concept the ADR records in place of its ' +
+    'The Core travels to repositories where the ADR does not exist (PDR-105). ' +
+      'Name the concept the ADR records in place of its ' +
       'number, and never delete the sentence (PDR-079).',
   );
 }

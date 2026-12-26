@@ -125,9 +125,9 @@ Agents should:
   sent first, with the reason; it is never a line inside a status report
   (2026-11-23: an approved dependency raise became a declared hold, the
   reversal sat inside two longer messages, and the owner asked why it was
-  held). A matter only the owner can decide is asked at the first wait, as
-  [`owner-attention-at-action-moments`](../rules/owner-attention-at-action-moments.md)
-  §Blocking asks are ALWAYS cards says
+  held). A matter only the owner can decide is asked at the first wait, on a card, as
+  [putting a question](../skills/start-right/references/putting-a-question.md)
+  says
 
 Overrides are rare. The normal posture is shared reasoning: make the concern
 visible, explain why it matters, and let the owner decide with the real trade-off

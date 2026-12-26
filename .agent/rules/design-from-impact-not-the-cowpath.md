@@ -196,5 +196,5 @@ remain cures.
   tombstones" is the owner's own framing for this rule).
 - [`replace-dont-bridge`](replace-dont-bridge.md) — sticking-plasters
   are replaced, never bridged around.
-- [`scope-from-goal-before-approach`](scope-from-goal-before-approach.md)
+- `scope-from-goal-before-approach`
   — the scoping-moment expression of designing from the goal.
