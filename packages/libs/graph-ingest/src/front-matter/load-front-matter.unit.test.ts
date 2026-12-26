@@ -432,14 +432,16 @@ describe('loadFrontMatter, on files with a fault', () => {
     ];
     const result = await loadFrontMatter(files, OPTIONS);
 
-    const told = result.ok ? [] : result.error.map(({ path, message }) => `${path}: ${message}`);
-    expect(told).toStrictEqual([
-      `a.md: The id ${ONE} is taken by alpha/b.md as well.`,
-      `a.md: The id ${THREE} is taken by alpha/c.md as well.`,
-      `b.md: The id ${ONE} is taken by alpha/a.md as well.`,
-      `b.md: The id ${THREE} is taken by alpha/c.md as well.`,
-      `c.md: The id ${THREE} is taken by alpha/a.md and alpha/b.md as well.`,
-    ]);
+    expect(result).toMatchObject({
+      ok: false,
+      error: [
+        { path: 'a.md', message: `The id ${ONE} is taken by alpha/b.md as well.` },
+        { path: 'a.md', message: `The id ${THREE} is taken by alpha/c.md as well.` },
+        { path: 'b.md', message: `The id ${ONE} is taken by alpha/a.md as well.` },
+        { path: 'b.md', message: `The id ${THREE} is taken by alpha/c.md as well.` },
+        { path: 'c.md', message: `The id ${THREE} is taken by alpha/a.md and alpha/b.md as well.` },
+      ],
+    });
   });
 
   it.each(['Work Plan', '3'])('refuses the type %s of a file', async (type) => {
