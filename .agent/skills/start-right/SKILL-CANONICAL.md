@@ -34,10 +34,9 @@ description: "Ground a session before it works. Use at every session start, solo
    of these kinds in the live apps.
 4. **Merge a green and clean pull request without waiting for them**, unless line 3 applies or they
    have held it. Clean means that every review comment is fixed or answered.
-5. **Ask with the question tool**, one decision at a time: they are not notified of a question written
-   in a message. Before you write it, read [putting-a-question](references/putting-a-question.md).
-6. **If they are away, raise no question card and run nothing that would prompt for permission**:
-   either holds you until they are back. Record the question and send a push notification.
+5. **Ask with the question tool**, one decision at a time. Before you write it, read [putting-a-question](references/putting-a-question.md).
+6. **If they are away, raise no question card and run nothing that would prompt for permission**.
+   Record the question and send a push notification.
 7. **While you wait for an answer, hold only the work that depends on it** and get on with the rest.
    Silence is not a yes, and neither is a deadline that passes. If a card ends without their answer,
    or something waits for them that no card holds, tell whoever keeps the project's list of what waits
@@ -80,8 +79,7 @@ description: "Ground a session before it works. Use at every session start, solo
 ## When you resume or take over
 
 After a compaction, a break or a takeover, the summary is not the state. **Before you propose, edit or
-send anything, take the four first steps in [regrounding](references/regrounding.md):** they begin with
-what the human engineer wrote in the last day. A limit or a wait that the summary names holds until its
+send anything, take the four first steps in [regrounding](references/regrounding.md).** A limit or a wait that the summary names holds until its
 record shows that it has ended. Then go through the reading order again, and carry on without asking.
 If they had stopped you, or had called the compaction themselves, wait for their word.
 
@@ -102,6 +100,7 @@ Read the page for the point you are at, in full, before you act.
 | [quality-gates](references/quality-gates.md) | Before the first commit or push, and when a gate refuses |
 | [regrounding](references/regrounding.md) | When you resume, and when opened with `continue <thread>` |
 | [writing a command](../../reference/running-commands-writing-the-command.md), and the page on its outcome that it links | Before your first shell command, and before you leave a session unattended |
+| [the signed-in browser session](../../reference/shell-and-tooling-gotchas.md#the-signed-in-browser-session) | Before you use a browser signed in as the human engineer |
 | [waiting-and-watching](references/waiting-and-watching.md) | Before a watch, timer, loop or wait |
 | [thorough](references/thorough.md) | For high-risk, cross-workspace, architectural or planning-heavy work, before any team routing |
 | [choosing-the-mode](references/choosing-the-mode.md) | When you are not alone, and when the team or its roles change: it names the team pages |
@@ -136,7 +135,7 @@ Open each page below whole at its moment, before you act, and again after a comp
 
 ### 2. ADRs for the workstream
 
-Open every ADR that matches your work; for a generated type or schema, ADR-029 to ADR-031.
+Open every ADR that matches your work.
 
 ### 3. Knowledge-loop surfaces (active memory)
 

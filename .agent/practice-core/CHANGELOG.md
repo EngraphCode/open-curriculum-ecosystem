@@ -71,8 +71,9 @@ Practice Core package.
   moves to skills, taken apart, joined and made better, and not copied.
 - **Changed in the same step.** Leave is got before anything is deleted or published that cannot be got
   back; where a proof shows that nothing is lost, the act is no such deletion. Watchers and heartbeats
-  are for a session that direct messages cannot reach. The design of a fleet has one outside reader,
-  and from an estimate of 100 dollars a step back and two.
+  are for a session that direct messages cannot reach. A fleet that
+  costs more than the reading of its design still has three to six readers for it; from an estimate of
+  100 dollars a step back comes first.
 - **What a receiving repo does.** It removes each rule only once its own texts hold what that rule
   protects.
 

@@ -142,7 +142,8 @@ export async function buildGatedHeartbeatLifecycleEvent(input: {
  * seat's work), and is the thread's only source — a heartbeat's thread
  * is its claim's thread by construction (claim-anchored liveness by
  * settled doctrine: F-73's disposition — the pre-claim gap is
- * intentional; PDR-078 §4 — a
+ * intentional; PDR-078 §4 and `.agent/reference/comms-watch-mechanism.md`
+ * §"The heartbeat" — a
  * standby neither needs nor can emit a heartbeat, and minting a marker
  * purely to anchor one is forbidden). The row comes from the SAME
  * registry snapshot the identity-write guard already loaded (the

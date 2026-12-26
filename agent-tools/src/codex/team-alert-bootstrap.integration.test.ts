@@ -51,7 +51,7 @@ describe('Codex team-alert projection generation', () => {
   it('writes the canonical projection through the typed filesystem seam', async () => {
     const writes: string[] = [];
     const io: TeamAlertBootstrapFileIo = {
-      readCanonicalRule: () => Promise.resolve(ok(CANONICAL)),
+      readCanonicalSource: () => Promise.resolve(ok(CANONICAL)),
       readAgents: () => Promise.resolve(ok(BASE_AGENTS)),
       writeAgents: (_repoRoot, content) => {
         writes.push(content);
@@ -69,12 +69,12 @@ describe('Codex team-alert projection generation', () => {
 
   it('reports stale and current projections from constant reads', async () => {
     const staleIo: TeamAlertBootstrapFileIo = {
-      readCanonicalRule: () => Promise.resolve(ok(CANONICAL)),
+      readCanonicalSource: () => Promise.resolve(ok(CANONICAL)),
       readAgents: () => Promise.resolve(ok(BASE_AGENTS)),
       writeAgents: () => Promise.resolve(),
     };
     const currentIo: TeamAlertBootstrapFileIo = {
-      readCanonicalRule: () => Promise.resolve(ok(CANONICAL)),
+      readCanonicalSource: () => Promise.resolve(ok(CANONICAL)),
       readAgents: () => Promise.resolve(ok(CURRENT_AGENTS)),
       writeAgents: () => Promise.resolve(),
     };
@@ -92,7 +92,7 @@ describe('Codex team-alert projection generation', () => {
     async (targetMarker) => {
       const writes: string[] = [];
       const io: TeamAlertBootstrapFileIo = {
-        readCanonicalRule: () =>
+        readCanonicalSource: () =>
           Promise.resolve(ok(CANONICAL.replace(PROJECTION.trimEnd(), `text ${targetMarker} text`))),
         readAgents: () => Promise.resolve(ok(BASE_AGENTS)),
         writeAgents: (_repoRoot, content) => {
@@ -112,7 +112,7 @@ describe('Codex team-alert projection generation', () => {
   it('preserves a reported read Error as the contextual cause', async () => {
     const sourceError = new Error('permission denied');
     const io: TeamAlertBootstrapFileIo = {
-      readCanonicalRule: () => Promise.resolve(err(sourceError)),
+      readCanonicalSource: () => Promise.resolve(err(sourceError)),
       readAgents: () => Promise.resolve(ok(BASE_AGENTS)),
       writeAgents: () => Promise.resolve(),
     };
@@ -125,7 +125,7 @@ describe('Codex team-alert projection generation', () => {
   it('preserves a rejected read Error as the contextual cause', async () => {
     const sourceError = new Error('storage offline', { cause: new Error('device missing') });
     const io: TeamAlertBootstrapFileIo = {
-      readCanonicalRule: () => Promise.reject(sourceError),
+      readCanonicalSource: () => Promise.reject(sourceError),
       readAgents: () => Promise.resolve(ok(BASE_AGENTS)),
       writeAgents: () => Promise.resolve(),
     };
@@ -138,7 +138,7 @@ describe('Codex team-alert projection generation', () => {
   it('preserves a rejected write Error as the contextual cause', async () => {
     const sourceError = new Error('read-only filesystem');
     const io: TeamAlertBootstrapFileIo = {
-      readCanonicalRule: () => Promise.resolve(ok(CANONICAL)),
+      readCanonicalSource: () => Promise.resolve(ok(CANONICAL)),
       readAgents: () => Promise.resolve(ok(BASE_AGENTS)),
       writeAgents: () => Promise.reject(sourceError),
     };

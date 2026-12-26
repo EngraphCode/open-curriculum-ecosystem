@@ -52,6 +52,9 @@ choice to the human engineer. Lines 1 to 18 of the main page hold here too, and 
 
 ## What the card holds
 
+It goes on a card because they are not notified of a question written in a message. While they are away
+no card is raised, since it would hold you until they are back, as a permission prompt would.
+
 - **One decision, in plain words that stand alone,** with your recommendation, the fact that decides it
   and anything they might object to.
 - **An act or a sign-in goes on a card too**, and so does what does not block you. You owe one when
