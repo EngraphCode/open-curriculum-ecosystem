@@ -3,7 +3,9 @@
     "shelf agreed": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
     "strategic plan agreed": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n",
     "new work for the shelf": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-    "agreed again": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+    "agreed again": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n",
+    "shelf agreed, with no id": "agreed:\n  - at: 2026-01-07T09:00:00Z\n",
+    "shelf agreed at that time, under a new id": "agreed:\n  - id: {new9}\n    at: 2026-01-07T09:00:00Z\n    version: new\n"
   },
   "steps": {
     "the book is agreed while it is only named": [
@@ -459,7 +461,7 @@
             { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n" },
             { "keep": "agreement", "of": "example/delivery-plans/shelf.md" },
             { "mainHeldThis": true },
-            { "in": "example/delivery-plans/shelf.md", "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n", "to": "  - id: {new9}\n    at: 2026-01-07T22:00:00Z\n" },
+            { "in": "example/delivery-plans/shelf.md", "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n", "to": "  - id: {new9}\n    at: 2026-01-07T23:00:00.999Z\n" },
             { "agree": "example/delivery-plans/shelf.md" }
           ]
         },
@@ -477,6 +479,66 @@
             { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "{{shelf agreed}}---\n---\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n---\n" },
             { "mainHeldThis": true },
             { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n---\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n---\n", "to": "{{shelf agreed}}---\n" }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "{{shelf agreed, with no id}}" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed, with no id}}", "to": "{{shelf agreed at that time, under a new id}}" },
+            { "in": "example/delivery-plans/shelf.md", "from": "One thing that", "to": "Something that" }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "{{shelf agreed, with no id}}" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed, with no id}}", "to": "agreed:\n  - id: {new9}\n    at: 2026-01-06T09:00:00Z\n    version: new\n" }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "judged_by: a reviewer\n{{shelf agreed, with no id}}" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "judged_by: a reviewer\n{{shelf agreed, with no id}}", "to": "{{shelf agreed at that time, under a new id}}" }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "{{shelf agreed, with no id}}" },
+            { "in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": "state: under way\n" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "state: under way\n", "to": "state: live\n" },
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed, with no id}}", "to": "{{shelf agreed at that time, under a new id}}" }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "agreed:\n  - at: 2026-01-07T09:00:00Z\n  - at: 2026-01-09T09:00:00Z\n" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "agreed:\n  - at: 2026-01-07T09:00:00Z\n  - at: 2026-01-09T09:00:00Z\n", "to": "{{shelf agreed at that time, under a new id}}" }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "{{shelf agreed}}  - at: 2026-01-07T09:00:00Z\n" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}  - at: 2026-01-07T09:00:00Z\n", "to": "{{shelf agreed at that time, under a new id}}" }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "{{shelf agreed}}  - at: 2026-01-07T09:00:00Z\n" },
+            { "keep": "agreement", "of": "example/delivery-plans/shelf.md" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}  - at: 2026-01-07T09:00:00Z\n", "to": "{{shelf agreed}}" }
           ]
         }
       ],
@@ -561,6 +623,16 @@
           { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "{{shelf agreed}}---\n---\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n---\n" },
           { "mainHeldThis": true },
           { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n---\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n---\n", "to": "{{agreed again}}---\n" }
+        ],
+        [
+          { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "{{shelf agreed, with no id}}" },
+          { "mainHeldThis": true },
+          { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed, with no id}}", "to": "{{shelf agreed at that time, under a new id}}" }
+        ],
+        [
+          { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "agreed: 2026-01-07T09:00:00Z\n" },
+          { "mainHeldThis": true },
+          { "in": "example/delivery-plans/shelf.md", "from": "agreed: 2026-01-07T09:00:00Z\n", "to": "{{shelf agreed at that time, under a new id}}" }
         ]
       ]
     }

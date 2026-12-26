@@ -19,7 +19,19 @@ WHERE {
       ?subject plan:hasAgreement ?same .
       ?mark plan:markOf ?same ; plan:textMark ?text .
       GRAPH plan:onMain { ?subject plan:hasAgreement ?same . ?mark plan:textMark ?text }
+      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:leftOut plan:hasAgreement } }
       FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:leftOutWord ?word } FILTER(STRSTARTS(?word, "agreed") || ?word = "something under no field") }
+    }
+    # The same agreement, which had no id there: that time and no other, of the same text, with nothing else unread that could have been a part of either.
+    FILTER NOT EXISTS {
+      ?subject plan:hasAgreement/plan:agreedAt ?time .
+      ?marks plan:markOf ?subject ; plan:agreementMark ?covered .
+      GRAPH plan:onMain { ?subject plan:leftOut plan:hasAgreement ; plan:agreedAtTyped ?typed . ?marks plan:agreementMark ?covered }
+      FILTER(STR(?time) = ?typed)
+      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:agreedAtTyped ?another } FILTER(?another != ?typed) }
+      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:hasAgreement ?known } }
+      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:leftOut ?unread } FILTER(?unread != plan:hasAgreement) }
+      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:leftOutWord ?left } }
     }
     # One with an id of its own, later than the latest moment that any time typed there can mean.
     FILTER NOT EXISTS {
