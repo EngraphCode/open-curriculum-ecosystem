@@ -119,6 +119,6 @@ function identityContext(input: {
     'Thread titles and statusline text are display conveniences only; the identity block above is the correctness surface.',
     '[Codex team alert bootstrap]',
     'For coordinated sessions, follow the generated Codex team-session alert bootstrap in AGENTS.md before claiming work.',
-    'Canonical procedure: .agent/rules/use-monitor-for-event-driven-wake.md#codex-notify-session-relay',
+    'Canonical procedure: .agent/reference/comms-watch-mechanism.md#codex-notify-session-relay',
   ].join('\n');
 }

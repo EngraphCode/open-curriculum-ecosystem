@@ -103,7 +103,7 @@ export async function showComms(
  * peer reads at the top.
  *
  * This is the pull side of the F-75 surface; the documented Monitor/poll
- * recipe (`liveness-heartbeat-cron.md` §"Surfacing peer heartbeat-silence")
+ * recipe (`comms-watch-mechanism.md` §"The poll for silent peers")
  * turns it into an alert by emitting when a peer crosses `retired`. Treat the
  * output as input-to-verify (look for other signs of life and ask first), never an
  * automatic retirement verdict (F-44).

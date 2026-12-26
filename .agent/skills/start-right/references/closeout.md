@@ -53,8 +53,8 @@ leaving the session, even when they did not own the full handoff. At minimum,
 they tell the other agents that their session is complete, name whether any
 work remains in their boundary, and state the claim disposition.
 
-**Final-heartbeat-end broadcast** (per the
-[`liveness-heartbeat-cron`](../../../rules/liveness-heartbeat-cron.md) rule).
+**Final-heartbeat-end broadcast** (how: [the
+heartbeat](../../../reference/comms-watch-mechanism.md#the-heartbeat)).
 A seat that armed no heartbeat owes no final one.
 When any other agent closes out cleanly, they MUST emit a final heartbeat event
 with body naming the session-end state and the disposition of their

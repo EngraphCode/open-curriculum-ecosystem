@@ -34,7 +34,7 @@ const requiredSnippets = [
   '[Practice agent identity]',
   '[Codex team alert bootstrap]',
   'follow the generated Codex team-session alert bootstrap in AGENTS.md',
-  '.agent/rules/use-monitor-for-event-driven-wake.md#codex-notify-session-relay',
+  '.agent/reference/comms-watch-mechanism.md#codex-notify-session-relay',
 ];
 const missing = requiredSnippets.filter((snippet) => !additionalContext?.includes(snippet));
 if (missing.length > 0) {

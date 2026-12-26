@@ -151,8 +151,7 @@ none, the refusal's text and the exact command go to the owner, through the Lead
 **Comms.** While `SendMessage` reaches every other live session, open your claim with
 `claims open --direct-messaging`, and at each natural boundary read the stream (`comms inbox`, all
 channels) and refresh your claim (`claims heartbeat`). Only for a seat that it cannot reach, arm a
-watcher and a heartbeat (`comms-all-channels-watcher.md` and `liveness-heartbeat-cron.md` in
-`.agent/rules/`). A delegate posts a comms body with code spans, paths or globs.
+watcher and a heartbeat (`.agent/reference/comms-watch-mechanism.md`). A delegate posts a comms body with code spans, paths or globs.
 
 ## What You Ask the Owner
 

@@ -202,7 +202,7 @@ declaration set yet. Dated observations already on record:
   independently corroborated by the event-driven-wake inquiry,
   `agent-tools-operational-criticality-event-driven-wake-inquiry-2026-08-01.md`).
   The operational procedure lives in
-  [`use-monitor-for-event-driven-wake` § Codex active-turn alert](../../rules/use-monitor-for-event-driven-wake.md#codex-notify-session-relay).
+  [the page on the comms watcher, § Codex NOTIFY](../../reference/comms-watch-mechanism.md#codex-notify-session-relay).
 - **Claude Code 2.1.220 — `NOTIFY`: certified for the armed-Monitor
   path** (observed first-hand 2026-07-30 at the receiving implementer
   seat Possum weaves Midnight; external observers the sitting Directors
@@ -212,8 +212,7 @@ declaration set yet. Dated observations already on record:
   06:11:57Z) woke the receiving seat's reasoning loop through the
   canonical `comms watch` running under the Monitor primitive, with no
   manual poll and no user prompt — the host acceptance test named in
-  [`use-monitor-for-event-driven-wake`](../../rules/use-monitor-for-event-driven-wake.md)
-  §"The liveness class this rule owns". The external observation is the
+  [the page on the comms watcher](../../reference/comms-watch-mechanism.md#notification-path-verification). The external observation is the
   Director-received content-bearing reply
   `640d0a82-3a72-4a79-a935-72d4fd1f4019` at 06:12:30Z (+33 s; per
   PDR-133 §6 instrument 2 a content-engaging reply certifies the whole
