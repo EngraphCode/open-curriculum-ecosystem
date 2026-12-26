@@ -10,6 +10,9 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import { errorCodeOf } from '../core/error-code.js';
 
+/** Why a run failed, where the error in starting or stopping the program carries no code. */
+export const COULD_NOT_BE_RUN = 'it could not be run';
+
 /** What a program prints. One that does not end within `limit` milliseconds is killed, and fails. */
 export function runBriefly(
   program: string,
@@ -33,7 +36,7 @@ export function failureOf({
   signal,
 }: Pick<SpawnSyncReturns<string>, 'error' | 'status' | 'signal'>): string | undefined {
   if (error !== undefined) {
-    return errorCodeOf(error) ?? 'it could not be run';
+    return errorCodeOf(error) ?? COULD_NOT_BE_RUN;
   }
   return status === 0 ? undefined : `ended with ${String(status ?? signal)}`;
 }

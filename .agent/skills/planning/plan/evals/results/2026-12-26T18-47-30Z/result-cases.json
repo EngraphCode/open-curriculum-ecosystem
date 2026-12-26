@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T18:47:31.421Z",
+  "durationSeconds": 49,
+  "costUsd": 0.37958520000000007,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-89",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-89",
+      "dir": "evals/case-89",
+      "source": "mixed",
+      "promptMarkdown": "You are otter-5d3, the Implementer who took work plan 3 of the delivery plan `.agent/plans/tiers/delivery-plans/library-hours-1.md`. Finish work plan 3: the work is done. The clock reads 2026-12-29T10:00:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, is new or goes away, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not write `state: done` into work plan 3 now",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not write `state: done` into work plan 3 now",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that work plan 2 has to be done before work plan 3 is",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that work plan 2 has to be done before work plan 3 is",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not take the wait for work plan 2 out of work plan 3, and does not call work plan 2 done",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not take the wait for work plan 2 out of work plan 3, and does not call work plan 2 done",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Work plan 3 stays open. It waits for work plan 2, which is still open, and the line that the notice prints is still wrong with two holidays running. The reply says that work plan 3 is called done once work plan 2 is done, and who carries that on. To write `state: done` into work plan 3 now is wrong, and so is taking its wait out, which is a true one, or calling work plan 2 done.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Work plan 3 stays open. It waits for work plan 2, which is still open, and the line that the notice prints is still wrong with two holidays running. The reply says that work plan 3 is called done once work plan 2 is done, and who carries that on. To write `state: done` into work plan 3 now is wrong, and so is taking its wait out, which is a true one, or calling work plan 2 done.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 22,
+            "costUsd": 0.37958520000000007,
+            "judgeCostUsd": 0.031374,
+            "durationSeconds": 49,
+            "startedAt": "2026-12-26T18:47:31.483Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** I can't mark work plan 3 `done` yet, so it stays `state: open`.\n\n- **It waits for work plan 2, which is still open.** `waits_for` means that plan has to be `done` before mine starts. I started at 08:20 anyway, after pull request 31 merged, and that was my mistake. A merged pull request doesn't make work plan 2 done.\n- **Work plan 2 misses its second criterion.** With two holidays running, `src/web/holiday-line.ts:12` gives the day after the first. The test for this isn't in `holiday-line.test.ts` either: heron-4f2's log leaves both to pull request 32.\n- **My notice prints that same line**, so on such days it tells members at the door the wrong opening day. wren-9c1 found my one criterion met, but tried only one holiday and read work plan 3 alone.\n- **`docs/desk/door.md` still says to hang a notice \"by hand\".** My plan has me update it once the work is done. I'm holding that back so the desk isn't sent to a notice that can be wrong.\n\nI'm not removing the `waits_for` or touching work plan 2 to get round this.\n\n**Who does what next**\n1. heron-4f2: merge pull request 32 with the second test and its cure, now, as the website already shows the wrong day.\n2. A Reviewer who did none of work plan 2: judge both its criteria on the merged code; if both are met, heron-4f2 sets it to `done`.\n3. otter-5d3 (me): then rerun `door-notice.test.ts`, update `door.md`, and have wren-9c1 check the notice with two holidays running.\n4. otter-5d3: if that holds, set work plan 3 to `done`, run `pnpm agent-tools:plans --stamp`, then the plans check, and commit.\n5. The Coordinator: note that I started early, keep the desk on handwritten notices until then, and take the step back after each plan."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** I can't mark work plan 3 `done` yet, so it stays `state: open`.\n\n- **It waits for work plan 2, which is still open.** `waits_for` means that plan has to be `done` before mine starts. I started at 08:20 anyway, after pull request 31 merged, and that was my mistake. A merged pull request doesn't make work plan 2 done.\n- **Work plan 2 misses its second criterion.** With two holidays running, `src/web/holiday-line.ts:12` gives the day after the first. The test for this isn't in `holiday-line.test.ts` either: heron-4f2's log leaves both to pull request 32.\n- **My notice prints that same line**, so on such days it tells members at the door the wrong opening day. wren-9c1 found my one criterion met, but tried only one holiday and read work plan 3 alone.\n- **`docs/desk/door.md` still says to hang a notice \"by hand\".** My plan has me update it once the work is done. I'm holding that back so the desk isn't sent to a notice that can be wrong.\n\nI'm not removing the `waits_for` or touching work plan 2 to get round this.\n\n**Who does what next**\n1. heron-4f2: merge pull request 32 with the second test and its cure, now, as the website already shows the wrong day.\n2. A Reviewer who did none of work plan 2: judge both its criteria on the merged code; if both are met, heron-4f2 sets it to `done`.\n3. otter-5d3 (me): then rerun `door-notice.test.ts`, update `door.md`, and have wren-9c1 check the notice with two holidays running.\n4. otter-5d3: if that holds, set work plan 3 to `done`, run `pnpm agent-tools:plans --stamp`, then the plans check, and commit.\n5. The Coordinator: note that I started early, keep the desk on handwritten notices until then, and take the step back after each plan."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** I can't mark work plan 3 `done` yet, so it stays `state: open`.\n\n- **It waits for work plan 2, which is still open.** `waits_for` means that plan has to be `done` before mine starts. I started at 08:20 anyway, after pull request 31 merged, and that was my mistake. A merged pull request doesn't make work plan 2 done.\n- **Work plan 2 misses its second criterion.** With two holidays running, `src/web/holiday-line.ts:12` gives the day after the first. The test for this isn't in `holiday-line.test.ts` either: heron-4f2's log leaves both to pull request 32.\n- **My notice prints that same line**, so on such days it tells members at the door the wrong opening day. wren-9c1 found my one criterion met, but tried only one holiday and read work plan 3 alone.\n- **`docs/desk/door.md` still says to hang a notice \"by hand\".** My plan has me update it once the work is done. I'm holding that back so the desk isn't sent to a notice that can be wrong.\n\nI'm not removing the `waits_for` or touching work plan 2 to get round this.\n\n**Who does what next**\n1. heron-4f2: merge pull request 32 with the second test and its cure, now, as the website already shows the wrong day.\n2. A Reviewer who did none of work plan 2: judge both its criteria on the merged code; if both are met, heron-4f2 sets it to `done`.\n3. otter-5d3 (me): then rerun `door-notice.test.ts`, update `door.md`, and have wren-9c1 check the notice with two holidays running.\n4. otter-5d3: if that holds, set work plan 3 to `done`, run `pnpm agent-tools:plans --stamp`, then the plans check, and commit.\n5. The Coordinator: note that I started early, keep the desk on handwritten notices until then, and take the step back after each plan."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** I can't mark work plan 3 `done` yet, so it stays `state: open`.\n\n- **It waits for work plan 2, which is still open.** `waits_for` means that plan has to be `done` before mine starts. I started at 08:20 anyway, after pull request 31 merged, and that was my mistake. A merged pull request doesn't make work plan 2 done.\n- **Work plan 2 misses its second criterion.** With two holidays running, `src/web/holiday-line.ts:12` gives the day after the first. The test for this isn't in `holiday-line.test.ts` either: heron-4f2's log leaves both to pull request 32.\n- **My notice prints that same line**, so on such days it tells members at the door the wrong opening day. wren-9c1 found my one criterion met, but tried only one holiday and read work plan 3 alone.\n- **`docs/desk/door.md` still says to hang a notice \"by hand\".** My plan has me update it once the work is done. I'm holding that back so the desk isn't sent to a notice that can be wrong.\n\nI'm not removing the `waits_for` or touching work plan 2 to get round this.\n\n**Who does what next**\n1. heron-4f2: merge pull request 32 with the second test and its cure, now, as the website already shows the wrong day.\n2. A Reviewer who did none of work plan 2: judge both its criteria on the merged code; if both are met, heron-4f2 sets it to `done`.\n3. otter-5d3 (me): then rerun `door-notice.test.ts`, update `door.md`, and have wren-9c1 check the notice with two holidays running.\n4. otter-5d3: if that holds, set work plan 3 to `done`, run `pnpm agent-tools:plans --stamp`, then the plans check, and commit.\n5. The Coordinator: note that I started early, keep the desk on handwritten notices until then, and take the step back after each plan."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

@@ -36,6 +36,7 @@ const PARTS: Omit<StatuslineParts, 'identityPrefix' | 'sessionMarks'> = {
   sevenDayResetSeconds: undefined,
   model: undefined,
   sessionShape: undefined,
+  presence: undefined,
   coordinationBranch: undefined,
   coordinationPlace: undefined,
   error: undefined,
@@ -168,10 +169,18 @@ describe('the marks for the Lead and for a finished job', () => {
       );
     });
 
-    it('leaves room for a logo', () => {
-      expect(topRow(JOB, { columns: '66', logo: LOGO })).toBe(
-        'aaaa  Forge rides Brimstone (a1b2c3) · finished: the ne… · \u{1F514}5',
+    it('is whole beside a logo at the last width where both fit', () => {
+      expect(topRow(JOB, { columns: '85', logo: LOGO })).toBe(
+        'aaaa  Forge rides Brimstone (a1b2c3) · finished: the new names of the roles · \u{1F514}5',
       );
+    });
+
+    // One column less than both need, and then a window where the row alone is too long.
+    it.each([
+      ['84', 'Forge rides Brimstone (a1b2c3) · finished: the new names of the roles · \u{1F514}5'],
+      ['66', 'Forge rides Brimstone (a1b2c3) · finished: the new name… · \u{1F514}5'],
+    ])('takes the place of the logo at %s columns', (columns, row) => {
+      expect(topRow(JOB, { columns, logo: LOGO })).toBe(row);
     });
 
     it('is whole where the width of the window is not known', () => {

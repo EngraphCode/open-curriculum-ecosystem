@@ -96,6 +96,11 @@
           ],
           "changes": [
             {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
               "in": "example/work-plans/sign.md",
               "from": "criteria:\n",
               "to": "criteria:\n{{a second criterion}}"

@@ -86,6 +86,7 @@ const NODE_PROCESS_CALLS: ProcessCalls = {
       encoding: 'utf8',
       env: { LC_ALL: 'C', TZ: 'UTC' },
       timeout: PS_TIMEOUT_MS,
+      killSignal: 'SIGKILL',
     }),
 };
 
