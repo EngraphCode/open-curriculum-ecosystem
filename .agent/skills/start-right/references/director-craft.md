@@ -74,7 +74,7 @@ it is named.
   routing at once, ratify the version already in flight and close the chain in a single event.
   Several routing events within minutes are the sign that crossings are being answered one by
   one (one instance, 2026-07-21).
-- **What you tell the owner about code or a record is read from it**, as line 16 of the main page
+- **What you tell the owner about code or a record is read from it**, as line 17 of the main page
   says. A reviewer's verdict that you did not check is given as the reviewer's. A cause is stated once
   a measurement isolates it (`.agent/rules/verify-dont-trust.md`).
 - **A distinction met in a record is traced to the owner's words before it is relied on.** Where
