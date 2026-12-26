@@ -298,7 +298,7 @@ and the existing splits stay.
   shellcheck install (§Pinned system binaries), `subagents:check`, `portability:check`,
   `repo-validators:check`, `docs-validators:check`, `skills:check`, `encoding:check`), `planning-ontology`
   (`planning-ontology:check`), `build` (`sdk-codegen` + `build`, warms the Turbo
-  remote cache), `unit-tests` (`type-check`, `lint`, `test`, `mutate:foundations`), `knip-depcruise`
+  remote cache for pull requests; a push to `main` runs every Turbo task in full), `unit-tests` (`type-check`, `lint`, `test`, `mutate:foundations`), `knip-depcruise`
   (`knip:gate`, `depcruise`),
   `browser-tests` (the Playwright suites, with the browser download cached and
   keyed on the Playwright version) and `windows-basic` (agent-tools built and
