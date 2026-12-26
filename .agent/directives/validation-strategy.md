@@ -229,8 +229,8 @@ types are specific, never `Error` or `unknown`; see
 ## Gate layers: what each check proves
 
 Each layer catches a different class of defect; the layers compose, and the
-canonical run order lives in the
-[gates skill](../skills/change-custody/gates/SKILL-CANONICAL.md).
+canonical run order lives in the `check` script of the root `package.json`. How a refusal is mended
+is in the [commit-and-push skill](../skills/change-custody/commit-and-push/SKILL-CANONICAL.md).
 
 1. **Formatting** — consistent style, no merge noise.
 2. **Type correctness** — compile-time type safety.

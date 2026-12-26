@@ -187,9 +187,10 @@ Agent artefacts follow ADR-125's three-layer model: canonical content in
 [docs/engineering/extending.md](../../docs/engineering/extending.md) before
 adding rules, skills, commands, sub-agents, adapters, or ADRs.
 
-Use the [commit skill canonical](../skills/change-custody/commit/SKILL-CANONICAL.md) for
-commits. It enumerates live commitlint constraints and validates the drafted
-message via `pnpm agent-tools:check-commit-message` before `git commit`.
+Use the [commit-and-push skill](../skills/change-custody/commit-and-push/SKILL-CANONICAL.md)
+before every commit or push, and when one is refused, warned about, stuck or cut off, on GitHub
+too. It says how a drafted message is checked with `pnpm agent-tools:check-commit-message` before
+`git commit`.
 
 ## Memory And Continuity
 

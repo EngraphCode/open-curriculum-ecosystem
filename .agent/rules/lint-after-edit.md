@@ -13,7 +13,7 @@ fix its lint findings whatever their provenance, never only the lines you change
 (owner norm, 2026-06).
 
 The commit and push hooks run the gates, and an agent never runs them by hand beside the hooks.
-When a hook refuses, cure what it names as the `gates` skill says, then commit or push again.
+When a hook refuses, cure what it names as the `commit-and-push` skill says, then commit or push again.
 Never disable checks or hand-wave failures.
 
 A records-only change meets validators that the commit hook does not run; the push hook and the

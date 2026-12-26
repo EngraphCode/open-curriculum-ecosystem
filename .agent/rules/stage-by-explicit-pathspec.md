@@ -146,7 +146,7 @@ A refused guarded command aborts the rest of its chain, so never write the
 commit-message file after a guarded command in the same chain: on 2026-09-12
 a refused `git add` skipped the heredoc that followed, the next `git commit -F`
 ran on a missing file, and the continuity commit swallowed the bundle. The
-message-file write is its own command; the commit skill's message-file step
+message-file write is its own command; the commit-and-push skill's message-file step
 carries the same order.
 
 An owner exclusion ("commit everything except X's work") is **semantic, not

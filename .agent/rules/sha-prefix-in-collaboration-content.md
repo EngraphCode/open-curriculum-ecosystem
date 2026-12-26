@@ -64,5 +64,5 @@ There is no write-time hook for this rule — failure surfaces at
 
 - [`.agent/rules/no-moving-targets-in-permanent-docs.md`](./no-moving-targets-in-permanent-docs.md)
   — the broader principle for permanent-doc surfaces.
-- [`.agent/skills/change-custody/commit/SKILL-CANONICAL.md`](../skills/change-custody/commit/SKILL-CANONICAL.md)
+- [`.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md`](../skills/change-custody/commit-and-push/SKILL-CANONICAL.md)
   — commit workflow, whose hook scans what is staged.

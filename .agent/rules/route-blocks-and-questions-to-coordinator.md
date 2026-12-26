@@ -85,7 +85,7 @@ Lenses do not resolve locally, or the impulse to ask the owner anything.
    matter whose verdict says otherwise — a Coordinator's verdict re-routes
    work, it never licenses the refused act, and no other session does it
    instead. (A quality gate that refuses a commit or a push for a defect is
-   another thing: cure the defect and run it again, by the `gates` skill.) The
+   another thing: cure the defect and run it again, by the `commit-and-push` skill.) The
    rest of the bundle goes on. The Coordinator first looks for a permitted way
    to finish the work that does not bring about the refused effect; where there
    is none, the refusal is a matrix survivor, and its text, verbatim, and the

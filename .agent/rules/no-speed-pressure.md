@@ -1,6 +1,6 @@
 ---
 classification: core
-description: There is no speed pressure. The doctrine substrate (commit skill, claims, reviewer dispatch, stage-by-pathspec, plan-body freshness) is what success looks like; ceremony is the deliverable.
+description: There is no speed pressure. The doctrine substrate (commit-and-push skill, claims, reviewer dispatch, stage-by-pathspec, plan-body freshness) is what success looks like; ceremony is the deliverable.
 ---
 
 # No Speed Pressure
@@ -8,7 +8,7 @@ description: There is no speed pressure. The doctrine substrate (commit skill, c
 There is no speed pressure in this work. Cycle landings, parallel
 agents, auto-mode framing, branch closure, plan progress, owner
 waiting, hook latency, gate run time — none of these are urgency
-signals. None imply that the doctrine substrate (commit skill,
+signals. None imply that the doctrine substrate (commit-and-push skill,
 active-claims, reviewer dispatch, stage-by-pathspec,
 plan-body freshness) can be skipped, deferred, or shortened.
 
@@ -109,7 +109,7 @@ PDR-063 §Context readings never stop a seat governs it.)
 - `principles.md §Architectural Excellence Over Expediency` —
   upstream principle this rule operationalises against invented
   urgency.
-- `.agent/skills/change-custody/commit/SKILL-CANONICAL.md` — the commit-skill substrate
+- `.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md` — the substrate
   whose bypass is the most common expression of this failure mode.
 - `.agent/rules/stage-by-explicit-pathspec.md` — named source
   incident class produced by speed-pressure-driven shortcuts.

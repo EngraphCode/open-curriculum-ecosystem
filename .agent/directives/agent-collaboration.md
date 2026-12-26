@@ -223,7 +223,7 @@ rule operationalises the consult-and-register half of the same tripwire.
 
 ### c. Commit in Your Own Worktree
 
-Use the [commit skill](../skills/change-custody/commit/SKILL-CANONICAL.md). Each
+Use the [commit-and-push skill](../skills/change-custody/commit-and-push/SKILL-CANONICAL.md). Each
 lane commits by path in its own worktree, with an index of its own. The primary
 checkout receives no commit. In the coordination worktree one seat at a time runs
 git ([`coordination-branch-rotation`](../rules/coordination-branch-rotation.md), Action 5).

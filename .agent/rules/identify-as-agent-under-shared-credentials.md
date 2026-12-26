@@ -105,7 +105,7 @@ content itself. It protects:
 
 This is the GitHub-surface complement to two mechanisms that already attribute
 agent work elsewhere: the `Co-Authored-By` trailer that the
-[commit skill](../skills/change-custody/commit/SKILL-CANONICAL.md) adds to commit messages, and
+[commit-and-push skill](../skills/change-custody/commit-and-push/SKILL-CANONICAL.md) adds to commit messages, and
 the PDR-027 name+UUID identity that
 [`register-identity-on-thread-join`](./register-identity-on-thread-join.md)
 carries on internal collaboration state. Outward posts via shared credentials
@@ -158,5 +158,5 @@ and those are where the marker matters most. This is a no-exceptions discipline
   — threads, sessions, and agent identity (the source of the display name).
 - [agent-collaboration directive](../directives/agent-collaboration.md) —
   identity vs liveness.
-- [commit skill](../skills/change-custody/commit/SKILL-CANONICAL.md) — the `Co-Authored-By`
+- [commit-and-push skill](../skills/change-custody/commit-and-push/SKILL-CANONICAL.md) — the `Co-Authored-By`
   trailer, the commit-surface analogue of this rule.
