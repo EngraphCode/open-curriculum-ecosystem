@@ -1104,7 +1104,7 @@ plan:frontMatterCommentCount a owl:DatatypeProperty ;
 plan:tickedBoxCount a owl:DatatypeProperty ;
   dcterms:identifier "01a2b074-ebe8-7d4a-ac78-244b5c5c7c29" ;
   rdfs:label "ticked box count"@en ;
-  skos:definition "The number of boxes that the page shows as ticked, in a list of any kind."@en ;
+  skos:definition "The number of boxes that the page shows as ticked, in a list, in a table or in any other text. One in code, or in the address of a link, is not shown as a box."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:integer .
 

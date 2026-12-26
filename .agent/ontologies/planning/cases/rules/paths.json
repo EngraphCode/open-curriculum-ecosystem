@@ -180,18 +180,18 @@
         },
         {
           "at": [
-            "example/work-plans/list.md"
+            "example/work-plans/sign.md"
           ],
           "changes": [
             {
-              "in": "example/work-plans/label.md",
-              "from": "  - example/shelf/labels.md\n",
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
               "to": "  - example/new/\n"
             },
             {
-              "in": "example/work-plans/list.md",
-              "from": "{{the title of the list}}",
-              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/newer/page.md\n"
+              "in": "example/work-plans/sign.md",
+              "from": "title: Put up the sign\n",
+              "to": "title: Put up the sign\ndocuments:\n  - id: {new1}\n    path: example/newer/page.md\n"
             }
           ]
         },
@@ -214,6 +214,81 @@
           "also": [
             "path-form at example/work-plans/sign.md"
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "  - example/shelf/labels.md\n",
+              "to": "  - example/new\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the title of the list}}",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/new/page.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "  - example/shelf/labels.md\n",
+              "to": "  - example/new\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the title of the list}}",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/new/page.md\n"
+            },
+            {
+              "copy": "example/job-cards/which-names.md",
+              "to": "example/job-cards/other.md",
+              "title": "Find which labels are lost"
+            },
+            {
+              "in": "example/job-cards/other.md",
+              "from": "plan: {list}",
+              "to": "plan: {label}"
+            },
+            {
+              "in": "example/job-cards/other.md",
+              "from": "estimate_minutes: 2\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/new/page.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "plan: {shelf}",
+              "to": "plan: {list}"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "title: Put up the sign\n",
+              "to": "title: Put up the sign\ndocuments:\n  - id: {new1}\n    path: example/shelf/list.md\n"
+            }
+          ],
+          "also": [
+            "pull-request-carries-own at example/delivery-plans/shelf.md",
+            "work-plan-serves at example/work-plans/sign.md"
+          ]
         }
       ],
       "twins": [
@@ -233,14 +308,14 @@
         ],
         [
           {
-            "in": "example/work-plans/label.md",
-            "from": "  - example/shelf/labels.md\n",
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
             "to": "  - example/new\n"
           },
           {
-            "in": "example/work-plans/list.md",
-            "from": "{{the title of the list}}",
-            "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/new/page.md\n"
+            "in": "example/work-plans/sign.md",
+            "from": "title: Put up the sign\n",
+            "to": "title: Put up the sign\ndocuments:\n  - id: {new1}\n    path: example/new/page.md\n"
           }
         ],
         [
@@ -310,6 +385,18 @@
             "in": "example/work-plans/more-1.md",
             "from": "title: The job of more-1\n",
             "to": "title: The job of more-1\ndocuments:\n  - id: {new2}\n    path: example/shelf/list.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - example/shelf/list.md\n  - example/scripts/marks.ts\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "{{the script of the step}}",
+            "to": "    script: example/scripts/marks.ts\n"
           }
         ]
       ]
@@ -506,6 +593,30 @@
           ],
           "also": [
             "card-writes-within at example/job-cards/which-names.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - \"example/shelf/list.md#signs\"\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - \"example/shelf/list.md:12\"\n"
+            }
           ]
         }
       ],

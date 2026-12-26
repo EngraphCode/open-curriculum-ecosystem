@@ -235,8 +235,14 @@ describe('readPageFacts, on what a page holds', () => {
     ['a list with more space', '-   [x] Done', 1],
     ['a list in a quotation', '> - [x] Done', 1],
     ['a list, not ticked', '- [ ] Not done', 0],
-    ['no list', 'The box [x] is an example.', 0],
+    ['a sentence', 'It is there [x].', 1],
+    ['a table', '| Job | Done |\n| --- | --- |\n| One | [x] |\n| Two | [X] |', 2],
+    ['a heading', '### Done [x]', 1],
+    ['one character', 'The list ☑ and the sign ✅', 2],
+    ['bold type', 'It is there [**x**].', 1],
+    ['a link of that name', 'As [x](https://example.org/x) says.', 0],
     ['code', '    - [x] Done', 0],
+    ['code in a sentence', 'The first is `[x]`, and the next [`x`].', 0],
   ])('counts a ticked box in %s', (_name, line, tickedBoxes) => {
     expect(readPageFacts(pageText('## Job', '', line), HEADINGS)).toMatchObject({
       ok: true,

@@ -170,6 +170,42 @@
               "to": "Write the page from the list of tools, by name.\n\n> - [x] by name"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "Write the page from the list of tools, by name.\n\n| Order | Chosen |\n| --- | --- |\n| By name | [x] |"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "Write the page from the list of tools, by name. The list is there [x]."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "Write the page from the list of tools, by name.\n\n- \u2611 by name"
+            }
+          ]
         }
       ],
       "twins": [
@@ -191,7 +227,7 @@
           {
             "in": "example/work-plans/list.md",
             "from": "Write the page from the list of tools, by name.",
-            "to": "Write the page from the list of tools, by name. <!-- Ask for the list. -->"
+            "to": "Write the page from the list of tools, by name. Its first column is `[x]`, as [x](https://example.org/x) says."
           }
         ]
       ]

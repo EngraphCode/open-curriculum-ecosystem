@@ -20,6 +20,8 @@ const PLACES: ReadonlySet<string> = new Set([...RUN, `${PLAN}path`, `${PLAN}writ
 const REPOSITORY = /^[A-Za-z0-9][A-Za-z0-9._-]*$/u;
 /** What stands for other names in a pattern, and the stroke that Windows has for `/`. */
 const PATTERN = /[*?\\]/u;
+/** What leads to a heading or a line of a file. */
+const INSIDE = /[#:]/u;
 const PERCENT_CODE = /%[0-9A-Fa-f]{2}/u;
 /** What a pattern may hold, and the name of a file may too. Square brackets are plain characters in a name. */
 const BRACE = /[{}]/u;
@@ -62,9 +64,13 @@ function faultOfText(text: string): string | undefined {
   if (PATTERN.test(text)) {
     return 'holds `*`, `?` or a back stroke, so it is a pattern or no path. Name each file, or their folder, with `/` between the names';
   }
-  return PERCENT_CODE.test(text)
-    ? 'holds a percent code, which stands for another character. Type that character'
-    : faultOfNames(repository, names);
+  if (PERCENT_CODE.test(text)) {
+    return 'holds a percent code, which stands for another character. Type that character';
+  }
+  const inside = INSIDE.test(text)
+    ? 'holds `#` or `:`, which leads to a place in a file. Name the whole file, and nothing after its name'
+    : undefined;
+  return faultOfNames(repository, names) ?? inside;
 }
 
 /** The form in which two names of one place are the same, on a disk that tells no letter case apart too. */
