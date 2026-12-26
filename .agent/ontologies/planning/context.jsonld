@@ -316,7 +316,6 @@
     "For whom": "https://example.org/oce/planning#forWhom",
     "How it would be seen": "https://example.org/oce/planning#howSeen",
     "Outcome": "https://example.org/oce/planning#outcome",
-    "Not done": "https://example.org/oce/planning#notDone",
     "Who gains": "https://example.org/oce/planning#whoGains",
     "Intent": "https://example.org/oce/planning#intent",
     "Job": "https://example.org/oce/planning#job"

@@ -473,7 +473,7 @@ plan:hasStoppingCriterion a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-7fff-950a-6822ac9e230a" ;
   rdfs:label "stopping criteria"@en ;
   skos:definition "What ends the work before its criteria are met."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan ) ] ;
   rdfs:range plan:StoppingCriterion ;
   rdfs:subPropertyOf plan:holds ;
   skos:example "- text: ..." .
@@ -981,14 +981,6 @@ plan:outcome a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9e-77d8-ad82-892c151fe18c" ;
   rdfs:label "Outcome"@en ;
   skos:definition "The one outcome that is bet on."@en ;
-  rdfs:domain plan:StrategicPlan ;
-  rdfs:range xsd:string ;
-  rdfs:subPropertyOf plan:section .
-
-plan:notDone a owl:DatatypeProperty ;
-  dcterms:identifier "01a2ae99-3b9e-7d7e-b783-3e617d49a3d8" ;
-  rdfs:label "Not done"@en ;
-  skos:definition "What the bet leaves out."@en ;
   rdfs:domain plan:StrategicPlan ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .

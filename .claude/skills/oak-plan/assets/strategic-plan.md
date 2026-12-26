@@ -118,13 +118,6 @@ The one outcome that is bet on.
 The page has the heading `## Outcome`, with one outcome under it.
 -->
 
-## Not done
-
-<!--
-What the bet leaves out.
-The page has the heading `## Not done`, with what is left out under it.
--->
-
 ## Who gains
 
 <!--

@@ -263,56 +263,6 @@
       ]
     },
     {
-      "rule": "strategic-plan-section-not-done",
-      "refused": [
-        {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
-          "changes": [
-            {
-              "in": "example/strategic-plans/first-loans.md",
-              "from": "## Not done\n\nPower tools are left out.\n\n",
-              "to": ""
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
-          "changes": [
-            {
-              "in": "example/strategic-plans/first-loans.md",
-              "from": "## Not done\n\nPower tools are left out.\n\n",
-              "to": "## Not done\n\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
-          "changes": [
-            {
-              "in": "example/strategic-plans/first-loans.md",
-              "from": "## Not done\n\nPower tools are left out.\n\n",
-              "to": "## Not done\n\n<!-- to be written -->\n\n"
-            }
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "in": "example/strategic-plans/first-loans.md",
-            "from": "Power tools are",
-            "to": "Ladders are"
-          }
-        ]
-      ]
-    },
-    {
       "rule": "strategic-plan-section-who-gains",
       "refused": [
         {
@@ -408,8 +358,8 @@
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "## Not done",
-              "to": "## Intent\n\nLoans.\n\n## Not done"
+              "from": "## Who gains",
+              "to": "## Intent\n\nLoans.\n\n## Who gains"
             }
           ]
         }

@@ -84,13 +84,6 @@ criteria:
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
-# What ends the work before its criteria are met.
-# Such as `- text: ...`.
-stopping_criteria:
-  - id: new
-    # The words of the criterion.
-    # A stopping criterion has one `text`: what ends the work early.
-    text:
 # A decision record that the plan relies on.
 # Such as `- record: ...`.
 decision_records:

@@ -99,7 +99,7 @@ proof_first:
     # A link has one `proof`: the `id` of the proof that it leads to.
     proof:
 # What is brought up to date once the work is done, such as each document that describes what was changed.
-# Work that changes how something works lists in `update_after` each file that is brought up to date once it is done. Only a bug fix and a critical advisory may leave it out.
+# No file is named in `update_after`. Every work plan, a bug fix and a critical advisory among them, names each file that is brought up to date once the work is done, such as a document that describes what was changed. Give each an `id` and a `path`, and name it in `writes` too.
 update_after:
   - id: new
     # A file or a folder, as its repository and its path from there, with no pattern in it.
@@ -131,13 +131,6 @@ criteria:
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
-# What ends the work before its criteria are met.
-# Such as `- text: ...`.
-stopping_criteria:
-  - id: new
-    # The words of the criterion.
-    # A stopping criterion has one `text`: what ends the work early.
-    text:
 # A plan of the same level that has to be done before this one can start.
 # The `plan` of each entry of `waits_for` is the `id` of another work plan.
 # Such as `- plan: ...`.

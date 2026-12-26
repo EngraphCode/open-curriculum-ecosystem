@@ -72,7 +72,7 @@ rule:initiative-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:title plan:hasVersion
-    plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:priority plan:serves plan:hasCriterion plan:hasStoppingCriterion plan:hasAgreement plan:hasDecisionRecord plan:hasDocument
+    plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:priority plan:serves plan:hasCriterion plan:hasAgreement plan:hasDecisionRecord plan:hasDocument
     plan:theChangeWanted plan:forWhom plan:howSeen
     plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
     plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath
