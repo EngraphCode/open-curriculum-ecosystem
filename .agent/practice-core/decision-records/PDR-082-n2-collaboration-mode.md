@@ -37,7 +37,7 @@ worth structural cure.
 
 The protocol's overhead is non-linear in team size. At n ≥ 4 with
 rotating cast, the heartbeat-cron + all-channels-watcher +
-team-cadence-message-sweep + directed-event-for-cross-agent-coord
+directed-event-for-cross-agent-coord
 substrate is justified by the failure modes it prevents. At n = 2 in
 a single owner-visible session, the substrate becomes pure
 overhead: heartbeats add no information the owner cannot see

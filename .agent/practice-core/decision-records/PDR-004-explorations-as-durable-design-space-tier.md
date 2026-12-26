@@ -8,8 +8,7 @@
 ## Context
 
 The Practice has a well-established knowledge loop: field notes
-capture ephemeral session observations; `distilled.md` refines them into
-rules; permanent documents (ADRs, governance docs, READMEs, TSDoc)
+capture ephemeral session observations; permanent documents (ADRs, governance docs, READMEs, TSDoc)
 graduate the settled content; rules and always-applied directives
 enforce it.
 
@@ -58,7 +57,7 @@ An exploration is:
 
 An exploration is **not**:
 
-- A refined rule (that's `distilled.md` / patterns).
+- A refined rule (that's a rule or a pattern).
 - A committed decision (that's an ADR).
 - Execution instruction (that's a plan).
 - Session-internal observation (that's the field notes).
@@ -100,9 +99,9 @@ Every exploration carries:
 ### Relationship to the knowledge loop
 
 ```text
-work → field notes → distilled → permanent docs → rules
-          ↓                       ↑
-          └── explorations ───────┘
+work → field notes → permanent docs → rules
+       ↓              ↑
+       └ explorations ┘
 ```
 
 Field notes capture observations; explorations weigh options; ADRs commit
@@ -151,7 +150,7 @@ a host-repo convention.
    not aesthetic refinement.
 
 4. **It strengthens the existing knowledge loop.** Without
-   explorations, the flow is `field notes → distilled → ADR`, and ADRs
+   explorations, the flow is `field notes → ADR`, and ADRs
    have to either carry the evidence trail themselves (making them
    heavy) or omit it (losing the reasoning). Explorations absorb that
    load correctly.

@@ -52,7 +52,7 @@ Mechanisms by firing moment:
 | PDRs | `.agent/practice-core/decision-records/` | Practice-decision record |
 | Reference docs | `.agent/reference/*.md` | Detailed elaboration |
 | Patterns library | `.agent/memory/active/patterns/*.md` | Recurring solutions / failures |
-| Distilled / pending-graduations | `.agent/memory/active/`, `operational/` | Knowledge-loop staging |
+| Field notes / pending-graduations | `.agent/memory/active/`, `operational/` | Knowledge-loop staging |
 
 The catalogue is non-exhaustive; a new mechanism category may be
 introduced when an existing principle needs a firing moment none of

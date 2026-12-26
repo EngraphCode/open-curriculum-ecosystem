@@ -67,7 +67,7 @@ The doctrine has four operational corollaries:
 2. **The capture surface follows the substance.** Single-instance
    observations land in the field notes per `capture-practice-tool-feedback`
    rule shape. Multi-instance or doctrine-shaped substance graduates
-   to `distilled.md` and then to a permanent home (rule, directive,
+   to a permanent home (rule, directive,
    PDR, or tooling-backlog plan).
 3. **Chat is not a capture surface.** A friction observation that
    lives only in the session transcript is functionally lost. If the

@@ -1,6 +1,8 @@
 # ADR-199: Comms-Event Rotation Phenotype — Class-Tiered and Extraction-Gated
 
-**Status**: Accepted; **amended 2026-12-21 to PDR-094 v6** (owner word:
+**Status**: Accepted; **amended 2026-12-25** (the short lessons page is
+withdrawn, PDR-011, entry of 2026-12-25, on the human engineer's word, so this
+record no longer names it; no other decision changes); **amended 2026-12-21 to PDR-094 v6** (owner word:
 an event whose knowledge has been extracted is deleted, by an agent's
 judgement across the set it belongs to; an event nothing was extracted from
 is archived, and the archive is deleted by age past a threshold, never under
@@ -277,7 +279,7 @@ net: durable substance that an agent failed to curate up still survived in
 version history. The untrack removes that net. So curation of comms-log
 knowledge — PDR-066 failure-mode / behaviour-note events, decisions made through
 the comms-default channel, and what-worked instances — into repo-tier homes
-(field notes → `distilled.md` → ADR/PDR/skill/role template/check/code, per the PDR-014 / PDR-080 / PDR-081
+(field notes → ADR/PDR/skill/role template/check/code, per the PDR-014 / PDR-080 / PDR-081
 pipeline) becomes a **MANDATORY STANDING obligation**, not best-effort.
 
 **Atomic-propagation hard gate.** A protocol change recorded only in a decision

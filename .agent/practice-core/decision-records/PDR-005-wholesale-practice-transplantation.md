@@ -190,8 +190,6 @@ First-pass instinct gathers strategic documents (architecture notes,
 governance docs, ADRs at the top of the index). Empirically, the
 highest-value transplant material lives elsewhere:
 
-- **Distilled memory** (the host's refined-memory file) — the
-  durable-doctrine compression the source has paid to produce.
 - **Pattern library** (the host's pattern memory surface, plus
   retired Core-pattern surfaces while they exist on legacy
   hosts) — concrete reusable shapes with triggers and
@@ -219,7 +217,7 @@ priority order:
    structurally present but inert (Practice Maturity Level 1).
 3. **Sub-agent templates and thin platform adapters** — the review
    system that catches drift in the absence of the source's reviewers.
-4. **Distilled memory and pattern library** — prevents predictable
+4. **Pattern library** — prevents predictable
    mistakes the source has already paid to learn from.
 5. **Ephemeral-exchange context** (per PDR-007) — short-lived
    sender→receiver framing notes with the bundle. Optional and
@@ -236,7 +234,7 @@ README MUST state:
 
 - **What was preserved** — categories enumerated, not a file count.
 - **What to mine first** — material-value calibration applied:
-  distilled memory, patterns, and active scoped work cited explicitly
+  patterns and active scoped work cited explicitly
   as priority reads.
 - **Limitations** — content preservation is not link-complete
   mirroring; copied files reference ADRs, paths, and conventions that
