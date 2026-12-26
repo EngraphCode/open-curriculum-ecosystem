@@ -29,7 +29,8 @@ export interface FolderEntry {
 /** What the planning commands ask of a file system. */
 export interface PlanFileSystem {
   readonly readdir: (folder: string) => Promise<readonly FolderEntry[]>;
-  readonly readFile: (file: string) => Promise<string>;
+  /** The bytes of a file, since only whoever turns them into text can say that they are none. */
+  readonly readFile: (file: string) => Promise<Uint8Array>;
 }
 
 /** The same, for a command that writes too. */
@@ -48,7 +49,7 @@ export const nodeFileSystem: PlanWriter = {
       isLink: entry.isSymbolicLink(),
     }));
   },
-  readFile: async (file) => readFile(file, 'utf8'),
+  readFile: async (file) => readFile(file),
   writeFile: async (file, text) => writeFile(file, text, 'utf8'),
 };
 
@@ -67,13 +68,20 @@ export interface TextFile {
  * - `missing-file`: another folder or file that has to be there is not.
  * - `unreadable`: a file or a folder is there and could not be read, or a file
  *   is in the place of a folder.
+ * - `not-utf-8`: a file is saved in another encoding, so that letters of it would be lost.
  * - `link`: a folder that is read holds a symbolic link. None is followed.
  * - `stray-file`: a root holds something that is no plan, or a folder of rules or of queries
  *   something that is no rule or no query.
  */
 export interface ReadError {
   readonly name:
-    'bad-root-name' | 'missing-root' | 'missing-file' | 'unreadable' | 'link' | 'stray-file';
+    | 'bad-root-name'
+    | 'missing-root'
+    | 'missing-file'
+    | 'unreadable'
+    | 'not-utf-8'
+    | 'link'
+    | 'stray-file';
   readonly message: string;
   readonly cause?: Error;
 }
@@ -123,6 +131,21 @@ export async function readFolder(
       });
 }
 
+/** Refuses what is no UTF-8, and leaves a byte order mark in the text, for the reader of the file to see. */
+const UTF_8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
+
+function decode(file: string, bytes: Uint8Array): Result<string, ReadError> {
+  try {
+    return ok(UTF_8.decode(bytes));
+  } catch (error) {
+    return err({
+      name: 'not-utf-8',
+      message: `${file} is not saved as UTF-8, so letters of it would be lost. Save it as UTF-8.`,
+      ...(error instanceof Error && { cause: error }),
+    });
+  }
+}
+
 /** Read one file, by its path from a folder. */
 export async function readOne(
   fileSystem: PlanFileSystem,
@@ -130,7 +153,8 @@ export async function readOne(
   relative: string,
 ): Promise<Result<TextFile, ReadError>> {
   const file = path.join(folder, relative);
-  const text = await attempt(file, fileSystem.readFile(file));
+  const bytes = await attempt(file, fileSystem.readFile(file));
+  const text = bytes.ok ? decode(file, bytes.value) : bytes;
   return text.ok ? ok({ path: relative, text: text.value }) : text;
 }
 

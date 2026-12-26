@@ -135,7 +135,9 @@ function writingDown(
     readFile: async (file) => {
       const place = note(file);
       const emptied = EMPTIED.find(([start]) => place.startsWith(start));
-      return emptied === undefined ? fileSystem.readFile(file) : emptied[1];
+      return emptied === undefined
+        ? fileSystem.readFile(file)
+        : new TextEncoder().encode(emptied[1]);
     },
   };
 }
