@@ -8,13 +8,20 @@
 import { blankNode, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
 import type { FrontMatterGraph } from '@oaknational/graph-ingest/front-matter';
-import { derive, type GraphError } from '@oaknational/graph-validate';
+import { derive, type GraphError, type ReadyRelation } from '@oaknational/graph-validate';
 import { ok, type Result } from '@oaknational/result';
 
-import type { PlanningGraph, PlanningOntology } from './build-graph.js';
-import { markFacts, marksOf } from './marks.js';
+import { markFacts, marksOf, type MarkTerms } from './marks.js';
 import { heldFacts, partFacts, type HeldFacts } from './run-facts.js';
 import { ON_MAIN, PLAN } from './vocabulary.js';
+
+/** What of the ontology says how the facts of a plan are made. */
+interface FactTerms {
+  readonly terms: readonly Quad[];
+  readonly classes: ReadonlyMap<string, string>;
+  readonly markTerms: MarkTerms;
+  readonly relations: readonly ReadyRelation[];
+}
 
 /** A node with no name is another than that of today, also where the loader calls both the same. */
 const apart = <T extends Quad['subject'] | Quad['object']>(
@@ -26,10 +33,7 @@ const onMain = ({ subject, predicate, object }: Quad): Quad =>
   quad(apart(subject), predicate, apart(object), namedNode(ON_MAIN));
 
 /** What is said of the plans of one repository, as it is said of today's, but for what lies in their places. */
-function saidOf(
-  graph: FrontMatterGraph,
-  { classes, markTerms, terms }: PlanningOntology,
-): HeldFacts {
+function saidOf(graph: FrontMatterGraph, { classes, markTerms, terms }: FactTerms): HeldFacts {
   const { facts, withoutTerm } = heldFacts(markFacts(marksOf(graph, markTerms)), terms);
   return { facts: [...graph.quads, ...partFacts(graph.quads, classes), ...facts], withoutTerm };
 }
@@ -43,7 +47,7 @@ function saidOf(
  */
 export function mainFacts(
   main: readonly FrontMatterGraph[],
-  ontology: PlanningOntology,
+  ontology: FactTerms,
 ): Result<HeldFacts, GraphError> {
   const each = main.map((graph) => saidOf(graph, ontology));
   const facts = each.flatMap((said) => said.facts);
@@ -61,4 +65,7 @@ export function mainFacts(
 export const dataOf = ({
   quads,
   onMain,
-}: Pick<PlanningGraph, 'quads' | 'onMain'>): readonly Quad[] => [...quads, ...onMain];
+}: {
+  readonly quads: readonly Quad[];
+  readonly onMain: readonly Quad[];
+}): readonly Quad[] => [...quads, ...onMain];

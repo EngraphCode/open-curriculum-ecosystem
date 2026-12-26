@@ -44,6 +44,47 @@ describe('the run of the cases', () => {
     expect(errors).not.toContain('proof-kind has no case');
   });
 
+  it('runs the cases of one family alone', async () => {
+    expect(await run({}, '--family', 'proofs')).toStrictEqual({
+      exitCode: 0,
+      output: ['cases: OK (1 rules, 3 sets of plans).', 'themes: OK (1 as on the page).'],
+      errors: [],
+    });
+  });
+
+  it('names each rule of a chosen family that has no case, and no rule of another', async () => {
+    const { exitCode, errors } = await run({}, '--family', 'proofs', '--family', 'agreed');
+
+    expect(exitCode).toBe(1);
+    expect(errors).toStrictEqual(['agreed-later has no case']);
+  });
+
+  it.each<[string, readonly string[], string]>([
+    ['a rule that there is not', ['--rule', 'proof-kinds'], 'proof-kinds has no case'],
+    ['a family that there is not', ['--family', 'proof'], 'proof is no family of rules'],
+  ])('ends with 1 where it is asked for %s', async (_, argv, line) => {
+    const { exitCode, errors } = await run({}, ...argv);
+
+    expect(exitCode).toBe(1);
+    expect(errors).toStrictEqual([line]);
+  });
+
+  it.each<[string, readonly string[]]>([
+    ['all are run', []],
+    ['the rule is chosen', ['--rule', 'proof-kind']],
+    ['its own family is chosen', ['--family', 'proofs']],
+    ['the family of the file is chosen', ['--family', 'agreed']],
+  ])('names a rule whose cases are in the file of another family, where %s', async (_, argv) => {
+    const cases = caseFiles[RULES] ?? '';
+    const { exitCode, errors } = await run(
+      { [RULES]: '{"cases":[]}', [`/repo/${CASES}/rules/agreed.json`]: cases },
+      ...argv,
+    );
+
+    expect(exitCode).toBe(1);
+    expect(errors).toContain('proof-kind has its cases in agreed.json, and its family is proofs');
+  });
+
   it.each<[string, Readonly<Record<string, string>>, string]>([
     [
       'a case that its rule lets pass',

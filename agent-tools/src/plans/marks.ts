@@ -9,11 +9,13 @@
  * @packageDocumentation
  */
 
-import { createHash } from 'node:crypto';
-
 import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
-import type { FrontMatterGraph, PageForms } from '@oaknational/graph-ingest/front-matter';
+import {
+  markOfExactText,
+  type FrontMatterGraph,
+  type PageForms,
+} from '@oaknational/graph-ingest/front-matter';
 
 import { inOrder } from './in-order.js';
 import { partRelationships } from './run-facts.js';
@@ -25,8 +27,6 @@ import {
   RDFS_LABEL,
   RDFS_SUB_PROPERTY_OF,
 } from './vocabulary.js';
-
-const DIGITS = 15;
 
 const ofPlan = (...names: readonly string[]): ReadonlySet<string> =>
   new Set(names.map((name) => PLAN + name));
@@ -95,8 +95,7 @@ export interface Marks {
   readonly agreement: readonly string[];
 }
 
-const digestOf = (said: unknown): string =>
-  createHash('sha256').update(JSON.stringify(said), 'utf8').digest('hex').slice(0, DIGITS);
+const digestOf = (said: unknown): string => markOfExactText(JSON.stringify(said));
 
 /** Works out the marks of what the loader has made into statements. */
 class Marker {

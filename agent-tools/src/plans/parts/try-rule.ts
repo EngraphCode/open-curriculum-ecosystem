@@ -2,7 +2,7 @@
  * One rule over one graph, whole and without each of its parts, in one check.
  *
  * @remarks Each form of the rule has an address of its own, so that the graph is opened once for all
- * of them. That is quick, and a run over every rule would otherwise use up the memory of the engine.
+ * of them, since filling the engine is the slow part.
  *
  * @packageDocumentation
  */

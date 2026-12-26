@@ -26,6 +26,21 @@
               "to": "state: live\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: paused\n"
+            }
+          ],
+          "also": [
+            "relationship-range at example/work-plans/list.md"
+          ]
         }
       ],
       "twins": [

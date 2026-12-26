@@ -266,11 +266,26 @@ plan:WorkPlanState a owl:Class ;
   skos:definition "A state that a work plan can have."@en ;
   rdfs:subClassOf plan:State .
 
+# The states of each level.
+
+plan:Initiative rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:InitiativeState ] .
+plan:StrategicPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:StrategicPlanState ] .
+plan:DeliveryPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:DeliveryPlanState ] .
+plan:WorkPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:WorkPlanState ] .
+
+# Which states count as started, and which of those as ended.
+
+plan:StartedState a owl:Class ;
+  dcterms:identifier "01a2afb0-782b-7f2c-bfaa-8081b3b895b3" ;
+  rdfs:label "State of a plan that has started"@en ;
+  skos:definition "A state that counts as started: work has begun under the plan, or the plan has ended, stopped ones included."@en ;
+  rdfs:subClassOf plan:State .
+
 plan:EndedState a owl:Class ;
   dcterms:identifier "01a2ae99-3b94-76b5-92f1-94ae3397dbf1" ;
   rdfs:label "State of a plan that has ended"@en ;
   skos:definition "A state in which nothing more is intended."@en ;
-  rdfs:subClassOf plan:State .
+  rdfs:subClassOf plan:StartedState .
 
 plan:DroppedState a owl:Class ;
   dcterms:identifier "01a2ae99-3b94-76b4-a366-c8813195de25" ;
@@ -296,7 +311,7 @@ plan:CheckpointKind a owl:Class ;
   skos:definition "A moment at which a delivery plan is stepped back from."@en ;
   rdfs:subClassOf plan:ListedValue .
 
-plan:active a plan:InitiativeState , plan:StrategicPlanState ;
+plan:active a plan:InitiativeState , plan:StrategicPlanState , plan:StartedState ;
   dcterms:identifier "01a2ae99-3b94-71dd-bdfa-f795a67cefd1" ;
   rdfs:label "active"@en ;
   skos:definition "Pursued now."@en .
@@ -331,12 +346,12 @@ plan:written a plan:DeliveryPlanState ;
   rdfs:label "written"@en ;
   skos:definition "Written in full, and not started."@en .
 
-plan:yielded a plan:DeliveryPlanState ;
+plan:yielded a plan:DeliveryPlanState , plan:StartedState ;
   dcterms:identifier "01a2aeed-37c4-7028-84ff-95ebac941c91" ;
   rdfs:label "yielded"@en ;
   skos:definition "Started, and out of its live place until the upkeep that took the place has ended."@en .
 
-plan:live a plan:DeliveryPlanState ;
+plan:live a plan:DeliveryPlanState , plan:StartedState ;
   dcterms:identifier "01a2ae99-3b95-7377-adab-73d6c1b78375" ;
   rdfs:label "live"@en ;
   skos:definition "Open for its work."@en .
@@ -1169,3 +1184,154 @@ plan:onMain a sd:Graph ;
   dcterms:identifier "01a2afde-949e-7128-86a7-bc80b6e2a073" ;
   rdfs:label "on main"@en ;
   skos:definition "What the plans of the main branch held, in a graph of its own. A plan has the same address there as in the plans that are checked. Only a query that says `GRAPH plan:onMain` finds anything of it."@en .
+
+# ---------------- what is said of a rule
+
+plan:namesTerm a owl:ObjectProperty ;
+  dcterms:identifier "01a2afab-c7bd-7e1c-a74e-d8992b4ce441" ;
+  rdfs:label "names term"@en ;
+  skos:definition "An address that a rule names, or a shape that is a part of one: a class, a property, a listed value, or a term of another vocabulary."@en ;
+  rdfs:domain rdfs:Resource ;
+  rdfs:range rdfs:Resource .
+
+# ---------------- the steps from one state to another
+
+plan:AllowedStep a owl:Class ;
+  dcterms:identifier "01a2afb3-6162-7f95-bfa5-97a612599fdf" ;
+  rdfs:label "Allowed step"@en ;
+  skos:definition "A change of the state of a plan of one level, from what the main branch has to what stands now. One that is not declared is not allowed."@en ;
+  rdfs:subClassOf plan:ListedValue .
+
+plan:Beginning a owl:Class ;
+  dcterms:identifier "01a2afb3-6162-77a8-8067-3ae13f32dcd7" ;
+  rdfs:label "Beginning"@en ;
+  skos:definition "What a step goes from where the main branch has no such plan."@en ;
+  rdfs:subClassOf plan:ListedValue .
+
+plan:YesAsked a owl:Class ;
+  dcterms:identifier "01a2afb3-6162-7e46-889e-ded63d3a0de5" ;
+  rdfs:label "Yes that is asked for"@en ;
+  skos:definition "Which agreement of the human engineer a step asks for."@en ;
+  rdfs:subClassOf plan:ListedValue .
+
+plan:new a plan:Beginning ;
+  dcterms:identifier "01a2afb3-6162-7d68-9dfd-5e636506c9d7" ;
+  rdfs:label "new"@en ;
+  skos:definition "The main branch has no such plan."@en .
+
+plan:hisYes a plan:YesAsked ;
+  dcterms:identifier "01a2afb3-6162-7775-8b85-be455646978d" ;
+  rdfs:label "his yes"@en ;
+  skos:definition "A new agreement to the plan as it now stands, whether or not it carried one before."@en .
+
+plan:hisYesAgain a plan:YesAsked ;
+  dcterms:identifier "01a2afb3-6162-74b2-a4c1-ef0c6e98ae5b" ;
+  rdfs:label "his yes again"@en ;
+  skos:definition "A new agreement to the plan as it now stands, where it carried one before."@en .
+
+plan:ofLevel a owl:ObjectProperty ;
+  dcterms:identifier "01a2afb3-6162-7c64-b3b6-509c2033bd0b" ;
+  rdfs:label "of level"@en ;
+  skos:definition "The level of the plans that may make the step."@en ;
+  rdfs:domain plan:AllowedStep ;
+  rdfs:range owl:Class .
+
+plan:fromState a owl:ObjectProperty ;
+  dcterms:identifier "01a2afb3-6162-7a1b-be71-1c9c3ebf38e0" ;
+  rdfs:label "from state"@en ;
+  skos:definition "The state that the plan has on the main branch, or that it is new."@en ;
+  rdfs:domain plan:AllowedStep ;
+  rdfs:range [ a owl:Class ; owl:unionOf ( plan:State plan:Beginning ) ] .
+
+plan:toState a owl:ObjectProperty ;
+  dcterms:identifier "01a2afb3-6162-7196-a868-ce6c8d3f1164" ;
+  rdfs:label "to state"@en ;
+  skos:definition "The state that the plan has now."@en ;
+  rdfs:domain plan:AllowedStep ;
+  rdfs:range plan:State .
+
+plan:asksFor a owl:ObjectProperty ;
+  dcterms:identifier "01a2afb3-6162-794c-a973-f2578ffd8a57" ;
+  rdfs:label "asks for"@en ;
+  skos:definition "The agreement that the step asks for. A step without this asks for none."@en ;
+  rdfs:domain plan:AllowedStep ;
+  rdfs:range plan:YesAsked .
+
+# The steps of an initiative.
+
+plan:initiativeNewToActive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-72ec-995c-d056b046483b" ; plan:ofLevel plan:Initiative ; plan:fromState plan:new ; plan:toState plan:active .
+plan:initiativeNewToInactive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7918-9360-46db9bca9834" ; plan:ofLevel plan:Initiative ; plan:fromState plan:new ; plan:toState plan:inactive .
+plan:initiativeNewToMet a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-774c-a393-cba205571f15" ; plan:ofLevel plan:Initiative ; plan:fromState plan:new ; plan:toState plan:met .
+plan:initiativeNewToRetired a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-72f5-834c-b08c3ba24834" ; plan:ofLevel plan:Initiative ; plan:fromState plan:new ; plan:toState plan:retired .
+plan:initiativeActiveToInactive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7d12-bee7-64c3ec530e4b" ; plan:ofLevel plan:Initiative ; plan:fromState plan:active ; plan:toState plan:inactive .
+plan:initiativeActiveToMet a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-73e1-89fc-ae8ed0ff9eeb" ; plan:ofLevel plan:Initiative ; plan:fromState plan:active ; plan:toState plan:met .
+plan:initiativeActiveToRetired a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7a7b-8b3f-93b427e3e293" ; plan:ofLevel plan:Initiative ; plan:fromState plan:active ; plan:toState plan:retired .
+plan:initiativeInactiveToActive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7842-8a16-57423ded8db0" ; plan:ofLevel plan:Initiative ; plan:fromState plan:inactive ; plan:toState plan:active .
+plan:initiativeInactiveToMet a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-709b-92ba-7ede45f136e1" ; plan:ofLevel plan:Initiative ; plan:fromState plan:inactive ; plan:toState plan:met .
+plan:initiativeInactiveToRetired a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7187-ab03-c71d27eb7867" ; plan:ofLevel plan:Initiative ; plan:fromState plan:inactive ; plan:toState plan:retired .
+
+plan:initiativeNewToMet plan:asksFor plan:hisYes .
+plan:initiativeNewToRetired plan:asksFor plan:hisYes .
+plan:initiativeActiveToInactive plan:asksFor plan:hisYesAgain .
+plan:initiativeActiveToMet plan:asksFor plan:hisYes .
+plan:initiativeActiveToRetired plan:asksFor plan:hisYes .
+plan:initiativeInactiveToMet plan:asksFor plan:hisYes .
+plan:initiativeInactiveToRetired plan:asksFor plan:hisYes .
+
+# The steps of a strategic plan.
+
+plan:strategicPlanNewToSketch a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-708b-86b5-dce728008150" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:new ; plan:toState plan:sketch .
+plan:strategicPlanNewToActive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7a74-bc8d-94007d3581f8" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:new ; plan:toState plan:active .
+plan:strategicPlanNewToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7a12-b9b8-590b319c0a4a" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:new ; plan:toState plan:done .
+plan:strategicPlanNewToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-769f-aea6-ddc05e8c28ca" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:new ; plan:toState plan:stopped .
+plan:strategicPlanSketchToActive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7df0-9292-062b670b0971" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:sketch ; plan:toState plan:active .
+plan:strategicPlanSketchToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7664-8e89-9768e5379aa4" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:sketch ; plan:toState plan:done .
+plan:strategicPlanSketchToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7c97-b533-a33d17409084" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:sketch ; plan:toState plan:stopped .
+plan:strategicPlanActiveToSketch a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7a06-8819-f887c9b0801e" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:active ; plan:toState plan:sketch .
+plan:strategicPlanActiveToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-75d2-af35-39be1264f23d" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:active ; plan:toState plan:done .
+plan:strategicPlanActiveToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7251-afb1-dfb4bb52a396" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:active ; plan:toState plan:stopped .
+plan:strategicPlanDoneToActive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7eef-b15e-b624fed22ccf" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:done ; plan:toState plan:active .
+
+plan:strategicPlanSketchToStopped plan:asksFor plan:hisYesAgain .
+plan:strategicPlanActiveToStopped plan:asksFor plan:hisYesAgain .
+plan:strategicPlanDoneToActive plan:asksFor plan:hisYes .
+
+# The steps of a delivery plan.
+
+plan:deliveryPlanNewToNamed a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7d09-9bd6-ea933e24c181" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:named .
+plan:deliveryPlanNewToWritten a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-708c-9c4d-6709892dc1e4" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:written .
+plan:deliveryPlanNewToLive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7d31-affc-cf45f8628461" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:live .
+plan:deliveryPlanNewToYielded a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7e06-913e-2dcdc611e405" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:yielded .
+plan:deliveryPlanNewToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7a3e-a271-be65e51f9a68" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:done .
+plan:deliveryPlanNewToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-77c2-920d-4851a9a933c1" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:stopped .
+plan:deliveryPlanNamedToWritten a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7d52-93c1-a2a35c654cfa" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:named ; plan:toState plan:written .
+plan:deliveryPlanNamedToLive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7220-b828-c83c71fa6a75" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:named ; plan:toState plan:live .
+plan:deliveryPlanNamedToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7fc3-820e-e1ec06a533c1" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:named ; plan:toState plan:done .
+plan:deliveryPlanNamedToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7952-8813-b5c08d1c8141" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:named ; plan:toState plan:stopped .
+plan:deliveryPlanWrittenToNamed a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-70f5-823d-969880919ea3" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:written ; plan:toState plan:named .
+plan:deliveryPlanWrittenToLive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7dc4-848f-c8938d804d27" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:written ; plan:toState plan:live .
+plan:deliveryPlanWrittenToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7794-b89f-c74806ea40df" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:written ; plan:toState plan:done .
+plan:deliveryPlanWrittenToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7fe7-bdc8-e7b01c1ee4f1" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:written ; plan:toState plan:stopped .
+plan:deliveryPlanLiveToYielded a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7855-b875-67dcaa98ccc4" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:live ; plan:toState plan:yielded .
+plan:deliveryPlanLiveToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-77c6-8b4a-762d6a45ac59" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:live ; plan:toState plan:done .
+plan:deliveryPlanLiveToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-73fc-adec-dc542e61a767" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:live ; plan:toState plan:stopped .
+plan:deliveryPlanYieldedToLive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-72e2-9abd-444a15e761ce" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:yielded ; plan:toState plan:live .
+plan:deliveryPlanYieldedToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-73d1-9f77-a18bfb69bc8e" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:yielded ; plan:toState plan:done .
+plan:deliveryPlanYieldedToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-79c8-99a7-25b9dc1b88ec" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:yielded ; plan:toState plan:stopped .
+plan:deliveryPlanDoneToLive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-789f-baf3-c64b3e7d119e" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:done ; plan:toState plan:live .
+
+plan:deliveryPlanNamedToStopped plan:asksFor plan:hisYesAgain .
+plan:deliveryPlanWrittenToStopped plan:asksFor plan:hisYesAgain .
+plan:deliveryPlanLiveToStopped plan:asksFor plan:hisYesAgain .
+plan:deliveryPlanYieldedToStopped plan:asksFor plan:hisYesAgain .
+
+# The steps of a work plan.
+
+plan:workPlanNewToOpen a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7796-be20-6c8e4827ffb2" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:new ; plan:toState plan:open .
+plan:workPlanNewToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7c96-a8f4-01330158f76d" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:new ; plan:toState plan:done .
+plan:workPlanNewToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7533-9b28-b196f4e73cdf" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:new ; plan:toState plan:stopped .
+plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-72ae-91a4-cfc632bfa9b5" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .
+plan:workPlanOpenToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-724e-b711-d8f741495960" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:stopped .
+plan:workPlanDoneToOpen a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-79a6-9d14-e6cfe8493e3f" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:done ; plan:toState plan:open .
+
+plan:workPlanOpenToStopped plan:asksFor plan:hisYesAgain .

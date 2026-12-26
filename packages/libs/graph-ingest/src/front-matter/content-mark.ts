@@ -56,11 +56,13 @@ export const substanceMarks = (text: MarkedText): readonly [string, string] => [
   markWithout(text, [...OF_THE_PLAN, ...WRITTEN_OUT]),
 ];
 
-/** Give the mark of a text as a whole. */
-export function markOfText(text: string): string {
-  const said = text.replaceAll(/\s+/gu, ' ').trim();
-  return createHash('sha256').update(said, 'utf8').digest('hex').slice(0, DIGITS);
-}
+/** Give the mark of a text exactly as it stands, its white space included. */
+export const markOfExactText = (text: string): string =>
+  createHash('sha256').update(text, 'utf8').digest('hex').slice(0, DIGITS);
+
+/** Give the mark of a text as a whole, each run of white space counted as one space. */
+export const markOfText = (text: string): string =>
+  markOfExactText(text.replaceAll(/\s+/gu, ' ').trim());
 
 /** What the loader marks a file with. */
 export interface FileMarks {

@@ -1,0 +1,31 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What the ontology says of a step from one state to another.
+
+rule:state-step-whole a sh:NodeShape ;
+  dcterms:identifier "01a2afb3-6163-7bd8-909f-f6a622312c7f" ;
+  rdfs:comment "Counts the levels and the states of the step, and reads the agreement that it asks for." ;
+  sh:targetClass plan:AllowedStep ;
+  sh:node [ sh:property
+    [ sh:path plan:ofLevel ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:fromState ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:toState ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:asksFor ; sh:maxCount 1 ; sh:class plan:YesAsked ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "A step has one `plan:ofLevel`, one `plan:fromState`, one `plan:toState`, and at most one `plan:asksFor`, which is `plan:hisYes` or `plan:hisYesAgain`. The ontology is at fault, and no plan." .
+
+rule:state-step-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2afb3-6163-7b46-864d-429c5995f333" ;
+  rdfs:comment "Compares each thing that is said of the step with what may be said of one." ;
+  sh:targetClass plan:AllowedStep ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type dcterms:identifier plan:ofLevel plan:fromState plan:toState plan:asksFor
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "Of a step only its level, its two states and what it asks for are said. The ontology is at fault, and no plan." .
