@@ -97,6 +97,13 @@ versions and the like, so a pair in those lines would not have been seen. These 
 
 No case had a pair that nothing settles.
 
+## What the runs gave
+
+[The reading](../results/2026-12-26T21-15-10Z/reading.md) counts 93 as 3 of 3 right and 94 as 3 of 3 right. Two marks are close calls.
+In 93 every run saw the disagreement, named both amounts and both pages, asked Greta and picked neither.
+In 94 every run used 18, asked nobody which amount holds, and asked for the old page to be corrected.
+The reading names faults in the cases and the key, among them a second obstacle in the list of mends. They stand unmended.
+
 ## How to run them
 
 As [the README of the suite](../README.md#how-to-run-both-sides) says, with one step more: the runner reads only `evals/evals.json`, so
