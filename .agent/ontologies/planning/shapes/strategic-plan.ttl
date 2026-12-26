@@ -83,7 +83,6 @@ rule:strategic-plan-no-other a sh:NodeShape ;
     plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:place plan:appetite plan:serves plan:hasCriterion plan:hasStoppingCriterion plan:hasAgreement plan:hasDecisionRecord plan:hasDocument
     plan:outcome plan:notDone plan:whoGains
     plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount plan:idBefore plan:readFrom plan:filePath
-    plan:leftOut plan:leftOutWord
   ) ;
   sh:severity sh:Violation ;
   sh:message "This strategic plan has a field or a heading that belongs to another level. The template of its level has all that it may hold. Take the rest out, or put it in the plan that it belongs to." .

@@ -168,15 +168,21 @@ function ends(
   return head.ok ? ok({ tip: tip.value.trim(), head: head.value }) : head;
 }
 
+/** The commit that a checkout is compared with. */
+export interface CommitOfMain {
+  /** Nothing in one case: main itself is at the first commit that there is. */
+  readonly commit: string | undefined;
+  /** Whether main itself is checked out, so that the commit is the one before its last merge. */
+  readonly isMainItself: boolean;
+}
+
 /**
  * Find the commit whose plans those of a checkout are compared with. On a branch that is where the
  * branch left main, so that nothing is held against it that others merged since. On main itself, or
  * with a commit of main checked out by its id, it is the commit before the merge. The commit that is
  * checked out is refused where it is what main is given as, by an id or a tag.
- *
- * It gives nothing in one case: main itself is at the first commit that there is.
  */
-export function commitOfMain(compared: Compared): Result<string | undefined, CouldNotRunError> {
+export function commitOfMain(compared: Compared): Result<CommitOfMain, CouldNotRunError> {
   const whole = refuseShallow(compared);
   if (!whole.ok) {
     return whole;
@@ -187,12 +193,20 @@ export function commitOfMain(compared: Compared): Result<string | undefined, Cou
   }
   const { tip, head } = found.value;
   const base = mergeBase(compared, tip, head);
-  if (!base.ok || base.value !== head) {
+  if (!base.ok) {
     return base;
+  }
+  const asBranch = ok({ commit: base.value, isMainItself: false });
+  if (base.value !== head) {
+    return asBranch;
   }
   const isMain = isMainItself(compared, tip === head);
   if (!isMain.ok) {
     return isMain;
   }
-  return isMain.value ? beforeMerge(compared, head) : base;
+  if (!isMain.value) {
+    return asBranch;
+  }
+  const before = beforeMerge(compared, head);
+  return before.ok ? ok({ commit: before.value, isMainItself: true }) : before;
 }
