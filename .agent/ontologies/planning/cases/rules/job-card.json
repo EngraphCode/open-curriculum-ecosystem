@@ -325,6 +325,9 @@
               "from": "    criterion: {yard-c}\n",
               "to": "    criterion: {init-c}\n"
             }
+          ],
+          "also": [
+            "not-agreed at example/job-cards/ladder-line.md"
           ]
         },
         {
