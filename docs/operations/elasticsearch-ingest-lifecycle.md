@@ -276,9 +276,9 @@ After a successful lifecycle migration:
 4. If a reviewer invocation fails (timeout, tool error, empty output), retry
    once; then escalate with written evidence. Do not skip reviewer coverage.
 5. Propagate ADR/docs updates.
-6. Run `pnpm secrets:scan:all`, the one check of this step that neither the
-   hooks nor CI run. Commit and push: the hooks and CI run the gates. Cure every
-   refusal at its cause, then commit or push again.
+6. Commit and push: the hooks and CI run the gates, the secret scan of the
+   history among them. Cure every refusal at its cause, then commit or push
+   again.
 
 Migration completion gate:
 

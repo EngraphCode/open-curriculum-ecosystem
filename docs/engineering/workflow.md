@@ -75,7 +75,7 @@ pnpm check:docs # Prettier + Markdownlint + documentation validators
 ```
 
 See [Build System](./build-system.md) for the single source of truth on all command definitions.
-An AI agent does not run these by hand beside the hooks
+An AI agent does not run the gates by hand beside the hooks
 ([AGENT.md § Commands](../../.agent/directives/AGENT.md#commands)).
 `pnpm make` and `pnpm check` remain the build/fix and full-verification
 aggregates; `pnpm check:docs` is the focused verify-only aggregate for

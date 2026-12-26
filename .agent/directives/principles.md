@@ -760,9 +760,9 @@ paths, setup files) don't apply.
 - **Quality gates** - ALL gates apply to every change. The hooks
   and CI run the mechanical ones, and an agent never runs those by
   hand beside the hooks ([AGENT.md § Commands](AGENT.md#commands)).
-  Running one test file while a change is red, or the mutation check
-  that proves a guard bites, is development, not a gate run. The
-  gate taxonomy has nine complementary layers (formatting, type
+  Linting the files you edited, running one test file while a change
+  is red, or the mutation check that proves a guard bites, is
+  development, not a gate run. The gate taxonomy has nine complementary layers (formatting, type
   correctness, linting, static analysis, testing, mutation
   testing, build, specialist review, accessibility audit), each
   catching a different class of defect. Full taxonomy with the
