@@ -70,7 +70,7 @@ description = "Read-only comparer of concept extraction, which holds findings ag
 config_file = "agents/concept-comparer.toml"
 
 [agents."concept-judge"]
-description = "Read-only judge of concept extraction, which scores the scan against the original texts and settles what the readers doubted or thought the same."
+description = "Read-only judge of concept extraction, which settles what readers doubted or thought the same, checks gaps against the text, or scores a scan."
 config_file = "agents/concept-judge.toml"
 
 [agents."concept-reader"]

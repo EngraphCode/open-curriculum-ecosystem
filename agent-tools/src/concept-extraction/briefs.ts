@@ -36,10 +36,14 @@ export const BRIEFS: readonly Brief[] = [
       'Two duties are two where a person could keep one and break the other.',
       'A duty that is told inside an example or a story counts.',
     ],
+    extra: [
+      'applies_when',
+      'the situation in which the duty comes into play, as somebody would notice it; or "always"',
+    ],
     example: {
-      text: '"## On feast days" and "Keep the oven shut for ten minutes. If it smokes, open it at once."',
+      text: '"## On feast days" and "Once a loaf is in, keep the oven shut for ten minutes. If it smokes, open it at once."',
       gives:
-        '{"finding": "On feast days a baker must keep the oven shut for ten minutes.", "limit": "unless the oven smokes: then it must be opened at once", "lead_in": "## On feast days", "quotes": ["Keep the oven shut for ten minutes.", "If it smokes, open it at once."]}',
+        '{"finding": "On feast days a baker must keep the oven shut for ten minutes.", "limit": "unless the oven smokes: then it must be opened at once", "lead_in": "## On feast days", "quotes": ["Once a loaf is in, keep the oven shut for ten minutes.", "If it smokes, open it at once."], "applies_when": "a loaf goes into the oven on a feast day"}',
     },
     nothing: {
       text: '"The last baker once found the flour damp."',

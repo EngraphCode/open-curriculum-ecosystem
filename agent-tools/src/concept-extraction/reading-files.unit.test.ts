@@ -17,6 +17,7 @@ const finding: NamedFinding = {
   firstLine: 4,
   lastLine: 4,
   alsoSaid: null,
+  mayMatch: [],
 };
 
 const text = '# Floors\n\nThis is about the floor.\nSweep it.\n\nThe end.\n';

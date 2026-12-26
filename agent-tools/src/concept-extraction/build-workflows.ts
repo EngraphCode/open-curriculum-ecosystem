@@ -1,5 +1,5 @@
 /**
- * Builds the three workflow scripts, each one self-contained file, with the build that the
+ * Builds the four workflow scripts, each one self-contained file, with the build that the
  * corpus-analysis workflows use.
  *
  * @packageDocumentation
@@ -13,6 +13,7 @@ import {
 import { meta as compareMeta } from './workflows/compare.meta.js';
 import { meta as judgeMeta } from './workflows/judge.meta.js';
 import { meta as scanMeta } from './workflows/scan.meta.js';
+import { meta as scoreMeta } from './workflows/score.meta.js';
 
 const FROM = 'src/concept-extraction/workflows';
 
@@ -20,6 +21,7 @@ const STAGES: readonly StageDefinition[] = [
   { name: 'scan', entry: `${FROM}/scan.workflow.ts`, meta: scanMeta },
   { name: 'judge', entry: `${FROM}/judge.workflow.ts`, meta: judgeMeta },
   { name: 'compare', entry: `${FROM}/compare.workflow.ts`, meta: compareMeta },
+  { name: 'score', entry: `${FROM}/score.workflow.ts`, meta: scoreMeta },
 ];
 
 /** These workflows take their data as arguments and write their schemas out: nothing is inlined. */

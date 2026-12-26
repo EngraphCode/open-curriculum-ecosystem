@@ -1,5 +1,5 @@
 name = "concept-judge"
-description = "Read-only judge of concept extraction, which scores the scan against the original texts and settles what the readers doubted or thought the same."
+description = "Read-only judge of concept extraction, which settles what readers doubted or thought the same, checks gaps against the text, or scores a scan."
 model_reasoning_effort = "high"
 sandbox_mode = "read-only"
 approval_policy = "never"

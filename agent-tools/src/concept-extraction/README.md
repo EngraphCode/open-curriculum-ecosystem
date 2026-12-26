@@ -16,13 +16,23 @@ few short texts, read them.
 | The workflow scripts        | `workflows/`, built into the folder of each run by `split`               |
 | The four types of agent     | `.agent/sub-agents/templates/concept-{scanner,reader,judge,comparer}.md` |
 
+## Two routes
+
+- **There is a list already,** such as the concepts of an earlier run: split, scan, join, compare. Judges check
+  each gap against the text.
+- **There is none:** split, scan, join, judge, settle.
+
+Scoring the scan against the original texts is an option on either route, for a new kind of text. It is no step of
+every run.
+
 ## How a run goes
 
 Choose a new folder for the run, outside the repository, and give every path in full. In the calls
 below, `RUN` is that folder.
 
 1. **Split.** `pnpm agent-tools:concept-extraction split --out RUN <text>...` writes the sections and
-   the three workflow scripts, and prints the number of sections.
+   the workflow scripts, and prints the number of sections. Name texts on one subject side by side: the
+   findings are shared out in this order, and one reader sees what stands together.
 
 2. **Scan.** Start this workflow. It has one agent for each section and each brief, so eight for each section:
 
@@ -48,11 +58,32 @@ below, `RUN` is that folder.
    only reads but is given the project's instructions.
 
 3. **Join.** `pnpm agent-tools:concept-extraction join --out RUN <journal>...` takes the `journal.jsonl` of
-   every scan workflow, writes the findings, and prints the totals. `notScanned` names the scans that brought
-   nothing back: start the scan again with that list as `only`, then join again with every journal.
+   every scan workflow, writes the findings, and prints the totals. `files` is the number that the next step
+   needs. `notScanned` names the scans that brought nothing back: start the scan again with that list as `only`,
+   then join again with every journal.
 
-4. **Read and judge.** `place` and `kind` are the numbers that the join printed. Each entry of `score` is the
-   work of one judge: the names of the texts that they score against the original, with spaces between.
+4. **Compare,** on the first route. The list is a text file in which each item has an id. With `items`, all the
+   ids, the result also names those that no finding holds. `held_by_one_kind` shows what only one brief caught.
+
+   ```js
+   Workflow({
+     scriptPath: 'RUN/compare.workflow.mjs',
+     args: {
+       folder: 'RUN',
+       files: 6,
+       list: '/full/path/of/list.md',
+       items: ['C01', 'C02'],
+       audience: 'a nurse on the ward',
+       comparer: { model: 'sonnet', effort: 'high' },
+       judge: { model: 'opus', effort: 'high' },
+     },
+   });
+   ```
+
+   With `skip: ['lacking']` it looks only for what the findings hold of the list, and starts no judge.
+
+5. **Judge and settle,** on the second route. One reader reads each file of findings, and one judge settles
+   what three readers named. They answer by id, so that no tokens go on words that a program has.
 
    ```js
    Workflow({
@@ -60,34 +91,30 @@ below, `RUN` is that folder.
      args: {
        folder: 'RUN',
        subject: "a hospital's rules for visitors",
-       place: 6,
-       kind: 5,
-       score: ['visiting-hours', 'parking gifts'],
+       files: 6,
        reader: { model: 'sonnet', effort: 'medium' },
        judge: { model: 'opus', effort: 'high' },
      },
    });
    ```
 
-5. **Compare,** where there is a list already. Give the path of a text file in which each item has an id.
-   With `items`, all the ids, the result also names those that no finding holds. With `skip: ['lacking']` it
-   does not look for what the list lacks.
+   Then `pnpm agent-tools:concept-extraction settle --out RUN <journal>` puts the findings back into the verdicts,
+   in `settled.md`.
+
+6. **Score,** if you want it. Each entry of `texts` is the work of one judge: names of texts, with spaces between.
 
    ```js
    Workflow({
-     scriptPath: 'RUN/compare.workflow.mjs',
+     scriptPath: 'RUN/score.workflow.mjs',
      args: {
        folder: 'RUN',
-       list: '/full/path/of/list.md',
-       place: 6,
-       audience: 'a nurse on the ward',
-       items: ['C01', 'C02'],
-       comparer: { model: 'sonnet', effort: 'high' },
+       texts: ['visiting-hours', 'parking gifts'],
+       judge: { model: 'opus', effort: 'high' },
      },
    });
    ```
 
-A finding, a likeness and a gap are claims. Open the text before anything is built on one, above all where a
+A finding, a concept and a gap are claims. Open the text before anything is built on one, above all where a
 person set a limit.
 
 ## What the splitter does
@@ -117,14 +144,16 @@ lists also stopped at or near 40 entries, and the shortest text where one came n
 
 ## What the joiner does
 
-Two findings, one from each set, are one where they are of one kind and quote the same words or words that
-overlap. Two sentences that only share a line stay apart, and so do two findings of one section. Of the two
-wordings, the one that states a limit comes first, and the other is kept beside it. Each finding says how many of
-the sections that could see it did, and whether its quotation is in the text, altered (with the words that differ)
-or missing. Line wraps, comment marks, dashes, quotation marks and end punctuation make no difference.
+Two findings, one from each set, are one where they are of one kind and quote the same words. Both wordings are
+kept, and the one that states a limit comes first. Quotations that only overlap are not joined, since one sentence
+can hold two duties: each finding names those that it may match, for the reader. Two findings of one section are
+never joined. Each finding says how many of the sections that could see it did, and whether its quotation is in the
+text, altered (with the words that differ) or missing. Line wraps, comment marks, dashes, quotation marks and end
+punctuation make no difference.
 
 ## What a run leaves in its folder
 
 - `findings.json` and `findings.txt`: every finding, with its id.
 - `by-text/`: the findings of each text, under the paragraphs that they come from.
-- `read/`: the same shared out for the readers, by place and by kind.
+- `read/`: the same, shared out for the readers. Each finding is in one file.
+- `settled.md`: the concepts, the other findings, what a person decides, and what was dropped.

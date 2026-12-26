@@ -9,9 +9,11 @@ import { linesOf } from './split-text.js';
 import { headingsAbove, paragraphRound } from './text-context.js';
 
 /** One finding with its id and the name of the text that it is from. */
-export interface NamedFinding extends JoinedFinding {
+export interface NamedFinding extends Omit<JoinedFinding, 'overlaps'> {
   readonly id: string;
   readonly text: string;
+  /** The ids of the findings whose quotations overlap with this one's. */
+  readonly mayMatch: readonly string[];
 }
 
 /** Quotations further apart than this are shown at the first of them. */
@@ -53,10 +55,12 @@ export function findingLine(one: NamedFinding): string {
     flat(one.finding),
     ...stepsOf(one.steps),
     `limit: ${flat(one.limit)}`,
+    ...(one.appliesWhen === undefined ? [] : [`applies when: ${flat(one.appliesWhen)}`]),
     ...(one.changedLater === undefined ? [] : [`changed later: ${flat(one.changedLater)}`]),
     `under: ${flat(one.leadIn)}`,
     `${seen(one)}, ${quotationNote(one)}`,
     `quoted: ${quoted}`,
+    ...(one.mayMatch.length === 0 ? [] : [`may match: ${one.mayMatch.join(', ')}`]),
     ...otherWording(one),
   ].join(' | ');
 }

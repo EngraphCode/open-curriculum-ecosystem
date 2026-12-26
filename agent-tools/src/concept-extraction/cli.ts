@@ -9,21 +9,23 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { buildWorkflows } from './build-workflows.js';
-import { writeJoin, writeSplit } from './run-folder.js';
+import { writeJoin, writeSettled, writeSplit } from './run-folder.js';
 
 /** Chosen from the scan that src/concept-extraction/README.md describes, "The size of a section". */
 const SECTION_SIZE = 8000;
 /** The most characters in one file of findings: about fifteen thousand tokens. */
 const READ_SIZE = 60_000;
 
-const USAGE = `Usage: pnpm agent-tools:concept-extraction <split|join> --out <folder> [options] <file>...
+const USAGE = `Usage: pnpm agent-tools:concept-extraction <split|join|settle> --out <folder> [options] <file>...
 
 split   Cut the texts named into overlapping sections, and write them into the folder with the
-        workflow scripts scan, judge and compare. Prints the arguments that say how many there are.
+        workflow scripts scan, judge, compare and score. Prints the arguments that say how many there are.
           --size <characters>       The most that a section may hold (default ${SECTION_SIZE}).
 join    Join the findings in the scan workflows' journals named, and write them into the folder
         for the readers. Prints the totals, and the scans that are still to be done.
           --read-size <characters>  The most that a file of findings may hold (default ${READ_SIZE}).
+settle  Put the findings back into the verdicts of the judges in the judge workflow's journal named,
+        which give ids alone, and write settled.md into the folder.
 
   --out <folder>  The folder of the run, outside the repository.
   --help          Print this usage block and exit 0.
@@ -40,7 +42,7 @@ const show = (value: unknown): boolean =>
   process.stdout.write(`${JSON.stringify(value, null, 1)}\n`);
 
 interface Asked {
-  readonly command: 'split' | 'join';
+  readonly command: 'split' | 'join' | 'settle';
   readonly out: string;
   readonly files: readonly string[];
   readonly size: number;
@@ -61,8 +63,11 @@ function readArguments(): Asked | 'help' {
   if (values.help) {
     return 'help';
   }
-  if ((command !== 'split' && command !== 'join') || values.out === undefined) {
-    throw new Error('Name split or join, and the folder of the run with --out.');
+  if (
+    (command !== 'split' && command !== 'join' && command !== 'settle') ||
+    values.out === undefined
+  ) {
+    throw new Error('Name split, join or settle, and the folder of the run with --out.');
   }
   if (files.length === 0) {
     throw new Error('Name at least one file.');
@@ -93,6 +98,8 @@ try {
     process.stdout.write(USAGE);
   } else if (asked.command === 'join') {
     show(writeJoin({ folder: asked.out, journals: asked.files, readSize: asked.readSize }));
+  } else if (asked.command === 'settle') {
+    show(writeSettled({ folder: asked.out, journals: asked.files }));
   } else {
     await split(asked);
   }

@@ -3,9 +3,8 @@
  *
  * @remarks
  * A finding of the first set and one of the second are one finding where they are of one kind and
- * their quotations are the same or overlap. Overlap is counted in words: two sentences
- * that only share a line stay two findings. Each finding is joined to one other at most, the
- * nearest, so that two things said in one sentence are not merged away.
+ * quote the same words. Both wordings are kept. Findings whose quotations only overlap stay apart,
+ * since one sentence can hold two duties: each names the others, for a reader to compare.
  *
  * @packageDocumentation
  */
@@ -23,6 +22,8 @@ export interface ScannedFinding {
   readonly quotes: readonly string[];
   /** Only for a procedure: its steps, in order. */
   readonly steps?: readonly string[];
+  /** Only for a duty: when it applies. */
+  readonly appliesWhen?: string;
   /** Only for a decision: what later text in the section changes. */
   readonly changedLater?: string;
 }
@@ -37,6 +38,8 @@ export interface JoinedFinding extends Omit<ScannedFinding, 'section'> {
   readonly differs: readonly string[];
   readonly firstLine: number | null;
   readonly lastLine: number | null;
+  /** The places in the list returned of the findings whose quotations overlap with this one's. */
+  readonly overlaps: readonly number[];
   /** The other section's wording, where two saw it. */
   readonly alsoSaid: Omit<ScannedFinding, 'section' | 'kind'> | null;
 }
@@ -63,13 +66,15 @@ function overlap(a: Quotation, b: Quotation): boolean {
   return a.state !== 'missing' && b.state !== 'missing' && a.from < b.to && b.from < a.to;
 }
 
+const overlapping = (a: Located, b: Located): boolean =>
+  a.places.some((one) => b.places.some((two) => overlap(one, two)));
+
+/** The words that a finding quotes, with nothing left that two copies may differ in. */
+const quotedBy = ({ source }: Located): string =>
+  source.quotes.flatMap((quote) => wordsOf(quote).map(({ word }) => word)).join(' ');
+
 function sameThing(a: Located, b: Located): boolean {
-  const key = (one: Located): string =>
-    one.source.quotes.flatMap((quote) => wordsOf(quote).map((w) => w.word)).join(' ');
-  return (
-    a.source.kind === b.source.kind &&
-    (key(a) === key(b) || a.places.some((one) => b.places.some((two) => overlap(one, two))))
-  );
+  return a.source.kind === b.source.kind && quotedBy(a) === quotedBy(b);
 }
 
 /** The pairs to join, the likest first, each finding in one pair at most. */
@@ -118,13 +123,14 @@ function worst(places: readonly Quotation[]): Quotation['state'] {
 }
 
 function wordingOf(source: ScannedFinding): JoinedFinding['alsoSaid'] {
-  const { finding, limit, leadIn, quotes, steps, changedLater } = source;
+  const { finding, limit, leadIn, quotes, steps, appliesWhen, changedLater } = source;
   return {
     finding,
     limit,
     leadIn,
     quotes,
     ...(steps === undefined ? {} : { steps }),
+    ...(appliesWhen === undefined ? {} : { appliesWhen }),
     ...(changedLater === undefined ? {} : { changedLater }),
   };
 }
@@ -133,7 +139,7 @@ function report(
   main: Located,
   other: Located | undefined,
   sections: readonly SectionPlace[],
-): JoinedFinding {
+): Omit<JoinedFinding, 'overlaps'> {
   const { section, ...source } = main.source;
   const lines = linesQuoted(main.places);
   const holds = ({ ranges }: SectionPlace): boolean =>
@@ -170,17 +176,17 @@ export function joinFindings(input: {
   });
   const partner = pair(located);
   const done = new Set<Located>();
-  const joined: JoinedFinding[] = [];
+  const kept: Located[] = [];
   for (const one of located.toSorted((a, b) => fullness(b) - fullness(a))) {
     if (!done.has(one)) {
-      const other = partner.get(one);
-      joined.push(report(one, other, input.sections));
-      done.add(one);
-      if (other !== undefined) {
-        done.add(other);
-      }
+      kept.push(one);
+      done.add(partner.get(one) ?? one);
     }
   }
-  const at = (finding: JoinedFinding): number => finding.firstLine ?? Number.MAX_SAFE_INTEGER;
-  return joined.toSorted((a, b) => at(a) - at(b));
+  const at = (one: Located): number => linesQuoted(one.places)?.first ?? Number.MAX_SAFE_INTEGER;
+  const inOrder = kept.toSorted((a, b) => at(a) - at(b));
+  return inOrder.map((one) => ({
+    ...report(one, partner.get(one), input.sections),
+    overlaps: inOrder.flatMap((other, i) => (other !== one && overlapping(one, other) ? [i] : [])),
+  }));
 }

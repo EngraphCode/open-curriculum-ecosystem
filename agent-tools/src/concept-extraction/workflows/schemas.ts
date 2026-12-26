@@ -61,49 +61,40 @@ export interface ReaderResult {
   readonly same: readonly unknown[];
 }
 
+/** Ids and words from closed lists only: a program puts the texts of the findings back. */
 export const READER_SCHEMA: DerivedJsonSchema<ReaderResult> = record({
   doubts: listOf({
     ids: someTexts,
-    type: choice(
+    doubt: choice(
       'goes beyond the text',
       'wrong kind',
       'unclear by itself',
-      'two findings conflict',
+      'conflicts with another',
       'lost a condition or a limit',
-      'other',
     ),
-    why: text,
   }),
-  same: listOf({
-    ids: { ...someTexts, minItems: 2 },
-    concept: text,
-    closeness: choice('same', 'near'),
-    difference: text,
+  same: listOf({ ids: { ...someTexts, minItems: 2 }, closeness: choice('same', 'near') }),
+});
+
+/** `words` is empty but where something is joined, mended or left to a person. */
+export const JUDGE_SCHEMA: DerivedJsonSchema = record({
+  concepts: listOf({ ids: someTexts, verdict: choice('one', 'apart'), words: text }),
+  doubts: listOf({
+    ids: someTexts,
+    verdict: choice('sound', 'mend', 'drop', 'a person decides'),
+    words: text,
   }),
 });
 
-export const JUDGE_SCHEMA: DerivedJsonSchema = record({
+export const SCORE_SCHEMA: DerivedJsonSchema = record({
   scores: listOf({
     text,
     findings: count,
-    right: count,
-    wrong_kind: count,
-    distorted: count,
-    invented: count,
+    wrong_kind: texts,
+    distorted: texts,
+    invented: texts,
     missed: listOf({ what: text, quote: text, matters: { type: 'boolean' } }),
   }),
-  concepts: listOf({
-    concept: text,
-    ids: someTexts,
-    verdict: choice('one concept', 'one concept with variants', 'must stay apart'),
-    note: text,
-  }),
-  doubts: listOf({
-    ids: someTexts,
-    verdict: choice('sound as it is', 'mend', 'drop', 'a person must decide'),
-    note: text,
-  }),
-  kinds: listOf({ kind: text, verdict: text }),
   faults_that_came_back: texts,
 });
 
@@ -114,7 +105,15 @@ export interface CompareResult {
     readonly how: 'whole' | 'part';
     readonly lacks: string;
   }[];
-  readonly lacking: readonly unknown[];
+  readonly lacking: readonly Gap[];
+}
+
+/** One thing that the findings have and the list lacks. */
+export interface Gap {
+  readonly ids: readonly string[];
+  readonly what: string;
+  readonly nearest: string;
+  readonly type: string;
 }
 
 export const COMPARE_SCHEMA: DerivedJsonSchema<CompareResult> = record({
@@ -130,5 +129,21 @@ export const COMPARE_SCHEMA: DerivedJsonSchema<CompareResult> = record({
       'number or name',
       'says something else',
     ),
+  }),
+});
+
+/** A verdict on each gap, by its number. `words` is empty but where the gap is taken in. */
+export const GAP_SCHEMA: DerivedJsonSchema = record({
+  verdicts: listOf({
+    n: count,
+    verdict: choice(
+      'take it in',
+      'the list holds it',
+      'not worth having',
+      'the text does not say so',
+      'a person decides',
+    ),
+    words: text,
+    where: text,
   }),
 });

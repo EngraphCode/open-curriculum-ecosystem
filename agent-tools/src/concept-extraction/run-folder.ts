@@ -11,8 +11,10 @@ import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
 import { BRIEFS } from './briefs.js';
-import { joinFindings, type ScannedFinding } from './join-findings.js';
+import { findingsOf, judgementsIn, scansIn } from './journals.js';
+import { joinFindings, type JoinedFinding } from './join-findings.js';
 import { findingLine, findingsInPlace, intoFiles, type NamedFinding } from './reading-files.js';
+import { settle } from './settle.js';
 import { splitText, type Section } from './split-text.js';
 
 const manifestSchema = z.object({
@@ -28,26 +30,6 @@ const manifestSchema = z.object({
   ),
 });
 type Manifest = z.infer<typeof manifestSchema>;
-
-/** One line of a workflow's journal that holds the result of a scan. */
-const scanLineSchema = z.object({
-  type: z.literal('result'),
-  result: z.object({
-    section: z.string(),
-    kind: z.string(),
-    findings: z.array(
-      z.object({
-        finding: z.string(),
-        limit: z.string(),
-        lead_in: z.string(),
-        quotes: z.array(z.string()),
-        steps: z.array(z.string()).optional(),
-        changed_later: z.string().optional(),
-      }),
-    ),
-  }),
-});
-type Scan = z.infer<typeof scanLineSchema>['result'];
 
 function write(folder: string, file: string, text: string): void {
   const path = join(folder, file);
@@ -108,42 +90,23 @@ export function writeSplit(input: {
   return ok(manifest);
 }
 
-/** The scans in some journals; where a pair was scanned twice, the last one counts. */
-function scansIn(journals: readonly string[]): readonly Scan[] {
-  const scans = new Map<string, Scan>();
-  for (const line of journals.flatMap((path) => readFileSync(path, 'utf8').split('\n'))) {
-    const parsed = line === '' ? null : scanLineSchema.safeParse(JSON.parse(line));
-    if (parsed?.success === true) {
-      const { result } = parsed.data;
-      scans.set(`${result.section} ${result.kind}`, result);
-    }
-  }
-  return [...scans.values()];
-}
-
-function findingsOf(scans: readonly Scan[], sections: ReadonlySet<string>): ScannedFinding[] {
-  return scans
-    .filter(({ section }) => sections.has(section))
-    .flatMap(({ section, kind, findings }) =>
-      findings.map(({ lead_in: leadIn, changed_later: changedLater, steps, ...rest }) => ({
-        section,
-        kind,
-        leadIn,
-        ...rest,
-        ...(steps === undefined ? {} : { steps }),
-        ...(changedLater === undefined ? {} : { changedLater }),
-      })),
-    );
-}
-
-/** Give each finding its id: the letter of its kind and a number. */
-function nameFindings(joined: readonly Omit<NamedFinding, 'id'>[]): readonly NamedFinding[] {
+/** Give each finding of the run its id: the letter of its kind and a number. */
+function nameFindings(
+  joined: readonly { readonly name: string; readonly findings: readonly JoinedFinding[] }[],
+): readonly NamedFinding[] {
   const counts = new Map<string, number>();
-  return joined.map((one) => {
-    const count = (counts.get(one.kind) ?? 0) + 1;
-    counts.set(one.kind, count);
-    const letter = BRIEFS.find(({ kind }) => kind === one.kind)?.letter ?? '?';
-    return { ...one, id: `${letter}${number(count, 4)}` };
+  return joined.flatMap(({ name, findings }) => {
+    const ids = findings.map(({ kind }) => {
+      const count = (counts.get(kind) ?? 0) + 1;
+      counts.set(kind, count);
+      return `${BRIEFS.find((brief) => brief.kind === kind)?.letter ?? '?'}${number(count, 4)}`;
+    });
+    return findings.map(({ overlaps, ...one }, i) => ({
+      ...one,
+      id: ids[i] ?? '',
+      text: name,
+      mayMatch: overlaps.map((at) => ids[at] ?? ''),
+    }));
   });
 }
 
@@ -155,8 +118,8 @@ export interface JoinTotals {
   readonly seenByTwo: number;
   readonly altered: number;
   readonly missing: number;
-  readonly place: number;
-  readonly kind: number;
+  /** How many files the findings were shared out over for the readers. */
+  readonly files: number;
 }
 
 /** Write the findings out: by text, in files for the readers, and all in one. */
@@ -165,7 +128,7 @@ function writeReading(
   texts: readonly { readonly name: string; readonly text: string }[],
   named: readonly NamedFinding[],
   readSize: number,
-): Pick<JoinTotals, 'place' | 'kind'> {
+): number {
   const places = texts.map(({ name, text }) =>
     findingsInPlace(
       name,
@@ -181,13 +144,11 @@ function writeReading(
   );
   write(folder, 'findings.txt', `${lines.join('\n')}\n`);
   write(folder, 'findings.json', `${JSON.stringify(named, null, 1)}\n`);
-  const files = { place: intoFiles(places.flat(), readSize), kind: intoFiles(lines, readSize) };
-  for (const sort of ['place', 'kind'] as const) {
-    for (const [i, text] of files[sort].entries()) {
-      write(folder, `read/${sort}-${number(i + 1, 3)}.md`, text);
-    }
+  const files = intoFiles(places.flat(), readSize);
+  for (const [i, text] of files.entries()) {
+    write(folder, `read/r${number(i + 1, 3)}.md`, text);
   }
-  return { place: files.place.length, kind: files.kind.length };
+  return files.length;
 }
 
 /** Join the scans in some journals, and write the findings out for the agents that read them. */
@@ -201,10 +162,11 @@ export function writeJoin(input: {
   const scans = scansIn(input.journals);
   const texts = manifest.texts.map((name) => ({ name, text: read(`texts/${name}.md`) }));
   const named = nameFindings(
-    texts.flatMap(({ name, text }) => {
+    texts.map(({ name, text }) => {
       const sections = manifest.sections.filter((section) => section.text === name);
-      const findings = findingsOf(scans, new Set(sections.map(({ id }) => id)));
-      return joinFindings({ text, sections, findings }).map((one) => ({ ...one, text: name }));
+      const own = new Set(sections.map(({ id }) => id));
+      const findings = scans.filter(({ section }) => own.has(section)).flatMap(findingsOf);
+      return { name, findings: joinFindings({ text, sections, findings }) };
     }),
   );
   const files = writeReading(input.folder, texts, named, input.readSize);
@@ -218,6 +180,19 @@ export function writeJoin(input: {
     seenByTwo: named.filter((one) => one.seenBy.length === 2).length,
     altered: tally('altered'),
     missing: tally('missing'),
-    ...files,
+    files,
   };
+}
+
+const namedSchema = z.custom<readonly NamedFinding[]>(Array.isArray);
+
+/** Put the findings back into the judges' verdicts in some journals, as one page to read. */
+export function writeSettled(input: {
+  readonly folder: string;
+  readonly journals: readonly string[];
+}): { readonly judges: number; readonly page: string } {
+  const stored = readFileSync(join(input.folder, 'findings.json'), 'utf8');
+  const judged = judgementsIn(input.journals);
+  write(input.folder, 'settled.md', settle(namedSchema.parse(JSON.parse(stored)), judged));
+  return { judges: judged.length, page: join(input.folder, 'settled.md') };
 }

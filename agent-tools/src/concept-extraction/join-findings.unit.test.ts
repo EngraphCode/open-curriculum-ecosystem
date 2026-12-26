@@ -43,14 +43,22 @@ describe('joinFindings', () => {
     expect(joined[0]).toMatchObject({ seenBy: ['s2', 's3'], couldSee: 2, firstLine: 4 });
   });
 
-  it('makes one finding of quotations that overlap, and keeps the limit that only one states', () => {
+  it('keeps both wordings, the one that states a limit first', () => {
     const joined = join(
-      finding('s1', 'Sweep the floor each night'),
-      finding('s4', 'Sweep the floor each night, unless it is wet.', { limit: 'unless it is wet' }),
+      finding('s1', 'Sweep the floor each night', { finding: 'Sweep nightly.' }),
+      finding('s4', 'sweep the floor each night.', { limit: 'unless it is wet' }),
     );
     expect(joined).toHaveLength(1);
     expect(joined[0]).toMatchObject({ limit: 'unless it is wet', seenBy: ['s1', 's4'] });
-    expect(joined[0]?.alsoSaid?.finding).toBe('Sweep the floor each night');
+    expect(joined[0]?.alsoSaid?.finding).toBe('Sweep nightly.');
+  });
+
+  it('leaves quotations that only overlap as two, each a possible match of the other', () => {
+    const joined = join(
+      finding('s1', 'Sweep the floor each night'),
+      finding('s4', 'Sweep the floor each night, unless it is wet.', { kind: 'exclusion' }),
+    );
+    expect(joined.map((each) => each.overlaps)).toStrictEqual([[1], [0]]);
   });
 
   it('keeps two sentences apart that only share a line', () => {
