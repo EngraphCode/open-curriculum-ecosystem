@@ -14,5 +14,5 @@ WHERE {
   }
   FILTER(?visions != 1)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("The repository `", ?repository, "` has ", STR(?visions), " visions, and a repository has exactly one, in `vision.md`.") AS ?message)
+  BIND(CONCAT("The repository `", ?repository, "` has ", STR(?visions), " visions, and a repository has exactly one, in `planning-vision.md`.") AS ?message)
 }

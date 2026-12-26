@@ -36,7 +36,7 @@ plan:Vision a owl:Class ;
   rdfs:label "Vision"@en ;
   skos:definition "What a repository is for: standing inspiration and guidance, simple and bold. It holds no bets. It is clear and understandable, and it communicates well with the right audience in the right way."@en ;
   rdfs:subClassOf plan:Plan ;
-  plan:filePattern "^vision[.]md$" ;
+  plan:filePattern "^planning-vision[.]md$" ;
   plan:maxLines 30 ;
   plan:maxCharacters 1500 ;
   plan:maxFrontMatter 1000 .

@@ -83,11 +83,11 @@
       "refused": [
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
+              "in": "example/planning-vision.md",
               "from": "  id: {repo}\n",
               "to": "  id: {repo}\n  title: The street\n"
             }
@@ -97,7 +97,7 @@
       "twins": [
         [
           {
-            "in": "example/vision.md",
+            "in": "example/planning-vision.md",
             "from": "  id: {repo}\n",
             "to": "  id: {new1}\n"
           }

@@ -1045,33 +1045,33 @@
         },
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
+              "in": "example/planning-vision.md",
               "from": "7349-8753-641b72cad47b",
               "to": "723b-8e8a-a07c9d880e34"
             },
             {
               "keep": "agreement",
-              "of": "example/vision.md"
+              "of": "example/planning-vision.md"
             }
           ]
         },
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
+              "in": "example/planning-vision.md",
               "from": "7349-8753-641b72cad47b",
               "to": "723b-8e8a-a07c9d880e34"
             },
             {
               "keep": "agreement",
-              "of": "example/vision.md"
+              "of": "example/planning-vision.md"
             },
             {
               "mainHeldThis": true
@@ -1940,16 +1940,16 @@
               "mainHeldThis": true
             },
             {
-              "copy": "example/vision.md",
+              "copy": "example/planning-vision.md",
               "to": "example/anew.md",
               "title": "Another vision of the library"
             },
             {
-              "remove": "example/vision.md"
+              "remove": "example/planning-vision.md"
             },
             {
               "move": "example/anew.md",
-              "to": "example/vision.md"
+              "to": "example/planning-vision.md"
             },
             {
               "in": "example/initiatives/borrowing.md",

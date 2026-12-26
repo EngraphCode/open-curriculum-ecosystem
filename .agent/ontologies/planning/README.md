@@ -3,7 +3,7 @@
 ## Writing a plan
 
 **First, look for a vision.** Every plan leads up to the vision of its repository, so as long as there is no
-`.agent/plans/tiers/vision.md` in it, no other plan passes the check. Until the owner asks for a vision, write
+`.agent/plans/tiers/planning-vision.md` in it, no other plan passes the check. Until the owner asks for a vision, write
 [an older node](../../skills/planning/plan/references/older-plans.md), and leave this page.
 
 You need nothing else on this page to write a plan. A plan is a Markdown file, and a program checks it.
@@ -13,7 +13,7 @@ You need nothing else on this page to write a plan. A plan is a Markdown file, a
 
    | Level          | What it is                                    | Template                                                                   | Where the plan goes         |
    | -------------- | --------------------------------------------- | -------------------------------------------------------------------------- | --------------------------- |
-   | Vision         | What the repository is for                    | [`vision.md`](../../skills/planning/plan/assets/vision.md)                 | `vision.md`                 |
+   | Vision         | What the repository is for                    | [`vision.md`](../../skills/planning/plan/assets/vision.md)                 | `planning-vision.md`        |
    | Initiative     | A change that is wanted, and for whom         | [`initiative.md`](../../skills/planning/plan/assets/initiative.md)         | `initiatives/<name>.md`     |
    | Strategic plan | One bet on how to bring that change about     | [`strategic-plan.md`](../../skills/planning/plan/assets/strategic-plan.md) | `strategic-plans/<name>.md` |
    | Delivery plan  | One result that people can use, and its jobs  | [`delivery-plan.md`](../../skills/planning/plan/assets/delivery-plan.md)   | `delivery-plans/<name>.md`  |
