@@ -1,4 +1,41 @@
 {
+  "steps": {
+    "main has a second strategic plan, a sketch": [
+      {
+        "copy": "example/strategic-plans/first-loans.md",
+        "to": "example/strategic-plans/more.md",
+        "title": "More loans"
+      },
+      {
+        "in": "example/strategic-plans/more.md",
+        "from": "state: active\nplace: 1",
+        "to": "state: sketch\nplace: 2"
+      },
+      {
+        "in": "example/strategic-plans/more.md",
+        "from": "    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n",
+        "to": ""
+      },
+      {
+        "mainHeldThis": true
+      }
+    ],
+    "its id is another": [
+      {
+        "in": "example/strategic-plans/more.md",
+        "from": "id: b0000009-0000-7000-8000-000000000009\nversion",
+        "to": "id: {new1}\nversion"
+      },
+      {
+        "in": "example/strategic-plans/more.md",
+        "from": "  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
+        "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+      }
+    ]
+  },
+  "texts": {
+    "a work plan with the id of the list": "---\nid: {list}\nversion: new\ntype: WorkPlan\ntitle: Name the tools\nstate: open\nkind: new work\nserves:\n  - id: {list-serves}\n    plan: {shelf}\nestimate_minutes: 5\nwrites:\n  - example/shelf/names.md\ndecisions:\n  - id: {new1}\n    question: Who gives a tool its name?\n    answer: Its owner.\nfind_first:\n  - id: {new2}\n    path: example/docs/\nproof_first:\n  - id: {new3}\n    proof: {new4}\nupdate_after:\n  - id: {new5}\n    path: example/shelf/names.md\ncriteria:\n  - id: {new6}\n    text: Each tool has one name.\n    proofs:\n      - id: {new4}\n        kind: tool\n        shows: No two names are of one tool.\n        runs: example/scripts/pairs.ts\n---\n\n# Name the tools\n\nA tool with two names is lent twice. One name each is enough.\n\n## Job\n\nWrite the names, one for each tool.\n\n## Who gains\n\n- A household asks for a tool by one name.\n"
+  },
   "cases": [
     {
       "rule": "uuid-form",
@@ -151,32 +188,20 @@
           ],
           "changes": [
             {
-              "copy": "example/strategic-plans/first-loans.md",
-              "to": "example/strategic-plans/more.md",
-              "title": "More loans"
+              "do": "main has a second strategic plan, a sketch"
+            },
+            {
+              "do": "its id is another"
             },
             {
               "in": "example/strategic-plans/more.md",
-              "from": "state: active\nplace: 1",
-              "to": "state: sketch\nplace: 2"
+              "from": "title: More loans\n",
+              "to": "title: Other loans\n"
             },
             {
               "in": "example/strategic-plans/more.md",
-              "from": "    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n",
-              "to": ""
-            },
-            {
-              "mainHeldThis": true
-            },
-            {
-              "in": "example/strategic-plans/more.md",
-              "from": "id: b0000009-0000-7000-8000-000000000009\nversion",
-              "to": "id: {new1}\nversion"
-            },
-            {
-              "in": "example/strategic-plans/more.md",
-              "from": "  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
-              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+              "from": "\n# More loans\n",
+              "to": "\n# Other loans\n"
             },
             {
               "before": "example/strategic-plans/more.md",
@@ -190,40 +215,31 @@
           ],
           "changes": [
             {
-              "copy": "example/strategic-plans/first-loans.md",
-              "to": "example/strategic-plans/more.md",
-              "title": "More loans"
+              "do": "main has a second strategic plan, a sketch"
             },
             {
-              "in": "example/strategic-plans/more.md",
-              "from": "state: active\nplace: 1",
-              "to": "state: sketch\nplace: 2"
-            },
-            {
-              "in": "example/strategic-plans/more.md",
-              "from": "    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n",
-              "to": ""
-            },
-            {
-              "mainHeldThis": true
+              "do": "its id is another"
             },
             {
               "move": "example/strategic-plans/more.md",
               "to": "example/strategic-plans/anew.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "other/strategic-plans/anew.md"
+          ],
+          "changes": [
+            {
+              "do": "main has a second strategic plan, a sketch"
             },
             {
-              "in": "example/strategic-plans/anew.md",
-              "from": "id: b0000009-0000-7000-8000-000000000009\nversion",
-              "to": "id: {new1}\nversion"
+              "do": "its id is another"
             },
             {
-              "in": "example/strategic-plans/anew.md",
-              "from": "  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
-              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
-            },
-            {
-              "before": "example/strategic-plans/anew.md",
-              "id": "b0000009-0000-7000-8000-000000000009"
+              "move": "example/strategic-plans/more.md",
+              "to": "other/strategic-plans/anew.md"
             }
           ]
         }
@@ -249,36 +265,67 @@
         ],
         [
           {
-            "copy": "example/strategic-plans/first-loans.md",
-            "to": "example/strategic-plans/more.md",
-            "title": "More loans"
+            "do": "main has a second strategic plan, a sketch"
+          },
+          {
+            "do": "its id is another"
           },
           {
             "in": "example/strategic-plans/more.md",
-            "from": "state: active\nplace: 1",
-            "to": "state: sketch\nplace: 2"
+            "from": "title: More loans\n",
+            "to": "title: Other loans\n"
           },
           {
             "in": "example/strategic-plans/more.md",
-            "from": "    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n",
-            "to": ""
-          },
-          {
-            "mainHeldThis": true
+            "from": "\n# More loans\n",
+            "to": "\n# Other loans\n"
           },
           {
             "move": "example/strategic-plans/more.md",
             "to": "example/strategic-plans/anew.md"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "copy": "example/delivery-plans/book.md",
+            "to": "example/delivery-plans/more.md",
+            "title": "The loans book"
+          },
+          {
+            "in": "example/delivery-plans/more.md",
+            "from": "place: 2",
+            "to": "place: 3"
+          }
+        ],
+        [
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/anew.md",
+            "title": "More loans"
           },
           {
             "in": "example/strategic-plans/anew.md",
-            "from": "id: b0000009-0000-7000-8000-000000000009\nversion",
-            "to": "id: {new1}\nversion"
+            "from": "state: active\nplace: 1",
+            "to": "state: sketch\nplace: 3"
           },
           {
-            "in": "example/strategic-plans/anew.md",
-            "from": "  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
-            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+            "do": "main has a second strategic plan, a sketch"
+          },
+          {
+            "remove": "example/strategic-plans/more.md"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "Somebody has to look at each pair.",
+            "to": "Somebody looks at each pair."
           }
         ]
       ]
@@ -379,6 +426,109 @@
           },
           {
             "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "id-reused",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/names.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/work-plans/list.md"
+            },
+            {
+              "write": "example/work-plans/names.md",
+              "text": "{{a work plan with the id of the list}}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/book.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/delivery-plans/book.md"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/book.md",
+              "title": "The loans book"
+            },
+            {
+              "in": "example/strategic-plans/book.md",
+              "from": "id: b0000008-0000-7000-8000-000000000009\nversion",
+              "to": "id: {book}\nversion"
+            },
+            {
+              "in": "example/strategic-plans/book.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: sketch\nplace: 2"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/work-plans/list.md"
+          },
+          {
+            "write": "example/work-plans/names.md",
+            "text": "{{a work plan with the id of the list}}"
+          },
+          {
+            "in": "example/work-plans/names.md",
+            "from": "title: Name the tools\n",
+            "to": "title: List the tools\n"
+          },
+          {
+            "in": "example/work-plans/names.md",
+            "from": "\n# Name the tools\n",
+            "to": "\n# List the tools\n"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/work-plans/list.md"
+          },
+          {
+            "write": "example/work-plans/list.md",
+            "text": "{{a work plan with the id of the list}}"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/work-plans/list.md"
+          },
+          {
+            "write": "example/work-plans/names.md",
+            "text": "{{a work plan with the id of the list}}"
+          },
+          {
+            "in": "example/work-plans/names.md",
+            "from": "{new1}",
+            "to": "{list-d}"
           }
         ]
       ]

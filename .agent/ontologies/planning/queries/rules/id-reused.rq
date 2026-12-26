@@ -1,0 +1,24 @@
+# Compares each plan with the one that has its id on the main branch: they are two plans where the levels differ, or where the title, the file and every part but the link to the parent do.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  GRAPH plan:onMain { ?subject a ?then ; plan:title ?was ; plan:filePath ?file }
+  ?subject a ?now ; plan:title ?title ; plan:filePath ?path .
+  FILTER(
+    ?then != ?now
+    || (
+      ?title != ?was
+      && ?path != ?file
+      && NOT EXISTS {
+        ?subject ?held ?part .
+        FILTER(?held != plan:serves)
+        ?mark plan:markOf ?part .
+        GRAPH plan:onMain { ?subject ?holds ?part }
+      }
+    )
+  )
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("On the main branch this `id` is that of another plan, \"", ?was, "\" in ", ?file, ". An `id` stays with one plan, or all that names the old plan would mean this one. If this is a new plan, write `id: new` for it and for each of its parts, and run `pnpm agent-tools:plans --stamp` with the same roots. If it is the old plan under another title and in another file, put back the `id` of each part that it still has.") AS ?message)
+}

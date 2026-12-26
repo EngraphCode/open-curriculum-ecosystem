@@ -13,7 +13,12 @@ rule:card-never-changed a plan:Rule ;
 
 rule:id-changed a plan:Rule ;
   dcterms:identifier "01a2aea3-130b-7c26-87e0-74608f70949f" ;
-  rdfs:comment "Compares the id of each file with the id that the same file, or the one that it was moved from, had on the main branch." ;
+  rdfs:comment "Compares the id of each plan with the id that the same file, or the one that it was moved from, had on the main branch, and with the id of each plan of the same level and title that main has and that is gone." ;
+  sh:severity sh:Violation .
+
+rule:id-reused a plan:Rule ;
+  dcterms:identifier "01a2b07e-257d-755a-8831-7eedf4501ead" ;
+  rdfs:comment "Compares each plan with the one that has its id on the main branch: they are two plans where the levels differ, or where the title, the file and every part but the link to the parent do." ;
   sh:severity sh:Violation .
 
 rule:id-time a plan:Rule ;

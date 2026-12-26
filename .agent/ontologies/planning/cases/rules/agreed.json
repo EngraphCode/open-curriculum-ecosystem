@@ -581,7 +581,7 @@
           { "do": "a second strategic plan, a sketch" },
           { "in": "example/strategic-plans/more.md", "from": "    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n", "to": "" },
           { "mainHeldThis": true },
-          { "copy": "example/strategic-plans/more.md", "to": "example/strategic-plans/anew.md", "title": "More loans" },
+          { "copy": "example/strategic-plans/more.md", "to": "example/strategic-plans/anew.md", "title": "Loans, begun again" },
           { "remove": "example/strategic-plans/more.md" },
           { "in": "example/strategic-plans/anew.md", "from": "    at: 2026-01-06T09:00:00Z\n", "to": "    at: 2026-01-09T09:00:00Z\n    version: new\n" }
         ]
