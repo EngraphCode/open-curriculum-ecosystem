@@ -35,7 +35,7 @@ import { inOrder } from './in-order.js';
 import { planWordsOf } from './plan-words.js';
 import { printAnswers } from './print-answers.js';
 import { printLists } from './print-lists.js';
-import { printMain, printWithoutTerm } from './print-main.js';
+import { printMain } from './print-main.js';
 import { onOneLine, printCheck, printDerived } from './print.js';
 import { OWN_ROOT, readFlags, USAGE, type Asked, type AskedRoot } from './read-flags.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
@@ -73,12 +73,6 @@ async function answerLines(
   return ok(sections.flatMap((lines) => ['', ...lines]));
 }
 
-/** What the program found out that no rule can ask for, and what the relations made. */
-const foundLines = ({ withoutTerm, derived }: PlanningGraph): readonly string[] => [
-  ...printWithoutTerm(withoutTerm),
-  ...printDerived(derived),
-];
-
 /** What a check of plans leaves behind: the roots, what is wrong, and the answers where nothing is. */
 async function report(
   checked: PlanCheck,
@@ -97,7 +91,7 @@ async function report(
     ...rootLines(roots),
     ...printLists(lists),
     ...printMain(main),
-    ...(graph === undefined ? [] : foundLines(graph)),
+    ...(graph === undefined ? [] : printDerived(graph.derived)),
     '',
     ...printCheck(checked),
     ...answers.value,

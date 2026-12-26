@@ -14,7 +14,6 @@ import { PLAN, PLAN_BASE } from './vocabulary.js';
 const PLACE_FIELDS = JSON.stringify(
   Object.fromEntries(['path', 'runs', 'script', 'writes'].map((name) => [name, PLAN + name])),
 ).slice(1, -1);
-const PLACE_TERMS = ['placeName', 'placeKey', 'placeFault', 'faultOf', 'foundAs'];
 
 const ontology = unwrap(
   readOntology({
@@ -23,15 +22,6 @@ const ontology = unwrap(
       path: 'context.jsonld',
       text: ontologyFiles.context.text.replace('"@context":{', `"@context":{${PLACE_FIELDS},`),
     },
-    terms: [
-      ...ontologyFiles.terms,
-      {
-        path: 'places.ttl',
-        text: [...PLACE_TERMS, 'Place', 'PlaceFault']
-          .map((name) => `<${PLAN}${name}> a <http://www.w3.org/2002/07/owl#Thing> .`)
-          .join('\n'),
-      },
-    ],
   }),
 );
 

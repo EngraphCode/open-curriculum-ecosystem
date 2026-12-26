@@ -10,18 +10,13 @@ import type { FrontMatterError } from '@oaknational/graph-ingest/front-matter';
 import { check, type Finding, type GraphError } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
-import {
-  buildGraph,
-  ruleName,
-  type PlanningGraph,
-  type PlanningOntology,
-  type RelationError,
-} from './build-graph.js';
-import { dataOf } from './main-facts.js';
+import { buildGraph, ruleName, type PlanningGraph, type PlanningOntology } from './build-graph.js';
+import { dataOf, type RelationError } from './main-facts.js';
 import type { PlaceFinder } from './find-places.js';
 import { inWords } from './in-words.js';
 import { fileOf, placesOf, type Place } from './places.js';
 import type { PlanSet } from './read-roots.js';
+import type { NoTermError } from './run-facts.js';
 import { XSD_DATE_TIME } from './vocabulary.js';
 
 /** One place where a plan breaks a rule, or cannot be read. */
@@ -46,21 +41,23 @@ export interface PlanCheck {
 
 /** The rules, the context or a repository's name cannot be used, which is no fault of a plan. */
 export interface RulesError {
-  readonly name: GraphError['name'] | 'bad-context' | 'bad-repository' | 'bad-relation';
+  readonly name:
+    GraphError['name'] | 'bad-context' | 'bad-repository' | 'bad-relation' | NoTermError['name'];
   readonly message: string;
   readonly cause?: Error;
 }
 
 /** The faults of files that could not be read, or the one that belongs to no file. */
 function toLoaderFaults(
-  errors: readonly (FrontMatterError | RelationError)[],
+  errors: readonly (FrontMatterError | RelationError | NoTermError)[],
 ): Result<readonly PlanFault[], RulesError> {
   const faults: PlanFault[] = [];
   for (const error of errors) {
     if (
       error.name === 'bad-context' ||
       error.name === 'bad-repository' ||
-      error.name === 'bad-relation'
+      error.name === 'bad-relation' ||
+      error.name === 'no-term'
     ) {
       return err(error);
     }

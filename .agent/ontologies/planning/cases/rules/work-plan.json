@@ -598,54 +598,6 @@
           "also": [
             "update-after-within at example/work-plans/list.md"
           ]
-        },
-        {
-          "at": [
-            "example/work-plans/list.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "  - example/shelf/list.md\n",
-              "to": "  - \"example/shelf/*.md\"\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/work-plans/list.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "  - example/shelf/list.md\n",
-              "to": "  - example/../another/x.md\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/work-plans/list.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "  - example/shelf/list.md\n",
-              "to": "  - example//shelf/\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/work-plans/list.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "  - example/shelf/list.md\n",
-              "to": "  - example/shelf/a list.md\n"
-            }
-          ]
         }
       ],
       "twins": [
@@ -660,7 +612,7 @@
           {
             "in": "example/work-plans/list.md",
             "from": "  - example/shelf/list.md\n",
-            "to": "  - example/.github/list.md\n"
+            "to": ""
           }
         ]
       ]

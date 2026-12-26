@@ -91,6 +91,17 @@ So is a set that breaks a rule.
 `pnpm agent-tools:plans:parts --relation <name>` names each part of it that no set misses. The `plans` command prints how
 many facts each relation made.
 
+## Comparing two places
+
+Each path that a plan names is a `plan:Place`, with its `plan:placeName` as it is typed. To ask whether two paths lead to
+one place, or one into the other, compare their `plan:placeKey`: a folder has the same key with its slash and without it,
+and so has a path in another letter case. The key of what lies in a folder starts with the key of the folder.
+`plan:foundAs` says that the place is there, in the letter case that it is typed in. What is wrong with a path is said by
+the program, as a `plan:PlaceFault`, and refused by the one rule `path-form`, so no shape has a pattern for a path. A rule
+that looks for the place passes over a path that is wrong, so that a person is told the cause alone.
+
+A fact of the program for which `planning.ttl` has no term stops the run, since no rule could ask for it.
+
 ## What main held
 
 The plans of the main branch stand in a graph of their own, `plan:onMain`, and nowhere else. A plan has the same address

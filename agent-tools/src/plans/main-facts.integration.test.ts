@@ -14,14 +14,7 @@ import {
 } from './build-graph.js';
 import { findFaults } from './check-plans.js';
 import type { OntologyFiles } from './read-ontology.js';
-import {
-  CRITERION,
-  NO_PLACES,
-  NOW,
-  ontologyFiles,
-  plansOf,
-  WORK_PLAN,
-} from './test-helpers/samples.js';
+import { CRITERION, NO_PLACES, NOW, ontologyFiles, plansOf } from './test-helpers/samples.js';
 import { ON_MAIN, PLAN, PLAN_BASE, PLANNING } from './vocabulary.js';
 
 const PREFIXES = `PREFIX plan: <${PLAN}>\n`;
@@ -30,11 +23,6 @@ const MORE_TERMS = `
 @prefix plan: <${PLAN}> .
 plan:serves a owl:ObjectProperty .
 plan:carries a owl:ObjectProperty .
-plan:MarkOfPart a owl:Class .
-plan:markOf a owl:ObjectProperty .
-plan:textMark a owl:DatatypeProperty .
-plan:agreementMark a owl:DatatypeProperty .
-plan:outlineMark a owl:DatatypeProperty .
 `;
 const relation = {
   path: 'queries/relations/carries.rq',
@@ -210,25 +198,22 @@ describe('what main held', () => {
     );
   });
 
-  it('is named among what waits for a term, where the ontology has none for it', async () => {
-    const terms = ontologyFiles.terms.map(({ path, text }) => ({
-      path,
-      text: text.replace(/^plan:onMain .*$/mu, ''),
-    }));
-    const versioned = ontologyFiles.versioned;
-    const without = await graphOf(plansOf(), plansOf(), ontologyWith({ terms, versioned }));
+  it.each(['onMain', 'textMark'])(
+    'is refused where the ontology has no term for it: %s',
+    async (term) => {
+      const terms = ontologyFiles.terms.map(({ path, text }) => ({
+        path,
+        text: text.replace(new RegExp(`^plan:${term} .*$`, 'mu'), ''),
+      }));
+      const ontology = ontologyWith({ terms, versioned: ontologyFiles.versioned });
+      const main = unwrap(await loadFrontMatter(plansOf(), formsOf(ontology)));
+      const plans = { repositories: ['alpha'], plans: [], records: [], main: [main] };
 
-    expect(without.onMain).toStrictEqual([]);
-    expect(without.withoutTerm).toEqual(
-      expect.arrayContaining(['onMain', 'MarkOfPart', 'textMark']),
-    );
-  });
+      const built = await buildGraph(plans, ontology, NO_PLACES);
+      const errors = built.ok ? [] : built.error.map(({ name, message }) => `${name}: ${message}`);
 
-  it('names the terms that its marks wait for', async () => {
-    const { terms, versioned } = ontologyFiles;
-    const graph = await graphOf([], plansOf(), ontologyWith({ terms, versioned }));
-
-    expect(graph.withoutTerm).toEqual(expect.arrayContaining(['MarkOfPart', 'markOf', 'textMark']));
-    expect(graph.onMain.some(({ subject }) => subject.value === PLAN_BASE + WORK_PLAN)).toBe(true);
-  });
+      expect(errors).toStrictEqual([expect.stringMatching(/^no-term: /u)]);
+      expect(errors[0]).toContain(`\`${term}\``);
+    },
+  );
 });

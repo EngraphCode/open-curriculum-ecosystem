@@ -175,7 +175,6 @@ export async function placeFacts(
       factOf(place, 'placeName', text),
       factOf(place, 'placeKey', keyOf(text)),
       ...(named.found === undefined ? [] : [factOf(place, 'foundAs', named.found)]),
-      ...(named.found === text ? [factOf(PLANNING, 'findsPlace', text)] : []),
     );
     for (const [turn, statement] of statements.entries()) {
       const fault = faultIn(statement.predicate.value, named);
@@ -184,6 +183,7 @@ export async function placeFacts(
         facts.push(
           typeOf(node, 'PlaceFault'),
           quad(namedNode(node), namedNode(`${PLAN}faultOf`), statement.subject),
+          quad(namedNode(node), namedNode(`${PLAN}faultIn`), namedNode(place)),
           factOf(node, 'placeFault', `${whereIn(statement, reading)}\`${text}\` ${fault}.`),
         );
       }

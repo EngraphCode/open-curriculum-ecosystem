@@ -1,4 +1,10 @@
 {
+  "texts": {
+    "the page that the list writes": "  - example/shelf/list.md\n",
+    "what the proof runs": "        runs: example/tests/page.test.ts\n",
+    "the title of the list": "title: List the tools\n",
+    "the script of the step": "    script: example/scripts/pairs.ts\n"
+  },
   "cases": [
     {
       "rule": "wrong-place",
@@ -61,6 +67,26 @@
               "from": "  - example/shelf/list.md\n",
               "to": "  - another/shelf/list.md\n"
             }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - another/shelf/list.md\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "title: Put up the sign\n",
+              "to": "title: Put up the sign\ndocuments:\n  - id: {new2}\n    path: guide.md\n"
+            }
+          ],
+          "also": [
+            "path-form at example/work-plans/sign.md"
           ]
         }
       ],
@@ -142,18 +168,6 @@
         },
         {
           "at": [
-            "example/work-plans/list.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "title: List the tools\n",
-              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs\n"
-            }
-          ]
-        },
-        {
-          "at": [
             "example/opening-hours.md"
           ],
           "changes": [
@@ -162,6 +176,55 @@
               "from": "path: example/docs/guide.md",
               "to": "path: example/docs/gone.md"
             }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the title of the list}}",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/Guide.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "  - example/shelf/labels.md\n",
+              "to": "  - example/new/\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the title of the list}}",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/newer/page.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the title of the list}}",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/gone.md\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "title: Put up the sign\n",
+              "to": "title: Put up the sign\ndocuments:\n  - id: {new2}\n    path: example/docs/*\n"
+            }
+          ],
+          "also": [
+            "path-form at example/work-plans/sign.md"
           ]
         }
       ],
@@ -185,6 +248,249 @@
             "in": "example/work-plans/list.md",
             "from": "{list-f}\n    path: example/docs/guide.md",
             "to": "{list-f}\n    path: example/shelf/list.md"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{the title of the list}}",
+            "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/label.md",
+            "from": "  - example/shelf/labels.md\n",
+            "to": "  - example/new\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{the title of the list}}",
+            "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/new/page.md\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "path-form",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - \"example/\"\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - \"example/shelf/*.md\"\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - \"example/../another/x.md\"\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - \"example//shelf/\"\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - \"example/shelf/li\\u200bst.md\"\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - \"example/shelf/li%73t.md\"\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - \"example\\\\shelf\\\\list.md\"\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - \"example/shelf/{list,sign}.md\"\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{what the proof runs}}",
+              "to": "        runs: page.test.ts\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{what the proof runs}}",
+              "to": "        runs: example/tests/\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "place": "example/tests/"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{what the proof runs}}",
+              "to": "        runs: example/tests\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "{{the script of the step}}",
+              "to": "    script: example/scripts/\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the title of the list}}",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/*\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/opening-hours.md"
+          ],
+          "changes": [
+            {
+              "in": "example/opening-hours.md",
+              "from": "path: example/docs/guide.md",
+              "to": "path: example/docs/*.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/\n"
+            }
+          ],
+          "also": [
+            "card-writes-within at example/job-cards/which-names.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - \"example/shelf/a list.md\"\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - \"example/.github/list.md\"\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - \"example/shelf/lists\"\n"
+          }
+        ],
+        [
+          {
+            "place": "example/shelf/[name].md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - \"example/shelf/[name].md\"\n"
           }
         ]
       ]

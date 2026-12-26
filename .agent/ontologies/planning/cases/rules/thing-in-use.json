@@ -54,11 +54,8 @@
             {
               "in": "example/opening-hours.md",
               "from": "path: example/docs/guide.md",
-              "to": "path: example/docs/*.md"
+              "to": "path: [example/docs/guide.md, example/docs/]"
             }
-          ],
-          "also": [
-            "place-not-found at example/opening-hours.md"
           ]
         }
       ],

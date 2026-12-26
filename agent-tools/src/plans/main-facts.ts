@@ -9,12 +9,17 @@ import { blankNode, namedNode, quad } from '@oaknational/graph-core/data-factory
 import type { Quad } from '@oaknational/graph-core/term';
 import type { FrontMatterGraph } from '@oaknational/graph-ingest/front-matter';
 import { derive, type GraphError, type ReadyRelation } from '@oaknational/graph-validate';
-import { ok, type Result } from '@oaknational/result';
+import { err, ok, type Result } from '@oaknational/result';
 
 import { leftOutFacts } from './left-out.js';
 import { markFacts, marksOf, type MarkTerms } from './marks.js';
-import { heldFacts, partFacts, type HeldFacts } from './run-facts.js';
-import { ON_MAIN, PLAN } from './vocabulary.js';
+import { noTerm, partFacts, withTerms, type NoTermError } from './run-facts.js';
+import { ON_MAIN } from './vocabulary.js';
+
+/** A relation that could not be derived. The fault is in the ontology, or in the engine, and in no plan. */
+export interface RelationError extends Omit<GraphError, 'name'> {
+  readonly name: 'bad-relation';
+}
 
 /** What of the ontology says how the facts of a plan are made. */
 interface FactTerms {
@@ -37,38 +42,41 @@ const onMain = ({ subject, predicate, object }: Quad): Quad =>
  * What is said of the plans of one repository, as it is said of today's, but for what lies in their
  * places; and what was left out of each, which is nothing in a plan of today.
  */
-function saidOf(graph: FrontMatterGraph, { classes, markTerms, terms }: FactTerms): HeldFacts {
-  const { facts, withoutTerm } = heldFacts(
-    [...markFacts(marksOf(graph, markTerms)), ...leftOutFacts(graph)],
-    terms,
-  );
-  return { facts: [...graph.quads, ...partFacts(graph.quads, classes), ...facts], withoutTerm };
+function saidOf(
+  graph: FrontMatterGraph,
+  { classes, markTerms, terms }: FactTerms,
+): Result<readonly Quad[], NoTermError> {
+  const facts = withTerms([...markFacts(marksOf(graph, markTerms)), ...leftOutFacts(graph)], terms);
+  return facts.ok
+    ? ok([...graph.quads, ...partFacts(graph.quads, classes), ...facts.value])
+    : facts;
 }
 
 /**
  * Say what main held of every repository, in the graph that the vocabulary declares for it.
  *
  * The relations are derived from it alone, so that a rule finds them on both sides. Where the
- * vocabulary has no such graph no rule can ask for it, so nothing is put there, and its name is
- * among the terms that are waited for.
+ * vocabulary has no such graph, or no term for what is said there, the run is refused.
  */
 export function mainFacts(
   main: readonly FrontMatterGraph[],
   ontology: FactTerms,
-): Result<HeldFacts, GraphError> {
-  const each = main.map((graph) => saidOf(graph, ontology));
-  const facts = each.flatMap((said) => said.facts);
-  const withoutTerm = each.flatMap((said) => said.withoutTerm);
+): Result<readonly Quad[], RelationError | NoTermError> {
+  const facts: Quad[] = [];
+  for (const graph of main) {
+    const said = saidOf(graph, ontology);
+    if (!said.ok) {
+      return said;
+    }
+    facts.push(...said.value);
+  }
   if (facts.length > 0 && !ontology.terms.some(({ subject }) => subject.value === ON_MAIN)) {
-    return ok({ facts: [], withoutTerm: [ON_MAIN.replace(PLAN, ''), ...withoutTerm] });
+    return err(noTerm([ON_MAIN]));
   }
   const derived = derive([...ontology.terms, ...facts], ontology.relations);
   return derived.ok
-    ? ok({
-        facts: [...facts, ...derived.value.flatMap(({ quads }) => quads)].map(onMain),
-        withoutTerm,
-      })
-    : derived;
+    ? ok([...facts, ...derived.value.flatMap(({ quads }) => quads)].map(onMain))
+    : err({ ...derived.error, name: 'bad-relation' });
 }
 
 /** All that a query may ask for: what stands today, and what main held in a graph of its own. */

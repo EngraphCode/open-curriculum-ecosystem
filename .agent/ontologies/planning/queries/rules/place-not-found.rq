@@ -7,15 +7,18 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   ?subject plan:readFrom ?from ;
-    (((plan:hasDocument|plan:findsFirst|plan:updatesAfter)/plan:path)|(plan:hasCriterion/plan:hasProof/plan:runs)|(plan:hasStep/plan:script)|plan:path) ?where .
+    (plan:hasDocument|plan:findsFirst|plan:updatesAfter|(plan:hasCriterion/plan:hasProof)|plan:hasStep)? ?holder .
+  ?holder (plan:path|plan:runs|plan:script) ?where .
   FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
   BIND(STRBEFORE(?where, "/") AS ?repository)
   ?run plan:readsFilesOf ?repository .
-  FILTER NOT EXISTS { ?run plan:findsPlace ?where }
+  ?place plan:placeName ?where .
+  FILTER NOT EXISTS { ?place plan:foundAs ?found }
+  FILTER NOT EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }
   FILTER NOT EXISTS {
-    ?subject ((plan:waitsFor/plan:toPlan)|(^plan:toPlan/^plan:serves))*/plan:writes ?place .
-    FILTER(?place = ?where || (STRENDS(?place, "/") && STRSTARTS(?where, ?place)))
+    ?subject ((plan:waitsFor/plan:toPlan)|(^plan:toPlan/^plan:serves))*/plan:writes ?made .
+    FILTER(STRSTARTS(CONCAT(?where, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
   }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("There is no `", ?where, "`, and neither this plan nor one that it waits for writes it. Mend the path.") AS ?message)
+  BIND(CONCAT("There is no `", ?where, "`, and neither this plan nor one that it waits for writes it. Mend the path, its capital letters too, or wait for the plan that writes it.") AS ?message)
 }

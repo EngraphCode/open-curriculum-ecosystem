@@ -5,7 +5,7 @@
 @prefix rule: <https://example.org/oce/planning-shapes#> .
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
-# The rules on what the ontology says of a step from one state to another, and on the marks.
+# The rules on what the ontology says of a step from one state to another, on the marks, and on the places.
 
 rule:state-step-whole a sh:NodeShape ;
   dcterms:identifier "01a2afb3-6163-7bd8-909f-f6a622312c7f" ;
@@ -54,3 +54,31 @@ rule:mark-no-other a sh:NodeShape ;
   ) ;
   sh:severity sh:Violation ;
   sh:message "Of marks only what they are of, the text mark, the agreement mark and the outline mark are said. The ontology or the program is at fault, and no plan." .
+
+# What the program says of the places that plans name.
+
+rule:place-whole a sh:NodeShape ;
+  dcterms:identifier "01a2b068-cd6f-7fc5-af34-440c58d07a8e" ;
+  rdfs:comment "Counts the names, the keys and the findings of each place, and compares each thing that is said of it with what may be said of one." ;
+  sh:targetClass plan:Place ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:placeName plan:placeKey plan:foundAs ) ;
+  sh:node [ sh:property
+    [ sh:path plan:placeName ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:placeKey ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:foundAs ; sh:maxCount 1 ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "A place has one `plan:placeName`, one `plan:placeKey`, one `plan:foundAs` at most, and no other field. The ontology or the program is at fault, and no plan." .
+
+rule:place-fault-whole a sh:NodeShape ;
+  dcterms:identifier "01a2b068-cd72-714b-8e99-7a32f0cc271f" ;
+  rdfs:comment "Counts what each fault of a path is of, where it is and what it says, and compares each thing that is said of it with what may be said of one." ;
+  sh:targetClass plan:PlaceFault ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:faultOf plan:faultIn plan:placeFault ) ;
+  sh:node [ sh:property
+    [ sh:path plan:faultOf ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:faultIn ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:placeFault ; sh:minCount 1 ; sh:maxCount 1 ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "A fault of a path has one `plan:faultOf`, one `plan:faultIn`, one `plan:placeFault`, and no other field. The ontology or the program is at fault, and no plan." .

@@ -1199,11 +1199,56 @@ plan:readsFilesOf a owl:DatatypeProperty ;
   rdfs:domain owl:Ontology ;
   rdfs:range xsd:string .
 
-plan:findsPlace a owl:DatatypeProperty ;
-  dcterms:identifier "01a2aea2-f830-7aa8-900e-6f6dd334c0e0" ;
-  rdfs:label "finds place"@en ;
-  skos:definition "A file or a folder that a plan names, as it is named there, and that is in its repository."@en ;
-  rdfs:domain owl:Ontology ;
+plan:Place a owl:Class ;
+  dcterms:identifier "01a2b068-cd55-7b80-9e5f-9a4bdf6d18f1" ;
+  rdfs:label "Place"@en ;
+  skos:definition "A file or a folder that a plan names, once for each way in which it is typed. The program says it."@en .
+
+plan:placeName a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b068-cd59-747a-a5d0-c66c17f751d2" ;
+  rdfs:label "place name"@en ;
+  skos:definition "The path of the place, as the plan types it."@en ;
+  rdfs:domain plan:Place ;
+  rdfs:range xsd:string .
+
+plan:placeKey a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b068-cd5c-7a8c-a0a5-71e8863d363d" ;
+  rdfs:label "place key"@en ;
+  skos:definition "The path in the one form in which two places are compared. It ends in one slash, so that a place lies in a folder where its key starts with that of the folder. Two ways of typing one path have one key, in another letter case too."@en ;
+  rdfs:domain plan:Place ;
+  rdfs:range xsd:string .
+
+plan:foundAs a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b068-cd5f-75ab-b4c6-9ffdce5bfb07" ;
+  rdfs:label "found as"@en ;
+  skos:definition "The path under which the place is in its repository, which for a folder ends in a slash. A place without this is not there, or nobody looked in its repository."@en ;
+  rdfs:domain plan:Place ;
+  rdfs:range xsd:string .
+
+plan:PlaceFault a owl:Class ;
+  dcterms:identifier "01a2b068-cd62-7e69-8cf3-ee72243f43fd" ;
+  rdfs:label "Place fault"@en ;
+  skos:definition "What is wrong with a path in one field of a plan or of a part of one. The program says it."@en .
+
+plan:faultOf a owl:ObjectProperty ;
+  dcterms:identifier "01a2b068-cd65-7056-9153-e17cd405ac5b" ;
+  rdfs:label "fault of"@en ;
+  skos:definition "The plan, the record or the part whose field has the wrong path."@en ;
+  rdfs:domain plan:PlaceFault ;
+  rdfs:range owl:Thing .
+
+plan:faultIn a owl:ObjectProperty ;
+  dcterms:identifier "01a2b068-cd68-7b2d-a8a6-bb69f6ec5568" ;
+  rdfs:label "fault in"@en ;
+  skos:definition "The place whose path is wrong."@en ;
+  rdfs:domain plan:PlaceFault ;
+  rdfs:range plan:Place .
+
+plan:placeFault a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b068-cd6b-7d2a-b44f-92b230e73bf0" ;
+  rdfs:label "place fault"@en ;
+  skos:definition "On which line the wrong path is, what is wrong with it, and what to write."@en ;
+  rdfs:domain plan:PlaceFault ;
   rdfs:range xsd:string .
 
 plan:onMain a sd:Graph ;

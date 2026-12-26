@@ -6,6 +6,11 @@
 
 # The files that a plan names, and where the plan itself is.
 
+rule:path-form a plan:Rule ;
+  dcterms:identifier "01a2b068-cd75-7397-b7b5-e13783855116" ;
+  rdfs:comment "Reads what the program found wrong with a path in a field of a plan, of a record or of a part of one." ;
+  sh:severity sh:Violation .
+
 rule:place-not-found a plan:Rule ;
   dcterms:identifier "01a2aea3-130c-7e03-bd9f-287c954b66c4" ;
   rdfs:comment "Looks for each place that a plan names in the files of its repository, and in what this plan, the plans under it and the plans that it waits for change." ;
