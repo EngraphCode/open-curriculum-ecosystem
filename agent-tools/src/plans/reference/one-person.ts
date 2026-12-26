@@ -37,7 +37,7 @@ const isText = (name: string): boolean =>
 const PART = /[A-Z]?[a-z]+/gu;
 
 /** A pronoun of a man or a woman. It is spelt so that this file has none in it. */
-const PRONOUN = /^(?:h(?:e|er|ers|erself|im|imself|is)|sh[e])$/iu;
+const PRONOUN = /^(?:h(?:er|ers|im|imself|is)|s?h(?:e|erself))$/iu;
 
 /** One line for each pronoun of a file, with its place. */
 export function pronounsIn({ path: file, text }: TextFile): readonly string[] {
