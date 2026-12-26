@@ -1,10 +1,13 @@
 ---
-title: Vision
-status: active
+title: High-level intent note
+status: note
 last_reviewed: 2026-08-30
 ---
 
-# Vision
+# High-level intent note
+
+> **This is a note only, and it guides nothing.** Its useful parts are being moved to their right
+> places, after which this page is removed.
 
 Oak's mission is to
 

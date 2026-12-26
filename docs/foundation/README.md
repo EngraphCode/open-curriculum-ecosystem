@@ -10,9 +10,8 @@ last_reviewed: 2026-08-02
 
 This boundary holds timeless framing for the repository; anything dated
 (roadmaps, milestone status, baselines) lives elsewhere. The **why** — the
-[Vision](../../VISION.md) — now lives at the **repository root** for
-discoverability (the apex statement: what we're changing, why it matters, and a
-map to the documents that explain how). This boundary holds the timeless **how
+challenge the work answers and the choices made to meet it — is in the
+[strategy corpus](../strategy/README.md). This boundary holds the timeless **how
 it is built**.
 
 ## Contents
@@ -23,9 +22,6 @@ it is built**.
 - [How the Agentic Engineering System Works](./agentic-engineering-system.md) —
   the **how**: an engineering-lens explanation of the Practice for human
   readers.
-
-The repository [Vision](../../VISION.md) (the **why**) lives at the repository
-root.
 
 Adjacent surfaces (not part of this boundary):
 
@@ -46,8 +42,8 @@ Adjacent surfaces (not part of this boundary):
 
 ## Usage
 
-1. **Evaluating the project?** Start with [VISION.md](../../VISION.md), then read
-   the April 2026 [progress update](../../.agent/reports/oak-ecosystem-progress-update-2026-04-20.md)
+1. **Evaluating the project?** Start with the root [README.md](../../README.md) and
+   the [strategy](../strategy/README.md), then read the April 2026 [progress update](../../.agent/reports/oak-ecosystem-progress-update-2026-04-20.md)
    and the [plans](../../.agent/plans/README.md);
    newer reports land in [.agent/reports/](../../.agent/reports/README.md).
 2. **Contributing?** Use the root [README.md](../../README.md) for setup and

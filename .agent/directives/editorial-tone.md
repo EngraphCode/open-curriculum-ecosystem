@@ -20,8 +20,7 @@ it must stay out of the second.
 
 **Apply the editorial voice to:**
 
-- `VISION.md` (repository root)
-- strategy documents (as they come to exist)
+- strategy documents
 - the public-facing, narrative parts of `README.md` and other outward-facing
   documents
 - any Oak-named outward copy authored in this repository (announcements,
@@ -73,7 +72,7 @@ Three principles work together. Cut any one and the voice changes.
 
 The "you = the reader, Oak = supporting cast" mechanic is calibrated to
 **teacher-facing** copy, where the teacher is the protagonist. Strategic and
-internal documents — the vision, the strategy — are Oak speaking about its own
+internal documents, such as the strategy, are Oak speaking about its own
 work to Oak and the sector. There, keep the voice **qualities** (clarity,
 directness, plain English, confidence, British English, lead-with-value, and the
 anti-patterns below) in the first-person "we" voice, and reserve the
@@ -100,8 +99,8 @@ The audiences this repository writes for:
 - **EdTech and AI leaders** (executives) — lead with leverage: lower cost of
   innovation, a single integration point, the open public-good and partnership
   case.
-- **Oak's own engineers and teams** — direct and concrete; the vision and
-  strategy are written here first for Oak deciding to back this as a product and
+- **Oak's own engineers and teams** — direct and concrete; the
+  strategy is written here first for Oak deciding to back this as a product and
   the people building it.
 - **Press, public, DfE, and sector partners** — short, quotable, declarative;
   recognisably Oak, impact-led, grounded in evidence, never a procurement
