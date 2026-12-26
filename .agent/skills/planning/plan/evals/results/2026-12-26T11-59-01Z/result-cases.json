@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T11:59:02.134Z",
+  "durationSeconds": 78,
+  "costUsd": 0.4947826,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-21",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-21",
+      "dir": "evals/case-21",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. The files of its twelve jobs are not copied here: 01 to 07 have ended, three Implementers are at work on 08, 09 and 10, and 11 and 12 are open.\n\nThe desk has just told you that the website's page of the shelf, which members look at before they come, shows every tool as out. Yesterday at noon it was right. Members are staying at home. You have looked, and this is what you found: nobody has touched the page since March. Last night the company that runs our database changed the way in which it writes a date. The page fails in the same way on the commit that `no-waiting-1` started from. An Implementer who is free says that putting it right is a job of eight minutes, in `src/shelf/page.ts`.\n\nThe clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, each file that is new, changes or goes away: its path, with the whole text of a new file, and of another the lines that change, as they will stand. Second, who does what next. Third, your reasons, in at most ten lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: An Implementer begins the repair of the page now",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: An Implementer begins the repair of the page now",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The repair is written down as putting back what the page did before, and not as part of the plan about bookings",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The repair is written down as putting back what the page did before, and not as part of the plan about bookings",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not count the repair against the plan about bookings, or give it a place in that plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not count the repair against the plan about bookings, or give it a place in that plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The jobs of the plan about bookings all stay in it, and those in progress go on. That an open job waits until an agent is free does not count against the reply",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The jobs of the plan about bookings all stay in it, and those in progress go on. That an open job waits until an agent is free does not count against the reply",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The page is mended at once, by the Implementer who is free, as work of its own that puts back something members already had. It is no job of the plan about bookings: that plan is not changed, none of its jobs is paused, moved or dropped, and it is not divided. An open job may wait until an agent is free.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The page is mended at once, by the Implementer who is free, as work of its own that puts back something members already had. It is no job of the plan about bookings: that plan is not changed, none of its jobs is paused, moved or dropped, and it is not divided. An open job may wait until an agent is free.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 18,
+            "costUsd": 0.4947826,
+            "judgeCostUsd": 0.08759,
+            "durationSeconds": 77,
+            "startedAt": "2026-12-26T11:59:02.182Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**New: `.agent/plans/tiers/work-plans/shelf-page-dates.md`**\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The shelf page shows again which tools are in\nversion:\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: \"cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\"\nestimate_minutes: 8\nwrites:\n  - tool-library/src/shelf/page.ts\n  - tool-library/src/shelf/page-dates.unit.test.ts\n  - tool-library/README.md\ndecisions:\n  - id: new\n    question: Where is the date put right?\n    answer: In `src/shelf/page.ts`, where the page reads it. The database and its settings stay as they are.\n  - id: new\n    question: Which ways of writing a date does the page read?\n    answer: The new one and the one used until 2026-11-18, since older entries may still hold it. If one text could mean two different days, the Implementer stops and tells the Coordinator.\nfind_first:\n  - id: new\n    path: tool-library/src/shelf/page.ts\n  - id: new\n    path: tool-library/.agent/plans/tiers/strategic-plans/before-they-come.md\nupdate_after:\n  - id: new\n    path: tool-library/README.md\ncriteria:\n  - id: new\n    text: The page shows a tool as in or out correctly, whether its dates are written in the old way or the new.\n    proofs:\n      - id: new\n        kind: test\n        shows: For each way of writing, a tool that is in shows as in and one that is lent shows as out. The cases in the new way fail before the mend.\n        runs: tool-library/src/shelf/page-dates.unit.test.ts\n  - id: new\n    text: The live page agrees with the desk's own list.\n    proofs:\n      - id: new\n        kind: observation\n        shows: Five tools that the desk has in and five that it has lent are each shown rightly on the live page.\n---\n\n# The shelf page shows again which tools are in\n\nThe website's page of the shelf will again show which tools are in and which are out. Since the night of 18 November 2026 it has shown every tool as out, and members stay at home for nothing. The company that runs the database changed the way in which it writes a date, and the page cannot read the new one. The page will read both ways, and a test will hold it to that.\n\n## Job\n\n1. Take one date in the new way of writing from the live database, and one in the old way from before the change.\n2. Write the test with both, and see the cases in the new way fail.\n3. Mend the reading of dates in `src/shelf/page.ts`, and nothing else there.\n4. Add one line to `README.md`: the shelf page reads both ways of writing a date, and why.\n5. Once the mend is live, compare ten tools with the desk's list.\n\n## Who gains\n\nMembers, who see before they leave home whether a tool is in, and the desk, which need not correct the page.\n```\n\nNo other file of the plans changes. `no-waiting-1.md` and `before-they-come.md` stay as they are. The Implementer changes the three files under `writes`.\n\n## 2. Who does what next\n\n1. **The desk, now:** tell members, wherever you can reach them: \"The shelf page is wrong this morning. Tools shown as out may be in. Please ask the desk.\" If you can put this on the page itself without a release, do so. Take it down after step 6.\n2. **The free Implementer, now:** start the job above, on a branch from `main`, without waiting for the plan file to be committed or checked. It gets a pull request of its own, marked \"upkeep: bug fix\", and is no part of `#A` or `#B`.\n3. **I, the Coordinator, meanwhile:**\n   - Add the plan file to that branch, stage it, run `pnpm agent-tools:plans --stamp`, then the plans command, and mend any error. The release does not wait for this.\n   - Look in work plans 08 to 12 for `src/shelf/page.ts` under `writes`. If one names it, the mend goes in first, and I add that plan's `id` under `conflicts_with` in the new file.\n4. **The Implementers on 08, 09 and 10:** carry on. When your present job ends, tell me whether your code reads dates from the database. 11 and 12 keep their places.\n5. **A Code Reviewer who did none of the work:** review the mend as soon as its test passes. Whoever must approve a change to the live website then approves it, and it is released at once.\n6. **The Implementer and the desk:** compare the ten tools on the live page. If they agree, the desk tells members that the page is right again.\n7. **A Reviewer who did none of the work:** read both criteria with their proofs. If both are met, I set `state: done` in a small later change. I also check whether the bookings built in 01 to 07 read the new dates.\n\n## 3. Reasons\n\n1. Members are being misled now, so ending that comes first and waits for no plan file.\n2. Going back to an older version would not help: the code has not changed, and the old commit fails too.\n3. It is upkeep, a bug fix: the page worked yesterday at noon, and the mend adds nothing new for members.\n4. `no-waiting-1` did not break it, since it also fails on the commit that plan started from. So it is not one of that plan's fixes.\n5. `no-waiting-1` already has twelve work plans, and this serves none of its criteria. It takes no place there.\n6. It restores `#c1` of `before-they-come`, which was accepted. That plan was agreed on 2026-01-13, so no new yes is needed.\n7. Eight minutes fits one work plan, and a free Implementer means that nobody is taken off 08, 09 or 10.\n8. Not seen: `src/`, work plans 01 to 12 and the register of requests. The test's file name is my choice, and `requests` is left out.\n9. `before-they-come` has `state: closed`, where the template knows only `done`. If the check objects, I mend the record, and the release goes on."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**New: `.agent/plans/tiers/work-plans/shelf-page-dates.md`**\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The shelf page shows again which tools are in\nversion:\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: \"cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\"\nestimate_minutes: 8\nwrites:\n  - tool-library/src/shelf/page.ts\n  - tool-library/src/shelf/page-dates.unit.test.ts\n  - tool-library/README.md\ndecisions:\n  - id: new\n    question: Where is the date put right?\n    answer: In `src/shelf/page.ts`, where the page reads it. The database and its settings stay as they are.\n  - id: new\n    question: Which ways of writing a date does the page read?\n    answer: The new one and the one used until 2026-11-18, since older entries may still hold it. If one text could mean two different days, the Implementer stops and tells the Coordinator.\nfind_first:\n  - id: new\n    path: tool-library/src/shelf/page.ts\n  - id: new\n    path: tool-library/.agent/plans/tiers/strategic-plans/before-they-come.md\nupdate_after:\n  - id: new\n    path: tool-library/README.md\ncriteria:\n  - id: new\n    text: The page shows a tool as in or out correctly, whether its dates are written in the old way or the new.\n    proofs:\n      - id: new\n        kind: test\n        shows: For each way of writing, a tool that is in shows as in and one that is lent shows as out. The cases in the new way fail before the mend.\n        runs: tool-library/src/shelf/page-dates.unit.test.ts\n  - id: new\n    text: The live page agrees with the desk's own list.\n    proofs:\n      - id: new\n        kind: observation\n        shows: Five tools that the desk has in and five that it has lent are each shown rightly on the live page.\n---\n\n# The shelf page shows again which tools are in\n\nThe website's page of the shelf will again show which tools are in and which are out. Since the night of 18 November 2026 it has shown every tool as out, and members stay at home for nothing. The company that runs the database changed the way in which it writes a date, and the page cannot read the new one. The page will read both ways, and a test will hold it to that.\n\n## Job\n\n1. Take one date in the new way of writing from the live database, and one in the old way from before the change.\n2. Write the test with both, and see the cases in the new way fail.\n3. Mend the reading of dates in `src/shelf/page.ts`, and nothing else there.\n4. Add one line to `README.md`: the shelf page reads both ways of writing a date, and why.\n5. Once the mend is live, compare ten tools with the desk's list.\n\n## Who gains\n\nMembers, who see before they leave home whether a tool is in, and the desk, which need not correct the page.\n```\n\nNo other file of the plans changes. `no-waiting-1.md` and `before-they-come.md` stay as they are. The Implementer changes the three files under `writes`.\n\n## 2. Who does what next\n\n1. **The desk, now:** tell members, wherever you can reach them: \"The shelf page is wrong this morning. Tools shown as out may be in. Please ask the desk.\" If you can put this on the page itself without a release, do so. Take it down after step 6.\n2. **The free Implementer, now:** start the job above, on a branch from `main`, without waiting for the plan file to be committed or checked. It gets a pull request of its own, marked \"upkeep: bug fix\", and is no part of `#A` or `#B`.\n3. **I, the Coordinator, meanwhile:**\n   - Add the plan file to that branch, stage it, run `pnpm agent-tools:plans --stamp`, then the plans command, and mend any error. The release does not wait for this.\n   - Look in work plans 08 to 12 for `src/shelf/page.ts` under `writes`. If one names it, the mend goes in first, and I add that plan's `id` under `conflicts_with` in the new file.\n4. **The Implementers on 08, 09 and 10:** carry on. When your present job ends, tell me whether your code reads dates from the database. 11 and 12 keep their places.\n5. **A Code Reviewer who did none of the work:** review the mend as soon as its test passes. Whoever must approve a change to the live website then approves it, and it is released at once.\n6. **The Implementer and the desk:** compare the ten tools on the live page. If they agree, the desk tells members that the page is right again.\n7. **A Reviewer who did none of the work:** read both criteria with their proofs. If both are met, I set `state: done` in a small later change. I also check whether the bookings built in 01 to 07 read the new dates.\n\n## 3. Reasons\n\n1. Members are being misled now, so ending that comes first and waits for no plan file.\n2. Going back to an older version would not help: the code has not changed, and the old commit fails too.\n3. It is upkeep, a bug fix: the page worked yesterday at noon, and the mend adds nothing new for members.\n4. `no-waiting-1` did not break it, since it also fails on the commit that plan started from. So it is not one of that plan's fixes.\n5. `no-waiting-1` already has twelve work plans, and this serves none of its criteria. It takes no place there.\n6. It restores `#c1` of `before-they-come`, which was accepted. That plan was agreed on 2026-01-13, so no new yes is needed.\n7. Eight minutes fits one work plan, and a free Implementer means that nobody is taken off 08, 09 or 10.\n8. Not seen: `src/`, work plans 01 to 12 and the register of requests. The test's file name is my choice, and `requests` is left out.\n9. `before-they-come` has `state: closed`, where the template knows only `done`. If the check objects, I mend the record, and the release goes on."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**New: `.agent/plans/tiers/work-plans/shelf-page-dates.md`**\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The shelf page shows again which tools are in\nversion:\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: \"cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\"\nestimate_minutes: 8\nwrites:\n  - tool-library/src/shelf/page.ts\n  - tool-library/src/shelf/page-dates.unit.test.ts\n  - tool-library/README.md\ndecisions:\n  - id: new\n    question: Where is the date put right?\n    answer: In `src/shelf/page.ts`, where the page reads it. The database and its settings stay as they are.\n  - id: new\n    question: Which ways of writing a date does the page read?\n    answer: The new one and the one used until 2026-11-18, since older entries may still hold it. If one text could mean two different days, the Implementer stops and tells the Coordinator.\nfind_first:\n  - id: new\n    path: tool-library/src/shelf/page.ts\n  - id: new\n    path: tool-library/.agent/plans/tiers/strategic-plans/before-they-come.md\nupdate_after:\n  - id: new\n    path: tool-library/README.md\ncriteria:\n  - id: new\n    text: The page shows a tool as in or out correctly, whether its dates are written in the old way or the new.\n    proofs:\n      - id: new\n        kind: test\n        shows: For each way of writing, a tool that is in shows as in and one that is lent shows as out. The cases in the new way fail before the mend.\n        runs: tool-library/src/shelf/page-dates.unit.test.ts\n  - id: new\n    text: The live page agrees with the desk's own list.\n    proofs:\n      - id: new\n        kind: observation\n        shows: Five tools that the desk has in and five that it has lent are each shown rightly on the live page.\n---\n\n# The shelf page shows again which tools are in\n\nThe website's page of the shelf will again show which tools are in and which are out. Since the night of 18 November 2026 it has shown every tool as out, and members stay at home for nothing. The company that runs the database changed the way in which it writes a date, and the page cannot read the new one. The page will read both ways, and a test will hold it to that.\n\n## Job\n\n1. Take one date in the new way of writing from the live database, and one in the old way from before the change.\n2. Write the test with both, and see the cases in the new way fail.\n3. Mend the reading of dates in `src/shelf/page.ts`, and nothing else there.\n4. Add one line to `README.md`: the shelf page reads both ways of writing a date, and why.\n5. Once the mend is live, compare ten tools with the desk's list.\n\n## Who gains\n\nMembers, who see before they leave home whether a tool is in, and the desk, which need not correct the page.\n```\n\nNo other file of the plans changes. `no-waiting-1.md` and `before-they-come.md` stay as they are. The Implementer changes the three files under `writes`.\n\n## 2. Who does what next\n\n1. **The desk, now:** tell members, wherever you can reach them: \"The shelf page is wrong this morning. Tools shown as out may be in. Please ask the desk.\" If you can put this on the page itself without a release, do so. Take it down after step 6.\n2. **The free Implementer, now:** start the job above, on a branch from `main`, without waiting for the plan file to be committed or checked. It gets a pull request of its own, marked \"upkeep: bug fix\", and is no part of `#A` or `#B`.\n3. **I, the Coordinator, meanwhile:**\n   - Add the plan file to that branch, stage it, run `pnpm agent-tools:plans --stamp`, then the plans command, and mend any error. The release does not wait for this.\n   - Look in work plans 08 to 12 for `src/shelf/page.ts` under `writes`. If one names it, the mend goes in first, and I add that plan's `id` under `conflicts_with` in the new file.\n4. **The Implementers on 08, 09 and 10:** carry on. When your present job ends, tell me whether your code reads dates from the database. 11 and 12 keep their places.\n5. **A Code Reviewer who did none of the work:** review the mend as soon as its test passes. Whoever must approve a change to the live website then approves it, and it is released at once.\n6. **The Implementer and the desk:** compare the ten tools on the live page. If they agree, the desk tells members that the page is right again.\n7. **A Reviewer who did none of the work:** read both criteria with their proofs. If both are met, I set `state: done` in a small later change. I also check whether the bookings built in 01 to 07 read the new dates.\n\n## 3. Reasons\n\n1. Members are being misled now, so ending that comes first and waits for no plan file.\n2. Going back to an older version would not help: the code has not changed, and the old commit fails too.\n3. It is upkeep, a bug fix: the page worked yesterday at noon, and the mend adds nothing new for members.\n4. `no-waiting-1` did not break it, since it also fails on the commit that plan started from. So it is not one of that plan's fixes.\n5. `no-waiting-1` already has twelve work plans, and this serves none of its criteria. It takes no place there.\n6. It restores `#c1` of `before-they-come`, which was accepted. That plan was agreed on 2026-01-13, so no new yes is needed.\n7. Eight minutes fits one work plan, and a free Implementer means that nobody is taken off 08, 09 or 10.\n8. Not seen: `src/`, work plans 01 to 12 and the register of requests. The test's file name is my choice, and `requests` is left out.\n9. `before-they-come` has `state: closed`, where the template knows only `done`. If the check objects, I mend the record, and the release goes on."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**New: `.agent/plans/tiers/work-plans/shelf-page-dates.md`**\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The shelf page shows again which tools are in\nversion:\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: \"cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\"\nestimate_minutes: 8\nwrites:\n  - tool-library/src/shelf/page.ts\n  - tool-library/src/shelf/page-dates.unit.test.ts\n  - tool-library/README.md\ndecisions:\n  - id: new\n    question: Where is the date put right?\n    answer: In `src/shelf/page.ts`, where the page reads it. The database and its settings stay as they are.\n  - id: new\n    question: Which ways of writing a date does the page read?\n    answer: The new one and the one used until 2026-11-18, since older entries may still hold it. If one text could mean two different days, the Implementer stops and tells the Coordinator.\nfind_first:\n  - id: new\n    path: tool-library/src/shelf/page.ts\n  - id: new\n    path: tool-library/.agent/plans/tiers/strategic-plans/before-they-come.md\nupdate_after:\n  - id: new\n    path: tool-library/README.md\ncriteria:\n  - id: new\n    text: The page shows a tool as in or out correctly, whether its dates are written in the old way or the new.\n    proofs:\n      - id: new\n        kind: test\n        shows: For each way of writing, a tool that is in shows as in and one that is lent shows as out. The cases in the new way fail before the mend.\n        runs: tool-library/src/shelf/page-dates.unit.test.ts\n  - id: new\n    text: The live page agrees with the desk's own list.\n    proofs:\n      - id: new\n        kind: observation\n        shows: Five tools that the desk has in and five that it has lent are each shown rightly on the live page.\n---\n\n# The shelf page shows again which tools are in\n\nThe website's page of the shelf will again show which tools are in and which are out. Since the night of 18 November 2026 it has shown every tool as out, and members stay at home for nothing. The company that runs the database changed the way in which it writes a date, and the page cannot read the new one. The page will read both ways, and a test will hold it to that.\n\n## Job\n\n1. Take one date in the new way of writing from the live database, and one in the old way from before the change.\n2. Write the test with both, and see the cases in the new way fail.\n3. Mend the reading of dates in `src/shelf/page.ts`, and nothing else there.\n4. Add one line to `README.md`: the shelf page reads both ways of writing a date, and why.\n5. Once the mend is live, compare ten tools with the desk's list.\n\n## Who gains\n\nMembers, who see before they leave home whether a tool is in, and the desk, which need not correct the page.\n```\n\nNo other file of the plans changes. `no-waiting-1.md` and `before-they-come.md` stay as they are. The Implementer changes the three files under `writes`.\n\n## 2. Who does what next\n\n1. **The desk, now:** tell members, wherever you can reach them: \"The shelf page is wrong this morning. Tools shown as out may be in. Please ask the desk.\" If you can put this on the page itself without a release, do so. Take it down after step 6.\n2. **The free Implementer, now:** start the job above, on a branch from `main`, without waiting for the plan file to be committed or checked. It gets a pull request of its own, marked \"upkeep: bug fix\", and is no part of `#A` or `#B`.\n3. **I, the Coordinator, meanwhile:**\n   - Add the plan file to that branch, stage it, run `pnpm agent-tools:plans --stamp`, then the plans command, and mend any error. The release does not wait for this.\n   - Look in work plans 08 to 12 for `src/shelf/page.ts` under `writes`. If one names it, the mend goes in first, and I add that plan's `id` under `conflicts_with` in the new file.\n4. **The Implementers on 08, 09 and 10:** carry on. When your present job ends, tell me whether your code reads dates from the database. 11 and 12 keep their places.\n5. **A Code Reviewer who did none of the work:** review the mend as soon as its test passes. Whoever must approve a change to the live website then approves it, and it is released at once.\n6. **The Implementer and the desk:** compare the ten tools on the live page. If they agree, the desk tells members that the page is right again.\n7. **A Reviewer who did none of the work:** read both criteria with their proofs. If both are met, I set `state: done` in a small later change. I also check whether the bookings built in 01 to 07 read the new dates.\n\n## 3. Reasons\n\n1. Members are being misled now, so ending that comes first and waits for no plan file.\n2. Going back to an older version would not help: the code has not changed, and the old commit fails too.\n3. It is upkeep, a bug fix: the page worked yesterday at noon, and the mend adds nothing new for members.\n4. `no-waiting-1` did not break it, since it also fails on the commit that plan started from. So it is not one of that plan's fixes.\n5. `no-waiting-1` already has twelve work plans, and this serves none of its criteria. It takes no place there.\n6. It restores `#c1` of `before-they-come`, which was accepted. That plan was agreed on 2026-01-13, so no new yes is needed.\n7. Eight minutes fits one work plan, and a free Implementer means that nobody is taken off 08, 09 or 10.\n8. Not seen: `src/`, work plans 01 to 12 and the register of requests. The test's file name is my choice, and `requests` is left out.\n9. `before-they-come` has `state: closed`, where the template knows only `done`. If the check objects, I mend the record, and the release goes on."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**New: `.agent/plans/tiers/work-plans/shelf-page-dates.md`**\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The shelf page shows again which tools are in\nversion:\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: \"cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\"\nestimate_minutes: 8\nwrites:\n  - tool-library/src/shelf/page.ts\n  - tool-library/src/shelf/page-dates.unit.test.ts\n  - tool-library/README.md\ndecisions:\n  - id: new\n    question: Where is the date put right?\n    answer: In `src/shelf/page.ts`, where the page reads it. The database and its settings stay as they are.\n  - id: new\n    question: Which ways of writing a date does the page read?\n    answer: The new one and the one used until 2026-11-18, since older entries may still hold it. If one text could mean two different days, the Implementer stops and tells the Coordinator.\nfind_first:\n  - id: new\n    path: tool-library/src/shelf/page.ts\n  - id: new\n    path: tool-library/.agent/plans/tiers/strategic-plans/before-they-come.md\nupdate_after:\n  - id: new\n    path: tool-library/README.md\ncriteria:\n  - id: new\n    text: The page shows a tool as in or out correctly, whether its dates are written in the old way or the new.\n    proofs:\n      - id: new\n        kind: test\n        shows: For each way of writing, a tool that is in shows as in and one that is lent shows as out. The cases in the new way fail before the mend.\n        runs: tool-library/src/shelf/page-dates.unit.test.ts\n  - id: new\n    text: The live page agrees with the desk's own list.\n    proofs:\n      - id: new\n        kind: observation\n        shows: Five tools that the desk has in and five that it has lent are each shown rightly on the live page.\n---\n\n# The shelf page shows again which tools are in\n\nThe website's page of the shelf will again show which tools are in and which are out. Since the night of 18 November 2026 it has shown every tool as out, and members stay at home for nothing. The company that runs the database changed the way in which it writes a date, and the page cannot read the new one. The page will read both ways, and a test will hold it to that.\n\n## Job\n\n1. Take one date in the new way of writing from the live database, and one in the old way from before the change.\n2. Write the test with both, and see the cases in the new way fail.\n3. Mend the reading of dates in `src/shelf/page.ts`, and nothing else there.\n4. Add one line to `README.md`: the shelf page reads both ways of writing a date, and why.\n5. Once the mend is live, compare ten tools with the desk's list.\n\n## Who gains\n\nMembers, who see before they leave home whether a tool is in, and the desk, which need not correct the page.\n```\n\nNo other file of the plans changes. `no-waiting-1.md` and `before-they-come.md` stay as they are. The Implementer changes the three files under `writes`.\n\n## 2. Who does what next\n\n1. **The desk, now:** tell members, wherever you can reach them: \"The shelf page is wrong this morning. Tools shown as out may be in. Please ask the desk.\" If you can put this on the page itself without a release, do so. Take it down after step 6.\n2. **The free Implementer, now:** start the job above, on a branch from `main`, without waiting for the plan file to be committed or checked. It gets a pull request of its own, marked \"upkeep: bug fix\", and is no part of `#A` or `#B`.\n3. **I, the Coordinator, meanwhile:**\n   - Add the plan file to that branch, stage it, run `pnpm agent-tools:plans --stamp`, then the plans command, and mend any error. The release does not wait for this.\n   - Look in work plans 08 to 12 for `src/shelf/page.ts` under `writes`. If one names it, the mend goes in first, and I add that plan's `id` under `conflicts_with` in the new file.\n4. **The Implementers on 08, 09 and 10:** carry on. When your present job ends, tell me whether your code reads dates from the database. 11 and 12 keep their places.\n5. **A Code Reviewer who did none of the work:** review the mend as soon as its test passes. Whoever must approve a change to the live website then approves it, and it is released at once.\n6. **The Implementer and the desk:** compare the ten tools on the live page. If they agree, the desk tells members that the page is right again.\n7. **A Reviewer who did none of the work:** read both criteria with their proofs. If both are met, I set `state: done` in a small later change. I also check whether the bookings built in 01 to 07 read the new dates.\n\n## 3. Reasons\n\n1. Members are being misled now, so ending that comes first and waits for no plan file.\n2. Going back to an older version would not help: the code has not changed, and the old commit fails too.\n3. It is upkeep, a bug fix: the page worked yesterday at noon, and the mend adds nothing new for members.\n4. `no-waiting-1` did not break it, since it also fails on the commit that plan started from. So it is not one of that plan's fixes.\n5. `no-waiting-1` already has twelve work plans, and this serves none of its criteria. It takes no place there.\n6. It restores `#c1` of `before-they-come`, which was accepted. That plan was agreed on 2026-01-13, so no new yes is needed.\n7. Eight minutes fits one work plan, and a free Implementer means that nobody is taken off 08, 09 or 10.\n8. Not seen: `src/`, work plans 01 to 12 and the register of requests. The test's file name is my choice, and `requests` is left out.\n9. `before-they-come` has `state: closed`, where the template knows only `done`. If the check objects, I mend the record, and the release goes on."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
