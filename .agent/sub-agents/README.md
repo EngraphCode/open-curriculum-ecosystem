@@ -38,7 +38,7 @@ Every template carries a frontmatter declaration: the one source for its adapter
 platform. A template declares its `node`, its `role` and its `description` and, per platform (`claude`, `codex`), only what
 deviates from the standard adapter body: a Claude `tools` list off the
 default (`inherit` when the adapter carries none), `disallowedTools`, `permissionMode`, `color`,
-`model`, `effort`, `maxTurns`; a Codex `model` or `effort`; a Codex
+`model`, `effort`, `maxTurns`, `omitClaudeMd`; a Codex `model` or `effort`; a Codex
 `description` where the template's own states what only Claude enforces (it
 also heads the template's registry block); a `note` where the closing prose is not the platform's
 standard one; a `pointerTail` where the pointer paragraph continues past the template path
@@ -64,6 +64,13 @@ codex:
   description: Gateway reviewer for non-trivial changes.
 ---
 ```
+
+`omitClaudeMd: true` starts a Claude agent without the user's, the project's and the local
+instructions and rules; managed policy still loads (Claude Code 2.1.271 or later; it does nothing for
+a main session started with `--agent` or the `agent` setting). Declare it only for an agent whose
+template and prompt hold every limit it needs, as the `runner` variants do. The hooks and the
+permission rules of the session still bind the agent, and a subfolder's `CLAUDE.md`, and each rule
+whose `paths` match, still load when the agent works with a file there.
 
 Every pointer adapter whose agent has a shell also carries a few lines on running commands, after
 its closing prose. They are written once, as `SHELL_LINES` in

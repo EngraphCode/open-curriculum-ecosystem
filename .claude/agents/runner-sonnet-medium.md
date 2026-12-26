@@ -6,6 +6,7 @@ disallowedTools: Agent, Workflow, Skill
 permissionMode: default
 model: sonnet
 effort: medium
+omitClaudeMd: true
 ---
 
 # Runner — Sonnet, Medium Effort

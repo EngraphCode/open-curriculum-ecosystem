@@ -466,3 +466,20 @@ describe('the kind and the role that a declaration may say', () => {
     ).toStrictEqual(textsOf([ALPHA, CRICKET]));
   });
 });
+
+describe('renderSubagentAdapters, omitClaudeMd', () => {
+  it('renders a declared omitClaudeMd as the last Claude field, a role or a variant, and no line where none is declared', () => {
+    expect(claudeFrontMatter({ omitClaudeMd: true })).toMatch(
+      /\npermissionMode: plan\nomitClaudeMd: true$/u,
+    );
+    expect(claudeFrontMatter({ omitClaudeMd: false })).toMatch(/\nomitClaudeMd: false$/u);
+    const light: FanOutDeclaration = {
+      ...CRICKET,
+      variants: [{ ...CRICKET.variants[0], claude: { tools: 'Read', omitClaudeMd: true } }],
+    };
+    expect(textsOf([light]).get('.claude/agents/cricket-high.md')).toContain(
+      'tools: Read\nomitClaudeMd: true\n---',
+    );
+    expect(claudeFrontMatter({})).not.toContain('omitClaudeMd');
+  });
+});

@@ -81,6 +81,19 @@ describe('validateFrontmatter — Claude wrappers', () => {
     expect(issues).toStrictEqual([]);
   });
 
+  it('accepts omitClaudeMd as true or false and rejects any other value', () => {
+    for (const omitClaudeMd of [true, false]) {
+      expect(
+        validateFrontmatter('.claude/agents/x.md', { ...validClaude, omitClaudeMd }),
+      ).toStrictEqual([]);
+    }
+    const issues = validateFrontmatter('.claude/agents/x.md', {
+      ...validClaude,
+      omitClaudeMd: 'true',
+    });
+    expect(issues.join('\n')).toContain('omitClaudeMd');
+  });
+
   it('accepts a full Claude model id', () => {
     expect(
       validateFrontmatter('.claude/agents/x.md', {
