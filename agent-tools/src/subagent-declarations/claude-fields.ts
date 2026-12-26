@@ -16,7 +16,8 @@
  *   fan-out's variants carry the pointer to their shared template and never declare it, so
  *   no variant is zero-tool.
  *
- * `maxTurns` is Claude's own turn bound, written as the number declared.
+ * `maxTurns` is Claude's own turn bound, written as the number declared. `omitClaudeMd: true`
+ * starts the agent without the project's instructions and rules (Claude Code 2.1.271 or later).
  *
  * @packageDocumentation
  */
@@ -38,6 +39,7 @@ const claudeBlock = z
     model: line.optional(),
     effort: line.optional(),
     maxTurns: z.number().int().positive().optional(),
+    omitClaudeMd: z.boolean().optional(),
     /** The adapter body's source when it is not the pointer: the template's System prompt block. */
     body: z.literal('system-prompt').optional(),
     ...prose,

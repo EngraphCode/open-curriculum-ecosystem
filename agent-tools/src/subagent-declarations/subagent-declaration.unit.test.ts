@@ -18,6 +18,10 @@ const voterRefusalFor = (claude: Record<string, unknown>) =>
 const mapperRefusalFor = (claude: Record<string, unknown>) =>
   unwrapErr(parseSubagentDeclaration('mapper', { description: 'Mapper.', claude }));
 
+/** The alpha role declaring the given `omitClaudeMd`. */
+const alphaOmitting = (omitClaudeMd: unknown) =>
+  parseSubagentDeclaration('alpha', { description: 'Alpha.', claude: { omitClaudeMd } });
+
 describe('parseSubagentDeclaration', () => {
   it('reads a role of one description as a role with no platform blocks', () => {
     expect(parseSubagentDeclaration('alpha', { description: 'Alpha reviews a.' })).toStrictEqual({
@@ -216,6 +220,18 @@ describe('parseSubagentDeclaration', () => {
     expect(voterWithTurns(4)).toMatchObject({ ok: true, value: { claude: { maxTurns: 4 } } });
     for (const refused of [0, 2.5]) {
       expect(unwrapErr(voterWithTurns(refused))).toMatch(/^voter: claude\.maxTurns: /u);
+    }
+  });
+
+  it('reads omitClaudeMd as true or false, refusing any other value', () => {
+    for (const read of [true, false]) {
+      expect(alphaOmitting(read)).toMatchObject({
+        ok: true,
+        value: { claude: { omitClaudeMd: read } },
+      });
+    }
+    for (const refused of ['true', 'yes', 1, null]) {
+      expect(unwrapErr(alphaOmitting(refused))).toMatch(/^alpha: claude\.omitClaudeMd: /u);
     }
   });
 
