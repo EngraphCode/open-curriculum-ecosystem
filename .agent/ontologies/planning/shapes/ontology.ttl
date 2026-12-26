@@ -37,7 +37,7 @@ rule:staying-whole a sh:NodeShape ;
   rdfs:comment "Counts the property, the moment, the reason, the field's name and the advice of each line that says from when a property stays, and compares each thing that is said of it with what may be said of one." ;
   sh:targetClass plan:Staying ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type dcterms:identifier plan:fieldName plan:ofProperty plan:ofHolder plan:staysFrom plan:staysBecause plan:whenLate ) ;
+  sh:ignoredProperties ( rdf:type dcterms:identifier plan:fieldName plan:growsUntilEnded plan:ofProperty plan:ofHolder plan:staysFrom plan:staysBecause plan:whenLate ) ;
   sh:node [ sh:property
     [ sh:path plan:ofProperty ; sh:minCount 1 ; sh:maxCount 1 ] ,
     [ sh:path plan:staysFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:Moment ] ,

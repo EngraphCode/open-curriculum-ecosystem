@@ -44,6 +44,7 @@
         "live": "https://example.org/oce/planning#live",
         "yielded": "https://example.org/oce/planning#yielded",
         "open": "https://example.org/oce/planning#open",
+        "reopened": "https://example.org/oce/planning#reopened",
         "done": "https://example.org/oce/planning#done",
         "stopped": "https://example.org/oce/planning#stopped"
       }

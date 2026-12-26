@@ -23,11 +23,13 @@ answer:candidates plan:meansState plan:live .
 [] a owl:Axiom ; owl:annotatedSource answer:candidates ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
   plan:meansStateBecause "Only a plan that has its live place gives out work." .
 
-answer:live-plans plan:meansState plan:live , plan:open , plan:done , plan:stopped .
+answer:live-plans plan:meansState plan:live , plan:open , plan:reopened , plan:done , plan:stopped .
 [] a owl:Axiom ; owl:annotatedSource answer:live-plans ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
   plan:meansStateBecause "The print has a line for each live place." .
 [] a owl:Axiom ; owl:annotatedSource answer:live-plans ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:open ;
   plan:meansStateBecause "The line has the number of its work plans that are open, by that name." .
+[] a owl:Axiom ; owl:annotatedSource answer:live-plans ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:reopened ;
+  plan:meansStateBecause "One that is opened again is counted with those that are open." .
 [] a owl:Axiom ; owl:annotatedSource answer:live-plans ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:done ;
   plan:meansStateBecause "The line has the number of its work plans that are done, by that name." .
 [] a owl:Axiom ; owl:annotatedSource answer:live-plans ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:stopped ;

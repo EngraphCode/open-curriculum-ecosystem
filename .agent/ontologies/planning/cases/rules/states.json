@@ -745,6 +745,41 @@
               "to": "state: done\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: done\n",
+              "to": "state: open\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: done\n",
+              "to": "state: reopened\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: reopened\n",
+              "to": "state: open\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -798,7 +833,7 @@
           {
             "in": "example/work-plans/list.md",
             "from": "state: done\n",
-            "to": "state: open\n"
+            "to": "state: reopened\n"
           }
         ],
         [

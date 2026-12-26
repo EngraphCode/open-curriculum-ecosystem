@@ -1,4 +1,4 @@
-# Each live delivery plan, with the number of its work plans in each state.
+# Each live delivery plan, with the number of its work plans in each state, and one that is opened again among the open.
 # It names each state, since the print has a number for each by its name, and a line for each live place.
 PREFIX plan: <https://example.org/oce/planning#>
 
@@ -8,7 +8,7 @@ WHERE {
   ?plan a plan:DeliveryPlan ;
     plan:state plan:live ;
     plan:title ?oneTitle .
-  OPTIONAL { ?isOpen a plan:WorkPlan ; plan:serves/plan:toPlan ?plan ; plan:state plan:open }
+  OPTIONAL { ?isOpen a plan:WorkPlan ; plan:serves/plan:toPlan ?plan ; plan:state ?toDo . FILTER(?toDo IN (plan:open, plan:reopened)) }
   OPTIONAL { ?isDone a plan:WorkPlan ; plan:serves/plan:toPlan ?plan ; plan:state plan:done }
   OPTIONAL { ?isStopped a plan:WorkPlan ; plan:serves/plan:toPlan ?plan ; plan:state plan:stopped }
 }

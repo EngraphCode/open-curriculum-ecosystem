@@ -17,8 +17,9 @@ version:
 themes:
   -
 # What is now intended of the plan.
-# The `state` is one of: `open`, `done`, `stopped`.
+# The `state` is one of: `open`, `reopened`, `done`, `stopped`.
 # `open`: To be carried out.
+# `reopened`: To be carried out again: it was called done, and it misses a criterion.
 # `done`: Ended with every criterion met.
 # `stopped`: Ended before every criterion was met.
 state:

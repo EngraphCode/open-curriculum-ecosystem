@@ -113,6 +113,22 @@
         "from": "state: live\n",
         "to": "state: done\n"
       }
+    ],
+    "another repository is read, and has its vision": [
+      {
+        "repository": "another"
+      },
+      {
+        "listOf": "example",
+        "readWith": [
+          "example",
+          "another"
+        ]
+      },
+      {
+        "write": "another/vision.md",
+        "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8241-2f9b3a6b762a\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8241-2f9b3a6b762a\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+      }
     ]
   },
   "cases": [
@@ -679,7 +695,7 @@
             }
           ],
           "says": {
-            "example/work-plans/label.md": "On the main branch this plan has ended with what it promised, and it stays as it was accepted. Here stands \"Each tool has a label.\" as the `criteria`, and the main branch does not have it so. The plan was accepted by its criteria. Put back what the main branch has. If the work has to change, open the plan again where its `state` allows that, or write a new plan. A criterion of new work has an `id` of its own."
+            "example/work-plans/label.md": "On the main branch this plan has ended with what it promised, and it stays as it was accepted. Here stands \"Each tool has a label.\" as the `criteria`, and the main branch does not have it so. The plan was accepted by its criteria. Put back what the main branch has. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan. A criterion of new work has an `id` of its own."
           }
         },
         {
@@ -702,7 +718,7 @@
             }
           ],
           "says": {
-            "example/work-plans/label.md": "On the main branch this plan has ended with what it promised, and it stays as it was accepted. The main branch has \"Each tool has a label.\" as the `criteria`, and here that is gone or changed. The plan was accepted by its criteria. Put back what the main branch has. If the work has to change, open the plan again where its `state` allows that, or write a new plan. A criterion of new work has an `id` of its own."
+            "example/work-plans/label.md": "On the main branch this plan has ended with what it promised, and it stays as it was accepted. The main branch has \"Each tool has a label.\" as the `criteria`, and here that is gone or changed. The plan was accepted by its criteria. Put back what the main branch has. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan. A criterion of new work has an `id` of its own."
           }
         },
         {
@@ -979,7 +995,10 @@
               "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
               "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
             }
-          ]
+          ],
+          "says": {
+            "example/delivery-plans/shelf.md": "On the main branch this plan has started. Here stands \"A tool that is lent can be found.\" as the `criterion` in `advances`, and the main branch does not have it so. A repair may restore a criterion that finished work advanced, so what the work was started for is not lost, and nothing is added once it has ended. Put back what the main branch has. If the work is to bring about another criterion of the same strategic plan too, add that beside those that are there, before the plan ends. If the plan has ended, write another delivery plan for it. If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are."
+          }
         },
         {
           "at": [
@@ -1012,29 +1031,6 @@
               "to": ""
             },
             {
-              "mainHeldThis": true
-            },
-            {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "    criterion: {strat-c}\n",
-              "to": "    criterion: {strat-c}\n  - id: {new1}\n    criterion: {strat-c2}\n"
-            }
-          ],
-          "says": {
-            "example/delivery-plans/shelf.md": "On the main branch this plan has started. Here stands \"A tool that is lent can be found.\" as the `criterion` in `advances`, and the main branch does not have it so. A repair may restore a criterion that finished work advanced, and the agreement to the strategic plan is to work on the criteria that were named. Put back what the main branch has. If the work is to bring about another criterion too, write another delivery plan for that. If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are."
-          }
-        },
-        {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
-          "changes": [
-            {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "{{shelf agreed}}",
-              "to": ""
-            },
-            {
               "in": "example/delivery-plans/shelf.md",
               "from": "    criterion: {strat-c}\n",
               "to": "    criterion: {strat-c}\n  - id: {new1}\n    criterion: {strat-c2}\n"
@@ -1049,7 +1045,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/shelf.md": "On the main branch this plan has started. The main branch has \"A tool that is lent can be found.\" as the `criterion` in `advances`, and here that is gone or changed. A repair may restore a criterion that finished work advanced, and the agreement to the strategic plan is to work on the criteria that were named. Put back what the main branch has. If the work is to bring about another criterion too, write another delivery plan for that. If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are."
+            "example/delivery-plans/shelf.md": "On the main branch this plan has started. The main branch has \"A tool that is lent can be found.\" as the `criterion` in `advances`, and here that is gone or changed. A repair may restore a criterion that finished work advanced, so what the work was started for is not lost, and nothing is added once it has ended. Put back what the main branch has. If the work is to bring about another criterion of the same strategic plan too, add that beside those that are there, before the plan ends. If the plan has ended, write another delivery plan for it. If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are."
           }
         },
         {
@@ -1067,7 +1063,7 @@
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "  - id: {shelf-advances}\n",
+              "from": "  - id: {shelf-serves}\n",
               "to": "  - id: {new1}\n"
             },
             {
@@ -1078,6 +1074,161 @@
           ],
           "also": [
             "part-id-changed at example/delivery-plans/shelf.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    criterion: {strat-c}\n",
+              "to": "    criterion: {strat-c}\n  - id: {new1}\n    criterion: {strat-c2}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: done\n",
+              "to": "state: reopened\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: done\n",
+              "to": "state: reopened\n"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/initiatives/borrowing.md",
+              "to": "example/initiatives/more.md",
+              "title": "More neighbours"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "priority: 1",
+              "to": "priority: 2"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "plan: {init}",
+              "to": "plan: b0000009-0000-7000-8000-000000000004"
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
+              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "do": "another repository is read, and has its vision"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "    plan: {vision}\n",
+              "to": "    plan: {new1}\n"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "text: The page holds every tool.",
+              "to": "text: The page holds each tool."
+            }
+          ],
+          "also": [
+            "initiative-vision-elsewhere at example/initiatives/borrowing.md",
+            "agreement-replaced at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "advances:\n",
+              "to": "restores:\n  - id: {new1}\n    thing: {thing}\nadvances:\n"
+            }
+          ],
+          "also": [
+            "delivery-plan-parent at example/delivery-plans/shelf.md"
           ]
         }
       ],
@@ -1119,17 +1270,27 @@
             "to": "priority: 2"
           },
           {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more.md",
+            "title": "More loans"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: active\nplace: 1",
+            "to": "state: sketch\nplace: 2"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "agreed:\n  - id: b000000a-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
+            "to": ""
+          },
+          {
             "mainHeldThis": true
           },
           {
-            "in": "example/strategic-plans/first-loans.md",
+            "in": "example/strategic-plans/more.md",
             "from": "plan: {init}",
             "to": "plan: b0000009-0000-7000-8000-000000000004"
-          },
-          {
-            "in": "example/strategic-plans/first-loans.md",
-            "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
-            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
           }
         ],
         [
@@ -1148,7 +1309,7 @@
           {
             "in": "example/work-plans/hours.md",
             "from": "state: done\n",
-            "to": "state: open\n"
+            "to": "state: reopened\n"
           }
         ],
         [
@@ -1223,7 +1384,7 @@
           {
             "in": "example/work-plans/label.md",
             "from": "state: done\n",
-            "to": "state: open\n"
+            "to": "state: reopened\n"
           }
         ],
         [
@@ -1327,6 +1488,41 @@
             "in": "example/work-plans/sign.md",
             "from": "text: The page holds every tool.",
             "to": "text: The page holds each tool."
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "{{shelf agreed}}",
+            "to": ""
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    criterion: {strat-c}\n",
+            "to": "    criterion: {strat-c}\n  - id: {new1}\n    criterion: {strat-c2}\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/label.md",
+            "from": "state: done\n",
+            "to": "state: reopened\n"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "criteria:\n",
+            "to": "criteria:\n{{a second criterion}}"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "state: reopened\n",
+            "to": "state: done\n"
           }
         ]
       ]

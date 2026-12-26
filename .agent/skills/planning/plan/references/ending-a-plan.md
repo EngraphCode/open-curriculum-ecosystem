@@ -25,7 +25,7 @@ The day and the hands stand in git, and not in the plan.
 
 **What was accepted stays as it was accepted.** The criteria of a plan that main has as `done` or `met`, and their proofs, are not reworded, added to, taken out or moved to another plan. The path in `runs` stays too when its file moves or goes: git shows where it went. A slip of spelling stays as it is.
 
-**Work called done that turns out to miss a criterion is opened again:** a work plan is `open`, and a delivery plan `live`.
+**Work called done that turns out to miss a criterion is opened again:** a work plan is `reopened`, and a delivery plan `live`. Both have started, so both keep their `kind` and what they serve or restore.
 
 ## Did the owner agree to this criterion?
 

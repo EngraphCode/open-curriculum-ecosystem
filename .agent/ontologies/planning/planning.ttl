@@ -407,6 +407,11 @@ plan:open a plan:WorkPlanState , plan:JobCardState ;
   rdfs:label "open"@en ;
   skos:definition "To be carried out."@en .
 
+plan:reopened a plan:WorkPlanState , plan:StartedState ;
+  dcterms:identifier "01a2b179-cb26-74a7-a73c-8b656feb5bcc" ;
+  rdfs:label "reopened"@en ;
+  skos:definition "To be carried out again: it was called done, and it misses a criterion."@en .
+
 plan:done a plan:StrategicPlanState , plan:DeliveryPlanState , plan:WorkPlanState , plan:JobCardState , plan:EndedState ;
   dcterms:identifier "01a2ae99-3b95-7805-b148-6b735af1d698" ;
   rdfs:label "done"@en ;
@@ -1551,16 +1556,19 @@ plan:deliveryPlanWrittenToStopped plan:asksFor plan:hisYesAgain .
 plan:deliveryPlanLiveToStopped plan:asksFor plan:hisYesAgain .
 plan:deliveryPlanYieldedToStopped plan:asksFor plan:hisYesAgain .
 
-# The steps of a work plan.
+# The steps of a work plan. One that is opened again does not go back to `open`, since it has started.
 
 plan:workPlanNewToOpen a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7796-be20-6c8e4827ffb2" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:new ; plan:toState plan:open .
 plan:workPlanNewToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7c96-a8f4-01330158f76d" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:new ; plan:toState plan:done .
 plan:workPlanNewToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7533-9b28-b196f4e73cdf" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:new ; plan:toState plan:stopped .
 plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-72ae-91a4-cfc632bfa9b5" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .
 plan:workPlanOpenToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-724e-b711-d8f741495960" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:stopped .
-plan:workPlanDoneToOpen a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-79a6-9d14-e6cfe8493e3f" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:done ; plan:toState plan:open .
+plan:workPlanDoneToReopened a plan:AllowedStep ; dcterms:identifier "01a2b179-cb26-7cc9-846a-669b71c45c96" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:done ; plan:toState plan:reopened .
+plan:workPlanReopenedToDone a plan:AllowedStep ; dcterms:identifier "01a2b179-cb26-7b1a-a35f-4efb95754982" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:reopened ; plan:toState plan:done .
+plan:workPlanReopenedToStopped a plan:AllowedStep ; dcterms:identifier "01a2b179-cb26-7e6e-bc6a-eb9136d390dc" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:reopened ; plan:toState plan:stopped .
 
 plan:workPlanOpenToStopped plan:asksFor plan:hisYesAgain .
+plan:workPlanReopenedToStopped plan:asksFor plan:hisYesAgain .
 
 # The steps of a job card that is upkeep by itself. One that was done and fell short is not opened again: another card takes its place.
 
@@ -1623,6 +1631,13 @@ plan:staysFrom a owl:ObjectProperty ;
   rdfs:domain plan:Staying ;
   rdfs:range plan:Moment .
 
+plan:growsUntilEnded a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b179-cb26-70b4-9c83-52f534688b24" ;
+  rdfs:label "grows until ended"@en ;
+  skos:definition "Whether something may be added to it until the plan ends. What was there stays."@en ;
+  rdfs:domain plan:Staying ;
+  rdfs:range xsd:boolean .
+
 plan:fieldName a owl:DatatypeProperty ;
   dcterms:identifier "01a2b163-3da2-7173-8ec1-044b1793f060" ;
   rdfs:label "field name"@en ;
@@ -1651,58 +1666,58 @@ plan:whenLate a owl:DatatypeProperty ;
 plan:toRequestStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7e84-bcd9-400009b3f095" ; plan:ofProperty plan:toRequest ; plan:staysFrom plan:always ;
   plan:fieldName "`request` of an entry of `requests`" ;
   plan:staysBecause "An entry keeps the request that it leads to, so that a request which a plan no longer answers is seen." ;
-  plan:whenLate "Take the entry out if the plan does not answer that request. For the other request write an entry of its own, with `id: new`." .
+  plan:whenLate "If the plan does not answer that request, take the entry out. If it answers another one, write an entry of its own for that, with `id: new`." .
 
 # Once the plan has started.
 
 plan:workKindStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-758f-821d-62072f85ec3b" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;
   plan:fieldName "`kind`" ;
   plan:staysBecause "The limits, the order and the agreement to the work rest on the kind of the work." ;
-  plan:whenLate "If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right." .
-plan:servesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7223-a128-3dce8190d5d0" ; plan:ofProperty plan:serves ; plan:ofHolder plan:DeliveryPlan , plan:WorkPlan , plan:JobCard ; plan:staysFrom plan:onceStarted ;
+  plan:whenLate "If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right." .
+plan:servesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7223-a128-3dce8190d5d0" ; plan:ofProperty plan:serves ; plan:ofHolder plan:StrategicPlan , plan:DeliveryPlan , plan:WorkPlan , plan:JobCard ; plan:staysFrom plan:onceStarted ;
   plan:fieldName "`plan` in `serves`" ;
   plan:staysBecause "The limits count started work under the plan that it serves, and the agreement to that plan covers it." ;
-  plan:whenLate "To split a plan, move only what has not started to the new one. If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are." .
+  plan:whenLate "If the plan above is to be split, move only what has not started to the new one. If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are." .
 plan:restoresStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-708e-a9de-2372be9e336b" ; plan:ofProperty plan:restores ; plan:staysFrom plan:onceStarted ;
   plan:fieldName "`criterion` or `thing` in `restores`" ;
   plan:staysBecause "What a repair restores says whether it needs an agreement, and how often one thing was repaired." ;
-  plan:whenLate "If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are." .
-plan:advancesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7941-a074-b7d596a34724" ; plan:ofProperty plan:advances ; plan:staysFrom plan:onceStarted ;
+  plan:whenLate "If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are." .
+plan:advancesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7941-a074-b7d596a34724" ; plan:ofProperty plan:advances ; plan:staysFrom plan:onceStarted ; plan:growsUntilEnded true ;
   plan:fieldName "`criterion` in `advances`" ;
-  plan:staysBecause "A repair may restore a criterion that finished work advanced, and the agreement to the strategic plan is to work on the criteria that were named." ;
-  plan:whenLate "If the work is to bring about another criterion too, write another delivery plan for that. If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are." .
+  plan:staysBecause "A repair may restore a criterion that finished work advanced, so what the work was started for is not lost, and nothing is added once it has ended." ;
+  plan:whenLate "If the work is to bring about another criterion of the same strategic plan too, add that beside those that are there, before the plan ends. If the plan has ended, write another delivery plan for it. If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are." .
 
 # Once the plan has ended with what it promised.
 
 plan:hasCriterionStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7194-9267-c934150bba4d" ; plan:ofProperty plan:hasCriterion ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`criteria`" ;
   plan:staysBecause "The plan was accepted by its criteria." ;
-  plan:whenLate "If the work has to change, open the plan again where its `state` allows that, or write a new plan. A criterion of new work has an `id` of its own." .
+  plan:whenLate "If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan. A criterion of new work has an `id` of its own." .
 plan:textStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-79de-9193-46bf8d2f8a86" ; plan:ofProperty plan:text ; plan:ofHolder plan:Criterion ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`text` of a criterion" ;
   plan:staysBecause "The plan was accepted by these words." ;
-  plan:whenLate "A slip of spelling stays as it is. If the work has to change, open the plan again where its `state` allows that, or write a new plan." .
+  plan:whenLate "A slip of spelling stays as it is. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 plan:hasProofStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7c9d-8d20-656f3c7246ed" ; plan:ofProperty plan:hasProof ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`proofs` of a criterion" ;
   plan:staysBecause "The plan was accepted by its proofs." ;
-  plan:whenLate "If the work has to change, open the plan again where its `state` allows that, or write a new plan." .
+  plan:whenLate "If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 plan:proofKindStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-76f3-82f5-648c92188e57" ; plan:ofProperty plan:proofKind ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`kind` of a proof" ;
   plan:staysBecause "The plan was accepted by proofs of this kind." ;
-  plan:whenLate "If the work has to change, open the plan again where its `state` allows that, or write a new plan." .
+  plan:whenLate "If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 plan:showsStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-76d9-858d-beb658e6a215" ; plan:ofProperty plan:shows ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`shows` of a proof" ;
   plan:staysBecause "The plan was accepted by what its proofs show." ;
-  plan:whenLate "A slip of spelling stays as it is. If the work has to change, open the plan again where its `state` allows that, or write a new plan." .
+  plan:whenLate "A slip of spelling stays as it is. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 plan:runsStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7487-bcaf-3677f5a1f4a4" ; plan:ofProperty plan:runs ; plan:staysFrom plan:onceEnded ;
   plan:fieldName "`runs` of a proof" ;
   plan:staysBecause "The file was there when the plan was accepted." ;
-  plan:whenLate "The path of a file that has moved or gone since stays too: git shows where it went. If the work has to change, open the plan again where its `state` allows that, or write a new plan." .
+  plan:whenLate "The path of a file that has moved or gone since stays too: git shows where it went. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 
 # Never. What another rule holds it to is said here.
 
-plan:servesAboveStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-757e-a40f-10b930576baa" ; plan:ofProperty plan:serves ; plan:ofHolder plan:Initiative , plan:StrategicPlan ; plan:staysFrom plan:never ;
-  plan:staysBecause "A strategic plan may go over to another initiative, and an initiative stays under the vision of its repository. Where the human engineer agreed to the plan, the agreement covers it." .
+plan:servesAboveStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-757e-a40f-10b930576baa" ; plan:ofProperty plan:serves ; plan:ofHolder plan:Initiative ; plan:staysFrom plan:never ;
+  plan:staysBecause "`initiative-vision-elsewhere` keeps an initiative under the vision of its own repository, which has one." .
 plan:hasVersionStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-78a5-a695-b8b23f3e775d" ; plan:ofProperty plan:hasVersion ; plan:staysFrom plan:never ;
   plan:staysBecause "The program makes it anew from each text." .
 plan:visionOfStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7ef0-835e-edfa15dc4075" ; plan:ofProperty plan:visionOf ; plan:staysFrom plan:never ;

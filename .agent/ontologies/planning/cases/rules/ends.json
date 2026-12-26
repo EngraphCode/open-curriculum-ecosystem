@@ -272,7 +272,7 @@
           {
             "in": "example/work-plans/label.md",
             "from": "state: done\n",
-            "to": "state: open\n"
+            "to": "state: reopened\n"
           }
         ],
         [

@@ -13,7 +13,7 @@ rule:work-plan-state a sh:PropertyShape ;
   sh:targetClass plan:WorkPlan ;
   sh:path plan:state ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:WorkPlanState ;
   sh:severity sh:Violation ;
-  sh:message "The `state` is one of: `open`, `done`, `stopped`." .
+  sh:message "The `state` is one of: `open`, `reopened`, `done`, `stopped`." .
 
 rule:work-plan-kind a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5a-7d96-8292-d9d894d73597" ;

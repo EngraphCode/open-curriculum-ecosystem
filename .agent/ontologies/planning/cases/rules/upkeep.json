@@ -306,12 +306,12 @@
             {
               "in": "example/work-plans/list.md",
               "from": "state: done\n",
-              "to": "state: open\n"
+              "to": "state: reopened\n"
             },
             {
               "in": "example/work-plans/alone.md",
               "from": "state: done\n",
-              "to": "state: open\n"
+              "to": "state: reopened\n"
             }
           ]
         }
@@ -400,7 +400,7 @@
           {
             "in": "example/work-plans/list.md",
             "from": "state: done\n",
-            "to": "state: open\n"
+            "to": "state: reopened\n"
           },
           {
             "in": "example/work-plans/alone.md",
@@ -434,7 +434,7 @@
           {
             "in": "example/work-plans/list.md",
             "from": "state: done\n",
-            "to": "state: open\n"
+            "to": "state: reopened\n"
           }
         ],
         [
@@ -489,7 +489,7 @@
           {
             "in": "example/work-plans/alone.md",
             "from": "state: done\n",
-            "to": "state: open\n"
+            "to": "state: reopened\n"
           }
         ]
       ]
@@ -608,7 +608,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "state: done\n",
-              "to": "state: open\n"
+              "to": "state: reopened\n"
             }
           ]
         }

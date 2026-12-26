@@ -57,6 +57,7 @@ WHERE {
       && NOT EXISTS { ?was rdf:type/rdfs:subClassOf* plan:DroppedState }))
     FILTER(NOT EXISTS { ?line plan:ofHolder ?some } || EXISTS { ?line plan:ofHolder ?class . ?holder a ?class })
   }
+  FILTER(?lost || NOT EXISTS { ?line plan:growsUntilEnded true } || EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState })
   ?line plan:fieldName ?field ; plan:staysBecause ?because .
   OPTIONAL { GRAPH plan:onMain { ?value plan:title|plan:text|plan:shows ?said } }
   OPTIONAL { ?value plan:title|plan:text|plan:shows|rdfs:label ?says }
