@@ -180,7 +180,10 @@
               "before": "example/work-plans/list.md",
               "id": "{new1}"
             }
-          ]
+          ],
+          "says": {
+            "example/work-plans/list.md": "On the main branch this plan has the `id` 01a2b000-0000-7000-8000-000000000f01, and here it has another. A plan keeps its `id` when it is changed or moved. Put the old one back. If this is another plan, give it a title of its own, in a file where the main branch has no plan, write `id: new` for it and for each of its parts, and run `pnpm agent-tools:plans --stamp` with the same roots."
+          }
         },
         {
           "at": [
@@ -624,6 +627,55 @@
               "to": "{list-d}"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/names.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/work-plans/list.md"
+            },
+            {
+              "write": "example/work-plans/names.md",
+              "text": "{{a work plan with the id of the list}}"
+            },
+            {
+              "in": "example/work-plans/names.md",
+              "from": "  - id: {new2}\n    path: example/docs/\n",
+              "to": "  - id: {list-f}\n    path: example/docs/guide.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/names.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/work-plans/list.md"
+            },
+            {
+              "write": "example/work-plans/names.md",
+              "text": "{{a work plan with the id of the list}}"
+            },
+            {
+              "in": "example/work-plans/names.md",
+              "from": "  - id: {new5}\n    path: example/shelf/names.md\n",
+              "to": "  - id: {list-u}\n    path: example/docs/guide.md\n"
+            },
+            {
+              "in": "example/work-plans/names.md",
+              "from": "writes:\n  - example/shelf/names.md\n",
+              "to": "writes:\n  - example/shelf/names.md\n  - example/docs/guide.md\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -681,6 +733,28 @@
             "in": "example/work-plans/names.md",
             "from": "question: Who gives a tool its name?\n    answer: Its owner.",
             "to": "question: In which order do the tools stand?\n    answer: By name."
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/work-plans/list.md"
+          },
+          {
+            "write": "example/work-plans/names.md",
+            "text": "{{a work plan with the id of the list}}"
+          },
+          {
+            "in": "example/work-plans/names.md",
+            "from": "  - id: {new6}\n    text: Each tool has one name.\n    proofs:\n      - id: {new4}\n        kind: tool\n        shows: No two names are of one tool.\n        runs: example/scripts/pairs.ts\n",
+            "to": "  - id: {list-c}\n    text: The page holds every tool.\n    proofs:\n      - id: {list-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n"
+          },
+          {
+            "in": "example/work-plans/names.md",
+            "from": "  - id: {new3}\n    proof: {new4}",
+            "to": "  - id: {list-pf}\n    proof: {list-p}"
           }
         ]
       ]
