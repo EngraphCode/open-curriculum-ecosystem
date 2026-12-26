@@ -1,0 +1,18 @@
+# Looks for the script of each step in the command of the step.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:script ?script ;
+    plan:command ?command .
+  ?place plan:placeName ?script ;
+    plan:placeKey ?key .
+  FILTER NOT EXISTS {
+    ?said plan:saidBy ?subject ;
+      plan:saidIn plan:command ;
+      plan:mayMean ?key .
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("The `command` of this step does not run its `script`, `", ?script, "`. Write in `command` the whole line that runs it at the root of the card's own repository: with the path from there, and without the name of the repository. Only a script of another repository keeps the name of that one.") AS ?message)
+}

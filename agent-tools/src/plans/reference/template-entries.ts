@@ -77,6 +77,7 @@ const ADDED_BY_PROGRAM: ReadonlySet<string> = new Set([
   `${PLAN}frontMatterCount`,
   `${PLAN}frontMatterCommentCount`,
   `${PLAN}tickedBoxCount`,
+  `${PLAN}leftEmpty`,
   `${PLAN}idBefore`,
   `${PLAN}readFrom`,
   `${PLAN}filePath`,

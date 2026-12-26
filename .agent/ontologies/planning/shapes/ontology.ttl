@@ -102,6 +102,20 @@ rule:place-fault-whole a sh:NodeShape ;
   sh:severity sh:Violation ;
   sh:message "A fault of a path has one `plan:faultOf`, one `plan:faultIn`, one `plan:placeFault`, and no other field. The ontology or the program is at fault, and no plan." .
 
+rule:said-word-whole a sh:NodeShape ;
+  dcterms:identifier "01a2b2c5-d850-768d-b86f-dfe340481626" ;
+  rdfs:comment "Counts whose each word of a command or of a step is, where it stands and what it says, and compares each thing that is said of it with what may be said of one." ;
+  sh:targetClass plan:SaidWord ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:saidBy plan:saidIn plan:saidText plan:isPath plan:mayMean ) ;
+  sh:node [ sh:property
+    [ sh:path plan:saidBy ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:saidIn ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:saidText ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:isPath ; sh:minCount 1 ; sh:maxCount 1 ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "A word that may speak of a file has one `plan:saidBy`, one `plan:saidIn`, one `plan:saidText`, one `plan:isPath`, any number of `plan:mayMean`, and no other field. The ontology or the program is at fault, and no plan." .
+
 # What the program says of the lists of repositories.
 
 rule:repository-list-whole a sh:NodeShape ;

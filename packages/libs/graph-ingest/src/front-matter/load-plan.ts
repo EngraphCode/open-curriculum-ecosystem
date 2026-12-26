@@ -25,6 +25,8 @@ export interface ReadPlan extends PlanFileParts {
   readonly idBefore?: string;
   readonly isRecord: boolean;
   readonly ids: PlanIds;
+  /** The fields that were an empty list, and may be one. The front matter here is without them. */
+  readonly leftEmpty: readonly string[];
   /** What is not in today's form, in a file that is read as far as it goes. */
   readonly leftOut: readonly PlanFault[];
 }

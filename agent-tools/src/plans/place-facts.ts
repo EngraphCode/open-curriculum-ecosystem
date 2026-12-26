@@ -74,7 +74,7 @@ function faultOfText(text: string): string | undefined {
 }
 
 /** The form in which two names of one place are the same, on a disk that tells no letter case apart too. */
-function keyOf(text: string): string {
+export function keyOf(text: string): string {
   const names = text.normalize('NFC').toLowerCase().normalize('NFC').split('/');
   return `${names.filter((name) => name !== '').join('/')}/`;
 }

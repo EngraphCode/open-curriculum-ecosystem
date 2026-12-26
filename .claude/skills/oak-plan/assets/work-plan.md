@@ -69,7 +69,7 @@ advisory:
 # How long the work is expected to take, from the agent's start until its own proofs pass.
 # `estimate_minutes` is one whole number from 1 to 10, without quotes. Work that takes longer is split along its concepts into at least two work plans.
 estimate_minutes:
-# A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed.
+# A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed. A job card names files only, and says `writes: []` where it changes none.
 # A work plan names in `writes` each file or folder that the work changes, as the repository, `/` and the path from there. Work that changes no other file, such as a call or a visit, writes down what was done: name the file that it is written in.
 # Such as `- open-curriculum-ecosystem/docs/guide.md`.
 writes:
@@ -132,6 +132,10 @@ criteria:
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
+        # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one.
+        # A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`. On a job card each proof has one, and needs no `runs`.
+        # Such as `node scripts/count-pairs.mjs notes/pairs.md`.
+        command:
 # What ends the work before its criteria are met. A delivery plan has at least one. In any other plan give one where something could show that the work is not worth finishing, and otherwise take the field out.
 # Such as `- text: ...`.
 stopping_criteria:

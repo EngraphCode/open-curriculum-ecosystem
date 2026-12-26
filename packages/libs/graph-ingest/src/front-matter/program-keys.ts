@@ -17,6 +17,7 @@ const KEYS = [
   'front_matter_characters',
   'front_matter_comments',
   'ticked_boxes',
+  'left_empty',
   'id_before',
   'read_from',
   'file_path',
@@ -30,6 +31,7 @@ const [
   FRONT_MATTER_CHARACTERS,
   FRONT_MATTER_COMMENTS,
   TICKED_BOXES,
+  LEFT_EMPTY,
   ID_BEFORE,
   READ_FROM,
   FILE_PATH,
@@ -52,6 +54,8 @@ export interface FileFacts {
   readonly frontMatterCharacters: number;
   /** Apart from the comments of the page, which nobody asks for. */
   readonly frontMatterComments: number;
+  /** The fields that the file gives as an empty list, where they may be one. */
+  readonly leftEmpty: readonly string[];
   /** The id that the file had before, where the caller knows of one. */
   readonly idBefore?: string;
   /** True for a file whose page may have any headings, and of which only the title is told. */
@@ -75,6 +79,7 @@ function aboutPlan({
   page,
   frontMatterCharacters,
   frontMatterComments,
+  leftEmpty,
   idBefore,
 }: FileFacts): Record<string, AddedValue> {
   return {
@@ -85,6 +90,7 @@ function aboutPlan({
     [FRONT_MATTER_CHARACTERS]: frontMatterCharacters,
     [FRONT_MATTER_COMMENTS]: frontMatterComments,
     [TICKED_BOXES]: page.tickedBoxes,
+    ...(leftEmpty.length === 0 ? {} : { [LEFT_EMPTY]: [...leftEmpty] }),
     ...(idBefore === undefined ? {} : { [ID_BEFORE]: idBefore }),
   };
 }
