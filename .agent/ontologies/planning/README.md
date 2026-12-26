@@ -124,6 +124,19 @@ SELECT ?plan WHERE {
 In a case, main held nothing until a change says `"mainHeldThis": true`. It then held the plans as the changes before that
 one leave them, and the changes after it are today's.
 
+## Writing a case
+
+A case says only what it changes in the base set, and a block that several cases of a file share stands once, at the
+head of that file, under a name in plain words that says what the block does:
+
+- `texts` holds texts. A change names one in its `from`, `to` or `text`, as `{{shelf agreed}}`.
+- `steps` holds rows of changes. A case names one among its changes, as `{ "do": "the book is written out" }`.
+
+A name with one curly bracket on each side, such as `{shelf}`, is that of an id in `cases/ground.json`. A name that the
+file does not have is refused, and so are a block that no case uses and a text that names another. When a block is
+wanted for the second time, move it to the head of the file. `cases/rules/agreed.json` is written so, with each
+change on a line of its own.
+
 ## Running the cases
 
 `pnpm planning-ontology:check` runs every case, as CI does. While you work on some of the rules, run theirs alone:

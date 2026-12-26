@@ -73,6 +73,20 @@ WHERE { ?subject plan:title ?is . GRAPH plan:onMain { ?subject plan:title ?was }
     expect(errors).not.toContain('proof-kind has no case');
   });
 
+  it('cannot be made where a case names a block that its file does not have', async () => {
+    const refused = { at: ['alpha/work-plan.md'], changes: [{ do: 'a step' }] };
+
+    expect(await run(casesOf('proof-kind', refused))).toStrictEqual({
+      exitCode: 2,
+      output: [],
+      errors: [
+        expect.stringContaining(
+          'proofs.json: a case names "steps: a step", and there is no such block.',
+        ),
+      ],
+    });
+  });
+
   it('runs the cases of one family alone', async () => {
     expect(await run({}, '--family', 'proofs')).toStrictEqual({
       exitCode: 0,

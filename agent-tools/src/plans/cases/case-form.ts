@@ -53,25 +53,43 @@ export function withIds(change: Change, ids: Readonly<Record<string, string>>): 
   return 'before' in change ? { ...change, id: put(change.id) } : change;
 }
 
+/** One step of a case: a change, or the changes that stand once in the file's `steps`, by their name. */
+const step = z.union([change, z.strictObject({ do: z.string() })]);
+
+export type Step = z.output<typeof step>;
+
 const refusal = z.strictObject({
   /** Where the rule refuses: a file, `all plans`, or the address of a part of the ontology. */
   at: z.array(z.string()).min(1),
-  changes: z.array(change).min(1),
+  changes: z.array(step).min(1),
   /** What else is refused, as `<rule> at <place>`, since one fault can break two rules. */
   also: z.array(z.string()).default([]),
 });
 
 export const caseFile = z.strictObject({
+  /** A name for each text that many cases share, for use in a change as `{{name}}`. */
+  texts: z.record(z.string(), z.string()).default({}),
+  /** A name for each row of changes that many cases share, for use in a case as `{ "do": "name" }`. */
+  steps: z.record(z.string(), z.array(change).min(1)).default({}),
   cases: z.array(
     z.strictObject({
       rule: z.string(),
       refused: z.array(refusal).min(1),
-      twins: z.array(z.array(change)).min(1),
+      twins: z.array(z.array(step)).min(1),
     }),
   ),
 });
 
-export type RuleCases = z.output<typeof caseFile>['cases'][number];
+export type CaseFile = z.output<typeof caseFile>;
+
+/** The cases of a rule, with every block that they share typed out. */
+export interface RuleCases {
+  readonly rule: string;
+  readonly refused: readonly (Omit<z.output<typeof refusal>, 'changes'> & {
+    readonly changes: readonly Change[];
+  })[];
+  readonly twins: readonly (readonly Change[])[];
+}
 
 const statements = z.array(z.string()).default([]);
 
