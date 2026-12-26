@@ -28,9 +28,9 @@ You need nothing else on this page to write a plan. A plan is a Markdown file, a
 4. **Check it:** `pnpm agent-tools:plans` names each thing that is wrong, and how to mend it. With nothing wrong, it
    prints which work is ready.
 
-The commands are run from the root of this repository, and need `pnpm agent-tools:build` first. After a pull
-that changes the packages below it, run `pnpm turbo run build --filter=@oaknational/agent-tools...`, since
-`pnpm agent-tools:build` builds only its own workspace.
+The commands are run from the root of this repository, and need `pnpm agent-tools:build` first, and again after a pull.
+After a pull that changes the packages below it, run `pnpm turbo run build --filter=@oaknational/agent-tools...`
+instead, since `pnpm agent-tools:build` builds only its own workspace.
 For the plans of another repository, add `--root <its name>=<whole path of its folder of plans>` to both.
 
 **A new repository first needs three things,** before the first stamp: a git checkout, as `git init -b main` makes; the
