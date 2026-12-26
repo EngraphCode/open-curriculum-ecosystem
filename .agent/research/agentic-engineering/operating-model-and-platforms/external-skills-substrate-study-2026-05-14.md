@@ -48,9 +48,9 @@ I also compared those surfaces with our local substrate: the Practice index,
 Practice Core, agent-collaboration directives, active-claim and comms rules,
 memory patterns, and research-lane conventions
 ([agent collaboration](../../../directives/agent-collaboration.md),
-[active-area rule](../../../rules/register-active-areas-at-session-open.md),
-[comms rule](../../../rules/use-agent-comms-log.md),
-[claims rule](../../../rules/respect-active-agent-claims.md),
+[active-area rule](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/register-active-areas-at-session-open.md),
+[comms rule](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/use-agent-comms-log.md),
+[claims rule](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/respect-active-agent-claims.md),
 [passive-guidance pattern](../../../memory/active/patterns/passive-guidance-loses-to-artefact-gravity.md),
 [agentic-engineering research hub](../README.md)).
 

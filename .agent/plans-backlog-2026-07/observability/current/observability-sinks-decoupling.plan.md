@@ -286,7 +286,7 @@ coverage is not TDD evidence.
 
 ## Plan-Body First-Principles Check
 
-Per [`plan-body-first-principles-check.md`](../../../rules/plan-body-first-principles-check.md):
+Per [`plan-body-first-principles-check.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md):
 
 - **C1 (shape)**: confirm the conformance test asserts a *system state* (telemetry
   persists to a non-Sentry sink), not an implementation detail of the exporter.

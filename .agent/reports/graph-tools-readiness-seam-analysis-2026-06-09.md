@@ -303,7 +303,7 @@ items landed in the plan revision that carries the 🟢 DECISION-COMPLETE flip.
 3. **The indefinite-deferral vocabulary family is now a forbidden trip-list group** in the
    innate-immunity hook (`.agent/hooks/policy.json`, concept `indefinite-deferral`, word-boundary
    regex so agent display names like "Sparking …" never false-positive), catalogued in
-   [`no-hedging-vocabulary.md`](../rules/no-hedging-vocabulary.md). Known pre-existing instances
+   [`no-hedging-vocabulary.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/no-hedging-vocabulary.md). Known pre-existing instances
    on covered surfaces (historical dated reports; PDR-026's warning-usage line; the
    owner-decided 2026-05-09 hold in the monorepo-topology strategic brief; one school-data-search
    gate-discipline line) were left as-is — the matcher blocks only newly-added instances, and

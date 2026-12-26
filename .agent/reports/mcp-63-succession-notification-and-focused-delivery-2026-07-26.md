@@ -138,7 +138,7 @@ This is a
 [PDR-133](../practice-core/decision-records/PDR-133-liveness-classes-and-platform-declaration.md)
 `NOTIFY` lesson, not merely a watcher-process incident. Process, cursor,
 delivery, notification, and cognition are separate capabilities. The
-[canonical watcher rule](../rules/comms-all-channels-watcher.md) already owns
+[canonical watcher rule](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/comms-all-channels-watcher.md) already owns
 the operational distinction. At the capture boundary, whether Codex 0.145.0
 required a permanent platform declaration remained unresolved. Classification
 depended on a deliberate external challenge: a directed event would need to

@@ -210,7 +210,7 @@ deferred**: see the cross-lane note below.
 
 ## Plan-body first-principles check
 
-Per [`plan-body-first-principles-check`](../../../rules/plan-body-first-principles-check.md): the
+Per [`plan-body-first-principles-check`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md): the
 **shape clause** fires at WS-A — the disposition ledger sizes work to unique substance (9 substance
 items, not 13 cycles), and the run must not manufacture homes for the 4 already-covered; the
 **landing-path clause** fires at WS-B — all four on-disk rule forms land in one commit, no partial

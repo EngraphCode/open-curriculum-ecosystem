@@ -252,7 +252,7 @@ manifests over hand-authored copies).
 
 ## Plan-body first-principles check
 
-Fires per [`../../../../rules/plan-body-first-principles-check.md`](../../../../rules/plan-body-first-principles-check.md):
+Fires per [`../../../../rules/plan-body-first-principles-check.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md):
 **shape** — `current/` executable is correct: the owner has decided the packaging
 and asked for the creation plan; the genuine vendor unknowns are contained in a
 non-code w0 gate rather than fabricated into code cycles. **landing-path** — w0

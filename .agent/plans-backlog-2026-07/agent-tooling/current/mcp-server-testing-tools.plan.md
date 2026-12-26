@@ -163,7 +163,7 @@ green; the final validation is the canonical aggregate gate per
 
 ## Plan-Body First-Principles Check
 
-Per [`../../../rules/plan-body-first-principles-check.md`](../../../rules/plan-body-first-principles-check.md):
+Per [`../../../rules/plan-body-first-principles-check.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md):
 the **shape** is grounded in the inspector CLI behaviour verified first-hand 2026-06-08 (argv,
 JSON output, error shapes, no-parallelism); the **landing path** is six co-landed TDD cycles, no
 product code ahead of tests; the **vendor-literal clauses** assert only inspector CLI invocations

@@ -284,7 +284,7 @@ the owner wants enforcement earlier than friction demands it.
 **Rationale**: the two-layer doctrine from the GitHub arc — identity
 layer carries "non-human", content layer carries "which agent + model" —
 applies unchanged. The rule
-[`identify-as-agent-under-shared-credentials`](../../rules/identify-as-agent-under-shared-credentials.md)
+[`identify-as-agent-under-shared-credentials`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/identify-as-agent-under-shared-credentials.md)
 is amended (WS2), not deleted.
 
 ### D10 — Rollout order and platform-behaviour checks
@@ -377,7 +377,7 @@ One PR, two cycles:
   `merge-bot.md`: who needs it, how it works, the write idiom, key
   handling, owner setup record.
 - **2.2** amend
-  [`identify-as-agent-under-shared-credentials`](../../rules/identify-as-agent-under-shared-credentials.md)
+  [`identify-as-agent-under-shared-credentials`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/identify-as-agent-under-shared-credentials.md)
   per D9. Doctrine-class change: the PR is owner-ratified before merge
   per the standing merge rulings.
 

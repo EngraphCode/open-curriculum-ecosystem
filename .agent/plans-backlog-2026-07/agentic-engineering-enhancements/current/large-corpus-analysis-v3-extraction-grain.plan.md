@@ -166,7 +166,7 @@ The workstreams above. WS `author-grain-preserving-prompts` is prompt engineerin
 
 ## Plan-body first-principles check
 
-Per [`plan-body-first-principles-check`](../../../rules/plan-body-first-principles-check.md): the
+Per [`plan-body-first-principles-check`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md): the
 **shape clause** fires at `author-grain-preserving-prompts` — the change is prompt-text only and
 must not reach into `aggregation-*.ts`; if a fix appears to need the aggregation layer, that is a
 signal the diagnosis is wrong, stop and re-ground. The **landing-path clause** fires at

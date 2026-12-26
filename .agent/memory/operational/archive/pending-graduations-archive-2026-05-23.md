@@ -258,7 +258,7 @@ coordinated-session cadence in `use-agent-comms-log.md`.
   Gnarled-Lacustrine sub-2-min-roundtrip resolution).
   Source-surface: user-memory `feedback_inter_agent_comms_first_class.md`,
   napkin §Surprise 4 (this date).
-  Graduation-target: extend [`.agent/rules/use-agent-comms-log.md`](../../../rules/use-agent-comms-log.md)
+  Graduation-target: extend [`.agent/rules/use-agent-comms-log.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/use-agent-comms-log.md)
   to make explicit the workflow ("when another agent's state blocks
   yours and they may still be active: post comms-event with deadline
   - default-action; poll briefly; escalate to owner only if no

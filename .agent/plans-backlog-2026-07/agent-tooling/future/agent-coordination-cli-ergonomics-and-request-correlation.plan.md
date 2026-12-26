@@ -22,8 +22,8 @@ ergonomics and the request/response correlation gap);
 [`agent-tools/src/collaboration-state/cli-options.ts`](../../../../agent-tools/src/collaboration-state/cli-options.ts);
 [`agent-tools/src/collaboration-state/cli-comms-commands.ts`](../../../../agent-tools/src/collaboration-state/cli-comms-commands.ts);
 [`agent-tools/src/collaboration-state/cli-claim-commands.ts`](../../../../agent-tools/src/collaboration-state/cli-claim-commands.ts);
-[`use-agent-comms-log.md`](../../../rules/use-agent-comms-log.md);
-[`register-active-areas-at-session-open.md`](../../../rules/register-active-areas-at-session-open.md)
+[`use-agent-comms-log.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/use-agent-comms-log.md);
+[`register-active-areas-at-session-open.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/register-active-areas-at-session-open.md)
 
 ---
 
@@ -109,7 +109,7 @@ Three concrete classes of friction surfaced inside a single session:
      threads can be wholly invisible to each other for the first 5–30 minutes
      of work — long enough for accidental same-file claims or duplicated
      work. The
-     [register-active-areas-at-session-open](../../../rules/register-active-areas-at-session-open.md)
+     [register-active-areas-at-session-open](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/register-active-areas-at-session-open.md)
      rule mandates a claim, but a *liveness-only* event (not a claim) carries
      less ceremony and could be standardised.
 

@@ -375,7 +375,7 @@ ADR-141, the D3 contract (§Family, the schema rule, `isError`), the D4 contract
 
 ## Plan-body first-principles check
 
-Fires per [`../../../../rules/plan-body-first-principles-check.md`](../../../../rules/plan-body-first-principles-check.md):
+Fires per [`../../../../rules/plan-body-first-principles-check.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md):
 **shape** — the aggregated-tool-family architecture is the established pattern
 (verified first-hand against `executor.ts` + the misconception precedent) and the
 owner-ratified correction of the prior bypass. **landing-path** — one
