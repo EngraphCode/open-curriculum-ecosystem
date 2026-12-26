@@ -35,3 +35,8 @@ rule:ontology-version a plan:Rule ;
   dcterms:identifier "01a2aea3-130b-7b73-a7bc-c9f7ee866796" ;
   rdfs:comment "Counts the versions of the ontology, and compares the last fifteen digits of the version with the digest of its files." ;
   sh:severity sh:Violation .
+
+rule:term-not-declared a plan:Rule ;
+  dcterms:identifier "01a2afab-c7bd-71d0-b46d-cef8699a3630" ;
+  rdfs:comment "Reads each address that a rule names, and compares it with what the ontology declares and with the other vocabularies." ;
+  sh:severity sh:Violation .

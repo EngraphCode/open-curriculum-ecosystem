@@ -1,7 +1,7 @@
 /**
  * What the ontology says of itself, as statements that its own rules can ask for:
- * each rule, whether it is a shape or a query, all that the shapes say, and a mark of the text
- * of its files.
+ * each rule, whether it is a shape or a query, every address that it names, all that the shapes say,
+ * and a mark of the text of its files.
  *
  * @packageDocumentation
  */
@@ -12,6 +12,7 @@ import { markOfText } from '@oaknational/graph-ingest/front-matter';
 import type { RuleQuery } from '@oaknational/graph-validate';
 
 import type { TextFile } from './file-system.js';
+import { namedInQuery, namedInShapes } from './named-terms.js';
 import { VERSION_FILE } from './read-ontology.js';
 import { PLAN, PLANNING, RDF_TYPE, SHACL } from './vocabulary.js';
 
@@ -28,7 +29,14 @@ export function rulesInShapes(shapes: readonly Quad[]): ReadonlySet<string> {
   );
 }
 
-/** Say of each rule that it is one, and put what the shapes say beside it, their closed lists included. */
+/** Say of a rule, or of a shape that is a part of one, which addresses it names. */
+const namesFacts = ([rule, named]: readonly [string, ReadonlySet<string>]): readonly Quad[] =>
+  [...named].map((term) => quad(namedNode(rule), namedNode(`${PLAN}namesTerm`), namedNode(term)));
+
+/**
+ * Say of each rule that it is one, and what it names, and put what the shapes say beside it, their
+ * closed lists included.
+ */
 export function ruleFacts(
   shapes: readonly Quad[],
   ruleQueries: readonly RuleQuery[],
@@ -36,6 +44,8 @@ export function ruleFacts(
   const rules = [...rulesInShapes(shapes), ...ruleQueries.map(({ rule }) => rule)];
   return [
     ...rules.map((rule) => quad(namedNode(rule), namedNode(RDF_TYPE), namedNode(IS_RULE))),
+    ...[...namedInShapes(shapes)].flatMap(namesFacts),
+    ...ruleQueries.flatMap(({ rule, text }) => namesFacts([rule, namedInQuery(text)])),
     ...shapes,
   ];
 }

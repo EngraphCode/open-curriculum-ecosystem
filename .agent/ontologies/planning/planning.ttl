@@ -1129,3 +1129,12 @@ plan:findsPlace a owl:DatatypeProperty ;
   skos:definition "A file or a folder that a plan names, as it is named there, and that is in its repository."@en ;
   rdfs:domain owl:Ontology ;
   rdfs:range xsd:string .
+
+# ---------------- what is said of a rule
+
+plan:namesTerm a owl:ObjectProperty ;
+  dcterms:identifier "01a2afab-c7bd-7e1c-a74e-d8992b4ce441" ;
+  rdfs:label "names term"@en ;
+  skos:definition "An address that a rule names, or a shape that is a part of one: a class, a property, a listed value, or a term of another vocabulary."@en ;
+  rdfs:domain rdfs:Resource ;
+  rdfs:range rdfs:Resource .

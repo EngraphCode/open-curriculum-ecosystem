@@ -352,6 +352,9 @@
             {
               "stampOntology": true
             }
+          ],
+          "also": [
+            "term-not-declared at in no plan (https://example.org/oce/planning-shapes#vision-no-other)"
           ]
         },
         {
@@ -501,6 +504,203 @@
             "ontology": "parts.ttl",
             "from": "    rdf:type plan:proofKind plan:shows plan:runs\n  ) ;\n",
             "to": "    rdf:type plan:proofKind plan:shows\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "term-not-declared",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "plan:toPlan/plan:state plan:named",
+              "to": "plan:toPlan/plan:stat plan:named"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "plan:toPlan/plan:state plan:named",
+              "to": "plan:toPlan/plan:state plan:name"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "a plan:WorkPlan ;",
+              "to": "a plan:Workplan ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "plan:toPlan/plan:state plan:named",
+              "to": "plan:toPlan/<https://example.org/oce/planning#stat> plan:named"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "PREFIX plan: <https://example.org/oce/planning#>",
+              "to": "PREFIX plan: <https://example.org/oce/planing#>"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "PREFIX plan: <https://example.org/oce/planning#>",
+              "to": "BASE <https://example.org/oce/>\nPREFIX plan: <https://example.org/oce/planning#>"
+            },
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "plan:toPlan/plan:state plan:named",
+              "to": "plan:toPlan/<planning/stat> plan:named"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#work-plan-parent)"
+          ],
+          "changes": [
+            {
+              "ontology": "work-plan.ttl",
+              "from": "[ sh:path plan:hasAgreement ; sh:maxCount 0 ]",
+              "to": "[ sh:path plan:hasAgrement ; sh:maxCount 0 ]"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#work-plan-parent)"
+          ],
+          "changes": [
+            {
+              "ontology": "work-plan.ttl",
+              "from": "( plan:criticalAdvisory plan:bugFix plan:maintenance )",
+              "to": "( plan:criticalAdvisary plan:bugFix plan:maintenance )"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "named-with-work-plans.rq",
+            "from": "plan:toPlan/plan:state plan:named",
+            "to": "plan:toPlan/<https://example.org/oce/planning#state> plan:named"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "named-with-work-plans.rq",
+            "from": "# Reads the state",
+            "to": "# Reads `plan:stat`, the state"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "# ---------------- the sections of a page\n",
+            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\n# ---------------- the sections of a page\n"
+          },
+          {
+            "ontology": "vision.ttl",
+            "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
+            "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:colour"
+          },
+          {
+            "ontology": "named-with-work-plans.rq",
+            "from": "a plan:WorkPlan ;",
+            "to": "a plan:WorkPlan ; !plan:colour ?colour ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "parts.ttl",
+            "from": "rule:proof-no-other a sh:NodeShape ;\n",
+            "to": "rule:proof-runs-once a sh:PropertyShape ;\n  dcterms:identifier \"01a2af78-2276-7f88-8781-7c54178e399d\" ;\n  rdfs:comment \"Counts the values.\" ;\n  sh:path plan:runs ; sh:maxCount 1 ;\n  sh:severity sh:Violation ;\n  sh:message \"Give one.\" .\n\nrule:proof-no-other a sh:NodeShape ;\n"
+          },
+          {
+            "ontology": "parts.ttl",
+            "from": "    rdf:type plan:proofKind plan:shows plan:runs\n  ) ;\n",
+            "to": "    rdf:type plan:proofKind plan:shows\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "plan.ttl",
+            "from": "sh:path plan:title ; sh:minCount 1 ;",
+            "to": "sh:path plan:title ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ; sh:minCount 1 ;"
           },
           {
             "stampOntology": true
