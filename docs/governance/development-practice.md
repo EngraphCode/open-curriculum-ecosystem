@@ -347,9 +347,8 @@ the current understanding.
   not just frontmatter and todo checkboxes. Frontmatter is easy to
   keep in sync; prose is where stale truth hides.
 - Plan-following is not principle-following. Re-apply the first
-  question at every elaboration boundary; see
-  `.agent/rules/re-apply-first-question-at-elaboration-boundaries.md`
-  for the runtime discipline.
+  question at every elaboration boundary; the questions for each item
+  that is left are in the skill `plan`, on its page `special-cases`.
 - ADR "Accepted (Revised)" status: use for documentation entropy
   fixes where the core decision is unchanged. Do not supersede —
   it adds overhead for no structural benefit.

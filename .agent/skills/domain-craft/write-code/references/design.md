@@ -1,7 +1,22 @@
-# Design: one owner, no bridge, and definitions as data
+# Design: the need, one owner, no bridge, and definitions as data
 
-Part of [the `write-code` skill](../SKILL-CANONICAL.md). Read this when a second place needs what one place has, when you
+Part of [the `write-code` skill](../SKILL-CANONICAL.md). Read this when you settle the shape of something new, when a second place needs what one place has, when you
 move code into a library, when you replace something, or when you define a vocabulary, entities or the shape of a record.
+
+## Design from the need
+
+Design from the effect that is wanted. That something exists is no reason to keep it, build round it or copy it. The human
+engineer: "Precedent is NOT correctness". Machinery has been built inside a shape that should have gone.
+
+- **Look past the one case to the system that it is an instance of.** Ask whether the boundary itself is the fault, and which
+  one smallest change gives the result. Ask again at each detail and constraint.
+- **Repeated use shows a real need:** meet it at the layer where it belongs, and pave no symptom. Where we control the stack,
+  needs are fixed and shapes are not, however few use them.
+- **"The existing one does it so" speaks for that one's use alone.** Shared packages that fit are reused freely.
+- **When you write or fold a design, look for the words that give it away** ("keep", "preserve", "the existing two", "combine
+  the best of"), and design that part again. A sound building block, or a real requirement by its name, is no fault.
+- **Do not guard the human engineer's past decisions against them.** Where a frame is wrong, reshape it openly, with their yes
+  where it is theirs. A stopgap that they agreed to is valid until the proper form replaces it.
 
 ## A second user has come
 

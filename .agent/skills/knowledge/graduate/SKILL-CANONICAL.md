@@ -129,6 +129,5 @@ Report value and impact:
 decided. `partial slice landed` is a verdict of `session-completion` alone: name the live buffers and their next
 actions.
 
-The commits and the permanent homes are the record
-([`permanent-doc-is-the-consolidation-record`](../../../rules/permanent-doc-is-the-consolidation-record.md)). Report no
+The commits and the permanent homes are the record. Report no
 before/after counts, no ledger, no fitness table and no provenance pointers.

@@ -37,7 +37,7 @@ doubt whether a source is authoritative, treat it as authoritative and quote it.
 
 ## Related
 
-- [`no-hedging-vocabulary`](../../../rules/no-hedging-vocabulary.md) — sibling discipline: specific
+- [`reason`](../../../skills/cognition/reason/SKILL-CANONICAL.md), "A Word in Defence" — sibling discipline: specific
   wording carries load; this is its fidelity-of-quotation counterpart. (Candidate to graduate to a
   rule clause if a second instance recurs, per `new-rule-vs-pdr-clause`.)
 - [`three-levels-of-reference-quality.md`](three-levels-of-reference-quality.md) — adjacent: that

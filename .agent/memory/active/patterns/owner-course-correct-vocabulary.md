@@ -70,8 +70,8 @@ is forming. The named surface holds the canonical cure.
 | "I'll just bypass the hook with `--no-verify`"       | Hook failures treated as obstacles rather than questions                 | `.agent/rules/no-verify-requires-fresh-authorisation.md`; `feedback_hook_failures_are_questions` |
 | "Let me delete `.git/index.lock`"                    | Foreign lock from a parallel agent being misread as stuck state          | `feedback_no_delete_git_lock`; `feedback_no_lock_wait_loops`             |
 | "I'll add `as any` for now"                          | Type assertion at a boundary where schema flow is broken                 | `.agent/rules/strict-validation-at-boundary.md`; type-expert dispatch    |
-| "Cheap option vs proper option"                      | Cheap-cure framing entering an option list                               | `feedback_no_cheap_cure_option`; `.agent/rules/no-hedging-vocabulary.md` |
-| "Maybe", "could", "perhaps"                          | Hedging vocabulary as a softening reflex                                 | `.agent/rules/no-hedging-vocabulary.md`                                  |
+| "Cheap option vs proper option"                      | Cheap-cure framing entering an option list                               | `feedback_no_cheap_cure_option`; the skill `reason`, "A Word in Defence" |
+| "Maybe", "could", "perhaps"                          | Hedging vocabulary as a softening reflex                                 | the skill `reason`, "A Word in Defence"                                  |
 | "Should I run this?" (after the owner already said go) | Re-confirmation drift; converting authorisation into perpetual ask     | `feedback_no_responsibility_passback`                                    |
 | "Trim", "reduction", "savings", "contraction" in doctrine work | Optimisation vocabulary supplanting curation vocabulary        | PDR-003 §Decision-2; napkin entry on holding-vs-reading governance       |
 | "Apply all of X" framing for a redundant surface     | Cycle-count inflation; thoroughness-theatre                              | This file's first-question audit pattern; `patterns/scope-as-goal.md`    |
@@ -108,8 +108,8 @@ Workflow on agent-side self-trigger:
 
 - `.agent/skills/cognition/metacognition/SKILL-CANONICAL.md` — the re-grounding workflow
   this pattern feeds.
-- `.agent/rules/no-hedging-vocabulary.md` — the canonical banned-set
-  for hedging vocabulary, named in several self-trigger entries.
+- the skill `reason`, "A Word in Defence" — on
+  hedging vocabulary, named in several self-trigger entries.
 - `feedback_no_speed_pressure` (auto-memory) — the urge to skip the
   re-grounding action when an owner-side phrase appears is the named
   diagnostic; apply the action precisely *because* the urge appeared.

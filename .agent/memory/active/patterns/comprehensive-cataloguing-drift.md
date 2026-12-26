@@ -9,7 +9,7 @@ proven_in: |
   graph-mvp-arc.plan.md (spine instance, 2026-05-07);
   .agent/plans/connecting-oak-resources/knowledge-graph-integration/current/
   slice-3a + slice-3b plans (reviewer-pass instance, 2026-05-07);
-  .agent/rules/no-moving-targets-in-permanent-docs.md
+  the rule against moving targets in permanent documents
   (rule-extension instance, 2026-05-06)
 proven_date: 2026-05-09
 related_findings: historical-napkin-synthesis-2026-05-09 §F2
@@ -77,7 +77,7 @@ commitment.
 
 ### Instance 3 — Rule-extension self-violation (Hidden 2026-05-06)
 
-Extending `no-moving-targets-in-permanent-docs.md` with a new
+Extending the rule against moving targets in permanent documents with a new
 "Citation Directionality" clause did not first scan the rule body
 itself. The rule's own `## Source Landing` footer cited a source
 plan — the exact prohibition the new clause forbids. Self-violation

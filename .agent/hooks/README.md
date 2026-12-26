@@ -52,6 +52,14 @@ TypeScript, with no hand-authored shim (the
 the owner's word of 2026-09-16: a shim is a last resort), and the surviving hand-authored
 `.mjs` shims are deletion candidates, not templates.
 
+**The tracked settings hold no `ask`**: each command is allowed or refused. An
+`ask` stops a session that nobody attends, and a targeted refusal is passed by a
+shortened option. The human engineer: "I absolutely need all seats to be able to
+push without me". Sort a command that leaves the list by its forms: those that
+keep work are allowed, those that discard it are refused. Where safety hangs on
+the arguments, refuse the whole command until a guard reads arguments, since the
+settings match only its beginning.
+
 The Codex identity hook does **not** activate the canonical `sessionStart`
 grounding reminder in `policy.json`, and it does not enforce the canonical
 destructive-command or content policy. Those guards remain Claude Code

@@ -159,6 +159,20 @@ not a box to tick.
    scan for the common failures: premature solution, hidden values dressed as technical, evidence
    theatre, abstraction drift, local optimisation.
 
+## A Word in Defence
+
+When a word in your own text defends a choice or an unfinished thing, get the evidence, do the work,
+say plainly what is true, or reverse the choice. Do not look for a better word: the label travels
+between records faster than the defect, and others then decide by it.
+
+- The words are "legitimately", "warranted", "justified", "acceptable because", and any label that
+  makes a known defect sound handled, such as a "standing workaround", when it has neither a cure
+  under way nor a ratified policy. The human engineer: "any time I see the word legitimate I know
+  you don't actually believe what you are saying".
+- A mitigation is written with the ticket or plan that ends it, and what ends it, in the same
+  sentence.
+- An agreed name for a kind of thing is not meant.
+
 ## The Success Test
 
 This skill has paid its way only if it **changed a framing, surfaced a warrant, or altered a

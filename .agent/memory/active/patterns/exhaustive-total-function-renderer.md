@@ -51,7 +51,6 @@ widening surfaced every affected dispatch site at compile time.
 
 ## Related
 
-- `use-result-pattern` / no-throw doctrine (ADR-088);
-  `strict-validation-at-boundary`; `closed-shape-design-optionality`.
+- The no-throw doctrine (ADR-088), and `principles.md`, "Strict and Complete".
 - `validate-sampled-schema-against-complete-corpus` — the companion
   gate that keeps the union honest against the full corpus.

@@ -164,9 +164,9 @@ doctrine-consolidation plan; landing date TBD).
 
 The first installed tripwire is:
 
-- **Always-applied rule** at
-  [`.agent/rules/plan-body-first-principles-check.md`](../../../rules/plan-body-first-principles-check.md)
-  (authored in Session 1 Task 1.4 of the staged plan; front-
+- **The questions before a plan**, now in the skill
+  [`plan`](../../../skills/planning/plan/references/special-cases.md)
+  (first authored in Session 1 Task 1.4 of the staged plan; front-
   loaded to cover Sessions 2–3 before the full bundle lands).
 
 Further Family-A tripwires (target: at least two complementary
@@ -178,7 +178,7 @@ prompt that asks the inherited-framing question by name.
 
 ## Forward References
 
-- **[`.agent/rules/plan-body-first-principles-check.md`](../../../rules/plan-body-first-principles-check.md)** —
+- **[The questions before a plan](../../../skills/planning/plan/references/special-cases.md)** —
   the first installed Family-A tripwire that cites this pattern.
 - **Perturbation-Mechanism Bundle PDR** — [PDR-029](../../../practice-core/decision-records/PDR-029-perturbation-mechanism-bundle.md)
   (landed Session 3, 2026-04-21; amended twice 2026-04-21).

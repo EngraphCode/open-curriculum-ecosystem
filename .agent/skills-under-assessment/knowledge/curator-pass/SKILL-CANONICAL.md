@@ -125,7 +125,7 @@ buffer is allowed to hold trigger-and-home-gated candidates.
 Where the buffer carries records of curation work or records of
 what graduated, remove them (the buffer is buffer only). The commit
 that routed the substance and the substance's permanent home are the
-record (`permanent-doc-is-the-consolidation-record`), so no file is
+record, so no file is
 authored to hold a graduation record or a record of the curation
 work.
 
@@ -145,8 +145,7 @@ Emit a single comms broadcast naming the pass. The broadcast carries the
 substance the pass surfaced (defect descriptions, adoption-gap findings,
 home-gap proposals) plus any carry-forward for the next pass and the
 substrate-care signals (what changed health-wise). The commit(s) plus the
-homed substance are the durable record
-(`permanent-doc-is-the-consolidation-record`).
+homed substance are the durable record.
 
 ## Forbidden moves
 
@@ -165,7 +164,7 @@ A curator pass MUST NOT:
   curator surfaces the proposal; the owner ratifies.
 - Author a record of the pass. Substance has one permanent home;
   the commit that homed it and the close-of-pass broadcast point at
-  it (`permanent-doc-is-the-consolidation-record`).
+  it.
 
 ## Closeout
 

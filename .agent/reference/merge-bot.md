@@ -429,6 +429,10 @@ exceptions in the rule
    **never add the app to the bypass actors of any ruleset that can stop a
    merge into the default branch, except a separate one that holds only the
    code-owner review gate** — a bypass-capable bot is the disease this design cures.
+   This holds for a personal bot as for a shared one: it merges what the checks
+   refuse. Propose no ruleset that would make the human engineer's approval
+   needed for every ordinary push, since it stops all sessions while they
+   sleep: "I absolutely need all seats to be able to push without me".
 7. Prove it: `pnpm agent-tools merge-bot mint-token --scope pull-request-work` exits 0 and prints a
    token; a merge attempt against a PR with a red required check must be
    REFUSED — that refusal is the feature.

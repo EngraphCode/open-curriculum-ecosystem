@@ -29,7 +29,7 @@ const regexGroup: ScopedContentBlockGroup = {
   patterns: [String.raw`\bparked\b`, String.raw`\bon hold\b`],
   include_paths: ['.agent/plans/'],
   exclude_paths: [],
-  citation: 'no-hedging-vocabulary.md §Indefinite-deferral vocabulary',
+  citation: 'principles.md §Strict and Complete',
   reappraisal: 'Name the gate and the decision, or delete the item.',
 };
 

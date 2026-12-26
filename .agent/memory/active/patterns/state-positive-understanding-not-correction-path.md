@@ -25,8 +25,7 @@ that reuses your own contemplative imagery, narrating a journey to a
 reader who never held the misconception. A sibling failure is reaching for
 validity-asserting hedges to defend a state you don't actually believe is
 right — the canonical catalogue and discipline live in
-[`no-hedging-vocabulary`](../../../rules/no-hedging-vocabulary.md)
-§validity-asserting vocabulary.
+[`reason`](../../../skills/cognition/reason/SKILL-CANONICAL.md), "A Word in Defence".
 
 ## The cure
 

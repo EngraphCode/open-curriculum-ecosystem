@@ -28,8 +28,8 @@ export const COMMS_GATED_CONCEPTS: readonly string[] = [
  * Tags whose events are exempt from the comms concept gates, by the
  * recursive-exclusion principle: a structural enforcer that names its own
  * pathogen must exclude the surfaces that define or correct the pathogen
- * (precedent: the hook policy's `exclude_paths` lets `principles.md` and
- * `no-hedging-vocabulary.md` catalogue the words they forbid). Tagged
+ * (precedent: the hook policy's `exclude_paths` lets `principles.md`
+ * catalogue the words it forbids). Tagged
  * `failure-mode` / `behaviour-note` events are the PDR-066 capture channel —
  * they legitimately QUOTE a trip-list phrase to correct it. This is a
  * principled exemption on the event's declared nature, not an override

@@ -31,8 +31,7 @@ understand it, route it, and decide:
 - `carried-forward`: still valid and undecided, with its trigger and next action. This is for an honest handoff in the
   middle of a pass, or for `session-completion`. It never completes a dedicated pass.
 
-These are your reasoning. Write no ledger, note or report of them: the commit and the home are the record
-([`permanent-doc-is-the-consolidation-record`](../../../../.agent/rules/permanent-doc-is-the-consolidation-record.md)).
+These are your reasoning. Write no ledger, note or report of them: the commit and the home are the record.
 
 ## Pre-Archive Verification Gate
 

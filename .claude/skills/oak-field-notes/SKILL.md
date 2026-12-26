@@ -173,6 +173,12 @@ next session:
   doctrine lives in step 6e.2 of
   [`session-handoff`](../../../.agent/skills/checkpoint/references/session-handoff.md).
 
+Give the fact, the correction and the cure, and never the human engineer's
+tone, mood or way of correcting: a public record is no place to judge a
+person's state of mind. This holds for messages, commits, pull requests and
+thread records too, and not for a file
+in which an agent writes of its own session, which is never trimmed for it.
+
 Be specific. "Made an error" is useless. "Assumed the API
 returns a list but it returns a paginated object with `.items`"
 is actionable.

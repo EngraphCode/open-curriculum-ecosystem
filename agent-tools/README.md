@@ -82,6 +82,18 @@ shortcuts to the same built `dist/src/bin/agent-tools.js` file; they no longer
 run `pnpm -s build` before every invocation. After editing `agent-tools`
 source, run `pnpm agent-tools:build` once before using those built CLI scripts.
 
+**Run the agent tools only as built, through the `pnpm agent-tools` commands,
+never with a build inside the call.**
+
+- Build once after you edit their source, merge the default branch or switch
+  branch, and the primary checkout's at once after a merge.
+- Call them after a running check or build has ended, not during it.
+- A branch that changes the shape of shared state never runs its tool on the live
+  state: a command that only reads may migrate it. One early migration stopped
+  every seat's heartbeat.
+- Your name and id come from the tool at each use, with `--seed` only where no
+  seed is set. If the name changes under one id, go by both and say so.
+
 Examples:
 
 ```bash
@@ -229,7 +241,7 @@ type alias trips `noUnusedLocals`, so delete it rather than de-export
   overview.
 
 The norm exists because source-grep is an unreliable fallback under
-in-flight refactors (see [`use-built-agent-tools-cli.md`](../.agent/rules/use-built-agent-tools-cli.md)):
+in-flight refactors:
 the source structure can change between agent invocations, so the CLI
 help text must be the canonical discovery surface. Owner direction
 2026-05-05 after the 7-agent coordination session. Source: Claude

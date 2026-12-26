@@ -98,5 +98,5 @@ registry and consume it whole.
 - [`crosswalk-before-reconciling-drifted-docs.md`](crosswalk-before-reconciling-drifted-docs.md)
   — the sibling where "crosswalk" is an analysis move over two *documents*; this
   pattern bounds when a *built* crosswalk artefact is ever legitimate.
-- [`.agent/rules/verify-data-supports-shape-before-building.md`](../../../rules/verify-data-supports-shape-before-building.md)
+- [`write-code`, design](../../../skills/domain-craft/write-code/references/design.md), "Does the data support it"
   — the upstream check that the authoritative data actually carries the shape.
