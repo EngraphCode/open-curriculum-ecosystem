@@ -1,6 +1,6 @@
 ---
 name: oak-graduate
-description: "Graduate what has built up across sessions into durable homes: lessons, distilled entries, the field notes, Practice Core drift. Use when a session close's gate fires, or for a dedicated pass run until done. Not for session capture (checkpoint)."
+description: "Graduate what has built up across sessions into durable homes: lessons, the field notes, Practice Core drift. Use when a session close's gate fires, or for a dedicated pass run until done. Not for session capture (checkpoint)."
 ---
 
 <!-- Generated from `.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -28,7 +28,7 @@ distil-and-graduate edge of capture → distil → graduate → enforce (ADR-150
 - A plan or milestone has closed.
 - Settled doctrine or design rationale stands only in ephemeral artefacts.
 - The practice box holds incoming material.
-- Field notes, `distilled.md`, patterns or fitness pressure need convergence work.
+- Field notes, patterns or fitness pressure need convergence work.
 - Repeated surprises or corrections suggest a change to a skill, role template, check or code, an ADR, or a governance
   change. They never suggest a new rule: [`author-skills`](../../../.agent/skills/lever-authoring/author-skills/SKILL-CANONICAL.md) says
   where such a requirement goes.
@@ -79,7 +79,7 @@ _"Budget consumed"_, _"out of scope"_, _"for later"_, _"next session"_ and _"ran
 ## Learning Preservation Overrides Fitness Pressure
 
 **Writing knowledge to a shared record is NEVER blocked by a fitness limit**, SOFT, HARD or CRITICAL. This holds for the
-field notes, `distilled.md`, patterns, thread records, repo-continuity, the communication log, conversations,
+field notes, patterns, thread records, repo-continuity, the communication log, conversations,
 escalations, claims, and every other surface that records shared state.
 
 When a write would push a file past its target or limit, only two answers are valid:

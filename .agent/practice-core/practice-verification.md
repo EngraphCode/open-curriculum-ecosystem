@@ -119,8 +119,6 @@ consolidation, and transplantation close.
 - **Capture surface**: session-local observation storage (field notes or
   equivalent) exists and is used, including Practice/tooling feedback from
   host-local implementations of Practice capabilities.
-- **Refinement surface**: settled-rules surface (distilled.md or
-  equivalent) exists and is read at session start.
 - **Graduation workflow**: `graduate` (or equivalent)
   workflow exists with steps covering pattern extraction, doctrine
   scan (ADR- and PDR-shaped), graduation to permanent homes, and
@@ -217,7 +215,7 @@ and the Practice is structurally present but inert.
    package), `.agent/directives/AGENT.md` (repo entry point), and
    `.agent/practice-index.md` (local bridge from Core to live estate).
 2. **Memory layer** — `.agent/memory/active/field-notes.md`,
-   `.agent/memory/active/distilled.md`, `.agent/memory/active/patterns/README.md`. If
+   `.agent/memory/active/patterns/README.md`. If
    always-active skills reference these files, they must exist on first
    real use.
 3. **Continuity host** — one explicit surface for the continuity contract

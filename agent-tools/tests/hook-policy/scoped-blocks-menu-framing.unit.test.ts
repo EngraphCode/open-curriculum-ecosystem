@@ -31,7 +31,6 @@ const sharedIncludePaths = [
 
 const sharedExcludePaths = [
   'principles.md',
-  'distilled.md',
   'PDR-043',
   'PDR-044',
   'PDR-047',

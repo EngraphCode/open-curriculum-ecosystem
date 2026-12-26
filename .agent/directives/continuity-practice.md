@@ -27,7 +27,6 @@ and historical explanation collapse into one file.
 | `.agent/memory/operational/repo-continuity.md` | Compact repo-level active state |
 | `.agent/memory/operational/threads/<slug>.next-session.md` | Per-thread identity, landing target, and lane state |
 | `.agent/memory/active/field-notes.md` | Session observations, surprises, and corrections |
-| `.agent/memory/active/distilled.md` | Refined cross-session lessons conserved between capture and graduation |
 | Permanent docs, ADRs, PDRs, rules | Graduated doctrine and enforcement |
 
 The rule of thumb: if a claim should remain true across many sessions,
@@ -57,7 +56,7 @@ This section is scoped to the **continuity surfaces** —
 journal-shaped records and registers beside them that accumulate finished
 history (`director-handoff.md`, `frictions-register.md` and
 `review-cost-ledger.md`, where the estate keeps them). Other surface
-types (the field notes, distilled, buffers) have their own disposition notes
+types (the field notes, buffers) have their own disposition notes
 and lifecycles; nothing here changes them or the fitness apparatus.
 
 The fitness checker **only surfaces a signal** when a surface crosses its
@@ -218,7 +217,7 @@ Triggers include:
 - plan or milestone closure;
 - settled doctrine or design rationale stranded in ephemeral artefacts;
 - practice exchange that needs processing;
-- field notes, distilled, pattern, or fitness pressure that requires action;
+- field notes, pattern, or fitness pressure that requires action;
 - repeated surprises suggesting a rule, skill change, check, ADR, or PDR;
 - documentation drift or stale cross-references that need graduation.
 
@@ -296,7 +295,7 @@ The pipeline is:
 `capture -> distil -> graduate -> enforce`
 
 - **Capture** surprises and corrections in the field notes as they happen.
-- **Distil** recurring or high-signal observations into `distilled.md`.
+- **Distil** in the `graduate` pass: state each lesson whole. It has no page of its own.
 - **Graduate** stable understanding into the skill, role template, check or
   code that is open when it matters, or an ADR, PDR, governance doc,
   README, TSDoc, or rule.

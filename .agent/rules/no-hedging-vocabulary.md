@@ -216,8 +216,8 @@ OCE's hook scopes its governance documents directory as well, its elaboration-do
 
 ## Excluded Surfaces (Why)
 
-- `principles.md` and `distilled.md` — these documents *catalogue*
-  the trip-list and must reference its members.
+- `principles.md` — it *catalogues* the trip-list and must reference
+  its members.
 - `PDR-043` and `PDR-044` — define the rush-impulse vocabulary and
   the memetic-immune-system pathogens; same reason.
 - `archive/` — historical material, not live doctrine.

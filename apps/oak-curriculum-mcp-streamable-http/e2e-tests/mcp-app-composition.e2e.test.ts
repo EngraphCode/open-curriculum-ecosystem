@@ -16,7 +16,6 @@
  * post-deploy probes in the UAT guide (rows 10.4 to 10.6) cover that.
  *
  * @see .agent/plans/sdk-and-mcp-enhancements/active/mcp-app-ui-preview-regression.plan.md
- * @see .agent/memory/active/distilled.md line 151 — "pieces vs composition" gap
  */
 
 import { once } from 'node:events';

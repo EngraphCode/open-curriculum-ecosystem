@@ -126,7 +126,7 @@ The protocol's design doctrine now lives in canonical surfaces:
   — tripwire mechanics, definition of "area", shared-state always-
   writable absolutism, commit-window claim handling, discovery
   surfaces.
-- **Distilled doctrine**: [`distilled.md`](../../../memory/active/distilled.md)
+- **Distilled doctrine**: `distilled.md`
   — claims-registry summary, shared-state writability summary.
 - **Lifecycle integration**: [`consolidate-docs § 7e`](../../../commands/consolidate-docs.md)
   — stale-claim audit; start-right-quick / start-right-thorough /

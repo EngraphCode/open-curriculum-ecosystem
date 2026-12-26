@@ -24,9 +24,8 @@ decisions (`docs/architecture/architectural-decisions/`).
   ADR and leave this document in place as the evidence trail.
 - **Execution instructions** — those are plans (`.agent/plans/**`).
 - **Session observations** — those are field notes
-  (`.agent/memory/active/field-notes.md`) distilled into rules
-  (`.agent/memory/active/distilled.md`) and the skill, role template, check or code that is
-  open when it matters.
+  (`.agent/memory/active/field-notes.md`), which graduate into the skill, role template,
+  check or code that is open when it matters.
 - **Reference documentation** — those are READMEs and TSDoc.
 
 ## Document shape
@@ -76,8 +75,6 @@ so chronological order is preserved without requiring metadata reads.
 
 ```text
 field notes (ephemeral observations)
-   ↓ distil
-distilled.md (refined rules)
    ↓ graduate (if stable + has natural home)
 skills / role templates / checks / code / ADRs / governance docs / plans
 ```

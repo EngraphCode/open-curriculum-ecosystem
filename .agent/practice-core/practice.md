@@ -207,44 +207,41 @@ both.
 ```mermaid
 graph LR
     W[Work] -->|"mistakes &<br/>discoveries"| C["Capture<br/><i>field notes · checkpoint</i>"]
-    C -->|"~500 lines"| R["Refine<br/><i>distilled</i>"]
-    R -->|"settled patterns"| G["Graduate<br/><i>permanent docs</i>"]
-    R -->|"proven abstractions"| P[Code Patterns]
+    C -->|"settled lessons"| G["Graduate<br/><i>permanent docs</i>"]
+    C -->|"proven abstractions"| P[Code Patterns]
     G -->|"update"| E["Enforce<br/><i>rules & directives</i>"]
     E -->|"govern"| W
     P -->|"inform"| W
 ```
 
-### Six Audiences
+### Five Audiences
 
 | Stage        | Artefact                                | Audience                                | Fitness governor                                                                                  |
 | ------------ | --------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| **Capture**  | Field notes                                  | Current session                         | ~500 lines → distillation                                                                         |
-| **Refine**   | Distilled learnings                     | Future agents                           | ~200 lines → extraction to permanent docs                                                         |
+| **Capture**  | Field notes                                  | The session, and each pass that homes a lesson | ~500 lines → graduation                                                                           |
 | **Graduate** | ADRs, governance docs, READMEs, TSDoc   | Everyone — humans and agents            | Per-file fitness frontmatter → split by responsibility                                            |
 | **Enforce**  | Rules, directives, always-applied rules | All agents, automatically               | `fitness_line_target`/`fitness_line_limit` frontmatter on directives (three-zone fitness model)    |
 | **Inform**   | Code patterns                           | Engineers facing a recognised situation  | Barrier: broadly applicable, proven, recurring, stable. Practice-relevant patterns may travel via the exchange pack |
 | **Explore**  | Design-space explorations               | Future decision-makers (human + agent)   | Host-repo fitness on the explorations file; stable `active` / `informed-adr-<N>` / `informed-plan-<name>` / `superseded-by-<ref>` status lines |
 
-Not everything in the field notes survives distillation, and not everything distilled graduates to
-permanent documentation. Each transition raises the bar. Explorations sit **sideways** — they are
+Not everything in the field notes graduates to permanent documentation.
+Explorations sit **sideways** — they are
 option-weighing design-space documents between observation and decision. An exploration may inform
 an ADR, inform a plan, or remain `active` indefinitely pending a triggering event. They are
 durable (unlike field notes) and structured (unlike chat), and their conclusions graduate to ADRs or
 plans — the exploration file remains as the reasoning trail the decision cites. The
-consolidation workflow drives graduation — it checks which distilled
-entries have settled into permanent Practice artefacts and moves them to
-their discoverable permanent home.
+consolidation workflow drives graduation — it moves each settled lesson from
+the field notes to the text or check that is open when it matters, and then
+takes the note out. A lesson with no home yet stays in the field notes, and
+each pass decides it again.
 
 ### Fitness Functions
 
 Every stage has a governor that prevents unbounded growth. Without these, the knowledge loop
 simply moves the accumulation problem downstream.
 
-- **Field notes** → ~500 lines triggers distillation (via the consolidation workflow): extract
-  high-signal patterns, archive the rest
-- **Distilled** → target <200 lines; the primary reduction mechanism is extracting settled
-  entries to permanent docs, not compression
+- **Field notes** → ~500 lines triggers a graduation pass (the consolidation workflow): move each
+  settled lesson to its home, archive what is processed, keep what has no home yet
 - **Permanent docs** → each file declares four fitness fields (three-zone fitness
   model — host-side adoption recorded in the practice-index Concept ↔ ADR map):
   `fitness_line_target` (soft), `fitness_line_limit` (hard),
@@ -312,7 +309,6 @@ then choose the home.
 
 - **Field notes** — `.agent/memory/active/field-notes.md` — written continuously during every
   session
-- **Distilled** — `.agent/memory/active/distilled.md` — curated lessons, read when `start-right` says
 - **Pattern instances (repo-local)** — `.agent/memory/active/patterns/` — specific,
   ecosystem-grounded instances of engineering patterns proven in the host repo
 - **Practice Decision Records (portable)** — `.agent/practice-core/decision-records/`
@@ -382,7 +378,7 @@ graph LR
   Timestamps in collaboration state are UTC ISO 8601 with trailing `Z`;
   owner-local time is prose context only.
   The shared-state contract: claims surface coordination, never refuse
-  entry. Shared-state knowledge surfaces (field notes, distilled, patterns,
+  entry. Shared-state knowledge surfaces (field notes, patterns,
   thread records, repo-continuity, comms log, conversations, escalations,
   claims) are ALWAYS writable and ALWAYS commit-includable regardless of
   any active claim — deliberate anti-log-jam tradeoff. Each lane commits in
@@ -410,7 +406,7 @@ graph LR
 | `.agent/directives/`                                                       | Principles, rules, and operational directives                                                                                                                   |
 | `.agent/practice-core/`                                                    | Practice Core package: plasmid trinity, entry points, changelog, provenance, and required directories (`decision-records/` for portable Practice governance / PDRs / universal patterns, `incoming/` for the Practice Box) |
 | `.agent/plans/`                                                            | Plans, of the kinds that the host's planning skill gives, and their templates                                                                                   |
-| `.agent/memory/`                                                           | Institutional memory in three modes (see the host repo's `memory/` README via the practice-index): `active/` — knowledge loop (field notes, distilled, patterns); written during sessions; searched when needed. `operational/` — continuity (repo-continuity, threads, tracks); refreshed per session; read at session resume. `executive/` — organisational contract (artefact inventory, reviewer catalogue, platform-surface matrix); refreshed only when artefact architecture evolves; ad-hoc lookup when taking a governed action. |
+| `.agent/memory/`                                                           | Institutional memory in three modes (see the host repo's `memory/` README via the practice-index): `active/` — knowledge loop (field notes, patterns); written during sessions; searched when needed. `operational/` — continuity (repo-continuity, threads, tracks); refreshed per session; read at session resume. `executive/` — organisational contract (artefact inventory, reviewer catalogue, platform-surface matrix); refreshed only when artefact architecture evolves; ad-hoc lookup when taking a governed action. |
 | `.agent/state/`                                                            | Live host-local state for operational coordination; collaboration state records shared log entries, active claims, closed claim history, decision threads, sidebars, joint decisions, and escalations. |
 | `.agent/experience/`                                                       | Experiential records across sessions                                                                                                                            |
 | `.agent/skills/`                                                           | Canonical skills — session workflows and passive capabilities (platform-agnostic)                                                                               |

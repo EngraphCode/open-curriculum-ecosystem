@@ -25,15 +25,14 @@ or prior plans without re-checking.
 ## Anti-pattern
 
 A technical claim is stated in a session (e.g. "the SDK has only one
-callback slot"). It is recorded in the napkin. It is distilled into
-`distilled.md`. It is cited in TSDoc. It is repeated in plans. At no
-point does anyone read the actual source to check — and the claim is
-wrong.
+callback slot"). It is recorded in the field notes. It is cited in
+TSDoc. It is repeated in plans. At no point does anyone read the actual
+source to check — and the claim is wrong.
 
 ## Why it matters
 
 Ephemeral notes are hypotheses. Permanent documentation is assertions.
-The distillation pipeline (`napkin → distilled.md → permanent docs`)
+The pipeline (`field notes → permanent docs`)
 amplifies confidence without adding evidence. Each step feels more
 authoritative than the last, but none of them verified the original
 observation.
@@ -42,7 +41,7 @@ observation.
 
 - Before writing a claim about SDK/library behaviour into TSDoc or
   governance docs
-- Before carrying a napkin observation into `distilled.md`
+- Before carrying a field note into a permanent home
 - When a plan cites a technical constraint — verify it still holds
 - When a user corrects you — check the source immediately, do not
   rationalise
