@@ -23,7 +23,7 @@ rule:human-proof-below a plan:Rule ;
 
 rule:known-level a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa70-7143-bb58-df236f503c55" ;
-  rdfs:comment "Counts the levels of each file, from its `type`, against the six levels of the ontology and the decision record." ;
+  rdfs:comment "Counts the levels of each file, from its `type`, against the six levels of the ontology and the three other kinds of file: a decision record, a thing in use and a request." ;
   sh:severity sh:Violation .
 
 rule:page-title a plan:Rule ;

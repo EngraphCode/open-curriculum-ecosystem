@@ -69,6 +69,7 @@ The families of the rules that are queries:
 | `order`        | What comes before what: waits and places in an order                 |
 | `paths`        | The files that a plan names, and where the plan itself is            |
 | `repositories` | Which repositories a run reads together                              |
+| `requests`     | What one request says of another                                     |
 | `states`       | The state of a plan beside those of the plans above and below it     |
 | `writes`       | What two plans change, and how they are related                      |
 

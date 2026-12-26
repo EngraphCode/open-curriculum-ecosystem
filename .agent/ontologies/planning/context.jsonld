@@ -11,6 +11,7 @@
     "JobCard": "https://example.org/oce/planning#JobCard",
     "DecisionRecord": "https://example.org/oce/planning#DecisionRecord",
     "ThingInUse": "https://example.org/oce/planning#ThingInUse",
+    "Request": "https://example.org/oce/planning#Request",
     "version": {
       "@id": "https://example.org/oce/planning#hasVersion",
       "@type": "@id",
@@ -123,6 +124,29 @@
       "@context": {
         "text": "https://example.org/oce/planning#text"
       }
+    },
+    "wordings": {
+      "@id": "https://example.org/oce/planning#hasWording",
+      "@context": {
+        "text": "https://example.org/oce/planning#text",
+        "at": {
+          "@id": "https://example.org/oce/planning#saidAt",
+          "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+        }
+      }
+    },
+    "standing": {
+      "@id": "https://example.org/oce/planning#standing",
+      "@type": "@vocab",
+      "@context": {
+        "open": "https://example.org/oce/planning#requestOpen",
+        "settled": "https://example.org/oce/planning#requestSettled",
+        "holds for all work": "https://example.org/oce/planning#requestForAllWork"
+      }
+    },
+    "replaced_by": {
+      "@id": "https://example.org/oce/planning#replacedBy",
+      "@type": "@id"
     },
     "agreed": {
       "@id": "https://example.org/oce/planning#hasAgreement",
