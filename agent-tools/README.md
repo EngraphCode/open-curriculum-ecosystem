@@ -97,7 +97,8 @@ ontology. It prints which folder each repository's plans are read from, and what
 is wrong, from the vision down: a plan stands before those that it is above, and what is wrong in
 its own fields before what follows from its links. So mend the first fault first. Then it prints which delivery plans are in progress; which work plans are
 ready, in the order in which to take them up; what each of the others waits for;
-and what is stated with nobody acting on it. `--map` adds what serves
+what is stated with nobody acting on it; and which proofs name a file that is not
+there, and that no plan writes yet. `--map` adds what serves
 what. By itself it reads this repository's own plans. For another repository's,
 give `--root <repository>=<whole path>`, with the folder that holds them.
 `--files` gives the checkout of a repository whose files the plans name, and

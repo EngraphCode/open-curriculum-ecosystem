@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 
-import type { BlockedRow, LivePlan, PlanName } from './answer-rows.js';
+import type { BlockedRow, LivePlan, PlanName, UnwrittenProof } from './answer-rows.js';
 import type { Answers, MapNode, NobodyActing, NotReady } from './answers.js';
 import { inOrder } from './in-order.js';
 import { onOneLine, section } from './print.js';
@@ -42,6 +42,9 @@ const notReadyLines = ({ plan, blockers }: NotReady): readonly string[] => [
 
 const actingLine = ({ plan, why }: NobodyActing): string => lineOf(plan, ACTING_WORDS[why]);
 
+const unwrittenLine = ({ plan, file }: UnwrittenProof): string =>
+  lineOf(plan, `it is proved by \`${file}\`, which is not there`);
+
 /** A plan and all that stands under it, two spaces to a level. */
 function nodeLines({ plan, state, under }: MapNode, indent: string): readonly string[] {
   const line = state === undefined ? headOf(plan) : lineOf(plan, state);
@@ -54,12 +57,13 @@ export interface AnswerSections {
   readonly ready: readonly string[];
   readonly notReady: readonly string[];
   readonly nobodyActing: readonly string[];
+  readonly unwrittenProofs: readonly string[];
   readonly map: readonly string[];
 }
 
 /** The answers, each section by itself. */
 export function printAnswers(answers: Answers): AnswerSections {
-  const { inProgress, ready, notReady, nobodyActing, map } = answers;
+  const { inProgress, ready, notReady, nobodyActing, unwrittenProofs, map } = answers;
   return {
     inProgress: section('In progress', inProgress.map(progressLine).toSorted(inOrder)),
     ready: section('Ready', ready.map(headOf)),
@@ -67,6 +71,10 @@ export function printAnswers(answers: Answers): AnswerSections {
     nobodyActing: section(
       'Stated with nobody acting',
       nobodyActing.map(actingLine).toSorted(inOrder),
+    ),
+    unwrittenProofs: section(
+      'Proofs that nobody writes yet',
+      unwrittenProofs.map(unwrittenLine).toSorted(inOrder),
     ),
     map: section(
       'What serves what',

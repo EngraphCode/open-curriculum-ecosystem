@@ -67,6 +67,7 @@ describe('what is ready and what is not', () => {
       ready: ['Ready (0)', 'none'],
       notReady: ['Not ready (0)', 'none'],
       nobodyActing: ['Stated with nobody acting (0)', 'none'],
+      unwrittenProofs: ['Proofs that nobody writes yet (0)', 'none'],
       map: ['What serves what (0)', 'none'],
     });
   });

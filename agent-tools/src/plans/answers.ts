@@ -1,6 +1,6 @@
 /**
  * What is in progress, which work is ready, what the rest waits for, what is stated with
- * nobody acting on it, and what serves what: the rows of the answer queries, joined.
+ * nobody acting on it, which proofs nobody writes yet, and what serves what: the rows of the answer queries, joined.
  *
  * What a query already says is not judged again here.
  *
@@ -16,12 +16,14 @@ import {
   readMapRow,
   readName,
   readRows,
+  readUnwrittenProof,
   type AnswerError,
   type BlockedRow,
   type LivePlan,
   type MapRow,
   type Origins,
   type PlanName,
+  type UnwrittenProof,
 } from './answer-rows.js';
 
 /** The rows of the answer queries. */
@@ -30,6 +32,7 @@ export interface AnswerRows {
   readonly blocked: readonly Row[];
   readonly livePlans: readonly Row[];
   readonly idle: readonly Row[];
+  readonly unwrittenProofs: readonly Row[];
   readonly map: readonly Row[];
 }
 
@@ -58,6 +61,7 @@ export interface Answers {
   readonly ready: readonly PlanName[];
   readonly notReady: readonly NotReady[];
   readonly nobodyActing: readonly NobodyActing[];
+  readonly unwrittenProofs: readonly UnwrittenProof[];
   readonly map: readonly MapNode[];
 }
 
@@ -67,6 +71,7 @@ interface ReadAnswers {
   readonly blocked: readonly BlockedRow[];
   readonly livePlans: readonly LivePlan[];
   readonly idle: readonly PlanName[];
+  readonly unwrittenProofs: readonly UnwrittenProof[];
   readonly map: readonly MapRow[];
 }
 
@@ -89,6 +94,10 @@ function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, Answer
   if (!idle.ok) {
     return idle;
   }
+  const unwrittenProofs = readRows(rows.unwrittenProofs, origins, readUnwrittenProof);
+  if (!unwrittenProofs.ok) {
+    return unwrittenProofs;
+  }
   const map = readRows(rows.map, origins, readMapRow);
   return map.ok
     ? ok({
@@ -96,6 +105,7 @@ function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, Answer
         blocked: blocked.value,
         livePlans: livePlans.value,
         idle: idle.value,
+        unwrittenProofs: unwrittenProofs.value,
         map: map.value,
       })
     : map;
@@ -164,6 +174,7 @@ export function answersOf(rows: AnswerRows, origins: Origins): Result<Answers, A
     ready,
     notReady,
     nobodyActing: nobodyActing(read.value, ready),
+    unwrittenProofs: read.value.unwrittenProofs,
     map: mapOf(read.value.map),
   });
 }

@@ -13,7 +13,7 @@ rule:path-form a plan:Rule ;
 
 rule:place-not-found a plan:Rule ;
   dcterms:identifier "01a2aea3-130c-7e03-bd9f-287c954b66c4" ;
-  rdfs:comment "Looks for each place that a plan names, but for what a work plan reads first, in the files of its repository, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more." ;
+  rdfs:comment "Looks in the files of its repository for each place that a plan names, but for what a work plan reads first, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more. It passes over the file of a proof that nobody can be asked to write yet: that of an initiative or a strategic plan, and that of a delivery plan whose jobs are not written or of which one was stopped. A plan that ends with what it promised, and that the main branch does not have as ended, has the file of each of its proofs." ;
   sh:severity sh:Violation .
 
 rule:repository-not-read a plan:Rule ;

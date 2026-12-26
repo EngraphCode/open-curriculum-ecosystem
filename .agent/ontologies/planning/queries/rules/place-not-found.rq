@@ -1,4 +1,4 @@
-# Looks for each place that a plan names, but for what a work plan reads first, in the files of its repository, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more.
+# Looks in the files of its repository for each place that a plan names, but for what a work plan reads first, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more. It passes over the file of a proof that nobody can be asked to write yet: that of an initiative or a strategic plan, and that of a delivery plan whose jobs are not written or of which one was stopped. A plan that ends with what it promised, and that the main branch does not have as ended, has the file of each of its proofs.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -9,13 +9,37 @@ WHERE {
   ?subject plan:readFrom ?from ;
     (plan:hasDocument|plan:updatesAfter|(plan:hasCriterion/plan:hasProof)|plan:hasStep)? ?holder .
   ?holder (plan:path|plan:runs|plan:script) ?where .
-  FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+  BIND(EXISTS { ?subject plan:hasCriterion/plan:hasProof ?holder } AS ?isProof)
+  BIND(EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState } AS ?hasEnded)
+  BIND(
+    ?isProof && ?hasEnded
+    && NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
+    && NOT EXISTS {
+      GRAPH plan:onMain { ?subject plan:state ?was }
+      ?was rdf:type/rdfs:subClassOf* plan:EndedState .
+    }
+    AS ?endsNow)
+  FILTER(?endsNow || !?hasEnded)
+  # A proof whose file nobody can be asked to write yet. The answer `unwritten-proofs` names it.
+  FILTER(?endsNow || !?isProof || !(
+    EXISTS {
+      VALUES ?above { plan:Initiative plan:StrategicPlan }
+      ?subject a ?above .
+    } || EXISTS {
+      ?subject a plan:DeliveryPlan .
+      FILTER NOT EXISTS { ?subject plan:hasStage ?stage }
+    } || EXISTS {
+      ?subject a plan:DeliveryPlan ;
+        ^plan:toPlan/^plan:serves ?job .
+      ?job plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState .
+    }
+  ))
   BIND(STRBEFORE(?where, "/") AS ?repository)
   ?run plan:readsFilesOf ?repository .
   ?place plan:placeName ?where .
   FILTER NOT EXISTS { ?place plan:foundAs ?found }
   FILTER NOT EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }
-  FILTER NOT EXISTS {
+  FILTER(?endsNow || NOT EXISTS {
     {
       ?subject (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
     } UNION {
@@ -25,7 +49,9 @@ WHERE {
     # A job card has no state, and is over when its work plan is.
     FILTER NOT EXISTS { ?maker (plan:serves/plan:toPlan)?/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
     FILTER(STRSTARTS(CONCAT(?where, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
-  }
+  })
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("There is no `", ?where, "`, and no plan that is still to be carried out writes it: not this one, nor one that it waits for, nor the work plan of a job card. Mend the path, its capital letters too, or wait for the plan that writes it. If that plan has ended, the file was not made or is gone.") AS ?message)
+  BIND(IF(?endsNow,
+    CONCAT("This plan has ended with what it promised, and one of its proofs runs `", ?where, "`, which is not there. Put the file there, or mend its path, the capital letters too. Until the file is there, leave the `state` as it was."),
+    CONCAT("There is no `", ?where, "`, and no plan that is still to be carried out writes it: not this one, nor one under it, nor one that it waits for, nor the work plan of a job card. Mend the path, its capital letters too, or name the file in `writes` of the plan that makes it. If that plan has ended, the file was not made or is gone.")) AS ?message)
 }

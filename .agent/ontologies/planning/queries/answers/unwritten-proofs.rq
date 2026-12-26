@@ -1,0 +1,23 @@
+# Each proof of a plan that has not ended, whose file is not there, and which no plan that is still to be carried out
+# writes. The rule `place-not-found` refuses such a proof wherever somebody should write it by now, so what is left
+# here is the proof of a plan whose jobs are not all written, or of one under which work was stopped.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?plan ?title ?file
+WHERE {
+  ?plan plan:title ?title ;
+    plan:hasCriterion/plan:hasProof/plan:runs ?file .
+  FILTER NOT EXISTS { ?plan plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+  ?place plan:placeName ?file .
+  FILTER NOT EXISTS { ?place plan:foundAs ?found }
+  FILTER NOT EXISTS {
+    ?plan (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
+    ?maker plan:writes ?made .
+    # A job card has no state, and is over when its work plan is.
+    FILTER NOT EXISTS { ?maker (plan:serves/plan:toPlan)?/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+    FILTER(STRSTARTS(CONCAT(?file, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
+  }
+}
+ORDER BY ?plan ?file

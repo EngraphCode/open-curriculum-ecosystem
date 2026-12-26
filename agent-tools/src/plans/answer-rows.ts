@@ -47,6 +47,13 @@ export interface LivePlan {
   readonly stopped: number;
 }
 
+/** A plan with a proof whose file is not there, and which no plan that is still to be carried out writes. */
+export interface UnwrittenProof {
+  readonly plan: PlanName;
+  /** `<repository>/<path>`, as the plan has it. */
+  readonly file: string;
+}
+
 export interface MapRow {
   readonly plan: PlanName;
   /** What it stands under. A vision stands under nothing. */
@@ -124,6 +131,20 @@ export function readLivePlan(row: Row, origins: Origins): Result<LivePlan, Answe
   return Number.isNaN(open + done + stopped)
     ? badRow('live-plans.rq', 'no count in ?open, in ?done or in ?stopped')
     : ok({ plan: plan.value, open, done, stopped });
+}
+
+export function readUnwrittenProof(
+  row: Row,
+  origins: Origins,
+): Result<UnwrittenProof, AnswerError> {
+  const plan = readName(row, origins, 'unwritten-proofs.rq');
+  const file = textOf(row, 'file');
+  if (!plan.ok) {
+    return plan;
+  }
+  return file === undefined
+    ? badRow('unwritten-proofs.rq', 'no ?file')
+    : ok({ plan: plan.value, file });
 }
 
 export function readMapRow(row: Row, origins: Origins): Result<MapRow, AnswerError> {

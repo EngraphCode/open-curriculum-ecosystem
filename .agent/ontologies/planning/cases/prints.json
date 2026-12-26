@@ -257,6 +257,49 @@
           "  - waits for List the tools (example/work-plans/list.md)"
         ]
       }
+    },
+    {
+      "says": "an agreed plan has a proof that nobody writes yet",
+      "changes": [
+        {
+          "in": "example/strategic-plans/first-loans.md",
+          "from": "        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n",
+          "to": "        kind: test\n        shows: A loan is written down.\n        runs: example/tests/loans.test.ts\n"
+        },
+        {
+          "agree": "example/strategic-plans/first-loans.md"
+        }
+      ],
+      "sections": {
+        "unwrittenProofs": [
+          "Proofs that nobody writes yet (1)",
+          "- The first loans (example/strategic-plans/first-loans.md): it is proved by `example/tests/loans.test.ts`, which is not there"
+        ]
+      }
+    },
+    {
+      "says": "the proof of an agreed plan is written by a job under it",
+      "changes": [
+        {
+          "in": "example/strategic-plans/first-loans.md",
+          "from": "        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n",
+          "to": "        kind: test\n        shows: A loan is written down.\n        runs: example/tests/loans.test.ts\n"
+        },
+        {
+          "agree": "example/strategic-plans/first-loans.md"
+        },
+        {
+          "in": "example/work-plans/list.md",
+          "from": "  - example/shelf/list.md\n",
+          "to": "  - example/shelf/list.md\n  - example/tests/loans.test.ts\n"
+        }
+      ],
+      "sections": {
+        "unwrittenProofs": [
+          "Proofs that nobody writes yet (0)",
+          "none"
+        ]
+      }
     }
   ]
 }

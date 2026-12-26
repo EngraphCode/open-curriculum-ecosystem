@@ -134,6 +134,7 @@ export const printFile = z.strictObject({
         ready: lines,
         notReady: lines,
         nobodyActing: lines,
+        unwrittenProofs: lines,
         map: lines,
       }),
     }),
