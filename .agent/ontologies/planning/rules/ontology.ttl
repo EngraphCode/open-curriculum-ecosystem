@@ -40,3 +40,8 @@ rule:term-not-declared a plan:Rule ;
   dcterms:identifier "01a2afab-c7bd-71d0-b46d-cef8699a3630" ;
   rdfs:comment "Reads each address that a rule names, and compares it with what the ontology declares and with the other vocabularies." ;
   sh:severity sh:Violation .
+
+rule:ontology-states a plan:Rule ;
+  dcterms:identifier "01a2afb0-782b-7393-8566-2ee35fe044ae" ;
+  rdfs:comment "Reads the states that the ontology gives each level that can have one, which of them count as started and as ended, and the shape that holds a plan of that level to them." ;
+  sh:severity sh:Violation .

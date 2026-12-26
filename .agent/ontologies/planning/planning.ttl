@@ -264,11 +264,26 @@ plan:WorkPlanState a owl:Class ;
   skos:definition "A state that a work plan can have."@en ;
   rdfs:subClassOf plan:State .
 
+# The states of each level.
+
+plan:Initiative rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:InitiativeState ] .
+plan:StrategicPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:StrategicPlanState ] .
+plan:DeliveryPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:DeliveryPlanState ] .
+plan:WorkPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:WorkPlanState ] .
+
+# Which states count as started, and which of those as ended.
+
+plan:StartedState a owl:Class ;
+  dcterms:identifier "01a2afb0-782b-7f2c-bfaa-8081b3b895b3" ;
+  rdfs:label "State of a plan that has started"@en ;
+  skos:definition "A state that counts as started: work has begun under the plan, or the plan has ended, stopped ones included."@en ;
+  rdfs:subClassOf plan:State .
+
 plan:EndedState a owl:Class ;
   dcterms:identifier "01a2ae99-3b94-76b5-92f1-94ae3397dbf1" ;
   rdfs:label "State of a plan that has ended"@en ;
   skos:definition "A state in which nothing more is intended."@en ;
-  rdfs:subClassOf plan:State .
+  rdfs:subClassOf plan:StartedState .
 
 plan:DroppedState a owl:Class ;
   dcterms:identifier "01a2ae99-3b94-76b4-a366-c8813195de25" ;
@@ -294,7 +309,7 @@ plan:CheckpointKind a owl:Class ;
   skos:definition "A moment at which a delivery plan is stepped back from."@en ;
   rdfs:subClassOf plan:ListedValue .
 
-plan:active a plan:InitiativeState , plan:StrategicPlanState ;
+plan:active a plan:InitiativeState , plan:StrategicPlanState , plan:StartedState ;
   dcterms:identifier "01a2ae99-3b94-71dd-bdfa-f795a67cefd1" ;
   rdfs:label "active"@en ;
   skos:definition "Pursued now."@en .
@@ -329,12 +344,12 @@ plan:written a plan:DeliveryPlanState ;
   rdfs:label "written"@en ;
   skos:definition "Written in full, and not started."@en .
 
-plan:yielded a plan:DeliveryPlanState ;
+plan:yielded a plan:DeliveryPlanState , plan:StartedState ;
   dcterms:identifier "01a2aeed-37c4-7028-84ff-95ebac941c91" ;
   rdfs:label "yielded"@en ;
   skos:definition "Started, and out of its live place until the upkeep that took the place has ended."@en .
 
-plan:live a plan:DeliveryPlanState ;
+plan:live a plan:DeliveryPlanState , plan:StartedState ;
   dcterms:identifier "01a2ae99-3b95-7377-adab-73d6c1b78375" ;
   rdfs:label "live"@en ;
   skos:definition "Open for its work."@en .

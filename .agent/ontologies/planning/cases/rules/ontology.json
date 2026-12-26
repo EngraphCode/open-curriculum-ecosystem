@@ -707,6 +707,129 @@
           }
         ]
       ]
+    },
+    {
+      "rule": "ontology-states",
+      "refused": [
+        {
+          "at": [
+            "all plans",
+            "in no plan (https://example.org/oce/planning#open)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:WorkPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:WorkPlanState ] .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:WorkPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:WorkPlanState ] .\n",
+              "to": "plan:WorkPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:WorkPlanState ] .\nplan:WorkPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:DeliveryPlanState ] .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "work-plan.ttl",
+              "from": "sh:class plan:WorkPlanState",
+              "to": "sh:class plan:State"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:met a plan:InitiativeState , plan:EndedState ;",
+              "to": "plan:met a plan:InitiativeState ;"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:retired a plan:InitiativeState , plan:DroppedState ;",
+              "to": "plan:retired a plan:InitiativeState ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:sketch a plan:StrategicPlanState ;",
+              "to": "plan:sketch a plan:StrategicPlanState , plan:StartedState ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#paused)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:open a plan:WorkPlanState ;\n",
+              "to": "plan:paused a plan:State ;\n  dcterms:identifier \"01a2afb0-1f3e-7c55-9a41-6d2b8e07c913\" ;\n  rdfs:label \"paused\"@en ;\n  skos:definition \"Put aside for a while.\"@en .\n\nplan:open a plan:WorkPlanState ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:open a plan:WorkPlanState ;\n",
+            "to": "plan:paused a plan:WorkPlanState , plan:StartedState ;\n  dcterms:identifier \"01a2afb0-1f3e-7c55-9a41-6d2b8e07c913\" ;\n  rdfs:label \"paused\"@en ;\n  skos:definition \"Put aside for a while.\"@en .\n\nplan:open a plan:WorkPlanState ;\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:met a plan:InitiativeState , plan:EndedState ;",
+            "to": "plan:met a plan:InitiativeState ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
     }
   ]
 }
