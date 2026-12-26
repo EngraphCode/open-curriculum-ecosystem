@@ -70,11 +70,11 @@ describe('runPushShape', () => {
     expect(outcome.explained).toContain('A person may then delete the refs in a second push');
   });
 
-  it('sends an agent to the command that deletes a branch without a push, and to no other text', () => {
+  it('sends an agent to the command for a merged branch, and to one place for any other', () => {
     const { explained } = runOver(`${DELETION}\n${UPDATE}\n`);
     expect(explained).toContain('An agent never deletes by push');
     expect(explained).toContain('pnpm agent-tools merge-bot retire --branch <name>');
-    expect(explained).not.toMatch(/\brule\b/);
+    expect(explained).toContain('For any other branch, see worktree-hygiene §6.');
   });
 
   // The hook waives its gates on the deletions-only verdict alone, so a run
