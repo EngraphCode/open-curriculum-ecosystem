@@ -9,23 +9,27 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { buildWorkflows } from './build-workflows.js';
-import { writeJoin, writeSettled, writeSplit } from './run-folder.js';
+import { writeSplit } from './prepare-run.js';
+import { unknownIds, writeJoin, writeSettled } from './run-folder.js';
 
 /** Chosen from the scan that src/concept-extraction/README.md describes, "The size of a section". */
 const SECTION_SIZE = 8000;
 /** The most characters in one file of findings: about fifteen thousand tokens. */
 const READ_SIZE = 60_000;
 
-const USAGE = `Usage: pnpm agent-tools:concept-extraction <split|join|settle> --out <folder> [options] <file>...
+const USAGE = `Usage: pnpm agent-tools:concept-extraction <split|join|settle|check> --out <folder> [options] <file>...
 
 split   Cut the texts named into overlapping sections, and write them into the folder with the
-        workflow scripts scan, judge, compare and score. Prints the arguments that say how many there are.
+        workflow scripts scan, judge, compare and score. Prints how many there are, the front matter left
+        out, and the texts that could not be cut. Ends with 1 if there is such a text.
           --size <characters>       The most that a section may hold (default ${SECTION_SIZE}).
 join    Join the findings in the scan workflows' journals named, and write them into the folder
         for the readers. Prints the totals, and the scans that are still to be done.
           --read-size <characters>  The most that a file of findings may hold (default ${READ_SIZE}).
 settle  Put the findings back into the verdicts of the judges in the judge workflow's journal named,
         which give ids alone, and write settled.md into the folder.
+check   Name each id in the compare workflow's journal named that no finding has. Ends with 1 if there
+        is one.
 
   --out <folder>  The folder of the run, outside the repository.
   --help          Print this usage block and exit 0.
@@ -41,8 +45,11 @@ const from = process.env['INIT_CWD'] ?? process.cwd();
 const show = (value: unknown): boolean =>
   process.stdout.write(`${JSON.stringify(value, null, 1)}\n`);
 
+const COMMANDS = ['split', 'join', 'settle', 'check'] as const;
+type Command = (typeof COMMANDS)[number];
+
 interface Asked {
-  readonly command: 'split' | 'join' | 'settle';
+  readonly command: Command;
   readonly out: string;
   readonly files: readonly string[];
   readonly size: number;
@@ -59,15 +66,13 @@ function readArguments(): Asked | 'help' {
       help: { type: 'boolean', default: false },
     },
   });
-  const [command, ...files] = positionals;
+  const [named, ...files] = positionals;
+  const command = COMMANDS.find((one) => one === named);
   if (values.help) {
     return 'help';
   }
-  if (
-    (command !== 'split' && command !== 'join' && command !== 'settle') ||
-    values.out === undefined
-  ) {
-    throw new Error('Name split, join or settle, and the folder of the run with --out.');
+  if (command === undefined || values.out === undefined) {
+    throw new Error('Name split, join, settle or check, and the folder of the run with --out.');
   }
   if (files.length === 0) {
     throw new Error('Name at least one file.');
@@ -82,26 +87,40 @@ function readArguments(): Asked | 'help' {
 }
 
 async function split({ files, out, size }: Asked): Promise<void> {
-  const manifest = writeSplit({ paths: files, out, size });
-  if (!manifest.ok) {
-    throw manifest.error;
+  const totals = writeSplit({ paths: files, out, size });
+  if (!totals.ok) {
+    throw totals.error;
   }
   for (const { file, source } of await buildWorkflows()) {
     writeFileSync(join(out, file), source);
   }
-  show({ folder: out, sections: manifest.value.sections.length });
+  show({ folder: out, ...totals.value });
+  process.exitCode = totals.value.refused.length > 0 ? 1 : 0;
 }
+
+function check({ files, out }: Asked): void {
+  const totals = unknownIds({ folder: out, journals: files });
+  show(totals);
+  process.exitCode = totals.unknown.length > 0 ? 1 : 0;
+}
+
+const RUN: Readonly<Record<Command, (asked: Asked) => void | Promise<void>>> = {
+  split,
+  check,
+  join: ({ files, out, readSize }) => {
+    show(writeJoin({ folder: out, journals: files, readSize }));
+  },
+  settle: ({ files, out }) => {
+    show(writeSettled({ folder: out, journals: files }));
+  },
+};
 
 try {
   const asked = readArguments();
   if (asked === 'help') {
     process.stdout.write(USAGE);
-  } else if (asked.command === 'join') {
-    show(writeJoin({ folder: asked.out, journals: asked.files, readSize: asked.readSize }));
-  } else if (asked.command === 'settle') {
-    show(writeSettled({ folder: asked.out, journals: asked.files }));
   } else {
-    await split(asked);
+    await RUN[asked.command](asked);
   }
 } catch (error) {
   process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n\n${USAGE}`);

@@ -34,9 +34,10 @@ export interface Section {
 const JOIN =
   '\n=== THE END OF THE FILE. WHAT FOLLOWS IS ITS BEGINNING: the two do not run on. ===\n\n';
 
-/** How many lines at the top are front matter. */
+/** How many lines at the top are front matter: between two rules, with a key on its first line. */
 function frontMatterLength(lines: readonly string[]): number {
-  if (lines[0]?.trimEnd() !== '---') {
+  const first = lines.slice(1).find((line) => line.trim() !== '') ?? '';
+  if (lines[0]?.trimEnd() !== '---' || !/^[\w-]+:/.test(first)) {
     return 0;
   }
   return lines.findIndex((line, i) => i > 0 && line.trimEnd() === '---') + 1;
@@ -82,16 +83,29 @@ function spansFor(cuts: readonly number[]): { set: 1 | 2; spans: readonly Span[]
 /** The fewest equal sections that all keep within the size, or null where none do. */
 function chooseSpans(ends: readonly number[], size: number): ReturnType<typeof spansFor> | null {
   const total = ends.at(-1) ?? 0;
-  const width = ([from, to]: Span): number => (ends[to] ?? 0) - (ends[from] ?? 0);
+  const width = (spans: readonly Span[]): number =>
+    spans.reduce((sum, [from, to]) => sum + (ends[to] ?? 0) - (ends[from] ?? 0), 0) +
+    (spans.length - 1) * JOIN.length;
   for (let n = Math.ceil(total / size); 2 * n < ends.length; n += 1) {
     const cuts = cutsFor(ends, n);
     const all = spansFor(cuts);
     const distinct = new Set(cuts).size === cuts.length;
-    if (distinct && all.every(({ spans }) => spans.reduce((w, s) => w + width(s), 0) <= size)) {
+    if (distinct && all.every(({ spans }) => width(spans) <= size)) {
       return all;
     }
   }
   return null;
+}
+
+/** Why a text has no equal cut within the size, and a size at which it has one. */
+function whyNot(ends: readonly number[], size: number, skipped: number): string {
+  const lengths = ends.slice(1).map((end, i) => end - (ends[i] ?? 0));
+  const longest = Math.max(...lengths);
+  let enough = 2 * size;
+  while ((ends.at(-1) ?? 0) > enough && chooseSpans(ends, enough) === null) {
+    enough *= 2;
+  }
+  return `no equal cut at line ends keeps every section within ${size} characters: line ${skipped + lengths.indexOf(longest) + 1} has ${longest} characters. Try --size ${enough}`;
 }
 
 /**
@@ -115,9 +129,7 @@ export function splitText(text: string, size: number): Result<readonly Section[]
   const whole = [{ set: 1 as const, spans: [[0, body.length] as const] }];
   const chosen = total <= size ? whole : chooseSpans(ends, size);
   if (chosen === null) {
-    return err(
-      new Error(`no equal cut at line ends keeps every section within ${size} characters`),
-    );
+    return err(new Error(whyNot(ends, size, skipped)));
   }
   return ok(
     chosen.map(({ set, spans }) => ({

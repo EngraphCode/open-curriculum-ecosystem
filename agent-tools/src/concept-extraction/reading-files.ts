@@ -36,10 +36,22 @@ function quotationNote({ quotation, differs }: NamedFinding): string {
 const stepsOf = (steps: readonly string[] | undefined): readonly string[] =>
   steps === undefined ? [] : [`steps: ${steps.map(flat).join(' / ')}`];
 
+type Wording = Pick<NamedFinding, 'appliesWhen' | 'changedLater'>;
+
+/** The parts that only a duty or only a decision has. */
+const partsOfKind = ({ appliesWhen, changedLater }: Wording): readonly string[] => [
+  ...(appliesWhen === undefined ? [] : [`applies when: ${flat(appliesWhen)}`]),
+  ...(changedLater === undefined ? [] : [`changed later: ${flat(changedLater)}`]),
+];
+
 /** The other section's wording, where two saw the finding and put it differently. */
 function otherWording({ alsoSaid, ...one }: NamedFinding): readonly string[] {
-  const said = ({ finding, limit, steps }: Pick<NamedFinding, 'finding' | 'limit' | 'steps'>) =>
-    [flat(finding), `(limit: ${flat(limit)})`, ...stepsOf(steps)].join(' ');
+  const said = (wording: Wording & Pick<NamedFinding, 'finding' | 'limit' | 'steps'>): string =>
+    [
+      `${flat(wording.finding)} (limit: ${flat(wording.limit)})`,
+      ...stepsOf(wording.steps),
+      ...partsOfKind(wording),
+    ].join('; ');
   return alsoSaid === null || said(alsoSaid) === said(one)
     ? []
     : [`also worded: ${said(alsoSaid)}`];
@@ -55,8 +67,7 @@ export function findingLine(one: NamedFinding): string {
     flat(one.finding),
     ...stepsOf(one.steps),
     `limit: ${flat(one.limit)}`,
-    ...(one.appliesWhen === undefined ? [] : [`applies when: ${flat(one.appliesWhen)}`]),
-    ...(one.changedLater === undefined ? [] : [`changed later: ${flat(one.changedLater)}`]),
+    ...partsOfKind(one),
     `under: ${flat(one.leadIn)}`,
     `${seen(one)}, ${quotationNote(one)}`,
     `quoted: ${quoted}`,

@@ -13,7 +13,7 @@ import type {
 } from '../../corpus-analysis/workflows/harness-types.js';
 import { FINDING_FORM } from './finding-form.js';
 import { AT_ONCE, countArg, numbered, powerArg, textArg } from './run-args.js';
-import { JUDGE_SCHEMA, READER_SCHEMA, type ReaderResult } from './schemas.js';
+import { judgeSchema, readerSchema, type ReaderResult } from './schemas.js';
 
 declare const agent: HarnessAgent;
 declare const parallel: HarnessParallel;
@@ -26,7 +26,7 @@ const readerPrompt = (subject: string, file: string): string =>
 ${FINDING_FORM}
 The paragraph of the text stands above its findings: judge them by that paragraph, and not by the words quoted alone.
 Go through the file from start to end and give two lists, by id alone. Nobody else reads this file for you, so leave nothing out.
-1. doubts: the findings that nobody should rely on as they stand, and which doubt it is. If the paragraph bears a finding out, it is no doubt. That only one section saw it is a reason to look closer, and is no doubt by itself.
+1. doubts: the findings that nobody should rely on as they stand, and which doubt it is. Where the paragraph bears a finding out, it does not go beyond the text and has lost no condition or limit: look all the same for the other doubts. That only one section saw it is a reason to look closer, and is no doubt by itself.
 2. same: each set of findings that say the same (same) or nearly the same (near), across all kinds and texts, with every member that you see. "may match" names findings whose quotations overlap: look at each of those, but one sentence can hold two different things. Findings that only share a subject are not the same.
 Copy each id exactly.`;
 
@@ -68,7 +68,7 @@ export async function main(): Promise<JudgeTotals> {
         phase: 'Read',
         agentType: 'concept-reader',
         ...reader,
-        schema: READER_SCHEMA,
+        schema: readerSchema(file),
       }),
     parallel,
   );
@@ -89,7 +89,7 @@ export async function main(): Promise<JudgeTotals> {
         phase: 'Judge',
         agentType: 'concept-judge',
         ...judge,
-        schema: JUDGE_SCHEMA,
+        schema: judgeSchema(group.files.join(' ')),
       }),
     parallel,
   );

@@ -31,7 +31,8 @@ Choose a new folder for the run, outside the repository, and give every path in 
 below, `RUN` is that folder.
 
 1. **Split.** `pnpm agent-tools:concept-extraction split --out RUN <text>...` writes the sections and
-   the workflow scripts, and prints the number of sections. Name texts on one subject side by side: the
+   the workflow scripts, and prints the number of sections, the front matter that it left out and any text
+   that it could not cut. Name texts on one subject side by side: the
    findings are shared out in this order, and one reader sees what stands together.
 
 2. **Scan.** Start this workflow. It has one agent for each section and each brief, so eight for each section:
@@ -80,6 +81,10 @@ below, `RUN` is that folder.
    });
    ```
 
+   `unknown_items` and
+   `gaps_with_no_verdict` name what went wrong. Then
+   `pnpm agent-tools:concept-extraction check --out RUN <journal>` names each id that no finding has.
+
    With `skip: ['lacking']` it looks only for what the findings hold of the list, and starts no judge.
 
 5. **Judge and settle,** on the second route. One reader reads each file of findings, and one judge settles
@@ -99,7 +104,7 @@ below, `RUN` is that folder.
    ```
 
    Then `pnpm agent-tools:concept-extraction settle --out RUN <journal>` puts the findings back into the verdicts,
-   in `settled.md`.
+   in `settled.md`. That page also names what a reader named and no judge settled, and the files that were lost.
 
 6. **Score,** if you want it. Each entry of `texts` is the work of one judge: names of texts, with spaces between.
 
@@ -121,7 +126,7 @@ person set a limit.
 
 A text at or under the section size stays whole. A longer one is cut into the fewest equal sections, then into
 as many again that start half a width later. The last of those runs off the end and goes on from the beginning,
-with a mark at the join. With three:
+with a mark at the join, which counts in its size. With three:
 
 ```text
 file    |===================================|
@@ -144,7 +149,7 @@ lists also stopped at or near 40 entries, and the shortest text where one came n
 
 ## What the joiner does
 
-Two findings, one from each set, are one where they are of one kind and quote the same words. Both wordings are
+Two findings, one from each set, are one where they are of one kind and quote the same words at the same place. Both wordings are
 kept, and the one that states a limit comes first. Quotations that only overlap are not joined, since one sentence
 can hold two duties: each finding names those that it may match, for the reader. Two findings of one section are
 never joined. Each finding says how many of the sections that could see it did, and whether its quotation is in the
@@ -156,4 +161,5 @@ punctuation make no difference.
 - `findings.json` and `findings.txt`: every finding, with its id.
 - `by-text/`: the findings of each text, under the paragraphs that they come from.
 - `read/`: the same, shared out for the readers. Each finding is in one file.
-- `settled.md`: the concepts, the other findings, what a person decides, and what was dropped.
+- `settled.md`: the concepts, the other findings, what a person decides, what was dropped, and what is
+  still open.

@@ -3,7 +3,7 @@
  *
  * @remarks
  * A finding of the first set and one of the second are one finding where they are of one kind and
- * quote the same words. Both wordings are kept. Findings whose quotations only overlap stay apart,
+ * quote the same words at the same place. Both wordings are kept. Findings whose quotations only overlap stay apart,
  * since one sentence can hold two duties: each names the others, for a reader to compare.
  *
  * @packageDocumentation
@@ -69,12 +69,32 @@ function overlap(a: Quotation, b: Quotation): boolean {
 const overlapping = (a: Located, b: Located): boolean =>
   a.places.some((one) => b.places.some((two) => overlap(one, two)));
 
-/** The words that a finding quotes, with nothing left that two copies may differ in. */
-const quotedBy = ({ source }: Located): string =>
-  source.quotes.flatMap((quote) => wordsOf(quote).map(({ word }) => word)).join(' ');
+/** The words that each quotation has, with nothing left that two copies may differ in. */
+const quotedBy = ({ source }: Located): readonly string[] =>
+  source.quotes.map((quote) =>
+    wordsOf(quote)
+      .map(({ word }) => word)
+      .join(' '),
+  );
+
+const placeOf = (place: Quotation | undefined): number | null =>
+  place === undefined || place.state === 'missing' ? null : place.from;
+
+/** The same words at the same place, or missing from the text in both. */
+function sameQuotation(a: Located, b: Located): boolean {
+  const one = quotedBy(a);
+  const two = quotedBy(b);
+  return (
+    one.length === two.length &&
+    one.every(
+      (words, i) =>
+        words !== '' && words === two[i] && placeOf(a.places[i]) === placeOf(b.places[i]),
+    )
+  );
+}
 
 function sameThing(a: Located, b: Located): boolean {
-  return a.source.kind === b.source.kind && quotedBy(a) === quotedBy(b);
+  return a.source.kind === b.source.kind && sameQuotation(a, b);
 }
 
 /** The pairs to join, the likest first, each finding in one pair at most. */

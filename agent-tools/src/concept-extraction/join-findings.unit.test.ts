@@ -76,6 +76,25 @@ describe('joinFindings', () => {
     ).toHaveLength(2);
   });
 
+  it('leaves apart the same short sentence from two places, and quotations with no words', () => {
+    const recurring = ['Never without asking.', '', 'Between.', '', 'Never without asking.'].join(
+      '\n',
+    );
+    const halves = [
+      { id: 's1', set: 1 as const, ranges: [{ first: 1, last: 2 }] },
+      { id: 's3', set: 2 as const, ranges: [{ first: 4, last: 5 }] },
+    ];
+    const seen = (...quotes: string[]): number =>
+      joinFindings({
+        text: recurring,
+        sections: halves,
+        findings: [finding('s1', quotes[0] ?? ''), finding('s3', quotes[1] ?? '')],
+      }).length;
+    expect(seen('Never without asking.', 'Never without asking.')).toBe(2);
+    expect(seen('', '**')).toBe(2);
+    expect(seen('Paint it blue.', 'paint it blue')).toBe(1);
+  });
+
   it('says where a quotation was altered or is missing, and loses no finding', () => {
     const joined = join(
       finding('s2', 'Turn off the lamp.'),

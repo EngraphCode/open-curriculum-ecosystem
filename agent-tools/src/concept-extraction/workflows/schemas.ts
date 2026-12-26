@@ -61,32 +61,43 @@ export interface ReaderResult {
   readonly same: readonly unknown[];
 }
 
-/** Ids and words from closed lists only: a program puts the texts of the findings back. */
-export const READER_SCHEMA: DerivedJsonSchema<ReaderResult> = record({
-  doubts: listOf({
-    ids: someTexts,
-    doubt: choice(
-      'goes beyond the text',
-      'wrong kind',
-      'unclear by itself',
-      'conflicts with another',
-      'lost a condition or a limit',
-    ),
-  }),
-  same: listOf({ ids: { ...someTexts, minItems: 2 }, closeness: choice('same', 'near') }),
-});
+/**
+ * Ids and words from closed lists only: a program puts the texts of the findings back. `files` can
+ * only be what was asked for, so that a lost reader or judge can be named.
+ */
+export const readerSchema = (file: string): DerivedJsonSchema<ReaderResult> =>
+  record({
+    files: choice(file),
+    doubts: listOf({
+      ids: someTexts,
+      doubt: choice(
+        'goes beyond the text',
+        'wrong kind',
+        'unclear by itself',
+        'conflicts with another',
+        'lost a condition or a limit',
+      ),
+    }),
+    same: listOf({ ids: { ...someTexts, minItems: 2 }, closeness: choice('same', 'near') }),
+  });
 
 /** `words` is empty but where something is joined, mended or left to a person. */
-export const JUDGE_SCHEMA: DerivedJsonSchema = record({
-  concepts: listOf({ ids: someTexts, verdict: choice('one', 'apart'), words: text }),
-  doubts: listOf({
-    ids: someTexts,
-    verdict: choice('sound', 'mend', 'drop', 'a person decides'),
-    words: text,
-  }),
-});
+export const judgeSchema = (files: string): DerivedJsonSchema =>
+  record({
+    files: choice(files),
+    concepts: listOf({ ids: someTexts, verdict: choice('one', 'apart'), words: text }),
+    doubts: listOf({
+      ids: someTexts,
+      verdict: choice('sound', 'mend', 'drop', 'a person decides'),
+      words: text,
+    }),
+  });
 
-export const SCORE_SCHEMA: DerivedJsonSchema = record({
+export interface ScoreResult {
+  readonly scores: readonly { readonly text: string }[];
+}
+
+export const SCORE_SCHEMA: DerivedJsonSchema<ScoreResult> = record({
   scores: listOf({
     text,
     findings: count,
@@ -132,8 +143,12 @@ export const COMPARE_SCHEMA: DerivedJsonSchema<CompareResult> = record({
   }),
 });
 
+export interface GapResult {
+  readonly verdicts: readonly { readonly n: number }[];
+}
+
 /** A verdict on each gap, by its number. `words` is empty but where the gap is taken in. */
-export const GAP_SCHEMA: DerivedJsonSchema = record({
+export const GAP_SCHEMA: DerivedJsonSchema<GapResult> = record({
   verdicts: listOf({
     n: count,
     verdict: choice(

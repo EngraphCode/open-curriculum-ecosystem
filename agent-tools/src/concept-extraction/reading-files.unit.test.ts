@@ -58,6 +58,10 @@ describe('findingLine', () => {
     expect(findingLine({ ...finding, alsoSaid: { ...same, limit: 'unless wet' } })).toContain(
       'also worded: Sweep the floor. (limit: unless wet)',
     );
+    const more = { ...same, appliesWhen: 'at night', changedLater: 'since May' };
+    expect(findingLine({ ...finding, alsoSaid: more })).toMatch(
+      /also worded: .*applies when: at night.*changed later: since May/,
+    );
   });
 
   it('says how many of the sections that could see a finding saw it', () => {

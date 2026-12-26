@@ -21,19 +21,37 @@ const finding = (id: string): NamedFinding => ({
   mayMatch: [],
 });
 
-const settled = settle(['D1', 'D2', 'D3', 'D4', 'D5'].map(finding), [
-  {
-    concepts: [
-      { ids: ['D1', 'D2'], verdict: 'one', words: 'Sweep, unless it is wet.' },
-      { ids: ['D3', 'D4'], verdict: 'apart', words: '' },
-    ],
-    doubts: [
-      { ids: ['D3'], verdict: 'mend', words: 'Mended words.' },
-      { ids: ['D4', 'D9'], verdict: 'drop', words: '' },
-      { ids: ['D5'], verdict: 'a person decides', words: 'Which of the two holds?' },
-    ],
-  },
-]);
+const settled = settle({
+  findings: ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8'].map(finding),
+  files: ['r001', 'r002'],
+  read: [
+    {
+      files: 'r001',
+      doubts: [
+        { ids: ['D3', 'D4', 'D5'], doubt: 'unclear by itself' },
+        { ids: ['D6'], doubt: 'wrong kind' },
+      ],
+      same: [
+        { ids: ['D1', 'D2'], closeness: 'same' },
+        { ids: ['D7', 'D8'], closeness: 'near' },
+      ],
+    },
+  ],
+  judged: [
+    {
+      files: 'r001',
+      concepts: [
+        { ids: ['D1', 'D2'], verdict: 'one', words: 'Sweep, unless it is wet.' },
+        { ids: ['D3', 'D4'], verdict: 'apart', words: '' },
+      ],
+      doubts: [
+        { ids: ['D3'], verdict: 'mend', words: 'Mended words.' },
+        { ids: ['D4', 'D9'], verdict: 'drop', words: '' },
+        { ids: ['D5'], verdict: 'a person decides', words: 'Which of the two holds?' },
+      ],
+    },
+  ],
+});
 
 /** What stands under one heading of the page. */
 const under = (heading: string): string =>
@@ -47,6 +65,18 @@ describe('settle', () => {
   it('keeps every finding that is in no concept, a mended one with its new words', () => {
     expect(under('Findings by themselves')).toContain('- Mended words. (was: D3 ');
     expect(under('Findings by themselves')).not.toContain('Finding D1.');
+  });
+
+  it('names what a reader named and no judge settled, and lets no such doubt pass as sound', () => {
+    expect(under('Named by a reader, no verdict')).toMatch(/wrong kind\n- D6 /);
+    expect(under('Named by a reader, no verdict')).toMatch(/near\n- D7 .*\n- D8 /);
+    expect(under('Named by a reader, no verdict')).not.toContain('- D1 ');
+    expect(under('Findings by themselves')).not.toContain('Finding D6.');
+  });
+
+  it('names the files that no reader or no judge came back from', () => {
+    expect(under('Files that no reader read')).toContain('r002');
+    expect(under('Files that no judge settled')).toContain('r002');
   });
 
   it('sets apart what a person decides and what was dropped, and names an id that is no finding', () => {

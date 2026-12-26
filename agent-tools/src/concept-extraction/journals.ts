@@ -4,12 +4,10 @@
  * @packageDocumentation
  */
 
-import { readFileSync } from 'node:fs';
-
 import { z } from 'zod';
 
 import type { ScannedFinding } from './join-findings.js';
-import type { Judgement } from './settle.js';
+import type { Judgement, Reading } from './settle.js';
 
 /** One line of a workflow's journal that holds the result of a scan. */
 const scanLineSchema = z.object({
@@ -32,32 +30,69 @@ const scanLineSchema = z.object({
 });
 type Scan = z.infer<typeof scanLineSchema>['result'];
 
-const verdicts = z.array(
-  z.object({ ids: z.array(z.string()), verdict: z.string(), words: z.string() }),
-);
+const ids = z.array(z.string());
+const verdicts = z.array(z.object({ ids, verdict: z.string(), words: z.string() }));
+
 /** One line of a workflow's journal that holds the result of a judge. */
 const judgeLineSchema = z.object({
   type: z.literal('result'),
-  result: z.object({ concepts: verdicts, doubts: verdicts }),
+  result: z.object({ files: z.string(), concepts: verdicts, doubts: verdicts }),
 });
 
-/** The results of one form in some journals, in their order. */
-function resultsIn<T>(
-  journals: readonly string[],
-  form: z.ZodType<{ readonly result: T }>,
-): readonly T[] {
-  return journals
-    .flatMap((path) => readFileSync(path, 'utf8').split('\n'))
-    .flatMap((line) => {
-      const parsed = line === '' ? null : form.safeParse(JSON.parse(line));
-      return parsed?.success === true ? [parsed.data.result] : [];
-    });
+/** One line of a workflow's journal that holds the result of a reader. */
+const readerLineSchema = z.object({
+  type: z.literal('result'),
+  result: z.object({
+    files: z.string(),
+    doubts: z.array(z.object({ ids, doubt: z.string() })),
+    same: z.array(z.object({ ids, closeness: z.string() })),
+  }),
+});
+
+/** One line of a workflow's journal that holds the result of a comparer. */
+const compareLineSchema = z.object({
+  type: z.literal('result'),
+  result: z.object({ held: z.array(z.object({ ids })), lacking: z.array(z.object({ ids })) }),
+});
+
+/** The lines of some journals. */
+export interface Journals {
+  readonly results: readonly unknown[];
+  /** How many lines do not parse, as the last one of a run that was cut off. */
+  readonly brokenLines: number;
 }
 
-/** The scans in some journals; where a pair was scanned twice, the last one counts. */
-export function scansIn(journals: readonly string[]): readonly Scan[] {
+function parseLine(line: string): readonly unknown[] {
+  try {
+    const parsed: unknown = JSON.parse(line);
+    return [parsed];
+  } catch {
+    return [];
+  }
+}
+
+/** Take the lines out of the text of some journals, and count those that do not parse. */
+export function readJournals(texts: readonly string[]): Journals {
+  const lines = texts.flatMap((text) => text.split('\n')).filter((line) => line.trim() !== '');
+  const results = lines.flatMap(parseLine);
+  return { results, brokenLines: lines.length - results.length };
+}
+
+/** The results of one form, in their order. */
+function resultsOf<T>(
+  results: readonly unknown[],
+  form: z.ZodType<{ readonly result: T }>,
+): readonly T[] {
+  return results.flatMap((line) => {
+    const parsed = form.safeParse(line);
+    return parsed.success ? [parsed.data.result] : [];
+  });
+}
+
+/** The scans; where a pair was scanned twice, the last one counts. */
+export function scansIn(results: readonly unknown[]): readonly Scan[] {
   const scans = new Map<string, Scan>();
-  for (const scan of resultsIn(journals, scanLineSchema)) {
+  for (const scan of resultsOf(results, scanLineSchema)) {
     scans.set(`${scan.section} ${scan.kind}`, scan);
   }
   return [...scans.values()];
@@ -86,7 +121,19 @@ export function findingsOf({ section, kind, findings }: Scan): readonly ScannedF
   return findings.map((raw) => asScanned(section, kind, raw));
 }
 
-/** What the judges in some journals settled. */
-export function judgementsIn(journals: readonly string[]): readonly Judgement[] {
-  return resultsIn(journals, judgeLineSchema);
+/** What the judges settled. */
+export function judgementsIn(results: readonly unknown[]): readonly Judgement[] {
+  return resultsOf(results, judgeLineSchema);
+}
+
+/** What the readers named. */
+export function readingsIn(results: readonly unknown[]): readonly Reading[] {
+  return resultsOf(results, readerLineSchema);
+}
+
+/** The ids of findings that the comparers named. */
+export function comparedIdsIn(results: readonly unknown[]): readonly string[] {
+  return resultsOf(results, compareLineSchema).flatMap(({ held, lacking }) =>
+    [...held, ...lacking].flatMap((one) => one.ids),
+  );
 }

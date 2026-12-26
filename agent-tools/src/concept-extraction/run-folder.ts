@@ -1,21 +1,27 @@
 /**
- * The files of one run, all in one folder: what `split` writes and what `join` reads and writes.
+ * The files of one run, all in one folder: what is written after the scan and after the judges.
  *
  * @packageDocumentation
  */
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { basename, dirname, extname, join } from 'node:path';
+import { dirname, join } from 'node:path';
 
-import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
 import { BRIEFS } from './briefs.js';
-import { findingsOf, judgementsIn, scansIn } from './journals.js';
+import {
+  comparedIdsIn,
+  findingsOf,
+  judgementsIn,
+  readingsIn,
+  readJournals,
+  scansIn,
+  type Journals,
+} from './journals.js';
 import { joinFindings, type JoinedFinding } from './join-findings.js';
 import { findingLine, findingsInPlace, intoFiles, type NamedFinding } from './reading-files.js';
 import { settle } from './settle.js';
-import { splitText, type Section } from './split-text.js';
 
 const manifestSchema = z.object({
   size: z.number(),
@@ -29,66 +35,18 @@ const manifestSchema = z.object({
     }),
   ),
 });
-type Manifest = z.infer<typeof manifestSchema>;
+export type Manifest = z.infer<typeof manifestSchema>;
 
-function write(folder: string, file: string, text: string): void {
+export function write(folder: string, file: string, text: string): void {
   const path = join(folder, file);
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, text);
 }
 
-const number = (count: number, width: number): string => String(count).padStart(width, '0');
+const openJournals = (paths: readonly string[]): Journals =>
+  readJournals(paths.map((path) => readFileSync(path, 'utf8')));
 
-/** One section as the scanner reads it: where it belongs, then its text. */
-function sectionFile(name: string, section: Section, place: string): string {
-  const lines = section.ranges.map(({ first, last }) => `${first} to ${last}`).join(', then ');
-  return `File: ${name}
-Section: ${place}, lines ${lines}
-Headings above it: ${section.headings.join(' > ') || 'none'}
-The list that it begins in follows these words: ${section.leadIn ?? 'it begins in no list'}
-
-=== TEXT ===
-${section.text}`;
-}
-
-function nameOf(path: string): string {
-  return basename(path, extname(path)).replaceAll(/\s+/g, '-');
-}
-
-/** Split each text and write the sections, the texts and the manifest into the run's folder. */
-export function writeSplit(input: {
-  readonly paths: readonly string[];
-  readonly out: string;
-  readonly size: number;
-}): Result<Manifest, Error> {
-  const texts = input.paths.map((path) => ({
-    name: nameOf(path),
-    text: readFileSync(path, 'utf8'),
-  }));
-  if (new Set(texts.map(({ name }) => name)).size !== texts.length) {
-    return err(new Error('two of the texts have the same file name'));
-  }
-  const manifest: Manifest = {
-    size: input.size,
-    texts: texts.map((one) => one.name),
-    sections: [],
-  };
-  for (const { name, text } of texts) {
-    const sections = splitText(text, input.size);
-    if (!sections.ok) {
-      return err(new Error(`${name}: ${sections.error.message}`));
-    }
-    write(input.out, `texts/${name}.md`, text);
-    for (const [i, section] of sections.value.entries()) {
-      const id = `s${number(manifest.sections.length + 1, 3)}`;
-      const place = `${i + 1} of ${sections.value.length}`;
-      write(input.out, `sections/${id}.md`, sectionFile(name, section, place));
-      manifest.sections.push({ id, text: name, set: section.set, ranges: [...section.ranges] });
-    }
-  }
-  write(input.out, 'manifest.json', `${JSON.stringify(manifest, null, 1)}\n`);
-  return ok(manifest);
-}
+export const number = (count: number, width: number): string => String(count).padStart(width, '0');
 
 /** Give each finding of the run its id: the letter of its kind and a number. */
 function nameFindings(
@@ -113,6 +71,8 @@ function nameFindings(
 /** What a join came to. */
 export interface JoinTotals {
   readonly scans: number;
+  /** Lines of the journals that were cut off, and so skipped. */
+  readonly brokenLines: number;
   readonly notScanned: readonly string[];
   readonly findings: number;
   readonly seenByTwo: number;
@@ -148,6 +108,8 @@ function writeReading(
   for (const [i, text] of files.entries()) {
     write(folder, `read/r${number(i + 1, 3)}.md`, text);
   }
+  const names = files.map((_, i) => `r${number(i + 1, 3)}`);
+  write(folder, 'files.json', `${JSON.stringify(names)}\n`);
   return files.length;
 }
 
@@ -159,7 +121,8 @@ export function writeJoin(input: {
 }): JoinTotals {
   const read = (file: string): string => readFileSync(join(input.folder, file), 'utf8');
   const manifest = manifestSchema.parse(JSON.parse(read('manifest.json')));
-  const scans = scansIn(input.journals);
+  const { results, brokenLines } = openJournals(input.journals);
+  const scans = scansIn(results);
   const texts = manifest.texts.map((name) => ({ name, text: read(`texts/${name}.md`) }));
   const named = nameFindings(
     texts.map(({ name, text }) => {
@@ -175,6 +138,7 @@ export function writeJoin(input: {
   const tally = (state: string): number => named.filter((one) => one.quotation === state).length;
   return {
     scans: scans.length,
+    brokenLines,
     notScanned: pairs.filter((pair) => !scanned.has(pair)),
     findings: named.length,
     seenByTwo: named.filter((one) => one.seenBy.length === 2).length,
@@ -186,13 +150,39 @@ export function writeJoin(input: {
 
 const namedSchema = z.custom<readonly NamedFinding[]>(Array.isArray);
 
+function storedFindings(folder: string): readonly NamedFinding[] {
+  return namedSchema.parse(JSON.parse(readFileSync(join(folder, 'findings.json'), 'utf8')));
+}
+
 /** Put the findings back into the judges' verdicts in some journals, as one page to read. */
 export function writeSettled(input: {
   readonly folder: string;
   readonly journals: readonly string[];
-}): { readonly judges: number; readonly page: string } {
-  const stored = readFileSync(join(input.folder, 'findings.json'), 'utf8');
-  const judged = judgementsIn(input.journals);
-  write(input.folder, 'settled.md', settle(namedSchema.parse(JSON.parse(stored)), judged));
-  return { judges: judged.length, page: join(input.folder, 'settled.md') };
+}): { readonly judges: number; readonly brokenLines: number; readonly page: string } {
+  const { results, brokenLines } = openJournals(input.journals);
+  const judged = judgementsIn(results);
+  const names = readFileSync(join(input.folder, 'files.json'), 'utf8');
+  const page = settle({
+    findings: storedFindings(input.folder),
+    files: z.array(z.string()).parse(JSON.parse(names)),
+    read: readingsIn(results),
+    judged,
+  });
+  write(input.folder, 'settled.md', page);
+  return { judges: judged.length, brokenLines, page: join(input.folder, 'settled.md') };
+}
+
+/** The ids that the comparers in some journals named and that no finding has. */
+export function unknownIds(input: {
+  readonly folder: string;
+  readonly journals: readonly string[];
+}): {
+  readonly idsNamed: number;
+  readonly brokenLines: number;
+  readonly unknown: readonly string[];
+} {
+  const { results, brokenLines } = openJournals(input.journals);
+  const known = new Set(storedFindings(input.folder).map(({ id }) => id));
+  const named = [...new Set(comparedIdsIn(results))];
+  return { idsNamed: named.length, brokenLines, unknown: named.filter((id) => !known.has(id)) };
 }

@@ -16,8 +16,9 @@ import type {
   HarnessParallel,
   HarnessPhase,
 } from '../../corpus-analysis/workflows/harness-types.js';
-import { BRIEFS, renderBrief } from '../briefs.js';
-import { AT_ONCE, countArg, listArg, numbered, powerArg, textArg } from './run-args.js';
+import { renderBrief } from '../briefs.js';
+import { choosePairs } from './accounting.js';
+import { AT_ONCE, countArg, listArg, powerArg, textArg } from './run-args.js';
 import { scanSchema } from './schemas.js';
 
 declare const agent: HarnessAgent;
@@ -37,17 +38,13 @@ export async function main(): Promise<ScanTotals> {
   const folder = textArg(args, 'folder');
   const run = { subject: textArg(args, 'subject'), reader: textArg(args, 'audience') };
   const scanner = powerArg(args, 'scanner');
-  const part = countArg(args, 'part', 1);
-  const parts = countArg(args, 'parts', 1);
-  const kinds = listArg(args, 'kinds');
-  const only = listArg(args, 'only');
-  const pairs = numbered('s', countArg(args, 'sections'))
-    .flatMap((section) =>
-      BRIEFS.map((brief) => ({ section, brief, name: `${section} ${brief.kind}` })),
-    )
-    .filter(({ brief }) => kinds.length === 0 || kinds.includes(brief.kind))
-    .filter(({ name }) => only.length === 0 || only.includes(name))
-    .filter((_, i) => i % parts === part - 1);
+  const pairs = choosePairs({
+    sections: countArg(args, 'sections'),
+    kinds: listArg(args, 'kinds'),
+    only: listArg(args, 'only'),
+    part: countArg(args, 'part', 1),
+    parts: countArg(args, 'parts', 1),
+  });
   log(`${pairs.length} scans, ${AT_ONCE} at once`);
   const results = await runCapped(
     pairs,

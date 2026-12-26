@@ -41,9 +41,9 @@ export const BRIEFS: readonly Brief[] = [
       'the situation in which the duty comes into play, as somebody would notice it; or "always"',
     ],
     example: {
-      text: '"## On feast days" and "Once a loaf is in, keep the oven shut for ten minutes. If it smokes, open it at once."',
+      text: '"## On feast days" and "Once a loaf is in, keep the oven shut for ten minutes, unless it smokes."',
       gives:
-        '{"finding": "On feast days a baker must keep the oven shut for ten minutes.", "limit": "unless the oven smokes: then it must be opened at once", "lead_in": "## On feast days", "quotes": ["Once a loaf is in, keep the oven shut for ten minutes.", "If it smokes, open it at once."], "applies_when": "a loaf goes into the oven on a feast day"}',
+        '{"finding": "On feast days a baker must keep the oven shut for ten minutes once a loaf is in it, unless the oven smokes.", "limit": "unless the oven smokes", "lead_in": "## On feast days", "quotes": ["Once a loaf is in, keep the oven shut for ten minutes, unless it smokes."], "applies_when": "a loaf goes into the oven on a feast day"}',
     },
     nothing: {
       text: '"The last baker once found the flour damp."',
@@ -103,7 +103,7 @@ export const BRIEFS: readonly Brief[] = [
     example: {
       text: '"The owner on 3 May: \\"No nuts in this kitchen.\\"" and further on "Since 9 June she allows almonds."',
       gives:
-        '{"finding": "On 3 May the owner decided, in quoted words, that no nuts may be in the kitchen.", "limit": "except almonds, since 9 June", "lead_in": "none", "quotes": ["The owner on 3 May: \\"No nuts in this kitchen.\\""], "changed_later": "Since 9 June she allows almonds."}',
+        '{"finding": "On 3 May the owner decided, in quoted words, that no nuts may be in the kitchen, except almonds since 9 June.", "limit": "except almonds, since 9 June", "lead_in": "none", "quotes": ["The owner on 3 May: \\"No nuts in this kitchen.\\"", "Since 9 June she allows almonds."], "changed_later": "Since 9 June she allows almonds."}',
     },
     nothing: {
       text: '"Ask the owner before you buy an oven."',
@@ -123,7 +123,7 @@ export const BRIEFS: readonly Brief[] = [
     example: {
       text: '"The left oven runs ten degrees hot when both are lit, so set it lower."',
       gives:
-        '{"finding": "The left oven of the bakery runs ten degrees hot.", "limit": "only when both ovens are lit", "lead_in": "none", "quotes": ["The left oven runs ten degrees hot when both are lit, so set it lower."]}',
+        '{"finding": "The left oven of the bakery runs ten degrees hot when both ovens are lit.", "limit": "only when both ovens are lit", "lead_in": "none", "quotes": ["The left oven runs ten degrees hot when both are lit, so set it lower."]}',
     },
     nothing: { text: '"Clean the left oven on Fridays."', why: 'it is a duty' },
   },
@@ -138,9 +138,9 @@ export const BRIEFS: readonly Brief[] = [
       'Keep every number and every condition that the text gives it.',
     ],
     example: {
-      text: '"A loaf is judged by its taste, and never by the recipe that it came from, because a good recipe can be baked badly."',
+      text: '"A result is judged by what it is and never by how it was made, because a good method can be carried out badly."',
       gives:
-        '{"finding": "A result is judged by what it is and not by how it was made, because a good method can be carried out badly.", "limit": "none stated", "lead_in": "none", "quotes": ["A loaf is judged by its taste, and never by the recipe that it came from, because a good recipe can be baked badly."]}',
+        '{"finding": "A result is judged by what it is and never by how it was made, because a good method can be carried out badly.", "limit": "none stated", "lead_in": "none", "quotes": ["A result is judged by what it is and never by how it was made, because a good method can be carried out badly."]}',
     },
     nothing: { text: '"Taste first"', why: 'it is a label and argues for nothing' },
   },
@@ -215,8 +215,8 @@ Read the section whole. Then go through it again from its first line to its last
 
 ## What to give for each
 
-- \`finding\`: one plain sentence that is understood by itself. Name each thing: never "it", "this", "the above" or "step 1". Keep every number, name, date and condition. Add nothing of your own.
-- \`limit\`: what the text says with "unless", "except", "only when" or in other words of that kind, also where it stands in the next sentence or in the heading. If there is no limit, write "none stated".
+- \`finding\`: one plain sentence that is understood by itself. Name each thing: never "it", "this", "the above" or "step 1". Keep every number, name, date and condition, the limit too. Add nothing of your own.
+- \`limit\`: the limit once more by itself, which is what the text says with "unless", "except", "only when" or in other words of that kind, also where it stands in the next sentence or in the heading. If there is no limit, write "none stated".
 - \`lead_in\`: the heading, or the line above the list, that says whom or when it is about, copied exactly. If there is none, write "none".
 - \`quotes\`: the whole sentence or list item that it rests on, copied exactly, with no "..." in it. If it rests on several, give each.${extra}
 

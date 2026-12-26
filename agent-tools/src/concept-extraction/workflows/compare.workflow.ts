@@ -10,9 +10,16 @@ import type {
   HarnessParallel,
   HarnessPhase,
 } from '../../corpus-analysis/workflows/harness-types.js';
+import { unknownItems, withoutVerdict } from './accounting.js';
 import { FINDING_FORM } from './finding-form.js';
 import { AT_ONCE, countArg, listArg, numbered, powerArg, textArg } from './run-args.js';
-import { COMPARE_SCHEMA, GAP_SCHEMA, type CompareResult, type Gap } from './schemas.js';
+import {
+  COMPARE_SCHEMA,
+  GAP_SCHEMA,
+  type CompareResult,
+  type Gap,
+  type GapResult,
+} from './schemas.js';
 
 declare const agent: HarnessAgent;
 declare const parallel: HarnessParallel;
@@ -48,7 +55,7 @@ ${JSON.stringify(gaps)}`;
 const GAPS_FOR_A_JUDGE = 40;
 
 /** One judge for each forty gaps. */
-async function checkGaps(gaps: readonly Gap[]): Promise<readonly unknown[]> {
+async function checkGaps(gaps: readonly Gap[]): Promise<readonly (GapResult | null)[]> {
   phase('Check');
   const folder = textArg(args, 'folder');
   const list = textArg(args, 'list');
@@ -93,11 +100,14 @@ interface CompareTotals {
   readonly held_whole: readonly string[];
   readonly held_in_part: readonly string[];
   readonly not_held: readonly string[];
+  /** Items that the comparers named and `items` does not have. */
+  readonly unknown_items: readonly string[];
   readonly held_by_one_kind: Readonly<Record<string, readonly string[]>>;
   readonly files_lost: readonly string[];
   /** The gaps, numbered from 1 in this order, and the judges' verdicts on them. */
   readonly gaps: readonly Gap[];
-  readonly checked: readonly unknown[];
+  readonly checked: readonly (GapResult | null)[];
+  readonly gaps_with_no_verdict: readonly number[];
   readonly held: CompareResult['held'];
 }
 
@@ -129,14 +139,17 @@ export async function main(): Promise<CompareTotals> {
   const whole = new Set(held.filter(({ how }) => how === 'whole').map(({ item }) => item));
   const some = new Set(held.map(({ item }) => item));
   const gaps = read.flatMap((one) => one?.lacking ?? []);
+  const checked = gaps.length === 0 ? [] : await checkGaps(gaps);
   return {
     held_whole: [...whole],
     held_in_part: [...some].filter((item) => !whole.has(item)),
     not_held: items.filter((item) => !some.has(item)),
+    unknown_items: unknownItems(items, held),
     held_by_one_kind: heldByOneKind(held),
     files_lost: files.filter((_, i) => !read[i]),
     gaps,
-    checked: gaps.length === 0 ? [] : await checkGaps(gaps),
+    checked,
+    gaps_with_no_verdict: withoutVerdict(gaps.length, checked),
     held,
   };
 }

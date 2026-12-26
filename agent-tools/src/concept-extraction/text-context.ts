@@ -15,15 +15,22 @@ const inList = (line: string): boolean => isBlank(line) || IN_LIST.test(line);
 
 const headingLevel = (line: string): number => /^#{1,6}(?=\s)/.exec(line)?.[0].length ?? 0;
 
+/** The marks of the code block that is open after a line, or nothing. */
+function fenceAfter(line: string, open: string): string {
+  const marks = /^\s*(`{3,}|~{3,})/.exec(line)?.[1] ?? '';
+  if (open === '') {
+    return marks;
+  }
+  return marks.startsWith(open) && line.trim() === marks ? '' : open;
+}
+
 /** The headings that the line at `index` (from 0) stands under, outermost first. */
 export function headingsAbove(lines: readonly string[], index: number): readonly string[] {
   let open: { level: number; title: string }[] = [];
-  let fenced = false;
+  let fence = '';
   for (const [i, line] of lines.slice(0, index + 1).entries()) {
-    if (/^\s*(?:```|~~~)/.test(line)) {
-      fenced = !fenced;
-    }
-    const level = fenced ? 0 : headingLevel(line);
+    fence = fenceAfter(line, fence);
+    const level = fence === '' ? headingLevel(line) : 0;
     if (level > 0) {
       open = open.filter((heading) => heading.level < level);
       open = i < index ? [...open, { level, title: line.trim() }] : open;
