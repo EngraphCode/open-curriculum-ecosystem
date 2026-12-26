@@ -65,6 +65,34 @@ function termOf(key: string, scopes: Scopes): Pick<Term, 'inside' | 'fields'> {
   return { inside: [...scopes, scoped], fields: isGroup ? fieldsOf(scoped) : [] };
 }
 
+const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
+
+/** What each of these keys, which stand one inside another, is by the context: an address, or a word of JSON-LD itself. */
+function namesOf(keys: readonly string[], context: unknown): readonly (string | undefined)[] {
+  let scopes: Scopes = [context];
+  return keys.map((key) => {
+    const nearest = scopes.findLast((scope) => memberOf(scope, key) !== undefined);
+    const term = memberOf(nearest, key);
+    const name = typeof term === 'string' ? term : memberOf(term, '@id');
+    scopes = termOf(key, scopes).inside;
+    return typeof name === 'string' ? name : undefined;
+  });
+}
+
+/**
+ * The address of the field that the last of these keys names, each key inside the one before it.
+ * The `id` of a part has none of its own: what is lost with it is the whole part, which is a value
+ * of the field that it stands in.
+ */
+export function addressOfField(keys: readonly string[], context: unknown): string | undefined {
+  const names = namesOf(keys, context);
+  const name = names.at(-1) === '@id' ? names.at(-2) : names.at(-1);
+  if (name === '@type' && keys.length === 1) {
+    return RDF_TYPE;
+  }
+  return name?.startsWith('@') === true ? undefined : name;
+}
+
 function memberOf(value: unknown, name: string): unknown {
   return isJsonLdObject(value) && Object.hasOwn(value, name) ? value[name] : undefined;
 }

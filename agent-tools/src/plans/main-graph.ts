@@ -19,6 +19,7 @@ import type { CouldNotRunError } from './command-result.js';
 import type { Untold } from './find-plans.js';
 import type { Past } from './main-files.js';
 import { onOneLine } from './print.js';
+import { fromPlans, type Checkout } from './read-roots.js';
 import { PLAN, RDF_TYPE } from './vocabulary.js';
 
 export const ANOTHER_COMMIT =
@@ -66,14 +67,23 @@ function faultInWords(error: FrontMatterError, untold: PlansThen['untold']): str
   return 'path' in error ? `${error.path}: ${message}` : message;
 }
 
+/** The same, by the path of each file from the folder of plans, as those of today are known. */
+const placed = (
+  files: ReadonlyMap<string, string>,
+  checkout: Checkout,
+): ReadonlyMap<string, string> =>
+  new Map([...files].map(([file, held]) => [fromPlans(checkout, file), held]));
+
 /** Read what the plans of main say, as far as it goes, and name with the rest a type that is not known. */
 export async function graphThen(
   past: Past,
-  today: { readonly repository: string },
-  { texts, untold }: PlansThen,
+  today: { readonly repository: string; readonly checkout: Checkout },
+  then: PlansThen,
   forms: FrontMatterOptions,
 ): Promise<Result<FrontMatterGraph, CouldNotRunError>> {
-  const { repository } = today;
+  const { repository, checkout } = today;
+  const texts = placed(then.texts, checkout);
+  const untold = placed(then.untold, checkout);
   const files = [...texts].map(([path, text]): PlanText => ({ repository, path, text }));
   const loaded = await loadFrontMatter(files, { ...forms, asFarAsItGoes: true });
   if (!loaded.ok) {
@@ -86,6 +96,7 @@ export async function graphThen(
   const noType = [...untold].map(([path, message]) => ({
     name: 'unknown-key' as const,
     key: 'type',
+    property: RDF_TYPE,
     repository,
     path,
     message: `Its \`type\`: ${message}`,

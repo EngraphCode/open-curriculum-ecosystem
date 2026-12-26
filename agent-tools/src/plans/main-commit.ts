@@ -111,16 +111,44 @@ function beforeMerge(
       );
 }
 
-/** Whether main itself is checked out, by its name or as a commit. A new branch on that commit is not main. */
-function isMainItself(compared: Compared): Result<boolean, CouldNotRunError> {
-  const { against } = compared;
-  const branch = ask(
-    compared,
-    ['rev-parse', '--symbolic-full-name', 'HEAD'],
-    'which branch is checked out',
-  );
-  const main = `refs/heads/${against.slice(against.indexOf('/') + 1)}`;
-  return branch.ok ? ok(branch.value === 'HEAD' || branch.value === main) : branch;
+/** The whole name of the branch that a name stands for, or `HEAD` where none is checked out, or nothing for an id. */
+const fullNameOf = (
+  compared: Compared,
+  name: string,
+  what: string,
+): Result<string, CouldNotRunError> =>
+  ask(compared, ['rev-parse', '--symbolic-full-name', name], what);
+
+const LOCAL = 'refs/heads/';
+/** What stands before the name of a branch as it is known of a remote. */
+const REMOTE = /^refs\/remotes\/[^/]+\//u;
+
+/**
+ * Whether main itself is checked out, by its name or as a commit. A new branch on that commit is not
+ * main: its files are compared with the commit that it was cut from. A name that is no branch's does
+ * not say which branch is main, and may only be another name of the commit that is checked out.
+ */
+function isMainItself(
+  compared: Compared,
+  isSameCommit: boolean,
+): Result<boolean, CouldNotRunError> {
+  const { top, against } = compared;
+  const branch = fullNameOf(compared, 'HEAD', 'which branch is checked out');
+  if (!branch.ok) {
+    return branch;
+  }
+  const main = fullNameOf(compared, against, `which branch ${against} is`);
+  if (!main.ok) {
+    return main;
+  }
+  const isBranch = main.value.startsWith(LOCAL) || REMOTE.test(main.value);
+  if (isSameCommit && !isBranch) {
+    return refuse(
+      'compared-with-itself',
+      `${against} names the commit that is checked out in ${top}, by an id or a tag, so that commit would be compared with itself and nothing would ever differ. Give with \`--against\` the main branch by its name: a new branch is then compared with the commit that it was cut from, and main itself with the commit before the merge. Or give the commit that main was at before.`,
+    );
+  }
+  return ok(branch.value === 'HEAD' || branch.value === main.value.replace(REMOTE, LOCAL));
 }
 
 /** The last commit of main, and the one that is checked out. */
@@ -143,7 +171,8 @@ function ends(
 /**
  * Find the commit whose plans those of a checkout are compared with. On a branch that is where the
  * branch left main, so that nothing is held against it that others merged since. On main itself, or
- * with a commit of main checked out by its id, it is the commit before the merge.
+ * with a commit of main checked out by its id, it is the commit before the merge. The commit that is
+ * checked out is refused where it is what main is given as, by an id or a tag.
  *
  * It gives nothing in one case: main itself is at the first commit that there is.
  */
@@ -161,7 +190,7 @@ export function commitOfMain(compared: Compared): Result<string | undefined, Cou
   if (!base.ok || base.value !== head) {
     return base;
   }
-  const isMain = isMainItself(compared);
+  const isMain = isMainItself(compared, tip === head);
   if (!isMain.ok) {
     return isMain;
   }

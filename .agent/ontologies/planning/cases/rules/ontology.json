@@ -685,21 +685,6 @@
         },
         {
           "at": [
-            "in no plan (https://example.org/oce/planning-shapes#page-title)"
-          ],
-          "changes": [
-            {
-              "ontology": "page-title.rq",
-              "from": "  FILTER NOT EXISTS { ?subject plan:pageHeading ?title }\n",
-              "to": "  FILTER NOT EXISTS { ?subject plan:pageHeading ?title }\n  OPTIONAL { GRAPH plan:onMian { ?subject plan:title ?was } }\n"
-            },
-            {
-              "stampOntology": true
-            }
-          ]
-        },
-        {
-          "at": [
             "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
           ],
           "changes": [

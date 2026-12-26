@@ -64,9 +64,10 @@ rules, the answers and the relations. A new term of another vocabulary is added 
 
 Each query in `queries/relations/` is asked of the graph as the plans, the terms and the program make it, and what it
 gives stands beside that when the rules and the answers read it. It makes statements between two variables, of properties
-that `planning.ttl` declares between two nodes. It is refused where it names a term that the ontology does not have, where it gives
-an answer without a node, and where it asks for what a relation makes, itself among them: none sees what another gives,
-so their order changes nothing.
+that `planning.ttl` declares between two nodes. It is refused where it names a term that the ontology does not have,
+where it says `GRAPH`, since what main held would then stand among the facts of today, where it gives an answer without
+a node, and where it asks for what a relation makes, itself among them: none sees what another gives, so their order
+changes nothing.
 
 What a relation makes, nothing else states. A relation is refused where it makes a property that `context.jsonld` has a
 word for, and so is a statement of its property in any file. The property has its `rdfs:domain` in `planning.ttl`, and
@@ -83,9 +84,15 @@ many facts each relation made.
 ## What main held
 
 The plans of the main branch stand in a graph of their own, `plan:onMain`, and nowhere else. A plan has the same address
-there as in the plans that are checked, so a rule compares the two: `GRAPH plan:onMain { ?plan plan:title ?was }`. A shape,
-and a query that does not name that graph, sees nothing of it. Inside `GRAPH` there are the plans of main alone, with the
-marks and the derived relations of them, and not the ontology or the places: what is asked of those stands outside.
+there as in the plans that are checked, so a rule compares the two: `GRAPH plan:onMain { ?plan plan:title ?was }`. A
+shape, and a query that does not name that graph, sees nothing of it. A query that names a graph which `planning.ttl`
+does not declare as an `sd:Graph` is refused. Inside `GRAPH` there are the plans of main alone, with the marks and the
+derived relations of them, and not the ontology or the places: what is asked of those stands outside.
+
+A plan there may have an older form. What of it cannot be read is left out, and is said of the plan:
+`GRAPH plan:onMain { ?plan plan:leftOut plan:hasAgreement }` finds a plan whose agreement was there and could not be read,
+and `plan:leftOutWord` gives the word of a field that has no property today. So a rule that asks whether something was
+taken out asks for both: that main had it, or that it was left out.
 
 In a case, main held nothing until a change says `"mainHeldThis": true`. It then held the plans as the changes before that
 one leave them, and the changes after it are today's.

@@ -52,7 +52,7 @@ export interface Finding {
  * - `unknown-severity`: a shape has a severity other than `sh:Violation` and `sh:Warning`.
  * - `rule-held-twice`: a rule is in a shape and in a query, or in two queries.
  * - `service-refused`: a query asks another server.
- * - `graph-refused`: a query says `FROM`, or `GRAPH` without the address of one graph.
+ * - `graph-refused`: a query says `FROM`, or `GRAPH` without the address of one graph, or a relation says `GRAPH`.
  * - `unrepeatable-query`: a query reads the clock, or asks for chance.
  * - `unclear-query`: a query has a `<` that may open an address or mean "less
  *   than", or an address or a word with a character escape in it, such as

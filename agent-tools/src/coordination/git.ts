@@ -2,8 +2,12 @@ import { execFileSync } from 'node:child_process';
 
 import { err, isErr, ok, type Result } from '@oaknational/result';
 
-/** Runs git with the given arguments from `cwd` and returns its stdout. */
-export type GitRunner = (args: readonly string[], cwd: string) => Result<string, Error>;
+/** Runs git with the given arguments from `cwd`, gives it `input` to read where there is any, and returns its stdout. */
+export type GitRunner = (
+  args: readonly string[],
+  cwd: string,
+  input?: string,
+) => Result<string, Error>;
 
 /** The most that git may print, in bytes: the paths of a large repository pass the one mebibyte that Node allows by itself. */
 const MOST_PRINTED = 64 * 1024 * 1024;
@@ -14,14 +18,15 @@ const MOST_PRINTED = 64 * 1024 * 1024;
  * boundary. Unit tests inject a fake runner; this default is exercised only
  * at the composition edge.
  */
-export const realGitRunner: GitRunner = (args, cwd) => {
+export const realGitRunner: GitRunner = (args, cwd, input) => {
   try {
     return ok(
       execFileSync('git', [...args], {
         cwd,
         encoding: 'utf8',
         maxBuffer: MOST_PRINTED,
-        stdio: ['ignore', 'pipe', 'pipe'],
+        ...(input !== undefined && { input }),
+        stdio: [input === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe'],
       }),
     );
   } catch (error) {

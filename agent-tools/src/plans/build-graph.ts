@@ -21,17 +21,19 @@ import type {
 } from '@oaknational/graph-validate';
 import { err, mapErr, ok, type Result } from '@oaknational/result';
 
+import type { CouldNotRunError } from './command-result.js';
 import { madeBy, withDerivedPlaces } from './derived-places.js';
 import type { TextFile } from './file-system.js';
 import type { PlaceFinder } from './find-places.js';
 import { headingsOf } from './headings.js';
 import { mainFacts } from './main-facts.js';
 import { markFacts, marksOf, markTermsOf, type MarkTerms } from './marks.js';
+import { refuseUnknownGraphs } from './named-graphs.js';
 import { placeFacts } from './place-facts.js';
 import { QUERY_ENDING, type OntologyFiles } from './read-ontology.js';
 import type { PlanSet } from './read-roots.js';
 import { namesOnce } from './names-once.js';
-import { readThemes, readTurtle, type OntologyError } from './read-turtle.js';
+import { readThemes, readTurtle } from './read-turtle.js';
 import { deriveFrom, readRelations, relationFiles } from './relations.js';
 import { markFact, ruleFacts, rulesInShapes } from './rule-facts.js';
 import { classesOfParts, heldFacts, partFacts, runFacts } from './run-facts.js';
@@ -89,10 +91,31 @@ export function toRuleQuery({ path, text }: TextFile, base: string): RuleQuery {
   return { rule: `${base}${posix.basename(path, QUERY_ENDING)}`, text };
 }
 
-/** Read the ontology from the text of its files. */
-export function readOntology(
+/** Read the queries of the rules, and all the others, or refuse one by its name or by the graph that it asks. */
+function readQueries(
   files: OntologyFiles,
-): Result<PlanningOntology, OntologyError | GraphError> {
+  shapes: readonly Quad[],
+  terms: readonly Quad[],
+): Result<Record<'ruleQueries' | 'others', readonly RuleQuery[]>, CouldNotRunError> {
+  const ruleQueries = files.ruleQueries.map((file) => toRuleQuery(file, RULE_BASE));
+  const others = [
+    ...files.answerQueries.map((file) => toRuleQuery(file, ANSWER_BASE)),
+    ...relationFiles(files.versioned).map((file) => toRuleQuery(file, RELATION_BASE)),
+  ];
+  const names = namesOnce([
+    ...rulesInShapes(shapes),
+    ...[...ruleQueries, ...others].map(({ rule }) => rule),
+  ]);
+  if (!names.ok) {
+    return names;
+  }
+  const asked = new Map(ruleQueries.map(({ rule, text }) => [ruleName(rule), text]));
+  const known = refuseUnknownGraphs(asked, terms);
+  return known.ok ? ok({ ruleQueries, others }) : known;
+}
+
+/** Read the ontology from the text of its files. */
+export function readOntology(files: OntologyFiles): Result<PlanningOntology, CouldNotRunError> {
   const terms = readTurtle(files.terms);
   if (!terms.ok) {
     return terms;
@@ -110,18 +133,11 @@ export function readOntology(
     return relations;
   }
   const shapes = withDerivedPlaces(written.value, terms.value, madeBy(relations.value));
-  const ruleQueries = files.ruleQueries.map((file) => toRuleQuery(file, RULE_BASE));
-  const others = [
-    ...files.answerQueries.map((file) => toRuleQuery(file, ANSWER_BASE)),
-    ...relationFiles(files.versioned).map((file) => toRuleQuery(file, RELATION_BASE)),
-  ];
-  const names = namesOnce([
-    ...rulesInShapes(written.value),
-    ...[...ruleQueries, ...others].map(({ rule }) => rule),
-  ]);
-  if (!names.ok) {
-    return names;
+  const queries = readQueries(files, written.value, terms.value);
+  if (!queries.ok) {
+    return queries;
   }
+  const { ruleQueries, others } = queries.value;
   return ok({
     context: files.context.text,
     terms: [

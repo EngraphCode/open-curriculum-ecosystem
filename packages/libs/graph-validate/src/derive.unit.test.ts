@@ -81,6 +81,14 @@ describe('a derived relation', () => {
     ).toStrictEqual(ok(['a after b', 'b before a']));
   });
 
+  it('may name a variable, a text or a comment as the word for a graph', () => {
+    const body = '?graph ex:waits ?b FILTER(STR(?b) != "GRAPH ex:kind {") # GRAPH ex:kind {\n';
+
+    expect(made(`CONSTRUCT { ?graph ex:after ?b } { ${body} }`)).toStrictEqual(
+      ok(['a after b', 'b after c']),
+    );
+  });
+
   it('is nothing where there is no relation', () => {
     expect(made()).toStrictEqual(ok([]));
   });
@@ -109,6 +117,18 @@ describe('a derived relation', () => {
       ['CONSTRUCT { ?a ex:after ?b } { ?a xe:waits ?b }'],
       'term-not-declared',
       'asks for xe:waits',
+    ],
+    [
+      'asks a graph with a name',
+      ['CONSTRUCT { ?a ex:after ?b } { GRAPH ex:kind { ?a ex:waits ?b } }'],
+      'graph-refused',
+      'by GRAPH',
+    ],
+    [
+      'asks a graph with its name written against the word',
+      ['CONSTRUCT { ?a ex:after ?b } { ?a ex:waits ?b . GRAPHex:kind { ?a ex:waits ?b } }'],
+      'graph-refused',
+      'by GRAPH',
     ],
     [
       'asks for the time',

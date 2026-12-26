@@ -49,7 +49,7 @@ export async function refusedByEach(
   graph: PlanningGraph,
   now: string,
 ): Promise<Result<readonly Places[], string>> {
-  const all = forms.map(renamed);
+  const all = forms.map((rule, form) => renamed(rule, form));
   const found = await check({
     data: dataOf(graph),
     shapes: all.flatMap(({ shapes }) => shapes),

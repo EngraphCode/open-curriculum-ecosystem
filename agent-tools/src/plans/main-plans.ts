@@ -13,7 +13,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import type { CouldNotRunError } from './command-result.js';
 import { isMarkdown, tellPlan } from './find-plans.js';
 import { commitOfMain, type Compared } from './main-commit.js';
-import { pastOf, textThen, type Past } from './main-files.js';
+import { pastOf, textsThen, type Past } from './main-files.js';
 import {
   ANOTHER_COMMIT,
   graphThen,
@@ -25,14 +25,14 @@ import {
 import { foldersNotRead, LIST_PATH, readPlanLists, type PlanLists } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import { onOneLine } from './print.js';
-import { isPlanFile, type Checkout } from './read-roots.js';
+import { fromPlans, isPlanFile, type Checkout } from './read-roots.js';
 
 /** A repository as it stands today, whose past is asked for. */
 interface Today {
   readonly repository: string;
   readonly checkout: Checkout;
   readonly lists: PlanLists;
-  /** The text of every Markdown file, by its path from the top. */
+  /** The text of every Markdown file as it is now, by its path from the top. */
   readonly texts: ReadonlyMap<string, string>;
 }
 
@@ -51,7 +51,7 @@ export interface OnMain {
   readonly hasLists: boolean;
   /** Every folder that its lists named. */
   readonly folders: ReadonlySet<string>;
-  /** The id that a file had there, by its path now from the top, also where it was moved. */
+  /** The id that a file had there, by its path now from the folder of plans, also where it was moved. */
   readonly ids: ReadonlyMap<string, string>;
   /** What its plans say, as far as today's form can hold it. */
   readonly graph: FrontMatterGraph;
@@ -63,16 +63,16 @@ export interface OnMain {
  */
 function listsThen(
   past: Past,
-  { repository, lists, texts }: Today,
+  { repository, lists }: Today,
 ): Result<{ readonly lists: PlanLists } & Pick<OnMain, 'folders' | 'hasLists'>, CouldNotRunError> {
-  if (!past.files.includes(LIST_PATH)) {
+  if (!past.files.has(LIST_PATH)) {
     return ok({ lists, folders: new Set(), hasLists: false });
   }
-  const text = textThen(past, LIST_PATH, texts);
-  if (!text.ok) {
-    return text;
+  const read = textsThen(past, [LIST_PATH]);
+  if (!read.ok) {
+    return read;
   }
-  const then = readPlanLists(`${repository}/${LIST_PATH}`, text.value);
+  const then = readPlanLists(`${repository}/${LIST_PATH}`, read.value.get(LIST_PATH) ?? '');
   return then.ok
     ? ok({ lists: then.value, folders: new Set(foldersNotRead(then.value)), hasLists: true })
     : err({
@@ -91,16 +91,17 @@ function plansThen(
   const texts = new Map<string, string>();
   const untold = new Map<string, string>();
   const isOut = (file: string): boolean => notRead.some((folder) => file.startsWith(folder));
-  for (const file of past.files.filter((one) => isMarkdown(one) && !isOut(one))) {
-    const text = textThen(past, file, today.texts);
-    if (!text.ok) {
-      return text;
-    }
+  const files = [...past.files.keys()].filter((file) => isMarkdown(file) && !isOut(file));
+  const held = textsThen(past, files);
+  if (!held.ok) {
+    return held;
+  }
+  for (const [file, text] of held.value) {
     const isInFolder =
       file.startsWith(today.checkout.plansFolder) && isPlanFile(posix.basename(file));
-    const told = isInFolder ? 'plan' : tellPlan(text.value, words);
+    const told = isInFolder ? 'plan' : tellPlan(text, words);
     if (told !== undefined) {
-      texts.set(file, text.value);
+      texts.set(file, text);
     }
     if (told !== undefined && told !== 'plan') {
       untold.set(file, noKnownType(told));
@@ -153,8 +154,8 @@ async function readPast(
   }
   const ids = idsIn(graph.value, forms);
   const moves = [...past.moved].flatMap(([before, now]) => {
-    const id = ids.get(before);
-    return id === undefined ? [] : [[now, id] as const];
+    const id = ids.get(fromPlans(today.checkout, before));
+    return id === undefined ? [] : [[fromPlans(today.checkout, now), id] as const];
   });
   const { folders, hasLists } = lists.value;
   return ok({
