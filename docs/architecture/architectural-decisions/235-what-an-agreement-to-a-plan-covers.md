@@ -8,9 +8,9 @@
 [PDR-145](../../../.agent/practice-core/decision-records/PDR-145-schemas-and-ontologies-are-structured-data.md) — why the rules are data
 
 **Whose points these are**: the human engineer agreed to three. An agreement carries its time (23 December 2026). A
-small repair goes straight ahead with no place in a plan, and the Coordinator says what counts as one (24 December
-2026). Small maintenance goes ahead without asking them, and is listed (26 December 2026). Everything else here is the
-Practice's own.
+small repair goes straight ahead with no place in a delivery plan, and the Coordinator says what counts as one (24
+December 2026). Small maintenance goes ahead without asking them, and is listed (26 December 2026). Everything else here is
+the Practice's own.
 
 ## Context
 

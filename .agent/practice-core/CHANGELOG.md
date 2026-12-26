@@ -4,6 +4,16 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-26 — PDR-018 says which agreement starts work
+
+- **The change.** The entry of 2026-12-24 in PDR-018 is corrected. An agreed vision or initiative
+  starts no work. Upkeep that restores a criterion rests on the agreement to the strategic plan that
+  holds it. Upkeep of a thing in use goes ahead without an agreement only where it answers a critical
+  advisory or is no larger than one work plan.
+- **Why.** The entry said that an agreed initiative was enough for some upkeep, and the host's check
+  refuses that.
+- **What a receiving repo does.** Adopt the entry as it now stands, if it adopted the earlier one.
+
 ## [open-curriculum-ecosystem] 2026-12-26 — letters and experience files are private
 
 - **The change.** `practice.md` and `practice-verification.md` no longer name a folder for
