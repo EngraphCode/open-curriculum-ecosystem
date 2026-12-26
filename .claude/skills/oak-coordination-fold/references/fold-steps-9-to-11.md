@@ -22,7 +22,7 @@ push. When a foreign index lock appears in the coordination worktree, read
    uncommitted files across, and refuses rather than overwrite one. Then run
    `pnpm agent-tools merge-bot retire --branch <folded branch>` in it: it deletes
    the remote branch as the bot, reads it back absent, and then deletes the local one
-   ([`deletions-never-ride-a-push`](../../../../.agent/rules/deletions-never-ride-a-push.md)).
+   ([`worktree-hygiene`](../../../../.agent/rules/worktree-hygiene.md) §6).
    Where the remote branch is already gone, it deletes the local names alone.
    On a refusal (exit 3) nothing is deleted: read its reason. Where a tip is not
    merged, `git switch <folded branch>` takes the worktree back; otherwise mend the

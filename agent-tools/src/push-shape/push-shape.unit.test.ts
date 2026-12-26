@@ -62,19 +62,19 @@ describe('runPushShape', () => {
     expect(outcome.explained).toContain('deletes refs and sends no commits');
   });
 
-  it('refuses a push that mixes a deletion with commits, naming the rule and the cure', () => {
+  it('refuses a push that mixes a deletion with commits, and gives the cure', () => {
     const outcome = runOver(`${DELETION}\n${UPDATE}\n`);
     expect(outcome.exitCode).toBe(EXIT_REFUSED);
     expect(outcome.verdicts).toStrictEqual([]);
-    expect(outcome.explained).toContain('deletions-never-ride-a-push');
-    expect(outcome.explained).toContain('Push the commits on their own');
+    expect(outcome.explained).toContain('Push the commits on their own, so the gates check them');
+    expect(outcome.explained).toContain('A person may then delete the refs in a second push');
   });
 
-  it('sends an agent to the routes that delete a branch without a push', () => {
+  it('sends an agent to the command that deletes a branch without a push, and to no other text', () => {
     const { explained } = runOver(`${DELETION}\n${UPDATE}\n`);
     expect(explained).toContain('An agent never deletes by push');
     expect(explained).toContain('pnpm agent-tools merge-bot retire --branch <name>');
-    expect(explained).toContain('abandoned');
+    expect(explained).not.toMatch(/\brule\b/);
   });
 
   // The hook waives its gates on the deletions-only verdict alone, so a run

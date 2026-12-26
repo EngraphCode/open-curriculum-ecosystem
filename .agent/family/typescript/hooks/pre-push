@@ -26,9 +26,8 @@ pushed_refs="$(mktemp)"
 
 # What the push does, before any gate runs. The gates check the commits a push
 # sends: a push that only deletes refs sends none, so it passes here; a push
-# that deletes a ref and sends commits is refused (the rule
-# deletions-never-ride-a-push). The tested classification lives in
-# agent-tools/src/push-shape/. The command prints its verdict as one exact
+# that deletes a ref and sends commits is refused. The tested classification
+# lives in agent-tools/src/push-shape/. The command prints its verdict as one exact
 # word on stdout, and only when it exits 0; the gates are skipped on the word
 # "deletions-only" alone, so a command that crashes, prints nothing or prints
 # anything else can never skip them. Called through `pnpm exec`, never a
