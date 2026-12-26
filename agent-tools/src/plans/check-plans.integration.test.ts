@@ -24,4 +24,20 @@ describe('a check of plans', () => {
     expect(result).toMatchObject({ ok: false, error: { name: 'bad-repository' } });
     expect(!result.ok && result.error.message).toContain('"al pha"');
   });
+
+  it('says how an id is written where one is missing, and what can keep the stamp from it', async () => {
+    const plans = [{ repository: 'alpha', path: 'a.md', text: '---\nid: new\n---\n' }];
+
+    const result = await checkPlans(
+      { repositories: ['alpha'], plans, records: [], main: [], lists: NO_LISTS },
+      ontology,
+      NO_PLACES,
+      NOW,
+    );
+
+    const { faults } = unwrapOrThrow(result);
+    expect(faults.find(({ rule }) => rule === 'bad-id')?.message).toMatch(
+      /^Line 2: A plan needs an id.*`id: new`.*--stamp.*`at`.*time/u,
+    );
+  });
 });

@@ -44,7 +44,8 @@ const OF_THE_FILE = ofPlan(
 );
 /** Which text this is, and who agreed to it. The plan's own id is left out too, as an address. */
 const OF_THE_TEXT = ofPlan('hasVersion', 'hasAgreement');
-const STATE = ofPlan('state');
+/** What may change in a plan that is agreed: its state, and which requests it answers. */
+const NOT_AGREED = ofPlan('state', 'answersRequest');
 const TITLE = `${PLAN}pageHeading`;
 const SUMMARY = `${PLAN}summary`;
 /** What a plan that is only named may hold: its name, its parent, its place, its intent and the criteria that it advances. */
@@ -88,7 +89,7 @@ export interface Marks {
    * that it holds is named there by its id, and has a mark of its own.
    */
   readonly text: string;
-  /** That of what an agreement to a plan covers: its text without its `state`. A part has none. */
+  /** That of what an agreement to a plan covers: its text without its `state` and its `requests`. A part has none. */
   readonly agreement?: string;
   /** That of what a plan holds that is only named. A part has none. */
   readonly outline?: string;
@@ -189,7 +190,7 @@ const isSaid = (property: string): boolean =>
 function marksOfWhole(address: string, marker: Marker): Marks {
   return {
     text: marker.markOf(address, isSaid),
-    agreement: marker.markOf(address, (property) => isSaid(property) && !STATE.has(property)),
+    agreement: marker.markOf(address, (property) => isSaid(property) && !NOT_AGREED.has(property)),
     outline: marker.markOf(address, (property) => OUTLINE.has(property)),
   };
 }

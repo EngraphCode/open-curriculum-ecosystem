@@ -14,7 +14,7 @@ WHERE {
     } UNION {
       ?plan plan:restores/plan:toThing/plan:readFrom ?repository .
       ?parent a plan:Vision ;
-        plan:visionOf/plan:repositoryName ?repository .
+        plan:readFrom ?repository .
     }
   }
   OPTIONAL { ?plan (plan:priority|plan:place) ?place }

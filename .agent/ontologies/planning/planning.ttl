@@ -99,7 +99,7 @@ plan:JobCard a owl:Class ;
 plan:Part a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7ed3-b26e-a13e85777d45" ;
   rdfs:label "Part"@en ;
-  skos:definition "Anything that a plan holds and that has facts of its own."@en .
+  skos:definition "Anything that a plan or a request holds and that has facts of its own."@en .
 
 plan:Repository a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7806-b3e3-f5ff34a15a6c" ;
@@ -191,10 +191,10 @@ plan:RestoredLink a owl:Class ;
   skos:definition "One link from a plan to a criterion, or to a thing in use."@en ;
   rdfs:subClassOf plan:Part .
 
-plan:ProofLink a owl:Class ;
-  dcterms:identifier "01a2ae9d-66f9-7223-8fb6-85e3685662e3" ;
-  rdfs:label "Link to a proof"@en ;
-  skos:definition "One link from a plan to a proof."@en ;
+plan:RequestLink a owl:Class ;
+  dcterms:identifier "01a2b0de-6d9b-7754-8ac9-bbaa703885c3" ;
+  rdfs:label "Link to a request"@en ;
+  skos:definition "One link from a plan to a request."@en ;
   rdfs:subClassOf plan:Part .
 
 plan:RecordLink a owl:Class ;
@@ -223,6 +223,18 @@ plan:ThingInUse a owl:Class ;
   dcterms:identifier "01a2aeb8-0b0c-7bba-870b-1d16ae22969a" ;
   rdfs:label "Thing in use"@en ;
   skos:definition "Something that a repository holds and that somebody relies on now, such as a service, a command or a site."@en .
+
+plan:Request a owl:Class ;
+  dcterms:identifier "01a2b0de-6d9b-744e-867b-7a258f0a7ec7" ;
+  rdfs:label "Request"@en ;
+  skos:definition "One thing that the human engineer asked for, in each wording that he gave it."@en ;
+  skos:scopeNote "It stands in the register of requests of a repository. Which plans answer it is said by the plans, and never here."@en .
+
+plan:Wording a owl:Class ;
+  dcterms:identifier "01a2b0de-6d9b-7947-8876-9b4671e40b25" ;
+  rdfs:label "Wording"@en ;
+  skos:definition "One saying of a request, word for word, with its time."@en ;
+  rdfs:subClassOf plan:Part .
 
 plan:Rule a owl:Class ;
   dcterms:identifier "01a2ae99-3b94-7a4a-a76d-615a3d29d12e" ;
@@ -310,6 +322,27 @@ plan:CheckpointKind a owl:Class ;
   rdfs:label "Kind of checkpoint"@en ;
   skos:definition "A moment at which a delivery plan is stepped back from."@en ;
   rdfs:subClassOf plan:ListedValue .
+
+plan:RequestStanding a owl:Class ;
+  dcterms:identifier "01a2b0de-6d9b-7ab2-8545-4aac3543ccc0" ;
+  rdfs:label "Standing of a request"@en ;
+  skos:definition "Whether something is still to be done for a request."@en ;
+  rdfs:subClassOf plan:ListedValue .
+
+plan:requestOpen a plan:RequestStanding ;
+  dcterms:identifier "01a2b0de-6d9b-70ba-8af5-71e272f0e454" ;
+  rdfs:label "open"@en ;
+  skos:definition "It is not met yet, or nobody has shown that it is."@en .
+
+plan:requestSettled a plan:RequestStanding ;
+  dcterms:identifier "01a2b0de-6d9b-7a08-8c0b-ec86b9993484" ;
+  rdfs:label "settled"@en ;
+  skos:definition "Nothing is left to do for it."@en .
+
+plan:requestForAllWork a plan:RequestStanding ;
+  dcterms:identifier "01a2b0de-6d9b-7a3f-8a9d-8350137d8a7a" ;
+  rdfs:label "holds for all work"@en ;
+  skos:definition "It binds every piece of work, and no one plan meets it."@en .
 
 plan:active a plan:InitiativeState , plan:StrategicPlanState , plan:StartedState ;
   dcterms:identifier "01a2ae99-3b94-71dd-bdfa-f795a67cefd1" ;
@@ -441,8 +474,8 @@ plan:beforePullRequest a plan:CheckpointKind ;
 plan:holds a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b96-77aa-afbe-456e94dcf828" ;
   rdfs:label "holds"@en ;
-  skos:definition "What stands inside a plan, or inside a part of one, as a thing of its own."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Plan plan:Part ) ] ;
+  skos:definition "What stands inside a plan, inside a request, or inside a part of one, as a thing of its own."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Plan plan:Request plan:Part ) ] ;
   rdfs:range owl:Thing .
 
 plan:hasVersion a owl:ObjectProperty ;
@@ -472,7 +505,7 @@ plan:hasCriterion a owl:ObjectProperty ;
 plan:hasStoppingCriterion a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-7fff-950a-6822ac9e230a" ;
   rdfs:label "stopping criteria"@en ;
-  skos:definition "What ends the work before its criteria are met."@en ;
+  skos:definition "What ends the work before its criteria are met. A delivery plan has at least one. In any other plan give one where something could show that the work is not worth finishing, and otherwise take the field out."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range plan:StoppingCriterion ;
   rdfs:subPropertyOf plan:holds ;
@@ -481,9 +514,17 @@ plan:hasStoppingCriterion a owl:ObjectProperty ;
 plan:hasProof a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-73f3-a137-698e1f77bfe8" ;
   rdfs:label "proofs"@en ;
-  skos:definition "What shows that the criterion is met. It is put in place before the work."@en ;
+  skos:definition "What shows that the criterion is met. In a work plan and a job card each one that a program gives, a `test`, a `lint` or a `tool`, is in place before the rest of the work starts, in the file that it `runs`."@en ;
   rdfs:domain plan:Criterion ;
   rdfs:range plan:Proof ;
+  rdfs:subPropertyOf plan:holds .
+
+plan:hasWording a owl:ObjectProperty ;
+  dcterms:identifier "01a2b0de-6d9b-7240-8bbb-1451261771c4" ;
+  rdfs:label "wordings"@en ;
+  skos:definition "Each saying of the request, with its time."@en ;
+  rdfs:domain plan:Request ;
+  rdfs:range plan:Wording ;
   rdfs:subPropertyOf plan:holds .
 
 plan:hasAgreement a owl:ObjectProperty ;
@@ -502,6 +543,15 @@ plan:hasDecisionRecord a owl:ObjectProperty ;
   rdfs:range plan:RecordLink ;
   rdfs:subPropertyOf plan:holds ;
   skos:example "- record: ..." .
+
+plan:answersRequest a owl:ObjectProperty ;
+  dcterms:identifier "01a2b0de-6d9b-74fc-8fe6-cac6da064a78" ;
+  rdfs:label "requests"@en ;
+  skos:definition "Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of his words here. His agreement does not cover this field, so a request that is found later is added without asking him again."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
+  rdfs:range plan:RequestLink ;
+  rdfs:subPropertyOf plan:holds ;
+  skos:example "- request: ..." .
 
 plan:hasDocument a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-7004-87ed-bdfb089a82af" ;
@@ -663,21 +713,6 @@ plan:comesAfter a owl:ObjectProperty ;
   rdfs:range plan:PlanLink ;
   rdfs:subPropertyOf plan:holds .
 
-plan:putsInPlaceFirst a owl:ObjectProperty ;
-  dcterms:identifier "01a2ae9d-66fa-747a-843a-e199d2008fbb" ;
-  rdfs:label "proof first"@en ;
-  skos:definition "A proof of this same plan that is put in place before the rest of the work."@en ;
-  rdfs:domain plan:WorkPlan ;
-  rdfs:range plan:ProofLink ;
-  rdfs:subPropertyOf plan:holds .
-
-plan:toProof a owl:ObjectProperty ;
-  dcterms:identifier "01a2ae9d-66fa-7120-9be8-3e22fb8d5737" ;
-  rdfs:label "proof"@en ;
-  skos:definition "The `id` of the proof that the link leads to."@en ;
-  rdfs:domain plan:ProofLink ;
-  rdfs:range plan:Proof .
-
 plan:toPlan a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b9a-732f-b163-1b4c3b9d0e8a" ;
   rdfs:label "plan"@en ;
@@ -720,15 +755,36 @@ plan:toRecord a owl:ObjectProperty ;
   rdfs:domain plan:RecordLink ;
   rdfs:range plan:DecisionRecord .
 
+plan:toRequest a owl:ObjectProperty ;
+  dcterms:identifier "01a2b0de-6d9b-7dc0-8aeb-b499c30764a5" ;
+  rdfs:label "request"@en ;
+  skos:definition "The `id` of the request that the link leads to."@en ;
+  rdfs:domain plan:RequestLink ;
+  rdfs:range plan:Request .
+
 plan:agreesTo a owl:ObjectProperty ;
   dcterms:identifier "01a2aea2-f82e-717a-a09b-dc0b30f883d0" ;
   rdfs:label "version"@en ;
-  skos:definition "The version of what he agreed to: the plan as it stood, without its `state`. Write `new` when he has agreed, and `pnpm agent-tools:plans --stamp` writes the version."@en ;
+  skos:definition "The version of what he agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when he has agreed, and `pnpm agent-tools:plans --stamp` writes the version."@en ;
   rdfs:domain plan:Agreement ;
   rdfs:range plan:Version ;
   rdfs:subPropertyOf plan:holds .
 
+plan:replacedBy a owl:ObjectProperty ;
+  dcterms:identifier "01a2b0de-6d9b-744f-828e-1236eddbe5f7" ;
+  rdfs:label "replaced by"@en ;
+  skos:definition "The `id` of the later request that took the place of this one."@en ;
+  rdfs:domain plan:Request ;
+  rdfs:range plan:Request .
+
 # ---------------- relationships: to a listed value or a theme
+
+plan:standing a owl:ObjectProperty ;
+  dcterms:identifier "01a2b0de-6d9b-7c17-8ff8-345d2c938874" ;
+  rdfs:label "standing"@en ;
+  skos:definition "Whether something is still to be done for the request."@en ;
+  rdfs:domain plan:Request ;
+  rdfs:range plan:RequestStanding .
 
 plan:hasTheme a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b9a-7146-a5d4-f27476e71197" ;
@@ -839,7 +895,7 @@ plan:text a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-7a11-9b7d-4ba90cb0abee" ;
   rdfs:label "text"@en ;
   skos:definition "The words of the criterion."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Criterion plan:StoppingCriterion ) ] ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Criterion plan:StoppingCriterion plan:Wording ) ] ;
   rdfs:range xsd:string .
 
 plan:shows a owl:DatatypeProperty ;
@@ -885,12 +941,12 @@ plan:agreedAt a owl:DatatypeProperty ;
   rdfs:domain plan:Agreement ;
   rdfs:range xsd:dateTime .
 
-plan:repositoryName a owl:DatatypeProperty ;
-  dcterms:identifier "01a2ae99-3b9d-7511-be2c-96fab3a1dca7" ;
-  rdfs:label "name"@en ;
-  skos:definition "The name of the repository."@en ;
-  rdfs:domain plan:Repository ;
-  rdfs:range xsd:string .
+plan:saidAt a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b0de-6d9b-771a-841e-758534fcc2e6" ;
+  rdfs:label "at"@en ;
+  skos:definition "The time at which it was said, read from the record of the words."@en ;
+  rdfs:domain plan:Wording ;
+  rdfs:range xsd:dateTime .
 
 plan:precondition a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9d-7d9f-807d-189585c57b96" ;
@@ -985,14 +1041,6 @@ plan:outcome a owl:DatatypeProperty ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
 
-plan:notDone a owl:DatatypeProperty ;
-  dcterms:identifier "01a2ae99-3b9e-7d7e-b783-3e617d49a3d8" ;
-  rdfs:label "Not done"@en ;
-  skos:definition "What the bet leaves out."@en ;
-  rdfs:domain plan:StrategicPlan ;
-  rdfs:range xsd:string ;
-  rdfs:subPropertyOf plan:section .
-
 plan:whoGains a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9e-74a8-a78c-a6cda598072f" ;
   rdfs:label "Who gains"@en ;
@@ -1030,7 +1078,7 @@ plan:pageHeading a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9f-7994-8c5c-285b2098206f" ;
   rdfs:label "page heading"@en ;
   skos:definition "The heading at the top of the page."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Plan plan:DecisionRecord plan:ThingInUse ) ] ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Plan plan:DecisionRecord plan:ThingInUse plan:Request ) ] ;
   rdfs:range xsd:string .
 
 plan:lineCount a owl:DatatypeProperty ;
@@ -1076,7 +1124,7 @@ plan:textMark a owl:DatatypeProperty ;
 plan:agreementMark a owl:DatatypeProperty ;
   dcterms:identifier "01a2b00e-29db-765d-8ce1-f0814a1eab00" ;
   rdfs:label "agreement mark"@en ;
-  skos:definition "The mark that an agreement to a plan carries: the text mark with `state` left out too, so that every part of the plan is in it, its stages and its checkpoints among them. A part has none."@en ;
+  skos:definition "The mark that an agreement to a plan carries: the text mark with `state` and `requests` left out too, so that every other part of the plan is in it, its stages and its checkpoints among them. A part has none."@en ;
   rdfs:domain plan:MarkOfPart ;
   rdfs:range xsd:string .
 
@@ -1119,14 +1167,14 @@ plan:readFrom a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3ba0-7ffc-b644-0da0ebc0611e" ;
   rdfs:label "read from"@en ;
   skos:definition "The name of the repository from which the file was read."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Plan plan:DecisionRecord plan:ThingInUse ) ] ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Plan plan:DecisionRecord plan:ThingInUse plan:Request ) ] ;
   rdfs:range xsd:string .
 
 plan:filePath a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3ba0-7a8a-a4f4-81737653f713" ;
   rdfs:label "file path"@en ;
   skos:definition "The path of the file from the folder that was read."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Plan plan:DecisionRecord plan:ThingInUse ) ] ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Plan plan:DecisionRecord plan:ThingInUse plan:Request ) ] ;
   rdfs:range xsd:string .
 
 # ---------------- what is said of a level, of a list of themes, and of a run
@@ -1153,7 +1201,6 @@ plan:advances plan:onlyInPlans true .
 plan:waitsFor plan:onlyInPlans true .
 plan:sharesInterfaceWith plan:onlyInPlans true .
 plan:conflictsWith plan:onlyInPlans true .
-plan:putsInPlaceFirst plan:onlyInPlans true .
 plan:hasTheme plan:onlyInPlans true .
 plan:state plan:onlyInPlans true .
 plan:place plan:onlyInPlans true .
@@ -1210,6 +1257,13 @@ plan:readsFilesOf a owl:DatatypeProperty ;
   dcterms:identifier "01a2aea2-f830-72bd-a4b1-1ae4bd66479e" ;
   rdfs:label "reads files of"@en ;
   skos:definition "The name of a repository in whose files this run looked for the places that plans name."@en ;
+  rdfs:domain owl:Ontology ;
+  rdfs:range xsd:string .
+
+plan:readsRequestsOf a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b10b-6091-7316-8e1f-f39daa750a44" ;
+  rdfs:label "reads requests of"@en ;
+  skos:definition "The name of a repository whose register of requests this run read, also where no request stands in it."@en ;
   rdfs:domain owl:Ontology ;
   rdfs:range xsd:string .
 

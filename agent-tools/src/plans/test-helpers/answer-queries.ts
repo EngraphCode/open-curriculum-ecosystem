@@ -6,6 +6,12 @@
 const PREFIX = 'PREFIX plan: <https://example.org/oce/planning#>';
 
 export const answerQueries: Readonly<Record<string, string>> = {
+  'requests.rq': `${PREFIX}
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?repository ?standing (false AS ?isTaken) WHERE {
+  ?request a plan:Request ; plan:readFrom ?repository ; plan:standing/rdfs:label ?standing }`,
+  'requests-not-looked-up.rq': `${PREFIX}
+SELECT ?plan ?title ?id WHERE { ?plan plan:title ?title ; plan:asksFor ?id }`,
   'candidates.rq': `${PREFIX}
 SELECT ?plan ?title WHERE { ?plan a plan:WorkPlan ; plan:title ?title }`,
   'blocked.rq': `${PREFIX}
@@ -15,6 +21,8 @@ SELECT ?plan ?title (1 AS ?open) (0 AS ?done) (0 AS ?stopped) WHERE {
   ?plan a plan:DeliveryPlan ; plan:title ?title }`,
   'idle.rq': `${PREFIX}
 SELECT ?plan ?title WHERE { ?plan a plan:StrategicPlan ; plan:title ?title }`,
+  'unwritten-proofs.rq': `${PREFIX}
+SELECT ?plan ?title ("It is lent." AS ?criterion) ("test" AS ?kind) ("alpha/tests/a.test.ts" AS ?file) WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
   'map.rq': `${PREFIX}
 SELECT ?plan ?title ?parent WHERE { ?plan plan:title ?title . OPTIONAL { ?plan plan:serves ?parent } }`,
 };

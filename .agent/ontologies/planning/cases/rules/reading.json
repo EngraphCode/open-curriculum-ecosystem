@@ -171,6 +171,35 @@
               "to": "  - question"
             }
           ]
+        },
+        {
+          "at": [
+            "example/find-by-name.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-name.md",
+              "from": "id: {request}\n",
+              "to": "id: 10d08b81-8299-43fe-b03a-3dbfab1374af\n"
+            },
+            {
+              "in": "example/find-by-number.md",
+              "from": "replaced_by: {request}\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-name.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-name.md",
+              "from": "  - id: {request-w2}\n",
+              "to": "  - id: 12\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -178,6 +207,13 @@
           {
             "in": "example/work-plans/list.md",
             "from": "  - id: {list-d}\n",
+            "to": "  - id: {new1}\n"
+          }
+        ],
+        [
+          {
+            "in": "example/find-by-name.md",
+            "from": "  - id: {request-w2}\n",
             "to": "  - id: {new1}\n"
           }
         ]

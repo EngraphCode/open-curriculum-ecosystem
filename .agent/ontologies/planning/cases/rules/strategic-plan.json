@@ -289,56 +289,6 @@
       ]
     },
     {
-      "rule": "strategic-plan-section-not-done",
-      "refused": [
-        {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
-          "changes": [
-            {
-              "in": "example/strategic-plans/first-loans.md",
-              "from": "## Not done\n\nPower tools are left out.\n\n",
-              "to": ""
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
-          "changes": [
-            {
-              "in": "example/strategic-plans/first-loans.md",
-              "from": "## Not done\n\nPower tools are left out.\n\n",
-              "to": "## Not done\n\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
-          "changes": [
-            {
-              "in": "example/strategic-plans/first-loans.md",
-              "from": "## Not done\n\nPower tools are left out.\n\n",
-              "to": "## Not done\n\n<!-- to be written -->\n\n"
-            }
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "in": "example/strategic-plans/first-loans.md",
-            "from": "Power tools are",
-            "to": "Ladders are"
-          }
-        ]
-      ]
-    },
-    {
       "rule": "strategic-plan-section-who-gains",
       "refused": [
         {
@@ -434,8 +384,8 @@
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "## Not done",
-              "to": "## Intent\n\nLoans.\n\n## Not done"
+              "from": "## Who gains",
+              "to": "## Intent\n\nLoans.\n\n## Who gains"
             }
           ]
         }
@@ -453,6 +403,17 @@
             "in": "example/strategic-plans/first-loans.md",
             "from": "title: The first loans\n",
             "to": "title: The first loans\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "title: The first loans\n",
+            "to": "title: The first loans\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/strategic-plans/first-loans.md"
           }
         ]
       ]

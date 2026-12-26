@@ -146,7 +146,10 @@ export function readOntology(files: OntologyFiles): Result<PlanningOntology, Cou
   });
 }
 
-/** What a file of plans is read with, on main as today. */
+/**
+ * What a file of plans is read with, on main as today. A request stands in a register, which not
+ * every run reads, so a link to one may lead to nothing that was given.
+ */
 export const formsOf = ({
   context,
   headings,
@@ -154,6 +157,11 @@ export const formsOf = ({
   context,
   headings,
   base: PLAN_BASE,
+  mayLeadOutside: new Set(
+    [...wordsOf(context)].flatMap(([address, word]) =>
+      address === `${PLAN}toRequest` ? [word] : [],
+    ),
+  ),
 });
 
 /** Whether there is any rule, without which a check would find nothing wrong. */
@@ -184,7 +192,7 @@ export function ruleNames({ shapes, ruleQueries }: PlanningOntology): readonly s
  * for something that the program found out.
  */
 export async function buildGraph(
-  { plans, records, repositories, main, lists }: RunSet,
+  { plans, records, repositories, registers = [], main, lists }: RunSet,
   ontology: PlanningOntology,
   places: PlaceFinder,
 ): Promise<Result<PlanningGraph, readonly (FrontMatterError | RelationError | NoTermError)[]>> {
@@ -197,7 +205,7 @@ export async function buildGraph(
   const { quads, origins, typed } = loaded.value;
   const words = wordsOf(context);
   const found = [
-    ...runFacts(repositories, places),
+    ...runFacts({ repositories, registers }, places),
     ...listFacts(lists.today),
     ...(await placeFacts(quads, { places, typed, origins, words })),
     ...markFacts(marksOf(loaded.value, markTerms)),

@@ -90,14 +90,6 @@ rule:work-plan-criteria a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "It has at least one of `criteria`, with its `id`, its `text` and its `proofs`." .
 
-rule:work-plan-proof-first a sh:PropertyShape ;
-  dcterms:identifier "01a2ae9d-fa5b-7dfb-8428-d721b30530e5" ;
-  rdfs:comment "Counts the proofs that are put in place first." ;
-  sh:targetClass plan:WorkPlan ;
-  sh:path plan:putsInPlaceFirst ; sh:minCount 1 ;
-  sh:severity sh:Violation ;
-  sh:message "A work plan names in `proof_first` at least one of its proofs, the one that is put in place before the rest of the work." .
-
 rule:work-plan-estimate-minutes a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5b-76cc-be82-68d6b0eb50b1" ;
   rdfs:comment "Compares the number in `estimate_minutes` with its limits." ;
@@ -112,7 +104,7 @@ rule:work-plan-writes a sh:PropertyShape ;
   sh:targetClass plan:WorkPlan ;
   sh:path plan:writes ; sh:minCount 1 ;
   sh:severity sh:Violation ;
-  sh:message "`writes` names each file or folder that the work changes, as the repository, `/` and the path from there." .
+  sh:message "A work plan names in `writes` each file or folder that the work changes, as the repository, `/` and the path from there. Work that changes no other file, such as a call or a visit, writes down what was done: name the file that it is written in." .
 
 rule:work-plan-waits-for a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5c-7376-b02b-bbfb56c5012f" ;
@@ -162,17 +154,13 @@ rule:work-plan-find-first a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "`find_first` lists each document that is read before the work starts, with its `id` and its `path`." .
 
-rule:work-plan-update-after a sh:NodeShape ;
+rule:work-plan-update-after a sh:PropertyShape ;
   dcterms:identifier "01a2aea3-12fe-735d-892e-cf62b7944c8e" ;
-  rdfs:comment "Compares the kind of the work with the number of places that are updated after it." ;
+  rdfs:comment "Counts the places that are updated after the work." ;
   sh:targetClass plan:WorkPlan ;
-  sh:or (
-    [ sh:property [ sh:path plan:updatesAfter ; sh:minCount 1 ] ]
-    [ sh:property
-      [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory plan:bugFix ) ] ]
-  ) ;
+  sh:path plan:updatesAfter ; sh:minCount 1 ;
   sh:severity sh:Violation ;
-  sh:message "Work that changes how something works lists in `update_after` each file that is brought up to date once it is done. Only a bug fix and a critical advisory may leave it out." .
+  sh:message "No file is named in `update_after`. Every work plan, a bug fix and a critical advisory among them, names each file that is brought up to date once the work is done, such as a document that describes what was changed. Give each an `id` and a `path`, and name it in `writes` too." .
 
 rule:work-plan-no-other a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5d-77a3-8d43-1be88285c4fd" ;
@@ -181,7 +169,7 @@ rule:work-plan-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:title plan:hasVersion
-    plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasDecision plan:findsFirst plan:putsInPlaceFirst plan:updatesAfter plan:hasCriterion plan:hasStoppingCriterion plan:waitsFor plan:sharesInterfaceWith plan:conflictsWith plan:hasAgreement plan:hasDecisionRecord plan:hasDocument
+    plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasDecision plan:findsFirst plan:updatesAfter plan:hasCriterion plan:hasStoppingCriterion plan:waitsFor plan:sharesInterfaceWith plan:conflictsWith plan:hasAgreement plan:answersRequest plan:hasDecisionRecord plan:hasDocument
     plan:job plan:whoGains
     plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
     plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath

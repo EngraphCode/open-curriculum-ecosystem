@@ -13,7 +13,7 @@
       },
       {
         "in": "example/strategic-plans/more.md",
-        "from": "    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n",
+        "from": "    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
         "to": ""
       },
       {
@@ -34,7 +34,7 @@
     ]
   },
   "texts": {
-    "a work plan with the id of the list": "---\nid: {list}\nversion: new\ntype: WorkPlan\ntitle: Name the tools\nstate: open\nkind: new work\nserves:\n  - id: {list-serves}\n    plan: {shelf}\nestimate_minutes: 5\nwrites:\n  - example/shelf/names.md\ndecisions:\n  - id: {new1}\n    question: Who gives a tool its name?\n    answer: Its owner.\nfind_first:\n  - id: {new2}\n    path: example/docs/\nproof_first:\n  - id: {new3}\n    proof: {new4}\nupdate_after:\n  - id: {new5}\n    path: example/shelf/names.md\ncriteria:\n  - id: {new6}\n    text: Each tool has one name.\n    proofs:\n      - id: {new4}\n        kind: tool\n        shows: No two names are of one tool.\n        runs: example/scripts/pairs.ts\n---\n\n# Name the tools\n\nA tool with two names is lent twice. One name each is enough.\n\n## Job\n\nWrite the names, one for each tool.\n\n## Who gains\n\n- A household asks for a tool by one name.\n"
+    "a work plan with the id of the list": "---\nid: {list}\nversion: new\ntype: WorkPlan\ntitle: Name the tools\nstate: open\nkind: new work\nserves:\n  - id: {list-serves}\n    plan: {shelf}\nestimate_minutes: 5\nwrites:\n  - example/shelf/names.md\ndecisions:\n  - id: {new1}\n    question: Who gives a tool its name?\n    answer: Its owner.\nfind_first:\n  - id: {new2}\n    path: example/docs/\nupdate_after:\n  - id: {new5}\n    path: example/shelf/names.md\ncriteria:\n  - id: {new6}\n    text: Each tool has one name.\n    proofs:\n      - id: {new4}\n        kind: tool\n        shows: No two names are of one tool.\n        runs: example/scripts/pairs.ts\n---\n\n# Name the tools\n\nA tool with two names is lent twice. One name each is enough.\n\n## Job\n\nWrite the names, one for each tool.\n\n## Who gains\n\n- A household asks for a tool by one name.\n"
   },
   "cases": [
     {
@@ -47,7 +47,7 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "version: 01a2b014-6a93-722d-84b1-4f47bddc2b77\n",
+              "from": "version: 01a2b014-6a93-77f4-8dd4-d6185c6c4206\n",
               "to": "version: draft\n"
             },
             {
@@ -87,7 +87,7 @@
         [
           {
             "in": "example/work-plans/list.md",
-            "from": "version: 01a2b014-6a93-722d-84b1-4f47bddc2b77\n",
+            "from": "version: 01a2b014-6a93-77f4-8dd4-d6185c6c4206\n",
             "to": "version: draft\n"
           }
         ]
@@ -145,8 +145,8 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "version: 01a2b014-6a93-722d-84b1-4f47bddc2b77\n",
-              "to": "version: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\n"
+              "from": "version: 01a2b014-6a93-77f4-8dd4-d6185c6c4206\n",
+              "to": "version: 01a2b014-6a93-724c-83bd-386e2c620104\n"
             },
             {
               "keep": "version",
@@ -162,8 +162,8 @@
         [
           {
             "in": "example/work-plans/list.md",
-            "from": "version: 01a2b014-6a93-722d-84b1-4f47bddc2b77\n",
-            "to": "version: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\n"
+            "from": "version: 01a2b014-6a93-77f4-8dd4-d6185c6c4206\n",
+            "to": "version: 01a2b014-6a93-724c-83bd-386e2c620104\n"
           }
         ]
       ]
@@ -180,7 +180,10 @@
               "before": "example/work-plans/list.md",
               "id": "{new1}"
             }
-          ]
+          ],
+          "says": {
+            "example/work-plans/list.md": "On the main branch this plan has the `id` 01a2b000-0000-7000-8000-000000000f01, and here it has another. A plan keeps its `id` when it is changed or moved. Put the old one back. If this is another plan, give it a title of its own, in a file where the main branch has no plan, write `id: new` for it and for each of its parts, and run `pnpm agent-tools:plans --stamp` with the same roots."
+          }
         },
         {
           "at": [
@@ -624,6 +627,55 @@
               "to": "{list-d}"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/names.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/work-plans/list.md"
+            },
+            {
+              "write": "example/work-plans/names.md",
+              "text": "{{a work plan with the id of the list}}"
+            },
+            {
+              "in": "example/work-plans/names.md",
+              "from": "  - id: {new2}\n    path: example/docs/\n",
+              "to": "  - id: {list-f}\n    path: example/docs/guide.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/names.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/work-plans/list.md"
+            },
+            {
+              "write": "example/work-plans/names.md",
+              "text": "{{a work plan with the id of the list}}"
+            },
+            {
+              "in": "example/work-plans/names.md",
+              "from": "  - id: {new5}\n    path: example/shelf/names.md\n",
+              "to": "  - id: {list-u}\n    path: example/docs/guide.md\n"
+            },
+            {
+              "in": "example/work-plans/names.md",
+              "from": "writes:\n  - example/shelf/names.md\n",
+              "to": "writes:\n  - example/shelf/names.md\n  - example/docs/guide.md\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -682,6 +734,23 @@
             "from": "question: Who gives a tool its name?\n    answer: Its owner.",
             "to": "question: In which order do the tools stand?\n    answer: By name."
           }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/work-plans/list.md"
+          },
+          {
+            "write": "example/work-plans/names.md",
+            "text": "{{a work plan with the id of the list}}"
+          },
+          {
+            "in": "example/work-plans/names.md",
+            "from": "  - id: {new6}\n    text: Each tool has one name.\n    proofs:\n      - id: {new4}\n        kind: tool\n        shows: No two names are of one tool.\n        runs: example/scripts/pairs.ts\n",
+            "to": "  - id: {list-c}\n    text: The page holds every tool.\n    proofs:\n      - id: {list-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n"
+          }
         ]
       ]
     },
@@ -720,11 +789,6 @@
               "in": "example/work-plans/list.md",
               "from": "      - id: {list-p}\n",
               "to": "      - id: {new2}\n"
-            },
-            {
-              "in": "example/work-plans/list.md",
-              "from": "    proof: {list-p}\n",
-              "to": "    proof: {new2}\n"
             }
           ]
         },

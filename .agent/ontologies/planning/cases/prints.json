@@ -4,6 +4,10 @@
       "says": "one plan is ready and one waits",
       "changes": [],
       "sections": {
+        "requests": [
+          "Requests (2)",
+          "- example: no plan takes 1 of the 1 open. Of the others, 0 hold for all work and 1 is settled"
+        ],
         "inProgress": [
           "In progress (1)",
           "- The shelf and its list (example/delivery-plans/shelf.md): 2 open, 1 done, 0 stopped"
@@ -256,6 +260,150 @@
           "- Put up the sign (example/work-plans/sign.md)",
           "  - waits for List the tools (example/work-plans/list.md)"
         ]
+      }
+    },
+    {
+      "says": "an agreed plan has a proof that nobody writes yet",
+      "changes": [
+        {
+          "in": "example/strategic-plans/first-loans.md",
+          "from": "        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n",
+          "to": "        kind: test\n        shows: A loan is written down.\n        runs: example/tests/loans.test.ts\n"
+        },
+        {
+          "agree": "example/strategic-plans/first-loans.md"
+        }
+      ],
+      "sections": {
+        "unwrittenProofs": [
+          "Proofs that nobody writes yet (1)",
+          "- The first loans (example/strategic-plans/first-loans.md): it is proved by `example/tests/loans.test.ts`, which is not there"
+        ]
+      }
+    },
+    {
+      "says": "the proof of an agreed plan is written by a job under it",
+      "changes": [
+        {
+          "in": "example/strategic-plans/first-loans.md",
+          "from": "        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n",
+          "to": "        kind: test\n        shows: A loan is written down.\n        runs: example/tests/loans.test.ts\n"
+        },
+        {
+          "agree": "example/strategic-plans/first-loans.md"
+        },
+        {
+          "in": "example/work-plans/list.md",
+          "from": "  - example/shelf/list.md\n",
+          "to": "  - example/shelf/list.md\n  - example/tests/loans.test.ts\n"
+        }
+      ],
+      "sections": {
+        "unwrittenProofs": [
+          "Proofs that nobody writes yet (0)",
+          "none"
+        ]
+      }
+    },
+    {
+      "says": "the proof of an initiative and that of a strategic plan name no file yet",
+      "changes": [
+        {
+          "in": "example/strategic-plans/first-loans.md",
+          "from": "        kind: human judgement\n",
+          "to": "        kind: test\n"
+        },
+        {
+          "agree": "example/strategic-plans/first-loans.md"
+        },
+        {
+          "in": "example/initiatives/borrowing.md",
+          "from": "        kind: observation\n",
+          "to": "        kind: tool\n"
+        },
+        {
+          "agree": "example/initiatives/borrowing.md"
+        }
+      ],
+      "sections": {
+        "unwrittenProofs": [
+          "Proofs that nobody writes yet (2)",
+          "- Neighbours borrow before they buy (example/initiatives/borrowing.md): the `tool` of \"Half of the households have borrowed a tool.\" names no file in `runs` yet",
+          "- The first loans (example/strategic-plans/first-loans.md): the `test` of \"A tool can be borrowed without asking its owner.\" names no file in `runs` yet"
+        ]
+      }
+    },
+    {
+      "says": "a plan takes the one open request",
+      "changes": [
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "title: The loans book\n",
+          "to": "title: The loans book\nrequests:\n  - id: {new1}\n    request: {request}\n"
+        }
+      ],
+      "sections": {
+        "requests": [
+          "Requests (2)",
+          "- example: no plan takes 0 of the 1 open. Of the others, 0 hold for all work and 1 is settled"
+        ]
+      }
+    },
+    {
+      "says": "the plan that took a request was stopped",
+      "changes": [
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "title: The loans book\n",
+          "to": "title: The loans book\nrequests:\n  - id: {new1}\n    request: {request}\n"
+        },
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "state: named\n",
+          "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\n"
+        }
+      ],
+      "sections": {
+        "requests": [
+          "Requests (2)",
+          "- example: no plan takes 1 of the 1 open. Of the others, 0 hold for all work and 1 is settled"
+        ]
+      }
+    },
+    {
+      "says": "a plan names a request, and no register was read",
+      "changes": [
+        {
+          "remove": "example/find-by-name.md"
+        },
+        {
+          "remove": "example/find-by-number.md"
+        },
+        {
+          "in": "example/work-plans/list.md",
+          "from": "title: List the tools\n",
+          "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
+        }
+      ],
+      "sections": {
+        "requests": [],
+        "requestsNotLookedUp": [
+          "Requests that could not be looked up, since no register was read (1)",
+          "- List the tools (example/work-plans/list.md): 01a2b000-0000-7000-8000-000000000f02"
+        ]
+      }
+    },
+    {
+      "says": "every request that a plan names is in the register",
+      "changes": [
+        {
+          "in": "example/work-plans/list.md",
+          "from": "title: List the tools\n",
+          "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
+        }
+      ],
+      "sections": {
+        "requestsNotLookedUp": []
       }
     }
   ]

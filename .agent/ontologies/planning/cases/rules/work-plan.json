@@ -532,15 +532,7 @@
               "in": "example/work-plans/list.md",
               "from": "criteria:\n  - id: {list-c}\n    text: The page holds every tool.\n    proofs:\n      - id: {list-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n",
               "to": ""
-            },
-            {
-              "in": "example/work-plans/list.md",
-              "from": "proof_first:\n  - id: {list-pf}\n    proof: {list-p}\n",
-              "to": ""
             }
-          ],
-          "also": [
-            "work-plan-proof-first at example/work-plans/list.md"
           ]
         }
       ],
@@ -550,32 +542,6 @@
             "in": "example/work-plans/list.md",
             "from": "    text: The page holds every tool.\n",
             "to": "    text: The page holds each tool.\n"
-          }
-        ]
-      ]
-    },
-    {
-      "rule": "work-plan-proof-first",
-      "refused": [
-        {
-          "at": [
-            "example/work-plans/list.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "proof_first:\n  - id: {list-pf}\n    proof: {list-p}\n",
-              "to": ""
-            }
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "in": "example/work-plans/list.md",
-            "from": "  - id: {list-pf}\n",
-            "to": "  - id: {new1}\n"
           }
         ]
       ]
@@ -653,7 +619,10 @@
           ],
           "also": [
             "update-after-within at example/work-plans/list.md"
-          ]
+          ],
+          "says": {
+            "example/work-plans/list.md": "A work plan names in `writes` each file or folder that the work changes, as the repository, `/` and the path from there. Work that changes no other file, such as a call or a visit, writes down what was done: name the file that it is written in."
+          }
         }
       ],
       "twins": [
@@ -980,6 +949,70 @@
               "to": "kind: maintenance\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {strat-c}"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "update_after:\n  - id: b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://example.org/advisories/1"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "update_after:\n  - id: b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md\n",
+              "to": ""
+            }
+          ]
         }
       ],
       "twins": [
@@ -1003,11 +1036,6 @@
             "in": "example/work-plans/alone.md",
             "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
             "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
-          },
-          {
-            "in": "example/work-plans/alone.md",
-            "from": "update_after:\n  - id: b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md\n",
-            "to": ""
           }
         ]
       ]
@@ -1069,7 +1097,21 @@
           {
             "in": "example/work-plans/list.md",
             "from": "title: List the tools\n",
+            "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
             "to": "title: List the tools\nstopping_criteria:\n  - id: {new1}\n    text: There are no tools.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
           }
         ]
       ]

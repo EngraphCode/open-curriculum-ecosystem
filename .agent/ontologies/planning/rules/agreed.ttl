@@ -14,7 +14,7 @@ rule:agreed-ahead a plan:Rule ;
 
 rule:agreed-text a plan:Rule ;
   dcterms:identifier "01a2aea3-130a-75e2-8552-f257782ca91a" ;
-  rdfs:comment "Compares the mark in the version that was agreed with that of the plan as it now stands without its `state`, for each plan, ended or not. For a delivery plan that is only named, or whose agreement the main branch has already, the mark of its outline will do." ;
+  rdfs:comment "Compares the mark in the version that was agreed with that of the plan as it now stands without its `state` and its `requests`, for each plan, ended or not. For a delivery plan that is only named, or whose agreement the main branch has already, the mark of its outline will do." ;
   plan:meansState plan:named ;
   sh:severity sh:Violation .
 [] a owl:Axiom ; owl:annotatedSource rule:agreed-text ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:named ;

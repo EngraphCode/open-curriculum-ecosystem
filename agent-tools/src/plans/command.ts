@@ -13,7 +13,7 @@ import path from 'node:path';
 import { ok, type Result } from '@oaknational/result';
 
 import type { GitRunner } from '../coordination/git.js';
-import { askAnswers, readAnswerQueries } from './answer-queries.js';
+import { askAnswers, askRequests, readAnswerQueries } from './answer-queries.js';
 import {
   formsOf,
   hasRules,
@@ -34,7 +34,7 @@ import { gather, type Gathered } from './gather.js';
 import { inOrder } from './in-order.js';
 import { repositoryLists } from './list-facts.js';
 import { planWordsOf } from './plan-words.js';
-import { printAnswers } from './print-answers.js';
+import { printAnswers, printRequests } from './print-answers.js';
 import { printAlone, printLists } from './print-lists.js';
 import { printMain } from './print-main.js';
 import { onOneLine, printCheck, printDerived } from './print.js';
@@ -58,6 +58,10 @@ const rootLines = (roots: readonly AskedRoot[]): readonly string[] =>
     .toSorted((a, b) => inOrder(a.repository, b.repository))
     .map(({ repository, given }) => onOneLine(`${repository} = ${given}`));
 
+/** The lines of each section that has any, with an empty one before it. */
+const apart = (sections: readonly (readonly string[])[]): readonly string[] =>
+  sections.flatMap((lines) => (lines.length === 0 ? [] : ['', ...lines]));
+
 /** The lines of the answers, with an empty one before each section. */
 async function answerLines(
   graph: PlanningGraph,
@@ -69,9 +73,45 @@ async function answerLines(
   if (!answers.ok) {
     return answers;
   }
-  const { map, inProgress, ready, notReady, nobodyActing } = printAnswers(answers.value);
-  const sections = [inProgress, ready, notReady, nobodyActing, ...(withMap ? [map] : [])];
-  return ok(sections.flatMap((lines) => ['', ...lines]));
+  const printed = printAnswers(answers.value);
+  const sections = [
+    printed.requests,
+    printed.requestsNotLookedUp,
+    printed.inProgress,
+    printed.ready,
+    printed.notReady,
+    printed.nobodyActing,
+    printed.unwrittenProofs,
+    ...(withMap ? [printed.map] : []),
+  ];
+  return ok(apart(sections));
+}
+
+/** The lines of what is known of the requests also where a plan breaks a rule. */
+async function requestLines(
+  graph: PlanningGraph,
+  { cwd, fileSystem }: PlansCommandInput,
+): Promise<Result<readonly string[], CouldNotRunError>> {
+  const queries = await readAnswerQueries(cwd, fileSystem);
+  const requests = queries.ok ? askRequests(graph, queries.value) : queries;
+  if (!requests.ok) {
+    return requests;
+  }
+  const { requests: held, requestsNotLookedUp } = printRequests(requests.value);
+  return ok(apart([held, requestsNotLookedUp]));
+}
+
+/** What stands under the errors. With no graph nothing is known, and with an error the requests alone. */
+async function linesUnder(
+  graph: PlanningGraph | undefined,
+  isRight: boolean,
+  withMap: boolean,
+  input: PlansCommandInput,
+): Promise<Result<readonly string[], CouldNotRunError>> {
+  if (graph === undefined) {
+    return ok([]);
+  }
+  return isRight ? answerLines(graph, withMap, input) : requestLines(graph, input);
 }
 
 /** What a check of plans leaves behind: the roots, what is wrong, and the answers where nothing is. */
@@ -83,8 +123,7 @@ async function report(
 ): Promise<CommandResult> {
   const { faults, graph } = checked;
   const isRight = faults.length === 0;
-  const answers =
-    isRight && graph !== undefined ? await answerLines(graph, withMap, input) : ok([]);
+  const answers = await linesUnder(graph, isRight, withMap, input);
   if (!answers.ok) {
     return couldNotRun(answers.error);
   }

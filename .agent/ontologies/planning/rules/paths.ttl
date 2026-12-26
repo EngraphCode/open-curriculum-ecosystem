@@ -13,12 +13,12 @@ rule:path-form a plan:Rule ;
 
 rule:place-not-found a plan:Rule ;
   dcterms:identifier "01a2aea3-130c-7e03-bd9f-287c954b66c4" ;
-  rdfs:comment "Looks for each place that a plan names, but for what a work plan reads first, in the files of its repository, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more." ;
+  rdfs:comment "Looks in the files of its repository for each place that a plan names, but for what a work plan reads first, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more. It passes over the file of a proof that nobody can be asked to write yet: that of an initiative or a strategic plan, and that of a delivery plan whose jobs are not written or of which one was stopped. A plan that has ended with what it promised has the file of each of its proofs, but for a proof with which the main branch has it as ended so already, since a file may move once the work is done. A job card has ended as its work plan has." ;
   sh:severity sh:Violation .
 
 rule:repository-not-read a plan:Rule ;
   dcterms:identifier "01a2aea3-130c-7227-8805-e2197991bcc7" ;
-  rdfs:comment "Compares the repository of each place that a plan names with the repositories whose files were read." ;
+  rdfs:comment "Compares the repository of each place that a plan names with the repositories whose files were read. It passes over a plan that was dropped, and over a place with which the main branch has a plan as ended with what it promised. A job card has ended as its work plan has." ;
   sh:severity sh:Violation .
 
 rule:wrong-place a plan:Rule ;

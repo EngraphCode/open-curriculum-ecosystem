@@ -1,6 +1,6 @@
 ---
 id: 01a2b000-0000-7000-8000-000000000009
-version: 01a2b014-6a93-741c-8d69-0302b00dadf5
+version: 01a2b014-6a93-741c-8a84-ae5e081a52c3
 type: StrategicPlan
 title: The first loans
 state: active
@@ -25,7 +25,7 @@ criteria:
 agreed:
   - id: 01a2b000-0000-7000-8000-00000000000f
     at: 2026-01-06T09:00:00Z
-    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c
+    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9
 ---
 
 # The first loans
@@ -35,10 +35,6 @@ Nothing can be borrowed yet. Trust grows from loans that come back. A few tools 
 ## Outcome
 
 A household borrows a tool and brings it back.
-
-## Not done
-
-Power tools are left out.
 
 ## Who gains
 

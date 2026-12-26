@@ -3,7 +3,7 @@
 # Then take out these comments and those of the page.
 # Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
-# Leave each `id: new` as it is. `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`.
+# Leave each `id: new` as it is: `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`. Only where another plan, or another line of this file, points to that id, write it now, in both places: `pnpm agent-tools:plans --ids 5` prints five new ones.
 id: new
 type: Initiative
 # The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
@@ -48,7 +48,7 @@ criteria:
     # The words of the criterion.
     # A criterion has one `text`: what is true once the plan is complete.
     text:
-    # What shows that the criterion is met. It is put in place before the work.
+    # What shows that the criterion is met. In a work plan and a job card each one that a program gives, a `test`, a `lint` or a `tool`, is in place before the rest of the work starts, in the file that it `runs`.
     # A criterion has at least one of `proofs`, with its `id`, its `kind` and what it `shows`.
     proofs:
       - id: new
@@ -67,7 +67,7 @@ criteria:
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
-# What ends the work before its criteria are met.
+# What ends the work before its criteria are met. A delivery plan has at least one. In any other plan give one where something could show that the work is not worth finishing, and otherwise take the field out.
 # Such as `- text: ...`.
 stopping_criteria:
   - id: new
@@ -81,9 +81,16 @@ agreed:
   # The time at which he agreed, read from the record of his words.
   # `agreed` has one `at`, a time with its zone, such as 2026-12-23T13:06:05Z.
   at:
-  # The version of what he agreed to: the plan as it stood, without its `state`. Write `new` when he has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
+  # The version of what he agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when he has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
   # `agreed` has one `version`: that of what he agreed to.
   version:
+# Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of his words here. His agreement does not cover this field, so a request that is found later is added without asking him again.
+# Such as `- request: ...`.
+requests:
+  - id: new
+    # The `id` of the request that the link leads to.
+    # An entry of `requests` has one `request`: the `id` of the request, a UUIDv7 in lower case, copied from the register of requests. A plan that answers two requests has two entries.
+    request:
 # A decision record that the plan relies on.
 # Such as `- record: ...`.
 decision_records:

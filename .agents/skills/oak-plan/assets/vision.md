@@ -3,7 +3,7 @@
 # Then take out these comments and those of the page.
 # Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
-# Leave each `id: new` as it is. `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`.
+# Leave each `id: new` as it is: `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`. Only where another plan, or another line of this file, points to that id, write it now, in both places: `pnpm agent-tools:plans --ids 5` prints five new ones.
 id: new
 type: Vision
 # The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
@@ -13,12 +13,9 @@ title:
 # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
 version:
 # The repository that the vision is for: the one that holds its file.
-# A vision has exactly one `repository`, with its `id` and its `name`.
+# A vision has exactly one `repository`, with its `id`.
 repository:
   id: new
-  # The name of the repository.
-  # A repository has one `name`.
-  name:
 # An area of concern that does not end, by its name on the list of themes of the plan's repository.
 # Such as `- practice-and-estate`.
 themes:
@@ -30,7 +27,7 @@ agreed:
   # The time at which he agreed, read from the record of his words.
   # `agreed` has one `at`, a time with its zone, such as 2026-12-23T13:06:05Z.
   at:
-  # The version of what he agreed to: the plan as it stood, without its `state`. Write `new` when he has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
+  # The version of what he agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when he has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
   # `agreed` has one `version`: that of what he agreed to.
   version:
 # A decision record that the plan relies on.

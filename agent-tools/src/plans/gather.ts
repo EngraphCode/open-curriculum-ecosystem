@@ -1,6 +1,6 @@
 /**
  * Everything that a check of plans is made over: the plans, wherever they lie, with the ids that they had, the decision
- * records, what each repository says of itself, and the checkouts in which the files that plans name
+ * records, the requests of each register, what each repository says of itself, and the checkouts in which the files that plans name
  * are looked for.
  *
  * @packageDocumentation
@@ -17,6 +17,7 @@ import type { ReadLists } from './print-lists.js';
 import type { Asked } from './read-flags.js';
 import type { Sources as TodaysSources } from './read-lists.js';
 import { readRecords } from './read-records.js';
+import { readRequests } from './read-requests.js';
 import { planIn, type PlanSet, type Root } from './read-roots.js';
 
 /** What today's plans and those of main are read from. */
@@ -36,6 +37,8 @@ interface Read {
   readonly top: string;
   readonly lists: ReadLists;
   readonly plans: PlanSet['plans'];
+  /** Each request of its register. */
+  readonly requests: PlanSet['records'];
   readonly main: OnMain;
 }
 
@@ -50,14 +53,25 @@ async function withMain(
   if (!main.ok) {
     return main;
   }
+  const { top } = checkout;
+  const requests = await readRequests({ repository, top, lists: lists.lists }, sources.fileSystem);
+  if (!requests.ok) {
+    return requests;
+  }
   const { folders, ids } = main.value;
   const plans = found.plans.map((file) => {
     const plan = planIn(repository, checkout, file);
     const idBefore = ids.get(plan.path);
     return idBefore === undefined ? plan : { ...plan, idBefore };
   });
-  const { top } = checkout;
-  return ok({ repository, top, lists: { ...lists, onMain: folders }, plans, main: main.value });
+  return ok({
+    repository,
+    top,
+    lists: { ...lists, onMain: folders },
+    plans,
+    requests: requests.value,
+    main: main.value,
+  });
 }
 
 /** Read all that is asked for. Nothing is judged while any of it is missing. */
@@ -94,7 +108,10 @@ export async function gather(
     plans: {
       repositories: all.map(({ repository }) => repository),
       plans: all.flatMap(({ plans }) => plans),
-      records: records.value,
+      records: [...records.value, ...all.flatMap(({ requests }) => requests)],
+      registers: all.flatMap(({ repository, lists: { lists } }) =>
+        lists.register_of_requests === undefined ? [] : [repository],
+      ),
       main: onMain.value,
     },
     places: placesIn(checkouts, fileSystem),

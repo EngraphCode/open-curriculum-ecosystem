@@ -11,6 +11,11 @@ rule:advances-parent a plan:Rule ;
   rdfs:comment "Compares the criteria that a delivery plan advances with those of the strategic plan that it serves." ;
   sh:severity sh:Violation .
 
+rule:initiative-vision-elsewhere a plan:Rule ;
+  dcterms:identifier "01a2b0b8-ea14-7497-980b-ea92e147a11d" ;
+  rdfs:comment "Compares the repository of an initiative with the repository of the vision that it serves." ;
+  sh:severity sh:Violation .
+
 rule:kind-of-parent a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa70-7b35-9bb3-6902ab4e152e" ;
   rdfs:comment "Compares the kind of a work plan with the kind of the delivery plan that it serves." ;
@@ -31,6 +36,16 @@ rule:path-to-vision a plan:Rule ;
   rdfs:comment "Follows the path up from each plan, by what it serves and by what it restores, and looks for a vision at its end. A thing in use leads to the vision of the repository that holds it." ;
   sh:severity sh:Violation .
 
+rule:request-link-changed a plan:Rule ;
+  dcterms:identifier "01a2b112-4714-7749-8645-b2b4778e962a" ;
+  rdfs:comment "Compares the request that each entry of `requests` leads to with the one that the entry with the same id leads to on the main branch, in whichever plan it stands." ;
+  sh:severity sh:Violation .
+
+rule:request-not-there a plan:Rule ;
+  dcterms:identifier "01a2b10b-6091-7872-8615-cadcb36b193b" ;
+  rdfs:comment "Looks in the registers that were read for each request that a plan names. Where none was read it says nothing, and the answer `requests-not-looked-up` names each." ;
+  sh:severity sh:Violation .
+
 rule:theme-not-listed a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa76-762e-8ceb-f0cac534a0e1" ;
   rdfs:comment "Compares each theme of a plan with the list of themes of the plan's repository." ;
@@ -39,9 +54,4 @@ rule:theme-not-listed a plan:Rule ;
 rule:thing-of-another a plan:Rule ;
   dcterms:identifier "01a2aeb8-0b0c-77e5-8b74-7500df921216" ;
   rdfs:comment "Compares the repository in the path of each thing in use with the one that holds its file." ;
-  sh:severity sh:Violation .
-
-rule:vision-of-another a plan:Rule ;
-  dcterms:identifier "01a2ae9d-fa78-7ca2-a8dd-c5774adbd22b" ;
-  rdfs:comment "Compares the name of the repository of a vision with the one that its file was read from." ;
   sh:severity sh:Violation .

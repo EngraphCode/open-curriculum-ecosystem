@@ -65,14 +65,6 @@ rule:strategic-plan-section-outcome a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "The page has the heading `## Outcome`, with one outcome under it." .
 
-rule:strategic-plan-section-not-done a sh:PropertyShape ;
-  dcterms:identifier "01a2ae9d-fa57-7f06-9558-6a75e85f81d1" ;
-  rdfs:comment "Reads the text under `## Not done`." ;
-  sh:targetClass plan:StrategicPlan ;
-  sh:path plan:notDone ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
-  sh:severity sh:Violation ;
-  sh:message "The page has the heading `## Not done`, with what is left out under it." .
-
 rule:strategic-plan-section-who-gains a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa57-7c48-a8be-4315dc0d3e44" ;
   rdfs:comment "Reads the text under `## Who gains`." ;
@@ -88,8 +80,8 @@ rule:strategic-plan-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:title plan:hasVersion
-    plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:place plan:appetite plan:serves plan:hasCriterion plan:hasStoppingCriterion plan:hasAgreement plan:hasDecisionRecord plan:hasDocument
-    plan:outcome plan:notDone plan:whoGains
+    plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:place plan:appetite plan:serves plan:hasCriterion plan:hasStoppingCriterion plan:hasAgreement plan:answersRequest plan:hasDecisionRecord plan:hasDocument
+    plan:outcome plan:whoGains
     plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
     plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath
   ) ;

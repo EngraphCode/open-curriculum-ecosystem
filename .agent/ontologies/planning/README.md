@@ -1,5 +1,38 @@
 # The planning ontology
 
+## Writing a plan
+
+You need nothing else on this page to write a plan. A plan is a Markdown file, and a program checks it.
+
+1. **Choose the level, and copy its template** into the folder of that level, under a file name of your own. The
+   folders lie in the folder of plans of your repository, which is `.agent/plans/tiers/` here.
+
+   | Level          | What it is                                    | Template                                                                   | Where the plan goes         |
+   | -------------- | --------------------------------------------- | -------------------------------------------------------------------------- | --------------------------- |
+   | Vision         | What the repository is for                    | [`vision.md`](../../skills/planning/plan/assets/vision.md)                 | `vision.md`                 |
+   | Initiative     | A change that is wanted, and for whom         | [`initiative.md`](../../skills/planning/plan/assets/initiative.md)         | `initiatives/<name>.md`     |
+   | Strategic plan | One bet on how to bring that change about     | [`strategic-plan.md`](../../skills/planning/plan/assets/strategic-plan.md) | `strategic-plans/<name>.md` |
+   | Delivery plan  | One result that people can use, and its jobs  | [`delivery-plan.md`](../../skills/planning/plan/assets/delivery-plan.md)   | `delivery-plans/<name>.md`  |
+   | Work plan      | One job of a few minutes for an agent         | [`work-plan.md`](../../skills/planning/plan/assets/work-plan.md)           | `work-plans/<name>.md`      |
+   | Job card       | A small piece of a job that leaves no choices | [`job-card.md`](../../skills/planning/plan/assets/job-card.md)             | `job-cards/<name>.md`       |
+
+2. **Fill it in** as its comments say, and take the comments out. Each plan names the one above it by its `id`. Where
+   you write plans that name each other, get their ids first: `pnpm agent-tools:plans --ids 5` prints five.
+3. **Stamp it:** `pnpm agent-tools:plans --stamp` writes the other ids and the version. Do this after each change.
+4. **Check it:** `pnpm agent-tools:plans` names each thing that is wrong, and how to mend it. With nothing wrong, it
+   prints which work is ready.
+
+The commands are run from the root of this repository. For the plans of another repository, add
+`--root <its name>=<whole path of its folder of plans>` to both.
+
+**A new repository first needs three things,** before the first stamp: a git checkout, as `git init -b main` makes; the
+list of the repositories that its plans are read with, in `.agent/plans/repositories.json`, which for a repository by
+itself is `{ "read_with": ["<its name>"], "left_to_another_check": [], "not_real": [] }`; and a first commit on `main`
+with that list in it, since the check compares the plans with those of main. While it has no remote, add
+`--against main` to the check.
+
+## What the ontology holds
+
 The six levels of plan, what each holds, how they relate, and every rule that a program holds them to. To change
 anything here, follow
 [changing the framework](../../skills/planning/plan/references/changing-the-framework.md).
@@ -42,6 +75,7 @@ The families of the rules that are queries:
 | `order`        | What comes before what: waits and places in an order                 |
 | `paths`        | The files that a plan names, and where the plan itself is            |
 | `repositories` | Which repositories a run reads together                              |
+| `requests`     | What one request says of another                                     |
 | `states`       | The state of a plan beside those of the plans above and below it     |
 | `writes`       | What two plans change, and how they are related                      |
 
@@ -63,7 +97,7 @@ rule and one state, so a state that is added needs a reason too. The rule `state
 Each plan, record and part has a `plan:MarkOfPart` beside it, with its `plan:textMark`. It is worked out from what is
 stated and not from how the file is typed, in one way for today and for `plan:onMain`, so a rule finds what changed by
 comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`,
-which is of all but the `state`. An agreement to a delivery plan that is only named carries a `plan:outlineMark`.
+which is of all but the `state` and the `requests`. An agreement to a delivery plan that is only named carries a `plan:outlineMark`.
 `--stamp` writes both. The program that runs the cases stamps each plan that a case changes, so a case says only what it
 changes.
 
@@ -140,6 +174,22 @@ Each list is a `plan:RepositoryList`, with a `plan:listOf` and a `plan:readWith`
 `plan:onMain`. A name leaves a list in a run that still reads that repository, and finds no plan under way in it. The
 `--root` for it goes in a later change, once the list on main no longer names it.
 
+## Where the requests are read from
+
+`.agent/plans/repositories.json` of a repository may name in `register_of_requests` the file in which the requests stand
+that plans answer, by its path from the top of the repository. The file is JSON, with a list `requirements`. Of each
+request there the command reads its `id`; its `wordings`, each with an `id`, the time in `at` and the `words`; its
+`state`; and, where the state is `replaced`, the id of the later request in `replacedBy`. Each stands in the graph as a
+`plan:Request`. One that was replaced is `settled` there, and has its `plan:replacedBy`. What else the file holds is not
+read. A register that is named and is not there, or cannot be read, stops the run.
+
+A public repository names no register where the requests are private. Its plans still name a request by its `id`. The
+program says as `plan:readsRequestsOf` of which repositories the register was read. Where one was, a plan that names a
+request which is in none is refused. Where none was, the print gives each `id` that could not be looked up, with its plan.
+
+The print says how many requests each register holds, and first how many of the open ones no plan takes, also where a plan
+breaks a rule. A plan that was dropped takes none.
+
 ## What main held
 
 The plans of the main branch, and its list of repositories, stand in a graph of their own, `plan:onMain`, and nowhere
@@ -186,6 +236,9 @@ A name with one curly bracket on each side, such as `{shelf}`, is that of an id 
 file does not have is refused, and so are a block that no case uses and a text that names another. When a block is
 wanted for the second time, move it to the head of the file. `cases/rules/agreed.json` is written so, with each
 change on a line of its own.
+
+A refusal is compared by its rule and its place alone. Where a part of the rule is there for what the message says, `says`
+gives for a place the message of the rule there, word for word. The program that takes out parts compares it too.
 
 ## Running the cases
 

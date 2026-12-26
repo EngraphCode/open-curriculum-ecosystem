@@ -9,7 +9,7 @@ import path from 'node:path';
 import { select, withGraph, type OpenGraph, type Row } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
-import { answersOf, type Answers } from './answers.js';
+import { answersOf, readRequestAnswers, type Answers, type RequestAnswers } from './answers.js';
 import type { PlanningGraph } from './build-graph.js';
 import { dataOf } from './main-facts.js';
 import type { CouldNotRunError } from './command-result.js';
@@ -27,7 +27,16 @@ import { ONTOLOGY_FOLDER, QUERY_ENDING } from './read-ontology.js';
 const ANSWERS_FOLDER = `${ONTOLOGY_FOLDER}/queries/answers`;
 
 /** Each query by the name of its file. */
-const QUERY_NAMES = ['candidates', 'blocked', 'live-plans', 'idle', 'map'] as const;
+const QUERY_NAMES = [
+  'requests',
+  'requests-not-looked-up',
+  'candidates',
+  'blocked',
+  'live-plans',
+  'idle',
+  'unwritten-proofs',
+  'map',
+] as const;
 
 type QueryName = (typeof QUERY_NAMES)[number];
 
@@ -85,27 +94,50 @@ function askEach(
   return ok(rows);
 }
 
+/** Ask these answer queries of the plans of one run. */
+function ask(
+  graph: PlanningGraph,
+  queries: AnswerQueries,
+): Result<RowsOfQueries, CouldNotRunError> {
+  const asked = new Map([...queries].map(([name, text]) => [`${name}.rq`, text]));
+  const known = refuseUnknownGraphs(asked, graph.stated);
+  return known.ok ? withGraph(dataOf(graph), (open) => askEach(open, queries)) : known;
+}
+
+const ON_REQUESTS: ReadonlySet<QueryName> = new Set(['requests', 'requests-not-looked-up']);
+
+const requestRows = (rows: RowsOfQueries): Record<keyof RequestAnswers, readonly Row[]> => ({
+  requests: rows.get('requests') ?? [],
+  requestsNotLookedUp: rows.get('requests-not-looked-up') ?? [],
+});
+
+/** Ask what stands of the requests alone, which is known also where a plan breaks a rule. */
+export function askRequests(
+  graph: PlanningGraph,
+  queries: AnswerQueries,
+): Result<RequestAnswers, CouldNotRunError> {
+  const rows = ask(graph, new Map([...queries].filter(([name]) => ON_REQUESTS.has(name))));
+  return rows.ok ? readRequestAnswers(requestRows(rows.value), graph.origins) : rows;
+}
+
 /** Ask every answer query of the plans of one run, and join what they say. */
 export function askAnswers(
   graph: PlanningGraph,
   queries: AnswerQueries,
 ): Result<Answers, CouldNotRunError> {
-  const asked = new Map([...queries].map(([name, text]) => [`${name}.rq`, text]));
-  const known = refuseUnknownGraphs(asked, graph.stated);
-  if (!known.ok) {
-    return known;
-  }
-  const rows = withGraph(dataOf(graph), (open) => askEach(open, queries));
+  const rows = ask(graph, queries);
   if (!rows.ok) {
     return rows;
   }
   const rowsOf = (name: QueryName): readonly Row[] => rows.value.get(name) ?? [];
   return answersOf(
     {
+      ...requestRows(rows.value),
       candidates: rowsOf('candidates'),
       blocked: rowsOf('blocked'),
       livePlans: rowsOf('live-plans'),
       idle: rowsOf('idle'),
+      unwrittenProofs: rowsOf('unwritten-proofs'),
       map: rowsOf('map'),
     },
     graph.origins,

@@ -13,7 +13,7 @@ rule:vision-repository a sh:PropertyShape ;
   sh:targetClass plan:Vision ;
   sh:path plan:visionOf ; sh:minCount 1 ; sh:maxCount 1 ;
   sh:severity sh:Violation ;
-  sh:message "A vision has exactly one `repository`, with its `id` and its `name`." .
+  sh:message "A vision has exactly one `repository`, with its `id`." .
 
 rule:vision-agreed a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa55-7cf5-a4e0-06eb630cf10f" ;

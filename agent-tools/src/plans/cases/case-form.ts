@@ -66,6 +66,8 @@ const refusal = z.strictObject({
   changes: z.array(step).min(1),
   /** What else is refused, as `<rule> at <place>`, since one fault can break two rules. */
   also: z.array(z.string()).default([]),
+  /** For a place, the message of the rule there, word for word. Without it, the message is not looked at. */
+  says: z.record(z.string(), z.string()).default({}),
 });
 
 export const caseFile = z.strictObject({
@@ -128,10 +130,13 @@ export const printFile = z.strictObject({
       says: z.string(),
       changes: z.array(change),
       sections: z.strictObject({
+        requests: lines,
+        requestsNotLookedUp: lines,
         inProgress: lines,
         ready: lines,
         notReady: lines,
         nobodyActing: lines,
+        unwrittenProofs: lines,
         map: lines,
       }),
     }),

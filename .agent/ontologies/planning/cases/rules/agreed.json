@@ -1,7 +1,7 @@
 {
   "texts": {
     "shelf agreed": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
-    "strategic plan agreed": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n",
+    "strategic plan agreed": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
     "new work for the shelf": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
     "agreed again": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n",
     "another initiative agreed": "agreed:\n  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-7561-8280-7c3443f9d747\n",
@@ -158,7 +158,7 @@
         {
           "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
-            { "in": "example/strategic-plans/first-loans.md", "from": "Power tools are left out.", "to": "Power tools and ladders are left out." },
+            { "in": "example/strategic-plans/first-loans.md", "from": "A household borrows a tool and brings it back.", "to": "A household borrows a ladder and brings it back." },
             { "keep": "agreement", "of": "example/strategic-plans/first-loans.md" }
           ]
         },
@@ -214,7 +214,7 @@
         {
           "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
-            { "in": "example/strategic-plans/first-loans.md", "from": "    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n", "to": "    version: 01a2b014-6a93-71e1-8d69-0302b00dadf5\n" },
+            { "in": "example/strategic-plans/first-loans.md", "from": "    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n", "to": "    version: 01a2b014-6a93-71e1-8a84-ae5e081a52c3\n" },
             { "keep": "agreement", "of": "example/strategic-plans/first-loans.md" }
           ]
         },
@@ -231,14 +231,14 @@
         {
           "at": ["example/vision.md"],
           "changes": [
-            { "in": "example/vision.md", "from": "723b-8da6-dbeae72a9d6c", "to": "723b-8e8a-a07c9d880e34" },
+            { "in": "example/vision.md", "from": "723b-8241-2f9b3a6b762a", "to": "723b-8e8a-a07c9d880e34" },
             { "keep": "agreement", "of": "example/vision.md" }
           ]
         },
         {
           "at": ["example/vision.md"],
           "changes": [
-            { "in": "example/vision.md", "from": "723b-8da6-dbeae72a9d6c", "to": "723b-8e8a-a07c9d880e34" },
+            { "in": "example/vision.md", "from": "723b-8241-2f9b3a6b762a", "to": "723b-8e8a-a07c9d880e34" },
             { "keep": "agreement", "of": "example/vision.md" },
             { "mainHeldThis": true }
           ]
@@ -665,7 +665,7 @@
         ],
         [
           { "do": "a second strategic plan, a sketch" },
-          { "in": "example/strategic-plans/more.md", "from": "    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n", "to": "" },
+          { "in": "example/strategic-plans/more.md", "from": "    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n", "to": "" },
           { "mainHeldThis": true },
           { "copy": "example/strategic-plans/more.md", "to": "example/strategic-plans/anew.md", "title": "Loans, begun again" },
           { "remove": "example/strategic-plans/more.md" },
@@ -673,7 +673,7 @@
         ],
         [
           { "do": "a second strategic plan, a sketch" },
-          { "in": "example/strategic-plans/more.md", "from": "agreed:\n  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n", "to": "" },
+          { "in": "example/strategic-plans/more.md", "from": "agreed:\n  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n", "to": "" },
           { "mainHeldThis": true },
           { "remove": "example/strategic-plans/more.md" }
         ],

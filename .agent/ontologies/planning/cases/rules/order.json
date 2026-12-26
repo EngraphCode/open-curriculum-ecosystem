@@ -342,7 +342,10 @@
           ],
           "also": [
             "first-work-plan-first at example/delivery-plans/shelf.md"
-          ]
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "This plan can never start, since in the end it waits for itself. These wait for each other in a ring: The shelf and its list (example/delivery-plans/shelf.md); The loans book (example/delivery-plans/book.md); and so on round. A plan waits for what its `waits_for` and `measured_by` name, for what its delivery plan waits for, and for every job of the stages before its own. Take out one of these waits, or move a job to another stage."
+          }
         },
         {
           "at": [
@@ -397,6 +400,58 @@
               "from": "    plan: {label}\n",
               "to": "    plan: b0000009-0000-7000-8000-000000000028\n"
             }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md",
+            "example/work-plans/list.md",
+            "example/work-plans/sign.md",
+            "example/work-plans/ladder.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/delivery-plans/book.md",
+              "to": "example/delivery-plans/ladders.md",
+              "title": "The ladders"
+            },
+            {
+              "in": "example/delivery-plans/ladders.md",
+              "from": "place: 2\n",
+              "to": "place: 3\nwaits_for:\n  - id: {new1}\n    plan: {book}\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "place: 2\n",
+              "to": "place: 2\nwaits_for:\n  - id: {new2}\n    plan: {shelf}\n"
+            },
+            {
+              "copy": "example/work-plans/sign.md",
+              "to": "example/work-plans/ladder.md",
+              "title": "Hang the ladders"
+            },
+            {
+              "in": "example/work-plans/ladder.md",
+              "from": "    plan: {shelf}\n",
+              "to": "    plan: b0000009-0000-7000-8000-00000000002a\n"
+            },
+            {
+              "in": "example/work-plans/ladder.md",
+              "from": "waits_for:\n  - id: b000000a-0000-7000-8000-000000000045\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    plan: {label}\n",
+              "to": "    plan: b000000a-0000-7000-8000-000000000028\n"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "This plan can never start, since in the end it waits for itself. These wait for each other in a ring: List the tools (example/work-plans/list.md); Put up the sign (example/work-plans/sign.md); The loans book (example/delivery-plans/book.md); Hang the ladders (example/work-plans/ladder.md); and so on round. A plan waits for what its `waits_for` and `measured_by` name, for what its delivery plan waits for, and for every job of the stages before its own. Take out one of these waits, or move a job to another stage."
+          },
+          "also": [
+            "carried-once at example/work-plans/ladder.md",
+            "named-with-work-plans at example/work-plans/ladder.md"
           ]
         }
       ],

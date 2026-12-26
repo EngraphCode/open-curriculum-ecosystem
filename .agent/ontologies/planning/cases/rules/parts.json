@@ -79,35 +79,6 @@
       ]
     },
     {
-      "rule": "repository-name",
-      "refused": [
-        {
-          "at": [
-            "example/vision.md"
-          ],
-          "changes": [
-            {
-              "in": "example/vision.md",
-              "from": "  name: example\n",
-              "to": "  name: [example, another]\n"
-            }
-          ],
-          "also": [
-            "vision-of-another at example/vision.md"
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "in": "example/vision.md",
-            "from": "  id: {repo}\n",
-            "to": "  id: {new1}\n"
-          }
-        ]
-      ]
-    },
-    {
       "rule": "repository-no-other",
       "refused": [
         {
@@ -117,8 +88,8 @@
           "changes": [
             {
               "in": "example/vision.md",
-              "from": "  name: example\n",
-              "to": "  name: example\n  title: The street\n"
+              "from": "  id: {repo}\n",
+              "to": "  id: {repo}\n  title: The street\n"
             }
           ]
         }
@@ -394,6 +365,60 @@
       ]
     },
     {
+      "rule": "proof-runs-no-page",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: example/docs/guide.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "place": "example/docs/GUIDE.MD"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: example/docs/GUIDE.MD\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "place": "example/docs/guide.md.test.ts"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "        runs: example/tests/page.test.ts\n",
+            "to": "        runs: example/docs/guide.md.test.ts\n"
+          }
+        ],
+        [
+          {
+            "place": "example/scripts/readmd"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "        runs: example/tests/page.test.ts\n",
+            "to": "        runs: example/scripts/readmd\n"
+          }
+        ]
+      ]
+    },
+    {
       "rule": "proof-no-other",
       "refused": [
         {
@@ -455,7 +480,7 @@
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n",
+              "from": "    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
               "to": "    at: 2026-01-06T09:00:00Z\n"
             }
           ]
@@ -1191,7 +1216,7 @@
       ]
     },
     {
-      "rule": "proof-link-proof",
+      "rule": "request-link-request",
       "refused": [
         {
           "at": [
@@ -1200,8 +1225,44 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "    proof: {list-p}\n",
-              "to": "    proof: {list-p}\n  - id: {new1}\n"
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: [{request}, {request-old}]\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: by-name\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: 99999999-9999-4999-8999-99999999999d\n"
             }
           ]
         }
@@ -1210,14 +1271,27 @@
         [
           {
             "in": "example/work-plans/list.md",
-            "from": "  - id: {list-pf}\n",
-            "to": "  - id: {new1}\n"
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          }
+        ],
+        [
+          {
+            "remove": "example/find-by-name.md"
+          },
+          {
+            "remove": "example/find-by-number.md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
           }
         ]
       ]
     },
     {
-      "rule": "proof-link-no-other",
+      "rule": "request-link-no-other",
       "refused": [
         {
           "at": [
@@ -1226,8 +1300,8 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "    proof: {list-p}\n",
-              "to": "    proof: {list-p}\n    title: The test.\n"
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n    title: The names.\n"
             }
           ]
         }
@@ -1236,8 +1310,8 @@
         [
           {
             "in": "example/work-plans/list.md",
-            "from": "  - id: {list-pf}\n",
-            "to": "  - id: {new1}\n"
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
           }
         ]
       ]

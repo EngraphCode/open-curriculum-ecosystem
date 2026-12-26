@@ -13,7 +13,7 @@ import { NO_LISTS, type RepositoryLists } from '../list-facts.js';
 import { withFile, type OntologyFiles } from '../read-ontology.js';
 import { stampedVersion } from '../stamp-ontology.js';
 import { withIds, type Change, type GroundFacts } from './case-form.js';
-import { listsOf } from './case-lists.js';
+import { listsOf, registersIn } from './case-lists.js';
 import { copyOf, MINT, replaceOnce, retitled } from './case-text.js';
 import {
   agreedPlan,
@@ -38,6 +38,8 @@ export interface LaidCase {
   readonly main: readonly PlanText[];
   readonly records: readonly PlanText[];
   readonly repositories: readonly string[];
+  /** Each repository with a request among the records. */
+  readonly registers: readonly string[];
   readonly lists: RepositoryLists;
   readonly places: PlaceFinder;
   readonly ontology: OntologyFiles;
@@ -109,12 +111,13 @@ function copy(
 }
 
 function move(laying: Laying, file: string, to: string): Result<undefined, string> {
-  const text = laying.plans.get(file);
+  const files = laying.plans.has(file) ? laying.plans : laying.records;
+  const text = files.get(file);
   if (text === undefined) {
-    return err(`${file} is no plan of the set`);
+    return err(`${file} is no file of the set`);
   }
-  laying.plans.delete(file);
-  laying.plans.set(to, text);
+  files.delete(file);
+  files.set(to, text);
   return ok(undefined);
 }
 
@@ -236,6 +239,7 @@ export async function layCase(
     }),
     records: [...records].map(([file, text]) => ({ ...toPlanText(file, text), isRecord: true })),
     repositories: [...repositories],
+    registers: registersIn(records),
     lists: { today: listsOf(laying), onMain: laying.listsOnMain },
     places: {
       repositories: [...repositories].filter((repository) => !unread.has(repository)),

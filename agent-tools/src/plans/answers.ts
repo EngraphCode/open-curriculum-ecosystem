@@ -1,6 +1,6 @@
 /**
- * What is in progress, which work is ready, what the rest waits for, what is stated with
- * nobody acting on it, and what serves what: the rows of the answer queries, joined.
+ * What the requests are, what is in progress, which work is ready, what the rest waits for, what is stated with
+ * nobody acting on it, which proofs nobody writes yet, and what serves what: the rows of the answer queries, joined.
  *
  * What a query already says is not judged again here.
  *
@@ -15,21 +15,30 @@ import {
   readLivePlan,
   readMapRow,
   readName,
+  readRequest,
   readRows,
+  readUnknownRequest,
+  readUnwrittenProof,
   type AnswerError,
   type BlockedRow,
   type LivePlan,
   type MapRow,
   type Origins,
   type PlanName,
+  type RequestRow,
+  type UnknownRequest,
+  type UnwrittenProof,
 } from './answer-rows.js';
 
 /** The rows of the answer queries. */
 export interface AnswerRows {
+  readonly requests: readonly Row[];
+  readonly requestsNotLookedUp: readonly Row[];
   readonly candidates: readonly Row[];
   readonly blocked: readonly Row[];
   readonly livePlans: readonly Row[];
   readonly idle: readonly Row[];
+  readonly unwrittenProofs: readonly Row[];
   readonly map: readonly Row[];
 }
 
@@ -52,25 +61,50 @@ export interface MapNode {
   readonly under: readonly MapNode[];
 }
 
-export interface Answers {
+/** What stands of the requests, which is known also where a plan breaks a rule. */
+export interface RequestAnswers {
+  readonly requests: readonly RequestRow[];
+  readonly requestsNotLookedUp: readonly UnknownRequest[];
+}
+
+export interface Answers extends RequestAnswers {
   readonly inProgress: readonly LivePlan[];
   /** In the order in which the work is to be taken up. */
   readonly ready: readonly PlanName[];
   readonly notReady: readonly NotReady[];
   readonly nobodyActing: readonly NobodyActing[];
+  readonly unwrittenProofs: readonly UnwrittenProof[];
   readonly map: readonly MapNode[];
 }
 
 /** The rows, read. */
-interface ReadAnswers {
+interface ReadAnswers extends RequestAnswers {
   readonly candidates: readonly PlanName[];
   readonly blocked: readonly BlockedRow[];
   readonly livePlans: readonly LivePlan[];
   readonly idle: readonly PlanName[];
+  readonly unwrittenProofs: readonly UnwrittenProof[];
   readonly map: readonly MapRow[];
 }
 
+/** Read the rows on the requests. */
+export function readRequestAnswers(
+  { requests, requestsNotLookedUp }: Pick<AnswerRows, keyof RequestAnswers>,
+  origins: Origins,
+): Result<RequestAnswers, AnswerError> {
+  const read = readRows(requests, origins, readRequest);
+  if (!read.ok) {
+    return read;
+  }
+  const unknown = readRows(requestsNotLookedUp, origins, readUnknownRequest);
+  return unknown.ok ? ok({ requests: read.value, requestsNotLookedUp: unknown.value }) : unknown;
+}
+
 function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, AnswerError> {
+  const requests = readRequestAnswers(rows, origins);
+  if (!requests.ok) {
+    return requests;
+  }
   const candidates = readRows(rows.candidates, origins, (row) =>
     readName(row, origins, 'candidates.rq'),
   );
@@ -89,13 +123,19 @@ function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, Answer
   if (!idle.ok) {
     return idle;
   }
+  const unwrittenProofs = readRows(rows.unwrittenProofs, origins, readUnwrittenProof);
+  if (!unwrittenProofs.ok) {
+    return unwrittenProofs;
+  }
   const map = readRows(rows.map, origins, readMapRow);
   return map.ok
     ? ok({
+        ...requests.value,
         candidates: candidates.value,
         blocked: blocked.value,
         livePlans: livePlans.value,
         idle: idle.value,
+        unwrittenProofs: unwrittenProofs.value,
         map: map.value,
       })
     : map;
@@ -160,10 +200,13 @@ export function answersOf(rows: AnswerRows, origins: Origins): Result<Answers, A
   }
   const { ready, notReady } = judge(read.value.candidates, read.value.blocked);
   return ok({
+    requests: read.value.requests,
+    requestsNotLookedUp: read.value.requestsNotLookedUp,
     inProgress: read.value.livePlans,
     ready,
     notReady,
     nobodyActing: nobodyActing(read.value, ready),
+    unwrittenProofs: read.value.unwrittenProofs,
     map: mapOf(read.value.map),
   });
 }

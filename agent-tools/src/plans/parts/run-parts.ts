@@ -23,7 +23,7 @@ import type { ReadsOntology } from '../cases/stamp-case.js';
 import type { CouldNotRunError } from '../command-result.js';
 import type { NotMade, Part, PartSeen } from './part.js';
 import { readParts, type RuleParts } from './read-parts.js';
-import { refusedByEach, type Places } from './try-rule.js';
+import { refusedByEach, type Refused } from './try-rule.js';
 
 /** A part that a builder has to look at. */
 export interface PartFound extends PartSeen {
@@ -59,25 +59,29 @@ export function toFound(
 interface CaseSet {
   readonly name: string;
   readonly changes: readonly Change[];
-  readonly wanted: Places;
+  readonly wanted: ReadonlySet<string>;
+  /** For a place, the message there. */
+  readonly says: Readonly<Record<string, string>>;
 }
 
 /** The sets of one rule's cases. */
 function setsOf({ rule, refused, twins }: RuleCases): readonly CaseSet[] {
   const start = `${rule} at `;
   return [
-    ...refused.map(({ at, changes, also }, index) => ({
+    ...refused.map(({ at, changes, also, says }, index) => ({
       name: `${rule}, refused ${String(index + 1)},`,
       changes,
       wanted: new Set([
         ...at,
         ...also.filter((one) => one.startsWith(start)).map((one) => one.slice(start.length)),
       ]),
+      says,
     })),
     ...twins.map((changes, index) => ({
       name: `${rule}, twin ${String(index + 1)},`,
       changes,
       wanted: new Set<string>(),
+      says: {},
     })),
   ];
 }
@@ -94,7 +98,7 @@ export async function graphOf(
   if (!laid.ok) {
     return laid;
   }
-  const { plans, records, repositories, lists, places, ontology: files } = laid.value;
+  const { plans, records, repositories, registers, lists, places, ontology: files } = laid.value;
   const ontology = reads(files);
   if (!ontology.ok) {
     return err(ontology.error.message);
@@ -104,15 +108,19 @@ export async function graphOf(
     return main;
   }
   const graph = await buildGraph(
-    { plans, records, repositories, lists, main: main.value },
+    { plans, records, repositories, registers, lists, main: main.value },
     ontology.value,
     places,
   );
   return graph.ok ? graph : err(graph.error.map(({ message }) => message).join(' '));
 }
 
-const isSame = (a: Places, b: Places): boolean =>
-  a.size === b.size && [...a].every((one) => b.has(one));
+/** Whether a rule refuses a set where the case says, and with the message that it gives, if it gives one. */
+const endsAs = (refused: Refused, { wanted, says }: CaseSet): boolean =>
+  refused.size === wanted.size &&
+  [...refused].every(
+    ([place, message]) => wanted.has(place) && (says[place] ?? message) === message,
+  );
 
 /** What is left to look at after some cases: the parts that none has missed, and those that cannot be tried. */
 interface Left {
@@ -144,17 +152,17 @@ async function siftParts(
 async function tryCase(
   rule: RuleParts,
   parts: readonly Part[],
-  { name, changes, wanted }: CaseSet,
+  set: CaseSet,
   ground: Ground,
   ontology: PlanningOntology,
 ): Promise<Result<Left, CouldNotRunError>> {
   const bad = (why: string): Result<never, CouldNotRunError> =>
-    err({ name: 'bad-case', message: `${name} ${why}` });
-  const graph = await graphOf(changes, ground, ontology);
+    err({ name: 'bad-case', message: `${set.name} ${why}` });
+  const graph = await graphOf(set.changes, ground, ontology);
   if (!graph.ok) {
     return bad(`cannot be run: ${graph.error}`);
   }
-  const run = async (some: readonly Part[]): Promise<Result<readonly Places[], string>> => {
+  const run = async (some: readonly Part[]): Promise<Result<readonly Refused[], string>> => {
     const forms = [rule.whole, ...some.map(({ without }) => without)];
     return refusedByEach(rule.address, forms, graph.value, ground.facts.now);
   };
@@ -168,11 +176,11 @@ async function tryCase(
     return bad(`cannot be run: ${refused.error}`);
   }
   const [whole, ...others] = refused.value;
-  if (whole === undefined || !isSame(whole, wanted)) {
+  if (whole === undefined || !endsAs(whole, set)) {
     return bad('does not end as it says with the whole rule. Mend that first.');
   }
   return ok({
-    parts: left.parts.filter((_, index) => isSame(others[index] ?? new Set(), wanted)),
+    parts: left.parts.filter((_, index) => endsAs(others[index] ?? new Map(), set)),
     notTried: left.notTried,
   });
 }

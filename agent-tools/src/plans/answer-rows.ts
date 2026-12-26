@@ -47,6 +47,32 @@ export interface LivePlan {
   readonly stopped: number;
 }
 
+/** A plan with a proof that a program gives, where no file is named yet, or nobody who has still to work writes it. */
+export interface UnwrittenProof {
+  readonly plan: PlanName;
+  /** `<repository>/<path>`, as the plan has it, or nothing where the proof names no file yet. */
+  readonly file: string | undefined;
+  /** The word for how the criterion is proved, such as `test`. */
+  readonly kind: string;
+  /** What the criterion says. */
+  readonly criterion: string;
+}
+
+/** A request of a register, as far as it is counted. */
+export interface RequestRow {
+  readonly repository: string;
+  /** The word for its standing, such as `open`. */
+  readonly standing: string;
+  /** Whether a plan that was not dropped names it. */
+  readonly isTaken: boolean;
+}
+
+/** A request that a plan names, where no register was read. */
+export interface UnknownRequest {
+  readonly plan: PlanName;
+  readonly id: string;
+}
+
 export interface MapRow {
   readonly plan: PlanName;
   /** What it stands under. A vision stands under nothing. */
@@ -124,6 +150,44 @@ export function readLivePlan(row: Row, origins: Origins): Result<LivePlan, Answe
   return Number.isNaN(open + done + stopped)
     ? badRow('live-plans.rq', 'no count in ?open, in ?done or in ?stopped')
     : ok({ plan: plan.value, open, done, stopped });
+}
+
+export function readUnwrittenProof(
+  row: Row,
+  origins: Origins,
+): Result<UnwrittenProof, AnswerError> {
+  const plan = readName(row, origins, 'unwritten-proofs.rq');
+  const kind = textOf(row, 'kind');
+  const criterion = textOf(row, 'criterion');
+  if (!plan.ok) {
+    return plan;
+  }
+  return kind === undefined || criterion === undefined
+    ? badRow('unwritten-proofs.rq', 'no ?kind or no ?criterion')
+    : ok({ plan: plan.value, file: textOf(row, 'file'), kind, criterion });
+}
+
+export function readRequest(row: Row): Result<RequestRow, AnswerError> {
+  const repository = textOf(row, 'repository');
+  const standing = textOf(row, 'standing');
+  const isTaken = textOf(row, 'isTaken');
+  return repository === undefined || standing === undefined || isTaken === undefined
+    ? badRow('requests.rq', 'no ?repository, no ?standing or no ?isTaken')
+    : ok({ repository, standing, isTaken: isTaken === 'true' });
+}
+
+export function readUnknownRequest(
+  row: Row,
+  origins: Origins,
+): Result<UnknownRequest, AnswerError> {
+  const plan = readName(row, origins, 'requests-not-looked-up.rq');
+  const id = textOf(row, 'id');
+  if (!plan.ok) {
+    return plan;
+  }
+  return id === undefined
+    ? badRow('requests-not-looked-up.rq', 'no ?id')
+    : ok({ plan: plan.value, id });
 }
 
 export function readMapRow(row: Row, origins: Origins): Result<MapRow, AnswerError> {

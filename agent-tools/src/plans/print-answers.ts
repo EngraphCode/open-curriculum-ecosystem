@@ -4,8 +4,8 @@
  * @packageDocumentation
  */
 
-import type { BlockedRow, LivePlan, PlanName } from './answer-rows.js';
-import type { Answers, MapNode, NobodyActing, NotReady } from './answers.js';
+import type { BlockedRow, LivePlan, PlanName, RequestRow, UnwrittenProof } from './answer-rows.js';
+import type { Answers, MapNode, NobodyActing, NotReady, RequestAnswers } from './answers.js';
 import { inOrder } from './in-order.js';
 import { onOneLine, section } from './print.js';
 
@@ -42,6 +42,60 @@ const notReadyLines = ({ plan, blockers }: NotReady): readonly string[] => [
 
 const actingLine = ({ plan, why }: NobodyActing): string => lineOf(plan, ACTING_WORDS[why]);
 
+const unwrittenLine = ({ plan, file, kind, criterion }: UnwrittenProof): string =>
+  lineOf(
+    plan,
+    file === undefined
+      ? `the \`${kind}\` of "${criterion}" names no file in \`runs\` yet`
+      : `it is proved by \`${file}\`, which is not there`,
+  );
+
+/** A number of things, with the verb that it takes. */
+const some = (count: number, one: string, more: string): string =>
+  `${String(count)} ${count === 1 ? one : more}`;
+
+/**
+ * The requests of one register in one line: first how many wait for a plan, since a list of them all
+ * would hide every other answer.
+ */
+function requestsLine(repository: string, requests: readonly RequestRow[]): string {
+  const having = (word: string): readonly RequestRow[] =>
+    requests.filter(({ standing }) => standing === word);
+  const open = having('open');
+  const untaken = open.filter(({ isTaken }) => !isTaken).length;
+  const forAll = some(having('holds for all work').length, 'holds', 'hold');
+  const settled = some(having('settled').length, 'is', 'are');
+  return onOneLine(
+    `- ${repository}: no plan takes ${String(untaken)} of the ${String(open.length)} open. Of the others, ${forAll} for all work and ${settled} settled`,
+  );
+}
+
+/** A line for each register. Where none has a request there is no section, since none may have been read. */
+function requestsSection(requests: readonly RequestRow[]): readonly string[] {
+  const repositories = [...new Set(requests.map(({ repository }) => repository))].toSorted(inOrder);
+  const lines = repositories.map((name) =>
+    requestsLine(
+      name,
+      requests.filter(({ repository }) => repository === name),
+    ),
+  );
+  return lines.length === 0 ? [] : section('Requests', lines, String(requests.length));
+}
+
+const NOT_LOOKED_UP = 'Requests that could not be looked up, since no register was read';
+
+/** The sections on the requests, each empty where there is nothing to say. */
+export const printRequests = ({
+  requests,
+  requestsNotLookedUp: unknown,
+}: RequestAnswers): Record<keyof RequestAnswers, readonly string[]> => ({
+  requests: requestsSection(requests),
+  requestsNotLookedUp:
+    unknown.length === 0
+      ? []
+      : section(NOT_LOOKED_UP, unknown.map(({ plan, id }) => lineOf(plan, id)).toSorted(inOrder)),
+});
+
 /** A plan and all that stands under it, two spaces to a level. */
 function nodeLines({ plan, state, under }: MapNode, indent: string): readonly string[] {
   const line = state === undefined ? headOf(plan) : lineOf(plan, state);
@@ -50,23 +104,42 @@ function nodeLines({ plan, state, under }: MapNode, indent: string): readonly st
 
 /** The sections of the answers, each with its heading and its count as the first line. */
 export interface AnswerSections {
+  /** Empty where no register has a request. */
+  readonly requests: readonly string[];
+  /** Empty where each could be looked up. */
+  readonly requestsNotLookedUp: readonly string[];
   readonly inProgress: readonly string[];
   readonly ready: readonly string[];
   readonly notReady: readonly string[];
   readonly nobodyActing: readonly string[];
+  readonly unwrittenProofs: readonly string[];
   readonly map: readonly string[];
 }
 
 /** The answers, each section by itself. */
 export function printAnswers(answers: Answers): AnswerSections {
-  const { inProgress, ready, notReady, nobodyActing, map } = answers;
+  const {
+    requests,
+    requestsNotLookedUp,
+    inProgress,
+    ready,
+    notReady,
+    nobodyActing,
+    unwrittenProofs,
+    map,
+  } = answers;
   return {
+    ...printRequests({ requests, requestsNotLookedUp }),
     inProgress: section('In progress', inProgress.map(progressLine).toSorted(inOrder)),
     ready: section('Ready', ready.map(headOf)),
     notReady: section('Not ready', notReady.flatMap(notReadyLines), String(notReady.length)),
     nobodyActing: section(
       'Stated with nobody acting',
       nobodyActing.map(actingLine).toSorted(inOrder),
+    ),
+    unwrittenProofs: section(
+      'Proofs that nobody writes yet',
+      unwrittenProofs.map(unwrittenLine).toSorted(inOrder),
     ),
     map: section(
       'What serves what',

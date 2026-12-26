@@ -1,0 +1,71 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What a request in the register of requests holds.
+
+rule:request-wordings a sh:PropertyShape ;
+  dcterms:identifier "01a2b0de-6d9b-76a2-89b2-c22eb7ce4871" ;
+  rdfs:comment "Counts the wordings of the request." ;
+  sh:targetClass plan:Request ;
+  sh:path plan:hasWording ; sh:minCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A request has at least one of `wordings`, each with its `id`, its `text` and the time of the words in `at`." .
+
+rule:request-standing a sh:PropertyShape ;
+  dcterms:identifier "01a2b0de-6d9b-72dd-8d5b-952e5614aec9" ;
+  rdfs:comment "Compares the standing of the request with its closed list." ;
+  sh:targetClass plan:Request ;
+  sh:path plan:standing ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:RequestStanding ;
+  sh:severity sh:Violation ;
+  sh:message "The `standing` of a request is one of: `open`, `settled`, `holds for all work`." .
+
+rule:request-replaced-by a sh:PropertyShape ;
+  dcterms:identifier "01a2b0de-6d9b-7204-8f8e-9aa3388ffba5" ;
+  rdfs:comment "Counts the requests that took the place of this one." ;
+  sh:targetClass plan:Request ;
+  sh:path plan:replacedBy ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A request has one `replaced_by` at most: the `id` of the later request that took its place. Where two did, name the first, and let that one name the next." .
+
+rule:request-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2b0de-6d9b-7af4-868e-c8537c1f344f" ;
+  rdfs:comment "Compares each field of the request with the ones that it may have." ;
+  sh:targetClass plan:Request ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:hasWording plan:standing plan:replacedBy
+    plan:pageHeading plan:readFrom plan:filePath
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A request has `id`, `type`, `wordings`, `standing`, `replaced_by` and no other field. Which plan answers it is written in that plan, in `requests`." .
+
+rule:wording-text a sh:PropertyShape ;
+  dcterms:identifier "01a2b0de-6d9b-7cd6-867c-0136c09d0e58" ;
+  rdfs:comment "Reads `text` of each wording." ;
+  sh:targetClass plan:Wording ;
+  sh:path plan:text ; sh:minCount 1 ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A wording has one `text`: the words as they were said." .
+
+rule:wording-at a sh:PropertyShape ;
+  dcterms:identifier "01a2b0de-6d9b-7926-81dd-fdb3d7bf39a0" ;
+  rdfs:comment "Counts the times of each wording." ;
+  sh:targetClass plan:Wording ;
+  sh:path plan:saidAt ; sh:minCount 1 ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A wording has one `at`: the time of the words, with its zone, such as 2026-12-23T13:06:05Z. Words that were said twice are two wordings." .
+
+rule:wording-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2b0de-6d9b-7475-85a9-23a40038f949" ;
+  rdfs:comment "Compares each field of the wording with the ones that it may have." ;
+  sh:targetClass plan:Wording ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:text plan:saidAt
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This wording has a field that belongs elsewhere. It has `id`, `text`, `at` and no other." .

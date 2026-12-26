@@ -147,6 +147,9 @@ describe('the check of plans', () => {
         'Stated with nobody acting (0)',
         'none',
         '',
+        'Proofs that nobody writes yet (1)',
+        '- The terms (alpha/plans/delivery-plan.md): it is proved by `alpha/tests/a.test.ts`, which is not there',
+        '',
         'What serves what (2)',
         '- The terms (alpha/plans/delivery-plan.md)',
         '  - Write the terms (alpha/plans/work-plan.md)',
@@ -368,7 +371,9 @@ describe('a check that cannot be made', () => {
     const { exitCode, errors } = await runWith(treeOf({ ...lists, ...all }), noCommit(all), ROOT);
 
     expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(/^no-main-branch: .*git fetch origin/u);
+    expect(errors.join('\n')).toMatch(
+      /^no-main-branch: .*git fetch origin.*no remote.*`--against main`.*no commit yet, make the first one/u,
+    );
   });
 });
 

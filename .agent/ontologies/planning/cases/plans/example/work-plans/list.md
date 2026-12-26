@@ -1,6 +1,6 @@
 ---
 id: 01a2b000-0000-7000-8000-000000000025
-version: 01a2b014-6a93-722d-84b1-4f47bddc2b77
+version: 01a2b014-6a93-77f4-8dd4-d6185c6c4206
 type: WorkPlan
 title: List the tools
 state: open
@@ -19,9 +19,6 @@ decisions:
 find_first:
   - id: 01a2b000-0000-7000-8000-000000000039
     path: example/docs/guide.md
-proof_first:
-  - id: 01a2b000-0000-7000-8000-00000000003a
-    proof: 01a2b000-0000-7000-8000-00000000003b
 update_after:
   - id: 01a2b000-0000-7000-8000-00000000003c
     path: example/docs/guide.md

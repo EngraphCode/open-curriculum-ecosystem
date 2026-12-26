@@ -1,17 +1,39 @@
-# Compares the kind of each proof with whether it names the file that is run.
+# Compares the kind of each proof with whether it names the file that is run. Each proof of a work plan or a job card that a program gives is in place before the rest of the work, so its file is what says which check comes first. Any other plan that has ended with what it promised names the file too, but for a proof with which the main branch has it as ended so already.
 PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?subject plan:hasCriterion/plan:hasProof ?proof .
+  ?subject plan:hasCriterion ?criterion .
+  ?criterion plan:text ?text ;
+    plan:hasProof ?proof .
   ?proof plan:proofKind ?kind .
+  ?kind rdfs:label ?word .
   BIND(?kind IN (plan:test, plan:lint, plan:tool) AS ?run)
   BIND(EXISTS { ?proof plan:runs ?file } AS ?given)
-  FILTER((?given && !?run) || (?run && !?given && EXISTS {
+  BIND(EXISTS {
     VALUES ?level { plan:WorkPlan plan:JobCard }
     ?subject a ?level
-  }))
+  } AS ?isJob)
+  FILTER((?given && !?run) || (?run && !?given && (?isJob || EXISTS {
+    ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState .
+    FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
+    FILTER NOT EXISTS {
+      GRAPH plan:onMain {
+        ?subject plan:state ?was .
+        ?proof plan:proofKind ?kind .
+        FILTER NOT EXISTS { ?proof plan:runs ?ran }
+      }
+      ?was rdf:type/rdfs:subClassOf* plan:EndedState .
+      FILTER NOT EXISTS { ?was rdf:type/rdfs:subClassOf* plan:DroppedState }
+    }
+  })))
   BIND(sh:Violation AS ?severity)
-  BIND("In a work plan and a job card, a proof of kind `test`, `lint` or `tool` names in `runs` the file that is run. An `observation` and a `human judgement` run none, at any level." AS ?message)
+  BIND(CONCAT("The criterion \"", ?text, "\" has a proof of kind `", STR(?word), "`", IF(!?run,
+    " with `runs`, and somebody makes that proof by looking, so no file is run for it. Take `runs` out, or where a program gives the answer, give the `kind` of that program: `test`, `lint` or `tool`.",
+    IF(?isJob,
+      " with no `runs`, so nobody can see which check has to be in place before the rest of the work. Give in `runs` the file that is run, and if it is still to be made, name it in `writes` too.",
+      " with no `runs`, and this plan has ended with what it promised, so nobody can see what was run to show it. Give in `runs` the file that was run. Until there is one, leave the `state` as it was."))) AS ?message)
 }

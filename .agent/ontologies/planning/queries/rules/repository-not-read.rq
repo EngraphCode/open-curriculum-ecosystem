@@ -1,4 +1,4 @@
-# Compares the repository of each place that a plan names with the repositories whose files were read.
+# Compares the repository of each place that a plan names with the repositories whose files were read. It passes over a plan that was dropped, and over a place with which the main branch has a plan as ended with what it promised. A job card has ended as its work plan has.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -9,7 +9,16 @@ WHERE {
   ?subject plan:readFrom ?from ;
     (plan:hasDocument|plan:findsFirst|plan:updatesAfter|(plan:hasCriterion/plan:hasProof)|plan:hasStep)? ?holder .
   ?holder (plan:path|plan:runs|plan:script|plan:writes) ?where .
-  FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+  # A job card has no state, and has ended as its work plan has.
+  OPTIONAL { ?subject a plan:JobCard ; plan:serves/plan:toPlan ?job }
+  BIND(COALESCE(?job, ?subject) AS ?whose)
+  FILTER NOT EXISTS { ?whose plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
+  FILTER NOT EXISTS {
+    ?whose plan:state/rdf:type/rdfs:subClassOf* plan:EndedState .
+    GRAPH plan:onMain { ?whose plan:state ?was . ?holder (plan:path|plan:runs|plan:script|plan:writes) ?where }
+    ?was rdf:type/rdfs:subClassOf* plan:EndedState .
+    FILTER NOT EXISTS { ?was rdf:type/rdfs:subClassOf* plan:DroppedState }
+  }
   BIND(STRBEFORE(?where, "/") AS ?repository)
   ?place plan:placeName ?where .
   FILTER NOT EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }

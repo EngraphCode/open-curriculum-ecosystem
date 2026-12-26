@@ -31,6 +31,7 @@ describe('the blocks that the cases of a file share', () => {
           {
             at: [A],
             also: [],
+            says: {},
             changes: [
               { in: A, from: 'xagreed: {yes}\n', to: '' },
               { remove: A },

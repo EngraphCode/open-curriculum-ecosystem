@@ -27,17 +27,26 @@ const folder = z
   .regex(/^[^/]/u, 'give the folder from the top of the repository, with no `/` before it')
   .transform((given) => (given.endsWith('/') ? given : `${given}/`));
 
+/** A file by its path from the top, which cannot lead out of the repository. */
+const file = z
+  .string()
+  .regex(
+    /^(?!\/)(?!(?:.*\/)?\.\.?\/).*[^/]$/u,
+    'give the path of a file from the top of the repository, with no `/` before it and no `..` in it',
+  );
+
 const planLists = z.strictObject({
   read_with: z.array(z.string().regex(REPOSITORY_NAME, 'give the name of a repository')),
   left_to_another_check: z.array(z.strictObject({ folder, check: words })),
   not_real: z.array(z.strictObject({ folder, reason: words })),
+  register_of_requests: file.optional(),
 });
 
 /** The lists of one repository. Each folder is a path from the top, and ends in `/`. */
 export type PlanLists = z.output<typeof planLists>;
 
 const FORM =
-  'It holds `read_with`, the names of the repositories that the plans are read with, its own among them; `left_to_another_check`, each entry a `folder` and the `check` that reads it; and `not_real`, each entry a `folder` and the `reason` why its plans are not real. A list with nothing in it is `[]`.';
+  'It holds `read_with`, the names of the repositories that the plans are read with, its own among them; `left_to_another_check`, each entry a `folder` and the `check` that reads it; and `not_real`, each entry a `folder` and the `reason` why its plans are not real. A list with nothing in it is `[]`. It may hold `register_of_requests`, the path of the file in which the requests stand that plans answer.';
 
 /** Whether one of two folders is the other, or holds it. */
 const overlap = (one: string, other: string): boolean =>

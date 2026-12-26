@@ -18,7 +18,7 @@ rule:id-changed a plan:Rule ;
 
 rule:id-reused a plan:Rule ;
   dcterms:identifier "01a2b07e-257d-755a-8831-7eedf4501ead" ;
-  rdfs:comment "Compares each plan with the one that has its id on the main branch: they are two plans where the levels differ, or where the title and the file do and no part but the link to the parent has the id and the words that it had." ;
+  rdfs:comment "Compares each plan with the one that has its id on the main branch: they are two plans where the levels differ, or where the title and the file do and neither a criterion nor a decision has the id and the words that it had. A path that is read or updated, or a link, says nothing of which plan this is, since many plans have the same." ;
   sh:severity sh:Violation .
 
 rule:id-time a plan:Rule ;
