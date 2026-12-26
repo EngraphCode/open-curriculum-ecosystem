@@ -221,7 +221,8 @@ that looks for the place passes over a path that is wrong, so that a person is t
 A command and the words of a step are text, and a query cannot tell a path in them. So the program reads each word that may be one, as a
 `plan:SaidWord`: `plan:saidBy` is the step or the proof, `plan:saidIn` the field, `plan:saidText` the word, and `plan:mayMean` each
 `plan:placeKey` that it could have, with the name of the card's own repository before it or as it stands. `plan:isPath` is true
-where the word is written as a path is: in a command, one with a slash and no quotes, which after an option must also end as a file does; in a step, one between backticks.
+where the word is written as a path is: in a command, one with a slash and no quotes, which after an option must also end as a file does; in a step, one between backticks. Where
+what stands between backticks holds a space, it is read as a command, and a word of it counts only where it also ends as a file does, since it may be prose.
 `path-not-named` asks about those alone. The rules that look for a file in a command, `command-runs-script` and `proofs-cover-writes`,
 take every word.
 

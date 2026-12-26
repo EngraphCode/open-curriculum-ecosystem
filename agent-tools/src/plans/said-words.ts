@@ -53,13 +53,19 @@ export function wordsOfCommand(command: string): readonly SaidWord[] {
   return words;
 }
 
-/** Read the paths between backticks in the words of a step. */
+/**
+ * Read the paths between backticks in the words of a step. What holds a space is read as a command.
+ * It may be prose too, such as `yes and/or no`, so a word of it is a path only where it ends as a file does.
+ */
 export const pathsInBackticks = (text: string): readonly SaidWord[] =>
-  [...text.matchAll(BETWEEN_BACKTICKS)]
-    .map(([, said = '']) => said)
-    .filter((said) => !/\s/u.test(said) && !NO_PATH.test(said))
-    .filter((said) => said.includes('/') || isOfKnownKind(said))
-    .map((said) => ({ text: said, isPath: true }));
+  [...text.matchAll(BETWEEN_BACKTICKS)].flatMap(([, said = '']) => {
+    if (/\s/u.test(said)) {
+      return wordsOfCommand(said).filter((word) => word.isPath && isOfKnownKind(word.text));
+    }
+    return !NO_PATH.test(said) && (said.includes('/') || isOfKnownKind(said))
+      ? [{ text: said, isPath: true }]
+      : [];
+  });
 
 const isWrittenAsPath = (word: string): boolean =>
   word.includes('/') && word !== THROWN_AWAY && !QUOTE.test(word) && !NO_PATH.test(word);

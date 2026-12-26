@@ -50,6 +50,14 @@ describe('the paths between backticks', () => {
   it.each([
     ['a path', 'Write `docs/a.md`.', ['docs/a.md']],
     ['a file with no folder', 'Read `notes.txt`.', ['notes.txt']],
+    [
+      'the program and the file of a command',
+      'Run `node scripts/mark.ts --all docs/a.md`.',
+      ['scripts/mark.ts', 'docs/a.md'],
+    ],
+    ['no prose with a space', 'Mark it `yes and/or no`.', []],
+    ['no pattern in a command', 'Run `prettier docs/*.md`.', []],
+    ['no value of an option in a command', 'Run `tool --kind a/b --mode=c/d test`.', []],
     ['no field', 'Copy `title` and `estimate_minutes`.', []],
     ['no glob', 'It reads `docs/*.md`.', []],
     ['no search pattern', 'Find `^a/b$`.', []],
