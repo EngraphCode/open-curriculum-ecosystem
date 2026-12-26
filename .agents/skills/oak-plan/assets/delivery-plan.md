@@ -183,7 +183,7 @@ conflicts_with:
     # The `id` of the plan that the link leads to.
     # A link has one `plan`: the `id` of the plan that it leads to.
     plan:
-# The human engineer's agreement to this plan: when he gave it, and to which text.
+# The human engineer's agreement to this plan: when he gave it, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan by itself.
 # A delivery plan has one `agreed` at most. Work goes on under a delivery plan that he has agreed, or whose strategic plan he has agreed.
 agreed:
   id: new

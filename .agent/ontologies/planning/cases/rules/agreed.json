@@ -60,10 +60,15 @@
           ]
         },
         {
-          "at": ["example/work-plans/alone.md"],
+          "at": ["example/delivery-plans/book.md"],
           "changes": [
-            { "do": "a second work plan like that of the list" },
-            { "in": "example/work-plans/alone.md", "from": "{{new work for the shelf}}", "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}" }
+            { "in": "example/delivery-plans/book.md", "from": "    text: Nobody has used it after two open mornings.\n", "to": "    text: Nobody has used it after two open mornings.\nagreed:\n" },
+            { "do": "the book is written out, with a work plan of its own" },
+            { "do": "the book is upkeep of a thing in use" },
+            { "in": "example/delivery-plans/book.md", "from": "kind: maintenance", "to": "kind: bug fix" },
+            { "in": "example/work-plans/more.md", "from": "kind: new work", "to": "kind: bug fix" },
+            { "in": "example/delivery-plans/book.md", "from": "state: written\n", "to": "state: live\n" },
+            { "in": "example/delivery-plans/book.md", "from": "agreed:\n", "to": "" }
           ]
         },
         {
@@ -134,6 +139,10 @@
         ],
         [
           { "do": "the book is upkeep of a thing in use" }
+        ],
+        [
+          { "do": "a second work plan like that of the list" },
+          { "in": "example/work-plans/alone.md", "from": "{{new work for the shelf}}", "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}" }
         ],
         [
           { "do": "a second work plan like that of the list" },

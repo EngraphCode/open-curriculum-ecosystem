@@ -42,8 +42,9 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 | The upkeep | What it needs before it starts |
 | --- | --- |
 | The answer to a critical advisory on a thing in use | Nothing |
+| A bug fix of a thing in use that is one work plan, or one job card by itself | Nothing. The Coordinator says first that it is a repair |
 | A repair of a criterion | The owner's `agreed` on the strategic plan that holds the criterion |
-| Any other upkeep of a thing in use | `agreed` on itself, or on the delivery plan that it serves |
+| Any other upkeep of a thing in use: a repair the size of a delivery plan, or maintenance | `agreed` on itself, or on the delivery plan that it serves |
 
 Ending harm waits for none of these.
 

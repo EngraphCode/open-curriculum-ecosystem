@@ -23,7 +23,7 @@ repository:
 # Such as `- practice-and-estate`.
 themes:
   -
-# The human engineer's agreement to this plan: when he gave it, and to which text.
+# The human engineer's agreement to this plan: when he gave it, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan by itself.
 # A vision stands only by the word of the human engineer. Give the time at which he agreed to it, once, in `agreed`.
 agreed:
   id: new
