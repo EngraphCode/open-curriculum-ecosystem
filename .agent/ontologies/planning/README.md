@@ -287,6 +287,14 @@ change on a line of its own.
 A refusal is compared by its rule and its place alone. Where a part of the rule is there for what the message says, `says`
 gives for a place the message of the rule there, word for word. The program that takes out parts compares it too.
 
+## Speaking of the human engineer
+
+These texts are public, so none speaks of the human engineer as a man, as a woman or as one known person. Write "the human
+engineer", "they" or "the agreement". `pnpm --filter @oaknational/agent-tools validate-planning-reference`, which CI runs,
+refuses a pronoun of one person, in a comment or inside a name in camel case too. It reads every file here but the cases,
+the pages of the plan skill but its evals, and the program in `agent-tools/src/plans/`. It reads no plan, which may quote
+somebody.
+
 ## Running the cases
 
 The time of every case is the `now` of `cases/ground.json`. It is far ahead, so that the ids that a case makes up are of a

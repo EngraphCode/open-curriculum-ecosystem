@@ -41,6 +41,8 @@ const USAGE = `Usage: pnpm --filter @oaknational/agent-tools validate-planning-r
 
 Makes the template of each tier of plan from the planning ontology, in ${ONTOLOGY_FOLDER},
 and compares it with its file in ${TEMPLATES_FOLDER}.
+Without an option, it also refuses a pronoun of one known person in the texts of the ontology,
+of the plan skill and of the program.
 
 Options:
   --fix   Write the files, in place of the comparison.

@@ -43,6 +43,17 @@ export function noRuleIn(place: string): CouldNotRunError {
   return { name: 'no-rule', message: `There is no rule in ${place}, so nothing was checked.` };
 }
 
+/** Several results as one, with the worst of their exit codes. */
+export function together(results: readonly CommandResult[]): CommandResult {
+  const codes = new Set(results.map(({ exitCode }) => exitCode));
+  const failed = codes.has(1) ? 1 : 0;
+  return {
+    exitCode: codes.has(2) ? 2 : failed,
+    output: results.flatMap(({ output }) => output),
+    errors: results.flatMap(({ errors }) => errors),
+  };
+}
+
 /** A command that was called wrongly, answered with how it is called. */
 export function wronglyCalled(message: string, usage: string): CommandResult {
   return { exitCode: 2, output: [], errors: [message, '', usage] };
