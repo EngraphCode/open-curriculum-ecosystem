@@ -228,7 +228,9 @@ see step 3). The wiring is:
    way to the same facts is `claude agents --json`.
    It also asks the rules behind `pnpm agent-tools:presence` whether the person
    is taken to be here or away. On a Mac they take at most two runs of
-   `ioreg`, each stopped if it passes 200 milliseconds.
+   `ioreg`. Where a session waits for a person, or its file cannot be told, one run
+   of `ps` looks up the processes, for this and for the `needs you:` line. Each run
+   is stopped if it passes 200 milliseconds.
 4. `renderStatusline` composes the multi-row glance surface — the
    `needs you:` line when a session waits for the human engineer, the identity
    row (with the `Lead` and `finished:` marks, the ArcAngel wing and the

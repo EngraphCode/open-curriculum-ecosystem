@@ -188,8 +188,9 @@ they said that they are away: the icon is `❔`, and there is no sound. `unknown
 means only that.
 A Mac whose reading fails is `away`, by rule 5.
 
-**Who asks it:** the hook that plays the sound, in the local settings file; and
-every session before it opens a question card.
+**Who asks it:** the hook that plays the sound, in the local settings file; every
+session before it opens a question card; and the statusline at each redraw, by the
+same rules.
 
 **The sound** is one hook, on Claude Code's `Notification` event of the type
 `permission_prompt`. Tried on 2026-12-24, it fired once for a question card and

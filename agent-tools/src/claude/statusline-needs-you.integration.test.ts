@@ -7,7 +7,7 @@
 import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { type ProcessTable, type SessionFolder } from './claude-sessions.js';
+import { readClaudeSessions, type ProcessTable, type SessionFolder } from './claude-sessions.js';
 import { needsYouLine } from './statusline-needs-you.js';
 
 const START = 'Thu Dec 24 09:05:07 2026';
@@ -68,10 +68,10 @@ const startedAt = (start: string): ProcessTable => ({
 const COLOUR = new RegExp(String.raw`${String.fromCodePoint(27)}\[[0-9;]*m`, 'g');
 /** The line as it is read, without its colours; `undefined` when there is none. */
 const lineFor = (folder: SessionFolder, processes = ALL_RUN, columns?: string) =>
-  needsYouLine({ folder, processes, ownSessionId: OWN_ID, now: NOW, columns })?.replaceAll(
-    COLOUR,
-    '',
-  );
+  needsYouLine({
+    sessions: () => readClaudeSessions(folder, processes, OWN_ID, NOW),
+    columns,
+  })?.replaceAll(COLOUR, '');
 
 describe('whom the line names', () => {
   it('names the sessions that wait for a person, and no other', () => {
@@ -299,8 +299,8 @@ describe('when it cannot be told', () => {
   });
 
   it('says so when its own session is not known', () => {
-    const inputs = { folder: folderOf(OWN_FILE), processes: ALL_RUN, now: NOW, columns: undefined };
-    expect(needsYouLine({ ...inputs, ownSessionId: undefined })).toContain('?');
+    const sessions = () => readClaudeSessions(folderOf(OWN_FILE), ALL_RUN, undefined, NOW);
+    expect(needsYouLine({ sessions, columns: undefined })).toContain('?');
   });
 
   it('says so when the start of a waiting session cannot be looked up', () => {

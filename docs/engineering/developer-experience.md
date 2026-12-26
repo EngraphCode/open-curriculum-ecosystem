@@ -128,9 +128,9 @@ use before they put a question to you. That command also prints the reason.
   when no key or mouse was used here for over 15 minutes. It also shows when the
   Mac answers a reading with a failure.
 - 💻 shows when none of these holds.
-- ❔ means no answer this time: a reading of the Mac took longer than 200
-  milliseconds, something went wrong in the asking, or this computer is not a
-  Mac. The command waits longer for a slow reading, so it may still answer.
+- ❔ means no answer this time: a program that reads the Mac, or looks up which
+  sessions still run, took longer than 200 milliseconds or could not be started,
+  something else went wrong in the asking, or this computer is not a Mac. The command waits longer for a slow reading, so it may still answer.
 
 It is a best guess, and can be wrong. 💻 stays for up to 15 minutes after you
 walk away from an unlocked screen. 🚶 shows while you read without touching a key

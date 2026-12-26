@@ -44,13 +44,9 @@ export function archiveStaleClaims(input: {
 }
 
 /**
- * Whether a claim has outlived its freshness window at `nowIso`.
- *
- * The single staleness predicate for the registry: freshness counts from
- * `heartbeat_at` when present (long-session refresh), otherwise from
- * `claimed_at`, over the claim's own `freshness_seconds` (default 4 hours).
- * Whatever filters for "live" claims uses this definition rather than
- * re-deriving it.
+ * Decides which claims {@link archiveStaleClaims} moves. Freshness counts from `heartbeat_at` when
+ * present (long-session refresh), otherwise from `claimed_at`, over the claim's own
+ * `freshness_seconds` (default 4 hours).
  */
 function isClaimStale(claim: CollaborationClaim, nowIso: string): boolean {
   return isExpired({
