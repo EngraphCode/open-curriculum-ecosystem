@@ -259,8 +259,7 @@ waits, and you say so.
 
 You start every check, and each workflow a delegate asks for: your delegates start no workflow, and
 no agent but runners for job cards and Cricket suites. Near deterministic work goes on a job card to
-a runner (`runner-haiku-medium`, `runner-sonnet-low` or `runner-sonnet-medium`), from you too: its
-whole prompt is the full path of the card, and the root of each other repository that it names. Look at its evidence yourself before you rely on it.
+a runner, from you too: first open `.agent/sub-agents/components/behaviours/starting-a-runner.md`.
 
 - `roles.md` §Coordinator, **Checks**, lists what a job and a delivery plan owe: go down it when
   either starts, after each work plan, when a delivery plan's order changes, when a tripwire fires

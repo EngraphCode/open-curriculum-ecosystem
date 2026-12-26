@@ -43,8 +43,8 @@ role is done well, beyond its contract, lives in the craft its entry names.
   it wants itself; a seat's brief says whether a Coordinator runs on its computer. A workflow, a
   scripted fleet whose stages are agents, starts its stages as runners and reviewers, so a
   Coordinator, or a session with no Coordinator on its computer, runs it, even when every stage is
-  a runner. A runner with no definition is started with its card as its whole brief, which says it
-  starts no agent.
+  a runner. A runner with no definition is started with its host's runner template as its
+  instructions, which say that it starts no agent, and with its card as its whole prompt.
 
 ## The Governing Principle
 
