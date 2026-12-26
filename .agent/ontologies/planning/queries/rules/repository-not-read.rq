@@ -6,6 +6,15 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
+  # The few places that can be at fault are found first, since what follows is slow to ask of every place.
+  {
+    SELECT ?place ?where ?repository
+    WHERE {
+      ?place plan:placeName ?where .
+      BIND(STRBEFORE(?where, "/") AS ?repository)
+      FILTER NOT EXISTS { ?run plan:readsFilesOf ?repository }
+    }
+  }
   ?subject plan:readFrom ?from ;
     (plan:hasDocument|plan:findsFirst|plan:updatesAfter|(plan:hasCriterion/plan:hasProof)|plan:hasStep)? ?holder .
   ?holder (plan:path|plan:runs|plan:script|plan:writes) ?where .
@@ -19,10 +28,7 @@ WHERE {
     ?was rdf:type/rdfs:subClassOf* plan:EndedState .
     FILTER NOT EXISTS { ?was rdf:type/rdfs:subClassOf* plan:DroppedState }
   }
-  BIND(STRBEFORE(?where, "/") AS ?repository)
-  ?place plan:placeName ?where .
   FILTER NOT EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }
-  FILTER NOT EXISTS { ?run plan:readsFilesOf ?repository }
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("`", ?where, "` is in the repository `", ?repository, "`, whose files were not read. Mend the name, or run the command with `--files ", ?repository, "=<its checkout>`.") AS ?message)
 }

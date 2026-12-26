@@ -11,11 +11,12 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   ?subject plan:namesTerm ?term .
-  FILTER NOT EXISTS {
+  # A `MINUS` is worked out once for all the terms, and a `NOT EXISTS` again for each of them.
+  MINUS {
     VALUES ?kind { owl:Ontology owl:Class owl:ObjectProperty owl:DatatypeProperty plan:Rule sd:Graph }
     ?term a ?kind .
   }
-  FILTER NOT EXISTS { ?term rdf:type/rdfs:subClassOf+ plan:ListedValue }
+  MINUS { ?term rdf:type/rdfs:subClassOf+ plan:ListedValue }
   FILTER NOT EXISTS {
     ?term a plan:BorrowedTerm ; rdfs:comment ?reason .
     FILTER(!STRSTARTS(STR(?term), "https://example.org/oce/planning#"))
