@@ -1,8 +1,8 @@
 # Commit And Push: when git gives no answer
 
-Read this when git reports a lock, when a commit or a push hangs or was cut off, or when a commit landed with content or
-parents that you did not stage. It is part of [the skill `commit-and-push`](../SKILL-CANONICAL.md), whose Invariants bind
-here too.
+Read this when git reports a lock, when a commit or a push hangs or was cut off, or when a commit landed on the wrong
+branch, or with content or parents that you did not stage. It is part of [the skill
+`commit-and-push`](../SKILL-CANONICAL.md), whose Invariants bind here too.
 
 ## What you never do here
 
@@ -61,3 +61,15 @@ and edit only the source.
 Somebody staged, or began a merge, while your hook ran. **Undo nothing:** the content is as a rule right, and only the
 message is wrong. Read `git show --stat` and `git rev-list --parents -n 1 HEAD`, and tell whoever's work it is, with the
 commit's id. From then on commit in a worktree of your own.
+
+## A commit landed on the wrong branch
+
+For the default branch, Invariant 2 of the main page says what to do. For any other, force nothing: no `git branch -f`,
+reset or rebase.
+
+1. Keep both tips: `git branch keep-<date>-<name> <tip>`, once for each.
+2. Compare both ways: `git log <intended>..<tip>` and `git log <tip>..<intended>`.
+3. **If the second is empty and the first holds only your own commits,** move the intended branch forward:
+   `git fetch . <tip>:<intended>`, or `git merge --ff-only <tip>` in the worktree where that branch is checked out.
+4. **Otherwise** cherry-pick your commits onto the intended branch, in that branch's own worktree.
+5. Leave the other branch as it is, until its owner agrees to move it.

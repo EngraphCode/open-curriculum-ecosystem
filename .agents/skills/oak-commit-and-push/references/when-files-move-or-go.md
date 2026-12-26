@@ -1,7 +1,8 @@
 # Commit And Push: when files move or go
 
-Read this when the change renames, deletes or stops tracking a file. It is part of
-[the skill `commit-and-push`](../SKILL.md), whose Invariants bind here too.
+Read this when the change renames, deletes or stops tracking a file, or undoes many at once, or when a path that the
+default branch already holds is to be cleared. It is part of [the skill `commit-and-push`](../SKILL.md), whose
+Invariants bind here too.
 
 ## What you never do here
 
@@ -16,8 +17,14 @@ Read this when the change renames, deletes or stops tracking a file. It is part 
   that is not committed by moving the file back. Undo a commit with `git revert`, on your own branch. Only the human
   engineer's express word for that one act changes this. That he wants the result is not that word, and no word opens an
   amend, or a forced push to the default branch.
-- **A file that you did not mean to make** is not deleted unasked, even if you made it. Name it, with its path and how it
-  came there, and ask.
+- **A file that you did not mean to make** is not deleted unasked, even if you made it. Name it, with its path, its size
+  and how it came there, and ask. Only the drafts that you made on purpose in this session are yours to delete.
+- **Before you delete or undo many files at once,** print the list and read it. Search for the form of an import and not
+  for a bare path, which also matches comments. For a range, read `git diff --stat` of exactly that range: one with two
+  dots mixes in the other side's changes.
+
+When you remove work, write what went and why in the field notes, or the next agent builds it again. In a message, say
+that a text was restored "verbatim" only when every restored line is unchanged.
 
 ## Which path each command names
 
@@ -53,3 +60,22 @@ path, and it takes all that is staged, whoever staged it.
 
 `git show --stat --summary` names each rename and each deletion. See that no old file is left, and that none has gone that
 you did not mean.
+
+## To clear a path that the default branch already holds
+
+The human engineer has given a standing grant for this. It covers a path whose content is proved to be kept: the same on
+the freshly fetched default branch, landed there and since changed, or kept in another tracked file. The banned commands
+stay banned: you only write forward.
+
+1. Show the proof for each path in a table. One path without proof keeps the whole worktree out of the grant.
+2. Bring the path to what `HEAD` holds:
+   - **A regular file** (`! test -L <path> && test -f <path>`): make a new file beside it, with
+     `mktemp "$(dirname <path>)/.proven.XXXXXX"`, write `git show HEAD:<path>` into that, and `mv` it over the path. Never
+     redirect into the path itself, which also writes over a second hard link.
+   - **A symlink:** `ln -sfn` to the target that `HEAD` names.
+   - **The mode,** from `git ls-tree HEAD -- <path>`: `chmod 755` for `100755`, and `chmod 644` for `100644`.
+   - **The staged state:** `git add <path>`.
+   - **A path that `HEAD` does not hold:** `git rm --cached <path>` if it is staged, then move the file to your scratch
+     folder. Never delete it.
+3. `git status --porcelain -- <path>` must print nothing. If it prints anything, report the path with its proof, and try
+   nothing else.

@@ -10,9 +10,9 @@ Read this before `git merge` or `git pull`, and before you commit a merge, in an
 - **Make no merge on the default branch,** and no other commit there.
 - **Do nothing that can lose work:** no stash, reset, restore, clean, amend or forced push, and no checkout of a path, to
   clear the way for a merge, to get out of one or for any other purpose, pushed or not, and however safe it looks. Commit
-  your own work first. If somebody else's changes are in the way, stop and tell them. Only the human engineer's express word
-  for that one act changes this. That he wants the result is not that word, and no word opens an amend, or a forced push to
-  the default branch.
+  your own work first. If somebody else's changes are in the way, stop and tell them; in a shared checkout only the human
+  engineer clears them away, so say it to him once. Only the human engineer's express word for that one act changes this.
+  That he wants the result is not that word, and no word opens an amend, or a forced push to the default branch.
 - **Skip no hook, by any means, and never propose it.** Git refuses to commit part of a merge, and that refusal is no reason
   to skip one. Only the human engineer starts that, and his word holds for that one commit or push alone. A standing ruling
   of his holds only in its exact scope, and only by the means that it names (`HUSKY=0`, never `--no-verify`). Then every
@@ -31,22 +31,39 @@ goes in under your message. So two things must hold first:
 
 ## The steps
 
-1. `git fetch origin`, then `git merge --no-commit --no-ff origin/<default branch>`. It stops before the commit, so that the
+1. `git fetch origin`, then look before you merge:
+   - `git log --oneline origin/<default branch>..HEAD` lists your commits, and with the two ends exchanged what landed
+     there since.
+   - `git merge-tree --write-tree HEAD origin/<default branch>` tries the merge and changes nothing here.
+   - Judge by the conflicts and the content, and not by the number of files: a short list can hide a changed signature.
+     With 100 changed files on either side, ten conflicts, or a core interface rebuilt, use `complex-merge`.
+   - Told to rebase? If you hold the commits that are needed already (`git merge-base --is-ancestor <commit> HEAD` exits
+     0), go on without, and say how far the branch is ahead or behind. If not, merge.
+2. `git merge --no-commit --no-ff origin/<default branch>`. It stops before the commit, so that the
    message is checked and the staged list is read as for any commit.
-2. Resolve each conflict, and add each file that you resolved, by name. Add a file again by name after every later change to
-   it, or that change stays out. Shared records are resolved by `semantic-merge`, and a large merge is made by
+3. Resolve each conflict, and add each file that you resolved, by name. Add a file again by name after every later
+   change to it, or that change stays out. Shared records are resolved by `semantic-merge`, and a large merge is made by
    `complex-merge`.
-3. Read what is staged, its content and not only its names: `git status`, `git diff --cached --stat`, `git diff --cached`.
+4. Read what is staged, its content and not only its names: `git status`, `git diff --cached --stat`, `git diff --cached`.
    Each path must belong to the merge. If one does not, stop and ask whose it is.
-4. See that the merge is still under way: `git rev-parse -q --verify MERGE_HEAD` prints a commit. If it prints nothing, stop:
-   a commit now would have one parent, and the merge would be lost from the history.
-5. Write the message to your own file, and run the message check on it.
-6. `git commit -F <message-file>`, with no path. Add `--author`, as step 6 of the main page says, if
+5. See that the merge is still under way: `git rev-parse -q --verify MERGE_HEAD` prints a commit. If it prints nothing,
+   stop: a commit now would have one parent, and the merge would be lost from the history.
+6. Write the message to your own file, and run the message check on it.
+7. `git commit -F <message-file>`, with no path. Add `--author`, as step 6 of the main page says, if
    `git var GIT_AUTHOR_IDENT` does not name the person. The hooks run as for any commit. Edit nothing until they end.
-7. Prove the two parents: `git rev-list --parents -n 1 HEAD` prints three ids, the commit and its two parents.
+8. Prove the two parents: `git rev-list --parents -n 1 HEAD` prints three ids, the commit and its two parents.
 
 **If it landed with one parent,** undo nothing. The commit stays, and a further merge commit on top brings in the missing
 parent.
 
-The commit hook runs only the light checks. The push hook's full check is the verdict on the merge, so push before you build
-on it, unless your role or brief holds the push.
+## What git does not show
+
+- **A merge with no conflict can still break the build:** an import of a file that the other side deleted, a call by an
+  old signature, a missing new parameter. The commit hook runs only the light checks. The push hook's full check is the
+  verdict on the merge, so push before you build on it, unless your role or brief holds the push. Only where
+  no push is coming yet and something rests on the merge, run `pnpm type-check` by hand, as an exception to step 7.
+- **Two records or plans with the same number** merge in silence. Look for them.
+- **Sentences that the other side made false** show no conflict either, whatever the size of the merge. If a fact
+  changed (a shape, a field, a version, a count, a command), take the search words from what the change claims and from
+  what it replaces. Correct, narrow or archive each text that you find, in a commit of its own, and add a dated line to
+  a dated record. The method is in `.agent/reference/pre-merge-analysis.md`, section 4i.

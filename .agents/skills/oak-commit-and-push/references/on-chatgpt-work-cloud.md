@@ -9,10 +9,10 @@ Before package-manager, hook, identity or gate work, use the tri-state classific
 [`cloud-environment-routing.md`](../../../../.agent/skills/references/cloud-environment-routing.md). When it selects ChatGPT Work, use this
 section instead of these parts of the main page: step 2, the message check in step 4, step 6 (this page's own rule on
 identity holds there), step 7, and in step 9 the command for the push and how it is run. It also stands instead of the
-local-gate instructions on the other pages. The limits in step 4 still apply, as text. The Invariants still bind except for
-the exact standing `HUSKY=0` ruling recorded in
-[`no-verify-requires-fresh-authorisation`](../../../../.agent/rules/no-verify-requires-fresh-authorisation.md), and Invariant 8 is
-met by the credential that point 3 below names.
+local-gate instructions on the other pages. The limits in step 4 still apply, as text. The Invariants still bind, with one
+exception, the human engineer's standing ruling of 8 September 2026: only on this host, and only by `HUSKY=0`, commits and
+pushes leave the hooks out, and every check below stands in their place. Invariant 8 is met by the credential that point
+3 below names.
 
 Five orders of the main page change here:
 
@@ -114,5 +114,5 @@ wrap anew:
 (`feat!:`, `feat(scope)!:`). Describe such a change in the body in other words. A deliberate major version is a person's
 decision.
 
-**A change that makes the Practice more general** has its `Practice-Generalisation:` trailer beside `Co-Authored-By`, as the
-main page says.
+**A change that makes the Practice more general** has its `Practice-Generalisation:` trailer beside `Co-Authored-By`, as
+[its own page](when-you-commit-records-or-the-practice.md) says. Of that page, the commands do not run here.

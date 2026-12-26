@@ -5,20 +5,22 @@ Read this when the status, the difference or the staged list shows a change that
 
 ## What you never do here
 
-- **A change that you did not make is somebody else's.** Do not commit, unstage, undo or tidy it, however old it looks.
-  There are three exceptions:
+- **A change that you did not make is somebody else's.** Do not commit, move, unstage, undo or tidy it, however old it
+  looks. There are three exceptions:
   - Shared records, which the main page names under "Only in this repository".
   - A fault that a check names in a file that nobody is changing now: mend it, and tell its owner. If that file also holds
     their uncommitted edits, mend it on disk and do not commit it.
-  - A file whose session, or the human engineer, has given a yes that you can quote. For a closed session, whoever was
-    handed its lane, by it, the Coordinator or him, speaks; where nobody was, ask him, and until then leave the file and
-    name it. First see that nobody is writing it now.
+  - A file whose session, or the human engineer, has given a yes that you can quote. Silence is none, and nor is a
+    deadline that has passed. For a closed session, whoever was handed its lane, by it, the Coordinator or him, speaks;
+    where nobody was, ask him, and until then leave the file and name it. First see that nobody is writing it now.
 - **Do nothing that can lose work:** no stash, reset, restore, clean, rebase, amend or forced push, and no checkout of a
   path, whatever the purpose, pushed or not, and however safe it looks. `git reset HEAD`, which only unstages, is banned
   too. Only the human engineer's express word for that one act changes this. That he wants the result is not that word, and
   no word opens an amend, or a forced push to the default branch.
 - **What a guard refuses here is not done another way,** by hand included, unless the refusal itself names that way for your
   case.
+- **If their change blocks a git act in a shared checkout,** stop, and say so once. Only the human engineer clears it
+  away. Offer him standard git and nothing else: never move the files aside, copy them back or write over them.
 
 ## Which files hold what
 
@@ -35,6 +37,8 @@ Read each new file itself, since the difference leaves it out.
   Joining the add and the commit with `&&` does not close that gap.
 - **Too much is staged?** Leave it staged, and commit your own files by name. Do not wait for a clean staged list, and build
   nothing to get round it.
+- **A bundle of shared records that somebody staged on purpose** may stay staged while you commit your own files by
+  name, or you commit it whole and name the extras in the message.
 - **Told to commit all but one agent's work?** Judge each doubtful file by its difference, and never by its name.
 
 ## The one other way, with a patch
@@ -55,7 +59,7 @@ If one of them fails, it is not safe: it would take their staged work under your
 
 ## Tell them
 
-- **Tell whoever's change it is** what you saw, in which file, and what you did. If you do not know whose it is, tell the
-  Coordinator, or the human engineer where there is none.
+- **Tell whoever's change it is,** and the Coordinator, what you saw, in which file, and what you did. Where there is no
+  Coordinator, tell the human engineer.
 - **If a commit of yours has taken their work,** undo nothing. Tell them at once which commit holds it.
 - **If theirs has taken yours,** the content is safe and only the name on it is wrong. Undo nothing, and tell them.

@@ -1,21 +1,23 @@
 # Commit And Push: when a check refuses
 
-Read this when a commit, a push or the message check was refused or warned, or when a check on GitHub is red. It is part of
-[the skill `commit-and-push`](../SKILL-CANONICAL.md), whose Invariants bind here too.
+Read this when a commit, a push or the message check was refused or warned, when a check on GitHub is red, or when the
+human engineer has let a hook be skipped. It is part of [the skill `commit-and-push`](../SKILL-CANONICAL.md), whose
+Invariants bind here too.
 
 ## What never opens the way
 
-- **Skip no hook, by any means, and never propose it.** Only the human engineer starts that, and his word holds for that one
-  commit or push alone. A standing ruling of his holds only in its exact scope, and only by the means that it names
-  (`HUSKY=0`, never `--no-verify`). Then every check that the ruling names in the hooks' place blocks each commit. If you
-  cannot mend a refusal, report it with the hook's output, make no commit or push, and go on only with work that needs
-  neither.
+- **Skip no hook, by any means, and never propose it:** no flag, no variable, no other folder for the hooks, no change to
+  `.husky/`. A means that is refused is a second sign to stop, and not to try the next. Only the human engineer starts
+  that, and his word holds for that one commit or push alone. A standing ruling of his holds only in its exact scope,
+  and only by the means that it names (`HUSKY=0`, never `--no-verify`). Then every check that the ruling names in the
+  hooks' place blocks each commit. If you cannot mend a refusal, report it with the hook's output, make no commit or
+  push, and go on only with work that needs neither.
 - **What a check or a guard refuses is not done another way,** by hand included, unless the refusal itself names that way for
   your case. A route that loses nothing, such as a merge in place of a rebase, is no way round.
 - **No check is loosened or switched off to get through:** no `eslint-disable`, `@ts-ignore`, skipped test, type assertion
   (`as`, `any`, `!`) or ignored error.
 - **Never propose to narrow a check to the staged files,** and add no layer that only makes it pass. The worst faults show
-  outside the files that changed.
+  outside the files that changed. No shim or fallback stands in for the cure.
 - **Do nothing that can lose work to get out of a refusal:** no stash, reset, restore, clean, rebase, amend or forced push,
   and no checkout of a path, whatever the purpose, pushed or not, and however safe it looks. The files are still there, and
   still staged. Only the human engineer's express word for that one act changes this. That he wants the result is not that
@@ -23,9 +25,10 @@ Read this when a commit, a push or the message check was refused or warned, or w
 
 ## The steps
 
-1. **Ask which check spoke, and whether it blocks or only advises.** Read its own log to the end, and not a rerun. The hooks,
-   the message check and GitHub's required checks block. `pnpm agent-tools:check-commit-skill-advisories` only advises, but
-   for the message check that it runs last.
+1. **Ask which check spoke, and whether it blocks or only advises.** Read its own log to the end, and not a rerun. If it
+   names a path outside your change, or a process could not start, look at the computer's load before the code. The hooks,
+   the message check and GitHub's required checks block. `pnpm agent-tools:check-commit-skill-advisories` only advises,
+   but for the message check that it runs last.
 2. **Mend every fault that it names, wherever it is and whoever made it.** Mend the cause.
    - Leave a file that somebody is changing now to them, and tell them. In a checkout that you share, push your own commits
      from a clean worktree.
@@ -36,8 +39,8 @@ Read this when a commit, a push or the message check was refused or warned, or w
    not run the gates by hand for it. Running the one test or browser suite that failed, to see your mend work, is not a gate
    run. The checks begin again from the start, and one that has passed can uncover the next.
 
-**A failure larger than a mechanical repair** goes to the Coordinator before any other work, or to the human engineer where
-there is no Coordinator.
+**A failure larger than a mechanical repair** goes to the Coordinator before any other work, or to the human engineer
+where there is no Coordinator. Its cure is the next work. While the break lasts, tell the others who work here.
 
 ## Commands that mend
 
@@ -49,6 +52,19 @@ there is no Coordinator.
 - **Before `pnpm markdownlint:root`, `pnpm format:root`, `pnpm fix` or `pnpm fix:docs`,** reword each line of prose that
   begins with `+`, `-`, `*`, `1.` or `#` and a space. They can make it a list item or a heading.
 - **Before you add a mended file,** read its difference: the add takes everything in it, somebody else's edits too.
+
+## When the human engineer has let a hook be skipped
+
+- **Record his exact words,** and hold to that one commit or push. A skip saves minutes, and one missed
+  fault costs a full round on GitHub.
+- **Close a series that was committed with the hooks off** by hand, before its last commit:
+  1. run the guard against a major version on every message,
+     `pnpm agent-tools:prevent-accidental-major-version <file>`, the file being your own, in
+     the folder that `git rev-parse --absolute-git-dir` names;
+  2. add every new file, by name;
+  3. run `pnpm check` on the whole tree. This is an exception to step 7 of the main page.
+- **The standing rulings for Markdown and for Claude cloud** rest on what GitHub checks. If it comes to check less than
+  the hooks do, stop using them and ask him again.
 
 ## Refusals that are easily misread
 
