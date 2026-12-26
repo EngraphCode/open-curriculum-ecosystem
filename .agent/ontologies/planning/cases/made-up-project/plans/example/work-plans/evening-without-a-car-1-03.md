@@ -1,6 +1,6 @@
 ---
 id: 01a2b1d5-c658-7fb4-87da-94706f83cfea
-version: 01a2b1e1-5100-7c9b-82bc-ddb4be4445bb
+version: 01a2b3d3-f79f-7221-88a4-603db4e6ddb4
 type: WorkPlan
 title: Draw the map of the stop
 state: open

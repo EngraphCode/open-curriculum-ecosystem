@@ -1,6 +1,6 @@
 ---
 id: 01a2b1d5-c527-7019-8a76-6f7188f931bd
-version: 01a2b1e1-5100-70df-8c3d-20c884f695b4
+version: 01a2b3d3-f79f-7440-8841-3a986b2b6109
 type: Vision
 title: The vision of Minuteabouts
 repository:
@@ -8,7 +8,7 @@ repository:
 agreed:
   - id: 01a2b1d5-c527-704f-8165-97a80781fb74
     at: 2026-01-05T09:00:00Z
-    version: 01a2b1e1-5100-74af-8c3d-20c884f695b4
+    version: 01a2b3d4-35fd-7786-8841-3a986b2b6109
 ---
 
 # The vision of Minuteabouts

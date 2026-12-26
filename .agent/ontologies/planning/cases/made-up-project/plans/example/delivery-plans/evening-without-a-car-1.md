@@ -1,6 +1,6 @@
 ---
 id: 01a2b1d5-c527-7b51-82fe-af32774c835c
-version: 01a2b1e1-5100-7c6c-8029-437ea80d364b
+version: 01a2b3d3-f79f-716f-80ad-2b78feb972b7
 type: DeliveryPlan
 title: What is near one stop
 state: live
@@ -67,7 +67,7 @@ stages:
 agreed:
   - id: 01a2b1d5-c776-7155-8640-b3b89b57fb7b
     at: 2026-01-07T09:00:00Z
-    version: 01a2b1e1-5100-7409-810b-17f14697b5ce
+    version: 01a2b3d4-35fd-71d9-872b-a67ed92f4462
 ---
 
 # What is near one stop

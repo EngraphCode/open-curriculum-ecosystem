@@ -1,6 +1,6 @@
 ---
 id: 01a2b1d5-c658-7e2b-8df0-f5cebf6b57c2
-version: 01a2b1e1-5100-776b-8e17-4b2a2cdab66c
+version: 01a2b3d3-f79f-7528-8a95-443c64611134
 type: WorkPlan
 title: Work out what twenty minutes reach
 state: open

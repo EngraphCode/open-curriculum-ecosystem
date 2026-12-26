@@ -1,6 +1,6 @@
 ---
 id: 01a2b1d5-c527-711a-8bf2-6be3e52202cd
-version: 01a2b1e1-5100-7c88-8786-c61671131ccf
+version: 01a2b3d3-f79f-791c-83be-0a9c67bd003e
 type: Initiative
 title: People find something good close by
 state: active
@@ -18,7 +18,7 @@ criteria:
 agreed:
   - id: 01a2b1d5-c527-75a1-88da-ffad0ef2a45d
     at: 2026-01-05T09:00:00Z
-    version: 01a2b1e1-5100-721b-8d1c-88fb42566f7d
+    version: 01a2b3d4-35fd-7bc8-8f0e-e6da9ed7b595
 ---
 
 # People find something good close by
