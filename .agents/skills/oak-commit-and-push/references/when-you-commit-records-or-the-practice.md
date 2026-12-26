@@ -14,11 +14,13 @@ your brief asks for one; say in your hand-back whether your starter's row stands
 ## Records: a commit of their own
 
 - **Never put records in the commit of a change to code.** One commit approves a tested change, and the other an
-  observation.
+  observation. The field notes and the continuity pages have a commit of their own; claims and other coordination state
+  may go with them.
 - **Commit and push your own at each boundary of the work,** in sensible batches: not many commits, and nothing left to
   build up. Do it before you close or hand over, whatever your role, and also if you end early. They
   go on the branch of the work that they belong to, or on the coordination branch. In the coordination worktree, name
-  the files to the seat that runs git there, before your session ends. They need no pull request of their own.
+  the files to the seat that runs git there, before your session ends. They need no pull request of their own,
+  though a branch of work that has none yet still gets its draft.
 - **Only the human engineer's word to do no git act leaves them uncommitted.** Then name each file to him and to the next
   agent.
 - **The header** is `chore(continuity): land <YYYY-MM-DD> <agent name> session reflection`. The body names the threads,

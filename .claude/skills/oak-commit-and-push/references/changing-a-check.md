@@ -22,15 +22,21 @@ engineer had intended.
 A check goes by what the repository declares and tracks, never by what lies on this computer: a stray ignored folder once
 refused every push from one computer.
 
-- **Its reach is the tracked files,** `git ls-files`, and never a walk of the disk. A check of live state stands apart from the
-  gates.
+- **Its reach is the tracked files,** `git ls-files`, and never a walk of the disk, less the scope that the check itself declares. A
+  list of folders to leave out, copied from check to check, then goes. A check of live state stands apart from the gates.
+- **It passes on a fresh checkout or it is not proven.** Two checks were green here and red in CI, since they had read one computer's
+  local state and a build output that was left over.
 - **An entry under `ignores` of the Markdown linter does not begin with `!` or `#`:** such an entry empties the whole run, which
   then passes.
 - **A new check or lint rule lands as an error,** with every breach that it finds cured in the same change: not as a warning,
   and not with old breaches let through. One that only warns is never raised, and its list of old breaches grows.
-- **Every build script and gate command treats a warning as fatal,** in its own settings.
-- **Checks are the lints, types, tests, validators, hooks and CI jobs that can refuse.** The size limits of our own texts are
-  signals for attention.
+- **Every build script and gate command treats a warning as fatal,** in its own settings. The test run fails in CI on any test that
+  prints a `console.warn`.
+- **Whatever gives a pass or a fail is a check:** lints, types, tests, builds, validators, schemas, hooks, CI jobs, the analysis of Sonar
+  and CodeQL, and what monitoring asserts of the live apps. The size limits of our own texts are signals for attention, and are not
+  raised to make a warning go.
+- **A judgement on the whole repository,** such as unused code, a dead file or two things to join, is made on the default branch and
+  not on yours: what uses the thing may stand on another branch that is not merged.
 - **Our own texts, source, settings and shared parts are inside each gate that fits them.** Archives, reference, third-party and
   generated material stay outside until somebody moves them in on purpose. A change of that reach is reviewed by
   `config-expert` at the plan, and by `code-expert` after.
@@ -54,7 +60,8 @@ says how to mend it. If it only records, it is a record: do not call it a valida
 passes for years over an edited file.
 
 - **Keep run details,** such as the time and the commit, out of what is compared.
-- **If a check reads its own output,** fix the order in the command: generate, gather, check.
+- **If a check reads its own output,** fix the order in the command: generate, gather, check. Generate last, then correct the prose
+  that speaks of the output, and read again what you wrote earlier in that round.
 - **Inside one instrument read a fact by one route.** Where two disagree, find which is right and remove the other.
 - **To prove a parser, a converter, a generator or a count,** reach the expected value by another route than its own code. A
   clean round trip, or a copy of its logic, repeats its faults. A stored hash is simply worked out again in the same way.

@@ -36,10 +36,13 @@ Invariants hold here too.
    the message check and GitHub's required checks block. `pnpm agent-tools:check-commit-skill-advisories` only advises,
    but for the message check that it runs last.
 2. **Mend every fault that it names, wherever it is and whoever made it.** Mend the cause.
-   - Leave a file that somebody is changing now to them, and tell them. In a checkout that you share, push your own commits
-     from a clean worktree.
+   - Leave a file that somebody is changing now to them, and tell them. If their uncommitted edits in a
+     checkout that you share fail the push check, never touch that tree: cut a clean detached worktree at your branch's tip
+     (`git worktree add --detach <path> <branch>`), install there, and push your commits from it by the usual push, with
+     `--branch <branch>`. Its hooks run in full.
    - Mend a fault in a file that nobody is changing, and tell its owner. In doubt whether it is settled, ask its writer first. If the file also holds their uncommitted edits, mend
      it on disk and do not commit it.
+   - A file that you edit you leave clean, whoever made the fault in it.
    - If the check itself is wrong, mend the check, and do not go round it.
 3. **Add each mended file again by name, then commit or push again.** That run is the proof that the checks pass, and you do
    not run the gates by hand for it. Running the one test or browser suite that failed, to see your mend work, is not a gate
@@ -88,7 +91,9 @@ next deployment failed on every request.
   any gate printed one.
 - **If you cannot cure it now, raise it to an error in the same commit.** If it shows a larger piece of work, also write that
   plan, with its scope, criteria, owner and date, and link it in the pull request.
-- **A third party's warning that cannot be cured here** is recorded with its source, for somebody who can act on it.
+- **A third party's warning that cannot be cured here** is recorded with its source, and decided on in the
+  next session. One that keeps coming back says that the dependency needs an update. Where another system's warning can only
+  be silenced, silence that one place, with the reason beside it, and never the whole rule.
 - **Where nothing shows that it does harm and it goes to the human engineer,** put the choice "leave it until there is evidence
   of a problem" to him beside the cure. That choice is his, never an agent's. One that he has left is raised again only when
   a problem traces to it.
@@ -117,6 +122,8 @@ For a whole run that neither will make:
 - **One that mends the whole repository** (`pnpm fix`, `pnpm fix:docs`, `pnpm lint:fix`, `pnpm format:root`,
   `pnpm markdownlint:root`) is only for mending what was refused, and proves nothing. It runs only while no live peer's file
   that it covers is uncommitted.
+- **To check the files that you wrote,** by name and as the gate does: `pnpm exec prettier --check --ignore-unknown -- <files>`,
+  and for Markdown `pnpm exec markdownlint-cli2 --no-globs -- <files>`.
 - **Otherwise mend the settled files by name:** `pnpm exec prettier --write --ignore-unknown -- <files>` and
   `pnpm exec markdownlint-cli2 --fix --no-globs -- <files>`.
 - **Before `pnpm markdownlint:root`, `pnpm format:root`, `pnpm fix` or `pnpm fix:docs`,** reword each line of prose that

@@ -5,7 +5,11 @@ Read this before you remove a worktree or delete a branch, here or on the remote
 
 A pushed branch is no safe place for work. Work is safe once it is pushed and in a pull request, and complete once it is merged. So
 work in a worktree or a branch is made safe in that way or, where it is of no use, deleted by the proofs on this page. Only the
-human engineer excuses a session from completing, by name.
+human engineer excuses a session from completing, by name, for that session, with his reason. A checkout that was only read holds no
+work and needs no pull request.
+
+**What is left to do stands in a tracked record before the lane closes,** the plan or the thread's record, and the closing message
+points there: a pointer that only the lane or a message held is lost with it.
 
 **Take stock at a close, and at the start of a drain.** List the worktrees and the branches, and report those that are idle, merged
 or named by no record. That a record names one makes it known, and not safe.

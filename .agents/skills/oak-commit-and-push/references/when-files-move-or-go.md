@@ -72,10 +72,13 @@ The human engineer has given a standing grant for this. It covers a path whose c
 the freshly fetched default branch, landed there and since changed, or kept in another tracked file. It is an exception
 to Invariants 1 and 4, for that path alone. The banned commands stay banned: you only write forward.
 
+Without this proof you may still read `HEAD` and edit back in, line by line, what you choose to keep of your own work. To bring the
+whole old state back by other means is not that: it is the banned act under another name.
+
 1. Show the proof for each path in a table: for what is on disk, for what is staged if that differs, and with the hash
    that `git hash-object <path>` prints. For a symlink the proof is `readlink <path>` set beside what
    `git show HEAD:<path>` prints, in place of the hash, since `git hash-object` follows the link. One path without proof
-   keeps the whole worktree out of the grant.
+   keeps the whole worktree out of the grant, and then the ban holds for all of it: nothing is written back.
 2. Bring the path to what `HEAD` holds, one path at a time, and only once you know that nobody else is writing it: an
    edit saved between your last look and the `mv` is lost. In a checkout that others use, ask them first; silence is no
    yes. If you cannot know, leave the path and report it.

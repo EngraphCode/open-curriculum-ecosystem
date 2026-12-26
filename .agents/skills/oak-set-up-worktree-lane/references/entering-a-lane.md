@@ -29,6 +29,14 @@ primary checkout, which everybody shares.
   inside a lane, leave with `ExitWorktree` before you enter a worktree that lies elsewhere.
 - **`Shell cwd was reset` means that you are not in it:** stop, and enter. A single command elsewhere runs in a subshell,
   `( cd <path> && <command> )`.
+- **Held fast in the primary checkout?** Leave it by `EnterWorktree` with the path of a worktree that exists.
+- **You cannot see a prompt that a person is shown.** That a call went smoothly does not prove that it asks nobody: take that from the
+  maker's documentation.
+- **In a worktree that was made for you, or for an agent that you start,** read its `HEAD` against the base that you meant before the
+  first edit, and keep every path relative to that worktree.
+- **A lane can seem to have a dependency that it lacks:** Node looks on upwards, into the primary checkout's `node_modules`. Only CI's
+  fresh install proves that a dependency is declared.
+- **Scratch output and error logs** go into the session's scratch folder, never under `.agent/state/collaboration/`.
 - **Inside, give one plain command a call, with literal values,** and nothing aimed at the primary checkout: the platform refuses a
   value worked out as the command runs (`$(…)`, `$PPID`), `env VAR=… <command>`, `git -C` into the primary, and an edit of a file
   there. Put only a harmless command that was refused for its form in a script. Edit files with the editing tool, and never by

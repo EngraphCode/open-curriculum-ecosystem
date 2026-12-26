@@ -58,16 +58,17 @@ dirty at that moment, as [precondition 2](../../../.agent/skills/coordination-fo
 request in which somebody else reviews it before the merge. Code is source, workflows, hooks, settings kept as code, and anything that
 runs or affects the checks. The test is "is this code?", and never "am I confident?". The owner, 2026-07-25, after changed versions of
 dependencies were committed there on the author's own check: "Do not allow code into this repo without a first hand review, not ever".
+Code found there already is taken out at once by `git revert`, and comes back by a pull request of its own.
 
 **The branch carries shared coordination-home state only** — fleet state, doctrine and
 memory surfaces. At the trigger check, read the commits since the cut: a work product with its
 own review contract (a report, a source change, a plan under active edit) belongs on a
 branch of its own, in the lane whose work it is; where no lane has it, the Lead gives it to one at
-claim time. One found already on the
+claim time. One other than code found already on the
 branch is never re-cut out of history; the fold PR names it in §Scope and declares the class
 PDR-140 §Decision gives it: a served document or a plan under active edit is prose-class
 and carries the intake (a served document: records-class, verification point merge); a
-source change is code-class and stays on the review-round state machine, no intake. It
+source change that the fold still carries is code-class and stays on the review-round state machine, no intake. It
 expects the rounds it brings. Worked instance, 2026-09-12: a 470-line exploration report
 committed to the coordination branch drew thirty of the fold's thirty-eight findings, and the fold
 took a day. Second instance, 2026-09-16 to 2026-09-19: a dedicated consolidation's doctrine

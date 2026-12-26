@@ -17,6 +17,11 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pu
 2. **Push by the skill `commit-and-push`.** A push whose hook ran is the proof that the gates
    pass: do not run them again. A push with `HUSKY=0` is no such proof. It is made only by the Markdown route below
    or as the page for your cloud host says.
+   - Before it, see the change itself work, since that it compiles and lints proves nothing: a changed test runs; a command
+     prints and exits as it should; a page renders and its main path is walked in a browser; a route answers; a migration
+     goes forward and back; after a refactor, the tests pass and what you touched is seen to run as before.
+   - What only CI, production or a schedule can run goes out with a written plan that says which later run will prove it,
+     and why, and with everything outside that one point working.
 3. **Every pushed branch has its draft from the first push** that carries a commit. Never base a
    pull request on another branch: a branch built ahead
    on another of your own opens against the default branch all the same.

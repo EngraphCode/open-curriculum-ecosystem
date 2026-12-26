@@ -38,6 +38,7 @@ goes in under your message. So two things must hold first:
    - `git merge-tree --write-tree HEAD origin/<default branch>` tries the merge and changes nothing here.
    - Judge by the conflicts and the content, and not by the number of files: a short list can hide a changed signature.
      With 100 changed files on either side, ten conflicts, or a core interface rebuilt, use `complex-merge`.
+   - What comes from the upstream of a fork goes by section 6 of `.agent/reference/cross-fork-integration.md`, however small.
    - Told to rebase? If you hold the commits that are needed already (`git merge-base --is-ancestor <commit> HEAD` exits
      0), go on without, and say how far the branch is ahead or behind. If not, merge.
 2. `git merge --no-commit --no-ff origin/<default branch>`. It stops before the commit, so that the
@@ -63,7 +64,8 @@ parent.
 - **A merge with no conflict can still break the build:** an import of a file that the other side deleted, a call by an
   old signature, a missing new parameter. The commit hook runs only the light checks. The push hook's full check is the
   verdict on the merge, so push before you build on it, unless your role or brief holds the push. Run no check by hand
-  for it: where no push is coming yet, say in your hand-back that nothing has checked the merge as a whole.
+  for it, with one exception: where no push is coming yet and a decision or further work rests on the merge, run the type
+  check. Then say in your hand-back that nothing has checked the merge as a whole.
 - **Two records or plans with the same number** merge in silence. Look for them.
 - **Sentences that the other side made false** show no conflict either, whatever the size of the merge. If a fact
   changed (a shape, a field, a version, a count, a command), take the search words from what the change claims and from
