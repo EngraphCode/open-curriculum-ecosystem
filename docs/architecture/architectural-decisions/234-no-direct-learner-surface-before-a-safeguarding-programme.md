@@ -6,9 +6,9 @@
 
 ## Context
 
-This limit was one of the Non-Goals of the repository's vision page, `docs/foundation/VISION.md`. A
-rewrite of that page on 2026-06-23, in commit `fc02f28a2`, left the Non-Goals out. ADR-194 still
-named the limit as a separate decision, and no record held it.
+This limit was one of the Non-Goals of the repository's vision page, `docs/foundation/VISION.md`.
+On 2026-06-23, commit `fc02f28a2` replaced that page with a new `VISION.md` at the root, without the
+Non-Goals. ADR-194 still named the limit as a separate decision, and no decision record held it.
 
 The human engineer was asked on 2026-12-26: "Does this limit on OCE still hold: nothing here is used
 directly by pupils until there's a safeguarding programme for it?" They chose "It holds, write it
@@ -27,5 +27,6 @@ The limit holds, in its old words. This repository is not:
 
 - Work on a surface that learners interact with directly is out of scope here until that programme
   exists.
-- The human engineer alone lifts this limit, once such a programme exists.
+- The limit does not lapse by itself: the human engineer can lift it later, when such a programme
+  exists.
 - This record keeps the limit as it was, and makes it no wider.
