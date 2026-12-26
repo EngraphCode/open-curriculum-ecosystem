@@ -3,7 +3,7 @@
     "a line of the guide is put back by one job card": [
       {
         "write": "example/job-cards/ladder-line.md",
-        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
+        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
       }
     ]
   },
@@ -481,7 +481,7 @@
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
-              "from": "steps:\n  - id: {card-1}\n    place: 1\n    precondition: The list of tools is there.\n    action: Run the program that prints the names in pairs.\n    script: example/scripts/pairs.ts\n    expected: Each pair stands on a line.\n    evidence: The number of lines.\n  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n",
+              "from": "steps:\n  - id: {card-1}\n    place: 1\n    precondition: The list of tools is there.\n    action: Run the program that prints the names in pairs.\n    script: example/scripts/pairs.ts\n    expected: Each pair stands on a line.\n    evidence: The number of lines.\n  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    at_most: 12\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n",
               "to": ""
             }
           ]
@@ -493,8 +493,32 @@
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
-              "from": "    recognises: Two names for one tool.\n",
+              "from": "    recognises: Two names for one tool.\n    at_most: 12\n",
               "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    script: example/scripts/pairs.ts\n",
+              "to": "    script: example/scripts/pairs.ts\n    recognises: A line that is no pair.\n    at_most: 12\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    script: example/scripts/pairs.ts\n",
+              "to": "    script: example/scripts/pairs.ts\n    recognises: Two names for one tool.\n    at_most: 12\n"
             }
           ]
         }
@@ -526,6 +550,68 @@
         }
       ],
       "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    text: Each pair is judged.\n",
+            "to": "    text: Every pair is judged.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-proof-kind",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        kind: tool\n",
+              "to": "        kind: observation\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        runs: example/scripts/pairs.ts\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        kind: tool\n",
+              "to": "        kind: human judgement\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        runs: example/scripts/pairs.ts\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        kind: tool\n",
+            "to": "        kind: lint\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        kind: tool\n",
+            "to": "        kind: test\n"
+          }
+        ],
         [
           {
             "in": "example/job-cards/which-names.md",
@@ -633,6 +719,30 @@
               "in": "example/job-cards/which-names.md",
               "from": "title: Find which tools have two names\n",
               "to": "title: Find which tools have two names\npriority: 2\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "title: Find which tools have two names\n",
+              "to": "title: Find which tools have two names\nthemes: [lending]\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "title: Find which tools have two names\n",
+              "to": "title: Find which tools have two names\ndecision_records:\n  - id: {new1}\n    record: {record}\n"
             }
           ]
         }
