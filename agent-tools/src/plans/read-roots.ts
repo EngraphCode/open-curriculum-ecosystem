@@ -4,6 +4,8 @@
  * @packageDocumentation
  */
 
+import { posix } from 'node:path';
+
 import type { FrontMatterGraph, PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
@@ -23,6 +25,13 @@ export interface Checkout {
   /** The folder of plans, from the top, ended by `/`. */
   readonly plansFolder: string;
 }
+
+/**
+ * The path of a file from the folder of plans, by which it is known, today and on main alike, so that
+ * the two paths of a plan differ only where it was moved.
+ */
+export const fromPlans = ({ plansFolder }: Checkout, fromTop: string): string =>
+  posix.relative(plansFolder, fromTop);
 
 /** A repository's name, and the folder that holds its plans. */
 export interface Root {

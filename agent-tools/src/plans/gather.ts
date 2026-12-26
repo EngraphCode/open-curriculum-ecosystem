@@ -17,7 +17,7 @@ import type { ReadLists } from './print-lists.js';
 import type { Asked } from './read-flags.js';
 import { checkoutOf, readCheckout, type Sources as TodaysSources } from './read-lists.js';
 import { readRecords } from './read-records.js';
-import { readRoots, type PlanSet, type Root } from './read-roots.js';
+import { fromPlans, readRoots, type PlanSet, type Root } from './read-roots.js';
 
 /** What today's plans and those of main are read from. */
 type Sources = TodaysSources & Reading;
@@ -75,8 +75,8 @@ async function readAround(
   }
   const { folders, ids } = main.value;
   const plans = [...ofFolder, ...elsewhere].map(({ path, text }) => {
-    const plan = { repository, path: posix.relative(plansFolder, path), text };
-    const idBefore = ids.get(path);
+    const plan = { repository, path: fromPlans(checkout.value, path), text };
+    const idBefore = ids.get(plan.path);
     return idBefore === undefined ? plan : { ...plan, idBefore };
   });
   return ok({ repository, top, lists: { ...lists, onMain: folders }, plans, main: main.value });

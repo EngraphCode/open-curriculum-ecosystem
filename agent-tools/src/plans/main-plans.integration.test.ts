@@ -17,6 +17,7 @@ type Tree = Readonly<Record<string, string>>;
 const LISTS = '.agent/plans/repositories.json';
 const TIERS = '.agent/plans/tiers';
 const SHAPES = '/repo/.agent/ontologies/planning/shapes';
+const RULES = '/repo/.agent/ontologies/planning/queries/rules';
 const OTHER_ID = '01900000-0000-7000-8000-0000000000aa';
 
 const listsWith = (notReal: readonly string[]): string =>
@@ -46,6 +47,8 @@ const inAlpha = (tree: Tree): Tree =>
 
 interface Setting extends Pick<GitTree, 'moved' | 'says'> {
   readonly against?: string;
+  /** The text of more rules, each by the name of its file. */
+  readonly rules?: Tree;
   readonly today?: Tree;
   readonly onMain?: Tree;
   readonly watch?: (args: readonly string[]) => void;
@@ -61,9 +64,18 @@ async function run({
   onMain = asOnMain,
   watch = () => undefined,
   against = 'origin/main',
+  rules = {},
   ...git
 }: Setting): Promise<CommandResult> {
-  const files = { ...ontologyTree, [`${SHAPES}/had-id.ttl`]: TELLS_ID, ...inAlpha(today) };
+  const queries: Tree = Object.fromEntries(
+    Object.entries(rules).map(([name, text]) => [`${RULES}/${name}`, text]),
+  );
+  const files = {
+    ...ontologyTree,
+    [`${SHAPES}/had-id.ttl`]: TELLS_ID,
+    ...queries,
+    ...inAlpha(today),
+  };
   const runs = gitOver({ tops: ['/alpha/'], files, onMain, ...git });
   const runGit: GitRunner = (args, cwd, input) => {
     watch(args);
@@ -285,6 +297,37 @@ describe('the id that a plan had on main', () => {
   });
 });
 
+describe('the place of a plan on main', () => {
+  const MOVED = `PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+SELECT ?subject (sh:Violation AS ?severity) (CONCAT("it was at ", ?was) AS ?message) WHERE {
+  ?subject plan:filePath ?is . GRAPH plan:onMain { ?subject plan:filePath ?was } FILTER(?is != ?was)
+}`;
+  const rules = { 'moved.rq': MOVED };
+  const lyingAt = (place: string): Tree => ({ ...mainWithout(work), [place]: workPlanText() });
+
+  it.each<[string, Tree]>([
+    ['in the folder of plans', asOnMain],
+    ['outside it', lyingAt(outside)],
+  ])('is the same for a plan that did not move, %s', async (_, tree) => {
+    const { output, errors } = await run({ today: tree, onMain: tree, rules });
+
+    expect(errors).toStrictEqual([]);
+    expect(output.join('\n')).not.toContain('it was at');
+  });
+
+  it.each<[string, string, string, string]>([
+    ['into the folder of plans', outside, work, '../../../docs/pages/work-plan.md'],
+    ['out of it', work, outside, 'work-plan.md'],
+    ['inside it', work, `${TIERS}/new/plan.md`, 'work-plan.md'],
+  ])('is another for a plan that moved %s', async (_, before, now, was) => {
+    const setting = { today: lyingAt(now), onMain: lyingAt(before), moved: { [before]: now } };
+    const { output } = await run({ ...setting, rules });
+
+    expect(output.join('\n')).toContain(`it was at ${was}`);
+  });
+});
+
 describe('a plan on main', () => {
   it.each<[string, Tree, RegExp]>([
     ['has bad front matter', { [work]: '---\ntitle: [\n---\n' }, /work-plan\.md: /u],
@@ -312,7 +355,7 @@ describe('a plan on main', () => {
       'has fields and a page of another form',
       { [work]: old },
       [
-        `Write the terms (alpha/${work}) does not have today's form`,
+        "Write the terms (alpha/work-plan.md) does not have today's form",
         'judged_by is not a field here',
         'No plan has the heading "Gone"',
         'Compared as it was typed: Line 16: HTML is written here',
@@ -321,7 +364,7 @@ describe('a plan on main', () => {
     [
       'has a type that nobody knows, and an id',
       { [work]: '', [outside]: workPlanText().replace('type: WorkPlan', 'type: Wrok') },
-      [`(alpha/${outside}) does not have today's form`, 'type "Wrok"'],
+      [`(alpha/../../../${outside}) does not have today's form`, 'type "Wrok"'],
     ],
     [
       'has no type, and an id',

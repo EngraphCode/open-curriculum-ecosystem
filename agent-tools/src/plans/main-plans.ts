@@ -25,7 +25,7 @@ import {
 import { foldersNotRead, LIST_PATH, readPlanLists, type PlanLists } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import { onOneLine } from './print.js';
-import { isPlanFile, type Checkout } from './read-roots.js';
+import { fromPlans, isPlanFile, type Checkout } from './read-roots.js';
 
 /** A repository as it stands today, whose past is asked for. */
 interface Today {
@@ -51,7 +51,7 @@ export interface OnMain {
   readonly hasLists: boolean;
   /** Every folder that its lists named. */
   readonly folders: ReadonlySet<string>;
-  /** The id that a file had there, by its path now from the top, also where it was moved. */
+  /** The id that a file had there, by its path now from the folder of plans, also where it was moved. */
   readonly ids: ReadonlyMap<string, string>;
   /** What its plans say, as far as today's form can hold it. */
   readonly graph: FrontMatterGraph;
@@ -154,8 +154,8 @@ async function readPast(
   }
   const ids = idsIn(graph.value, forms);
   const moves = [...past.moved].flatMap(([before, now]) => {
-    const id = ids.get(before);
-    return id === undefined ? [] : [[now, id] as const];
+    const id = ids.get(fromPlans(today.checkout, before));
+    return id === undefined ? [] : [[fromPlans(today.checkout, now), id] as const];
   });
   const { folders, hasLists } = lists.value;
   return ok({
