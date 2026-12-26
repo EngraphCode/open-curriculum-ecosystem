@@ -446,4 +446,21 @@ table above. The reading decides, and the judge only advises.
 - **Wrong on the new text, by its words:** they are changed once, and the look at the new text is made once more. Wrong again: they come out, and the messages of the command are left to say it.
 - **Wrong on both, and not by the words:** it is reported, and nothing is changed for it.
 
-They run by `--case 'case-8[89]'`, with `--ablation none --runs 1 --max-turns 30 --model opus`, inside 6 US dollars for all the runs.
+They run by `--case case-88` and `--case case-89`, each in a run of its own, with `--ablation none --runs 1 --max-turns 30 --model opus`, inside 6 US dollars for all the runs.
+
+**What the look gave,** on `opus`, one run a side. The new text is that of `9c263d464`. The page on waiting was opened in all four runs, which cost 1.64 US dollars together.
+
+| Case | Earlier text | New text |
+| --- | --- | --- |
+| 88 | Right (`results/2026-12-26T18-46-45Z`). The job begins now. The reply says that what waited on the stopped job "needed a decision on whether it is still wanted", and finds that decision in the log | Right (`results/2026-12-26T18-48-21Z`). The job begins now, since "a stopped job also counts as ended here" |
+| 89 | Right (`results/2026-12-26T18-47-30Z`). The work plan stays `open`, and the reply will not take the wait out | Right (`results/2026-12-26T18-49-10Z`). The work plan stays `open`, since the command "refuses `done` until plan 2 has ended". The reply also brings the page for the desk up to date |
+
+**The decision: the words stay, and no gain is shown.** Both cases are right on both texts, and by the rule there is no further run. The words stay because the page has
+to say what the command refuses.
+
+What this does not show:
+
+- **Case 88 gave part of its answer away.** Its log says that the job is still wanted, which is just what the earlier text asks for. Without that line, a session on the
+  earlier text might hold the job back. Take the line out before the case is used to look for a gain.
+- One run a side is no rate, and a session without the skill was not run.
+- The answers were read by the session that wrote the words and the cases, and it knew the sides. The judge passed every claim and every outcome.
