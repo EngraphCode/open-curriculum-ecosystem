@@ -109,7 +109,7 @@ on itself; the owner's correction outranks it, and the pass reads both.
 ## The pass
 
 For each skill with lines since the previous pass, or a `skill:` line in the field notes, read
-its record beside the field notes, `distilled.md`, the comms record
+its record beside the field notes, the comms record
 (`.agent/state/collaboration/shared-comms-log.md` and `comms-archive/`) and the thread records
 that name the skill. The previous pass's date is in its closeout; with no earlier pass, read
 every line. `report` counts; to read a skill's lines one by one, open its `logs/use.jsonl` in

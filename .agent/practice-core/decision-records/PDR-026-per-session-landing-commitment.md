@@ -92,7 +92,7 @@ continuity unit).
   session running its own handoff plus consolidation at close.
   Implications:
   - **The diagnostic is closure discipline, not loop cost.** When
-    fitness goes hard or distilled bloats, the question is *which
+    fitness goes hard or the field notes bloat, the question is *which
     sessions skipped closure* — not *the loop is overweight again,
     queue another graduation pass*.
   - **Each session owns its loop contribution.** Closure is
@@ -108,8 +108,8 @@ continuity unit).
     every session, not periodic graduation passes.
   This composes with the existing 2026-04-29 absolute-capture
   amendment: capture happens at the moment of the surprise; closure
-  graduates the captured substance into field notes → distilled →
-  rules/governance before the session ends.
+  graduates the captured substance from the field notes to its
+  permanent home before the session ends.
 
 - **2026-04-29 amendment — knowledge preservation is absolute and is
   never a deferrable landing (Nebulous Illuminating Satellite /
@@ -117,7 +117,7 @@ continuity unit).
   the 2026-04-29 deep consolidation pass after the napkin SKILL,
   consolidate-docs, and respect-active-agent-claims rule were
   sharpened).** Writing to shared-state knowledge surfaces (field notes,
-  distilled, patterns, thread records, repo-continuity, comms log,
+  patterns, thread records, repo-continuity, comms log,
   conversations, escalations, claims, repo-continuity Pending-
   Graduations Register, and any other surface that records what
   agents and the owner know together) is **never** a deferrable
@@ -154,7 +154,7 @@ continuity unit).
   Absolute; the host's `graduate` command §Learning
   Preservation Overrides Fitness Pressure; the host's
   `respect-active-agent-claims` rule §Shared-state always writable
-  and always commit-includable; and the host's distilled-memory file.
+  and always commit-includable.
 
 - **2026-04-26 amendment — owner-directed pause is a load-bearing
   planning move (Frolicking Toast / claude-code / claude-opus-4-7-1m;

@@ -307,8 +307,8 @@ before addition.
 This PDR is agnostic about *which* planes exist. The
 three-mode arrangement (active / operational / executive)
 referenced in sibling PDRs is one valid plane taxonomy; a host
-with a different taxonomy (e.g. a four-mode arrangement with a
-distinct "ephemeral" and "active-distilled" split) uses that
+with a different taxonomy (e.g. a four-mode arrangement that splits
+an "ephemeral" plane from the active one) uses that
 host's plane identifiers in the `<plane-name>` slot. The
 plane taxonomy itself lives in host doctrine or in a dedicated
 PDR that any multi-plane host adopts; this PDR governs only

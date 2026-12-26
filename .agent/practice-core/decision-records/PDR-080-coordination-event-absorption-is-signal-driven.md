@@ -74,7 +74,7 @@ Coordination events carry two distinct substances:
   team load, decision-timelines, pattern evidence.
 
 The absorption stage extracts the durable substance into permanent
-homes (distilled memory, patterns, governance records) before the
+homes (patterns, governance records) before the
 source event rotates out of the stream.
 
 ### The failure mode this PDR addresses
@@ -184,8 +184,8 @@ next consolidation pass runs an absorption sweep over the events in
 those bins. The sweep:
 
 1. Reads each event's substance.
-2. Routes durable substance to its target surface (distilled
-   memory, patterns, governance records, host-permanent docs).
+2. Routes durable substance to its target surface (field
+   notes, patterns, governance records, host-permanent docs).
    *The routing function is host-phenotype; this PDR specifies
    that routing happens, not which surface receives which kind of
    substance.*
@@ -227,7 +227,7 @@ back-pressure. Each maps onto the coordination-event stream:
    pass can prioritise by metadata before reading bodies.
 3. **Producer doctrine-drafting in the buffer** — agents emitting
    long substantive content into coordination events instead of
-   writing directly to field notes or distilled-memory surfaces. The
+   writing directly to the field notes. The
    cure-direction is an emission-shape contract: events carry a
    short body and a pointer to the substantive artefact rather than
    the substance itself.
@@ -322,7 +322,7 @@ every absorbed event would accumulate at the same rate as the
 events themselves, defeating the absorption discipline's primary
 value (preventing unbounded state growth). Verification of
 compliance is by sampling — observing whether durable surfaces
-(distilled memory, patterns, governance records) contain substance
+(patterns, governance records) contain substance
 that maps to historical coordination events — not by per-event
 audit log. The doctrine trusts the absorption pass; verification is
 post-hoc and statistical rather than per-event and exhaustive.

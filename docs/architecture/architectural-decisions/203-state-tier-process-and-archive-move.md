@@ -2,7 +2,9 @@
 
 **Status**: Accepted (owner-ratified, 2026-06-23); amended 2026-06-27
 (tier-classification accuracy — instance tier vs tracked repo tier; no change to
-the ratified disposition decision)
+the ratified disposition decision); amended 2026-12-25 (the short lessons page is
+withdrawn, PDR-011, entry of 2026-12-25, on the human engineer's word, so this
+record no longer names it; no other decision changes)
 **Date**: 2026-06-23
 **Decision Makers**: Owner + consolidation lane (Narwhal tracks Lagoon)
 **Related**:
@@ -49,7 +51,7 @@ own disposition (stale claims close into `closed-claims.archive.json`; the
 rendered log is rebuilt from the event stream, never relocated). The phenotype:
 
 1. **Process first.** An entry is archive-moved only once its durable substance
-   is verified-conserved into a canonical home (field notes → `distilled.md` →
+   is verified-conserved into a canonical home (field notes →
    ADR/PDR/rule/skill/role template/check/code), classified routine, or recorded as having no durable
    substance. This is ADR-199's absorption gate, applied tier-wide.
 2. **Archive-move, never delete.** The archive home is untracked (gitignored

@@ -35,8 +35,8 @@ The Practice's knowledge loop has four stages:
 
 - **Capture** — observation, surprise, correction surfaced in a
   session.
-- **Distil** — substance extracted from the per-session field notes to
-  the cross-session distilled-memory surface.
+- **Distil** — substance from the field notes stated as a reusable
+  lesson; this act has no surface of its own.
 - **Graduate** — substance promoted from memory to durable
   doctrine (rules, decision records, governance docs).
 - **Enforce** — doctrine surfaced as mechanical or active
@@ -94,9 +94,9 @@ candidate bottlenecks:
    drafting happens at the target home, not in the buffer.
 4. **Capture over-eagerness** — not every promising idea needs a
    register entry. Ripe candidates graduate immediately; substance-
-   but-not-yet-stable belongs in distilled-memory as held-pending-
+   but-not-yet-stable belongs in the field notes as held-pending-
    validation. Cure: a capture-discipline filter that distinguishes
-   "needs a register entry" from "needs a distilled-memory entry"
+   "needs a register entry" from "needs a field-notes entry"
    from "needs an immediate graduation".
 
 ### The Correct Response
@@ -109,7 +109,7 @@ Once the bottleneck is identified, the response targets the
   fired triggers are detectable in a bounded scan.
 - **Doctrine-drafting in buffer** — enforce buffer-shape contract;
   migrate over-long entries to their target homes or back to
-  distilled-memory as held-pending-validation.
+  the field notes as held-pending-validation.
 - **Over-eager capture** — apply the capture-discipline filter
   going forward; existing over-eager entries either graduate or
   retire.
@@ -125,7 +125,7 @@ and the Practice's preservation discipline as follows:
 - This PDR governs **buffer surfaces**: substance is not the
   question; rate is. The buffer's substance is preserved during
   diagnosis (no truncation) and either drains forward or moves
-  to a distilled-memory hold.
+  to a hold in the field notes.
 - The two disciplines never contradict because their surface
   scopes are disjoint.
 

@@ -1,7 +1,11 @@
 # ADR-131: Self-Reinforcing Improvement Loop
 
 **Status**: Accepted. Amended 2026-05-10 to mark command-specific examples as
-historical during command retirement.
+historical during command retirement. Amended 2026-12-25: the short lessons
+page is withdrawn (PDR-011, entry of 2026-12-25, on the human engineer's word),
+so this record no longer names it. The table of interactions loses its
+"Distilled" stage: the field notes now lead straight to the permanent docs and
+the Practice Core, and the experience files to the permanent docs.
 **Date**: 2026-03-08
 **Related**: [ADR-119 (Agentic Engineering Practice)](119-agentic-engineering-practice.md), [ADR-124 (Practice Propagation Model)](124-practice-propagation-model.md), [ADR-144 (Three-Zone Fitness Model)](144-two-threshold-fitness-model.md), [How the Agentic Engineering System Works](../../foundation/agentic-engineering-system.md) (human-readable engineering narrative)
 
@@ -41,15 +45,14 @@ existing operational documentation:
 
 | From              | To                        | Interaction                                                                                                                         |
 | ----------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Field notes       | Distilled                 | Distillation extracts high-signal content                                                                                           |
-| Distilled         | Permanent docs            | Consolidation graduates settled entries                                                                                             |
-| Distilled         | Practice-core             | Meta-principles graduate to PDRs (or `practice.md` §Meta-Principles)                                                                |
+| Field notes       | Permanent docs            | Consolidation graduates settled entries                                                                                             |
+| Field notes       | Practice-core             | Meta-principles graduate to PDRs (or `practice.md` §Meta-Principles)                                                                |
 | Permanent docs    | Rules                     | Principles become enforceable rule extractions                                                                                      |
 | Rules             | Work                      | Governed work generates new learning                                                                                                |
 | Work              | Field notes               | Mistakes and discoveries are captured continuously                                                                                  |
 | Practice box      | Practice-core             | Integration flow merges incoming material (ADR-124)                                                                                 |
 | Practice-core     | Practice box (other repo) | Plasmid exchange carries evolved files (ADR-124)                                                                                    |
-| Experience files  | Distilled/permanent docs  | Consolidation extracts matured technical patterns                                                                                   |
+| Experience files  | Permanent docs            | Consolidation extracts matured technical patterns                                                                                   |
 | Code patterns     | Work                      | Proven abstractions inform implementation                                                                                           |
 | Fitness functions | All stages                | Governors trigger distillation, graduation, tightening (see [ADR-144](144-two-threshold-fitness-model.md) for the three-zone model) |
 
@@ -62,9 +65,9 @@ graduation (ephemeral to permanent), processes the practice box
 all governed documents, and places reusable lessons — four distinct
 convergence roles in one command.
 
-Without consolidation, the loop stalls at refinement: distilled
-knowledge accumulates but never becomes permanent documentation and
-never evolves the Practice itself.
+Without consolidation, the loop stalls at capture: field notes
+accumulate, but their lessons never become permanent documentation and
+never evolve the Practice itself.
 
 ### The Self-Referential Property
 

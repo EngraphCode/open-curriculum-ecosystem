@@ -13,15 +13,10 @@ is past about 500 lines, before any of it is extracted, merged, archived or repl
    Remember" (in older notes), "Mistakes Made", "Key Insight", "Lessons" and their like. "What Was Done" is history: do not
    distil it.
 
-   b. **Merge** each into `.agent/memory/active/distilled.md`: new, add it; duplicate, skip it; sharper, update the
-   entry; contradiction, investigate, and verify before you overwrite. The more recent finding usually wins.
+   b. **Decide** each by step 7b: it goes to its home, goes to the register, is dropped, or stays. Where it
+   contradicts its home, investigate, and verify before you overwrite. The more recent finding usually wins.
 
-   c. **Prune** from `distilled.md` what permanent documentation already holds.
-
-   After (a) to (c) every item that would change behaviour has a disposition: merged, refined, skipped as a duplicate,
-   routed to pending graduation, or investigated as a contradiction.
-
-   d. **Archive** the processed file as `.agent/memory/active/archive/field-notes-YYYY-MM-DD.md`, with a letter after
+   c. **Archive** the processed file as `.agent/memory/active/archive/field-notes-YYYY-MM-DD.md`, with a letter after
    the date for a second one that day. Never overwrite one.
    - Before the move, count by command the file's bullets and the verdict rows of your working table. Move only when the
      two agree. The comparison stays in the working table.
@@ -30,9 +25,5 @@ is past about 500 lines, before any of it is extracted, merged, archived or repl
    - After it, `cmp` the archive with the file before the move, or its committed blob. Name that proof in the rotation
      record before the fresh file starts.
 
-   e. **Start fresh:** a new `field-notes.md`, with a session heading that documents the distillation.
-
-   **`distilled.md`** keeps to the line target in its own frontmatter and reads in under two minutes. An entry is
-   specific, actionable, not obvious, and one or two lines long: "ES client v9 uses `document` not `body`", and not "the
-   ES API changed". The target is no veto: if preserving the learning passes the target or the hard limit, preserve it,
-   and take the pressure to step 9.
+   d. **Start fresh:** a new `field-notes.md`, with a session heading that documents the rotation, and under it, word for
+   word, each note that stays.

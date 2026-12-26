@@ -14,7 +14,7 @@ description: "Cut a file that steers agents (rules, rulings, notes, memory, copi
   mirrored from another file.
 - **Not for**: knowledge, research, code or data, which are conserved
   (`graduate`, and the rule on conserving by default); the learning
-  loop's own surfaces (field notes, distilled lessons, patterns), which
+  loop's own surfaces (field notes, patterns), which
   have a home and a procedure; a rule already in its one home, which is
   edited there.
 - **Right looks like**: a verdict by kind, shown to the owner before

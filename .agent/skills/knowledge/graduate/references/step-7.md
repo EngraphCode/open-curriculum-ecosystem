@@ -1,8 +1,8 @@
 # Graduate: step 7, graduating settled content
 
 Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at step 7, before any entry is graduated, deferred or
-left distilled: 7a the ADR and PDR scan, 7b the outcomes, 7b.1 the open-questions register; and before a rule is
-amended, or a skill is written or amended.
+left in the field notes: 7a the ADR and PDR scan, 7b the outcomes, 7b.1 the open-questions register; and before a rule
+is amended, or a skill is written or amended.
 
 7. **Graduate settled content.** This is the enforce edge of the loop (ADR-131, ADR-150), and the point of the pass.
 
@@ -28,15 +28,14 @@ amended, or a skill is written or amended.
      home says no more than its sources, taken together, support.
 
    **Inputs:**
-   - `.agent/memory/active/distilled.md` and `.agent/memory/active/field-notes.md`.
+   - `.agent/memory/active/field-notes.md`.
    - [`pending-graduations.md`](../../../../memory/operational/pending-graduations.md). Items `due` or `overdue` come
      first; for a `pending` one, see whether its trigger has fired. One that has lingered is `overdue`. **Every item is
      decided in the pass:** graduated, rejected, or confirmed a duplicate. The landed artefact and the commit record it.
    - [`open-questions.md`](../../../../memory/operational/open-questions.md), at 7b.1. These are no candidates for
      graduation.
 
-   **7a. Scan for ADR-shaped and PDR-shaped doctrine,** before 7b. Ask of every `distilled.md` entry and recent field
-   note:
+   **7a. Scan for ADR-shaped and PDR-shaped doctrine,** before 7b. Ask of every field note in the pass's scope:
 
    | | ADR | PDR |
    | --- | --- | --- |
@@ -55,12 +54,16 @@ amended, or a skill is written or amended.
    - **ADRs, and everything in any other pass:** the user decides which to promote, which to send elsewhere, and which
      to leave.
 
-   **7b. Graduate each distilled entry.** Is it stable (not contradicted by recent work)? Has it a natural home?
-   - **Both:** write the home first, then remove the entry. Before the passage lands, read it against the home's other
-     sections and against every rule it cites, for a contradiction.
-   - **Stable, and no home found:** this is a finding. Classify it again, or make the missing home. It does not stay in
-     `distilled.md`.
-   - **Not yet stable:** leave it for further validation.
+   **7b. Decide each field note in the pass's scope,** whatever an earlier pass said of it. Is it stable (not contradicted
+   by recent work)? Has it a home now?
+   - **It has a home:** write the home first, then remove the note. Before the passage lands, read it against the home's
+     other sections and against every rule it cites, for a contradiction.
+   - **It is dropped:** it is wrong, spent, or already whole in its home. The commit message says which.
+   - **It stays:** it is not yet stable, or its home has still to be made. A stable lesson with no home is a finding:
+     classify it again, or make the missing home. A line `Waits for` under its heading says what it waits for: something
+     that will happen, never a date.
+   - **It goes to the register:** it is settled and its home is known, but that home cannot be written in this pass.
+     Write the entry in `pending-graduations.md`, then remove the note.
 
    "Stable and useful enough to place" is the bar. Pressure on the target file never defers a graduation. The homes are
    in [`ephemeral-to-permanent-homing.md`](../../../../memory/operational/ephemeral-to-permanent-homing.md). Where that

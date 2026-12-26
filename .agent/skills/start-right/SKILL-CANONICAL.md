@@ -154,7 +154,6 @@ ADR-029, ADR-030 and ADR-031.
 
 - **Write field notes as you work,** by the skill `field-notes`. Do not read them at the start:
   search them when something surprises you or went wrong before.
-- `.agent/memory/active/distilled.md`: search it then too.
 - `.agent/memory/active/patterns/README.md`, the pattern index, when you design a tripwire
 - Your own platform's per-user memory and session logs, where it keeps any
   (`per-user-memory-is-a-buffer` gives the paths; on Codex also `~/.codex/history.jsonl`).

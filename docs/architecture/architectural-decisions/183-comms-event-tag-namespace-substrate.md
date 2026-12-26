@@ -1,6 +1,8 @@
 # ADR-183: Comms-Event Tag Namespace Substrate
 
-**Status**: Accepted 2026-05-22
+**Status**: Accepted 2026-05-22. Amended 2026-12-25: the short lessons page is
+withdrawn (PDR-011, entry of 2026-12-25, on the human engineer's word), so this
+record no longer names it; no other decision changes.
 **Date**: 2026-05-22
 **Related**:
 PDR-066 (comms-events as real-time failure-mode capture channel —
@@ -130,7 +132,7 @@ contract and adds tag tokens additively.
 The closeout field-notes discipline (active field-notes file
 `.agent/memory/active/field-notes.md`) is updated: agents at session
 close read their own session's failure-mode events from the comms
-substrate and consolidate them into field notes / `distilled.md`
+substrate and consolidate them into field notes
 entries, rather than capturing fresh.
 
 ## Rationale

@@ -1,6 +1,6 @@
 # ADR-119: Agentic Engineering Practice
 
-**Status**: Accepted. 2026-12-24: one mention of the commit queue taken out, since the queue is withdrawn (PDR-026, note of 2026-12-24); no decision changes. 2026-12-26: the links to the vision page taken out, and the strategy corpus named for purpose and impact, since the human engineer ordered that page removed; no decision changes.
+**Status**: Accepted. 2026-12-24: one mention of the commit queue taken out, since the queue is withdrawn (PDR-026, note of 2026-12-24); no decision changes. 2026-12-25: the short lessons page is withdrawn (PDR-011, entry of 2026-12-25, on the human engineer's word), so this record no longer names it; no other decision changes. 2026-12-26: the links to the vision page taken out, and the strategy corpus named for purpose and impact, since the human engineer ordered that page removed; no decision changes.
 **Date**: 2026-02-22
 **Related**: [ADR-114 (Layered Sub-agent Prompt Composition)](114-layered-sub-agent-prompt-composition-architecture.md), [ADR-117 (Plan Templates and Components)](117-plan-templates-and-components.md), [ADR-124 (Practice Propagation Model)](124-practice-propagation-model.md), [How the Agentic Engineering System Works](../../foundation/agentic-engineering-system.md) (human-readable engineering narrative)
 
@@ -83,7 +83,7 @@ codebase:
   architecture (ADR-114)
 - **Workflows** — skills, quality gates, documentation
   consolidation, and historical commands while command retirement is in progress
-- **Learning mechanisms** — field notes, distilled learnings, experience
+- **Learning mechanisms** — field notes, experience
   records
 - **Agent-to-agent coordination** — shared communication log, active
   claims, closed claim history, decision threads,
@@ -125,7 +125,7 @@ serves as the orienting map for day-to-day use.
 
 The practice is stabilised by interlocking feedback loops.
 Negative loops (quality gates, sub-agent reviews, the
-knowledge loop of field notes → distilled → rules) correct errors, create
+knowledge loop of field notes → rules) correct errors, create
 the conditions for emergent stability, and prevent drift.
 Positive loops (agents improving agents, consolidation
 workflows) compound capability over time. This recursive
