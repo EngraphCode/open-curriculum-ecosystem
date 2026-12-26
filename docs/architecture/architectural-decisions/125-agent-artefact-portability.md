@@ -29,7 +29,13 @@ holds only rendered files.
 canonical rule's frontmatter declaration, rendered by `pnpm portability:fix` and recomputed
 byte for byte by `pnpm portability:check`; skill-targeting triggers are retired
 (`field-notes-always-active` and `use-start-right-skills` are canonical rules that point onward to
-their skills); every rule has a Claude adapter, path-scoped when it declares globs.
+their skills).
+
+**Amended**: 2026-12-26 — the rules that every Claude Code session loads share one rendered
+file, `.claude/rules/_every-session.md`, with a line for each rule. A rule that declares globs
+keeps a path-scoped file of its own. The platform puts a heading above each file it loads, so
+one file for each rule cost every session and every started agent a heading a rule.
+
 **Amended**: 2026-05-09 — vendor-agnostic two-surface skills contract per [PDR-051](../../../.agent/practice-core/decision-records/PDR-051-vendor-agnostic-skills-standardisation.md). Skill adapters are retired from `.cursor/skills/`, `.gemini/skills/`, `.codex/skills/`, and `.windsurf/skills/`; only `.agents/skills/` (cross-tool alias) and `.claude/skills/` (Claude-native) remain. Canonical skill body filename is `SKILL-CANONICAL.md` (non-discoverable). Custom command surfaces (`.agent/commands/`, `.cursor/commands/`, `.claude/commands/`, `.gemini/commands/`) are a transition target for retirement, but cleanup is not complete while those directories still exist in the repo. Canonical command behaviour is being subsumed into skills. The thin-wrapper contract, three-layer model, and rules/sub-agent surfaces are unchanged.
 **Amended**: 2026-05-10 — clarified that Gemini `review-*.toml` files are
 transitional sub-agent invocation adapters only while Gemini lacks native
@@ -119,7 +125,7 @@ Each platform has thin wrappers that reference canonical content. Skill adapters
 | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
 | `.claude/skills/*/SKILL.md`                     | Generated copy of the canonical body with spec-portable frontmatter PLUS Claude top-level fields (`when_to_use`, `argument-hint`, `arguments`, `disable-model-invocation`, `user-invocable`, `context`, `agent`, `model`) derived from `metadata.claude-*` keys in canonical -> the skill's canonical body under `.agent/skills/` (any of the three ratified depths: flat, concern, or concern/domain)                                                                                                                                                                                                                                                                                             | Claude Code (only) |
 | `.claude/skills/*/{references,scripts,assets}/` | Bytewise copies of canonical supporting files                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Same               |
-| `.claude/rules/*.md`                            | Generated thin wrappers (`paths`-scoped when the rule declares globs) -> `.agent/rules/`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Claude Code        |
+| `.claude/rules/*.md`                            | Generated: `_every-session.md` lists every rule without globs; a rule that declares globs has a `paths`-scoped pointer -> `.agent/rules/`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Claude Code        |
 | `.claude/agents/*.md`                           | Markdown with YAML frontmatter rendered from the template's declaration (`agent-tools/src/subagent-declarations/subagent-declaration.ts`, `claude-fields.ts`: `name`, `description`, then `tools`, `disallowedTools`, `color`, `permissionMode`, `model`, `effort`, `maxTurns` where declared or defaulted); `agent-tools/src/validators/subagents/frontmatter-schema.ts` is the `pnpm subagents:check` gate over the rendered output. **`model` is optional** — omitted by default so the invoking agent's model is inherited (owner-directed inherit policy, 2026-06-28; the per-platform subagent frontmatter schema `agent-tools/src/validators/subagents/frontmatter-schema.ts` is the SSOT). | Claude Code        |
 | `.agent/sub-agents/archive/*.md`                | Archived sub-agent adapters — superseded or retired, kept for reference outside every rendered surface (moved from `.claude/agents/archive/` on 2026-09-29: a rendered surface holds only rendered files). Not validated.                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | —                  |
 
@@ -289,7 +295,7 @@ Rules have two conceptually distinct layers:
 
 2. **Activation triggers** (`.claude/rules/*.md`, `RULES_INDEX.md`, entry-point chains) — platform-specific mechanisms that determine _when_ and _how_ policies surface during a session. These are not thin wrappers for `principles.md` in the way command wrappers point at commands. They are a separate artefact type: a trigger mechanism that activates specific policies, directives, or skills at the right moment.
 
-Some triggers activate policies from `principles.md` via a canonical rule (e.g., `.claude/rules/apply-architectural-principles.md` → `.agent/rules/apply-architectural-principles.md` → `principles.md`). Others activate standalone directives (e.g., `.claude/rules/invoke-code-experts.md` → `.agent/rules/invoke-code-experts.md` → `.agent/memory/executive/invoke-code-experts.md`). Every trigger targets its canonical rule under `.agent/rules/`; a rule may itself point onward to a skill (e.g., `.claude/rules/field-notes-always-active.md` → `.agent/rules/field-notes-always-active.md` → `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`). Generated adapter files are projections for platform discovery, never trigger targets.
+Some triggers activate policies from `principles.md` via a canonical rule (e.g., a line of `.claude/rules/_every-session.md` → `.agent/rules/apply-architectural-principles.md` → `principles.md`). Others activate standalone directives (e.g., the list's line → `.agent/rules/invoke-code-experts.md` → `.agent/memory/executive/invoke-code-experts.md`). Every trigger targets its canonical rule under `.agent/rules/`; a rule may itself point onward to a skill (e.g., the list's line → `.agent/rules/field-notes-always-active.md` → `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`). Generated adapter files are projections for platform discovery, never trigger targets.
 
 #### Many-to-One Consolidation Pattern
 
@@ -304,7 +310,7 @@ The consolidation works as follows:
    `.agent/rules/apply-architectural-principles.md`) replaces many
    individual rules that were thin pointers to `principles.md`.
 2. **One consolidated trigger per platform** (e.g.,
-   `.claude/rules/apply-architectural-principles.md`) replaces the
+   `.agents/rules/apply-architectural-principles.md`) replaces the
    individual triggers.
 3. **Specialised rules retained** when they have unique activation
    metadata (e.g., `use-result-pattern` with
@@ -315,7 +321,7 @@ The three-layer model is preserved: trigger → canonical rule →
 authoritative source. The consolidation reduces the number of
 canonical rules and triggers, not the number of layers.
 
-**Claude Code** has two activation mechanisms: always-on policies via the entry-point chain (`CLAUDE.md` → `AGENT.md` → `principles.md`), and the rule adapters under `.claude/rules/*.md`. Every canonical rule has a Claude adapter: a plain pointer, carrying a `paths` list when the rule declares globs, so a scoped rule loads only when a matching file is touched.
+**Claude Code** has two activation mechanisms: always-on policies via the entry-point chain (`CLAUDE.md` → `AGENT.md` → `principles.md`), and the rule adapters under `.claude/rules/*.md`. That surface holds every canonical rule once. A rule without globs is a line of the one list that every session loads, `_every-session.md`. A rule that declares globs has a file of its own, a pointer under a `paths` list, so it loads only when a matching file is touched.
 
 **Codex** receives policies via the entry-point chain:
 `AGENTS.md` -> `.agent/directives/AGENT.md` ->
@@ -342,9 +348,10 @@ portable thin-wrapper rule surface for platforms that scan `.agents/` directly.
 
 A trigger file (`.claude/rules/*.md`, `.agents/rules/*.md`) is rendered from its rule's
 frontmatter declaration (`classification`, `description`, `trigger`, `globs`) by
-`pnpm portability:fix` and recomputed byte for byte by `pnpm portability:check`: a `paths`
-list on the Claude adapter where the rule declares globs, and the one-line pointer to
-`.agent/rules/<name>.md`, nothing else. A hand edit reads as drift. Platform-specific
+`pnpm portability:fix` and recomputed byte for byte by `pnpm portability:check`. It holds the
+one-line pointer to `.agent/rules/<name>.md`, under a `paths` list in Claude's file for a rule
+that declares globs, and nothing else. Claude's list, `.claude/rules/_every-session.md`, holds
+one sentence and a line for each rule without globs. A hand edit reads as drift. Platform-specific
 guidance lives in the canonical rule or the surface it points at.
 
 ### Skills Structure Contract (per PDR-051)
