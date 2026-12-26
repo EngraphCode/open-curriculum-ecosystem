@@ -27,6 +27,7 @@ import { markFacts, marksOf, markTermsOf, type MarkTerms } from './marks.js';
 import { placeFacts } from './place-facts.js';
 import { QUERY_ENDING, type OntologyFiles } from './read-ontology.js';
 import type { PlanSet } from './read-roots.js';
+import { namesOnce } from './names-once.js';
 import { readThemes, readTurtle, type OntologyError } from './read-turtle.js';
 import { deriveFrom, readRelations, relationFiles } from './relations.js';
 import { markFact, ruleFacts, rulesInShapes } from './rule-facts.js';
@@ -135,6 +136,13 @@ export function readOntology(
     ...files.answerQueries.map((file) => toRuleQuery(file, ANSWER_BASE)),
     ...relationFiles(files.versioned).map((file) => toRuleQuery(file, RELATION_BASE)),
   ];
+  const names = namesOnce([
+    ...rulesInShapes(written.value),
+    ...[...ruleQueries, ...others].map(({ rule }) => rule),
+  ]);
+  if (!names.ok) {
+    return names;
+  }
   return ok({
     context: files.context.text,
     terms: [

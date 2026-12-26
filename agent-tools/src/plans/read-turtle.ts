@@ -11,10 +11,10 @@ import { err, ok, type Result } from '@oaknational/result';
 import type { TextFile } from './file-system.js';
 import { strayInThemes } from './theme-statements.js';
 
-/** A file of the ontology that is not Turtle, or a file of themes that holds something else. */
+/** A file of the ontology that is not Turtle, a file of themes that holds something else, or a name that two rules have. */
 export interface OntologyError {
-  readonly name: 'bad-turtle' | 'bad-themes';
-  /** Opens with the file's path. */
+  readonly name: 'bad-turtle' | 'bad-themes' | 'name-twice';
+  /** Opens with the file's path, where it is about one file. */
   readonly message: string;
 }
 

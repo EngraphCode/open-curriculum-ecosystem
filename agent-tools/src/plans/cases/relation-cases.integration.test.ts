@@ -121,6 +121,16 @@ describe('the cases of a relation', () => {
     ]);
   });
 
+  it('are not run where two relations in two folders have one name', async () => {
+    const more = { [`${IN}/queries/relations/more/carries.rq`]: RELATION };
+    const input = { argv: [], cwd: '/repo', fileSystem: treeWith([SAID, RESTING], more) };
+
+    const { exitCode, errors } = await runCasesCommand(input);
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(/^name-twice: .*planning-relations#carries/u);
+  });
+
   it.each(NOT_STATEMENTS)('are refused where a twin says %s', async (twin, why) => {
     expect(await wrongIn([{ ...SAID, makesNot: [twin] }])).toStrictEqual([
       `carries, set 1, says "${twin}", ${why}`,

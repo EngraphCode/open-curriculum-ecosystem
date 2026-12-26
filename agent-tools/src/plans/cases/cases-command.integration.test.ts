@@ -3,13 +3,23 @@
 import { describe, expect, it } from 'vitest';
 
 import type { CommandResult } from '../command-result.js';
-import { BAD_PROOF, caseFiles, CASES, ontologyTree, TWIN } from '../test-helpers/ontology-tree.js';
+import {
+  BAD_PROOF,
+  caseFiles,
+  CASES,
+  ONTOLOGY,
+  ontologyTree,
+  TWIN,
+} from '../test-helpers/ontology-tree.js';
 import { treeOf } from '../test-helpers/tree.js';
 import { runCasesCommand } from './cases-command.js';
 
 const files = { ...ontologyTree, ...caseFiles };
 const RULES = `/repo/${CASES}/rules/proofs.json`;
 const PRINTS = `/repo/${CASES}/prints.json`;
+
+const IN = `/repo/${ONTOLOGY}`;
+const QUERY = files[`${IN}/queries/rules/agreed-later.rq`] ?? '';
 
 const run = async (
   changed: Readonly<Record<string, string>>,
@@ -148,6 +158,16 @@ describe('the run of the cases', () => {
       'a rule that is no Turtle',
       { [`/repo/.agent/ontologies/planning/shapes/bad.ttl`]: 'a' },
       'bad-turtle: ',
+    ],
+    [
+      'two rules of one name in two folders',
+      { [`${IN}/queries/rules/more/agreed-later.rq`]: QUERY },
+      'name-twice: ',
+    ],
+    [
+      'a query with the name of a shape',
+      { [`${IN}/queries/rules/proof-kind.rq`]: QUERY },
+      'name-twice: ',
     ],
   ])('ends with 2 for %s', async (_, changed, said) => {
     const { exitCode, errors } = await run(changed);
