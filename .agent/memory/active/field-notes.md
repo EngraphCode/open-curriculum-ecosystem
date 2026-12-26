@@ -1065,3 +1065,10 @@ Two days, one lane, compacted several times. One instance each.
 - `skill:proportionality` missed: each refusal of the guard was sized alone, and what the row of them
   cost together was looked at only near the end.
 - `skill:field-notes` missed: these notes were written at the close.
+
+## 2026-12-26 — a builder who joined the last parts of the planning change
+
+- **A second name for a barred act was refused, rightly.** To move two new tests to another file, the
+  agent wrote `git checkout-index -f` over the first file, which discards its edits as the barred
+  `git checkout --` does. The permission check refused it, and an ordinary edit took the lines out.
+  What it changes: a line of one's own is undone by an edit, and no git command is looked for.
