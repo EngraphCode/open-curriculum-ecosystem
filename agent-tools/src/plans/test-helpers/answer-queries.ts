@@ -12,6 +12,12 @@ SELECT ?repository ?standing (false AS ?isTaken) WHERE {
   ?request a plan:Request ; plan:readFrom ?repository ; plan:standing/rdfs:label ?standing }`,
   'requests-not-looked-up.rq': `${PREFIX}
 SELECT ?plan ?title ?id WHERE { ?plan plan:title ?title ; plan:asksFor ?id }`,
+  'request-list.rq': `${PREFIX}
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?id ?standing ?at ?words WHERE {
+  ?request a plan:Request ; plan:standing/rdfs:label ?standing ;
+    plan:hasWording [ plan:text ?words ; plan:saidAt|plan:saidOn ?said ] .
+  BIND(STRAFTER(STR(?request), "/planning/") AS ?id) BIND(STR(?said) AS ?at) } ORDER BY ?at ?words`,
   'candidates.rq': `${PREFIX}
 SELECT ?plan ?title WHERE { ?plan a plan:WorkPlan ; plan:title ?title }`,
   'blocked.rq': `${PREFIX}

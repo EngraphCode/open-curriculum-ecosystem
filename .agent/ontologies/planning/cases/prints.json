@@ -437,6 +437,64 @@
       }
     },
     {
+      "says": "each request stands once, in its own words: open, taken, named by a stopped plan, settled, and one for all work",
+      "changes": [
+        {
+          "write": "example/find-by-photo.md",
+          "text": "---\nid: {new1}\ntype: Request\nwordings:\n  - id: {new2}\n    at: 2026-01-06T09:00:00Z\n    text: A tool has a photo.\nstanding: open\n---\n\n# A request\n"
+        },
+        {
+          "write": "example/on-sunday.md",
+          "text": "---\nid: {new3}\ntype: Request\nwordings:\n  - id: {new4}\n    at: 2026-01-04T09:00:00Z\n    text: Open on a Sunday too.\nstanding: open\n---\n\n# A request\n"
+        },
+        {
+          "write": "example/be-kind.md",
+          "text": "---\nid: {new5}\ntype: Request\nwordings:\n  - id: {new6}\n    on: 2026-01-01\n    text: Be kind.\nstanding: holds for all work\n---\n\n# A request\n"
+        },
+        {
+          "in": "example/work-plans/list.md",
+          "from": "title: List the tools\n",
+          "to": "title: List the tools\nrequests:\n  - id: {new7}\n    request: {new1}\n"
+        },
+        {
+          "in": "example/0001-by-name.md",
+          "from": "title: Tools stand by name\n",
+          "to": "title: Tools stand by name\nrequests:\n  - id: {new8}\n    request: {new1}\n"
+        },
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "title: The loans book\n",
+          "to": "title: The loans book\nrequests:\n  - id: {new9}\n    request: {new3}\n"
+        },
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "state: named\n",
+          "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+        }
+      ],
+      "sections": {
+        "requestList": [
+          "Every request (5)",
+          "",
+          "Open, and no plan takes it (2)",
+          "- 2026-01-03T09:00:00Z: \"Every tool stands under its name.\" (01a2b0de-6d9b-7edc-841a-d65c3f4129fa)",
+          "  - 2026-01-05T10:30:00Z: \"Under the name, so that a visitor finds it.\"",
+          "- 2026-01-04T09:00:00Z: \"Open on a Sunday too.\" (01a2b000-0000-7000-8000-000000000f03)",
+          "",
+          "Open, and a plan takes it (1)",
+          "- 2026-01-06T09:00:00Z: \"A tool has a photo.\" (01a2b000-0000-7000-8000-000000000f01)",
+          "  - taken by List the tools (example/work-plans/list.md): open",
+          "  - taken by Tools stand by name (example/0001-by-name.md)",
+          "",
+          "Settled, or holds for all work (2)",
+          "- 2026-01-01: \"Be kind.\" (01a2b000-0000-7000-8000-000000000f05)",
+          "  - holds for all work",
+          "- 2026-01-02T09:00:00Z: \"Every tool has a number.\" (01a2b0de-6d9b-7a45-83f6-87bd9f5a4ab0)",
+          "  - settled"
+        ]
+      }
+    },
+    {
       "says": "a repair that is one job card comes before new work",
       "changes": [
         {

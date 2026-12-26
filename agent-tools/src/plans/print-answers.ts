@@ -7,7 +7,6 @@
 import type {
   BlockedRow,
   LivePlan,
-  PlanName,
   RequestRow,
   UnwrittenProof,
   WithoutAgreement,
@@ -15,13 +14,8 @@ import type {
 } from './answer-rows.js';
 import type { Answers, AnswersUnderErrors, MapNode, NobodyActing, NotReady } from './answers.js';
 import { inOrder } from './in-order.js';
+import { headOf, lineOf, LIST_UNDER_ERRORS, planText } from './plan-line.js';
 import { onOneLine, section } from './print.js';
-
-const planText = ({ place, title }: PlanName): string => `${title} (${place})`;
-
-const headOf = (plan: PlanName): string => onOneLine(`- ${planText(plan)}`);
-
-const lineOf = (plan: PlanName, text: string): string => onOneLine(`- ${planText(plan)}: ${text}`);
 
 const REASON_WORDS = {
   waits: 'waits for',
@@ -124,9 +118,6 @@ const printRequests = ({
 
 const withoutAgreementSection = (upkeep: readonly WithoutAgreement[]): readonly string[] =>
   section('Goes ahead without an agreement of its own', upkeep.map(withoutAgreementLine));
-
-const LIST_UNDER_ERRORS =
-  'A plan with an error may be missing from this list, or be on it although it is refused.';
 
 /** The sections that stand under errors. */
 export const printUnderErrors = ({

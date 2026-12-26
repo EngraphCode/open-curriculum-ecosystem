@@ -42,7 +42,7 @@ async function ask(text: string): Promise<string> {
   const ontology = unwrap(readOntology(ontologyFiles));
   const set = { repositories: ['alpha'], plans: plansOf(), records: [], main: [], lists: NO_LISTS };
   const graph = unwrap(await buildGraph(set, ontology, NO_PLACES));
-  return outcomeOf(askAnswers(graph, new Map([['idle', text]])));
+  return outcomeOf(askAnswers(graph, new Map([['idle', text]]), []));
 }
 
 describe('a rule that asks a graph', () => {

@@ -11,6 +11,12 @@ Read this before you write any plan or decision record. "The owner" is the human
 4. **Name to them too each request that bears on the work and that no plan will answer.** Otherwise it is dropped, and
    nobody is told.
 
+**To read them all,** run the command of the check with `--requests`. It prints each request once, in the owner's own
+words: first the open ones that no plan takes, which wait for a plan; then those that a plan takes, with that plan and
+where it stands; and last those that are settled or hold for all work. A plan that was stopped takes none, so its
+requests stand in the first part again. Without the option only the counts are printed. Never put that list in a public
+place, since it holds what the owner said.
+
 A plan in a public repository holds the `id`, and none of the owner's words.
 
 **An entry keeps its request.** To name another one, write another entry with `id: new`, and take the old one out if the

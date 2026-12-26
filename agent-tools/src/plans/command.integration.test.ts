@@ -9,6 +9,7 @@ import { runPlansCommand } from './command.js';
 import type { PlanFileSystem } from './file-system.js';
 import { gitOver } from './test-helpers/git.js';
 import { ONTOLOGY, ontologyTree } from './test-helpers/ontology-tree.js';
+import { LISTED, registerFiles, WORDS } from './test-helpers/register.js';
 import {
   CRITERION,
   deliveryPlanText,
@@ -302,6 +303,34 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       expect.stringMatching(/^- alpha\/one\/a\.md: no-front-matter: /u),
       expect.stringMatching(/^- beta\/two\/b\.md: no-front-matter: /u),
     ]);
+  });
+});
+
+describe('the list of every request', () => {
+  const withRegister = { ...ontologyTree, ...plans, ...registerFiles };
+
+  it('is printed where it is asked for, and else nobody is shown the words', async () => {
+    const asked = await runPlans(withRegister, '--root', 'alpha=/plans', '--requests');
+    const notAsked = await runPlans(withRegister, '--root', 'alpha=/plans');
+
+    expect(asked.exitCode).toBe(0);
+    expect(asked.output.join('\n')).toContain(`Every request (1)\n\n${LISTED}\n\nIn progress`);
+    expect(notAsked.output).toContain('Requests (1)');
+    expect(notAsked.output.join('\n')).not.toContain(WORDS);
+  });
+
+  it('is printed under errors too, and says there that a plan may be missing', async () => {
+    const files = {
+      ...withRegister,
+      '/plans/work-plan.md': workPlanText({ proofKind: 'reading' }),
+    };
+
+    const { exitCode, output } = await runPlans(files, '--root', 'alpha=/plans', '--requests');
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain(
+      `Every request (1)\nA plan with an error may be missing from this list, or be on it although it is refused.\n\n${LISTED}`,
+    );
   });
 });
 

@@ -33,6 +33,7 @@ import {
 import { gather, type Gathered } from './gather.js';
 import { inOrder } from './in-order.js';
 import { repositoryLists } from './list-facts.js';
+import { LIST_NAMES, listOf, type ListName } from './own-lists.js';
 import { planWordsOf } from './plan-words.js';
 import { printAnswers, printUnderErrors } from './print-answers.js';
 import { printAlone, printLists } from './print-lists.js';
@@ -62,21 +63,30 @@ const rootLines = (roots: readonly AskedRoot[]): readonly string[] =>
 const apart = (sections: readonly (readonly string[])[]): readonly string[] =>
   sections.flatMap((lines) => (lines.length === 0 ? [] : ['', ...lines]));
 
+/** Which part of the print a person asks for by an option. */
+type Options = Pick<Asked, 'withMap' | 'withRequests'>;
+
+/** The lists that are printed always, with those whose option was given. */
+const listsAskedFor = ({ withRequests }: Options): readonly ListName[] =>
+  LIST_NAMES.filter((name) => withRequests || listOf(name).option !== 'requests');
+
 /** The lines of the answers, with an empty one before each section. */
 async function answerLines(
   graph: PlanningGraph,
-  withMap: boolean,
+  options: Options,
   { cwd, fileSystem }: PlansCommandInput,
 ): Promise<Result<readonly string[], CouldNotRunError>> {
   const queries = await readAnswerQueries(cwd, fileSystem);
-  const answers = queries.ok ? askAnswers(graph, queries.value) : queries;
-  if (!answers.ok) {
-    return answers;
+  const asked = queries.ok ? askAnswers(graph, queries.value, listsAskedFor(options)) : queries;
+  if (!asked.ok) {
+    return asked;
   }
-  const printed = printAnswers(answers.value);
+  const { answers, lists } = asked.value;
+  const printed = printAnswers(answers);
   const sections = [
     printed.requests,
     printed.requestsNotLookedUp,
+    lists.get('requestList') ?? [],
     printed.inProgress,
     printed.ready,
     printed.notReady,
@@ -84,7 +94,7 @@ async function answerLines(
     printed.yielded,
     printed.unwrittenProofs,
     printed.withoutAgreement,
-    ...(withMap ? [printed.map] : []),
+    ...(options.withMap ? [printed.map] : []),
   ];
   return ok(apart(sections));
 }
@@ -92,45 +102,48 @@ async function answerLines(
 /** The lines of what is known also where a plan breaks a rule. */
 async function linesUnderErrors(
   graph: PlanningGraph,
+  options: Options,
   { cwd, fileSystem }: PlansCommandInput,
 ): Promise<Result<readonly string[], CouldNotRunError>> {
   const queries = await readAnswerQueries(cwd, fileSystem);
-  const known = queries.ok ? askUnderErrors(graph, queries.value) : queries;
+  const known = queries.ok ? askUnderErrors(graph, queries.value, listsAskedFor(options)) : queries;
   if (!known.ok) {
     return known;
   }
-  const printed = printUnderErrors(known.value);
-  return ok(apart([printed.requests, printed.requestsNotLookedUp, printed.withoutAgreement]));
+  const { answers, lists } = known.value;
+  const printed = printUnderErrors(answers);
+  const list = lists.get('requestList') ?? [];
+  return ok(apart([printed.requests, printed.requestsNotLookedUp, list, printed.withoutAgreement]));
 }
 
 /** What stands under the errors. With no graph nothing is known, and with an error the requests and the upkeep with no agreement of its own. */
 async function linesUnder(
   graph: PlanningGraph | undefined,
   isRight: boolean,
-  withMap: boolean,
+  options: Options,
   input: PlansCommandInput,
 ): Promise<Result<readonly string[], CouldNotRunError>> {
   if (graph === undefined) {
     return ok([]);
   }
-  return isRight ? answerLines(graph, withMap, input) : linesUnderErrors(graph, input);
+  return isRight ? answerLines(graph, options, input) : linesUnderErrors(graph, options, input);
 }
 
 /** What a check of plans leaves behind: the roots, what is wrong, and the answers where nothing is. */
 async function report(
   checked: PlanCheck,
   { lists, main }: Pick<Gathered, 'lists' | 'main'>,
-  { roots, withMap }: Asked,
+  asked: Asked,
   input: PlansCommandInput,
 ): Promise<CommandResult> {
   const { faults, graph } = checked;
   const isRight = faults.length === 0;
-  const answers = await linesUnder(graph, isRight, withMap, input);
+  const answers = await linesUnder(graph, isRight, asked, input);
   if (!answers.ok) {
     return couldNotRun(answers.error);
   }
   const output = [
-    ...rootLines(roots),
+    ...rootLines(asked.roots),
     ...printLists(lists),
     ...printAlone(lists),
     ...printMain(main),

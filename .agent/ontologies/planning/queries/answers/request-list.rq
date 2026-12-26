@@ -1,0 +1,23 @@
+# Each wording of each request of the registers that were read, and each plan that takes the request, with where that
+# plan stands. A plan that was dropped answers nothing, so it takes none, as in `requests`.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?request ?id ?standing ?wording ?at ?words ?plan ?title ?state
+WHERE {
+  ?request a plan:Request ;
+    plan:standing/rdfs:label ?standing ;
+    plan:hasWording ?wording .
+  ?wording plan:text ?words ;
+    plan:saidAt|plan:saidOn ?said .
+  OPTIONAL {
+    ?plan plan:answersRequest/plan:toRequest ?request ;
+      plan:title ?title .
+    OPTIONAL { ?plan plan:state/rdfs:label ?state }
+    FILTER NOT EXISTS { ?plan plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
+  }
+  BIND(STRAFTER(STR(?request), "/planning/") AS ?id)
+  BIND(STR(?said) AS ?at)
+}
+ORDER BY ?at ?wording ?title ?plan

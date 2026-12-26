@@ -136,6 +136,9 @@ function make(laying: Laying, change: Change): Result<undefined, string> {
   return makeWhole(laying, change);
 }
 
+/** What a request says that it is. It comes from a register, and is no plan. */
+const REQUEST = /^type: Request$/mu;
+
 /** Make a change to a file as a whole, or to the run. */
 function makeWhole(laying: Laying, change: Change): Result<undefined, string> {
   if ('remove' in change) {
@@ -144,7 +147,8 @@ function makeWhole(laying: Laying, change: Change): Result<undefined, string> {
       : err(`${change.remove} is no file of the set`);
   }
   if ('write' in change) {
-    laying.plans.set(change.write, change.text);
+    const files = REQUEST.test(change.text) ? laying.records : laying.plans;
+    files.set(change.write, change.text);
     return ok(undefined);
   }
   if ('plansOf' in change) {
