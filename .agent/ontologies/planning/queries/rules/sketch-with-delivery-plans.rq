@@ -1,11 +1,16 @@
 # Reads the state of the strategic plan that each delivery plan serves.
 PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   ?subject a plan:DeliveryPlan ;
-    plan:serves/plan:toPlan/plan:state plan:sketch .
+    plan:serves/plan:toPlan ?strategic .
+  ?strategic a plan:StrategicPlan ;
+    plan:state ?now .
+  FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:StartedState }
   BIND(sh:Violation AS ?severity)
   BIND("A strategic plan with `state: sketch` has no delivery plans yet. Take this one out, or make the strategic plan `active` once it is agreed." AS ?message)
 }

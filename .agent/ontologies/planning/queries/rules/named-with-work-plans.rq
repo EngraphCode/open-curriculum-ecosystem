@@ -1,4 +1,5 @@
 # Reads the state of the delivery plan that each work plan serves.
+# It names `named`, since of the states that have not started only `written` may have work plans.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 

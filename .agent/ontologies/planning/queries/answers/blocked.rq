@@ -1,27 +1,35 @@
-# What each open work plan cannot run beside. One row for each other plan:
+# What each work plan that has not ended cannot run beside. One row for each other plan:
 #
-# - `waits`: it, or its delivery plan, waits for a plan that is not done;
-# - `conflicts`: it, or its delivery plan, conflicts with an open work plan or with that one's delivery plan.
+# - `waits`: it, or its delivery plan, waits for a plan that has not ended, or that was dropped;
+# - `conflicts`: it, or its delivery plan, conflicts with another such work plan or with that one's delivery plan.
 #   One plan states a conflict, and it is read from both.
 PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT DISTINCT ?plan ?title ?reason ?other ?otherTitle
 WHERE {
   {
     ?plan a plan:WorkPlan ;
-      plan:state plan:open ;
+      plan:state ?now ;
       (plan:serves/plan:toPlan)?/plan:waitsFor/plan:toPlan ?other .
-    FILTER NOT EXISTS { ?other plan:state plan:done }
+    FILTER NOT EXISTS {
+      ?other plan:state ?met .
+      ?met rdf:type/rdfs:subClassOf* plan:EndedState .
+      FILTER NOT EXISTS { ?met rdf:type/rdfs:subClassOf* plan:DroppedState }
+    }
     BIND("waits" AS ?reason)
   } UNION {
     ?plan a plan:WorkPlan ;
-      plan:state plan:open ;
+      plan:state ?now ;
       (plan:serves/plan:toPlan)?/((plan:conflictsWith/plan:toPlan)|(^plan:toPlan/^plan:conflictsWith)) ?against .
     ?other a plan:WorkPlan ;
-      plan:state plan:open ;
+      plan:state ?then ;
       (plan:serves/plan:toPlan)? ?against .
+    FILTER NOT EXISTS { ?then rdf:type/rdfs:subClassOf* plan:EndedState }
     BIND("conflicts" AS ?reason)
   }
+  FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState }
   ?plan plan:title ?title .
   ?other plan:title ?otherTitle .
 }

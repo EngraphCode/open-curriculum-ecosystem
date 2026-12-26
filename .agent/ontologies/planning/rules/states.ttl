@@ -19,6 +19,7 @@ rule:idle-holds-more a plan:Rule ;
 rule:named-with-work-plans a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa70-79f8-9eb1-2b8fc46387e6" ;
   rdfs:comment "Reads the state of the delivery plan that each work plan serves." ;
+  plan:meansState plan:named ;
   sh:severity sh:Violation .
 
 rule:sketch-with-delivery-plans a plan:Rule ;
@@ -29,4 +30,5 @@ rule:sketch-with-delivery-plans a plan:Rule ;
 rule:written-and-started a plan:Rule ;
   dcterms:identifier "01a2aeed-37c4-74d9-800c-35b5b669dd2b" ;
   rdfs:comment "Compares the state of each written delivery plan with the states of its work plans." ;
+  plan:meansState plan:written ;
   sh:severity sh:Violation .

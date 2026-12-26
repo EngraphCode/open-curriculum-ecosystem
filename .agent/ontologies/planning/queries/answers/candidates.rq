@@ -1,18 +1,24 @@
-# The work plans that could be taken up, in the order in which to take them up: each open one of a live
-# delivery plan, and each open one that restores something by itself. Which of them waits for something is
-# said by blocked.rq.
+# The work plans that could be taken up, in the order in which to take them up: each one that has not
+# ended, of a live delivery plan or restoring something by itself. Which of them waits for something is said
+# by blocked.rq.
+#
+# It names `live`, since only a plan that has its live place gives out work: one that yielded is under way too,
+# and waits.
 #
 # The order: critical advisories; bug fixes; then the initiatives by `priority` and, in each, maintenance
 # before new work, that of a thing in use first, by the `place` of the strategic plan, of the delivery plan, of the stage and of the pull
 # request. The address comes last, so that the order never changes by itself.
 PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?plan (SAMPLE(?oneTitle) AS ?title)
 WHERE {
   ?plan a plan:WorkPlan ;
-    plan:state plan:open ;
+    plan:state ?now ;
     plan:workKind ?kind ;
     plan:title ?oneTitle .
+  FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState }
   FILTER(
     EXISTS { ?plan plan:restores ?restored }
     || EXISTS { ?plan plan:serves/plan:toPlan/plan:state plan:live }

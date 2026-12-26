@@ -1,0 +1,24 @@
+# Compares the states that each rule which is a query names with those that it is said to mean.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    ?subject plan:namesTerm ?state .
+    ?state rdf:type/rdfs:subClassOf* plan:State .
+    FILTER NOT EXISTS { ?subject plan:meansState ?state }
+    FILTER NOT EXISTS { ?subject sh:message ?words }
+    BIND("names" AS ?does)
+    BIND("Ask for the kind of state that is meant, `plan:StartedState`, `plan:EndedState` or `plan:DroppedState`. Where the rule means this one state and no kind, say so with `plan:meansState`, and say why in the comment of the query" AS ?mend)
+  } UNION {
+    ?subject plan:meansState ?state .
+    FILTER NOT EXISTS { ?subject plan:namesTerm ?state }
+    BIND("is said to mean" AS ?does)
+    BIND("It does not name it. Take the `plan:meansState` out" AS ?mend)
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("This rule ", ?does, " the state `", REPLACE(STR(?state), "^.*#", ""), "`. ", ?mend, ". The ontology is at fault, and no plan.") AS ?message)
+}

@@ -542,6 +542,9 @@
             {
               "stampOntology": true
             }
+          ],
+          "also": [
+            "state-by-hand at in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
           ]
         },
         {
@@ -587,6 +590,9 @@
             {
               "stampOntology": true
             }
+          ],
+          "also": [
+            "state-by-hand at in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
           ]
         },
         {
@@ -1159,6 +1165,58 @@
             "ontology": "planning.ttl",
             "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
             "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\nplan:workPlanOpenToDone plan:asksFor plan:hisYes .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "state-by-hand",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "plan:state plan:stopped"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rule:waits-for-dropped a plan:Rule ;\n",
+              "to": "rule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "waits-for-dropped.rq",
+            "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+            "to": "plan:state plan:stopped"
+          },
+          {
+            "ontology": "rules/order.ttl",
+            "from": "rule:waits-for-dropped a plan:Rule ;\n",
+            "to": "rule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped ;\n"
           },
           {
             "stampOntology": true

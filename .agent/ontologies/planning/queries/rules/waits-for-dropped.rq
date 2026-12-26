@@ -7,7 +7,7 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   ?subject plan:waitsFor/plan:toPlan ?other .
-  ?other plan:state plan:stopped .
+  ?other plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState .
   FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
   BIND(sh:Violation AS ?severity)
   BIND("This plan waits for one that was stopped, so it can never start. Take the wait out, or stop this plan too." AS ?message)

@@ -1,4 +1,5 @@
 # Each live delivery plan, with the number of its work plans in each state.
+# It names each state, since the print has a number for each by its name, and a line for each live place.
 PREFIX plan: <https://example.org/oce/planning#>
 
 SELECT ?plan (SAMPLE(?oneTitle) AS ?title) (COUNT(DISTINCT ?isOpen) AS ?open)

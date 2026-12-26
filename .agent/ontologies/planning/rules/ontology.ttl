@@ -50,3 +50,8 @@ rule:ontology-steps a plan:Rule ;
   dcterms:identifier "01a2afb3-6163-7c00-a7c4-6f8a013cd502" ;
   rdfs:comment "Compares each step from one state to another with the states of its level and with the other steps, and looks for a state that no step leads to." ;
   sh:severity sh:Violation .
+
+rule:state-by-hand a plan:Rule ;
+  dcterms:identifier "01a2afc7-ae91-7dad-b590-940f2cdffb96" ;
+  rdfs:comment "Compares the states that each rule which is a query names with those that it is said to mean." ;
+  sh:severity sh:Violation .

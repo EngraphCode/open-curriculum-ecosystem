@@ -41,6 +41,15 @@ The families of the rules that are queries:
 
 A new file in `rules/` makes a new family, and is read with no other change.
 
+## Asking for a state
+
+`planning.ttl` says of each state whether it counts as started, as ended or as dropped. A query asks for that kind, by
+the class `StartedState`, `EndedState` or `DroppedState`, and not for the states by name. A plan is under way where its
+state is started and not ended.
+
+Where a rule means one state and no kind, as a cap that counts live plans does, `rules/<family>.ttl` says which, with
+`plan:meansState`. The rule `state-by-hand` refuses any other. It does not read `queries/answers/`, nor the shapes.
+
 ## Running the cases
 
 `pnpm planning-ontology:check` runs every case, as CI does. While you work on some of the rules, run theirs alone:

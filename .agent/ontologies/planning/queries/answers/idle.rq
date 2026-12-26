@@ -1,16 +1,21 @@
-# Each strategic plan that is active and that no delivery plan serves that is live or has yielded.
+# Each strategic plan that has started and not ended, and that no delivery plan serves of which the same is true.
 PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT DISTINCT ?plan ?title
 WHERE {
   ?plan a plan:StrategicPlan ;
-    plan:state plan:active ;
+    plan:state ?state ;
     plan:title ?title .
+  ?state rdf:type/rdfs:subClassOf* plan:StartedState .
+  FILTER NOT EXISTS { ?state rdf:type/rdfs:subClassOf* plan:EndedState }
   FILTER NOT EXISTS {
-    ?live a plan:DeliveryPlan ;
+    ?underWay a plan:DeliveryPlan ;
       plan:state ?now ;
       plan:serves/plan:toPlan ?plan .
-    FILTER(?now IN (plan:live, plan:yielded))
+    ?now rdf:type/rdfs:subClassOf* plan:StartedState .
+    FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState }
   }
 }
 ORDER BY ?plan

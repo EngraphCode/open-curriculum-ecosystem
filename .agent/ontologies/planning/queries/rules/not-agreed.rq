@@ -1,14 +1,18 @@
 # Follows the path up from each delivery plan that is live or has yielded, and from each open work plan that stands by itself, and looks for an agreement to it or to a delivery plan or strategic plan above it. A critical advisory on a thing in use needs none.
 PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   {
     ?subject a plan:DeliveryPlan ; plan:state ?now .
-    FILTER(?now IN (plan:live, plan:yielded))
+    ?now rdf:type/rdfs:subClassOf* plan:StartedState .
+    FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState }
   } UNION {
-    ?subject a plan:WorkPlan ; plan:state plan:open ; plan:restores ?restored .
+    ?subject a plan:WorkPlan ; plan:state ?now ; plan:restores ?restored .
+    FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState }
   }
   FILTER NOT EXISTS {
     VALUES ?level { plan:WorkPlan plan:DeliveryPlan plan:StrategicPlan }

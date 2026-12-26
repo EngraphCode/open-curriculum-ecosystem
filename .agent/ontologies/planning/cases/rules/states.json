@@ -140,6 +140,21 @@
               "to": "state: inactive\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "state: active\n",
+              "to": "state: met\n"
+            }
+          ],
+          "also": [
+            "ended-with-open at example/initiatives/borrowing.md"
+          ]
         }
       ],
       "twins": [
@@ -171,6 +186,43 @@
           },
           {
             "remove": "example/job-cards/which-names.md"
+          }
+        ],
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "priority: 1\n",
+            "to": "priority: 2\n"
+          }
+        ],
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "state: active\n",
+            "to": "state: inactive\n"
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: done\n"
+          },
+          {
+            "remove": "example/delivery-plans/book.md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
           }
         ]
       ]
@@ -236,6 +288,26 @@
               "from": "state: live\n",
               "to": "state: written\n"
             }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: written\n"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: done\n",
+              "to": "state: stopped\nwhy: The shelf was given away.\nreconsider_when: A new shelf is found.\n"
+            }
+          ],
+          "also": [
+            "waits-for-dropped at example/work-plans/list.md"
           ]
         }
       ],

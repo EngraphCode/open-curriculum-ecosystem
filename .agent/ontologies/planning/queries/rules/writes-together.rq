@@ -1,11 +1,17 @@
 # Compares the places that every two open work plans change, where both can run now, with the relationships that they state.
+# It names `live`, since only a plan that has its live place has work that can run now: one that yielded is under
+# way too, and waits.
 PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?subject a plan:WorkPlan ; plan:state plan:open ; plan:writes ?place .
-  ?other a plan:WorkPlan ; plan:state plan:open ; plan:writes ?where .
+  ?subject a plan:WorkPlan ; plan:state ?now ; plan:writes ?place .
+  FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState }
+  ?other a plan:WorkPlan ; plan:state ?then ; plan:writes ?where .
+  FILTER NOT EXISTS { ?then rdf:type/rdfs:subClassOf* plan:EndedState }
   FILTER(STR(?subject) < STR(?other))
   FILTER(?place = ?where || (STRENDS(?place, "/") && STRSTARTS(?where, ?place)) || (STRENDS(?where, "/") && STRSTARTS(?place, ?where)))
   OPTIONAL { ?subject plan:serves/plan:toPlan ?above }
@@ -18,8 +24,8 @@ WHERE {
   FILTER NOT EXISTS { ?other (plan:waitsFor|plan:conflictsWith)/plan:toPlan ?subject }
   FILTER NOT EXISTS { ?subject (plan:waitsFor/plan:toPlan)+ ?other }
   FILTER NOT EXISTS { ?other (plan:waitsFor/plan:toPlan)+ ?subject }
-  FILTER NOT EXISTS { ?above (plan:waitsFor|plan:conflictsWith)/plan:toPlan ?beside }
-  FILTER NOT EXISTS { ?beside (plan:waitsFor|plan:conflictsWith)/plan:toPlan ?above }
+  FILTER NOT EXISTS { ?subject plan:serves/plan:toPlan/(plan:waitsFor|plan:conflictsWith)/plan:toPlan/^plan:toPlan/^plan:serves ?other }
+  FILTER NOT EXISTS { ?other plan:serves/plan:toPlan/(plan:waitsFor|plan:conflictsWith)/plan:toPlan/^plan:toPlan/^plan:serves ?subject }
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("Another open work plan, ", STR(?other), ", changes `", ?where, "` too, and neither says how they relate. State `waits_for` or `conflicts_with` in one of them.") AS ?message)
 }
