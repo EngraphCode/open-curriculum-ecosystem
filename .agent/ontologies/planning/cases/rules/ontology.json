@@ -599,8 +599,8 @@
             },
             {
               "ontology": "parts.ttl",
-              "from": "    rdf:type plan:proofKind plan:shows plan:runs\n  ) ;\n",
-              "to": "    rdf:type plan:proofKind plan:shows plan:runs\n  ) ;\n  sh:property rule:proof-text ;\n"
+              "from": "    rdf:type plan:proofKind plan:shows plan:runs plan:command\n  ) ;\n",
+              "to": "    rdf:type plan:proofKind plan:shows plan:runs plan:command\n  ) ;\n  sh:property rule:proof-text ;\n"
             },
             {
               "stampOntology": true
@@ -629,8 +629,8 @@
           "changes": [
             {
               "ontology": "job-card.ttl",
-              "from": "plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasStep",
-              "to": "plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:hasStep"
+              "from": "plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:leftEmpty plan:hasStep",
+              "to": "plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:leftEmpty plan:hasStep"
             },
             {
               "stampOntology": true
@@ -762,8 +762,8 @@
           },
           {
             "ontology": "parts.ttl",
-            "from": "    rdf:type plan:proofKind plan:shows plan:runs\n  ) ;\n",
-            "to": "    rdf:type plan:proofKind plan:shows\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
+            "from": "    rdf:type plan:proofKind plan:shows plan:runs plan:command\n  ) ;\n",
+            "to": "    rdf:type plan:proofKind plan:shows plan:command\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
           },
           {
             "stampOntology": true
@@ -1122,8 +1122,8 @@
           },
           {
             "ontology": "parts.ttl",
-            "from": "    rdf:type plan:proofKind plan:shows plan:runs\n  ) ;\n",
-            "to": "    rdf:type plan:proofKind plan:shows\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
+            "from": "    rdf:type plan:proofKind plan:shows plan:runs plan:command\n  ) ;\n",
+            "to": "    rdf:type plan:proofKind plan:shows plan:command\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
           },
           {
             "stampOntology": true
