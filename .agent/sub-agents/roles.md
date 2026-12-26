@@ -19,8 +19,8 @@ role is done well, beyond its contract, lives in the craft its entry names.
   seat may hold two roles where the work is small, such as planner and Implementer; which seat
   holds which role is a choice of staffing, not of definition.
 - **Job**: the bounded unit of work given to one seat: a work plan, a job card, a check, or a
-  lane (§Lanes). Delivery plans, work plans and job cards are tiers of the planning ontology, a
-  draft: `.agent/skills/planning/plan/references/planning-ontology.md`.
+  lane (§Lanes). Delivery plans, work plans and job cards are tiers of the planning ontology:
+  `.agent/skills/planning/plan/references/planning-ontology.md`.
 - **Agent definition**: the configuration a seat in one role is started from: its prompt, its
   tools, and the model and effort its host gives the role's tier; written once by the host and
   rendered for each platform (§Roles and Agent Definitions).
@@ -136,10 +136,12 @@ Every role is written with the fields below, in this order, so that roles compar
   of its pull request before the merge. A delivery plan has:
   - a premise review (verify) before each work plan starts, which is the review of its
     Implementer's say-back;
-  - a work review (verify) after each work plan;
-  - a direction review (challenge) after the first work plan, at the midpoint, when a tripwire
-    fires and before each pull request;
-  - a conformance review (verify) before each pull request, the gates doing the mechanical part;
+  - one review of each pull request before it merges, which covers every work plan in it, the work
+    and its conformance (verify), the gates doing the mechanical part (the owner agreed,
+    2026-12-26). A work plan that a later one builds on is reviewed before that one starts, and
+    high-risk work keeps its specialist review;
+  - a direction review (challenge) after the first work plan, at the midpoint and when a tripwire
+    fires;
   - a direction review (verify) at each delivery plan's end and when intake routes a correction of
     premise.
 - **Hands back**: decisions to the owner, with advice (§Routing); each delivery plan's outcome,
@@ -184,7 +186,7 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
 - **Held when unstaffed**: by the Implementer started for the work, never by the Coordinator.
 - **Craft**: `.agent/skills/planning/plan/SKILL-CANONICAL.md`, read whole before a tier is chosen,
   and, where the framework is new to the seat, the first part of the planning ontology's page
-  (§Terms, Job): the framework a plan is held to, though still a draft.
+  (§Terms, Job): the framework a plan is held to.
 - **Tier**: `strong` (the owner, 2026-12-19: "Strong is appropriate for planner, implemented,
   coordinator"); its checks run on the tiers §Reviewer gives them.
 
