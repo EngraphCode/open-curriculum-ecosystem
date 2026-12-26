@@ -139,6 +139,9 @@ change on a line of its own.
 
 ## Running the cases
 
+The time of every case is the `now` of `cases/ground.json`. It is far ahead, so that the ids that a case makes up are of a
+time that is past.
+
 `pnpm planning-ontology:check` runs every case, as CI does. While you work on some of the rules, run theirs alone:
 
 ```sh

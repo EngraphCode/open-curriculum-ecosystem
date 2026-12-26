@@ -353,13 +353,13 @@
         {
           "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
-            { "in": "example/strategic-plans/first-loans.md", "from": "    at: 2026-01-06T09:00:00Z\n", "to": "    at: 2026-02-01T09:00:01Z\n" }
+            { "in": "example/strategic-plans/first-loans.md", "from": "    at: 2026-01-06T09:00:00Z\n", "to": "    at: 9999-01-01T00:00:01Z\n" }
           ]
         }
       ],
       "twins": [
         [
-          { "in": "example/strategic-plans/first-loans.md", "from": "    at: 2026-01-06T09:00:00Z\n", "to": "    at: 2026-02-01T10:00:00+01:00\n" }
+          { "in": "example/strategic-plans/first-loans.md", "from": "    at: 2026-01-06T09:00:00Z\n", "to": "    at: 9999-01-01T01:00:00+01:00\n" }
         ]
       ]
     },

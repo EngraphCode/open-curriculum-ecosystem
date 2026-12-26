@@ -312,6 +312,76 @@
           }
         ]
       ]
+    },
+    {
+      "rule": "id-time",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-d}",
+              "to": "01941f29-7bff-7000-8000-000000000038"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-d}",
+              "to": "e6707a6e-b001-7000-8000-000000000038"
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#advisory)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "01a2ae99-3b9c-74d5-9f3c-830acf20f080",
+              "to": "01941f29-7bff-7000-8000-000000000038"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{list-d}",
+            "to": "01941f29-7c00-7000-8000-000000000038"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{list-d}",
+            "to": "e6707a6e-b000-7000-8000-000000000038"
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "01a2ae99-3b9c-74d5-9f3c-830acf20f080",
+            "to": "01941f29-7c00-7000-8000-000000000038"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
     }
   ]
 }
