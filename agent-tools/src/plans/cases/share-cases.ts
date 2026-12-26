@@ -59,10 +59,7 @@ export const shareAnswered = z.union([
 ]);
 
 /** Runs one share of the cases. */
-export type RunShare = (
-  choice: Choice,
-  share: Share,
-) => Promise<Result<CasesRun, CouldNotRunError>>;
+type RunShare = (choice: Choice, share: Share) => Promise<Result<CasesRun, CouldNotRunError>>;
 
 /** Runs every share of the cases. */
 export type RunShares = (
