@@ -7,10 +7,9 @@
 
 import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
-import type { PlanOrigin, PlanText } from '@oaknational/graph-ingest/front-matter';
+import type { PlanOrigin, TypedFile } from '@oaknational/graph-ingest/front-matter';
 
 import type { PlaceFinder } from './find-places.js';
-import { linesOf } from './place-lines.js';
 import { PLAN, PLANNING, RDF_TYPE } from './vocabulary.js';
 
 /** The fields whose value is a file that is run. */
@@ -125,8 +124,8 @@ const typeOf = (subject: string, name: string): Quad =>
 /** What the places that plans name are read with. */
 export interface PlaceReading {
   readonly places: PlaceFinder;
-  /** The text of every file, from which the line of a fault is told. */
-  readonly files: readonly PlanText[];
+  /** What each file gives, from which the line of a fault is told. */
+  readonly typed: readonly TypedFile[];
   /** The file of every plan and of every part of one. */
   readonly origins: ReadonlyMap<string, PlanOrigin>;
   /** The word that a plan has for a property. */
@@ -146,12 +145,12 @@ function namesIn(quads: readonly Quad[]): ReadonlyMap<string, readonly Quad[]> {
 /** Open a message with where a place is named, as far as its file tells. */
 function whereIn({ subject, predicate, object }: Quad, reading: PlaceReading): string {
   const origin = reading.origins.get(subject.value);
-  const file = reading.files.find(
+  const file = reading.typed.find(
     ({ repository, path }) => repository === origin?.repository && path === origin.path,
   );
   const word = reading.words.get(predicate.value);
-  const lines =
-    file === undefined || word === undefined ? [] : linesOf(file.text, word, object.value);
+  const values = file?.values.filter(({ key, value }) => key === word && value === object.value);
+  const lines = [...new Set(values?.map(({ line }) => line))];
   if (lines.length === 0) {
     return '';
   }

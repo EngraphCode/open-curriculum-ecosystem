@@ -166,16 +166,19 @@ export async function buildGraph(
   { classes, context, headings, markTerms, terms }: PlanningOntology,
   places: PlaceFinder,
 ): Promise<Result<PlanningGraph, readonly FrontMatterError[]>> {
-  const files = [...plans, ...records];
-  const loaded = await loadFrontMatter(files, { context, headings, base: PLAN_BASE });
+  const loaded = await loadFrontMatter([...plans, ...records], {
+    context,
+    headings,
+    base: PLAN_BASE,
+  });
   if (!loaded.ok) {
     return loaded;
   }
-  const { quads, origins } = loaded.value;
+  const { quads, origins, typed } = loaded.value;
   const words = wordsOf(context);
   const found = [
     ...runFacts(repositories, places),
-    ...(await placeFacts(quads, { places, files, origins, words })),
+    ...(await placeFacts(quads, { places, typed, origins, words })),
     ...markFacts(marksOf(loaded.value, markTerms)),
   ];
   const { facts, withoutTerm } = heldFacts(found, terms);

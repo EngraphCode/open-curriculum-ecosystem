@@ -37,6 +37,19 @@ export interface PlanOrigin {
   readonly path: string;
 }
 
+/** A single value of the front matter, under the field that it is typed in. */
+export interface TypedValue {
+  readonly key: string;
+  readonly value: string;
+  /** The line of the file on which the value starts, counted from 1. */
+  readonly line: number;
+}
+
+/** The values of one file. */
+export interface TypedFile extends PlanOrigin {
+  readonly values: readonly TypedValue[];
+}
+
 export interface FrontMatterGraph {
   readonly quads: readonly Quad[];
   /**
@@ -45,6 +58,8 @@ export interface FrontMatterGraph {
   readonly origins: ReadonlyMap<string, PlanOrigin>;
   /** What a reader sees of the page of every plan, by the plan's address. */
   readonly pages: ReadonlyMap<string, PageForms>;
+  /** What each file gives in its front matter, and on which lines. */
+  readonly typed: readonly TypedFile[];
 }
 
 /**

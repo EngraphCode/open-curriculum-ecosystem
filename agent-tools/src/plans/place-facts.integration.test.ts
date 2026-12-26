@@ -47,11 +47,16 @@ const places = placesIn(
 );
 
 /** The graph of one work plan with these lines in its front matter, the first of them on line 5. */
-async function graphOf(...lines: readonly string[]): Promise<PlanningGraph> {
-  const text = [
+const graphOf = async (...lines: readonly string[]): Promise<PlanningGraph> =>
+  graphSavedWith('\n', ...lines);
+
+/** The same, of a file in which this ends each line. */
+async function graphSavedWith(end: string, ...lines: readonly string[]): Promise<PlanningGraph> {
+  const typedText = [
     ['---', `id: ${WORK_PLAN}`, 'type: WorkPlan', 'title: Paths', ...lines, '---'].join('\n'),
     '# Paths\n\nIt names places.\n',
   ].join('\n\n');
+  const text = typedText.replaceAll('\n', end);
   const plans = [{ repository: 'alpha', path: 'one.md', text }];
   return unwrap(
     await buildGraph({ repositories: ['alpha'], plans, records: [] }, ontology, places),
@@ -145,6 +150,17 @@ describe('a wrong path', () => {
         `Line 5: \`${path}\` is a folder, and what is run is a file. Name the file.`,
       ]);
       expect(valuesOf(await graphOf(typed('writes', path)), 'placeFault')).toStrictEqual([]);
+    },
+  );
+
+  it.each(['\n', '\r\n', '\r'])(
+    'is told with its line in the last field of a file whose lines end with %j',
+    async (end) => {
+      const graph = await graphSavedWith(end, typed('path', 'alpha/lab/tools/'), 'writes: alpha/*');
+
+      expect(valuesOf(graph, 'placeFault')).toStrictEqual([
+        expect.stringMatching(/^Line 6: `alpha\/\*` /u),
+      ]);
     },
   );
 

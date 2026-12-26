@@ -220,7 +220,7 @@ describe('loadFrontMatter, on files with no fault', () => {
   it('gives an empty graph for no file', async () => {
     expect(await loadFrontMatter([], OPTIONS)).toStrictEqual({
       ok: true,
-      value: { quads: [], origins: new Map(), pages: new Map() },
+      value: { quads: [], origins: new Map(), pages: new Map(), typed: [] },
     });
   });
 });

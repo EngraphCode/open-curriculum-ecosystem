@@ -15,7 +15,8 @@ import { idsOf, withoutPlanId, type PlanIds } from './plan-ids.js';
 import type { PageForms } from './page-form.js';
 import { addedByProgram } from './program-keys.js';
 import type { PlanFileParts } from './read-front-matter.js';
-import type { PlanFault, PlanOrigin } from './types.js';
+import { typedValues } from './typed-values.js';
+import type { PlanFault, PlanOrigin, TypedValue } from './types.js';
 
 /** A file whose fields, page and ids could be read. */
 export interface ReadPlan extends PlanFileParts {
@@ -29,6 +30,7 @@ export interface LoadedPlan {
   readonly origin: PlanOrigin;
   readonly address: string;
   readonly forms: PageForms;
+  readonly values: readonly TypedValue[];
   readonly quads: readonly Quad[];
   /** Everything in the plan that a rule could find a fault in. */
   readonly subjects: readonly string[];
@@ -74,6 +76,7 @@ export async function loadPlan(
     origin,
     address: context.base + plan.ids.plan,
     forms: plan.page.forms,
+    values: typedValues(frontMatter),
     quads,
     subjects: [...quads.map(({ subject }) => subject.value), ...parts],
   });

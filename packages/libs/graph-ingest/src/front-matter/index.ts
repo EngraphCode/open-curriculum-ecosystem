@@ -20,4 +20,5 @@ export type {
   PlanFileErrorName,
   PlanOrigin,
   PlanText,
+  TypedFile,
 } from './types.js';
