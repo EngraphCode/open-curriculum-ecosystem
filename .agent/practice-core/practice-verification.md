@@ -46,7 +46,7 @@ After creating all files, validate:
    `testing-strategy.md`.
 7. The `start-right` skill references all foundation
    documents and the collaboration-state consultation surfaces used before mutation.
-8. The field-notes rule points to a field-notes skill that exists.
+8. The entry files ask for field notes as the work goes, and the field-notes skill exists.
 9. **Canonical quality gates** (per PDR-008 as amended) are wired
    in `package.json` (or the host ecosystem's script-layer equivalent):
    `clean`, `build`, `dev`, `format-check:root`, `format:root`,

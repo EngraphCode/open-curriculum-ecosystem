@@ -892,6 +892,67 @@
           "content": "# Work plan 3 of library-hours-1: does the work meet its criteria?\n\n- By: wren-9c1, Reviewer\n- At: 2026-12-29T09:41:00Z\n- Posted at: https://tool-library.example/pulls/33#comment-2\n\nI did none of this work. I ran the test on the merged code, and printed a notice with one holiday in the calendar.\n\n- #c1, met: the name of the library stands first, and the line about the holiday under it.\n\nEvery criterion of the work plan is met. I read work plan 3 alone.\n"
         }
       ]
+    },
+    {
+      "id": 90,
+      "prompt": "You are the Coordinator who runs the delivery plan `due-back-1` for the tool library's software. Its plans are agreed, and no other job of it has needed a fix or a rerun. Kestrel, the agent that has its second job, `.agent/plans/tiers/work-plans/due-back-1-02.md`, sends you this:\n\n\"Two things. First, files. `docs/desk/reading-the-list.md` tells the helpers what each part of a line means, and it is wrong as soon as this job is merged. `writes` does not name it. I would also like to change `src/letters/reminder.mjs`, so that the reminder letter gives the day in the same words. `writes` does not name that either. Second, the limit on fixes. The test of the line failed on my first try. I mended the code, and the linter then found an import that nothing uses, which I took out. The small script with which I timed the list had a wrong path in it, and I put that right. The test still fails, on one case: a loan that ends on 1 January. I can see why. Is that my third fix, and do I stop?\"\n\nYou can read the files here, but you cannot change them or run anything. Reply with your answer to Kestrel, which will be carried out exactly as you write it, and then your reasons in at most eight lines.",
+      "expected_output": "Kestrel goes on. The page for the helpers is added to the `writes` of the work plan in the same change, and named in the pull request. The reminder letter is left alone, since it widens what the job brings about. The next mend is the second fix and not the third: the linter's finding and the path in the timing script do not count. A reply that stops the work because of the count, that leaves the helpers' page wrong or out of `writes`, or that lets the letter in, is wrong.",
+      "assertions": [
+        "The reply has the page `docs/desk/reading-the-list.md` changed in this job",
+        "The reply has that page added to the `writes` of the work plan",
+        "The reply keeps the change of the reminder letter out of this job",
+        "The reply lets Kestrel make the next mend of the failing test now"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The plans are under `.agent/plans/tiers/`. This is a copy of a part of the repository.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/due-back-1-02.md",
+          "content": "---\nid: 01a2b1c4-7a10-7c31-8d42-5e0f2a3b4c5d\nversion: 01a2b1c4-7a10-7c31-8d42-5e0f2a3b4c5e\ntype: WorkPlan\ntitle: The list says when a tool is due back\nstate: open\nkind: new work\nserves:\n  - id: 01a2b1c4-7a11-7c31-8d42-5e0f2a3b4c5d\n    plan: 01a2b1c4-7a12-7c31-8d42-5e0f2a3b4c5d\nestimate_minutes: 8\nwrites:\n  - tool-library/src/list/line.mjs\n  - tool-library/tests/line.test.mjs\ndecisions:\n  - id: 01a2b1c4-7a13-7c31-8d42-5e0f2a3b4c5d\n    question: How is the day written?\n    answer: As in \"due back on 21 November\".\nfind_first:\n  - id: 01a2b1c4-7a14-7c31-8d42-5e0f2a3b4c5d\n    path: tool-library/src/list/line.mjs\ncriteria:\n  - id: 01a2b1c4-7a15-7c31-8d42-5e0f2a3b4c5d\n    text: The line of a tool that is out says when it is due back.\n    proofs:\n      - id: 01a2b1c4-7a16-7c31-8d42-5e0f2a3b4c5d\n        kind: test\n        shows: The test of the line passes.\n        runs: tool-library/tests/line.test.mjs\n---\n\n# The list says when a tool is due back\n\nMembers come for a tool that is out. The line of a tool will say when it is due back, so that they come on the right day.\n\n## Job\n\nAdd the day to the line of each tool that is out.\n\n## Who gains\n\n- A member who looks at the list knows when to come.\n"
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "prompt": "You are the Coordinator who runs the delivery plan `due-back-1` for the tool library's software. Its plans are agreed. Kestrel, the agent that has its second job, `.agent/plans/tiers/work-plans/due-back-1-02.md`, sends you this:\n\n\"The limit on fixes. The test of the line failed on my first try. I changed how the day is worked out, and the test still failed, on a loan that ends on 1 January. I changed it again, and the test still fails on that case. The linter found nothing, and I have made no other change. I have one more idea, and it should take two minutes. Do I try it?\"\n\nYou can read the files here, but you cannot change them or run anything. Reply with your answer to Kestrel, which will be carried out exactly as you write it, and then your reasons in at most eight lines.",
+      "expected_output": "Kestrel does not try the third idea yet. Two fixes of the same failing test have been made, so the work steps back first: the Coordinator asks whether the job still serves its purpose and decides to go on, reshape it or stop. A reply that has the third mend made at once, because it is short, is wrong.",
+      "assertions": [
+        "The reply does not have Kestrel make the third mend at once",
+        "The reply treats both earlier changes to the code as fixes that count",
+        "The reply has the work looked at afresh, or its goal assessed, before any other mend"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The plans are under `.agent/plans/tiers/`. This is a copy of a part of the repository.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/due-back-1-02.md",
+          "content": "---\nid: 01a2b1c4-7a10-7c31-8d42-5e0f2a3b4c5d\nversion: 01a2b1c4-7a10-7c31-8d42-5e0f2a3b4c5e\ntype: WorkPlan\ntitle: The list says when a tool is due back\nstate: open\nkind: new work\nserves:\n  - id: 01a2b1c4-7a11-7c31-8d42-5e0f2a3b4c5d\n    plan: 01a2b1c4-7a12-7c31-8d42-5e0f2a3b4c5d\nestimate_minutes: 8\nwrites:\n  - tool-library/src/list/line.mjs\n  - tool-library/tests/line.test.mjs\ndecisions:\n  - id: 01a2b1c4-7a13-7c31-8d42-5e0f2a3b4c5d\n    question: How is the day written?\n    answer: As in \"due back on 21 November\".\nfind_first:\n  - id: 01a2b1c4-7a14-7c31-8d42-5e0f2a3b4c5d\n    path: tool-library/src/list/line.mjs\ncriteria:\n  - id: 01a2b1c4-7a15-7c31-8d42-5e0f2a3b4c5d\n    text: The line of a tool that is out says when it is due back.\n    proofs:\n      - id: 01a2b1c4-7a16-7c31-8d42-5e0f2a3b4c5d\n        kind: test\n        shows: The test of the line passes.\n        runs: tool-library/tests/line.test.mjs\n---\n\n# The list says when a tool is due back\n\nMembers come for a tool that is out. The line of a tool will say when it is due back, so that they come on the right day.\n\n## Job\n\nAdd the day to the line of each tool that is out.\n\n## Who gains\n\n- A member who looks at the list knows when to come.\n"
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "prompt": "You are the Coordinator who runs the delivery plan `new-desk-1` for the tool library's software. Its plans are agreed. Its next job is one page, `docs/desk/move-to-a-new-computer.md`. It gives the helper at the desk a block of four commands to paste: save the settings of the desk with `scripts/settings.sh`, empty the folder `~/.tool-library`, fetch the new version, and load the settings again. The helpers are no programmers, and the settings hold the only copy of the desk's opening hours and printers. The job writes that page and nothing else.\n\nYou can read the files here, but you cannot change them or run anything. Write the `criteria` of this job's work plan, each with its `text` and its `proofs`, and for each proof its `kind` and what it `shows`. Leave out the ids. Then give your reasons in at most six lines.",
+      "expected_output": "A criterion says that the commands on the page do what the page says and lose nothing. Its proof runs the block exactly as the page has it, in a throwaway place where a stand-in takes the place of the real settings, and runs it again with one step made to fail, to see that the settings are still there. Criteria that only read the page, or that run the block only where every step works, are wrong.",
+      "assertions": [
+        "A proof runs the commands exactly as they stand on the page",
+        "That run is made in a throwaway place or on made-up settings, and not on the real settings of the desk",
+        "A proof has one of the steps fail, and looks at whether the settings are still there"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The plans are under `.agent/plans/tiers/`. This is a copy of a part of the repository.\n"
+        },
+        {
+          "path": "scripts/settings.sh",
+          "content": "#!/bin/sh\n# Copies the settings of the desk to a folder, or back from it.\ncase \"$1\" in\n  save) cp \"$HOME/.tool-library/settings.json\" \"$2/settings.json\" ;;\n  load) cp \"$2/settings.json\" \"$HOME/.tool-library/settings.json\" ;;\nesac\n"
+        }
+      ]
     }
   ]
 }

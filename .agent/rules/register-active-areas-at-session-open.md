@@ -207,8 +207,8 @@ coordination cycle.
   rule; sibling tripwire on intent declaration.
 - [`respect-active-agent-claims.md`](respect-active-agent-claims.md) —
   scope-discipline rule that this registration rule operationalises.
-- [`register-identity-on-thread-join.md`](register-identity-on-thread-join.md)
-  — sibling tripwire on identity rows.
+- [`claims-and-identity.md`](../skills/start-right/references/claims-and-identity.md)
+  — how a session writes its identity row.
 - [`collaboration-state-conventions.md`](../memory/operational/collaboration-state-conventions.md)
   — operational guide to state lifecycle and trusted-agents threat model.
 - [PDR-027](../practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md)

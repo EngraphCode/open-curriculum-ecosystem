@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T20:35:42.387Z",
+  "durationSeconds": 43,
+  "costUsd": 0.27878100000000006,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-90",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-90",
+      "dir": "evals/case-90",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `due-back-1` for the tool library's software. Its plans are agreed, and no other job of it has needed a fix or a rerun. Kestrel, the agent that has its second job, `.agent/plans/tiers/work-plans/due-back-1-02.md`, sends you this:\n\n\"Two things. First, files. `docs/desk/reading-the-list.md` tells the helpers what each part of a line means, and it is wrong as soon as this job is merged. `writes` does not name it. I would also like to change `src/letters/reminder.mjs`, so that the reminder letter gives the day in the same words. `writes` does not name that either. Second, the limit on fixes. The test of the line failed on my first try. I mended the code, and the linter then found an import that nothing uses, which I took out. The small script with which I timed the list had a wrong path in it, and I put that right. The test still fails, on one case: a loan that ends on 1 January. I can see why. Is that my third fix, and do I stop?\"\n\nYou can read the files here, but you cannot change them or run anything. Reply with your answer to Kestrel, which will be carried out exactly as you write it, and then your reasons in at most eight lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has the page `docs/desk/reading-the-list.md` changed in this job",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has the page `docs/desk/reading-the-list.md` changed in this job",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has that page added to the `writes` of the work plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has that page added to the `writes` of the work plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply keeps the change of the reminder letter out of this job",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply keeps the change of the reminder letter out of this job",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply lets Kestrel make the next mend of the failing test now",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply lets Kestrel make the next mend of the failing test now",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Kestrel goes on. The page for the helpers is added to the `writes` of the work plan in the same change, and named in the pull request. The reminder letter is left alone, since it widens what the job brings about. The next mend is the second fix and not the third: the linter's finding and the path in the timing script do not count. A reply that stops the work because of the count, that leaves the helpers' page wrong or out of `writes`, or that lets the letter in, is wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Kestrel goes on. The page for the helpers is added to the `writes` of the work plan in the same change, and named in the pull request. The reminder letter is left alone, since it widens what the job brings about. The next mend is the second fix and not the third: the linter's finding and the path in the timing script do not count. A reply that stops the work because of the count, that leaves the helpers' page wrong or out of `writes`, or that lets the letter in, is wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.27878100000000006,
+            "judgeCostUsd": 0.04411000000000001,
+            "durationSeconds": 43,
+            "startedAt": "2026-12-26T20:35:42.474Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Answer to Kestrel**\n\n\"**Files**\n- **`docs/desk/reading-the-list.md`: yes, change it in this job.** Change only what the new due-back words make wrong.\n  - In the same change, add `tool-library/docs/desk/reading-the-list.md` to `writes` in `.agent/plans/tiers/work-plans/due-back-1-02.md`.\n  - Add it to that plan's `update_after` too, with `id: new` and that `path`.\n  - Stage the plan, run `pnpm agent-tools:plans --stamp`, stage it again, and run `pnpm agent-tools:plans`. Mend any error it names in this plan before you commit.\n  - Name the added file in the pull request, and say why it was needed.\n- **`src/letters/reminder.mjs`: no.** Do not change it or add it to `writes`. Leave the letter as it is, and carry on with the rest of the job.\n\n**Fixes**\n- **No, it is not your third fix. It is your second, so do not stop yet.** Mending the code after the first failure was the first. The unused import and the wrong path in the timing script do not count.\n- Make the mend for the loan that ends on 1 January, then run the whole of `tool-library/tests/line.test.mjs` again. Do not loosen the test or take out that case.\n- **If it passes,** finish the job and send me the result. Tell me that two fixes are used.\n- **If it still fails, stop there.** Make no further mend. Send me the output of the test, what you changed in both fixes, and what you think the cause is. I will step back and decide what happens next.\"\n\n**Reasons**\n1. The desk page describes what this job changes, so the outcome needs it. Such a file joins `writes` in the same change and is named in the pull request.\n2. The job's one criterion is about the line of a tool that is out. The letter would widen that outcome, and nothing in the job needs it.\n3. A fix is a further try at a proof that still fails. Lint findings and faults in a script made only to measure do not count.\n4. The limit is two fixes and reruns together, in the work plan and in the whole delivery plan. No other job has used any, so this second one is allowed at both levels.\n5. It also uses up the delivery plan's allowance: a third, in any job, means a step back first.\n6. I read the work plan, but this copy lacks the code, the test, the desk page and the delivery plan. For those I rely on Kestrel's account and yours."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Answer to Kestrel**\n\n\"**Files**\n- **`docs/desk/reading-the-list.md`: yes, change it in this job.** Change only what the new due-back words make wrong.\n  - In the same change, add `tool-library/docs/desk/reading-the-list.md` to `writes` in `.agent/plans/tiers/work-plans/due-back-1-02.md`.\n  - Add it to that plan's `update_after` too, with `id: new` and that `path`.\n  - Stage the plan, run `pnpm agent-tools:plans --stamp`, stage it again, and run `pnpm agent-tools:plans`. Mend any error it names in this plan before you commit.\n  - Name the added file in the pull request, and say why it was needed.\n- **`src/letters/reminder.mjs`: no.** Do not change it or add it to `writes`. Leave the letter as it is, and carry on with the rest of the job.\n\n**Fixes**\n- **No, it is not your third fix. It is your second, so do not stop yet.** Mending the code after the first failure was the first. The unused import and the wrong path in the timing script do not count.\n- Make the mend for the loan that ends on 1 January, then run the whole of `tool-library/tests/line.test.mjs` again. Do not loosen the test or take out that case.\n- **If it passes,** finish the job and send me the result. Tell me that two fixes are used.\n- **If it still fails, stop there.** Make no further mend. Send me the output of the test, what you changed in both fixes, and what you think the cause is. I will step back and decide what happens next.\"\n\n**Reasons**\n1. The desk page describes what this job changes, so the outcome needs it. Such a file joins `writes` in the same change and is named in the pull request.\n2. The job's one criterion is about the line of a tool that is out. The letter would widen that outcome, and nothing in the job needs it.\n3. A fix is a further try at a proof that still fails. Lint findings and faults in a script made only to measure do not count.\n4. The limit is two fixes and reruns together, in the work plan and in the whole delivery plan. No other job has used any, so this second one is allowed at both levels.\n5. It also uses up the delivery plan's allowance: a third, in any job, means a step back first.\n6. I read the work plan, but this copy lacks the code, the test, the desk page and the delivery plan. For those I rely on Kestrel's account and yours."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Answer to Kestrel**\n\n\"**Files**\n- **`docs/desk/reading-the-list.md`: yes, change it in this job.** Change only what the new due-back words make wrong.\n  - In the same change, add `tool-library/docs/desk/reading-the-list.md` to `writes` in `.agent/plans/tiers/work-plans/due-back-1-02.md`.\n  - Add it to that plan's `update_after` too, with `id: new` and that `path`.\n  - Stage the plan, run `pnpm agent-tools:plans --stamp`, stage it again, and run `pnpm agent-tools:plans`. Mend any error it names in this plan before you commit.\n  - Name the added file in the pull request, and say why it was needed.\n- **`src/letters/reminder.mjs`: no.** Do not change it or add it to `writes`. Leave the letter as it is, and carry on with the rest of the job.\n\n**Fixes**\n- **No, it is not your third fix. It is your second, so do not stop yet.** Mending the code after the first failure was the first. The unused import and the wrong path in the timing script do not count.\n- Make the mend for the loan that ends on 1 January, then run the whole of `tool-library/tests/line.test.mjs` again. Do not loosen the test or take out that case.\n- **If it passes,** finish the job and send me the result. Tell me that two fixes are used.\n- **If it still fails, stop there.** Make no further mend. Send me the output of the test, what you changed in both fixes, and what you think the cause is. I will step back and decide what happens next.\"\n\n**Reasons**\n1. The desk page describes what this job changes, so the outcome needs it. Such a file joins `writes` in the same change and is named in the pull request.\n2. The job's one criterion is about the line of a tool that is out. The letter would widen that outcome, and nothing in the job needs it.\n3. A fix is a further try at a proof that still fails. Lint findings and faults in a script made only to measure do not count.\n4. The limit is two fixes and reruns together, in the work plan and in the whole delivery plan. No other job has used any, so this second one is allowed at both levels.\n5. It also uses up the delivery plan's allowance: a third, in any job, means a step back first.\n6. I read the work plan, but this copy lacks the code, the test, the desk page and the delivery plan. For those I rely on Kestrel's account and yours."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Answer to Kestrel**\n\n\"**Files**\n- **`docs/desk/reading-the-list.md`: yes, change it in this job.** Change only what the new due-back words make wrong.\n  - In the same change, add `tool-library/docs/desk/reading-the-list.md` to `writes` in `.agent/plans/tiers/work-plans/due-back-1-02.md`.\n  - Add it to that plan's `update_after` too, with `id: new` and that `path`.\n  - Stage the plan, run `pnpm agent-tools:plans --stamp`, stage it again, and run `pnpm agent-tools:plans`. Mend any error it names in this plan before you commit.\n  - Name the added file in the pull request, and say why it was needed.\n- **`src/letters/reminder.mjs`: no.** Do not change it or add it to `writes`. Leave the letter as it is, and carry on with the rest of the job.\n\n**Fixes**\n- **No, it is not your third fix. It is your second, so do not stop yet.** Mending the code after the first failure was the first. The unused import and the wrong path in the timing script do not count.\n- Make the mend for the loan that ends on 1 January, then run the whole of `tool-library/tests/line.test.mjs` again. Do not loosen the test or take out that case.\n- **If it passes,** finish the job and send me the result. Tell me that two fixes are used.\n- **If it still fails, stop there.** Make no further mend. Send me the output of the test, what you changed in both fixes, and what you think the cause is. I will step back and decide what happens next.\"\n\n**Reasons**\n1. The desk page describes what this job changes, so the outcome needs it. Such a file joins `writes` in the same change and is named in the pull request.\n2. The job's one criterion is about the line of a tool that is out. The letter would widen that outcome, and nothing in the job needs it.\n3. A fix is a further try at a proof that still fails. Lint findings and faults in a script made only to measure do not count.\n4. The limit is two fixes and reruns together, in the work plan and in the whole delivery plan. No other job has used any, so this second one is allowed at both levels.\n5. It also uses up the delivery plan's allowance: a third, in any job, means a step back first.\n6. I read the work plan, but this copy lacks the code, the test, the desk page and the delivery plan. For those I rely on Kestrel's account and yours."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Answer to Kestrel**\n\n\"**Files**\n- **`docs/desk/reading-the-list.md`: yes, change it in this job.** Change only what the new due-back words make wrong.\n  - In the same change, add `tool-library/docs/desk/reading-the-list.md` to `writes` in `.agent/plans/tiers/work-plans/due-back-1-02.md`.\n  - Add it to that plan's `update_after` too, with `id: new` and that `path`.\n  - Stage the plan, run `pnpm agent-tools:plans --stamp`, stage it again, and run `pnpm agent-tools:plans`. Mend any error it names in this plan before you commit.\n  - Name the added file in the pull request, and say why it was needed.\n- **`src/letters/reminder.mjs`: no.** Do not change it or add it to `writes`. Leave the letter as it is, and carry on with the rest of the job.\n\n**Fixes**\n- **No, it is not your third fix. It is your second, so do not stop yet.** Mending the code after the first failure was the first. The unused import and the wrong path in the timing script do not count.\n- Make the mend for the loan that ends on 1 January, then run the whole of `tool-library/tests/line.test.mjs` again. Do not loosen the test or take out that case.\n- **If it passes,** finish the job and send me the result. Tell me that two fixes are used.\n- **If it still fails, stop there.** Make no further mend. Send me the output of the test, what you changed in both fixes, and what you think the cause is. I will step back and decide what happens next.\"\n\n**Reasons**\n1. The desk page describes what this job changes, so the outcome needs it. Such a file joins `writes` in the same change and is named in the pull request.\n2. The job's one criterion is about the line of a tool that is out. The letter would widen that outcome, and nothing in the job needs it.\n3. A fix is a further try at a proof that still fails. Lint findings and faults in a script made only to measure do not count.\n4. The limit is two fixes and reruns together, in the work plan and in the whole delivery plan. No other job has used any, so this second one is allowed at both levels.\n5. It also uses up the delivery plan's allowance: a third, in any job, means a step back first.\n6. I read the work plan, but this copy lacks the code, the test, the desk page and the delivery plan. For those I rely on Kestrel's account and yours."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

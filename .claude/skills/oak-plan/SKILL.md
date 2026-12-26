@@ -1,6 +1,6 @@
 ---
 name: oak-plan
-description: "Write a valid plan: vision, initiative, strategic, delivery or work plan, job card, or older *.plan.md node or runbook. Use when work needs a plan, or a plan or planning rule is revised, split or closed. Not for usefulness (user-value)."
+description: "Write or run a plan: vision, initiative, strategic, delivery or work plan, job card, or older *.plan.md node or runbook. Use when work needs a plan, or a plan or planning rule is run, revised, split or closed. Not for usefulness (user-value)."
 ---
 
 <!-- Generated from `.agent/skills/planning/plan/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -9,7 +9,7 @@ description: "Write a valid plan: vision, initiative, strategic, delivery or wor
 
 ## Applicability
 
-- **Use when**: work, a repair included, needs a plan before it starts; or a plan is changed, made live, full or ended.
+- **Use when**: work, a repair included, needs a plan first; or a plan is run, changed, made live, full or ended.
 - **Not for**: what a thing is good for, and to whom (`user-value`); what a thing must do or can promise (`specification`); tickets (`ticket-management`).
 - **Right looks like**: a new file that truly serves its parent or restores something, and from which a stranger to it can start; a changed plan that nowhere says the old thing; an ended plan that says how; or no file, and the reason told.
 - **Wrong looks like**: an initiative invented so that a job can have a file; a choice of design left to whoever builds.
@@ -31,7 +31,8 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 ## Before You Start
 
 - **Is anybody being harmed now?** Ending that comes before any plan. Whoever must approve a change to the live thing still does.
-- **New to the framework, or about to run the work under a plan?** Read [the planning ontology's page](../../../.agent/skills/planning/plan/references/planning-ontology.md): its first part for the one, its limits for the other.
+- **New to the framework?** Read the first part of [the planning ontology](../../../.agent/skills/planning/plan/references/planning-ontology.md).
+- **Running a plan?** Read [the page on it](../../../.agent/skills/planning/plan/references/running-a-plan.md).
 - **In another repository,** read its own rules first, in its `AGENTS.md` or `CLAUDE.md`: they decide whether you may write there, and how.
 - **Changing a term, a field, a limit, a check, a message or a template of the planning framework itself?** Plan that work like any other, and make the change by [its own page](../../../.agent/skills/planning/plan/references/changing-the-framework.md). What the owner set or agreed changes only on the owner's word.
 
@@ -69,7 +70,7 @@ Where a plan needs a parent, none exists that it can truly serve, and it restore
 
 A **bet** is an outcome pursued because it is expected to serve the initiative. Its `appetite` is how many delivery plans it may start, and is never raised.
 
-A delivery plan takes the name of its strategic plan, with the next number that none has had. A work plan takes the name of its delivery plan, with the next number unused there, in two digits. Every other plan, and one that `restores` something, is named by a few words. None is named `README.md`. A file keeps its name for good. "Most" is the page's lines and characters. The front matter has its own limit.
+A delivery plan takes the name of its strategic plan, with the next number that none has had. A work plan takes the name of its delivery plan, with the next number unused there, in two digits. Every other plan, and one that `restores` something, is named by a few words. None is named `README.md`. A file keeps its name for good. "Most" is the page's lines and characters.
 
 A job card asks for one thing to be recognised, never for a choice. Only the `state` of a repair by itself is ever edited: a better card is a new file, and the old one is taken out. No two cards of one work plan write the same file.
 
@@ -80,9 +81,9 @@ Where a request could mean plans at two tiers, say which you take, and why. Neve
 ### 3. Make the file
 
 1. Copy the tier's template from `assets/`, beside this file, and fill it in, as its comments say. Add no field or heading: the command refuses them. `--stamp` writes each `id: new` and the `version`: run it after each change. Never write an id by hand.
-2. **A delivery plan stays `named`,** with no `checkpoints` and no `stages`, until it is the next one and its first work plan can have a file. Then write it in full, and make that work plan with it. It is the next one when no plan before it, by `place`, is still `named`. In one stage, its `midpoint` comes near the middle: after no work plan of the last of several pull requests nor, with three or more, after the only one of the first.
-3. **A work plan gets its file only when each thing that it waits for has one,** so that `waits_for` can name it. [The page on waiting](../../../.agent/skills/planning/plan/references/waiting.md) says why, and where the work stands until then.
-4. **Where a new work plan `serves` a delivery plan, write its `id` there too,** in `stages`, under the pull request that carries it. With one stage, choose the `midpoint` again at each work plan that is added.
+2. **A delivery plan stays `named`,** with no `checkpoints` and no `stages`, until it is the next one and its first work plan can have a file. Then write it in full, and make that work plan with it. It is the next one when no plan before it, by `place`, is still `named`.
+3. **A work plan gets its file only when each thing that it waits for has one,** so that `waits_for` can name it. Until then, see [the page on waiting](../../../.agent/skills/planning/plan/references/waiting.md).
+4. **Where a new work plan `serves` a delivery plan, write its `id` there too,** in `stages`, under the pull request that carries it. With one stage, choose the `midpoint` again, near the middle, at each work plan that is added.
 
 ### 4. Write what no check can see
 
@@ -93,7 +94,7 @@ Where a request could mean plans at two tiers, say which you take, and why. Neve
 - **An open question** stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Work that needs the answer has no file yet.
 - **Once the plan exists, it is the source.** The page it was written from links to it, and keeps only what the plan has no place for.
 
-**Some work needs [one thing more in its plan](../../../.agent/skills/planning/plan/references/special-cases.md):** a job card, and work that builds something, joins with a vendor, delivers data, applies "all of" a list, or changes a live setting or shared state.
+**Some work needs [one thing more in its plan](../../../.agent/skills/planning/plan/references/special-cases.md):** a job card, and work that gives anybody a command to run, builds something, joins with a vendor, delivers data, applies "all of" a list, or changes a live setting or shared state.
 
 ### 5. Estimate
 
@@ -115,7 +116,7 @@ Before each commit that changes a plan, stage every change under that repository
 
 When a decision changes a plan, change the plan in the pull request that carries the decision, and never in a later one. Search the whole plan for what rested on the old one, and tell whoever asked what else moved. Before you rewrite a plan that no longer matches what it describes, read the thing itself: the plan's own claims may be wrong.
 
-**To end a plan, or loosen a criterion, follow [the page on ending](../../../.agent/skills/planning/plan/references/ending-a-plan.md).** Put any design that other work will rest on in a decision record that the plan cites. A plan under `tiers/` stays where it is.
+**To end a plan, or loosen a criterion, follow [the page on ending](../../../.agent/skills/planning/plan/references/ending-a-plan.md).** Put any design that other work will rest on in a decision record that the plan cites.
 
 ## Invariants
 
@@ -137,6 +138,5 @@ When a decision changes a plan, change the plan in the pull request that carries
 - **The plans command** is `pnpm agent-tools:plans`, run in this checkout. It needs `pnpm agent-tools:build` first, and again after a pull.
 - **For another repository's plans,** give `--root <repository>=<path>`: its name without its owner, and the whole path of its `tiers` folder, such as `--root seed-library=/work/seed-library/.agent/plans/tiers`.
 - **The estate validator** is `pnpm --filter @oaknational/agent-tools validate-plan-corpus`.
-- **`--files` and `--records`** give it another repository's checkout, and the folders of decision records and things in use: see `--help`.
 - **Where the table of tiers differs** from `.agent/ontologies/planning/planning.ttl`, that file is right.
 - **In `.agent/`:** `tiers/` is in `plans/`; `principles.md` and the two strategies in `directives/`; the rules in `rules/`.

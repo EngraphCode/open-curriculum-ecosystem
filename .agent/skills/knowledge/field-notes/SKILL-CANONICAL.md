@@ -202,17 +202,17 @@ When something surprises you, capture it with this shape:
 - **Actual**: what actually happened
 - **Why expectation failed**: what was wrong or incomplete in the mental model
 - **Behaviour change**: what you should do differently next time
-- **Source plane**: `active` | `operational` | `executive` (optional — see
-  Cross-Plane Origin Tag below)
+- **Source plane**: `active` | `operational` | `executive` (required for
+  executive-memory drift: see Cross-Plane Origin Tag below)
 ```
 
 Use this for both negative and positive surprise. If a surprise keeps
 reappearing, it is a candidate for the skill, role template, check or
 code that is open when it matters, a governance update, or an ADR.
 
-### Cross-Plane Origin Tag (optional)
+### Cross-Plane Origin Tag
 
-`Source plane: <plane>` is an optional origin tag naming the memory plane
+`Source plane: <plane>` is an origin tag naming the memory plane
 whose content the observation is *about* (per the three-plane taxonomy in
 [`.agent/directives/orientation.md`](../../../directives/orientation.md)
 and [PDR-030 Plane-Tag Vocabulary](../../../practice-core/decision-records/PDR-030-plane-tag-vocabulary.md)).
@@ -222,8 +222,9 @@ and [PDR-030 Plane-Tag Vocabulary](../../../practice-core/decision-records/PDR-0
   matrix, surface matrix, stable canonical paths). Routes through the
   executive-memory feedback loop defined in
   [PDR-028](../../../practice-core/decision-records/PDR-028-executive-memory-feedback-loop.md).
-  See [`.agent/rules/executive-memory-drift-capture.md`](../../../rules/executive-memory-drift-capture.md)
-  for when the tag is required.
+  Required whenever session evidence contradicts, or finds a gap in, a file in
+  `.agent/memory/executive/`: without the tag, `graduate` step 5 treats the note
+  as ordinary learning.
 - **`Source plane: operational`** — the observation is about continuity
   state (thread next-session records, the repo-continuity
   contract). Routes through the session handoff's refresh of the affected

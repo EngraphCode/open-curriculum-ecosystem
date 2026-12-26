@@ -2,6 +2,16 @@
 
 **Status**: Accepted
 **Date**: 2026-03-04
+**Amended**: 2026-12-26 — the rule `apply-architectural-principles`, named
+below as an example, in the many-to-one pattern and in the table of triggers,
+is retired: `principles.md`, which every session reaches through `AGENT.md`,
+holds what it pointed to.
+
+**Amended**: 2026-12-26 — `CLAUDE.md` and `AGENTS.md` carry, beside the pointer to `AGENT.md`,
+the few short texts that every agent needs at every start: the ten start sentences, and the texts
+on the field notes and on agents' pronouns. The rule `field-notes-always-active`, named below as an
+example and in the table of triggers, is retired, and the text on the field notes does its work.
+
 **Amended**: 2026-12-06 — the Skills Structure Contract's naming clause: modes of one
 skill are reference files under it, not sibling skills. Owner-directed; see the 2026-12-06
 amendment below.

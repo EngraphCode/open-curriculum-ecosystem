@@ -452,6 +452,12 @@ hydrations, the graduation would mark this PDR as `Superseded by
 
 ## Amendment Log
 
+### 2026-12-26 — An entry file may carry the few texts that every agent needs
+
+Beside its pointer, an entry-point file may hold short texts that every
+agent needs at every start, because what a pointer names is not loaded
+with it. Everything else stays behind the pointer.
+
 ### 2026-12-04 — The exercised platforms are Claude Code and Codex
 
 The owner narrowed the platforms this estate renders adapters for:
