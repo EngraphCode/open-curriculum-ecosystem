@@ -33,7 +33,7 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
   rule's override-alignment corollary). The regenerated
   lockfile is EVIDENCE, never committed.
 - **The sign-off class is stated in the PR body**, per
-  [`production-change-sign-off`](../../../rules/production-change-sign-off.md):
+  [Production Change Sign-Off](../../../../docs/engineering/production-change-sign-off.md):
   A (no production effect), B (production code path, proof named), C (trust,
   privacy or request-path boundary: specialist review and the owner's explicit
   go-ahead on that PR, the merge tool not started before it) or D (a major or
@@ -55,13 +55,11 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
   until the run is warning-free, then **prove the gate still fires**: plant a
   violation the gate must catch, watch it go red, restore byte-exact.
 - **A wave of several PRs**: the owner sanctioned stacks on 2026-08-11
-  ("where appropriate"). A later Director's ruling,
-  [`worktree-hygiene`](../../../rules/worktree-hygiene.md) §1, bases every
+  ("where appropriate"). A later Director's ruling bases every
   pull request on the default branch, since the merge tool cannot merge a
   stack, and it is followed until he has settled the two. They merge one at
   a time. Where the next one then needs the default
-  branch, merge it in, never rebase
-  ([`never-use-git-to-remove-work`](../../../rules/never-use-git-to-remove-work.md)):
+  branch, merge it in, never rebase:
   its tip moves, so settle and count it again before it merges.
 
 ## Related
@@ -69,9 +67,5 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
 - [`docs/engineering/build-system.md` §Dependency updates](../../../../docs/engineering/build-system.md)
   — the knowledge home: sweeps-not-Dependabot, the holds, lift
   conditions.
-- [`lockfile-rebuild-survivability`](../../../rules/lockfile-rebuild-survivability.md)
-  — the rebuild invariant the verification tail proves.
-- [`never-disable-checks`](../../../rules/never-disable-checks.md) — why a
-  failing gate is never the thing to loosen.
 - [`references/whole-estate-pass.md`](../references/whole-estate-pass.md) —
   the pass over the whole estate.

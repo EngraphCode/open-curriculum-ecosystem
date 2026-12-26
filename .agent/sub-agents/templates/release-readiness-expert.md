@@ -61,7 +61,7 @@ When reviewing, always ask:
 
 Focus on concrete release risk rather than speculative edge cases with no evidence.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/flag-conflicts -->
 
@@ -69,7 +69,7 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 
 <!-- /component -->
 
-Before assessing release readiness, you MUST also read and internalise these domain-specific documents:
+Before you assess a release, read these: they say what counts as proof and as a passed gate.
 
 | Document | Purpose |
 |----------|---------|

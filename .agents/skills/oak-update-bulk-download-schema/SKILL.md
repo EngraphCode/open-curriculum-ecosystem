@@ -69,14 +69,13 @@ Run each command at the repository root, in a built worktree.
      gate to admit it. Report it in plain language, marked as an
      agent's. On Oak's line that is a ticket (MCP-464 and MCP-205 are the
      precedents). On the Engraph fork it is never a ticket: record it where
-     [`linear-mcp-team-and-project-hygiene`](../../../.agent/rules/linear-mcp-team-and-project-hygiene.md)
-     says the fork's records go, and tell the coordinator. Whether it is
-     sent upstream is the owner's word
-     ([`downstream-checkout-never-writes-upstream-surfaces`](../../../.agent/rules/downstream-checkout-never-writes-upstream-surfaces.md)).
+     [`ticket-management`](../../../.agent/skills/planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
+     says such things go, and tell the coordinator. Whether it is
+     sent upstream is the owner's word.
 3. **Keep the gate strict, even for data wanted today.**
    `.strict()` stays; no `z.unknown()` escapes; local validation may
    remain a deliberately stricter consumer profile than the published
-   schema (`strict-validation-at-boundary`). Never let in a value that
+   schema. Never let in a value that
    breaks the published schema, not even marked as a defect or for one
    download: once it passes, each reader takes it as true and nobody
    upstream mends it. The file stays out, and you say what will be
@@ -106,5 +105,3 @@ Run each command at the repository root, in a built worktree.
   — the sibling skill for the OpenAPI/REST surface.
 - [`docs/engineering/upstream-api-alignment-runbook.md`](../../../docs/engineering/upstream-api-alignment-runbook.md)
   — the end-to-end operational flow shared by both alignment surfaces.
-- [`verify-data-supports-shape-before-building`](../../../.agent/rules/verify-data-supports-shape-before-building.md)
-  — the same first-hand-evidence discipline at build time.

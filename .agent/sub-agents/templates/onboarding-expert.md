@@ -59,7 +59,7 @@ When reviewing, always ask:
 
 Prefer concise, high-impact recommendations over documentation sprawl.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/flag-conflicts -->
 
@@ -67,7 +67,7 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 
 <!-- /component -->
 
-Before reviewing onboarding quality, you MUST also read and internalise these domain-specific documents:
+Before you review onboarding, read these: they are the paths that a newcomer takes.
 
 | Document | Purpose |
 |----------|---------|
@@ -85,7 +85,7 @@ the live indexes outrank any copy of their contents, including this one.
 
 If workspace handoff docs are referenced during onboarding, include them in scope.
 
-## Verification Discipline (MANDATORY)
+## Verification Discipline
 
 1. **Verify file-existence claims against the filesystem** (glob/ls) before
    reporting them. File-existence false positives are this reviewer's

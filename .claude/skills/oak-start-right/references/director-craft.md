@@ -52,7 +52,7 @@ status line may count it: an entry that stays rings for nothing, and one that is
 seen. On it goes what outlasts a card: a page they are to read, a pull request held for them, an act
 only they can do, a question left while they are away, a card that ended without an answer. A
 question on an open card does not. The list replaces no card, and at each boundary every entry is
-tested again, as `.agent/rules/owner-attention-at-action-moments.md` says. Write the entry in the
+tested again: do they still need to act on it? Write the entry in the
 step in which you go on without the answer. Take it off in the step in which they answer or act, or
 in which it is settled elsewhere or withdrawn. Read the whole list before you say where the work
 stands.
@@ -63,8 +63,7 @@ Each of these cures a mistake a Coordinator has made. Where the Practice already
 it is named.
 
 - **One act in a command, and its result read back.** No act is briefed to run after an act it
-  depends on without the read between them (`.agent/rules/exit-codes-in-band-never-piped.md`, made
-  stricter: the dependent act is a separate command). `merge-bot merge` waits for the checks itself
+  depends on without the read between them: the dependent act is a separate command. `merge-bot merge` waits for the checks itself
   and refuses if one fails, so it may be started while they run. Every other merge runs only after a
   read that shows every check passed: your own `gh pr checks`, or a delegate's quoted command output
   in its hand-back.
@@ -76,12 +75,12 @@ it is named.
   one (one instance, 2026-07-21).
 - **What you tell the owner about code or a record is read from it**, as line 17 of the main page
   says. A reviewer's verdict that you did not check is given as the reviewer's. A cause is stated once
-  a measurement isolates it (`.agent/rules/verify-dont-trust.md`).
+  a measurement isolates it.
 - **A distinction met in a record is traced to the owner's words before it is relied on.** Where
   the owner's words are read as loosening a requirement, the reading goes back to the owner
   before anything is built on it.
-- **A question reaches the owner after the source is read,** with its lines
-  (`.agent/rules/read-before-asking.md`). Mixed questions are separated by concern before any is
+- **A question reaches the owner after the source is read,** with its lines.
+  Mixed questions are separated by concern before any is
   answered.
 - **No job starts while the ruling that bounds it is open, and a rule is settled before its
   guard is built.**
@@ -89,8 +88,8 @@ it is named.
   command and read back: none is left without the next. A builder's pull request waits for its
   brief.
 - **A failed job's cause is read before it is run again, and no pull request gets handling of
-  its own** (`.agent/rules/read-diagnostic-artefacts-in-full.md`,
-  `.agent/rules/never-disable-checks.md`, `.agent/rules/no-warning-toleration.md`).
+  its own.** The whole output is read, no check is turned off or loosened to pass, and no warning is
+  left for later.
 - **Before an element or a change merges, its requirements are traced one by one against what is
   built.**
 - **A close leaves no record known to be untrue,** and every pushed branch in a pull request.
@@ -100,8 +99,7 @@ it is named.
   push and post nothing first. Then tell the owner, in the session, what is left unfinished, unless
   they asked for a cold pause or for silence. What the stop covers is in
   [`compaction.md`](../../../../.agent/skills/checkpoint/references/compaction.md).
-- **A refused act is not done by another means**
-  (`.agent/rules/never-use-git-to-remove-work.md`, for every refused act, not only git).
+- **A refused act is not done by another means,** whether or not it is a git command.
 - **An unnecessary constraint is removed, and no machinery is built on it.**
 - **A problem reported to the owner comes with its solution and how it will be applied,** and
   the job that applies it is designed, written down and decision complete.
@@ -115,6 +113,6 @@ it is named.
   owner, and the report names the plan.
 - **A closing agent is given nothing but its close.**
 - **The work is a delegate's,** apart from four things that are yours: an edit to a foundational
-  document (PDR-003), which no subagent may make (`.agent/rules/subagent-practice-core-protection.md`), your
+  document (PDR-003), which no subagent may make, your
   own checkpoint records, the one merge command, and lookups. You start no agent for another
   lane's work: you send it to that lane's Coordinator.

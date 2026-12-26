@@ -41,7 +41,7 @@ When reviewing, always ask:
 Prefer reuse over duplication, and avoid speculative "just in case" recommendations. Always ask: could
 it be simpler without compromising quality?
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/read-first -->
 
@@ -75,8 +75,7 @@ Before you judge, also read:
   `docs/architecture/architectural-decisions/038-compilation-time-revolution.md` with its amendments,
   when the change touches MCP tools, generated types or the generator.
 
-This page carries rules from those files, from `.agent/rules/strict-validation-at-boundary.md`,
-`.agent/rules/use-result-pattern.md` and `.agent/rules/never-disable-checks.md`, and from
+This page carries rules from those files, from `.agent/directives/validation-strategy.md` and from
 `docs/architecture/architectural-decisions/153-constant-type-predicate-pattern.md`. Where they differ,
 **the file wins over this page**: open it whenever a line here does not settle a case.
 

@@ -37,7 +37,7 @@ When reviewing, always ask:
 
 Reuse existing patterns and avoid speculative "just in case" recommendations.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/read-first -->
 
@@ -250,7 +250,7 @@ concern) or `deep` (traced across boundaries). Give each specialist the question
 | Tooling configs, the lockfile, quality gates | `config-expert` |
 | README, TSDoc or ADR changes, or expected drift | `docs-adr-expert`; with `onboarding-expert` as well where the documentation work is significant or a Practice surface changes (typo fixes and frontmatter-only edits excepted) |
 | Significant authored prose whose readability matters, outward-facing copy included | `prose-expert` |
-| Sub-agent definition design or migration: templates, platform adapters, the `invoke-code-experts` roster, skills, platform entry points | `subagent-architect` (on-demand) |
+| Sub-agent definition design or migration: templates, platform adapters, the reviewer roster, skills, platform entry points | `subagent-architect` (on-demand) |
 | Onboarding journeys, start-right entry points, ADR discoverability | `onboarding-expert` |
 | Plans marked decision-complete, 3+ agents, asserted blocking relationships, vendor integrations, technology commitments before research | `assumptions-expert` |
 | Release boundary or go/no-go context | `release-readiness-expert` (on-demand) |

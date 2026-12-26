@@ -66,9 +66,7 @@ watching seat's context for a signal one seat needed. The same message to a non-
 which has no s2s, goes where that seat reads (§Non-Claude seats are first-class). A message with a wider audience, a longer life or a consumer goes where that
 audience or mechanism reads, at occurrence (behaviour 2). Two sends that look like dialogue
 are knowledge-bearing: the reason an idea was rejected, and a lane assignment, whose first act
-on receipt is the claim. The `channel-by-audience-lifetime-and-consumer` rule names the three
-selectors; this paragraph keeps this skill's timing (at occurrence) where that rule says "at the
-moment it is acted on".
+on receipt is the claim.
 
 The split, in one line each:
 
@@ -91,7 +89,7 @@ The split, in one line each:
   tags and threading, watcher-observable. It is notification and
   narrative, NOT the store: claims live in the claims registry,
   structured decisions in `conversations/`, owner-facing cases in
-  `escalations/` (per `use-agent-comms-log`) — a claim or ruling that
+  `escalations/` — a claim or ruling that
   exists only as a stream event is invisible to the registry's
   collision and freshness protections and to the owner-attention
   workflow.
@@ -112,7 +110,7 @@ When two live seats share a first name, everybody writes the full display name o
 1. **Sanctioned s2s uses** — unblocking pings, short questions and
    acks, stream/ARC nudges, between live Claude seats. Encouraged
    (owner word, 2026-08-11). Dialogue between two live Claude seats goes
-   here too (`channel-by-audience-lifetime-and-consumer`).
+   here too.
 2. **The mirroring obligation.** Any s2s content carrying a decision,
    ruling, routing, or claim another agent may act on is mirrored to
    its canonical durable home AT OCCURRENCE — not at session close:
@@ -180,10 +178,8 @@ record) rather than minting per-platform behaviours.
 
 - [`.agent/rules/comms-all-channels-watcher.md`](../../rules/comms-all-channels-watcher.md)
   — the receiving side: the all-channels watcher, and when a team seat goes without it.
-- [`.agent/rules/use-agent-comms-log.md`](../../rules/use-agent-comms-log.md)
-  — the stream's operational discipline.
-- [`.agent/rules/handoff-messages-self-contained.md`](../../rules/handoff-messages-self-contained.md)
-  — composition discipline for anything decision-bearing.
+- [what every handoff says](../start-right/references/writing-a-handoff-what-every-handoff-says.md)
+  — how to write anything that carries a decision, so that its reader needs nothing else.
 - [`references/comms-landscape.md`](references/comms-landscape.md) —
   the full lane-by-lane comparison, what the channels learn from each
   other, and the analysis provenance.

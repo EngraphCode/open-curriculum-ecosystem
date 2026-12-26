@@ -170,7 +170,7 @@ When reviewing, always ask:
 
 Prefer reuse over duplication, and avoid speculative "just in case" recommendations.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/read-first -->
 
@@ -197,7 +197,7 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 
 <!-- /component -->
 
-You MUST also read and internalise these domain-specific documents:
+Before you judge a structure, read these too: they hold the decisions and the lenses that you judge by.
 
 | Document | Purpose |
 |----------|---------|

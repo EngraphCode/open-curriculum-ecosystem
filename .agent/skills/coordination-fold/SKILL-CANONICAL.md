@@ -37,9 +37,7 @@ Immediately before each push from the coordination worktree, check by name each 
 dirty at that moment, as [precondition 2](references/fold-start.md) says.
 
 **The branch carries shared coordination-home state only** — fleet state, doctrine and
-memory surfaces, the class
-[`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md)
-clause 4 names. At the trigger check, read the commits since the cut: a work product with its
+memory surfaces. At the trigger check, read the commits since the cut: a work product with its
 own review contract (a report, a source change, a plan under active edit) belongs on a
 branch of its own, in the lane whose work it is; where no lane has it, the Lead gives it to one at
 claim time. One found already on the
@@ -93,10 +91,3 @@ Read each file in full at the moment its row names, before acting there.
 - [`references/cutting-the-branch.md`](references/cutting-the-branch.md)
   — how a coordination branch is named and cut, and why the name has a
   suffix.
-- [`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md)
-  — the doctrine: the rotation trigger and what rides the branch.
-- [`silence-is-never-liveness`](../../rules/silence-is-never-liveness.md)
-  — the settle watch and heartbeat re-arm discipline.
-- [`stage-by-explicit-pathspec`](../../rules/stage-by-explicit-pathspec.md),
-  [`never-use-git-to-remove-work`](../../rules/never-use-git-to-remove-work.md)
-  — the sweep's git discipline.

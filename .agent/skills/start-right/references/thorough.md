@@ -21,7 +21,7 @@ Enforce this file's directives in the current session before substantial work. I
 4. Convert the workflow content into active commitments for this session:
    - let the hooks run the quality gates, and read and cure a refusal through the `gates` skill;
    - read the foundation again at each step back of the plan you work under;
-   - enforce reviewer invocation discipline per `invoke-code-experts`;
+   - have each change that is not trivial reviewed, as §Sub-agent Reviews says;
    - check live claims, comms, and git state before edits or a commit.
 5. Post a concise grounding summary to the user that confirms the thorough
    workflow is active.
@@ -64,21 +64,18 @@ grounding pass.
 ## Active-Claims Registry
 
 Before any edit, read `.agent/state/collaboration/active-claims.json` and
-apply the [`register-active-areas-at-session-open`](../../../rules/register-active-areas-at-session-open.md)
-rule. Also scan `.agent/state/collaboration/shared-comms-log.md`, any open
+list the areas that you intend to touch. Also scan `.agent/state/collaboration/shared-comms-log.md`, any open
 `.agent/state/collaboration/conversations/*.json` files, and any active
 `.agent/state/collaboration/escalations/*.json` files for the thread
 or areas you will touch. Bootstrap fast-path: if no entries other than
 your own exist and the comms log shows no live peer, the session is solo:
-record your claim and proceed without broadcasts (`use-agent-comms-log`
-§Scale ceremony to the audience).
+record your claim and proceed without broadcasts.
 On overlap, consult the generated log and decision
 threads before deciding how to coordinate (proceed with caution, ping,
 append/open a decision thread, request a sidebar, record a joint
 decision, open or close an escalation, or ask the owner; in a team with a
 Coordinator, every other seat takes an escalation or a question for the owner to its
-Coordinator, as [`route-blocks-and-questions-to-coordinator`](../../../rules/route-blocks-and-questions-to-coordinator.md)
-says). Then register
+Coordinator). Then register
 your own claim covering the areas you intend to touch, using the
 collaboration-state helper when available.
 
@@ -183,7 +180,7 @@ Work leaves behind it, where it applies, and a plan does not repeat it:
 
 ## Sub-agent Reviews
 
-Invoke sub-agent reviewers per the `invoke-code-experts` rule after making changes. The rule contains the full invocation matrix, timing tiers, quick-triage checklist, worked examples, and copy/paste-ready platform-specific invocation examples.
+After a change that is not trivial, have it reviewed: `code-expert` first, which says who else is needed. In a team with a Coordinator, ask the Coordinator to start the reviewers. Which reviewer fits which change, and when, is in `.agent/memory/executive/invoke-code-experts.md`.
 
 ## Quality Gates
 
