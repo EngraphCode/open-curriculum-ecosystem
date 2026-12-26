@@ -423,6 +423,25 @@ describe('loadFrontMatter, on files with a fault', () => {
     expect(second).toContain('alpha/a.md');
   });
 
+  it('gives a copied plan one fault, whatever its parts, and one more for a part of a third plan', async () => {
+    const parts = `criteria:\n  - id: ${TWO}\n  - id: ${THREE}`;
+    const files = [
+      file('a.md', `id: ${ONE}`, parts),
+      file('b.md', `id: ${ONE}`, parts),
+      file('c.md', `id: ${THREE}`),
+    ];
+    const result = await loadFrontMatter(files, OPTIONS);
+
+    const told = result.ok ? [] : result.error.map(({ path, message }) => `${path}: ${message}`);
+    expect(told).toStrictEqual([
+      `a.md: The id ${ONE} is taken by alpha/b.md as well.`,
+      `a.md: The id ${THREE} is taken by alpha/c.md as well.`,
+      `b.md: The id ${ONE} is taken by alpha/a.md as well.`,
+      `b.md: The id ${THREE} is taken by alpha/c.md as well.`,
+      `c.md: The id ${THREE} is taken by alpha/a.md and alpha/b.md as well.`,
+    ]);
+  });
+
   it.each(['Work Plan', '3'])('refuses the type %s of a file', async (type) => {
     const result = await loadFrontMatter([file('1.md', `id: ${ONE}`, `type: ${type}`)], OPTIONS);
 

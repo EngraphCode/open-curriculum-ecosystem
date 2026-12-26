@@ -110,12 +110,16 @@ function notAGraph({ message, cause }: Pick<PlanFault, 'message' | 'cause'>): Pl
   return cause === undefined ? fault : { ...fault, cause };
 }
 
-/** Each id of a file that the file gives twice, or that another file gives too. */
+/**
+ * Each id of a file that the file gives twice, or that another file gives too. Of a file with the
+ * `id` of the plan itself only that is said: it is a copy, so its parts have the same ids as well.
+ */
 function duplicatesOf(plan: ReadPlan, plans: readonly ReadPlan[]): readonly PlanFault[] {
   const own = idsOf(plan.ids);
   return [...new Set(own)].flatMap((id): readonly PlanFault[] => {
     const places = plans
       .filter((other) => other !== plan && idsOf(other.ids).includes(id))
+      .filter((other) => id === plan.ids.plan || other.ids.plan !== plan.ids.plan)
       .map(({ origin }) => `${origin.repository}/${origin.path}`);
     const here = own.indexOf(id) === own.lastIndexOf(id) ? [] : ['another place in this file'];
     const taken = [...here, ...places].join(' and ');
