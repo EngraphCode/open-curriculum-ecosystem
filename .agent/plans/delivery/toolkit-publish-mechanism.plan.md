@@ -88,7 +88,7 @@ Use the explicitly authorised scope and repository release version.
   treats each package's publish as idempotent, re-runs to completion after a
   partial failure, and marks the release done only when the whole published
   set resolves from a clean store. Provenance is required for a public
-  publish: the release job already grants `id-token: write` for Turbo OIDC; bind the actual npm trusted-publisher/provenance path before publishing, and AC1 checks the attestation on the registry.
+  publish: the release job grants no `id-token: write`, so add it with the publish step; bind the actual npm trusted-publisher/provenance path before publishing, and AC1 checks the attestation on the registry.
   Nothing publishes live until the installability smoke below is green for
   every package in the set.
 - **Installability.** One packed-form smoke is to cover every publishable
