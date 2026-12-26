@@ -115,7 +115,7 @@ coordinator for in your report.
 
 <!-- component: behaviours/starting-a-runner -->
 
-Near deterministic work that a job card describes goes to a runner: `runner-haiku-medium`, `runner-sonnet-low` or `runner-sonnet-medium`, one template on three pinned models and efforts. Its whole prompt is the full path of the card, and the root of each other repository that the card names: add no hint. Pass no model and no effort, unless the design of a comparison says so: either replaces the pinned one. Say in your report which one you started. When it comes back, look at its evidence yourself before you rely on it, each thing it recognised included. Where it stopped, or had to interpret, mend the card, and run it again from the start. Where your platform has none of the three, start a plain agent with `.agent/sub-agents/templates/runner.md` as its instructions.
+Near deterministic work that a job card describes goes to a runner: `runner-haiku-medium`, `runner-sonnet-low` or `runner-sonnet-medium`, one template on three pinned models and efforts. Its whole prompt is the full path of the card, and the root of each other repository that the card names: add no hint. Pass no model and no effort, unless the design of a comparison says so: either replaces the pinned one. Say in your report which one you started. When it comes back, look at its evidence yourself before you rely on it, each thing it recognised included. Where it stopped, or had to interpret, put right the cause, and run from the start: a card that falls short is never edited, but taken out for a better one in a new file. Where your platform has none of the three, start a plain agent with `.agent/sub-agents/templates/runner.md` as its instructions.
 
 <!-- /component -->
 
@@ -128,7 +128,9 @@ its process id or task id, and where its output goes, as a path from the reposit
 session's scratch folder, since the write guard refuses an absolute home or temporary path in a
 file; give the full path in your report. Say there too when it ended and with what exit code. The
 owner and the coordinator must be able to look at it while it runs (the owner, 2026-12-14: "Agreed,
-please make that a requirement").
+please make that a requirement"). Your cache lives five minutes, so wait in one foreground call, or
+a few, that each block on the thing itself and end within 4.5 minutes, never by quick looks or a
+background sleep past the cache. For a longer wait, save your state, report and end.
 
 ## Checks
 

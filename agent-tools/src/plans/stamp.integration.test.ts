@@ -145,11 +145,11 @@ describe('a stamp', () => {
     expect(await agreedAs('DeliveryPlan', 'live')).toBe(await agreedAs('DeliveryPlan', 'written'));
   });
 
-  it('makes an agreement to a plan that is only named one to its outline', async () => {
+  it('makes an agreement to a plan one to all that it says, though it is only named', async () => {
     const more = PLAN.replace('It is so', 'It is not so');
     const other = PLAN.replaceAll('One', 'Two');
 
-    expect(await agreedAs('DeliveryPlan', 'named', more)).toBe(
+    expect(await agreedAs('DeliveryPlan', 'named', more)).not.toBe(
       await agreedAs('DeliveryPlan', 'named'),
     );
     expect(await agreedAs('DeliveryPlan', 'named', other)).not.toBe(

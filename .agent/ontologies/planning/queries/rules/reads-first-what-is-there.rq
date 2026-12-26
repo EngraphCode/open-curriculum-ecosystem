@@ -6,16 +6,14 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?subject plan:readFrom ?from ;
-    plan:filePath ?file ;
-    plan:findsFirst ?holder .
+  ?subject plan:findsFirst ?holder .
   ?holder plan:path ?where .
   FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
   BIND(STRBEFORE(?where, "/") AS ?repository)
   ?run plan:readsFilesOf ?repository .
   ?place plan:placeName ?where .
   FILTER NOT EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }
-  BIND(?where = CONCAT(?from, "/", ?file) AS ?isItself)
+  BIND(EXISTS { ?place plan:fileOf ?subject } AS ?isItself)
   FILTER(
     ?isItself
     || (NOT EXISTS { ?place plan:foundAs ?found } && NOT EXISTS {

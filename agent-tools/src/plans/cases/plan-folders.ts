@@ -1,0 +1,24 @@
+/**
+ * The folder of its repository in which the plans of a case lie, where a case says one.
+ *
+ * @packageDocumentation
+ */
+
+import type { PlanText } from '@oaknational/graph-ingest/front-matter';
+
+import { planIn } from '../read-roots.js';
+
+/** Each plan with its path from the top of its repository, made as the command makes it from a checkout. */
+export const inFolders = (
+  plans: readonly PlanText[],
+  folders: ReadonlyMap<string, string>,
+): readonly PlanText[] =>
+  plans.map((plan) => {
+    const { repository, path, text } = plan;
+    const plansFolder = folders.get(repository);
+    if (plansFolder === undefined) {
+      return plan;
+    }
+    const file = { path: `${plansFolder}${path}`, text };
+    return { ...plan, ...planIn(repository, { top: '', plansFolder }, file) };
+  });

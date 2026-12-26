@@ -102,7 +102,7 @@ export interface MapRow {
 /** What a row has in one column, where it has anything. */
 export const textOf = (row: Row, column: string): string | undefined => row.get(column)?.value;
 
-function badRow(query: string, what: string): Result<never, AnswerError> {
+export function badRow(query: string, what: string): Result<never, AnswerError> {
   return err({
     name: 'bad-answer',
     message: `A row of ${query} has ${what}. Mend the query, and not the plans.`,

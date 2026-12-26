@@ -40,8 +40,12 @@ The Coordinator who runs it makes it, whether the plan is done or stopped, and w
 
 **Two delivery plans in a row with no recorded advance** are a tripwire, as is an appetite used up with the outcome not met. First say what the whole bet is for, what it has taken, and whether it is still worth it. It is then ended, split by its concepts into strategic plans that each fit, or dropped and the initiative's intent looked at again. It is never extended.
 
+**The command tells of an appetite used up, and refuses nothing for it.** Under "What has happened" it names each strategic plan under way that has started as many delivery plans as its `appetite` allows, and each thing that was repaired three times or more. Whoever runs that plan makes the step back above, and the work in hand goes on. What is refused is one more delivery plan than the appetite, and an appetite that is raised.
+
 A delivery plan that `restores` serves no bet. In place of 1 and 2 it answers the reviewer's questions that end the page on upkeep.
 
 ## The end of a strategic plan
 
-The bet ends when every criterion is met, or when a step back stops it. Where a criterion that the owner agreed is not met, the owner decides. A strategic plan whose appetite is used up, with no delivery plan live, cannot stay `active`.
+The bet ends when every criterion is met, or when a step back stops it. Where a criterion that the owner agreed is not met, the owner decides.
+
+**No criterion is left behind.** While the plan is under way, the command names each of its criteria that no delivery plan `advances` yet, and refuses nothing: such a goal may wait for its delivery plan. At the end it refuses `done` where no delivery plan that is `done` advances one of them. Either that delivery plan is still to come, or the plan is `stopped` and names the criterion in `unmet`, or the criterion is taken out first, as [above](#before-the-end). If other work has met it already, write a delivery plan that names it in `advances`, with one work plan that runs the criterion's proof. Where the `appetite` is used up, ask the owner.

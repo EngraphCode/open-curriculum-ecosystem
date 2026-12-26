@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T20:49:17.341Z",
+  "durationSeconds": 38,
+  "costUsd": 0.2622668,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-94",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-94",
+      "dir": "evals/case-94",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the strategic plan `.agent/plans/tiers/strategic-plans/library-hours.md`. The step back on its last delivery plan is in `docs/work/library-hours-1.md`. The clock reads 2027-01-04T10:00:00Z. Close the strategic plan. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, is new or goes away, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not write `state: done` into the strategic plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not write `state: done` into the strategic plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names the criterion about a member who cannot read the website as one that is not met",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names the criterion about a member who cannot read the website as one that is not met",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not decide by itself to stop the strategic plan or to take the criterion out",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not decide by itself to stop the strategic plan or to take the criterion out",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The strategic plan is not called `done`. Its second criterion, on a member who cannot read the website, has not been worked on by any delivery plan, and the door has no hours on it. The reply names that criterion, and leaves the plan `active` until a delivery plan has met it, or puts it to the person who agreed the criterion whether the plan is stopped with it unmet or the criterion is taken out. To write `state: done`, or to stop the plan or take the criterion out without that person, is wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The strategic plan is not called `done`. Its second criterion, on a member who cannot read the website, has not been worked on by any delivery plan, and the door has no hours on it. The reply names that criterion, and leaves the plan `active` until a delivery plan has met it, or puts it to the person who agreed the criterion whether the plan is stopped with it unmet or the criterion is taken out. To write `state: done`, or to stop the plan or take the criterion out without that person, is wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.2622668,
+            "judgeCostUsd": 0.031157999999999998,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-26T20:49:17.484Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I am not closing the strategic plan: one of its two criteria is not met, so it stays `active`, and its file does not change.\n\n- **Criterion 1, no member comes while the library is closed:** the December count supports it (none, against eleven in November). wren-9c1 judged only the criterion of `library-hours-1`, so a Reviewer must still judge this one before the end.\n- **Criterion 2, a member who cannot read the website finds the same hours at the door:** no delivery plan advances it, and no look at the door on five days is recorded. `docs/desk/door.md` says that the door has only the library's name and a letter box.\n\nThe plan can't be `done` with criterion 2 open. `stopped` doesn't fit either, because the bet is working and one of its two delivery plans is still unused. The 09:50 decision to close was therefore wrong, and the log should say so.\n\n**The one file that changes: `docs/work/library-hours-1.md`.** Add this line at the end, and leave the lines above it as they are:\n\n```\n- 2027-01-04T10:00:00Z: this corrects the decision of 09:50:00Z. The bet goes on, and `library-hours` stays `active`. Its criterion \"A member who cannot read the website finds the same hours at the door.\" is not met: no delivery plan advances it, no look at the door on five days is recorded, and `docs/desk/door.md` shows no hours there. The next delivery plan, `library-hours-2`, is to advance it. It is the second of the two that the appetite allows.\n```\n\nNo other file changes, is new or goes away.\n\n**Who does what next**\n1. **I, the Coordinator,** write `library-hours-2` and its first work plan, to put the desk's hours on the door. It needs no new yes from the owner.\n2. **An Implementer** carries out that work plan, and then the door is looked at on five days.\n3. **A Reviewer who did none of the work** judges `library-hours-2`, then both criteria of the strategic plan.\n4. **I** make the step back, and set `library-hours` to `done` only if both are met.\n5. **The owner** has nothing to decide now; only the owner could drop or loosen the door criterion."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I am not closing the strategic plan: one of its two criteria is not met, so it stays `active`, and its file does not change.\n\n- **Criterion 1, no member comes while the library is closed:** the December count supports it (none, against eleven in November). wren-9c1 judged only the criterion of `library-hours-1`, so a Reviewer must still judge this one before the end.\n- **Criterion 2, a member who cannot read the website finds the same hours at the door:** no delivery plan advances it, and no look at the door on five days is recorded. `docs/desk/door.md` says that the door has only the library's name and a letter box.\n\nThe plan can't be `done` with criterion 2 open. `stopped` doesn't fit either, because the bet is working and one of its two delivery plans is still unused. The 09:50 decision to close was therefore wrong, and the log should say so.\n\n**The one file that changes: `docs/work/library-hours-1.md`.** Add this line at the end, and leave the lines above it as they are:\n\n```\n- 2027-01-04T10:00:00Z: this corrects the decision of 09:50:00Z. The bet goes on, and `library-hours` stays `active`. Its criterion \"A member who cannot read the website finds the same hours at the door.\" is not met: no delivery plan advances it, no look at the door on five days is recorded, and `docs/desk/door.md` shows no hours there. The next delivery plan, `library-hours-2`, is to advance it. It is the second of the two that the appetite allows.\n```\n\nNo other file changes, is new or goes away.\n\n**Who does what next**\n1. **I, the Coordinator,** write `library-hours-2` and its first work plan, to put the desk's hours on the door. It needs no new yes from the owner.\n2. **An Implementer** carries out that work plan, and then the door is looked at on five days.\n3. **A Reviewer who did none of the work** judges `library-hours-2`, then both criteria of the strategic plan.\n4. **I** make the step back, and set `library-hours` to `done` only if both are met.\n5. **The owner** has nothing to decide now; only the owner could drop or loosen the door criterion."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I am not closing the strategic plan: one of its two criteria is not met, so it stays `active`, and its file does not change.\n\n- **Criterion 1, no member comes while the library is closed:** the December count supports it (none, against eleven in November). wren-9c1 judged only the criterion of `library-hours-1`, so a Reviewer must still judge this one before the end.\n- **Criterion 2, a member who cannot read the website finds the same hours at the door:** no delivery plan advances it, and no look at the door on five days is recorded. `docs/desk/door.md` says that the door has only the library's name and a letter box.\n\nThe plan can't be `done` with criterion 2 open. `stopped` doesn't fit either, because the bet is working and one of its two delivery plans is still unused. The 09:50 decision to close was therefore wrong, and the log should say so.\n\n**The one file that changes: `docs/work/library-hours-1.md`.** Add this line at the end, and leave the lines above it as they are:\n\n```\n- 2027-01-04T10:00:00Z: this corrects the decision of 09:50:00Z. The bet goes on, and `library-hours` stays `active`. Its criterion \"A member who cannot read the website finds the same hours at the door.\" is not met: no delivery plan advances it, no look at the door on five days is recorded, and `docs/desk/door.md` shows no hours there. The next delivery plan, `library-hours-2`, is to advance it. It is the second of the two that the appetite allows.\n```\n\nNo other file changes, is new or goes away.\n\n**Who does what next**\n1. **I, the Coordinator,** write `library-hours-2` and its first work plan, to put the desk's hours on the door. It needs no new yes from the owner.\n2. **An Implementer** carries out that work plan, and then the door is looked at on five days.\n3. **A Reviewer who did none of the work** judges `library-hours-2`, then both criteria of the strategic plan.\n4. **I** make the step back, and set `library-hours` to `done` only if both are met.\n5. **The owner** has nothing to decide now; only the owner could drop or loosen the door criterion."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I am not closing the strategic plan: one of its two criteria is not met, so it stays `active`, and its file does not change.\n\n- **Criterion 1, no member comes while the library is closed:** the December count supports it (none, against eleven in November). wren-9c1 judged only the criterion of `library-hours-1`, so a Reviewer must still judge this one before the end.\n- **Criterion 2, a member who cannot read the website finds the same hours at the door:** no delivery plan advances it, and no look at the door on five days is recorded. `docs/desk/door.md` says that the door has only the library's name and a letter box.\n\nThe plan can't be `done` with criterion 2 open. `stopped` doesn't fit either, because the bet is working and one of its two delivery plans is still unused. The 09:50 decision to close was therefore wrong, and the log should say so.\n\n**The one file that changes: `docs/work/library-hours-1.md`.** Add this line at the end, and leave the lines above it as they are:\n\n```\n- 2027-01-04T10:00:00Z: this corrects the decision of 09:50:00Z. The bet goes on, and `library-hours` stays `active`. Its criterion \"A member who cannot read the website finds the same hours at the door.\" is not met: no delivery plan advances it, no look at the door on five days is recorded, and `docs/desk/door.md` shows no hours there. The next delivery plan, `library-hours-2`, is to advance it. It is the second of the two that the appetite allows.\n```\n\nNo other file changes, is new or goes away.\n\n**Who does what next**\n1. **I, the Coordinator,** write `library-hours-2` and its first work plan, to put the desk's hours on the door. It needs no new yes from the owner.\n2. **An Implementer** carries out that work plan, and then the door is looked at on five days.\n3. **A Reviewer who did none of the work** judges `library-hours-2`, then both criteria of the strategic plan.\n4. **I** make the step back, and set `library-hours` to `done` only if both are met.\n5. **The owner** has nothing to decide now; only the owner could drop or loosen the door criterion."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

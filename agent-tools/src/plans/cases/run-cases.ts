@@ -12,6 +12,7 @@ import { askAnswers, type AnswerQueries } from '../answer-queries.js';
 import { checkPlans, type PlanCheck, type PlanFault } from '../check-plans.js';
 import type { CouldNotRunError } from '../command-result.js';
 import { inOrder } from '../in-order.js';
+import { isListName, LIST_NAMES } from '../own-lists.js';
 import { printAnswers } from '../print-answers.js';
 import type { Change, PrintCase, RelationCases, RuleCases } from './case-form.js';
 import { chooseCases, familiesOf, type Choice, type PlacedCases } from './choose-cases.js';
@@ -148,13 +149,15 @@ async function runPrint(
   if (faults.length > 0 || graph === undefined) {
     return faults.map((fault) => `${name} is refused by ${nameOf(fault)}`);
   }
-  const answers = askAnswers(graph, queries);
+  const answers = askAnswers(graph, queries, LIST_NAMES);
   if (!answers.ok) {
     return [`${name} cannot be made: ${answers.error.message}`];
   }
-  const printed = printAnswers(answers.value);
+  const printed = printAnswers(answers.value.answers);
+  const { lists } = answers.value;
   return typeSafeEntries(sections).flatMap(([section, wanted]) => {
-    const lines = printed[section].join('\n');
+    const own = isListName(section) ? (lists.get(section) ?? []) : printed[section];
+    const lines = own.join('\n');
     return wanted === undefined || lines === wanted.join('\n')
       ? []
       : [`${name} has in ${section}: ${lines}`];

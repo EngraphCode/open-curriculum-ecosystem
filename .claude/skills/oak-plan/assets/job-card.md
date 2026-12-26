@@ -122,6 +122,13 @@ stopping_criteria:
     # The words of the criterion.
     # A stopping criterion has one `text`: what ends the work early.
     text:
+# Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card.
+# Such as `- request: ...`.
+requests:
+  - id: new
+    # The `id` of the request that the link leads to.
+    # An entry of `requests` has one `request`: the `id` of the request, a UUIDv7 in lower case, copied from the register of requests. A plan that answers two requests has two entries.
+    request:
 # Another document that the plan relies on.
 # Such as `- path: open-curriculum-ecosystem/docs/guide.md`.
 documents:

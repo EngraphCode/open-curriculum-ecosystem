@@ -210,7 +210,9 @@ It does not say:
 Each path that a plan names is a `plan:Place`, with its `plan:placeName` as it is typed. To ask whether two paths lead to
 one place, or one into the other, compare their `plan:placeKey`: a folder has the same key with its slash and without it,
 and so has a path in another letter case. The key of what lies in a folder starts with the key of the folder.
-`plan:foundAs` says that the place is there, in the letter case that it is typed in. What is wrong with a path is said by
+`plan:foundAs` says that the place is there, in the letter case that it is typed in. `plan:fileOf` leads to the plan whose
+own file the place is. Never compare a place with `plan:filePath`, which starts at the folder of plans, while a place
+starts at the name of the repository. What is wrong with a path is said by
 the program, as a `plan:PlaceFault`, and refused by the one rule `path-form`, so no shape has a pattern for a path. A rule
 that looks for the place passes over a path that is wrong, so that a person is told the cause alone.
 
@@ -219,7 +221,8 @@ that looks for the place passes over a path that is wrong, so that a person is t
 A command and the words of a step are text, and a query cannot tell a path in them. So the program reads each word that may be one, as a
 `plan:SaidWord`: `plan:saidBy` is the step or the proof, `plan:saidIn` the field, `plan:saidText` the word, and `plan:mayMean` each
 `plan:placeKey` that it could have, with the name of the card's own repository before it or as it stands. `plan:isPath` is true
-where the word is written as a path is: in a command, one with a slash and no quotes, which after an option must also end as a file does; in a step, one between backticks.
+where the word is written as a path is: in a command, one with a slash and no quotes, which after an option must also end as a file does; in a step, one between backticks. Where
+what stands between backticks holds a space, it is read as a command, and a word of it counts only where it also ends as a file does, since it may be prose.
 `path-not-named` asks about those alone. The rules that look for a file in a command, `command-runs-script` and `proofs-cover-writes`,
 take every word.
 
@@ -298,6 +301,9 @@ SELECT ?plan WHERE {
   FILTER NOT EXISTS { ?plan plan:hasAgreement ?now }
 }
 ```
+
+In a case, the plans lie at the top of their repository, until a change such as
+`{ "plansOf": "example", "lieIn": ".agent/plans/tiers/" }` puts them in the folder that a real repository has.
 
 In a case, main held nothing until a change says `"mainHeldThis": true`. It then held the plans and the lists as the changes
 before that one leave them, and the changes after it are today's.

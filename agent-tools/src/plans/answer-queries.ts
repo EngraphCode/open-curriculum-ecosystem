@@ -21,12 +21,14 @@ import {
   type ReadError,
 } from './file-system.js';
 import { refuseUnknownGraphs } from './named-graphs.js';
+import { LIST_NAMES, linesOfLists, listOf, type ListLines, type ListName } from './own-lists.js';
+import type { ListContext, ReadRegisters } from './plan-line.js';
 import { ONTOLOGY_FOLDER, QUERY_ENDING } from './read-ontology.js';
 
 /** Where the answer queries are, from the repository's root. */
 const ANSWERS_FOLDER = `${ONTOLOGY_FOLDER}/queries/answers`;
 
-/** Each query by the name of its file. */
+/** Each query whose rows are joined with those of another, or counted, by the name of its file. */
 const QUERY_NAMES = [
   'requests',
   'requests-not-looked-up',
@@ -42,8 +44,13 @@ const QUERY_NAMES = [
 
 type QueryName = (typeof QUERY_NAMES)[number];
 
-/** The text of each answer query. */
-export type AnswerQueries = ReadonlyMap<QueryName, string>;
+/** The text of each answer query, by the name of its file. */
+export type AnswerQueries = ReadonlyMap<string, string>;
+
+const queriesOf = (lists: readonly ListName[]): readonly string[] =>
+  lists.map((name) => listOf(name).query);
+
+const ALL_NAMES: readonly string[] = [...QUERY_NAMES, ...queriesOf(LIST_NAMES)];
 
 /**
  * Read the answer queries of the repository at `cwd`. Each has to be there, and no other file,
@@ -60,15 +67,15 @@ export async function readAnswerQueries(
   }
   const known: ReadonlySet<string> = new Set([
     LEFT_BY_MACOS,
-    ...QUERY_NAMES.map((name) => `${name}${QUERY_ENDING}`),
+    ...ALL_NAMES.map((name) => `${name}${QUERY_ENDING}`),
   ]);
   const stray = entries.value.find(({ name }) => !known.has(name));
   if (stray !== undefined) {
     const message = `${stray.name} is no answer query that the command asks, in ${folder}. Take it out, or have the command ask it.`;
     return err({ name: 'stray-file', message });
   }
-  const queries = new Map<QueryName, string>();
-  for (const name of QUERY_NAMES) {
+  const queries = new Map<string, string>();
+  for (const name of ALL_NAMES) {
     const file = await readOne(fileSystem, folder, `${name}${QUERY_ENDING}`);
     if (!file.ok) {
       return file;
@@ -78,13 +85,13 @@ export async function readAnswerQueries(
   return ok(queries);
 }
 
-type RowsOfQueries = ReadonlyMap<QueryName, readonly Row[]>;
+type RowsOfQueries = ReadonlyMap<string, readonly Row[]>;
 
 function askEach(
   graph: OpenGraph,
   queries: AnswerQueries,
 ): Result<RowsOfQueries, CouldNotRunError> {
-  const rows = new Map<QueryName, readonly Row[]>();
+  const rows = new Map<string, readonly Row[]>();
   for (const [name, query] of queries) {
     const found = select(graph, query, {});
     if (!found.ok) {
@@ -96,21 +103,23 @@ function askEach(
   return ok(rows);
 }
 
-/** Ask these answer queries of the plans of one run. */
+/** Ask the answer queries of these names of the plans of one run. */
 function ask(
   graph: PlanningGraph,
   queries: AnswerQueries,
+  names: readonly string[],
 ): Result<RowsOfQueries, CouldNotRunError> {
-  const asked = new Map([...queries].map(([name, text]) => [`${name}.rq`, text]));
+  const wanted = new Map([...queries].filter(([name]) => names.includes(name)));
+  const asked = new Map([...wanted].map(([name, text]) => [`${name}.rq`, text]));
   const known = refuseUnknownGraphs(asked, graph.stated);
-  return known.ok ? withGraph(dataOf(graph), (open) => askEach(open, queries)) : known;
+  return known.ok ? withGraph(dataOf(graph), (open) => askEach(open, wanted)) : known;
 }
 
-const UNDER_ERRORS: ReadonlySet<QueryName> = new Set([
+const UNDER_ERRORS: readonly QueryName[] = [
   'requests',
   'requests-not-looked-up',
   'without-an-agreement',
-]);
+];
 
 const underErrorRows = (rows: RowsOfQueries): Record<keyof AnswersUnderErrors, readonly Row[]> => ({
   requests: rows.get('requests') ?? [],
@@ -118,26 +127,62 @@ const underErrorRows = (rows: RowsOfQueries): Record<keyof AnswersUnderErrors, r
   withoutAgreement: rows.get('without-an-agreement') ?? [],
 });
 
+/** The answers, and the lines of each list of its own that was asked for. */
+export interface WithLists<TAnswers> {
+  readonly answers: TAnswers;
+  readonly lists: ListLines;
+}
+
+/** Put the lists beside the answers that were read from the same rows. */
+function withLists<TAnswers>(
+  answers: Result<TAnswers, CouldNotRunError>,
+  names: readonly ListName[],
+  rows: RowsOfQueries,
+  origins: PlanningGraph['origins'],
+  context: ListContext,
+): Result<WithLists<TAnswers>, CouldNotRunError> {
+  if (!answers.ok) {
+    return answers;
+  }
+  const lists = linesOfLists(names, (query) => rows.get(query) ?? [], origins, context);
+  return lists.ok ? ok({ answers: answers.value, lists: lists.value }) : lists;
+}
+
+/** The registers of a run that names no repository's lists. */
+const NONE_READ: ReadRegisters = { registers: [], withoutRegister: [] };
+
 /** Ask only what is known also where a plan breaks a rule: the requests, and the upkeep with no agreement of its own. */
 export function askUnderErrors(
   graph: PlanningGraph,
   queries: AnswerQueries,
-): Result<AnswersUnderErrors, CouldNotRunError> {
-  const rows = ask(graph, new Map([...queries].filter(([name]) => UNDER_ERRORS.has(name))));
-  return rows.ok ? readUnderErrors(underErrorRows(rows.value), graph.origins) : rows;
+  lists: readonly ListName[],
+  registers: ReadRegisters = NONE_READ,
+): Result<WithLists<AnswersUnderErrors>, CouldNotRunError> {
+  const known = lists.filter((name) => listOf(name).isKnownUnderErrors);
+  const rows = ask(graph, queries, [...UNDER_ERRORS, ...queriesOf(known)]);
+  if (!rows.ok) {
+    return rows;
+  }
+  const answers = readUnderErrors(underErrorRows(rows.value), graph.origins);
+  return withLists(answers, known, rows.value, graph.origins, {
+    ...registers,
+    isUnderErrors: true,
+  });
 }
 
-/** Ask every answer query of the plans of one run, and join what they say. */
+/** Ask every answer query of the plans of one run, with those of these lists, and join what they say. */
 export function askAnswers(
   graph: PlanningGraph,
   queries: AnswerQueries,
-): Result<Answers, CouldNotRunError> {
-  const rows = ask(graph, queries);
+  lists: readonly ListName[],
+  registers: ReadRegisters = NONE_READ,
+): Result<WithLists<Answers>, CouldNotRunError> {
+  const rows = ask(graph, queries, [...QUERY_NAMES, ...queriesOf(lists)]);
   if (!rows.ok) {
     return rows;
   }
   const rowsOf = (name: QueryName): readonly Row[] => rows.value.get(name) ?? [];
-  return answersOf(
+  const answers = answersOf(
     {
       ...underErrorRows(rows.value),
       candidates: rowsOf('candidates'),
@@ -150,4 +195,8 @@ export function askAnswers(
     },
     graph.origins,
   );
+  return withLists(answers, lists, rows.value, graph.origins, {
+    ...registers,
+    isUnderErrors: false,
+  });
 }

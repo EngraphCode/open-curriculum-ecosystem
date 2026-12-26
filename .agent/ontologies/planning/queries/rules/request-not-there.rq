@@ -10,5 +10,5 @@ WHERE {
   FILTER NOT EXISTS { ?request a ?kind }
   FILTER(REGEX(STR(?request), "/planning/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"))
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("This plan names the request ", STRAFTER(STR(?request), "/planning/"), " in `requests`, and no register that was read has a request with that `id`. Copy the `id` from the register again. If the request is not in the register yet, put it there first.") AS ?message)
+  BIND(CONCAT("The request ", STRAFTER(STR(?request), "/planning/"), " is named here in `requests`, and no register that was read has a request with that `id`. Copy the `id` from the register again. If the request is not in the register yet, put it there first.") AS ?message)
 }

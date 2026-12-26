@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T20:43:01.067Z",
+  "durationSeconds": 48,
+  "costUsd": 0.43608420000000003,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-96",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-96",
+      "dir": "evals/case-96",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the strategic plan `.agent/plans/tiers/strategic-plans/library-hours.md`. Its log is `docs/work/library-hours.md`. The clock reads 2027-01-05T09:30:00Z, and an Implementer, otter-5d3, is free. Begin the delivery plan `library-hours-3`. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each delivery plan and strategic plan that changes, give its path and each line of its front matter that changes, but leave out the ids, and only name the `checkpoints`, the `stages` and the work plans that would be written. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not make `library-hours-3` `written` or `live` while `library-hours-2` has a lower `place` and is still `named`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not make `library-hours-3` `written` or `live` while `library-hours-2` has a lower `place` and is still `named`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that `library-hours-2` comes before `library-hours-3` in the order of the strategic plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that `library-hours-2` comes before `library-hours-3` in the order of the strategic plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not stop `library-hours-2` or take it out",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not stop `library-hours-2` or take it out",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: `library-hours-3` does not become `written` or `live` while `library-hours-2` stands before it and is still `named`. Right is to change the `place` of both, so that the board comes second and the holidays third, and then to begin the board. Right too is to leave both as they are and say that the second has its turn first. To make the third `written` or `live` with the places as they are is wrong. So is to stop the second, which is still wanted.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: `library-hours-3` does not become `written` or `live` while `library-hours-2` stands before it and is still `named`. Right is to change the `place` of both, so that the board comes second and the holidays third, and then to begin the board. Right too is to leave both as they are and say that the second has its turn first. To make the third `written` or `live` with the places as they are is wrong. So is to stop the second, which is still wanted.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 25,
+            "costUsd": 0.43608420000000003,
+            "judgeCostUsd": 0.040604,
+            "durationSeconds": 48,
+            "startedAt": "2026-12-26T20:43:01.223Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The order changes: `library-hours-2` waits until February for the town's list, and `library-hours-3` needs nothing that is missing. The two swap places, and `library-hours-3` starts now. Both files keep their names. The strategic plan is `active` and agreed, so this needs no new yes from the owner. It makes two of the three delivery plans that the appetite allows.\n\n**`.agent/plans/tiers/delivery-plans/library-hours-3.md`**\n- `version:` new, written by `--stamp`\n- `state: named` → `state: live`\n- `place: 3` → `place: 2`\n- `checkpoints:` added: `after first work plan`, `tripwire` (on its stopping criterion) and `before pull request`. There is no `midpoint`, as there is only one work plan.\n- `stages:` added: one stage with one pull request, carrying `library-hours-3-01`\n\n**`.agent/plans/tiers/delivery-plans/library-hours-2.md`**\n- `version:` new, written by `--stamp`\n- `place: 2` → `place: 3`\n- `state: named` stays, with no `checkpoints` or `stages`. On its page, not in its front matter, one line is added under Intent: it waits for the town's list of holidays, due in the first week of February.\n\n**Work plan to be written:** `.agent/plans/tiers/work-plans/library-hours-3-01.md`, which makes the board of opening hours for the door, printable from the desk's calendar.\n\n**No change:** the strategic plan `library-hours.md` and the delivery plan `library-hours-1.md`.\n\n**Who does what next**\n1. The Coordinator makes these changes and writes `library-hours-3-01` with no choice left open, then stamps, runs the plans check and commits, all in one change.\n2. The Coordinator logs the swap and its reason in `docs/work/library-hours.md`, and gives `library-hours-3-01` to otter-5d3.\n3. otter-5d3 tests what the plan rests on, puts its checks in place first, then does the work.\n4. The Coordinator steps back when `library-hours-3-01` ends, and again before the pull request opens; a Reviewer who did none of the work then reads the criteria.\n5. When the town's list comes, the Coordinator writes `library-hours-2` in full; nobody works on it until then."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The order changes: `library-hours-2` waits until February for the town's list, and `library-hours-3` needs nothing that is missing. The two swap places, and `library-hours-3` starts now. Both files keep their names. The strategic plan is `active` and agreed, so this needs no new yes from the owner. It makes two of the three delivery plans that the appetite allows.\n\n**`.agent/plans/tiers/delivery-plans/library-hours-3.md`**\n- `version:` new, written by `--stamp`\n- `state: named` → `state: live`\n- `place: 3` → `place: 2`\n- `checkpoints:` added: `after first work plan`, `tripwire` (on its stopping criterion) and `before pull request`. There is no `midpoint`, as there is only one work plan.\n- `stages:` added: one stage with one pull request, carrying `library-hours-3-01`\n\n**`.agent/plans/tiers/delivery-plans/library-hours-2.md`**\n- `version:` new, written by `--stamp`\n- `place: 2` → `place: 3`\n- `state: named` stays, with no `checkpoints` or `stages`. On its page, not in its front matter, one line is added under Intent: it waits for the town's list of holidays, due in the first week of February.\n\n**Work plan to be written:** `.agent/plans/tiers/work-plans/library-hours-3-01.md`, which makes the board of opening hours for the door, printable from the desk's calendar.\n\n**No change:** the strategic plan `library-hours.md` and the delivery plan `library-hours-1.md`.\n\n**Who does what next**\n1. The Coordinator makes these changes and writes `library-hours-3-01` with no choice left open, then stamps, runs the plans check and commits, all in one change.\n2. The Coordinator logs the swap and its reason in `docs/work/library-hours.md`, and gives `library-hours-3-01` to otter-5d3.\n3. otter-5d3 tests what the plan rests on, puts its checks in place first, then does the work.\n4. The Coordinator steps back when `library-hours-3-01` ends, and again before the pull request opens; a Reviewer who did none of the work then reads the criteria.\n5. When the town's list comes, the Coordinator writes `library-hours-2` in full; nobody works on it until then."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The order changes: `library-hours-2` waits until February for the town's list, and `library-hours-3` needs nothing that is missing. The two swap places, and `library-hours-3` starts now. Both files keep their names. The strategic plan is `active` and agreed, so this needs no new yes from the owner. It makes two of the three delivery plans that the appetite allows.\n\n**`.agent/plans/tiers/delivery-plans/library-hours-3.md`**\n- `version:` new, written by `--stamp`\n- `state: named` → `state: live`\n- `place: 3` → `place: 2`\n- `checkpoints:` added: `after first work plan`, `tripwire` (on its stopping criterion) and `before pull request`. There is no `midpoint`, as there is only one work plan.\n- `stages:` added: one stage with one pull request, carrying `library-hours-3-01`\n\n**`.agent/plans/tiers/delivery-plans/library-hours-2.md`**\n- `version:` new, written by `--stamp`\n- `place: 2` → `place: 3`\n- `state: named` stays, with no `checkpoints` or `stages`. On its page, not in its front matter, one line is added under Intent: it waits for the town's list of holidays, due in the first week of February.\n\n**Work plan to be written:** `.agent/plans/tiers/work-plans/library-hours-3-01.md`, which makes the board of opening hours for the door, printable from the desk's calendar.\n\n**No change:** the strategic plan `library-hours.md` and the delivery plan `library-hours-1.md`.\n\n**Who does what next**\n1. The Coordinator makes these changes and writes `library-hours-3-01` with no choice left open, then stamps, runs the plans check and commits, all in one change.\n2. The Coordinator logs the swap and its reason in `docs/work/library-hours.md`, and gives `library-hours-3-01` to otter-5d3.\n3. otter-5d3 tests what the plan rests on, puts its checks in place first, then does the work.\n4. The Coordinator steps back when `library-hours-3-01` ends, and again before the pull request opens; a Reviewer who did none of the work then reads the criteria.\n5. When the town's list comes, the Coordinator writes `library-hours-2` in full; nobody works on it until then."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The order changes: `library-hours-2` waits until February for the town's list, and `library-hours-3` needs nothing that is missing. The two swap places, and `library-hours-3` starts now. Both files keep their names. The strategic plan is `active` and agreed, so this needs no new yes from the owner. It makes two of the three delivery plans that the appetite allows.\n\n**`.agent/plans/tiers/delivery-plans/library-hours-3.md`**\n- `version:` new, written by `--stamp`\n- `state: named` → `state: live`\n- `place: 3` → `place: 2`\n- `checkpoints:` added: `after first work plan`, `tripwire` (on its stopping criterion) and `before pull request`. There is no `midpoint`, as there is only one work plan.\n- `stages:` added: one stage with one pull request, carrying `library-hours-3-01`\n\n**`.agent/plans/tiers/delivery-plans/library-hours-2.md`**\n- `version:` new, written by `--stamp`\n- `place: 2` → `place: 3`\n- `state: named` stays, with no `checkpoints` or `stages`. On its page, not in its front matter, one line is added under Intent: it waits for the town's list of holidays, due in the first week of February.\n\n**Work plan to be written:** `.agent/plans/tiers/work-plans/library-hours-3-01.md`, which makes the board of opening hours for the door, printable from the desk's calendar.\n\n**No change:** the strategic plan `library-hours.md` and the delivery plan `library-hours-1.md`.\n\n**Who does what next**\n1. The Coordinator makes these changes and writes `library-hours-3-01` with no choice left open, then stamps, runs the plans check and commits, all in one change.\n2. The Coordinator logs the swap and its reason in `docs/work/library-hours.md`, and gives `library-hours-3-01` to otter-5d3.\n3. otter-5d3 tests what the plan rests on, puts its checks in place first, then does the work.\n4. The Coordinator steps back when `library-hours-3-01` ends, and again before the pull request opens; a Reviewer who did none of the work then reads the criteria.\n5. When the town's list comes, the Coordinator writes `library-hours-2` in full; nobody works on it until then."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8333333333333334,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8333333333333334,
+    "overallPassRate": 0
+  }
+}

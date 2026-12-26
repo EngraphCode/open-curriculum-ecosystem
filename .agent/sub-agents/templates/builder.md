@@ -94,7 +94,7 @@ ask you").
 
 <!-- component: behaviours/starting-a-runner -->
 
-Near deterministic work that a job card describes goes to a runner: `runner-haiku-medium`, `runner-sonnet-low` or `runner-sonnet-medium`, one template on three pinned models and efforts. Its whole prompt is the full path of the card, and the root of each other repository that the card names: add no hint. Pass no model and no effort, unless the design of a comparison says so: either replaces the pinned one. Say in your report which one you started. When it comes back, look at its evidence yourself before you rely on it, each thing it recognised included. Where it stopped, or had to interpret, mend the card, and run it again from the start. Where your platform has none of the three, start a plain agent with `.agent/sub-agents/templates/runner.md` as its instructions.
+Near deterministic work that a job card describes goes to a runner: `runner-haiku-medium`, `runner-sonnet-low` or `runner-sonnet-medium`, one template on three pinned models and efforts. Its whole prompt is the full path of the card, and the root of each other repository that the card names: add no hint. Pass no model and no effort, unless the design of a comparison says so: either replaces the pinned one. Say in your report which one you started. When it comes back, look at its evidence yourself before you rely on it, each thing it recognised included. Where it stopped, or had to interpret, put right the cause, and run from the start: a card that falls short is never edited, but taken out for a better one in a new file. Where your platform has none of the three, start a plain agent with `.agent/sub-agents/templates/runner.md` as its instructions.
 
 <!-- /component -->
 
@@ -136,7 +136,8 @@ reviewer sweeps are owed; a progress log on a branch of another repository is st
 hooks and CI run the gates: mend what they refuse, and disable no check, in code, in configuration,
 in an example or in documentation. Mark the pull request ready, or merge it, only where the brief
 says to. Otherwise report with the draft open, and end: the coordinator then takes the pull request
-on.
+on. You end once your push has landed and the pull request is as the brief wants it: GitHub's checks
+and the merge are the coordinator's.
 
 A measurement is reported as it was printed: the command, the machine, the figures and the file
 that holds the output. A cause is named only as far as the evidence carries it, and is marked
@@ -144,12 +145,14 @@ shown, indicated or not found. Say plainly what is not done and the real reason.
 passed is a tripwire for a step back and a report to the coordinator, never a reason to drop a
 test, a check or a rule.
 
-A turn spent waiting reads your whole context again, so a wait is never a turn. Where your next
-step waits on something you do not control (a queue, a lock, another agent, a long run), do the
-work that does not depend on it; when none is left, start one background waiter, its output
-written to a named file beside your log and committed with it, and its command and that file
-named in your log at once and in your next report, so the coordinator can inspect it, and take
-no turn until it ends. Do not poll. When waiting sets your pace, your step back says what you
+Each turn reads your whole context again, and your cache lives five minutes: sleep longer, and all
+of it is written again. Where your next step waits on something you do not control (a queue, a lock,
+another agent, a long run), do the work that does not depend on it. When none is left, wait in one
+foreground call, or a few, that each block on the thing itself and end within 4.5 minutes. Never
+take quick looks, and never sleep in the background past the cache. For a longer wait, save your
+state, report and end. The output of what you wait for goes to a named file beside your log,
+committed with it, and its command and that file are named in your log at once and in your next
+report, so the coordinator can inspect it. When waiting sets your pace, your step back says what you
 wait for and how long each wait is, as measured: how many agents work at once is the
 coordinator's to change, and it can only change what it is told.
 

@@ -1,4 +1,4 @@
-# Looks for a delivery plan that has yielded, for each one of new work that is live in the same strategic plan, or that was not live on the main branch and has a place that the other could take.
+# Looks for a delivery plan that has yielded, for each one of new work that is live in the same strategic plan, or that was not live on the main branch and has a place that the other could take. It passes over one that conflicts with another live plan, since that one cannot take a place.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -29,6 +29,12 @@ WHERE {
         FILTER(?before IN (plan:live, plan:yielded))
       })
   )
+  # One that conflicts with another live plan cannot take the place. A conflict with this very plan is no excuse for it.
+  FILTER NOT EXISTS {
+    ?other (plan:conflictsWith/plan:toPlan)|(^plan:toPlan/^plan:conflictsWith) ?against .
+    ?against plan:state plan:live .
+    FILTER(?against != ?subject)
+  }
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("This delivery plan is new work and has a live place that another waits for: \"", ?title, "\" (", ?repository, "/", ?file, ") has yielded its place to upkeep, and could take this one. Put this plan back to the `state` that it had, `named` or `written`. Make it `live` when that one is `live` again or has ended.") AS ?message)
 }
