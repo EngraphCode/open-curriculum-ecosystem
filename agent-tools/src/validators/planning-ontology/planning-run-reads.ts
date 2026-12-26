@@ -58,8 +58,11 @@ const NOT_FOLLOWED: ReadonlySet<string> = new Set([
   '@oaknational/result',
   '@oaknational/type-helpers',
   'jsonc-parser',
+  'node:os',
   'node:path',
   'node:util',
+  // The one file that a thread is given is the entry itself, whose imports are followed.
+  'node:worker_threads',
   'yaml',
   'zod',
 ]);
