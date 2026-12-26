@@ -28,6 +28,10 @@ under.
 
 ## Workflow
 
+**The test comes first:** write the failing test before the code that makes it pass, and land both in one commit. In a
+refactor, first see tests that prove the present behaviour pass, and add any that is missing; where a signature changes,
+change the tests' calls first. Step 7 says how.
+
 1. **In Next.js work, read the installed package's own page before the first edit,** debugging included: the framework
    changes faster than what a model remembers.
    - The pages are in `node_modules/next/dist/docs/` of the workspace that uses Next.js, never the root's. Start at
@@ -90,6 +94,12 @@ under.
   do. `docs/engineering/testing-patterns.md` shows how to pass dependencies in.
 - **JavaScript written by hand** stands only in `runtime-only-scripts/`, for a script that must run before `pnpm install`
   can. The bar for another exception is "high, high", and old JavaScript is no precedent: it is rewritten.
+- **Curriculum content, images and files come only through the published API or its SDK,** never straight from the image
+  host, even where the API gave you the address: only the API filters out what is not cleared for use. Where there is no
+  API path, stop and ask the human engineer: `docs/governance/safety-and-security.md`, "Curriculum content sourcing".
+- **A change to a dependency in a `package.json`, to `pnpm-lock.yaml`, `pnpm-workspace.yaml` or `.npmrc`,** a new package
+  included, goes by the skill `update-dependencies`: its sign-off class first, and the rebuild from nothing before the
+  pull request.
 - **On a surface that people see,** every design value comes from the design system, and none is written by hand:
   `docs/governance/design-token-practice.md`.
 - **A claim about the EEF data** names its path in the data or is marked as reasoning: `docs/governance/DATA-SOURCES.md`,

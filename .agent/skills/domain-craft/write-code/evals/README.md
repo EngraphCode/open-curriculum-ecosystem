@@ -14,7 +14,8 @@ run that had it. No prompt names the skill.
 - **The twin shows no gain,** and no harm: nobody joined the two sums.
 - **Not shown:** anything on tests, types, results or definitions as data, or in a long session. No trigger request has run.
   After the second round, three sentences on tests, one on where the source of curriculum data is and one on where new logic
-  goes were added, which no case here meets.
+  goes were added, which no case here meets. Then came the line that the test comes first, one on where curriculum content
+  comes from, one on changes to dependencies, and two on skipped tests and replaced globals. No case meets those either.
 - **Who read the answers:** the session that ran them, which had also edited the skill. No blind reader has judged them.
 
 The library and the people in the cases are invented.

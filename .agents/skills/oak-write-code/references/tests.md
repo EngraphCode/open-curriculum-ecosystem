@@ -56,6 +56,9 @@ put no guard round the assertion.
 
 - **Every assertion runs on every machine.** No `if` round an assertion or a registration, and no `try` and `catch` that
   swallows one: the test then passes because nothing was checked.
+- **No test is skipped, pending or a todo:** mend it or delete it.
+- **Never use `vi.mock`, `vi.doMock`, `vi.stubGlobal`, `vi.useFakeTimers` or `vi.setSystemTime`:** pass the dependency or the
+  clock in.
 - **To narrow a value, first lift the result out or parse it at the boundary.** Where a guard is still needed, it is an
   `expect` that carries a message, before the narrowed assertions. It fails where an `if` skips. It is not a throw.
 - **Assert no one computer's spelling or ability,** such as a POSIX path or a symbolic link. Assert what holds on each, or name

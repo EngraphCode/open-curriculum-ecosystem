@@ -1,7 +1,7 @@
 ---
 name: update-dependencies
 classification: active
-description: "Update npm dependencies by the least mechanism that binds, or run the whole-estate pass. Use for an advisory, a currency sweep, a forced bump or bringing all to latest. Not for routine GitHub Actions bumps; never a Dependabot npm PR."
+description: "Update npm dependencies by the least mechanism that binds, or run the whole-estate pass. Use for adding a dependency, an advisory, a sweep, a forced bump or bringing all to latest. Not for routine GitHub Actions bumps; never a Dependabot npm PR."
 ---
 
 # Update Dependencies
@@ -24,6 +24,7 @@ where the host carries them (OCE: `update-upstream-api-spec`,
 - A security advisory fires (Dependabot alert, `pnpm audit` finding, a
   disclosure wave) touching any resolved package.
 - A routine currency sweep is due (`pnpm -r outdated` backlog).
+- Work on a feature adds a package or changes its range.
 - A consumer forces a bump (peer conflict, needed feature, upstream
   requirement).
 - The owner asks to bring the whole estate to latest, to clear the audit
