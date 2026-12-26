@@ -1,7 +1,7 @@
 /**
  * Shared test fixture: a minimal canonical carrying every classified
  * heading, in list order. Single owner for both the unit and integration
- * suites (consolidate-at-second-consumer).
+ * suites.
  */
 import { EXCLUDED_SECTION_HEADINGS, SERVED_SECTION_HEADINGS } from '../sections.js';
 

@@ -33,10 +33,13 @@ detecting retirement directly), with n=2 owner-visible mode (PDR-082, Adopted)
 the special case. Run both unless that exemption applies. **Skip both while every other live
 seat can be messaged directly** (Claude Code's `SendMessage`): move 7's `claims open` then
 takes `--direct-messaging`, and both are armed when a seat that cannot be messaged joins, such as
-a Codex one.
+a Codex one. Without them, read the stream at each natural stop, and refresh the claim there. Where both
+are needed, the watcher comes first, then the heartbeat, then the start message, which says whether each
+runs; the same on rejoining. A session on standby has neither a claim nor a heartbeat. Alone, read the
+claims and the log, write the tracked record, post nothing, and leave out no check.
 
 1. **Start the all-channels comms monitor** (see
-   [`.agent/rules/comms-all-channels-watcher.md`](../../../../.agent/rules/comms-all-channels-watcher.md)
+   [the canonical command](../../../../.agent/reference/comms-watch-mechanism.md#the-canonical-command)
    — required precondition for incoming visibility; the agent sees every
    event the team emits). **An ArcAngel / rapid-comms channel watcher
    never substitutes for this canonical watcher: any session that opens a
@@ -59,12 +62,12 @@ a Codex one.
    relocated heartbeat from a decoy watcher does not attest visibility. On
    Codex, keep this root-identity watcher
    running even after adding the distinct
-   [`NOTIFY` relay child](../../../../.agent/rules/use-monitor-for-event-driven-wake.md#codex-notify-session-relay):
+   [`NOTIFY` relay child](../../../../.agent/reference/comms-watch-mechanism.md#codex-notify-session-relay):
    the relay's separate identity/cursor can wake the root, but its heartbeat
    cannot attest the root to either F-95 gate. The two watchers have different
    jobs and neither substitutes for the other.
-2. **Start the liveness heartbeat cron** (see
-   [`.agent/rules/liveness-heartbeat-cron.md`](../../../../.agent/rules/liveness-heartbeat-cron.md)
+2. **Start the liveness heartbeat** (see
+   [the heartbeat](../../../../.agent/reference/comms-watch-mechanism.md#the-heartbeat)
    — required precondition for outgoing visibility; the team sees every
    active agent's continued presence at ≤4 min cadence, distinguishing
    live agents from retired ones).

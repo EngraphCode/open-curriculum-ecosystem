@@ -26,7 +26,8 @@ remains the authority for every other shape: thread records for
 cross-session continuity, decision threads and sidebars for structured
 async decisions and evidence, reviewer dispatch, and owner questions.
 Within the delivery lanes, each earns its place on a latency ×
-durability × audience split no single lane covers; the behaviours
+durability × audience split no single lane covers, and is chosen by that,
+never by habit or by which channel is already open; the behaviours
 below keep the fast lanes from hollowing out the record.
 
 ## Choose the channel
@@ -159,7 +160,7 @@ no id to route by, so `comms direct` cannot reach it: the question goes as a nar
 record) plus a native message (the delivery) (2026-09-24).
 
 Before writing an awaiting-direction status, read what arrived since your last read (the watcher
-stream, or the foreground `comms list` sweep of `comms-all-channels-watcher`, with your last read as
+stream, or the foreground `comms list` sweep of `comms-watch-mechanism.md`, with your last read as
 `--since`). A status ping written blind can cross a directed
 assignment already sent to you and forces a corrective round trip (OCE friction F-24, settled 2026-05-26).
 
@@ -177,8 +178,8 @@ record) rather than minting per-platform behaviours.
 
 ## Related surfaces
 
-- [`.agent/rules/comms-all-channels-watcher.md`](../../../.agent/rules/comms-all-channels-watcher.md)
-  — the receiving side: the all-channels watcher, and when a team seat goes without it.
+- [`comms-watch-mechanism.md`](../../../.agent/reference/comms-watch-mechanism.md)
+  — the receiving side: the watcher, the heartbeat and their commands.
 - [what every handoff says](../../../.agent/skills/start-right/references/writing-a-handoff-what-every-handoff-says.md)
   — how to write anything that carries a decision, so that its reader needs nothing else.
 - [`references/comms-landscape.md`](../../../.agent/skills/comms-channels/references/comms-landscape.md) —

@@ -4,7 +4,7 @@
  * The block is strict YAML in the closed shape `rule-declaration.ts` defines; anything else is
  * refused with the rule path and the reason, so a projection is never generated from a
  * declaration the estate cannot vouch for. The boundary also refuses values the projections
- * cannot carry (`strict-validation-at-boundary`): a description or trigger that spans lines, a
+ * cannot carry: a description or trigger that spans lines, a
  * trigger with a `|` or a backtick (it sits in a table cell inside a code span), and an empty
  * or repeated glob.
  *

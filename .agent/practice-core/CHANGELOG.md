@@ -32,6 +32,79 @@ Practice Core package.
 - **What a receiving repo does.** It removes each rule only once its own texts hold what that rule
   protects.
 
+## [open-curriculum-ecosystem] 2026-12-26 — forty-one rules on code, tests, plans and lasting texts are retired
+
+- **The change.** These rules are removed, and what is useful in them stands where the work is done:
+  `closed-shape-design-optionality`, `consolidate-at-second-consumer`,
+  `design-from-impact-not-the-cowpath`, `design-values-come-from-the-system`,
+  `design-work-for-small-prs`, `documentation-hygiene`, `eef-corpus-grounding`,
+  `generator-first-mindset`, `lockfile-rebuild-survivability`, `monitor-branch-touched-files`,
+  `no-conditional-tests`, `no-global-state-in-tests`, `no-hedging-vocabulary`,
+  `no-moving-targets-in-permanent-docs`, `no-tombstones-for-removed-ideas`,
+  `oak-chrome-session-is-metered`, `permanent-doc-is-the-consolidation-record`,
+  `plan-body-first-principles-check`, `present-verdicts-not-menus`,
+  `production-change-sign-off`, `re-apply-first-question-at-elaboration-boundaries`,
+  `read-diagnostic-artefacts-in-full`, `read-nextjs-docs-before-coding`,
+  `records-are-technical-not-emotional`, `render-the-reference-before-reproducing`,
+  `replace-dont-bridge`, `review-feedback-defaults-to-triage`,
+  `schemas-and-ontologies-are-structured-data`, `ship-independent-coordinate-dependent`,
+  `sonarqube-mcp-instructions`, `source-curriculum-content-via-api-not-cdn`,
+  `source-is-typescript-esm-only`, `strict-validation-at-boundary`, `tdd-for-refactoring`,
+  `test-immediate-fails`, `unattended-seats-never-prompt`, `use-built-agent-tools-cli`,
+  `use-result-pattern`, `verify-data-supports-shape-before-building`,
+  `verify-vendor-call-shapes-at-plan-author-time`, `visual-verdicts-require-rendered-proof`.
+- **Where it stands now.** Code and tests: the new skill `write-code` and the testing strategy. Looks:
+  `visual-verification` and the page on design tokens. Reviews, classes of change and lasting texts:
+  `pr-lifecycle` and `one-home`. The size of a change and what is asked of a plan: `plan`.
+  Dependencies: `update-dependencies`. Commands: the reference pages on running commands.
+- **Changed in the same step.** PDR-132 points to the page in `plan` that holds the sizes. A question
+  that a plan fails is mended by the decision lenses, and goes to the human engineer only where they
+  leave it open, where the plan is against their standing word, or where the mend changes what they
+  agreed.
+- **Why.** The human engineer decided on 2026-12-26 that every rule goes, and that what is useful in it
+  moves to skills, taken apart, joined and made better, and not copied.
+- **What a receiving repo does.** It removes each rule only once its own texts hold what that rule
+  protects.
+
+## [open-curriculum-ecosystem] 2026-12-26 — forty-five rules on skills, learning, sessions and messages are retired
+
+- **The change.** These rules are removed, and what is useful in them stands where the work is done:
+  `agent-experience-review-lens`, `agent-state-observable`,
+  `agentic-judgment-conserve-by-default`, `capability-landing-decision-procedure`,
+  `capture-practice-tool-feedback`, `channel-by-audience-lifetime-and-consumer`,
+  `collaboration-is-value-contingent`, `comms-all-channels-watcher`,
+  `cross-repo-sessions-run-the-join-ceremony`, `directed-routing-requires-absorption-ack`,
+  `directive-file-context-budget`, `downstream-checkout-never-writes-upstream-surfaces`,
+  `fleet-design-review-before-expensive-fleets`, `follow-agent-collaboration-practice`,
+  `follow-the-practice`, `foreign-board-write-discipline`, `handoff-messages-self-contained`,
+  `identify-as-agent-under-shared-credentials`, `important-state-not-in-temp-files`,
+  `invoke-code-experts`, `knowledge-preservation-over-fitness-warnings`,
+  `linear-mcp-team-and-project-hygiene`, `liveness-heartbeat-cron`,
+  `loop-exit-criteria-required`, `new-rule-vs-pdr-clause`, `no-speed-pressure`,
+  `one-instance-is-an-observation`, `one-pr-per-leaf-issue`,
+  `owner-attention-at-action-moments`, `per-user-memory-is-a-buffer`, `ping-before-escalate`,
+  `practice-core-portability`, `pre-execution-code-expert-review-per-loop-cycle`,
+  `precedence-is-not-approval`, `read-agent-md`, `read-before-asking`,
+  `route-blocks-and-questions-to-coordinator`, `rules-have-no-exceptions`,
+  `scope-from-goal-before-approach`, `silence-is-never-liveness`,
+  `skill-naming-and-description-quality`, `third-party-skills-require-security-review`,
+  `use-agent-comms-log`, `use-monitor-for-event-driven-wake`,
+  `watcher-stops-after-three-quiet-periods`.
+- **Where it stands now.** Tickets: `ticket-management`. Another Practice, and the repository that a
+  fork came from: `inter-practice-collaboration`. Writing guidance: `author-skills`. Learning:
+  `field-notes` and `graduate`. A session's start, its questions, handoffs, waits and peers:
+  `start-right`, `checkpoint` and `comms-channels`. Fleets and reviewers: the page on roles and agents
+  and the reviewer catalogue.
+- **Why.** The human engineer decided on 2026-12-26 that every rule goes, and that what is useful in it
+  moves to skills, taken apart, joined and made better, and not copied.
+- **Changed in the same step.** Leave is got before anything is deleted or published that cannot be got
+  back; where a proof shows that nothing is lost, the act is no such deletion. Watchers and heartbeats
+  are for a session that direct messages cannot reach. A fleet that
+  costs more than the reading of its design still has three to six readers for it; from an estimate of
+  100 dollars a step back comes first.
+- **What a receiving repo does.** It removes each rule only once its own texts hold what that rule
+  protects.
+
 ## [open-curriculum-ecosystem] 2026-12-26 — nine rules and one decision record are retired
 
 - **The change.** The rules `deletions-never-ride-a-push`, `sha-prefix-in-collaboration-content`,

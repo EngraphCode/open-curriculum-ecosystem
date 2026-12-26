@@ -42,7 +42,37 @@ a PDR is proposed or applied, and before a directive or a rule is edited.
       - These still need their own leave: a merge, a plan promotion, a Sonar authorisation, `--no-verify`, a raised
         fitness limit. So does a structural change of the Core (a new section or directory, a reorganisation, a new kind
         of artefact): it is proposed as a PDR, and needs the user's approval.
-   4. **Apply amendments as diffs,** and put a short summary of a substantive one in the Core's `CHANGELOG.md`.
+   4. **Before a directive is edited, read the context figure:** `pnpm --silent agent-tools session-metadata --vendor
+      <vendor> --model <id> --session-id <id>`. Write it beside the limit, 70 per cent.
+      - Take it just before the first edit, and again after heavy work. The first one after a compaction can be false:
+        take another a turn later. Where nothing can measure it, tell the human engineer before the edit.
+      - **At or above the limit,** finish the step in hand, write the waiting edit into
+        `.agent/memory/operational/repo-continuity.md`, go on with other work, and make the edit after the next
+        compaction, on a new reading. It never stops a session, and you cannot compact yourself. If only such edits are
+        left, report the edit, the reading and what it waits for.
+      - **If the human engineer asks for the edit above the limit,** name the limit and the reading, and offer the other work now and the
+        edit after the compaction. Make it now only if they expressly allow it for this session.
+      - Reading a directive, mending a citation and changing only front matter are free at any figure.
+      - Read the directive whole, and every waiting change to the same passage, before the edit. In a pass over what was
+        learned, directives come last: say early which context will hold them.
+      - Texts on the same matter repeat each other in the directives, the Practice Core and `.agent/sub-agents/roles.md` on
+        purpose, and no mechanical pass takes that out.
+   5. **A file of the Core, or `.agent/sub-agents/roles.md`, refers only to what is at least as general as itself,** since
+      the Core is carried to other repositories, where the link would lead nowhere. Checks refuse a part of this.
+      - **Not in it:** paths into this repository (`docs/`, `src/`, `packages/`, `apps/`, `agent-tools/`), links into the
+        host's folders beside the Core, numbers or links of this repository's decision records, commit ids or subjects,
+        and sections for this repository alone, in a heading too. Name no repository that the Core has lived in, this
+        one included: only the changelog's headings may. The check reads headings alone, so look through the text.
+      - **Allowed:** one link out, to `.agent/practice-index.md`; links between files of the Core; the names of the
+        Practice's own folders under `.agent/`; and lasting outside sources, such as an RFC or a vendor's specification.
+      - **The cure:** name the idea that the record holds, and put the pairing into the index. Move a note on this
+        repository to its own records. For an existing citation, keep the sentence and replace only the number.
+      - A reviewer who says that something named there "does not exist in this repository" gets this reason, and no change.
+   6. **What refines a record is a clause of it,** with its history and what would show it wrong. A new record is only for a
+      contract that much rests on, that travels, that no record owns, and that can be shown wrong. A word of the human
+      engineer's that changes what a Core record decides amends that record, dated and quoted: no other text contradicts
+      the record while it stands. Change a text that carries out a decision record with that record open.
+   7. **Apply amendments as diffs,** and put a short summary of a substantive one in the Core's `CHANGELOG.md`.
 
    **Nothing qualifies?** Say so and move on, but only after the review.
 

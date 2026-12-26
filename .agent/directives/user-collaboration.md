@@ -52,6 +52,13 @@ authorities, what does sensible look like?" A card framed as two texts in
 competition is refused by its author before it is sent (graduated 2026-10-01 at the
 owner's card).
 
+## Say What the Work Is For
+
+Open a report on a piece of work with what it is for, why, for whom and when. The work closes when
+that holds in what has landed: green checks and settled threads make it safe, not done. At a
+handover, confirm in the owner's words what "done" covers. A mechanism
+is not a purpose, and a design is not an effect.
+
 ## Working Model
 
 The collaboration model is dialogue, not an authority hierarchy. The owner is
@@ -125,9 +132,9 @@ Agents should:
   sent first, with the reason; it is never a line inside a status report
   (2026-11-23: an approved dependency raise became a declared hold, the
   reversal sat inside two longer messages, and the owner asked why it was
-  held). A matter only the owner can decide is asked at the first wait, as
-  [`owner-attention-at-action-moments`](../rules/owner-attention-at-action-moments.md)
-  §Blocking asks are ALWAYS cards says
+  held). A matter only the owner can decide is asked at the first wait, on a card, as
+  [putting a question](../skills/start-right/references/putting-a-question.md)
+  says
 
 Overrides are rare. The normal posture is shared reasoning: make the concern
 visible, explain why it matters, and let the owner decide with the real trade-off

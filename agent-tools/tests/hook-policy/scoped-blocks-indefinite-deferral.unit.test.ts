@@ -7,8 +7,7 @@ import type { ScopedContentBlockGroup } from '../../src/hook-policy/types.js';
  * Indefinite-deferral trip-list: deferral-to-nowhere vocabulary on doctrine
  * and operational-memory surfaces (owner-directed 2026-06-10).
  *
- * The cure is named at `.agent/rules/no-hedging-vocabulary.md`
- * §"Indefinite-Deferral Vocabulary": work is either a live deliverable with
+ * The cure: work is either a live deliverable with
  * named dependencies and an owner-agreed gate, or it is removed by owner
  * decision — there is no unagreed holding state.
  *
@@ -55,14 +54,12 @@ const group: ScopedContentBlockGroup = {
     'PDR-043',
     'PDR-044',
     'PDR-047',
-    'no-hedging-vocabulary.md',
     'archive/',
     'fixtures/',
     '/tests/',
     '.test.ts',
   ],
-  citation:
-    'no-hedging-vocabulary.md §Indefinite-deferral vocabulary; principles.md §Strict and Complete',
+  citation: 'principles.md §Strict and Complete',
   reappraisal:
     'Work is either a live deliverable with named dependencies and an owner-agreed gate, or it is removed by owner decision — there is no indefinite holding state. Name the gate and the decision, or delete the item.',
 };
@@ -150,16 +147,15 @@ describe('findAddedScopedBlock — indefinite-deferral trip-list', () => {
     ).toBeNull();
   });
 
-  it('does not fire on the cataloguing rule file (out of include scope; the exclude entry is prophylactic)', () => {
-    // `.agent/rules/` matches no include path, so this is protected by the
-    // include gate; the canonical `no-hedging-vocabulary.md` exclude entry
-    // guards only against a future include-widening, mirroring the
-    // expediency group's principles.md convention.
+  it('does not fire on a directive that catalogues the words (out of include scope; the exclude entry is prophylactic)', () => {
+    // `.agent/directives/` matches no include path, so this is protected by the
+    // include gate; the `principles.md` exclude entry guards only against a
+    // future include-widening.
     expect(
       findAddedScopedBlock(
         'The family includes parked and siblings.',
         'Old text.',
-        '/repo/.agent/rules/no-hedging-vocabulary.md',
+        '/repo/.agent/directives/principles.md',
         [group],
       ),
     ).toBeNull();

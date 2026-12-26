@@ -43,8 +43,8 @@ is reported as unnecessary until the flag flips.
 
 ## Relationship
 
-- [`design-work-for-small-prs`](../../../rules/design-work-for-small-prs.md): the slices are
-  that rule's bands applied to a compiler flag.
+- [`plan`, small by design](../../../skills/planning/plan/references/special-cases.md): the slices are
+  its sizes applied to a compiler flag.
 - [ADR-168](../../../../docs/architecture/architectural-decisions/168-typescript-6-baseline-and-workspace-script-architectural-rules.md):
   the baseline the flags are raised from.
 

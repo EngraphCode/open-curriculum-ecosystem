@@ -20,7 +20,7 @@ proven_in: >-
   the one that named its exceptions (Osprey spins Vortex, 2026-07-24).
 proven_date: 2026-07-29
 adjacent: >-
-  The no-hedging-vocabulary rule is the complement, not the tension: the cure
+  The ban on hedging is the complement, not the tension: the cure
   is NOT hedging. frozen-text-false-authority covers a recorded frame
   outliving its ratification; this pattern covers text whose frame was never
   recorded at all. verify-dont-trust §"Claims Crossing Boundaries" carries

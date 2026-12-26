@@ -180,8 +180,7 @@ this repository owns — authored content inputs, environment values, fetched
 data, file reads, hook and CLI inputs — carries a schema and is validated to it
 at entry; the host names its founding instance (P14; §This host's bindings).
 Official library types count as validation; use Zod
-elsewhere. Once validated, the validated type is used throughout the trusted zone
-([`strict-validation-at-boundary.md`](../rules/strict-validation-at-boundary.md)).
+elsewhere. Once validated, the validated type is used throughout the trusted zone.
 
 ### The `unknown` boundary exception and the preservation test
 
@@ -222,7 +221,7 @@ narrows it. This is the correct exception to "Record is too generic".
 
 Functions that can fail return `Result<T, E>` from the Practice's `result`
 package (P2), not thrown
-exceptions ([`use-result-pattern.md`](../rules/use-result-pattern.md)). Error
+exceptions. Error
 types are specific, never `Error` or `unknown`; see
 [principles.md §Handle All Cases Explicitly](principles.md#code-design-and-architectural-principles).
 

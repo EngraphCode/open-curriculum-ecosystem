@@ -72,8 +72,8 @@ Sparking's untracked
 carried four TSDoc errors and one type-assertion lint error. SVW's t10
 first commit attempt failed on that untracked WIP. Foamy sent a directed
 diagnostic with concrete fix shapes; Sparking resolved the issue by
-deleting the premature binding test per the `no-conditional-tests`
-doctrine and amending the plan.
+deleting the premature binding test, which was conditional, and
+amending the plan.
 
 **Instance 3 — Sparking's WS2.3 parser WIP blocked later pushes.**
 

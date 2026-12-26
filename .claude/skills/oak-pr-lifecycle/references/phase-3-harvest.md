@@ -14,7 +14,7 @@ Read all of these right after opening, after every push, and before you call it 
    - Name the failed step (`gh run view <id> --json jobs -q '.jobs[].steps[] | select(.conclusion=="failure")'`) and read that step's log. The end of `--log-failed` can blame a later step.
    - CodeQL alerts are read with `?ref=refs/pull/N/merge`; name the ref in what you report.
    - The check rollup can show a commit status that is out of date. The commit-status API is the truth.
-4. **Sonar.** When its gate fails, read the issues themselves (`search_sonar_issues_in_projects` with `pullRequest`) and each place they name. It shows a mend only after the next push.
+4. **Sonar.** When its gate fails, read the issues themselves (`search_sonar_issues_in_projects` with `pullRequest`) and each place they name. It shows a mend only after the next push. Before you act on a figure or call the tool missing, read [reading Sonar](../../../../docs/engineering/quality-tooling-mcp-coupling.md#reading-the-service).
 5. **The linked ticket's comments,** where there is a ticket: bots can write there.
 
 A thread does not go out of date when its mend is in another file: say where the mend is, and resolve it yourself.

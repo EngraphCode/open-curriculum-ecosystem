@@ -243,8 +243,8 @@ const oakRecommendedConfig: TSESLint.FlatConfig.Config = {
     // doctrine, 2026-06-22, .agent/directives/testing-strategy.md; covering a
     // held path, one that is written to included, is the rule's own step.
     '@oaknational/no-agent-substrate-access': 'error',
-    // Bans `throw` in favour of the Result pattern (ADR-088 /
-    // use-result-pattern). The owner's ruling of 2026-09-08 on the rule's
+    // Bans `throw` in favour of the Result pattern (ADR-088).
+    // The owner's ruling of 2026-09-08 on the rule's
     // warning surface (sixteen workspaces held throw debt when this landed):
     // "Turn the rule off for now, we can't fix it without creating
     // incredible churn, so that needs to wait until the Engraph fork is merged

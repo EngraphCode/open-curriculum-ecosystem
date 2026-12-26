@@ -3,10 +3,10 @@
  * decide: what was read about one skill goes in, its findings come out.
  *
  * @remarks
- * The two bounds are written here as the numbers in the estate's rule
- * (`.agent/rules/skill-naming-and-description-quality.md`: 250 characters for
- * a skill, 400 for one that declares two or more modes), so these tests hold
- * the product to the rule and never to its own constants.
+ * The two bounds are written here as the numbers in
+ * `.agent/skills/skill-canonical-template.md` (250 characters for a skill, 400
+ * for one that declares two or more modes), so these tests hold the product to
+ * that page and never to its own constants.
  */
 
 import { ok } from '@oaknational/result';

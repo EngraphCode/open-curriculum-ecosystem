@@ -6,6 +6,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before you 
 
 The owner: "There is no automatic requirement for a review, GitHub reviews are requested based on an assessment of risk, and where a review can happen locally instead it is carried out locally".
 
+- **Each change to code is reviewed first-hand in its pull request before it merges,** however small. A review by another is what the next line weighs.
 - **One review, where the change's complexity justifies one.** `merge-bot merge` refuses a pull request that nobody has reviewed unless a local review binds its head, or you give your reason for none with `--no-review-reason-file`, which it posts.
 - **A local review** is a sub-agent reviewer's report. Note the full id of the commit when the reading starts. Read the report for anything private. Then post it with `merge-bot pull-request local-review`, `--commit` that id and never HEAD, and answer each finding on the pull request. Give `--reviewer` the type of the agent that wrote it, never another's. Another agent of that type adds a number (`code-expert-2`); one that re-reads an earlier review's findings keeps that review's name.
 - **A vendor's review** (Copilot, Codex or another) is asked for only for a reason that you state when you ask. The owner: "only request co-pilot reviews or other agent reviews when you have a good reason, don't do it automatically, they are expensive".
@@ -14,7 +15,7 @@ The owner: "There is no automatic requirement for a review, GitHub reviews are r
   - Ask on the last head of a batch, at most once for each push that answers a review: Copilot with `merge-bot pull-request request-review --pr <n>`, Codex with an `@codex review` comment as the bot.
   - The request counts once the pull request's timeline shows it, which can take a minute: do not merge before that. The answer of the call and the list of requested reviewers prove nothing. Make the same request at most twice.
 - **No review is a clean one because it is silent.** A notice of a quota, a spend limit or too many files is no review and no gate. A reviewer silent on every pull request is down: say so once, and do not shape pull requests around it.
-- This policy binds reviews on the pull request. Our own expert sub-agents follow `invoke-code-experts`.
+- This policy binds reviews on the pull request. Our own expert sub-agents follow the reviewer catalogue, `.agent/memory/executive/invoke-code-experts.md`.
 
 ## When you review
 

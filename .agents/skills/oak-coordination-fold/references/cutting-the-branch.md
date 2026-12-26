@@ -48,7 +48,7 @@ pnpm --silent agent-tools coordination successor-name
 Without `--base` it prints `coordination/<today UTC>-<sha6 of
 origin/main>` and nothing else; the recipe below always passes `--base`,
 because the base is the repository's DEFAULT branch, derived at the moment
-of use and never a literal (`downstream-checkout-never-writes-upstream-surfaces`):
+of use and never a literal:
 on a downstream checkout whose default branch is not `main`, the tool's
 own default would name the upstream mirror's tip and the cut would start
 from the wrong lineage (a fork-line seat paid for this on 2026-09-06; the

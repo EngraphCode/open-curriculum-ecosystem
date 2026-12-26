@@ -106,6 +106,5 @@ its review rather than assumed.
 
 Owner rulings 2026-08-13 (quoted above), issued while directing the
 PR #846 cure. Phenotype artefacts land with this PDR: the host design
-register's paired record, the `visual-verdicts-require-rendered-proof`
-rule, the `visual-verification` skill, and the host probe tool — the
+register's paired record, the `visual-verification` skill, and the host probe tool — the
 bridge index carries the concrete pointers.

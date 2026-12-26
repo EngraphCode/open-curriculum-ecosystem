@@ -2,6 +2,14 @@
 
 Part of [the `start-right` skill](../SKILL.md). Read this when step 4 of the reading order finds that you are not alone, before you go on. If you have already recorded your claim, keep it, and open no second one for the same work.
 
+## The team pages, and when each is read
+
+- [team-bootstrap](team-bootstrap.md): when a team is expected or another live seat shows, before any source claim.
+- [two-seat-mode](two-seat-mode.md): when the team has exactly two active participants.
+- [team-responsibilities](team-responsibilities.md): when a team chooses or changes who does what.
+- [director-craft](director-craft.md): when you are the Coordinator, before you route.
+- [team-cadence](team-cadence.md): once a team session is active, and whenever the work or the team's size changes.
+
 ## Mode Selection
 
 This skill is mode-aware. Read the entry below that matches your role, and the references it
@@ -32,10 +40,7 @@ names; the rest remains background.
   - arms no comms watcher and no heartbeat, posts no team-start report,
     waits for no peer, elects no gate-runner and makes no closing
     broadcast about a watcher or heartbeat it never armed
-    ([`comms-all-channels-watcher`](../../../../.agent/rules/comms-all-channels-watcher.md)
-    is a team-session rule, and
-    [`watcher-stops-after-three-quiet-periods`](../../../../.agent/rules/watcher-stops-after-three-quiet-periods.md)
-    says a solo seat does not arm the watcher);
+    (both serve a team);
   - on an inherited dirty tree reads the last result of the gates itself, as
     `inherited-tree.md` §Reading the gates says;
   - is its own closeout owner and closes with `checkpoint`;

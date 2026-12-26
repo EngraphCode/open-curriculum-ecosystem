@@ -307,8 +307,7 @@ describe('@oaknational/eslint-plugin-standards strict config: TS-suppression dir
  * the rule fires at all, which is the load-bearing config-activation invariant.
  *
  * Anchors: ADR-078 (dependency injection for testability); the rule code at
- * `../rules/no-real-io-in-tests.ts`; `.agent/rules/test-immediate-fails.md`
- * referenced by the rule's `messageId` strings.
+ * `../rules/no-real-io-in-tests.ts`; `.agent/directives/testing-strategy.md`.
  */
 describe('@oaknational/eslint-plugin-standards strict config: no-real-io-in-tests activation', () => {
   it('reports @oaknational/no-real-io-in-tests for static fs imports in *.test.ts', () => {

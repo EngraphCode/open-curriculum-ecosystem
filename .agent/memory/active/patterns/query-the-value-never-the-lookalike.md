@@ -146,8 +146,7 @@ this chosen or defaulted" has moved its own ambiguity into every caller, and eac
 caller pays for it separately and invisibly. The same reasoning is why
 [`validators-must-recompute-not-just-record`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/validators-must-recompute-not-just-record.md)
 prefers a computed answer to a stored one, and why
-`generator-first-mindset` (`generator-first-mindset.md`, a file OCE holds) fixes the
-generator rather than its output.
+a fault in generated output is fixed in the generator.
 
 ## Falsifier
 

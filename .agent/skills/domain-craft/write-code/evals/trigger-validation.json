@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Add a function that reads the opening hours from the JSON file and gives me today's.",
+    "should_trigger": true
+  },
+  {
+    "query": "The date picker shows the wrong month in January. Fix it.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you write a little script that renames these images?",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a test for the price calculation.",
+    "should_trigger": true
+  },
+  {
+    "query": "This test fails on Windows but not here. What do we change?",
+    "should_trigger": true
+  },
+  {
+    "query": "Review the diff on my branch before I open the pull request.",
+    "should_trigger": true
+  },
+  {
+    "query": "The API sends the total as a string now. Make the client cope.",
+    "should_trigger": true
+  },
+  {
+    "query": "Move the slug helper into the shared package.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add a page to the Next.js site for events.",
+    "should_trigger": true
+  },
+  {
+    "query": "The mail provider's library throws when the address is wrong. Handle that.",
+    "should_trigger": true
+  },
+  {
+    "query": "The push was refused by the lint. Sort it out.",
+    "should_trigger": false
+  },
+  {
+    "query": "Does the new header look right on a phone?",
+    "should_trigger": false
+  },
+  {
+    "query": "Write the release notes for last week.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which of the open pull requests should go first?",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain to a new colleague what this repository is for.",
+    "should_trigger": false
+  },
+  {
+    "query": "Plan the work for moving to the new search service.",
+    "should_trigger": false
+  },
+  {
+    "query": "Commit what I have staged.",
+    "should_trigger": false
+  },
+  {
+    "query": "The leaflet text is too long. Cut it by half.",
+    "should_trigger": false
+  },
+  {
+    "query": "Bring all npm packages up to date.",
+    "should_trigger": false
+  },
+  {
+    "query": "What did we decide about the login page in June?",
+    "should_trigger": false
+  }
+]

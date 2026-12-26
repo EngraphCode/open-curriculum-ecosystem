@@ -90,7 +90,7 @@ describe('scanForMachineLocalPaths', () => {
     const files: ScanFile[] = [
       { path: 'docs/example.md', content: 'path: /Users/alice/x' },
       {
-        path: '.agent/rules/important-state-not-in-temp-files.md',
+        path: 'agent-tools/src/validators/machine-local-paths/validate-no-machine-local-paths.ts',
         content: 'forbidden: /Users/alice/x',
       },
     ];

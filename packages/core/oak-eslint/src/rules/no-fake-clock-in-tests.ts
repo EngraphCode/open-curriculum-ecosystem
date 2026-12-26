@@ -48,7 +48,7 @@ export const noFakeClockInTestsRule: RuleWithReappraisingMessages<'replacesTheCl
         prohibition:
           'Tests must not replace the clock or the timers: they are shared by everything that runs beside the test.',
         reappraisal:
-          'Pass a clock or a scheduler into the code under test, and give it a fixed one here. See .agent/rules/test-immediate-fails.md.',
+          'Pass a clock or a scheduler into the code under test, and give it a fixed one here.',
       }),
     },
   },

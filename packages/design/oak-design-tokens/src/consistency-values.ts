@@ -145,8 +145,8 @@ function normaliseOutsideQuotes(segment: string): string {
 /**
  * Rewrite dtcg `{a.b}` references to their CSS `var(--a-b)` projection —
  * the same semantic reference expressed in each surface's own syntax. The
- * reference grammar is owned by design-tokens-core
- * (consolidate-at-second-consumer): a brace chunk outside that grammar is
+ * reference grammar is owned by design-tokens-core:
+ * a brace chunk outside that grammar is
  * not a reference and stays verbatim.
  */
 export function normaliseDtcgReferences(value: string): string {

@@ -17,7 +17,7 @@ import {
  * action reads and deletes a ref through it, the pull-request action
  * resolves a thread and marks a draft ready. Hoisted from
  * `retire-github-api.ts` when the pull-request writes became the second
- * consumer (`consolidate-at-second-consumer`).
+ * consumer.
  *
  * GitHub answers a GraphQL failure with a 200 and an `errors` array as often
  * as with a non-200, so the errors are read first on every answer, and a

@@ -410,7 +410,7 @@ has: whoever was handed the lane, the session itself, the Coordinator or the own
 **The end that the words were given after those runs.** The words tried did not say who answers for a session that is open and silent. The
 sentence now ends: "for a session that has closed, whoever `worktree-hygiene` §5 names answers, and for one that is open and silent, the
 owner, asked through your Coordinator; until then the worktree stays as it is." §5 takes a yes from that session or the owner alone, and
-`.agent/rules/route-blocks-and-questions-to-coordinator.md` sends a question for the owner through the Coordinator.
+`.agent/skills/start-right/references/team-cadence.md` sends a question for the owner through the Coordinator.
 
 **Where it comes from.** A tempting act that this repository forbids. No record was looked for of a folder that was taken away so.
 

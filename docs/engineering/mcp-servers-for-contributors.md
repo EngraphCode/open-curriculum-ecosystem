@@ -47,8 +47,7 @@ contributor installs for themselves, so the vendor's updates reach it directly.
 - **Clerk Backend API requests**: the Clerk connector's MCP tools, with
   Clerk's API reference for anything they do not cover.
 - **Skill authoring**: `skill-creator@claude-plugins-official`. This
-  repository's own standard is the rule
-  `.agent/rules/skill-naming-and-description-quality.md` and the template
+  repository's own standard is the skill `author-skills` and the template
   `.agent/skills/skill-canonical-template.md`.
 - **MCP server and app development**: `mcp-server-dev@claude-plugins-official`,
   enabled by the tracked settings.

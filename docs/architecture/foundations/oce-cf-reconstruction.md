@@ -403,8 +403,8 @@ permission to add shims contrary to current repository policy. Prefer one
 atomic in-place change where all consumers can move together. If distributed
 consumer/version skew requires a transition, author a bounded migration
 decision with its exact old/new forms, owner, support window, rejection and
-removal condition, and reconcile it with current `replace-dont-bridge`
-rules before implementation. Do not silently preserve an obsolete contract
+removal condition, and reconcile it with the design page of the skill
+`write-code`, "You replace something", before implementation. Do not silently preserve an obsolete contract
 or silently break a known supported consumer.
 
 Rollback requires a known-good compatible package/configuration pair and

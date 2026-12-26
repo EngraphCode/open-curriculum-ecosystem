@@ -23,14 +23,14 @@ the principle behind them, it does not add a fourth enforcement layer).
 The Practice already holds three doctrines as separate rules, each authored to
 counter a recurring failure in a different artefact surface:
 
-- **Code** — `replace-dont-bridge`: derive from the single canonical owner;
+- **Code** — replace, and leave no bridge: derive from the single canonical owner;
   never land a compatibility bridge between a superseded contract and its
   replacement.
 - **Architecture** — the seam-map law: seams *compose*, they are never
   *reconciled*. Because every junction input is a projection of one source of
   truth, junctions compose by construction; friction at a junction is the
   signal that an input has drifted from the root.
-- **Writing** — `no-tombstones-for-removed-ideas`: state what the system *is*;
+- **Writing** — say what holds now: state what the system *is*;
   do not memorialise a removed idea by naming it in order to reject it.
 
 These read as three independent rules for three different problems. They are
@@ -141,12 +141,12 @@ from. Both recur at every stage; both have a single structural cure.
 ## Worked Instances
 
 - **Code** — the recurring compatibility-bridge temptation that
-  `replace-dont-bridge` was authored to stop: the cure is always to move
+  the ban on bridges was authored to stop: the cure is always to move
   callers to the single canonical owner, never to keep both paths.
 - **Architecture** — the seam-map law from a complex feature-DAG plan: adjacent
   handoffs are the least important, and friction at a junction is fixed upstream
   at the source the input projects from, never bridged at the seam.
-- **Writing** — `no-tombstones-for-removed-ideas`: a removed idea is stated as
+- **Writing** — say what holds now: a removed idea is stated as
   the present positive design, never kept alive by being named to reject it.
 
 ## Amendment Log

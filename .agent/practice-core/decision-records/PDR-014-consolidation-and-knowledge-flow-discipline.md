@@ -305,7 +305,7 @@ not force a single choice:
 
 | Composition | When to use | Example |
 |---|---|---|
-| `principle` + `rule` | Foundation invariant that needs active firing | *Misleading docs are blocking* + a `documentation-hygiene` rule (canonical rule file is host-local; see practice-index) |
+| `principle` + `rule` | Foundation invariant that needs active firing | *Misleading docs are blocking* + a text on lasting documents (its canonical home is host-local; see practice-index) |
 | `PDR` + `command rubric` | Doctrine ratified portably; fires at a specific workflow step | [PDR-026 §Landing target definition](PDR-026-per-session-landing-commitment.md) + `/session-handoff` close ritual |
 | `pattern` + `rule` | Empirical capture + active prevention at firing point | The `inherited-framing-without-first-principles-check` pattern instance + a `plan-body-first-principles-check` rule (both host-local; see practice-index Pattern instances and Rules sections) |
 | `pattern` + `PDR` | Empirical observation + durable portable governance response | `passive-guidance-loses-to-artefact-gravity` + PDR-029 |

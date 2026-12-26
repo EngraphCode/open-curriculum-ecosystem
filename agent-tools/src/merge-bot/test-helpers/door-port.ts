@@ -8,8 +8,8 @@ import { SIGN_OFF_URL, signOffAnswer } from './sign-off-answer.js';
  * The fetch port the merge-door suites share: a constant table by URL
  * serving the base ref, the base branch's rules (by page), the merge
  * settings and the merge PUT, recording every URL asked for; one URL
- * substring may be made to answer 502. One owner
- * (consolidate-at-second-consumer): variation is expressed through
+ * substring may be made to answer 502. One owner:
+ * variation is expressed through
  * `options` at call sites, never by editing this base.
  */
 

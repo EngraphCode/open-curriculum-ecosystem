@@ -101,7 +101,7 @@ Escalation path:
   the `update-dependencies` skill says what to do. Overrides are temporary controls
   that must name the vulnerable dependency, why the override is safe, and the condition for
   removal — and they must survive a rebuild
-  ([lockfile-rebuild-survivability](../rules/lockfile-rebuild-survivability.md)).
+  ([the rebuild from nothing](../skills/update-dependencies/references/verification-tail.md#the-rebuild-from-nothing)).
 - **Never claim a dependency-audit CI gate that the checked workflow does not run.**
 
 ## History-rewrite boundary

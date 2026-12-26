@@ -110,7 +110,7 @@ not the proven shape — both directions strengthen the closure.
   test helper unguarded (defensive narrowing against future
   `PromptMessageContent` widening); plus a SHA-pinned TSDoc
   `@remarks` reference rot risk extending the
-  `no-moving-targets-in-permanent-docs` discipline from plan files to
+  ban on moving targets from plan files to
   git-SHA references. Absorbed at `11c05ced` — 3 files, +46/-22.
 
 **SVW ↔ Foamy axis** (2 catches):

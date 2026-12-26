@@ -168,7 +168,7 @@ async function runFromCli(state: CliState, target: string): Promise<0 | 1> {
   return emitReport(repoRoot, reportDir, report, exitCode);
 }
 
-// One shared emitter for both operations (consolidate-at-second-consumer):
+// One shared emitter for both operations:
 // the report/summary/stdout contract lives in drive-cli's emitRunReportJson.
 function emitReport(
   repoRoot: string,

@@ -23,8 +23,8 @@ strategy that resolves its conflict semantics;
 validation evidence:
 [`graph-team-first-worktree-run-analysis-2026-06-10.md`](../../../.agent/reports/graph-team-first-worktree-run-analysis-2026-06-10.md)
 §1 and §6.
-Operationalised by the `commit-and-push` skill, the rules
-`important-state-not-in-temp-files`, and `agent-state-observable`, and by the
+Operationalised by the `commit-and-push` skill, which stages by explicit path, by the safety sweep of the `checkpoint` skill, by state that others
+can read (`start-right`, team cadence), and by the
 machine-local-path enforcement surface (principles.md §No machine-local paths;
 the `validate-no-machine-local-paths` repo-validator and write hook).
 

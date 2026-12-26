@@ -60,7 +60,7 @@ describe('planCodexSessionIdentityHook', () => {
       'follow the generated Codex team-session alert bootstrap in AGENTS.md',
     );
     expect(additionalContext).toContain(
-      '.agent/rules/use-monitor-for-event-driven-wake.md#codex-notify-session-relay',
+      '.agent/reference/comms-watch-mechanism.md#codex-notify-session-relay',
     );
   });
 });

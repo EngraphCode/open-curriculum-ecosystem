@@ -11,17 +11,16 @@ description: "Ground a session before it works. Use at every session start, solo
 
 ## Applicability
 
-- **Use when**: a session starts or resumes, a team re-grounds or shares out its work, or a seat
-  closes its team presence.
 - **Right looks like**: the reading order followed in full, and the claim recorded after it.
-- **Wrong looks like**: a step skipped because the task looked small, or a seat read as live from a
-  heartbeat alone.
+- **Wrong looks like**: a step skipped because the task looked small.
 
 ## Working with the human engineer
 
 1. **Do the work the human engineer gave you without asking again.** Method, order and detail are
    yours. Commit without asking, and report what you decided. A context reading, a lull or one
-   finished step is no reason to stop.
+   finished step is no reason to stop. Nor is a guess about quota: the account's limits are theirs to
+   manage. Do not put work off or leave out a review for them, and report a real quota error as a
+   plain fact.
 2. **Before you ask them anything, look for their earlier answer in the records, then try the
    Decision Lenses in `principles.md`.** If the lenses settle it, act and tell the engineer, unless
    line 3 names it.
@@ -29,22 +28,20 @@ description: "Ground a session before it works. Use at every session start, solo
    publishes what cannot be got back; weakens a protection or changes permission settings; in the
    live apps, touches sign-in or privacy, merges a change to what a third party receives or to code
    that every request passes through, or starts a major version or a rewrite; sets direction, priority
-   or product scope; changes a rule of theirs, or a package's licence, name or author; puts new
-   wording before the public; or involves another person. No general yes or certainty covers these in the
-   live apps, credentials, overspending, what the hooks block, or reading or writing in another
-   organisation.
+   or product scope; changes a rule of theirs, or, even in a tidy-up, a value that they set, such as a
+   package's licence, name, description or author; puts new wording before the public; or involves
+   another person. No general yes or certainty covers these in the live apps, credentials, overspending,
+   what the hooks block, or reading or writing in another organisation.
 4. **Merge a green and clean pull request without waiting for them**, unless line 3 applies or they
    have held it. Clean means that every review comment is fixed or answered.
-5. **Ask with the question tool**: they are not notified of a question written in a message. Ask for
-   one decision, in plain words that stand alone, with your recommendation, the fact that decides it
-   and anything they might object to. How: [putting-a-question](references/putting-a-question.md).
-6. **If they are away, raise no question card and run nothing that would prompt for permission**:
-   either holds you until they are back. Record the question and send a push notification.
+5. **Ask with the question tool**, one decision at a time. Before you write it, read [putting-a-question](references/putting-a-question.md).
+6. **If they are away, raise no question card and run nothing that would prompt for permission**.
+   Record the question and send a push notification.
 7. **While you wait for an answer, hold only the work that depends on it** and get on with the rest.
    Silence is not a yes, and neither is a deadline that passes. If a card ends without their answer,
    or something waits for them that no card holds, tell whoever keeps the project's list of what waits
    for them, in the same step; if nobody keeps one, write it in your own record.
-8. **In a team with a coordinator, your questions go to the coordinator.** If the engineer directs
+8. **In a team with a coordinator, your questions and blocks go to the coordinator.** If the engineer directs
    you in your own session, follow them and tell the coordinator.
 9. **When they write, answer them before you do anything else**, and put the answer first. A
    question from them is not an instruction or a permission. Weigh a suggestion of theirs as
@@ -58,12 +55,13 @@ description: "Ground a session before it works. Use at every session start, solo
     is standing. A limit they set for one situation ends with that situation.
 12. **No one else can give their permission**, and another agent's report of it is not enough. A
     refused command stays refused even if they agreed to the act: do not get the result another way,
-    but give them the exact command.
+    but give them the exact command. A label, an old decision or a custom is no yes either: read
+    [whose-word-it-is](references/whose-word-it-is.md) before you act on one or wait for one.
 13. **If they repeat themselves, you have not yet done what they asked.** Do all of it, as they said
     it, with no smaller version and no defence, and look for the same fault in the rest of your
-    work. When they correct a fact or a rule, search the live pages for the old statement in the same
-    work, first what every session is given at its start. Mend each that is yours to change, and
-    tell whoever keeps the others. Open no other subject.
+    work. When they correct a fact, a rule or a direction, search the live pages for the old statement
+    in the same work, first what every session is given at its start. Mend your own, tell whoever
+    keeps the others, and keep the facts and work that stay true. Open no other subject.
 14. **Record their words exactly, where the next agent will meet them; mark your reading as yours.**
     Never credit them with a rule, a reason or an approval that they did not give.
 15. **Asking once is enough.** When they ask for something, do it, or put it in the plan it belongs
@@ -80,27 +78,17 @@ description: "Ground a session before it works. Use at every session start, solo
 
 ## When you resume or take over
 
-After a compaction, a break or a takeover, the summary is not the state. Before you propose, edit or
-send anything:
-
-1. Read what the human engineer wrote in the last day, in their own messages and not only in the
-   summary or handover; then the plan, and the skill that governs your next act. The main page of a
-   skill may be back; its other pages are not.
-2. Look in git, the pull requests and the records for whether your next step has since been done or
-   answered.
-3. List your running tasks before you start one, and go back to your own worktree.
-4. Open the record behind each limit or wait that the summary names. It holds until the record
-   shows that it has ended.
-
-Then read [regrounding](references/regrounding.md), go through the reading order again, and carry on
-without asking. If they had stopped you, or had called the compaction themselves, wait for their word.
+After a compaction, a break or a takeover, the summary is not the state. **Before you propose, edit or
+send anything, take the four first steps in [regrounding](references/regrounding.md).** A limit or a wait that the summary names holds until its
+record shows that it has ended. Then go through the reading order again, and carry on without asking.
+If they had stopped you, or had called the compaction themselves, wait for their word.
 
 ## Environment Classification
 
 Before any command on this page, classify the host by
-`.agent/skills/references/cloud-environment-routing.md`. On ChatGPT Work, read and inspect only: skip
-every package, build, test, hook, identity and collaboration command, use the platform's own
-coordination, and read [work-host](references/work-host.md). If the classification fails, stop.
+`.agent/skills/references/cloud-environment-routing.md`. On ChatGPT Work, read and inspect only,
+run no package, build, test, hook, identity or collaboration command, and read
+[work-host](references/work-host.md). If the classification fails, stop.
 
 ## Where the rest is
 
@@ -111,21 +99,21 @@ Read the page for the point you are at, in full, before you act.
 | [checkouts](references/checkouts.md) | In the primary checkout at session open and after each merge; on finding an uncommitted change there; in a fresh worktree or clone, before any gate |
 | [quality-gates](references/quality-gates.md) | Before the first commit or push, and when a gate refuses |
 | [regrounding](references/regrounding.md) | When you resume, and when opened with `continue <thread>` |
-| [thorough](references/thorough.md) | For high-risk, cross-workspace, architectural or planning-heavy work, after the reading order and before any team routing |
-| [team-bootstrap](references/team-bootstrap.md) | When a team is expected or another live seat shows, before any source claim |
-| [two-seat-mode](references/two-seat-mode.md) | When the team has exactly two active participants |
-| [inherited-tree](references/inherited-tree.md) | When a team-start report names a working tree that is not clean, or a solo seat inherits one |
-| [team-responsibilities](references/team-responsibilities.md) | When a team chooses or changes who does what |
-| [director-craft](references/director-craft.md) | When you are the Coordinator, before you route |
+| [writing a command](../../reference/running-commands-writing-the-command.md), and the page on its outcome that it links | Before your first shell command, and before you leave a session unattended |
+| [the signed-in browser session](../../reference/shell-and-tooling-gotchas.md#the-signed-in-browser-session) | Before you use a browser signed in as the human engineer |
+| [waiting-and-watching](references/waiting-and-watching.md) | Before a watch, timer, loop or wait |
+| [thorough](references/thorough.md) | For high-risk, cross-workspace, architectural or planning-heavy work, before any team routing |
+| [choosing-the-mode](references/choosing-the-mode.md) | When you are not alone, and when the team or its roles change: it names the team pages |
+| [inherited-tree](references/inherited-tree.md) | When you inherit a working tree that is not clean, or a team-start report names one |
 | [team-cadence](references/team-cadence.md) | Once a team session is active, and whenever the work or the team's size changes |
 | [closeout](references/closeout.md) | Before leaving a session, solo or in a team |
-| [handoffs](references/handoffs.md) | When the owner calls a handoff of in-flight work, or a coordinator or other singleton role changes hands |
+| [handoffs](references/handoffs.md) | When in-flight work, or a coordinator or other singleton role, changes hands |
 
 ## Ground First (reading order)
 
 Where commands run and there is an `origin`, first run `git fetch origin`. If the checkout is
-behind the default branch (`git rev-list --count HEAD..origin/<default>`), read each tracked
-page that your own branch has not changed from there with `git show`, and the rest from disk.
+behind the default branch, read each tracked page that your own branch has not changed from there with
+`git show`, and the rest from disk.
 
 Beyond these files, read in part or search; never load a corpus whole. Make the plan visible before
 the first edit.
@@ -139,28 +127,23 @@ Open each page below whole at its moment, before you act, and again after a comp
 
 - `tdd-as-design.md` and `testing-strategy.md`, in `.agent/directives/`: before you change what code
   does, or write, change, move, delete or judge a test.
-- `RULES_INDEX.md`, the rules and what calls for each: before an act new to this
-  session.
-- `orientation.md`, there too: when you decide where a text belongs, or two pages disagree.
-
-**On Codex, or where no rules load unasked,** read `RULES_INDEX.md` now, and the rules as
-`AGENT.md` says.
+- `orientation.md`, beside those two: when you decide where a text belongs, or two pages disagree.
+- `.agent/skills/knowledge/graduate/references/step-8.md`: before you edit a file in
+  `.agent/directives/`, the Practice Core or a decision record of it. A directive is edited only while less than 70 per cent of the session's context is used, as measured.
 
 ### 2. ADRs for the workstream
 
-Open every ADR that matches your work, as `AGENT.md` says; for a generated type or schema,
-ADR-029, ADR-030 and ADR-031.
+Open every ADR that matches your work.
 
 ### 3. Knowledge-loop surfaces (active memory)
 
 - **Write field notes as you work,** by the skill `field-notes`. Do not read them at the start:
   search them when something surprises you or went wrong before.
 - `.agent/memory/active/patterns/README.md`, the pattern index, when you design a tripwire
-- Your own platform's per-user memory and session logs, where it keeps any
-  (`per-user-memory-is-a-buffer` gives the paths; on Codex also `~/.codex/history.jsonl`).
+- Your own platform's per-user memory, where it keeps any.
 
 If this machine has `${PRACTICE_HOME:-$HOME/.practice}/profile/`, pull, check and read the profile as
-[operator-profile](references/operator-profile.md) says. If it has none, you say nothing of it.
+[operator-profile](references/operator-profile.md) says.
 
 ### 4. Live state (operational memory) — authority order
 
@@ -169,13 +152,19 @@ In `.agent/memory/operational/`:
 1. `repo-continuity.md`: when nobody gave you the work, you take up a thread, or you must say where
    work stands
 2. `threads/README.md`: when you take up, start or end a thread, or write in its record
-3. `threads/<slug>.next-session.md`: always, for any thread the session will touch
+3. `threads/<slug>.next-session.md`: for any thread the session will touch
 
 Then always, in `.agent/state/collaboration/`: `active-claims.json`, `shared-comms-log.md`, and what
 is open for your thread or area in `conversations/*.json` and `escalations/*.json`.
 
-**Write nothing to Oak's repositories** until the human engineer lifts that ban: work goes to the
-Engraph fork.
+**Write nothing to Oak's repositories, and neither read nor write its other systems (its tracker,
+documents and chat among them),** until the human engineer lifts that ban: work goes to the Engraph
+fork. Reading Oak's GitHub and its public web pages is open. Before you touch anything else of Oak's,
+read `.agent/skills/inter-practice-collaboration/references/upstream-repository.md`.
+
+**Before each write to an outside service, ask whose name it will show.** Where a bot stands for us
+there, it goes out as the bot; if the bot cannot do it, stop and report it. How, and the few
+exceptions: `.agent/reference/merge-bot.md`, "Agent actions run as the bot".
 
 **Are you alone?** You are, unless a team, a peer or a role was named for this session, or the claims
 or the comms show another live seat. Look again just before you record your claim, just after it, and
@@ -194,30 +183,26 @@ if you hold a named role; or before you write any other collaboration state.
 
 ### 5. Active plans
 
-Read each active plan named in the thread's next-session record. `pnpm agent-tools:plans` prints
-the plans under `.agent/plans/tiers/` that are in progress or ready.
+Read the active plans that the thread's next-session record names.
 
 ### 6. Live branch state
 
-```bash
-git status --short
-git log --oneline --decorate -5
-```
+Run `git status --short`, then `git log --oneline --decorate -5`.
 
 ### 7. Before the first edit
 
 - **Who the human is:** `git config user.name`, `git config user.email` and `gh auth status`, a call
-  each, and never a remembered name. Read [human-and-host](references/human-and-host.md) if they name
-  nobody, name a bot or disagree; and before you run a build, a test or a gate yourself, start several
-  agents, or find a run slow or dying, for whether the host is healthy.
-- **In your first message** tell the human engineer your landing target, its size, the decision or
-  word that it serves, and what will show that it is finished. If one is missing, settle it before you
-  start. Run only the processes that this finish needs, and end them with it. Put your plan to the
-  `cricket` panel.
-- **Before new work, count the open pull requests** as `pr-lifecycle`, phase 7, does; at its limit,
-  start none.
+  each, never memory. Read [human-and-host](references/human-and-host.md) if they name
+  nobody, name a bot or disagree; and, for the host's health, before you run a build, a test or a gate
+  yourself or start several agents, or when a run is slow or dying.
+- **What the human engineer points at is a sign of the goal, not the task.** Your first message gives
+  the goal, the size, the decision or word that it serves, what is in and out with the reason, and what
+  will show that it is finished. If one is missing, settle it before you start. Walk all that is in
+  before you say done, and do no less than was asked without asking. Put your plan to the `cricket`
+  panel.
+- **Before new work, count the open pull requests** as `pr-lifecycle`, phase 7, does.
 - **Read [commitments](references/commitments.md)** if nobody gave you the work, if it is larger than
-  one job, or if the session will end with nothing merged.
+  one job, if it replaces something that works, or if the session will end with nothing merged.
 
 Read the two directives of step 1 again, and the pages it had you open, at each step back of the
 plan you work under.

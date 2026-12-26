@@ -347,9 +347,8 @@ the current understanding.
   not just frontmatter and todo checkboxes. Frontmatter is easy to
   keep in sync; prose is where stale truth hides.
 - Plan-following is not principle-following. Re-apply the first
-  question at every elaboration boundary; see
-  `.agent/rules/re-apply-first-question-at-elaboration-boundaries.md`
-  for the runtime discipline.
+  question at every elaboration boundary; the questions for each item
+  that is left are in the skill `plan`, on its page `special-cases`.
 - ADR "Accepted (Revised)" status: use for documentation entropy
   fixes where the core decision is unchanged. Do not supersede —
   it adds overhead for no structural benefit.
@@ -369,7 +368,7 @@ the current understanding.
   list. Cure by rewording or rewrapping the source line yourself;
   never blind-run the autofix over prose that trips these rules.
 - `+` is never a prose connector ("model + fixture") — write "and",
-  or "&" in tight labels. Bullets are pinned to `-` by MD004, but the
+  or "&" in tight labels, and never `&amp;`. Bullets are pinned to `-` by MD004, but the
   gate misdiagnoses a prose `+` at line-start as a mis-styled bullet
   (previous bullet), and a mid-line `+` is invisible until a rewrap
   moves it — so rewording connectors is a self-check before declaring

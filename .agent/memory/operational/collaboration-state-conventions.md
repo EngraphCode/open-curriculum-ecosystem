@@ -216,7 +216,8 @@ fields:
   escalations.
 - [`claims-and-identity.md`][register-rule] —
   session-open tripwire rule.
-- [`use-agent-comms-log.md`][log-rule] — shared-communication-log usage rule.
+- [How a team works together][team-cadence] — when a session writes to the shared
+  communication log.
 - [`claims-and-identity.md`][respect-rule] — scope-discipline
   rule.
 - [`conversation.schema.json`][conversation-schema] and
@@ -245,7 +246,7 @@ fields:
 [escalation-schema]: ../../../agent-tools/src/collaboration-state/schemas/escalation.schema.json
 [escalations-dir]: ../../state/collaboration/escalations/
 [register-rule]: ../../skills/start-right/references/claims-and-identity.md
-[log-rule]: ../../rules/use-agent-comms-log.md
+[team-cadence]: ../../skills/start-right/references/team-cadence.md
 [respect-rule]: ../../skills/start-right/references/claims-and-identity.md
 [consolidate-7e]: ../../skills/knowledge/graduate/references/steps-7c-7d.md#stale-claim-audit
 [founding-pattern]: ../collaboration/parallel-track-pre-commit-gate-coupling.md

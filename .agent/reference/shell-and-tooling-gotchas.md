@@ -125,6 +125,18 @@ guides: [writing the command](running-commands-writing-the-command.md),
   scratch ref — the push event runs the file at that ref immediately.
   Scaffold → evidence → delete-ref, proven on the Slack alert test.
 
+## The signed-in browser session
+
+- **The browser session on Oak's official claude.ai account is metered: use it last,** after APIs,
+  command-line tools, MCP tools and local reads. It is kept for key
+  interactions with Oak's systems. Read a page once and whole for each step, with no
+  scrolling about. Where filling a gap would cost quota, report the unknown and its price, and
+  spend nothing in silence.
+- **It opens no system that is otherwise closed.** What the human engineer has named as closed for
+  confidentiality is only read there: to fetch or change it is their own act, which they offer and
+  no agent begins.
+- Browsing that does not use that session is not meant.
+
 ## GitHub credential
 
 - **gh-token invalidation masquerades as rate-limiting** (3+ instances,
@@ -521,8 +533,8 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **`apt` fetching Google's chrome-stable index returned "Hash Sum mismatch" at
   the Playwright install step** — three consecutive `browser-tests` reds in
   sixteen minutes (2026-09-09): an external-mirror class; re-run after it
-  settles, never a push to fix; the OS-deps step is the surface to make resilient
-  if it recurs.
+  settles, never a push to fix. The proper fix is to make the OS-deps step resilient,
+  and it waits for no further failure.
 - **The statusline log path resolves relative to the session's persistent cwd**
   (2026-09-09): after a `cd … && sed` left the cwd under `.agent/skills/cognition`,
   the log wrote `.agent/skills/cognition/.logs/statusline.log` every ten seconds
@@ -716,7 +728,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   them). The call binds the seat's registered platform and model, and a mismatch refusal
   reads like an identity collision (2026-07-29).
 - **`comms send` can exit 1 after a durable write, or print usage and write nothing**: run
-  the `comms list` sweep of `comms-all-channels-watcher` before any retry, and never judge by the
+  the `comms list` sweep of `comms-watch-mechanism.md` before any retry, and never judge by the
   exit code alone (2026-07-30).
 - **macOS's `patch` with no terminal reverses a hunk the target already holds**: its prompt
   "Assume -R? [y]" defaults to yes (patch 2.0-12u11-Apple; GNU patch defaults to no and skips
@@ -1133,6 +1145,10 @@ Director's landing record of 2026-09-06, event f05a54da).
   every skill any case expects is carried with `--also` (2026-12-09).
 - **`claude plugin install --scope project` run in a worktree writes that worktree's tracked
   settings file** and records the worktree's path as the project (2026-12-09).
+- **After a vendor's plugin, or the program that hosts it, was installed, switched or updated,
+  read `git status` before the next commit.** Put back what it took out of tracked settings, and
+  never let that rewrite ride in another change: four hook and settings files lost their own
+  content without a word.
 - **Eval traces are ignored files and stay in the checkout that ran the eval.** A lane that ran
   an eval copies its traces out before its worktree is removed; a worktree with copies still in
   it is cured by moving them out, never by forced removal, which the hook refuses

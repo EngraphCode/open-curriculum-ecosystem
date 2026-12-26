@@ -205,10 +205,8 @@ behaviour loses its only proof.
   testing-strategy taxonomy is authoritative on shape.
 - `validation-strategy.md` — the umbrella that positions tests as one
   of several validation surfaces.
-- `.agent/rules/no-conditional-tests.md`,
-  `no-global-state-in-tests.md`, `test-immediate-fails.md` — the
-  rule surface operationalising this directive (the skip
-  prohibition lives in `testing-strategy.md` §Rules).
+- The skill `write-code`, page `tests` — what to change in the
+  product when a test is hard to write.
 - `docs/engineering/testing-tdd-recipes.md` — recipe-level worked
   examples of the cycle at each scale.
 - `docs/engineering/testing-patterns.md` — composition and DI

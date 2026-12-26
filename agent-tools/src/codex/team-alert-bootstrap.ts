@@ -15,7 +15,7 @@ import {
 export { AGENTS_PROJECTION_END, AGENTS_PROJECTION_START } from './team-alert-bootstrap-render.js';
 
 /** Canonical source for the projected Codex team-alert tripwire. */
-const CANONICAL_RULE_PATH = '.agent/rules/use-monitor-for-event-driven-wake.md';
+const CANONICAL_SOURCE_PATH = '.agent/reference/comms-watch-mechanism.md';
 
 /** Codex-native repository instruction surface receiving the projection. */
 export const AGENTS_PATH = 'AGENTS.md';
@@ -30,14 +30,14 @@ export const MAX_PROJECTION_LINES = 16;
 
 /** Filesystem seam used by generation and drift checking. */
 export interface TeamAlertBootstrapFileIo {
-  readonly readCanonicalRule: (repoRoot: string) => Promise<Result<string, Error>>;
+  readonly readCanonicalSource: (repoRoot: string) => Promise<Result<string, Error>>;
   readonly readAgents: (repoRoot: string) => Promise<Result<string, Error>>;
   readonly writeAgents: (repoRoot: string, content: string) => Promise<void>;
 }
 
 /** Production filesystem implementation. */
 export const NODE_FILE_IO: TeamAlertBootstrapFileIo = {
-  readCanonicalRule: (repoRoot) => readNodeText(join(repoRoot, CANONICAL_RULE_PATH)),
+  readCanonicalSource: (repoRoot) => readNodeText(join(repoRoot, CANONICAL_SOURCE_PATH)),
   readAgents: (repoRoot) => readNodeText(join(repoRoot, AGENTS_PATH)),
   writeAgents: (repoRoot, content) => writeFile(join(repoRoot, AGENTS_PATH), content, 'utf8'),
 };
@@ -46,7 +46,7 @@ export interface TeamAlertBootstrapCheck {
   readonly upToDate: boolean;
 }
 
-/** Extract the single bounded projection from the canonical watcher rule. */
+/** Extract the single bounded projection from the canonical watcher page. */
 export function extractTeamAlertProjection(canonical: string): Result<string, Error> {
   const projection = extractMarkedProjection(canonical);
   if (isErr(projection)) {
@@ -113,7 +113,7 @@ function projectionBudgetDefect(projection: string): string | undefined {
   return undefined;
 }
 
-/** Generate the committed AGENTS.md projection from the canonical rule. */
+/** Generate the committed AGENTS.md projection from its canonical page. */
 export async function generateTeamAlertBootstrap(
   repoRoot: string,
   io: TeamAlertBootstrapFileIo,
@@ -152,8 +152,8 @@ async function renderFromRepo(
   io: TeamAlertBootstrapFileIo,
 ): Promise<Result<RenderedTeamAlertBootstrap, Error>> {
   const canonical = await readRequiredText(
-    () => io.readCanonicalRule(repoRoot),
-    `canonical rule ${CANONICAL_RULE_PATH}`,
+    () => io.readCanonicalSource(repoRoot),
+    `canonical source ${CANONICAL_SOURCE_PATH}`,
   );
   if (isErr(canonical)) {
     return canonical;

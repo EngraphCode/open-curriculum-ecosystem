@@ -116,7 +116,7 @@ describe('renderClaudeDecision', () => {
       concept: 'tombstone comment',
       patterns: ['removed for brevity'],
       include_paths: ['docs/'],
-      citation: 'no-tombstones-for-removed-ideas',
+      citation: 'one-home',
     };
 
     renderClaudeDecision(

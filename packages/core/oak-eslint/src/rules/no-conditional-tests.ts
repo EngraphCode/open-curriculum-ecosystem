@@ -9,9 +9,8 @@ import { createMessage, type RuleWithReappraisingMessages } from '../reappraisin
  * a namespace import.
  *
  * @remarks
- * `.agent/rules/no-conditional-tests.md` names `it.skipIf` FIRST among its
- * forbidden mechanisms, and `testing-strategy.md` requires a suite to produce
- * the same registered test count and the same assertion set on every machine.
+ * `testing-strategy.md` bans conditional tests, `skipIf` first among them: a
+ * suite produces the same registered test count and the same assertion set on every machine.
  * Until this rule existed that requirement was prose: `vitest/no-disabled-tests`
  * catches `it.skip` and `describe.skip`, and `vitest/no-focused-tests` catches
  * `.only`, but `it.skipIf(...)` passed lint cleanly.
@@ -141,7 +140,7 @@ const noConditionalTestsRule: RuleWithReappraisingMessages<'conditionalTestBanne
         prohibition:
           'Conditional test execution (skipIf/runIf) is banned: the suite would register a different set of tests depending on the host.',
         reappraisal:
-          'Remove the environmental dependency instead — inject the host-specific edge through a seam so the behaviour is describable everywhere. See .agent/rules/no-conditional-tests.md.',
+          'Remove the environmental dependency instead — inject the host-specific edge through a seam so the behaviour is describable everywhere. Where the product has several modes, make one unit for each. Where an outside resource may be missing, use a check out of process that fails fast.',
       }),
     },
   },

@@ -67,7 +67,7 @@ not touch: the human engineer was told that a bot could not do something, and th
 - **Give the places searched, the way and the time.** An absence on one surface licenses a claim about that surface alone.
 - **Show that the same search finds an example that you know is there,** at every depth of nested folders that the claim or the count
   covers. A nought without that is no finding.
-- **A search passes over ignored and excluded folders in silence.** Use `rg -uu`, or search from inside them.
+- **A search passes over ignored and excluded folders in silence.** Use `rg -uu`, or run the search or the check from inside them.
 - **"Unchanged" names the check that showed it.**
 
 ## What really happened?

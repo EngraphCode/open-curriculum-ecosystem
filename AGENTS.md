@@ -2,8 +2,6 @@
 
 Read [AGENT.md](.agent/directives/AGENT.md)
 
-See [RULES_INDEX.md](RULES_INDEX.md) for the canonical rules list.
-
 ## For agents that work in this repository
 
 1. Before you act on, record or pass on a statement of how things stand, your own earlier note
@@ -68,7 +66,7 @@ is spent, items on code unchanged since your last review are observations, not f
 
 For coordinated Codex work, load `$oak-start-right` before claiming and
 keep the root watcher live. Then follow the Codex relay procedure at
-`.agent/rules/use-monitor-for-event-driven-wake.md#codex-notify-session-relay`.
+`.agent/reference/comms-watch-mechanism.md#codex-notify-session-relay`.
 The relay is an ACTIVE-TURN ALERT, not idle wake: `collaboration.send_message`
 reaches a root mid-turn but does not start a turn on an idle root, so bounded
 foreground polling plus the post-restart gap sweep are a named requirement of

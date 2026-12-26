@@ -166,8 +166,7 @@ below the overhead cost:
   send when both seats are on one machine and platform; ARC keeps its place
   for cross-platform pairs and for a dialogue whose transcript is itself the
   record. What must still land on comms — the retain-set above — is unchanged;
-  the channel rule and its conservation clause live in
-  `.agent/rules/channel-by-audience-lifetime-and-consumer.md`.
+  how a channel is chosen, and what must last, stands in the `comms-channels` skill.
 
 ### Trigger / exit
 

@@ -136,10 +136,10 @@ surfaces of portable doctrine. This table says where each stands here.
 | Where it stands | Cited by Core | Concept enforced |
 | --- | --- | --- |
 | [`principles.md` §Code Quality](directives/principles.md#code-quality) | PDR-014 §Composition discipline (`principle + rule` row) | "Misleading docs are blocking" — stale prescriptive text is how inherited framing propagates |
-| [`plan-body-first-principles-check.md`](rules/plan-body-first-principles-check.md) | PDR-014 §Composition discipline + §Amendment Log | Plan-body Class A.1 tripwire (firing the first-principles check on plan promotion) |
+| [`plan`, before you write](skills/planning/plan/references/special-cases.md#before-you-write) | PDR-014 §Composition discipline + §Amendment Log | Plan-body Class A.1 tripwire (firing the first-principles check on plan promotion) |
 | [`principles.md` §Code Quality](directives/principles.md#code-quality) | PDR-038 (worked instance — gate-off-fix-gate-on) | Quality-gate dismissal discipline |
 | [`visual-verification`](skills/domain-craft/ui-design/visual-verification/SKILL-CANONICAL.md) | PDR-138 | A verdict on visual work carries rendered proof read first-hand |
-| [`schemas-and-ontologies-are-structured-data.md`](rules/schemas-and-ontologies-are-structured-data.md) | PDR-145 (enforcement rule) | A schema or ontology is defined in a structured data file; prose only explains it |
+| [`write-code`](skills/domain-craft/write-code/SKILL-CANONICAL.md), step 3 | PDR-145 (host enforcement) | A schema or ontology is defined in a structured data file; prose only explains it |
 | [`foundational-files`](sub-agents/components/behaviours/foundational-files.md), a component of the agent definitions | PDR-003 (host adoption) | No subagent creates, edits, renames or deletes a foundational document |
 | [`start-right`](skills/start-right/SKILL-CANONICAL.md), "Working with the human engineer" | PDR-091 (host enforcement of the portable doctrine) | A prior act — decision, annotation, label, verdict, convention, ordering — is never authority by itself; locate and check live approval |
 
@@ -228,7 +228,7 @@ Canonical skills live under [`skills/`](skills/), each at
 | Specification             | `specification` (modes: write, connect, assess)                                                                                                                   |
 | Collaboration             | `comms-channels`, `coordination-fold`, `set-up-worktree-lane`, `inter-practice-collaboration`                                          |
 | Lever authoring           | `lever-authoring/author-skills` |
-| Craft                     | `domain-craft/ui-design/visual-verification`, `update-dependencies`, `orientation/under-the-hood`                                    |
+| Craft                     | `domain-craft/write-code`, `domain-craft/ui-design/visual-verification`, `update-dependencies`, `orientation/under-the-hood`                                    |
 | Product domain (local)    | `update-bulk-download-schema`, `update-upstream-api-spec`                       |
 
 ### Rules
@@ -393,7 +393,7 @@ example in this repo:
 | [`evidence-before-classification.md`](memory/active/patterns/evidence-before-classification.md) | PDR-013 (host adoption) | Classify only after evidence-gathering, not at first read |
 | [`circular-test-justification.md`](memory/active/patterns/circular-test-justification.md) | PDR-021 (host adoption) | Tests must not be the only justification for the production code they exercise |
 | [`test-claim-assertion-parity.md`](memory/active/patterns/test-claim-assertion-parity.md) | PDR-021 (host adoption) | Test description and assertion must measure the same thing |
-| [`agent-experience-review-lens.md`](rules/agent-experience-review-lens.md) | PDR-111 (host adoption) | Weigh agent-experience impact when designing or reviewing agent-facing substrate (CLIs, watchers, comms/claims/state, gates, hooks); cures prefer structural class-retirement |
+| [The shared rules for agent tools](../docs/engineering/agent-tools-rules.md) | PDR-111 (host adoption) | Weigh agent-experience impact when designing or reviewing agent-facing substrate (CLIs, watchers, comms/claims/state, gates, hooks); cures prefer structural class-retirement |
 
 ### Skills
 

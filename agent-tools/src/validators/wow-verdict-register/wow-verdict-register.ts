@@ -34,7 +34,7 @@ export const REGISTER_PATH = 'docs/design/design-review/wow-verdict-register.jso
 
 const VerdictSchema = z.enum(['PASS', 'FAIL', 'ITERATE']);
 
-/* Closed rosters (closed-shape-design-optionality): identity and theme
+/* Closed rosters: identity and theme
  * enums encode the CURRENT canonical rosters — the plan's three identities
  * and the theme runtime's five presets (read from oak-theme.js at
  * authoring). The schema is versioned; the rosters evolve with it at the
@@ -60,8 +60,7 @@ const CriterionSlugSchema = z.enum([
 ]);
 
 /* strictObject throughout: the register JSON is owner-edited, so a silently
- * stripped unknown key (a typo'd field name) would be silent data loss —
- * strict-validation-at-boundary applies at full strength here. */
+ * stripped unknown key (a typo'd field name) would be silent data loss. */
 const CriterionResultSchema = z
   .strictObject({
     verdict: VerdictSchema,

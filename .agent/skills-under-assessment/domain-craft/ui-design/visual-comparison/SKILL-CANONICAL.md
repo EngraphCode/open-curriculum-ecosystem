@@ -32,9 +32,7 @@ pnpm exec tsx tools/capture-pair.ts \
 
 ## Procedure
 
-1. **Render both sides first** (the
-   [`render-the-reference-before-reproducing`](../../../../rules/render-the-reference-before-reproducing.md)
-   rule): the reference must be served STYLED — a Claude Design export
+1. **Render both sides first** (the skill `visual-verification` says why): the reference must be served STYLED — a Claude Design export
    needs a server that overlays its two roots; a single-root static serve
    renders it unstyled and silently poisons every capture.
 2. **Capture the pair at one canonical width** (the design system's

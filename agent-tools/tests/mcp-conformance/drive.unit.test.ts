@@ -65,7 +65,7 @@ function parseFixtureList(): z.infer<typeof fixtureListSchema> {
   return fixtureListSchema.parse(JSON.parse(TOOLS_LIST_RAW));
 }
 
-/** Throw-guard for fixture picks: a missing entry fails setup loudly (no-conditional-tests). */
+/** Throw-guard for fixture picks: a missing entry fails setup loudly. */
 function required<T>(value: T | undefined, message: string): T {
   if (value === undefined) {
     throw new Error(message);

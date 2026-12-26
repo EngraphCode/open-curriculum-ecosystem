@@ -54,6 +54,6 @@ case) and only the invariant read reveals it.
 
 ## Adjacent
 
-- [`verify-data-supports-shape-before-building`](../../../rules/verify-data-supports-shape-before-building.md)
+- [`write-code`, design](../../../skills/domain-craft/write-code/references/design.md), "Does the data support it"
   — verify the data supports the shape; this verifies the *code's invariants* support the axis.
 - [[boundary-narrowing-for-schema-types]] — schema-driven shape discipline at boundaries.

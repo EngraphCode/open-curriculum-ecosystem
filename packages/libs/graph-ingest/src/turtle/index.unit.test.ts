@@ -11,8 +11,7 @@ import { parseTurtle } from './index.js';
 //   1 broader relation (concept-1 → concept-2)
 // = 5 quads. The named-domain rationale (named concepts + their
 // taxonomic relation) means the count is a domain fact, not a test-
-// author choice; that satisfies the audit-shape avoidance per
-// `test-immediate-fails.md` item 16.
+// author choice.
 const SKOS_TURTLE_FIXTURE = `
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix ex: <https://example.test/concepts/> .

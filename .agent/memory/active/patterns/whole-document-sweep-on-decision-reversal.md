@@ -30,7 +30,7 @@ summaries, and option lists.
 After reversing a recorded decision, sweep the entire artefact (and its
 near neighbours) for the old term/framing and reconcile every instance.
 This is an under-actuation facet — an edit that stops short of
-completeness. Sibling: [`no-tombstones-for-removed-ideas`](../../../rules/no-tombstones-for-removed-ideas.md) (as a `.agent/rules` entry), and the distilled "state the positive understanding" authoring discipline.
+completeness. Sibling: [`one-home`](../../../skills/knowledge/one-home/SKILL-CANONICAL.md) ("A text that is no longer true"), and the distilled "state the positive understanding" authoring discipline.
 
 The sweep reaches the **`derives_from` source, in both directions**: when the
 reversed decision has an upstream artefact (a design report a plan derives

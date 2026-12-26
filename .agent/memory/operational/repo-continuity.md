@@ -47,8 +47,8 @@ If these show no work for you, ask the owner. Nothing below names a next job.
   further notice, all work on OCE is carried out only on the Engraph fork,
   `EngraphCode/open-curriculum-ecosystem`, and never on Oak's repositories: no push, pull request,
   comment, review or merge there. Where an older record sends work to Oak's repositories, this
-  governs. Reads of Oak's GitHub, and Oak's other systems, are as the rule
-  [`downstream-checkout-never-writes-upstream-surfaces`](../../rules/downstream-checkout-never-writes-upstream-surfaces.md)
+  governs. Reads of Oak's GitHub, and Oak's other systems, are as
+  [`upstream-repository`](../../skills/inter-practice-collaboration/references/upstream-repository.md)
   says.
 - **The order of feature work, in the owner's words of 2026-10-19:** "The architecture work for
   decoupling the thin Oak apps is the next feature priority, we should deal with partial plans and

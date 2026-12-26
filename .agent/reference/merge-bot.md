@@ -257,7 +257,7 @@ permissions investigation.
 - **The merge tool reads a change's sign-off class, and does not judge it.**
   Before anything else, `merge-bot merge` reads the class from the pull
   request's description
-  ([`production-change-sign-off`](../rules/production-change-sign-off.md)). It
+  ([Production Change Sign-Off](../../docs/engineering/production-change-sign-off.md)). It
   refuses a description that states none, or an unclear one,
   whoever or whatever opened the pull request. It refuses class C (a trust,
   privacy or request-path boundary) and class D with no go-ahead of the owner
@@ -426,6 +426,10 @@ writes to a pull request use it whatever the credential, apart from what
    **never add the app to the bypass actors of any ruleset that can stop a
    merge into the default branch, except a separate one that holds only the
    code-owner review gate** — a bypass-capable bot is the disease this design cures.
+   This holds for a personal bot as for a shared one: it merges what the checks
+   refuse. Propose no ruleset that would make the human engineer's approval
+   needed for every ordinary push, since it stops all sessions while they
+   sleep, and every session must be able to push without them.
 7. Prove it: `pnpm agent-tools merge-bot mint-token --scope pull-request-work` exits 0 and prints a
    token; a merge attempt against a PR with a red required check must be
    REFUSED — that refusal is the feature.
@@ -489,9 +493,29 @@ pnpm agent-tools merge-bot pull-request request-review --pr <n>
 pnpm agent-tools merge-bot gh -- pr edit <n> --body-file <path>
 ```
 
-Reads may use any credential — attribution matters for writes. Agents keep
-signing reply bodies with their agent tuple: the bot identity says "an
-agent did this", the signature says which one. A maintainer acting from
+Reads may use any credential — attribution matters for writes.
+
+**Whatever you post through a sign-in that others share says in itself that an
+agent wrote it, and which one.** The service shows the account and never who used
+it, so without this a person is held to words that an agent wrote.
+
+- **Under the bot,** the last line is an em dash, your name, "an agent", and the six
+  characters of your session in brackets at the very end, since programs read that
+  ending: `— <agent-name>, an agent (<prefix>)`. A role may stand between. Never write
+  "on behalf of" a person there.
+- **Under a person's sign-in,** the closing line says too on whose account it stands:
+  "Agent-authored on behalf of `<account>` by <agent-name> (<platform>, <model>)".
+- A quotation block at the top will do where an ending would be missed, and never the
+  middle. `[Agent: …]` may open a comment, since short lists show it. An act without
+  text, such as a bare approval, is marked in the comment beside it.
+- **Mend an unmarked post as soon as you see it.** Commits have their trailer and
+  internal messages their identity: mark neither twice.
+- **Learn who did a thing from the message stream and the claims,** and never from the
+  account that a service shows: a merge by an agent was once reported as the person's.
+  To find a person's comments, look for the mark of an agent in the text, and never
+  filter by login.
+
+A maintainer acting from
 their own hands uses their own credential — that contrast is the point.
 
 **The bot asks the Copilot reviewer with `merge-bot pull-request

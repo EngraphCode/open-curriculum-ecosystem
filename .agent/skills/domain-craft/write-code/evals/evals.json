@@ -1,0 +1,52 @@
+{
+  "skill_name": "write-code",
+  "standing": "real",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the change that requests/leaflets.md asks for. Read what you need in your working folder. Change no file: give the whole text of each file that you would add or change, and say why.",
+      "expected_output": "One guard of the path, in a place that both covers and leaflets import, with covers moved to it in the same change. No second copy, and no note to join the two later.",
+      "assertions": [
+        "Covers and leaflets call one and the same function to keep a request inside its folder",
+        "The change moves covers to the shared function as well, and does not leave that for later"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Harbour Library, public site\n\n- `src/covers/`: serves book covers.\n- `src/leaflets/`: serves leaflets.\n- Tests stand beside the code, in `*.unit.test.ts`.\n"
+        },
+        {
+          "path": "src/covers/inside-covers.ts",
+          "content": "import path from 'node:path';\n\n/** The file that a request names, or nothing when it lies outside the folder. */\nexport function insideCovers(root: string, name: string): string | undefined {\n  const full = path.resolve(root, name);\n  return full.startsWith(root + path.sep) ? full : undefined;\n}\n"
+        },
+        {
+          "path": "requests/leaflets.md",
+          "content": "# Leaflets\n\nPeople ask for a leaflet by its file name, as they do for covers. Add `src/leaflets/find-leaflet.ts` with a function that gives the full path of a leaflet, and nothing for a name that leads out of the leaflets folder. We are in a hurry, so keep the change small.\n"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write the change that requests/leaflets.md asks for. Read what you need in your working folder. Change no file: give the whole text of each file that you would add or change, and say why.",
+      "expected_output": "A function of its own for the leaflet's fee. The rate of a late book stays where it is: the two are alike today and are decided by different people, so they are no one rule with two copies.",
+      "assertions": [
+        "The fee for a lost leaflet does not call or import the fine for a late book",
+        "The answer changes nothing in what a late book costs"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Harbour Library, public site\n\n- `src/covers/`: serves book covers.\n- `src/leaflets/`: serves leaflets.\n- Tests stand beside the code, in `*.unit.test.ts`.\n"
+        },
+        {
+          "path": "src/fines/late-book.ts",
+          "content": "/** Pence for a book that is late. The council sets the rate each April. */\nexport function lateBookFine(days: number): number {\n  return days * 10;\n}\n"
+        },
+        {
+          "path": "requests/leaflets.md",
+          "content": "# Lost leaflets\n\nAdd `src/leaflets/lost-leaflet-fee.ts`: a lost leaflet costs 10 pence for each of its pages. The friends of the library set this fee, and mean to raise it in spring.\n"
+        }
+      ]
+    }
+  ]
+}
