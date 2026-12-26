@@ -13,7 +13,7 @@ rule:repository-missing a plan:Rule ;
 
 rule:read-with-lost a plan:Rule ;
   dcterms:identifier "01a2b081-a9b9-702e-8414-4bd26cde08f1" ;
-  rdfs:comment "Compares each list with the one that the main branch has, and looks, for each name that is gone, whether that repository was read and has no plan under way." ;
+  rdfs:comment "Compares each list with the one that the main branch has, and looks, for each name that is gone, whether that repository was read and has no plan under way, now or on its main branch." ;
   sh:severity sh:Violation .
 
 rule:folder-left-out a plan:Rule ;

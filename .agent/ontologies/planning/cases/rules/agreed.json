@@ -533,15 +533,6 @@
         {
           "at": ["example/delivery-plans/shelf.md"],
           "changes": [
-            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "{{shelf agreed}}    by: the owner\n" },
-            { "keep": "agreement", "of": "example/delivery-plans/shelf.md" },
-            { "mainHeldThis": true },
-            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}    by: the owner\n", "to": "{{shelf agreed}}" }
-          ]
-        },
-        {
-          "at": ["example/delivery-plans/shelf.md"],
-          "changes": [
             { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "{{shelf agreed}}  - at: 2026-01-07T09:00:00Z\n" },
             { "keep": "agreement", "of": "example/delivery-plans/shelf.md" },
             { "mainHeldThis": true },
@@ -646,6 +637,12 @@
           { "mainHeldThis": true },
           { "move": "example/delivery-plans/shelf.md", "to": "example/delivery-plans/list.md" },
           { "keep": "agreement", "of": "example/delivery-plans/list.md" }
+        ],
+        [
+          { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "{{shelf agreed}}    by: the owner\n" },
+          { "keep": "agreement", "of": "example/delivery-plans/shelf.md" },
+          { "mainHeldThis": true },
+          { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}    by: the owner\n", "to": "{{shelf agreed}}" }
         ],
         [
           { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "judged_by: a reviewer\n{{shelf agreed}}" },

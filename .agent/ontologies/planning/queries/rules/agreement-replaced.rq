@@ -11,7 +11,11 @@ WHERE {
     GRAPH plan:onMain {
       { ?subject plan:leftOut plan:hasAgreement }
       UNION
-      { ?subject plan:leftOutWord ?word . FILTER(STRSTARTS(?word, "agreed")) }
+      {
+        # A word too many beside an agreement that is whole takes nothing from it.
+        ?subject plan:leftOutWord ?word . FILTER(STRSTARTS(?word, "agreed"))
+        FILTER NOT EXISTS { ?subject plan:hasAgreement ?whole . ?whole plan:agreedAt ?when ; plan:agreesTo ?what }
+      }
       UNION
       { ?subject plan:hasAgreement ?old . FILTER NOT EXISTS { ?old plan:agreedAt ?time ; plan:agreesTo ?version } }
     }
@@ -49,7 +53,7 @@ WHERE {
         ?above a plan:StrategicPlan .
       }
     }
-    BIND(CONCAT("The human engineer agreed to this plan, which the main branch has in ", ?file, ". Here the plan is gone, and his agreement with it. Put the file back. If the plan was moved, it keeps its `id`. If it is not wanted any more, ask him, and when he agrees, write that agreement in it and make it `stopped`, or `retired` for an initiative. A plan that has ended may be taken out together with its strategic plan, or after it.") AS ?message)
+    BIND(CONCAT("The human engineer agreed to this plan, which the main branch has in ", ?file, ". Here the plan is gone, and his agreement with it. Put the file back. If the plan was moved, it keeps its `id`. A vision always stays, and is changed in its own file, with a new agreement of his. If another plan is not wanted any more, ask him, and when he agrees, write that agreement in it and make it `stopped`, or `retired` for an initiative. A plan that has ended may be taken out together with its strategic plan, or after it.") AS ?message)
   } UNION {
     ?subject plan:hasAgreement ?moved .
     GRAPH plan:onMain { ?other plan:hasAgreement ?moved }

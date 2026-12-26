@@ -59,6 +59,24 @@
             { "do": "another repository has an active initiative" },
             { "do": "main names another repository, and today's list does not" }
           ]
+        },
+        {
+          "at": ["all plans"],
+          "changes": [
+            { "do": "another repository is read" },
+            { "do": "main names another repository, and today's list does not" },
+            { "do": "another repository has an active initiative" }
+          ]
+        },
+        {
+          "at": ["all plans"],
+          "changes": [
+            { "do": "another repository is read" },
+            { "do": "another repository has an active initiative" },
+            { "do": "main names another repository, and today's list does not" },
+            { "in": "another/initiatives/lending.md", "from": "state: active\n", "to": "state: met\n" },
+            { "in": "another/initiatives/lending.md", "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-7561-8280-7c3443f9d747\n", "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n" }
+          ]
         }
       ],
       "twins": [

@@ -113,8 +113,8 @@ print says so. A public repository does this where it may not name a private one
 the limits are counted over the two.
 
 Each list is a `plan:RepositoryList`, with a `plan:listOf`, a `plan:readWith` for each name and a `plan:leavesFolder` for
-each folder in `left_to_another_check`, today and in `plan:onMain`. A name leaves a list in a run that still reads that repository, and finds no plan under way in it. The
-`--root` for it goes in a later change, once the list on main no longer names it.
+each folder in `left_to_another_check`, today and in `plan:onMain`. A name leaves a list in a run that still reads that repository, and finds no
+plan under way in it, nor on its main branch: a plan that ends there is merged first. The `--root` for it goes in a later change, once the list on main no longer names it.
 
 A plan links only to what is in a repository that its own list names, since who checks that repository by itself finds
 nothing at the end of any other link. The folders that are left to another check only get fewer: a folder may leave the
