@@ -1354,6 +1354,7 @@ plan:strategicPlanActiveToStopped a plan:AllowedStep ; dcterms:identifier "01a2a
 plan:strategicPlanDoneToActive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7eef-b15e-b624fed22ccf" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:done ; plan:toState plan:active .
 
 plan:strategicPlanSketchToStopped plan:asksFor plan:hisYesAgain .
+plan:strategicPlanActiveToSketch plan:asksFor plan:hisYesAgain .
 plan:strategicPlanActiveToStopped plan:asksFor plan:hisYesAgain .
 plan:strategicPlanDoneToActive plan:asksFor plan:hisYes .
 

@@ -27,10 +27,10 @@ rule:not-agreed a plan:Rule ;
 
 rule:agreement-replaced a plan:Rule ;
   dcterms:identifier "01a2b022-8ee4-705e-96ad-63dbeb3b072c" ;
-  rdfs:comment "Compares the agreement of each plan, in every part, with the one that the main branch has for the same plan, and where they differ asks for another `id` and a later `at`. A plan whose agreement there is of another form than that of today is refused, whatever it has now. It compares the plans of the agreement too. Whether an agreement has the mark of the present text is for `agreed-text`." ;
+  rdfs:comment "Compares the agreement of each plan, in every part, with the one that the main branch has for the same plan, and where they differ asks for another `id` and a later `at`. A plan whose agreement there is of another form than that of today is refused, whatever it has now. A plan that is gone is refused too, unless it had ended and the strategic plan that it is of is gone. It compares the plans of the agreement too. Whether an agreement has the mark of the present text is for `agreed-text`." ;
   sh:severity sh:Violation .
 
 rule:enters-without-yes a plan:Rule ;
   dcterms:identifier "01a2b069-1256-7b4a-9d64-bd42986e5930" ;
-  rdfs:comment "Compares the state of each plan with the one that the main branch has for it, finds that step among the allowed steps of its level, and, where the step asks for the human engineer's agreement, looks for one that the main branch does not have. Where the main branch has the plan with a state that is none of today's, any step to the present state will do." ;
+  rdfs:comment "Compares the state of each plan with the one that the main branch has for it, finds that step among the allowed steps of its level, and, where the step asks for the human engineer's agreement, looks for one that the main branch does not have. Where the main branch has the plan with a state that is none of those of its level, any step to the present state will do." ;
   sh:severity sh:Violation .

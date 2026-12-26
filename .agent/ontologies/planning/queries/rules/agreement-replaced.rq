@@ -1,5 +1,7 @@
-# Compares the agreement of each plan with the one that the main branch has for the same plan, and each agreement with the plans that it is of there.
+# Compares the agreement of each plan that the main branch has with the one that the same plan has now, if it is still there, and each agreement with the plans that it is of there.
 PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
@@ -31,6 +33,23 @@ WHERE {
       FILTER(?new != ?was && ?at > ?before)
     }
     BIND("The main branch has an agreement of the human engineer to this plan. Here it is gone or changed, and no later one is in its place. An agreement stays as it is until he agrees again. Put back what the main branch has. If the plan has to change, ask him to agree to it as it now stands, and write that with `id: new`, the time of his words in `at`, and `version: new`. It has to be later than the old one. Then run `pnpm agent-tools:plans --stamp`." AS ?message)
+  } UNION {
+    # The plan itself is gone, and its agreement with it.
+    GRAPH plan:onMain {
+      ?subject plan:filePath ?file ; plan:hasAgreement ?lost .
+      ?lost plan:agreedAt ?then ; plan:agreesTo ?text .
+    }
+    FILTER NOT EXISTS { ?subject a ?still }
+    # One that has ended may go, but not before the strategic plan that it is of.
+    FILTER NOT EXISTS {
+      GRAPH plan:onMain { ?subject plan:state ?last }
+      ?last rdf:type/rdfs:subClassOf* plan:EndedState .
+      FILTER NOT EXISTS {
+        GRAPH plan:onMain { ?subject ((plan:serves/plan:toPlan)|(plan:restores/plan:toCriterion/^plan:hasCriterion))+ ?above }
+        ?above a plan:StrategicPlan .
+      }
+    }
+    BIND(CONCAT("The human engineer agreed to this plan, which the main branch has in ", ?file, ". Here the plan is gone, and his agreement with it. Put the file back. If the plan was moved, it keeps its `id`. If it is not wanted any more, ask him, and when he agrees, write that agreement in it and make it `stopped`, or `retired` for an initiative. A plan that has ended may be taken out together with its strategic plan, or after it.") AS ?message)
   } UNION {
     ?subject plan:hasAgreement ?moved .
     GRAPH plan:onMain { ?other plan:hasAgreement ?moved }

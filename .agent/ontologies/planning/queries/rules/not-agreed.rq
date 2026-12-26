@@ -12,8 +12,10 @@ WHERE {
     ?work (plan:serves/plan:toPlan)? ?subject ;
       plan:state ?now .
     ?now rdf:type/rdfs:subClassOf* plan:StartedState .
+    BIND("Stop the work and ask him." AS ?next)
   } UNION {
     ?subject a plan:WorkPlan ; plan:state ?now ; plan:restores ?restored .
+    BIND("Stop the work and ask him. A repair or other upkeep in one work plan cannot wait on the main branch for his agreement, so keep this plan off that branch until he has answered." AS ?next)
   }
   # A plan that was dropped may never have started, so its state alone does not show that work was done.
   FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:DroppedState }
@@ -28,5 +30,5 @@ WHERE {
       plan:restores/plan:toThing ?thing .
   }
   BIND(sh:Violation AS ?severity)
-  BIND("The human engineer has agreed neither to this work nor to a delivery plan or a strategic plan above it. Work needs that before it starts, and work that is done needed it too. An agreement to the vision or to an initiative starts no work. Only the answer to a critical advisory on a thing in use may start without one. Stop the work and ask him. When he has agreed, write that in `agreed` of the plan that he agreed to, with `id: new`, the time of his words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`." AS ?message)
+  BIND(CONCAT("The human engineer has agreed neither to this work nor to a delivery plan or a strategic plan above it. Work needs that before it starts, and work that is done needed it too. An agreement to the vision or to an initiative starts no work. Only the answer to a critical advisory on a thing in use may start without one. ", ?next, " When he has agreed, write that in `agreed` of the plan that he agreed to, with `id: new`, the time of his words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`.") AS ?message)
 }
