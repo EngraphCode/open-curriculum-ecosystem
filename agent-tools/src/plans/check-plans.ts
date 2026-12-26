@@ -54,6 +54,10 @@ export interface RulesError {
   readonly cause?: Error;
 }
 
+/** Said after an id that is missing or wrong. The loader cannot say it, since it knows nothing of the command. */
+const HOW_TO_WRITE_AN_ID =
+  'Write `id: new` there and run `pnpm agent-tools:plans --stamp` with the same roots, which writes one. If the stamp refuses the file, mend first what it names, such as an `at` that is a date and has no time.';
+
 /** The faults of files that could not be read, or the one that belongs to no file. */
 function toLoaderFaults(
   errors: readonly (FrontMatterError | RelationError | NoTermError)[],
@@ -72,7 +76,7 @@ function toLoaderFaults(
     const fault = {
       place: fileOf(error),
       rule: name,
-      message,
+      message: name === 'bad-id' ? `${message} ${HOW_TO_WRITE_AN_ID}` : message,
     } as const;
     faults.push(key === undefined ? fault : { ...fault, field: key });
   }

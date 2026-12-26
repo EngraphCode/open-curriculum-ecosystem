@@ -160,7 +160,7 @@ function ends(
   if (!tip.ok) {
     return refuse(
       'no-main-branch',
-      `git knows no ${against} in ${top}, so the plans cannot be compared with those of main. Run \`git fetch origin\` there, or name main with \`--against\`.`,
+      `git knows no ${against} in ${top}, so the plans cannot be compared with those of main. Run \`git fetch origin\` there. Where the repository has no remote, name its own main branch: add \`--against main\` to the command.`,
       tip.error,
     );
   }

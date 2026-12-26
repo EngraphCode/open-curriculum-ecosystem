@@ -69,7 +69,7 @@ const GARDEN_TEXT = `---
 # Then take out these comments and those of the page.
 # Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after \`Such as\`. Where only some values are allowed, a line for each says what it means.
-# Leave each \`id: new\` as it is. \`pnpm agent-tools:plans --stamp\` writes an id in its place, and the \`version\`.
+# Leave each \`id: new\` as it is: \`pnpm agent-tools:plans --stamp\` writes an id in its place, and the \`version\`. Only where another plan, or another line of this file, points to that id, write it now, in both places: \`pnpm agent-tools:plans --ids 5\` prints five new ones.
 # Keep it to one garden.
 id: new
 type: GardenPlan

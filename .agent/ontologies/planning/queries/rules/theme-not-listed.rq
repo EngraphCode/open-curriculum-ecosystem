@@ -9,5 +9,5 @@ WHERE {
     plan:hasTheme ?theme .
   FILTER NOT EXISTS { ?theme skos:inScheme/plan:themesOf ?repository }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("The theme `", REPLACE(STR(?theme), "^.*/", ""), "` is not on the list of themes of `", ?repository, "`. Use a name from that list, or take it out.") AS ?message)
+  BIND(CONCAT("The theme `", REPLACE(STR(?theme), "^.*/", ""), "` is not on the list of themes of `", ?repository, "`. Use a name from that list, add this one to it, or take `themes` out of the plan. The lists are in `.agent/ontologies/planning/themes.ttl`, in the repository that the command is run in.") AS ?message)
 }

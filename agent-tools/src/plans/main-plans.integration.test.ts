@@ -177,7 +177,7 @@ describe('the commit of main that plans are compared with', () => {
     [
       'main is not there',
       { 'origin/main^{commit}': endedWith(128) },
-      /^no-main-branch: .*git fetch origin/u,
+      /^no-main-branch: .*git fetch origin.*no remote.*`--against main`/u,
     ],
     [
       'the clone is shallow',

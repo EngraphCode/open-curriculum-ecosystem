@@ -124,7 +124,10 @@
               "from": "title: List the tools\n",
               "to": "title: List the tools\nthemes: [growing]\n"
             }
-          ]
+          ],
+          "says": {
+            "example/work-plans/list.md": "The theme `growing` is not on the list of themes of `example`. Use a name from that list, add this one to it, or take `themes` out of the plan. The lists are in `.agent/ontologies/planning/themes.ttl`, in the repository that the command is run in."
+          }
         }
       ],
       "twins": [

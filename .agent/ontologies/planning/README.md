@@ -1,5 +1,32 @@
 # The planning ontology
 
+## Writing a plan
+
+You need nothing else on this page to write a plan. A plan is a Markdown file, and a program checks it.
+
+1. **Choose the level, and copy its template** into the folder of that level, under a file name of your own. The
+   folders lie in the folder of plans of your repository, which is `.agent/plans/tiers/` here.
+
+   | Level          | What it is                                    | Template                                                                   | Where the plan goes         |
+   | -------------- | --------------------------------------------- | -------------------------------------------------------------------------- | --------------------------- |
+   | Vision         | What the repository is for                    | [`vision.md`](../../skills/planning/plan/assets/vision.md)                 | `vision.md`                 |
+   | Initiative     | A change that is wanted, and for whom         | [`initiative.md`](../../skills/planning/plan/assets/initiative.md)         | `initiatives/<name>.md`     |
+   | Strategic plan | One bet on how to bring that change about     | [`strategic-plan.md`](../../skills/planning/plan/assets/strategic-plan.md) | `strategic-plans/<name>.md` |
+   | Delivery plan  | One result that people can use, and its jobs  | [`delivery-plan.md`](../../skills/planning/plan/assets/delivery-plan.md)   | `delivery-plans/<name>.md`  |
+   | Work plan      | One job of a few minutes for an agent         | [`work-plan.md`](../../skills/planning/plan/assets/work-plan.md)           | `work-plans/<name>.md`      |
+   | Job card       | A small piece of a job that leaves no choices | [`job-card.md`](../../skills/planning/plan/assets/job-card.md)             | `job-cards/<name>.md`       |
+
+2. **Fill it in** as its comments say, and take the comments out. Each plan names the one above it by its `id`. Where
+   you write plans that name each other, get their ids first: `pnpm agent-tools:plans --ids 5` prints five.
+3. **Stamp it:** `pnpm agent-tools:plans --stamp` writes the other ids and the version. Do this after each change.
+4. **Check it:** `pnpm agent-tools:plans` names each thing that is wrong, and how to mend it. With nothing wrong, it
+   prints which work is ready.
+
+The commands are run from the root of this repository. For the plans of another repository, add
+`--root <its name>=<whole path of its folder of plans>` to both.
+
+## What the ontology holds
+
 The six levels of plan, what each holds, how they relate, and every rule that a program holds them to. To change
 anything here, follow
 [changing the framework](../../skills/planning/plan/references/changing-the-framework.md).

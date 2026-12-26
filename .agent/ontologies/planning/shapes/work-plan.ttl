@@ -112,7 +112,7 @@ rule:work-plan-writes a sh:PropertyShape ;
   sh:targetClass plan:WorkPlan ;
   sh:path plan:writes ; sh:minCount 1 ;
   sh:severity sh:Violation ;
-  sh:message "`writes` names each file or folder that the work changes, as the repository, `/` and the path from there." .
+  sh:message "A work plan names in `writes` each file or folder that the work changes, as the repository, `/` and the path from there. Work that changes no other file, such as a call or a visit, writes down what was done: name the file that it is written in." .
 
 rule:work-plan-waits-for a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5c-7376-b02b-bbfb56c5012f" ;
