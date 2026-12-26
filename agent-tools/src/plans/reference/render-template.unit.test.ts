@@ -6,7 +6,8 @@ import { unwrapOrThrow } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { buildGraph, readOntology } from '../build-graph.js';
-import { ontologyFiles } from '../test-helpers/samples.js';
+import { NO_LISTS } from '../list-facts.js';
+import { NO_PLACES, ontologyFiles } from '../test-helpers/samples.js';
 import { renderTemplate } from './render-template.js';
 import type { FieldEntry, TemplateEntry, TierEntries } from './template-entries.js';
 
@@ -46,17 +47,16 @@ const GARDEN: TierEntries = {
     field('beds', {
       many: true,
       part: {
-        idMessage: 'Give the bed an `id`, in quotes, such as "#b1".',
         fields: [
           field('soil', { example: 'loam', values: SOILS }),
           field('rows', {
             many: true,
-            part: { idMessage: undefined, fields: [field('crop'), field('gap')] },
+            part: { fields: [field('crop'), field('gap')] },
           }),
         ],
       },
     }),
-    field('agreed', { part: { idMessage: undefined, fields: [field('at'), field('where')] } }),
+    field('agreed', { part: { fields: [field('at'), field('where')] } }),
   ],
   headings: [
     WHY,
@@ -69,9 +69,9 @@ const GARDEN_TEXT = `---
 # Then take out these comments and those of the page.
 # Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after \`Such as\`. Where only some values are allowed, a line for each says what it means.
+# Leave each \`id: new\` as it is: \`pnpm agent-tools:plans --stamp\` writes an id in its place, and the \`version\`. Only where another plan, or another line of this file, points to that id, write it now, in both places: \`pnpm agent-tools:plans --ids 5\` prints five new ones.
 # Keep it to one garden.
-# A random UUID in lower case, written once, such as \`uuidgen\` gives.
-id:
+id: new
 type: GardenPlan
 # What title means.
 # The rule of title.
@@ -83,7 +83,7 @@ helps:
 # What beds means.
 # The rule of beds.
 beds:
-  - id: "#b1"
+  - id: new
     # What soil means.
     # The rule of soil.
     # \`loam\`: It holds water.
@@ -93,15 +93,17 @@ beds:
     # What rows means.
     # The rule of rows.
     rows:
-      # What crop means.
-      # The rule of crop.
-      - crop:
+      - id: new
+        # What crop means.
+        # The rule of crop.
+        crop:
         # What gap means.
         # The rule of gap.
         gap:
 # What agreed means.
 # The rule of agreed.
 agreed:
+  id: new
   # What at means.
   # The rule of at.
   at:
@@ -115,7 +117,6 @@ agreed:
 <!--
 The title, the same as \`title\` above, letter for letter.
 Under it, one paragraph with no labels, about 80 words: the change, then why it matters, then how it will be done, about a sentence each. Write it for somebody who has nothing else open. No section below repeats it.
-On a plan that is only named, say of how it will be done only what is known so far.
 -->
 
 ## Why grow it
@@ -161,19 +162,17 @@ describe('the text of a template', () => {
     );
   });
 
-  it('leaves the id of a part empty where its message shows none', () => {
-    const beds = field('beds', { many: true, part: { idMessage: 'Give it one.', fields: [] } });
-
-    expect(renderTemplate({ ...BARE, fields: [beds] })).toContain('\nbeds:\n  - id:\n');
-  });
-
   it('is refused by the loader, and only for what is empty', async () => {
     const ontology = unwrapOrThrow(readOntology(ontologyFiles));
     const intent = { ...WHY, word: 'Intent' };
     const text = renderTemplate({ ...GARDEN, headings: [intent] });
     const plans = [{ repository: 'alpha', path: 'garden.md', text }];
-    const graph = await buildGraph({ plans, repositories: ['alpha'] }, ontology);
-    const empty = ['id', 'title', 'helps', 'soil', 'crop', 'gap', 'at', 'where'];
+    const graph = await buildGraph(
+      { plans, records: [], main: [], lists: NO_LISTS, repositories: ['alpha'] },
+      ontology,
+      NO_PLACES,
+    );
+    const empty = ['title', 'helps', 'soil', 'crop', 'gap', 'at', 'where'];
     const isEmpty = (key: string): unknown => expect.stringContaining(`${key} is left empty`);
 
     expect(graph).toMatchObject({

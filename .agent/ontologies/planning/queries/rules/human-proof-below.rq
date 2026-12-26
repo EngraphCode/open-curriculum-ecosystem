@@ -1,0 +1,12 @@
+# Reads the kind of each proof of a work plan or a job card.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  VALUES ?level { plan:WorkPlan plan:JobCard }
+  ?subject a ?level ;
+    plan:hasCriterion/plan:hasProof/plan:proofKind plan:humanJudgement .
+  BIND(sh:Violation AS ?severity)
+  BIND("A proof that only the human engineer can give belongs to the delivery plan or above it. Put the criterion there, or give it a proof that an agent can carry out." AS ?message)
+}

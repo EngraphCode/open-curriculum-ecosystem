@@ -1,0 +1,27 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# The files that a plan names, and where the plan itself is.
+
+rule:path-form a plan:Rule ;
+  dcterms:identifier "01a2b068-cd75-7397-b7b5-e13783855116" ;
+  rdfs:comment "Reads what the program found wrong with a path in a field of a plan, of a record or of a part of one." ;
+  sh:severity sh:Violation .
+
+rule:place-not-found a plan:Rule ;
+  dcterms:identifier "01a2aea3-130c-7e03-bd9f-287c954b66c4" ;
+  rdfs:comment "Looks in the files of its repository for each place that a plan names, but for what a work plan reads first, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more. It passes over the file of a proof that nobody can be asked to write yet: that of an initiative or a strategic plan, and that of a delivery plan whose jobs are not written or of which one was stopped. A plan that has ended with what it promised has the file of each of its proofs, where the main branch does not have it as ended already. A job card that is a step of a work plan has ended as that work plan has." ;
+  sh:severity sh:Violation .
+
+rule:repository-not-read a plan:Rule ;
+  dcterms:identifier "01a2aea3-130c-7227-8805-e2197991bcc7" ;
+  rdfs:comment "Compares the repository of each place that a plan names with the repositories whose files were read. It passes over a plan that was dropped, and over one that has ended and that the main branch has as ended already. A job card that is a step of a work plan has ended as that work plan has." ;
+  sh:severity sh:Violation .
+
+rule:wrong-place a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa79-7570-9b5e-5e4ef6c3757d" ;
+  rdfs:comment "Compares the path of the file with the form of the paths of its level." ;
+  sh:severity sh:Violation .

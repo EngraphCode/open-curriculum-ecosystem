@@ -100,7 +100,7 @@ Landed additionally (2026-04-30, Cursor Composer):
 Evidence (prior 2026-04-29 landing still authoritative for narrative sweep):
 
 - [Root README](../../../../README.md)
-- [Vision](../../../../../VISION.md)
+- Vision (`VISION.md`)
 - [Sector Engagement](../../../../plans-backlog-2026-07/sector-engagement/README.md)
 - [Sector Engagement Roadmap](../../../../plans-backlog-2026-07/sector-engagement/roadmap.md)
 - [SDK and MCP Enhancements](../../../../plans-backlog-2026-07/sdk-and-mcp-enhancements/README.md)

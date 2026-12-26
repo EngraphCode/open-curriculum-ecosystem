@@ -1,0 +1,17 @@
+# Each request of the registers that were read, with its standing, and whether a plan takes it. A plan that was dropped
+# answers nothing, so what it named is taken by no plan until another names it.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?request ?repository ?standing ?isTaken
+WHERE {
+  ?request a plan:Request ;
+    plan:readFrom ?repository ;
+    plan:standing/rdfs:label ?standing .
+  BIND(EXISTS {
+    ?plan plan:answersRequest/plan:toRequest ?request .
+    FILTER NOT EXISTS { ?plan plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
+  } AS ?isTaken)
+}
+ORDER BY ?repository ?request

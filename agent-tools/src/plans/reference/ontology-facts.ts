@@ -8,13 +8,20 @@
  * @packageDocumentation
  */
 
-import { openGraph, select, type GraphError, type Row } from '@oaknational/graph-validate';
+import {
+  select,
+  withGraph,
+  type GraphError,
+  type OpenGraph,
+  type Row,
+} from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
 import type { JsonObject } from '../../core/json.js';
 import { textOf } from '../answer-rows.js';
 import { ruleName, type PlanningOntology } from '../build-graph.js';
+import { madeBy } from '../derived-places.js';
 import { PLAN, RULE_BASE } from '../vocabulary.js';
 import { readListed, VALUES_QUESTION, type ListedValue } from './closed-lists.js';
 import { readContext, type ContextError } from './context-words.js';
@@ -40,12 +47,11 @@ const QUESTIONS = {
     ?list rdf:rest* ?before . ?before rdf:rest* ?cell . ?cell rdf:first ?term
   } GROUP BY ?shape ?cell ?term ORDER BY ?shape ?at`,
   /** What is said of each term that a closed shape allows. */
-  terms: `SELECT DISTINCT ?term ?definition ?example ?isList ?isSection {
+  terms: `SELECT DISTINCT ?term ?definition ?example ?isSection {
     ?shape sh:ignoredProperties/rdf:rest*/rdf:first ?term .
     OPTIONAL { ?term skos:definition ?definition }
     OPTIONAL { ?term skos:example ?example }
-    BIND(EXISTS { ?term rdfs:range rdf:List } AS ?isList)
-    BIND(EXISTS { ?term rdfs:range plan:Section } AS ?isSection)
+    BIND(EXISTS { ?term rdfs:subPropertyOf plan:section } AS ?isSection)
   }`,
   /** Each rule that is a shape, with its message. */
   rules: `SELECT DISTINCT ?rule ?message {
@@ -58,21 +64,10 @@ const QUESTIONS = {
     ?rule (sh:property|sh:node|sh:or|sh:xone|sh:and|rdf:rest|rdf:first)* ?inner
   }`,
   values: VALUES_QUESTION,
-  /** The closed shape of what stands inside a field: of its value, or of each member of its list. */
+  /** The closed shape of what stands inside a field, by the class of the parts that the field holds. */
   parts: `SELECT DISTINCT ?term ?shape {
-    { ?shape sh:targetObjectsOf ?term }
-    UNION { ?entry sh:targetSubjectsOf ?term ; sh:path ?path ; sh:property ?shape }
-    ?shape sh:closed true
-  }`,
-  /** The terms that a rule asks for in the parts of one tier's plans, and refuses in those of every other. */
-  tierBound: `SELECT DISTINCT ?tier ?term {
-    ?rule sh:or ?branches .
-    ?branches rdf:rest*/rdf:first ?asks , ?refuses .
-    ?asks sh:property [ sh:path/rdf:rest/rdf:first rdf:type ; sh:hasValue ?tier ] ,
-      [ sh:path ?term ; sh:minCount 1 ] .
-    ?refuses sh:not [ sh:path/rdf:rest/rdf:first rdf:type ; sh:hasValue ?tier ] ;
-      sh:property [ sh:path ?term ; sh:maxCount 0 ] .
-    ?tier rdfs:subClassOf plan:Plan .
+    ?term rdfs:subPropertyOf plan:holds ; rdfs:range ?part .
+    ?shape sh:targetClass ?part ; sh:closed true
   }`,
   /** What is said more than once where a template has room for one. */
   doubled: `SELECT ?term (STRAFTER(STR(?says), "#") AS ?what) {
@@ -100,7 +95,6 @@ export interface TierFacts {
 interface TermFacts {
   readonly definition: string | undefined;
   readonly example: string | undefined;
-  readonly isList: boolean;
   /** Whether it is a heading of the page, and not a field. */
   readonly isSection: boolean;
 }
@@ -125,8 +119,6 @@ export interface OntologyFacts {
   readonly rules: ReadonlyMap<string, RuleFacts>;
   /** The closed shape of what stands inside a field, by the field. */
   readonly parts: ReadonlyMap<string, string>;
-  /** The tiers whose parts alone may hold a term, by the term. One that is not here is bound to none. */
-  readonly tierBound: ReadonlyMap<string, readonly string[]>;
 }
 
 /**
@@ -181,13 +173,15 @@ function readTerm(row: Row): TermFacts {
   return {
     definition: textOf(row, 'definition'),
     example: textOf(row, 'example'),
-    isList: textOf(row, 'isList') === 'true',
     isSection: textOf(row, 'isSection') === 'true',
   };
 }
 
 /** Turn the rows of every question into what each is looked up by. */
-function readAnswers(rowsOf: (question: Question) => readonly Row[]): Omit<OntologyFacts, 'words'> {
+function readAnswers(
+  rowsOf: (question: Question) => readonly Row[],
+  made: ReadonlySet<string>,
+): Omit<OntologyFacts, 'words'> {
   const single = groupsOf(rowsOf('single'), 'rule', 'term');
   const listed = rowsOf('values').map(readListed);
   return {
@@ -196,7 +190,12 @@ function readAnswers(rowsOf: (question: Question) => readonly Row[]): Omit<Ontol
       note: textOf(row, 'note'),
       shape: textOf(row, 'shape'),
     })),
-    members: groupsOf(rowsOf('members'), 'shape', 'term'),
+    // No author writes what a relation makes.
+    members: groupsOf(
+      rowsOf('members').filter((row) => !made.has(givenIn(row, 'term'))),
+      'shape',
+      'term',
+    ),
     terms: new Map(rowsOf('terms').map((row) => [givenIn(row, 'term'), readTerm(row)])),
     rules: new Map(
       rowsOf('rules').map((row) => {
@@ -210,8 +209,19 @@ function readAnswers(rowsOf: (question: Question) => readonly Row[]): Omit<Ontol
       }),
     ),
     parts: new Map(rowsOf('parts').map((row) => [givenIn(row, 'term'), givenIn(row, 'shape')])),
-    tierBound: groupsOf(rowsOf('tierBound'), 'term', 'tier'),
   };
+}
+
+function askEach(graph: OpenGraph): Result<ReadonlyMap<Question, readonly Row[]>, GraphError> {
+  const answers = new Map<Question, readonly Row[]>();
+  for (const [question, query] of typeSafeEntries(QUESTIONS)) {
+    const rows = select(graph, `${PREFIXES}${query}`, {});
+    if (!rows.ok) {
+      return rows;
+    }
+    answers.set(question, rows.value);
+  }
+  return ok(answers);
 }
 
 /**
@@ -220,28 +230,21 @@ function readAnswers(rowsOf: (question: Question) => readonly Row[]): Omit<Ontol
  * @returns the answers; or the error of the context, or of the first question that the engine cannot
  *   answer; or everything that is said twice or with no words
  */
-export function askOntology({
-  context,
-  terms,
-  shapes,
-}: PlanningOntology): Result<OntologyFacts, readonly FactsError[]> {
+export function askOntology(
+  ontology: PlanningOntology,
+): Result<OntologyFacts, readonly FactsError[]> {
+  const { context, terms, shapes, relations } = ontology;
   const words = readContext(context);
   if (!words.ok) {
     return err([words.error]);
   }
-  const graph = openGraph([...terms, ...shapes]);
-  if (!graph.ok) {
-    return err([graph.error]);
+  const answers = withGraph([...terms, ...shapes], askEach);
+  if (!answers.ok) {
+    return err([answers.error]);
   }
-  const answers = new Map<Question, readonly Row[]>();
-  for (const [question, query] of typeSafeEntries(QUESTIONS)) {
-    const rows = select(graph.value, `${PREFIXES}${query}`, {});
-    if (!rows.ok) {
-      return err([rows.error]);
-    }
-    answers.set(question, rows.value);
-  }
-  const rowsOf = (question: Question): readonly Row[] => answers.get(question) ?? [];
+  const rowsOf = (question: Question): readonly Row[] => answers.value.get(question) ?? [];
   const wrong = [...rowsOf('doubled').map(readDoubled), ...rowsOf('blank').map(readBlank)];
-  return wrong.length === 0 ? ok({ words: words.value, ...readAnswers(rowsOf) }) : err(wrong);
+  return wrong.length === 0
+    ? ok({ words: words.value, ...readAnswers(rowsOf, madeBy(relations)) })
+    : err(wrong);
 }

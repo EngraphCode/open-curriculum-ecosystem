@@ -1,0 +1,25 @@
+# Counts, for each work plan, the pull requests of its delivery plan that carry it.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:WorkPlan ;
+    plan:serves/plan:toPlan ?delivery .
+  ?delivery a plan:DeliveryPlan .
+  {
+    SELECT ?subject (COUNT(DISTINCT ?link) AS ?times)
+    WHERE {
+      ?subject a plan:WorkPlan .
+      OPTIONAL {
+        ?subject plan:serves/plan:toPlan ?above .
+        ?above plan:hasStage/plan:hasPullRequest/plan:carries ?link .
+        ?link plan:toPlan ?subject .
+      }
+    }
+    GROUP BY ?subject
+  }
+  FILTER(?times != 1)
+  BIND(sh:Violation AS ?severity)
+  BIND("Exactly one pull request in the `stages` of the delivery plan carries this work plan." AS ?message)
+}

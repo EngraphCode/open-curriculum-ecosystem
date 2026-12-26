@@ -1,0 +1,22 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What holds of a plan when it ends, and from then on.
+
+rule:accepted-stays a plan:Rule ;
+  dcterms:identifier "01a2b12c-9905-73a3-b487-e76772b9b73b" ;
+  rdfs:comment "Compares the criteria of each plan that ends here with what it promised with those that the main branch has for the same plan: the text of each, and what each of its proofs is and shows." ;
+  sh:severity sh:Violation .
+
+rule:enters-with-nothing a plan:Rule ;
+  dcterms:identifier "01a2b139-29cd-74d8-b49f-f54e5c2414a0" ;
+  rdfs:comment "Looks, for each initiative, strategic plan and delivery plan that ends with what it promised, for a plan that serves it and has ended so too, here or on the main branch. It passes over one that the main branch has as ended already. It passes over an initiative that nothing serves, here or on the main branch, since a finished strategic plan may leave the main branch before its initiative ends, and the human engineer has to agree to that end." ;
+  sh:severity sh:Violation .
+
+rule:stopped-names-unmet a plan:Rule ;
+  dcterms:identifier "01a2b139-29cd-7936-bcd5-16116005625a" ;
+  rdfs:comment "Compares the criteria that each strategic plan, delivery plan and work plan names in `unmet` with its own, and with whether it was stopped." ;
+  sh:severity sh:Violation .

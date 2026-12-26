@@ -3,35 +3,47 @@
 # Then take out these comments and those of the page.
 # Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
-# In the summary, the change is what the repository makes possible, and how is the way it goes about that, with no bet named.
-# A random UUID in lower case, written once, such as `uuidgen` gives.
-id:
+# Leave each `id: new` as it is: `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`. Only where another plan, or another line of this file, points to that id, write it now, in both places: `pnpm agent-tools:plans --ids 5` prints five new ones.
+id: new
 type: Vision
-# The name by which people know the plan. To a reader who knows nothing else of the plan, it says what the plan does or, on a vision, what the repository is for. It is also the heading at the top of the page, letter for letter.
-# A vision has exactly one `title`, in words. Put one that is all digits in quotes.
+# The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
+# A plan has exactly one `title`, in words.
 title:
-# The categories a plan carries, as a list of concepts from its repository's list of themes, for discovering and reasoning about intent. A theme is not something a plan serves. The list is `.agent/ontologies/planning/themes.ttl`, in the repository that the plans command is run in. The command knows no other list, so a plan of another repository leaves `themes` out.
-# Each of the `themes` is a word from the list of themes of this repository. Mend the one that is not, or take it out.
+# The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
+# A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
+version:
+# The repository that the vision is for: the one that holds its file.
+# A vision has exactly one `repository`, with its `id`.
+repository:
+  id: new
+# An area of concern that does not end, by its name on the list of themes of the plan's repository.
+# Such as `- practice-and-estate`.
 themes:
   -
-# The repository concerned: the one a vision is for, which is the one that holds its file, the one a pull request is made to, or the one a changed place is in.
-# Such as `open-curriculum-ecosystem`.
-repository:
-# A review of this plan or of its work. A review that every work plan of a delivery plan has is stated by `work_plan_reviews` and nowhere else. A review of a single work plan is stated by that work plan, which states all of its reviews when it restores something.
-# A vision has no `reviews`. Give it at least one, with its `perspective`, `reviewer` and `moment`.
-reviews:
-  # The question that the review asks, or the standpoint it takes.
-  # A review has exactly one `perspective`, in words: the question that it asks.
-  - perspective:
-    # The role that makes the review and, where it matters, how capable an agent holds it.
-    # A review has exactly one `reviewer`, in words: the role that makes it.
-    reviewer:
-    # The point in the work at which the review is made.
-    # A review has exactly one `moment`, in words: the point in the work at which it is made.
-    moment:
-    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
-    # The `pull_request` of a review is one pull request: its web address or, before it is open, the `id` of the delivery plan that holds it with its own after it, in quotes, such as "<id>#A". Only in that delivery plan itself is its own `id` enough, such as "#A". Leave it out of a review that is not of one alone.
-    pull_request:
+# The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan or a job card by itself.
+# A vision stands only by the word of the human engineer. Give the time at which they agreed to it, once, in `agreed`.
+agreed:
+  id: new
+  # The time of the agreement, read from the record of the human engineer's words.
+  # `agreed` has one `at`, a time with its zone, such as 2001-02-03T04:05:06Z.
+  at:
+  # The version of what was agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
+  # `agreed` has one `version`: that of what was agreed to.
+  version:
+# A decision record that the plan relies on.
+# Such as `- record: ...`.
+decision_records:
+  - id: new
+    # The `id` of the decision record that the link leads to.
+    # A link has one `record`: the `id` of the decision record that it leads to.
+    record:
+# Another document that the plan relies on.
+# Such as `- path: open-curriculum-ecosystem/docs/guide.md`.
+documents:
+  - id: new
+    # A file or a folder, as its repository and its path from there, with no pattern in it.
+    # A link has one `path`: the repository, `/` and the path from there.
+    path:
 ---
 
 #
@@ -39,12 +51,11 @@ reviews:
 <!--
 The title, the same as `title` above, letter for letter.
 Under it, one paragraph with no labels, about 80 words: the change, then why it matters, then how it will be done, about a sentence each. Write it for somebody who has nothing else open. No section below repeats it.
-On a plan that is only named, say of how it will be done only what is known so far.
 -->
 
 ## The vision
 
 <!--
-The words that inspire and guide everything done in the repository.
-The heading `## The vision` is missing, or nothing stands under it. Write there what the repository is for.
+What the repository is for.
+The page has the heading `## The vision`, with what the repository is for under it.
 -->

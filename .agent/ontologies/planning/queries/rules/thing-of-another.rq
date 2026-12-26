@@ -1,0 +1,13 @@
+# Compares the repository in the path of each thing in use with the one that holds its file.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:ThingInUse ;
+    plan:path ?path ;
+    plan:readFrom ?repository .
+  FILTER(STRBEFORE(?path, "/") != ?repository)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("A thing in use is written down in the repository that holds it. This file is in `", ?repository, "`, and its `path` leads elsewhere.") AS ?message)
+}

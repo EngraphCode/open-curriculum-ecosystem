@@ -17,8 +17,8 @@ last_reviewed: 2026-08-30
   (`$oak-under-the-hood` in Codex) — the orientation lens; it works out whether you
   want a specific answer, an area overview, or a guided walk that can set up
   your machine, reads the live docs, and meets you there
-- **Evaluating the project?** → [VISION.md](../VISION.md) for the
-  timeless framing: Oak's open curriculum as AI-native infrastructure across
+- **Evaluating the project?** → the [strategy](strategy/README.md) for what
+  the work is for: Oak's open curriculum as AI-native infrastructure across
   **four co-equal value streams** — the teacher-facing MCP app, engineering
   tools for the wider ecosystem (SDK, semantic search, curriculum graph,
   evidence surfaces), the agentic-engineering Practice, and the

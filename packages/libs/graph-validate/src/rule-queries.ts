@@ -6,7 +6,7 @@ import type { Quad } from '@oaknational/graph-core/term';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { listOnce } from './findings.js';
-import { openGraph, type OpenGraph } from './open-graph.js';
+import { withGraph, type OpenGraph } from './open-graph.js';
 import { toFinding } from './rule-rows.js';
 import type { HeldRules } from './rules.js';
 import { columnsOf, prepareSelect, runSelect } from './select.js';
@@ -112,19 +112,17 @@ export function runRules(
   data: readonly Quad[],
   prepared: readonly RuleQuery[],
 ): Result<readonly Finding[], GraphError> {
-  const graph = openGraph(data);
-  if (!graph.ok) {
-    return graph;
-  }
-  const findings: Finding[] = [];
-  for (const query of prepared) {
-    const found = runRule(graph.value, query);
-    if (!found.ok) {
-      return err(ofRule(query.rule, found.error));
+  return withGraph(data, (graph) => {
+    const findings: Finding[] = [];
+    for (const query of prepared) {
+      const found = runRule(graph, query);
+      if (!found.ok) {
+        return err(ofRule(query.rule, found.error));
+      }
+      for (const finding of found.value) {
+        findings.push(finding);
+      }
     }
-    for (const finding of found.value) {
-      findings.push(finding);
-    }
-  }
-  return ok(findings);
+    return ok(findings);
+  });
 }

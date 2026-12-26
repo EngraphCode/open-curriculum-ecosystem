@@ -1,0 +1,34 @@
+# Compares each step from one state to another with the states of its level and with the other steps, and looks for a state that no step leads to.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    ?subject rdfs:subClassOf [ owl:onProperty plan:state ; owl:allValuesFrom ?list ] .
+    ?state a ?list .
+    FILTER NOT EXISTS { ?step plan:ofLevel ?subject ; plan:toState ?state }
+    BIND(CONCAT("No step of this level leads to its state `", REPLACE(STR(?state), "^.*#", ""), "`. Declare each step that is allowed, from `plan:new` too.") AS ?fault)
+  } UNION {
+    ?subject plan:ofLevel ?level ;
+      plan:fromState|plan:toState ?state .
+    FILTER NOT EXISTS {
+      ?level rdfs:subClassOf [ owl:onProperty plan:state ; owl:allValuesFrom ?list ] .
+      ?state a ?list .
+    }
+    FILTER NOT EXISTS { ?subject plan:fromState ?state . ?state a plan:Beginning }
+    BIND(CONCAT("`", REPLACE(STR(?state), "^.*#", ""), "` is no state of the level of this step.") AS ?fault)
+  } UNION {
+    ?subject plan:fromState ?state ; plan:toState ?state .
+    BIND("This step leads to the state that it goes from. Take it out." AS ?fault)
+  } UNION {
+    ?subject plan:ofLevel ?level ; plan:fromState ?from ; plan:toState ?to .
+    ?other plan:ofLevel ?level ; plan:fromState ?from ; plan:toState ?to .
+    FILTER(?other != ?subject)
+    BIND("This step is declared twice. Keep one." AS ?fault)
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT(?fault, " The ontology is at fault, and no plan.") AS ?message)
+}

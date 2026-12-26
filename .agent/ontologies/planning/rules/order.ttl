@@ -1,0 +1,27 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What comes before what: waits and places in an order.
+
+rule:place-left-out a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa72-7e57-8ca8-372db50d0297" ;
+  rdfs:comment "Compares the place of each stage, pull request and step with the number of them." ;
+  sh:severity sh:Violation .
+
+rule:place-taken-twice a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa73-7296-b32e-6876d734e5ad" ;
+  rdfs:comment "Compares the place of each plan, stage, pull request and step with those of the others beside it." ;
+  sh:severity sh:Violation .
+
+rule:wait-cycle a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a" ;
+  rdfs:comment "Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it." ;
+  sh:severity sh:Violation .
+
+rule:waits-for-dropped a plan:Rule ;
+  dcterms:identifier "01a2aea3-130d-7d44-afe6-b7cb14b33b03" ;
+  rdfs:comment "Reads the state of each plan that a plan which has not ended waits for." ;
+  sh:severity sh:Violation .

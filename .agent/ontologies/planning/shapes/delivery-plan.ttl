@@ -1,0 +1,214 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What a delivery plan holds.
+
+rule:delivery-plan-state a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa57-758b-94c0-937a5d38ab68" ;
+  rdfs:comment "Compares the state of the plan with the closed list of its level." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path plan:state ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:DeliveryPlanState ;
+  sh:severity sh:Violation ;
+  sh:message "The `state` is one of: `named`, `written`, `live`, `yielded`, `done`, `stopped`." .
+
+rule:delivery-plan-kind a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa58-7a27-9e55-3fc62a4fcfd8" ;
+  rdfs:comment "Compares the kind of the work with its closed list." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path plan:workKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:WorkKind ;
+  sh:severity sh:Violation ;
+  sh:message "The `kind` is one of: `new work`, `critical advisory`, `bug fix`, `maintenance`." .
+
+rule:delivery-plan-agreed a sh:PropertyShape ;
+  dcterms:identifier "01a2b069-1257-72c5-a6c9-d6d5020ac8ee" ;
+  rdfs:comment "Counts the agreements to the plan." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path plan:hasAgreement ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A delivery plan has one `agreed` at most. Work goes on under a delivery plan that is agreed, or whose strategic plan is agreed." .
+
+rule:delivery-plan-parent a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa58-74a0-b3b9-04188dda36a6" ;
+  rdfs:comment "Compares the kind of the work with whether the plan serves or restores." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:property
+      [ sh:path plan:serves ; sh:minCount 1 ] ,
+      [ sh:path plan:restores ; sh:maxCount 0 ] ,
+      [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:newWork plan:maintenance ) ] ]
+    [ sh:property
+      [ sh:path plan:serves ; sh:maxCount 0 ] ,
+      [ sh:path plan:restores ; sh:minCount 1 ] ,
+      [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory plan:bugFix plan:maintenance ) ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A delivery plan has either `serves`, for new work or maintenance, or `restores`, for a critical advisory, a bug fix or maintenance, and not both." .
+
+rule:delivery-plan-serves a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa58-79f9-a910-d5c8b37cd7c2" ;
+  rdfs:comment "Counts what the plan serves, and reads the level of it." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:node [ sh:property
+    [ sh:path plan:serves ; sh:maxCount 1 ] ,
+    [ sh:path ( plan:serves plan:toPlan ) ; sh:class plan:StrategicPlan ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "`serves` has one entry, whose `plan` is the `id` of one strategic plan." .
+
+rule:delivery-plan-restores a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa58-7769-a6a3-012884093568" ;
+  rdfs:comment "Counts what the plan restores, and reads the level of the plan that holds a criterion." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:node [ sh:property
+    [ sh:path plan:restores ; sh:maxCount 1 ] ,
+    [ sh:path ( plan:restores plan:toCriterion [ sh:inversePath plan:hasCriterion ] ) ; sh:class plan:StrategicPlan ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "`restores` has one entry at most: the `criterion` of a strategic plan, or a `thing` in use, by its `id`." .
+
+rule:delivery-plan-advisory a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa58-7f11-a665-ab5302e8c9ee" ;
+  rdfs:comment "Compares the kind of the work with whether an advisory is given." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:property
+      [ sh:path plan:restores ; sh:minCount 1 ] ,
+      [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory ) ] ,
+      [ sh:path plan:advisory ; sh:minCount 1 ; sh:maxCount 1 ] ]
+    [ sh:not [ sh:property [ sh:path plan:restores ; sh:minCount 1 ] , [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory ) ] ] ; sh:property [ sh:path plan:advisory ; sh:maxCount 0 ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A plan with `restores` and `kind: critical advisory` has exactly one `advisory`, and any other plan has none." .
+
+rule:delivery-plan-place a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa58-70d5-b13f-40a88f55bb16" ;
+  rdfs:comment "Compares whether the plan serves with whether it has a place." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:property
+      [ sh:path plan:serves ; sh:minCount 1 ] ,
+      [ sh:path plan:place ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ] ]
+    [ sh:property
+      [ sh:path plan:serves ; sh:maxCount 0 ] ,
+      [ sh:path plan:place ; sh:maxCount 0 ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A delivery plan with `serves` has one `place`, a whole number from 1, and one with `restores` has none." .
+
+rule:delivery-plan-advances a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa58-78e5-bf5b-c7738419090f" ;
+  rdfs:comment "Compares the kind of the work with the number of criteria that the plan advances." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:property
+      [ sh:path plan:serves ; sh:minCount 1 ] ,
+      [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:newWork ) ] ,
+      [ sh:path plan:advances ; sh:minCount 1 ] ]
+    [ sh:property
+      [ sh:path plan:serves ; sh:minCount 1 ] ,
+      [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:maintenance ) ] ]
+    [ sh:property
+      [ sh:path plan:serves ; sh:maxCount 0 ] ,
+      [ sh:path plan:advances ; sh:maxCount 0 ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A delivery plan of new work names in `advances` at least one criterion of its strategic plan, and one with `restores` has no `advances`." .
+
+rule:delivery-plan-criteria a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa59-75da-a176-e83efdb8efae" ;
+  rdfs:comment "Counts the criteria of the plan." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path plan:hasCriterion ; sh:minCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "It has at least one of `criteria`, with its `id`, its `text` and its `proofs`." .
+
+rule:delivery-plan-stopping-criteria a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa59-792a-959d-25c25a3a088d" ;
+  rdfs:comment "Counts the stopping criteria of the plan." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path plan:hasStoppingCriterion ; sh:minCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "It has at least one of `stopping_criteria`, with its `id` and its `text`." .
+
+rule:delivery-plan-checkpoints a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa59-7487-9466-239863d52a99" ;
+  rdfs:comment "Counts the checkpoints of each kind, and reads the state of the plan." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:property
+      [ sh:path plan:state ; sh:minCount 1 ; sh:in ( plan:named plan:stopped ) ] ,
+      [ sh:path plan:hasCheckpoint ; sh:maxCount 0 ] ]
+    [ sh:not [ sh:path plan:state ; sh:minCount 1 ; sh:in ( plan:named ) ] ; sh:property [ sh:path plan:hasCheckpoint ; sh:qualifiedValueShape [ sh:path plan:checkpointKind ; sh:hasValue plan:afterFirstWorkPlan ] ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ] , [ sh:path plan:hasCheckpoint ; sh:qualifiedValueShape [ sh:path plan:checkpointKind ; sh:hasValue plan:tripwire ] ; sh:qualifiedMinCount 1 ] , [ sh:path plan:hasCheckpoint ; sh:qualifiedValueShape [ sh:path plan:checkpointKind ; sh:hasValue plan:beforePullRequest ] ; sh:qualifiedMinCount 1 ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A delivery plan states its `checkpoints`: one `after first work plan`, at least one `tripwire`, and one `before pull request` for each pull request. One with `state: named` has none yet, and one that is stopped before it is written in full has none." .
+
+rule:delivery-plan-stages a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa59-7a0b-9f8c-c62636164161" ;
+  rdfs:comment "Counts the stages, and reads the state of the plan." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:property
+      [ sh:path plan:state ; sh:minCount 1 ; sh:in ( plan:named plan:stopped ) ] ,
+      [ sh:path plan:hasStage ; sh:maxCount 0 ] ]
+    [ sh:not [ sh:path plan:state ; sh:minCount 1 ; sh:in ( plan:named ) ] ; sh:property [ sh:path plan:hasStage ; sh:minCount 1 ; sh:maxCount 2 ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A delivery plan has one or two `stages`. One with `state: named` has none yet, and one that is stopped before it is written in full has none. Where more are needed, split the plan." .
+
+rule:delivery-plan-waits-for a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa59-7dec-b843-62b787990691" ;
+  rdfs:comment "Reads the level of each plan that the link leads to." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path ( plan:waitsFor plan:toPlan ) ; sh:class plan:DeliveryPlan ;
+  sh:severity sh:Violation ;
+  sh:message "The `plan` of each entry of `waits_for` is the `id` of another delivery plan." .
+
+rule:delivery-plan-shares-interface-with a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa59-7b75-9b32-7e12b338e1de" ;
+  rdfs:comment "Reads the level of each plan that the link leads to." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path ( plan:sharesInterfaceWith plan:toPlan ) ; sh:class plan:DeliveryPlan ;
+  sh:severity sh:Violation ;
+  sh:message "The `plan` of each entry of `shares_interface_with` is the `id` of another delivery plan." .
+
+rule:delivery-plan-conflicts-with a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa59-709f-858f-46aeb9ed9be8" ;
+  rdfs:comment "Reads the level of each plan that the link leads to." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path ( plan:conflictsWith plan:toPlan ) ; sh:class plan:DeliveryPlan ;
+  sh:severity sh:Violation ;
+  sh:message "The `plan` of each entry of `conflicts_with` is the `id` of another delivery plan." .
+
+rule:delivery-plan-section-intent a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa59-7e45-b6cb-2f5dc6f3782d" ;
+  rdfs:comment "Reads the text under `## Intent`." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path plan:intent ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "The page has the heading `## Intent`, with what the delivery is to bring about under it." .
+
+rule:delivery-plan-section-who-gains a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5a-7869-b793-d0aa16cbaebc" ;
+  rdfs:comment "Reads the text under `## Who gains`." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path plan:whoGains ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "The page has the heading `## Who gains`, with each user and what they can then do under it." .
+
+rule:delivery-plan-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa5a-7617-941b-3487dfa199b9" ;
+  rdfs:comment "Compares each field and heading of the delivery plan with the ones that it may have." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:title plan:hasVersion
+    plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:leavesUnmet plan:workKind plan:serves plan:restores plan:advisory plan:place plan:advances plan:hasCriterion plan:hasStoppingCriterion plan:hasCheckpoint plan:hasStage plan:waitsFor plan:sharesInterfaceWith plan:conflictsWith plan:hasAgreement plan:answersRequest plan:hasDecisionRecord plan:hasDocument
+    plan:intent plan:whoGains
+    plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
+    plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This delivery plan has a field or a heading that belongs to another level. The template of its level has all that it may hold. Take the rest out, or put it in the plan that it belongs to." .

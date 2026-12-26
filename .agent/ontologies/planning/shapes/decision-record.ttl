@@ -1,0 +1,28 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What a decision record holds.
+
+rule:decision-record-title a sh:PropertyShape ;
+  dcterms:identifier "01a2aea3-1302-7877-b509-e07fd3df9f4e" ;
+  rdfs:comment "Counts the titles of the record." ;
+  sh:targetClass plan:DecisionRecord ;
+  sh:path plan:title ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "A decision record has exactly one `title`, in words." .
+
+rule:decision-record-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2aea3-1302-7d98-9b34-b194772068a0" ;
+  rdfs:comment "Compares each field and heading of the decision record with the ones that it may have." ;
+  sh:targetClass plan:DecisionRecord ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:title
+    plan:pageHeading plan:readFrom plan:filePath
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "The front matter of a decision record has `id`, `type` and `title` and no other field." .

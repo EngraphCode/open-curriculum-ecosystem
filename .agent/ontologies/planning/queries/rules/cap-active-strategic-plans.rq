@@ -1,0 +1,19 @@
+# Counts the active strategic plans over every repository read.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    SELECT ?subject (COUNT(DISTINCT ?one) AS ?count)
+    WHERE {
+      BIND(plan:StrategicPlan AS ?subject)
+      ?one a ?subject ;
+        plan:state plan:active .
+    }
+    GROUP BY ?subject
+  }
+  FILTER(?count > 3)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("There are ", STR(?count), " active strategic plans over every repository read, and the most is 3. End one before another is taken up. Before you mend this, look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides.") AS ?message)
+}

@@ -1,11 +1,10 @@
 /**
- * A single value, or an empty map, where the context has a group of fields.
+ * A single value where the context has a group of fields.
  *
  * The JSON-LD processor takes `taken_by: Implementer` for a text, and a rule for
- * the fields inside `taken_by` then finds nothing to check. An empty map in place
- * of a list of groups leaves no statement at all. The context says
- * which terms are groups: those with fields of their own, in a scoped
- * `@context`, and with no `@type`, which would make their values words.
+ * the fields inside `taken_by` then finds nothing to check. The context says which
+ * terms are groups: those with fields of their own, in a scoped `@context`, and
+ * with no `@type`, which would make their values words.
  *
  * @packageDocumentation
  */
@@ -19,26 +18,23 @@ type Scopes = readonly unknown[];
 /** The field that holds a value, as the context has it. */
 interface Term {
   readonly key: string;
-  readonly line: number;
   /** The contexts that hold inside its value. */
   readonly inside: Scopes;
   /** The fields of its own, or none where it is no group. */
   readonly fields: readonly string[];
 }
 
-/** Refuse each text, number, boolean and empty map that stands where a group of fields belongs. */
+/** Refuse each text, number and boolean that stands where a group of fields belongs. */
 export function valuesForGroups(frontMatter: FrontMatterMap, context: unknown): PlanFault[] {
   return faultsInMap(frontMatter, [context]);
 }
 
 function faultsInMap({ fields }: FrontMatterMap, scopes: Scopes): PlanFault[] {
-  return fields.flatMap(({ key, line, value }) =>
-    faultsInValue(value, { key, line, ...termOf(key, scopes) }),
-  );
+  return fields.flatMap(({ key, value }) => faultsInValue(value, { key, ...termOf(key, scopes) }));
 }
 
 function faultsInValue(node: FrontMatterNode, term: Term): PlanFault[] {
-  if (node.kind === 'map' && node.fields.length > 0) {
+  if (node.kind === 'map') {
     return faultsInMap(node, term.inside);
   }
   if (node.kind === 'list') {
@@ -52,10 +48,8 @@ function faultsInValue(node: FrontMatterNode, term: Term): PlanFault[] {
     .slice(0, 3)
     .join(', ')
     .replace(/, (?=[^,]*$)/u, ' and ');
-  const [line, typed] =
-    node.kind === 'map' ? [term.line, '{}'] : [node.line, JSON.stringify(node.value)];
-  const advice = `write each with its value, and not ${typed} alone`;
-  const message = `Line ${line}: ${key} holds fields of its own, such as ${names}: ${advice}.`;
+  const advice = `write each with its value, and not ${JSON.stringify(node.value)} alone`;
+  const message = `Line ${node.line}: ${key} holds fields of its own, such as ${names}: ${advice}.`;
   return [{ name: 'bad-value', key, message }];
 }
 
@@ -69,6 +63,34 @@ function termOf(key: string, scopes: Scopes): Pick<Term, 'inside' | 'fields'> {
   }
   const isGroup = memberOf(term, '@type') === undefined;
   return { inside: [...scopes, scoped], fields: isGroup ? fieldsOf(scoped) : [] };
+}
+
+const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
+
+/** What each of these keys, which stand one inside another, is by the context: an address, or a word of JSON-LD itself. */
+function namesOf(keys: readonly string[], context: unknown): readonly (string | undefined)[] {
+  let scopes: Scopes = [context];
+  return keys.map((key) => {
+    const nearest = scopes.findLast((scope) => memberOf(scope, key) !== undefined);
+    const term = memberOf(nearest, key);
+    const name = typeof term === 'string' ? term : memberOf(term, '@id');
+    scopes = termOf(key, scopes).inside;
+    return typeof name === 'string' ? name : undefined;
+  });
+}
+
+/**
+ * The address of the field that the last of these keys names, each key inside the one before it.
+ * The `id` of a part has none of its own: what is lost with it is the whole part, which is a value
+ * of the field that it stands in.
+ */
+export function addressOfField(keys: readonly string[], context: unknown): string | undefined {
+  const names = namesOf(keys, context);
+  const name = names.at(-1) === '@id' ? names.at(-2) : names.at(-1);
+  if (name === '@type' && keys.length === 1) {
+    return RDF_TYPE;
+  }
+  return name?.startsWith('@') === true ? undefined : name;
 }
 
 function memberOf(value: unknown, name: string): unknown {

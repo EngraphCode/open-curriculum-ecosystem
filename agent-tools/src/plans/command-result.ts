@@ -29,18 +29,30 @@ export interface CommandResult {
 export interface CouldNotRunError {
   readonly name: string;
   readonly message: string;
-  /** What was thrown or reported underneath, where there is any. It is not printed. */
+  /** What was thrown or reported underneath, where there is any. It is printed under the message. */
   readonly cause?: Error;
 }
 
 /** A command that could not do its work. */
-export function couldNotRun({ name, message }: CouldNotRunError): CommandResult {
-  return { exitCode: 2, output: [], errors: [`${name}: ${message}`] };
+export function couldNotRun({ name, message, cause }: CouldNotRunError): CommandResult {
+  const underneath = cause === undefined ? [] : [`Underneath: ${cause.message.trimEnd()}`];
+  return { exitCode: 2, output: [], errors: [`${name}: ${message}`, ...underneath] };
 }
 
 /** Why a command that found no rule could not run: it would find nothing wrong. */
 export function noRuleIn(place: string): CouldNotRunError {
   return { name: 'no-rule', message: `There is no rule in ${place}, so nothing was checked.` };
+}
+
+/** Several results as one, with the worst of their exit codes. */
+export function together(results: readonly CommandResult[]): CommandResult {
+  const codes = new Set(results.map(({ exitCode }) => exitCode));
+  const failed = codes.has(1) ? 1 : 0;
+  return {
+    exitCode: codes.has(2) ? 2 : failed,
+    output: results.flatMap(({ output }) => output),
+    errors: results.flatMap(({ errors }) => errors),
+  };
 }
 
 /** A command that was called wrongly, answered with how it is called. */

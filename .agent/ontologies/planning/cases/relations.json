@@ -1,0 +1,143 @@
+{
+  "cases": [
+    {
+      "relation": "must-end-before",
+      "sets": [
+        {
+          "makes": [
+            "{label} mustEndBefore {list}",
+            "{label} mustEndBefore {card}"
+          ],
+          "makesNot": [
+            "{list} mustEndBefore {label}",
+            "{sign} mustEndBefore {list}",
+            "{label} mustEndBefore {label}",
+            "{card} mustEndBefore {sign}"
+          ]
+        },
+        {
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            }
+          ],
+          "makes": [
+            "{list} mustEndBefore {sign}",
+            "{label} mustEndBefore {sign}"
+          ],
+          "makesNot": [
+            "{sign} mustEndBefore {list}",
+            "{sign} mustEndBefore {label}",
+            "{label} mustEndBefore {label}"
+          ]
+        },
+        {
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: By name.\n    measured_by:\n      id: {new8}\n      plan: {label}\n"
+            }
+          ],
+          "makes": [
+            "{label} mustEndBefore {list}"
+          ],
+          "makesNot": [
+            "{list} mustEndBefore {label}"
+          ]
+        },
+        {
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
+              "to": ""
+            }
+          ],
+          "makes": [
+            "{label} mustEndBefore {sign}"
+          ],
+          "makesNot": [
+            "{label} mustEndBefore {list}"
+          ]
+        },
+        {
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "title: The loans book\n",
+              "to": "title: The loans book\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"
+            }
+          ],
+          "makes": [
+            "{shelf} mustEndBefore {book}",
+            "{label} mustEndBefore {book}",
+            "{sign} mustEndBefore {book}"
+          ],
+          "makesNot": [
+            "{book} mustEndBefore {shelf}",
+            "{card} mustEndBefore {book}"
+          ]
+        },
+        {
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            }
+          ],
+          "makes": [
+            "{list} mustEndBefore {sign}"
+          ],
+          "makesNot": [
+            "{label} mustEndBefore {list}"
+          ]
+        },
+        {
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "title: The shelf and its list\n",
+              "to": "title: The shelf and its list\nwaits_for:\n  - id: {new1}\n    plan: {book}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "place: 1\nserves",
+              "to": "place: 2\nserves"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "place: 2\nserves",
+              "to": "place: 1\nserves"
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            }
+          ],
+          "makes": [
+            "{book} mustEndBefore {shelf}",
+            "{book} mustEndBefore {label}",
+            "{book} mustEndBefore {sign}",
+            "{book} mustEndBefore {card}"
+          ],
+          "makesNot": [
+            "{shelf} mustEndBefore {book}"
+          ]
+        }
+      ]
+    }
+  ]
+}

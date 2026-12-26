@@ -25,9 +25,19 @@ address given as a context is refused.
   A file with a fault in one stage does not reach the next, so mending it can show
   more. Links are looked up only once the ids of every file can be read.
 
-- **Ids.** A file's `id` is a random UUID in lower case. A part inside it has an
-  `id` such as `"#c1"`, in quotes. Another file reaches the first by its bare
-  `id`, and the part by `<id>#c1`.
+- **Ids.** A file's `id`, and the `id` of every part inside it, is a UUID of version 7
+  in lower case. A part with no `id` is refused. An id is found by itself, whichever
+  file it stands in, so no two things of any files may have one id.
+- **Marks.** The program gives each file a mark of its text: the first 15 hexadecimal
+  digits of a SHA-256, with `id`, `version` and `agreed` left out and white space
+  collapsed. So a version can be told from the text that it is a version of.
+- **What a reader sees.** Beside the graph, `pages` holds one form of the title, the summary and
+  each section of every page, made from what the Markdown parser gives. Two pages that show the
+  same text in another way, such as an item under another or a link to another address, have two
+  forms. White space, the end of a wrapped line, a comment and the signs that were typed make no
+  difference. It is to be compared, and not read.
+- **Records.** A file given as `isRecord` may have any headings. Its title is read, and
+  its sections are not.
 - **Links.** A link by `id` to a plan, or to a part of one, that no file gives is
   refused as `links-nowhere`. That is all the loader looks up. Text that is no
   such id, such as an id short of one character or a file's name, reaches the
@@ -40,24 +50,33 @@ address given as a context is refused.
 - **One front matter.** A `---` that is the first line with anything on it after
   the front matter is refused, as `second-front-matter`, since the fields after it
   would be lost. So a page cannot begin with a line across it, written as `---`. A
-  second block that comes after some text is not looked for.
-- **Headings.** One form counts: a line that starts with `##`, as Markdown reads
-  one, outside a fenced block and an HTML comment. **Text underlined with `---` is
-  not seen as a heading**, and nor is a heading in `<h2>` tags, on the line of a list
-  item or in a quotation. So one of these that is on no list is not refused, and its
-  text is counted in the page's size. A fenced block or a comment that is never closed is
-  refused, as `unclosed-block`, since it would hide every heading after it.
-- **Text before the first heading** is in the page's size, and in no section and
-  no digest.
-- **A limit.** Under a numbered item, a fence that opens and closes at different
-  indents can be misread.
+  second block that comes after some text is not looked for. Inside the front matter, a line that
+  starts with `...` or `---` ends one set of fields, and a second set after it is refused.
+- **One way to write fields.** Each field stands on a line of its own. A map in curly brackets, an
+  empty one too, and the merge key `<<` are refused. A list in square brackets is taken.
+- **Headings.** A page is read by a Markdown parser, and a heading is what Markdown shows as
+  one: with `##`, underlined with `---`, on the line of a list item or in a quotation. In a
+  plan, a second heading of the first level is refused, as `repeated-heading`. A fenced block or
+  a comment that is never closed is refused, as `unclosed-block`, since it would hide every heading after it.
+- **HTML.** A plan's page holds none but comments, and any other is refused, as `raw-html`: a tag,
+  a style, a script or an instruction. HTML in a fenced block or in backticks is text. What follows
+  a comment that opens a line is HTML to Markdown, in backticks too. A record may hold any HTML.
+- **Comments on the page** are in no section's text and in no summary.
+- **Tables.** In a plan, a row with more cells than the table's header is refused, as `long-row`,
+  since Markdown shows no reader the cells that are over. A row with fewer is taken.
+- **Empty text.** A text in the front matter that shows no letter and no digit is refused. On the
+  page, a section or a summary that shows none is empty: one that holds only a comment, a line
+  across the page, a hard space, a picture or lower headings.
+- **Counts.** The page's facts count its ticked boxes and its comments, and the comments of the
+  front matter are counted apart from them. The graph is not told these counts.
+- **Text before the first heading** is in the page's size, and in no section.
 - **Groups.** A field that the context gives fields of its own, by a scoped
-  `@context` and no `@type`, takes those fields. A text, a number, `true`,
-  `false` or an empty map in its place, or in a list of such groups, is refused.
+  `@context` and no `@type`, takes those fields. A text, a number, `true`
+  or `false` in its place, or in a list of such groups, is refused.
 - **Types.** `type: Plna` is not refused: a word that the context lacks becomes an
   address under the base. So a rule has to list the types that are allowed.
 - **A group where a text or a link belongs is not refused** when the context has
-  its fields: `title: {}`, `serves: {}` and `title: { title: x }` each leave a part
+  its fields: a `title` with a `title` of its own under it leaves a part
   with no name in the graph. So a rule has to check the kind of value of each field.
 - **Values.** A value reaches the graph as it was typed, or the file is refused,
   but for the comments below. These are refused: a value left empty; an empty list that would leave no statement; a number that
@@ -75,6 +94,10 @@ address given as a context is refused.
     `and more` on the next line, is held as "and more";
   - a later line that begins with `#` and a space: `title: Mended in`, with
     `# 12` on the next line, is held as "Mended in".
+- **Files of another time.** With `asFarAsItGoes`, a file need not have today's form: each field,
+  part and section that the form cannot take is left out and named in `leftOut`, and the rest is
+  read. A link to none of the files is no fault then. A file with no front matter, with YAML that
+  cannot be read, with a field typed twice, with no id or with the id of another is refused all the same.
 
 The names of the faults are in
 [`src/front-matter/types.ts`](src/front-matter/types.ts). A fault's `cause`, where

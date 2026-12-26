@@ -1,0 +1,89 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What an initiative holds.
+
+rule:initiative-serves a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa55-7a56-82bc-43ca5d2931b6" ;
+  rdfs:comment "Counts what the plan serves, and reads the level of it." ;
+  sh:targetClass plan:Initiative ;
+  sh:node [ sh:property
+    [ sh:path plan:serves ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path ( plan:serves plan:toPlan ) ; sh:class plan:Vision ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "`serves` has one entry, whose `plan` is the `id` of the vision of its repository." .
+
+rule:initiative-state a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa55-7db0-a834-2037aaa61d37" ;
+  rdfs:comment "Compares the state of the plan with the closed list of its level." ;
+  sh:targetClass plan:Initiative ;
+  sh:path plan:state ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:InitiativeState ;
+  sh:severity sh:Violation ;
+  sh:message "The `state` is one of: `active`, `inactive`, `met`, `retired`." .
+
+rule:initiative-agreed a sh:PropertyShape ;
+  dcterms:identifier "01a2b069-1257-7c12-aeb2-c028f6e248f9" ;
+  rdfs:comment "Counts the agreements to the plan." ;
+  sh:targetClass plan:Initiative ;
+  sh:path plan:hasAgreement ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "An initiative has one `agreed` at most. The agreement to it starts no work: that needs one to a strategic plan or a delivery plan under it." .
+
+rule:initiative-criteria a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa55-751e-84a9-024c388f414a" ;
+  rdfs:comment "Counts the criteria of the plan." ;
+  sh:targetClass plan:Initiative ;
+  sh:path plan:hasCriterion ; sh:minCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "It has at least one of `criteria`, with its `id`, its `text` and its `proofs`." .
+
+rule:initiative-priority a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa55-7ac9-add2-ef140965d460" ;
+  rdfs:comment "Compares the number in `priority` with its limits." ;
+  sh:targetClass plan:Initiative ;
+  sh:path plan:priority ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ;
+  sh:severity sh:Violation ;
+  sh:message "`priority` is one whole number from 1, without quotes." .
+
+rule:initiative-section-the-change-wanted a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa56-70af-8637-e798d84ccac6" ;
+  rdfs:comment "Reads the text under `## The change wanted`." ;
+  sh:targetClass plan:Initiative ;
+  sh:path plan:theChangeWanted ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "The page has the heading `## The change wanted`, with the change under it." .
+
+rule:initiative-section-for-whom a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa56-7e6d-8faa-7f5a1658dd6d" ;
+  rdfs:comment "Reads the text under `## For whom`." ;
+  sh:targetClass plan:Initiative ;
+  sh:path plan:forWhom ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "The page has the heading `## For whom`, with the people under it." .
+
+rule:initiative-section-how-it-would-be-seen a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa56-7e08-a48f-b4bb2abe23d2" ;
+  rdfs:comment "Reads the text under `## How it would be seen`." ;
+  sh:targetClass plan:Initiative ;
+  sh:path plan:howSeen ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "The page has the heading `## How it would be seen`, with what would be seen under it." .
+
+rule:initiative-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa56-7774-b73f-36bd4afd52c6" ;
+  rdfs:comment "Compares each field and heading of the initiative with the ones that it may have." ;
+  sh:targetClass plan:Initiative ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:title plan:hasVersion
+    plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:priority plan:serves plan:hasCriterion plan:hasStoppingCriterion plan:hasAgreement plan:answersRequest plan:hasDecisionRecord plan:hasDocument
+    plan:theChangeWanted plan:forWhom plan:howSeen
+    plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
+    plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This initiative has a field or a heading that belongs to another level. The template of its level has all that it may hold. Take the rest out, or put it in the plan that it belongs to." .

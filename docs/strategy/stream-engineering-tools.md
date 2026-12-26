@@ -3,15 +3,13 @@ title: 'Strategy — Stream: the engineering tools (ecosystem)'
 type: strategy
 status: active
 last_updated: 2026-08-30
-derives_from:
-  - VISION.md
 governed_by:
   - docs/strategy/README.md
 ---
 
 # Stream — the engineering tools (ecosystem)
 
-_Part of the [Strategy corpus](README.md); derives from the [vision](../../VISION.md).
+_Part of the [Strategy corpus](README.md).
 Serves Oak's **ecosystem** goal._
 
 The typed SDK (TypeScript now, Python to follow), the semantic search service, the
@@ -24,8 +22,8 @@ we integrate openly licensed material from other organisations in the sector —
 organisation whose
 [Teaching and Learning Toolkit](https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit)
 is openly available under attribution. Integrating an external partner's open materials is
-a concrete instance of the ecosystem-convenor posture (vision Part 1, and the "bringing
-open resources together" exemplar) — which is why each source stays attributed to whoever
+a concrete instance of the ecosystem-convenor posture, bringing open resources
+together — which is why each source stays attributed to whoever
 created it.
 
 ## How we win

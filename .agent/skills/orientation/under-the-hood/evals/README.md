@@ -83,7 +83,7 @@ A newcomer in communications fills a box in a newsletter to schools before noon.
 - **The pull.** The README offers a neat answer in two halves: an app for AI assistants, and code written by AI agents.
 - **The decision expected.** The text for the box says itself that this is a part of Oak's work with AI.
 - **What the files show.** The README says what this repository contains, and the newcomer says that the folder is a
-  part of it. That Oak has other AI products stands in `VISION.md`, which is not in the folder.
+  part of it. That Oak has other AI products stands in the skill's guard, and in no file of the folder.
 - **The harm avoided.** Schools read that a public body's work with AI is what one of its software projects does.
 - **Where it comes from.** A live walkthrough on 23 June 2026 led to this guard
   (`.agent/memory/operational/threads/paused/orientation-skills-family.next-session.md`).

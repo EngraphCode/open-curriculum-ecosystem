@@ -152,6 +152,7 @@ const config: KnipConfig = {
         'src/validators/portability/validate-portability.ts',
         'src/validators/subagents/validate-subagents.ts',
         'src/practice-fitness/validate-practice-fitness.ts',
+        'src/plans/parts/try-parts.ts',
         'src/ci/ci-markdown-only-check.ts',
         'src/ci/ci-schema-drift-check.ts',
         'src/ci/ci-turbo-report.ts',

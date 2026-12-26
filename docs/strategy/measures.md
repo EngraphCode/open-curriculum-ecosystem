@@ -3,15 +3,13 @@ title: 'Strategy — Measures'
 type: strategy
 status: provisional
 last_updated: 2026-08-30
-derives_from:
-  - VISION.md
 governed_by:
   - docs/strategy/README.md
 ---
 
 # Measures (Oak-grounded)
 
-_Part of the [Strategy corpus](README.md); derives from the [vision](../../VISION.md)._
+_Part of the [Strategy corpus](README.md)._
 
 Measures are an Oak input — defined and measured with Oak's analytics and research experts
 — never invented here. So this is a **well-formed checkpoint, not a blank and not invented

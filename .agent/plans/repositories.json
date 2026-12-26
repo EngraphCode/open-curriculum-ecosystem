@@ -1,0 +1,24 @@
+{
+  "read_with": [
+    "open-curriculum-ecosystem"
+  ],
+  "left_to_another_check": [],
+  "not_real": [
+    {
+      "folder": ".agent/ontologies/planning/cases/",
+      "reason": "invented plans, the cases of the rules"
+    },
+    {
+      "folder": ".agent/skills/planning/plan/assets/",
+      "reason": "the templates, which validate-planning-reference checks as templates"
+    },
+    {
+      "folder": ".agents/skills/oak-plan/assets/",
+      "reason": "a copy of the templates, made by a program"
+    },
+    {
+      "folder": ".claude/skills/oak-plan/assets/",
+      "reason": "a copy of the templates, made by a program"
+    }
+  ]
+}

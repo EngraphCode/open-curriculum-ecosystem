@@ -1,0 +1,23 @@
+# Counts the delivery plans that have yielded, and compares the number with that of the live delivery plans of upkeep.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    SELECT (COUNT(DISTINCT ?one) AS ?out) WHERE { ?one a plan:DeliveryPlan ; plan:state plan:yielded . }
+  }
+  {
+    SELECT (COUNT(DISTINCT ?one) AS ?upkeep)
+    WHERE {
+      ?one a plan:DeliveryPlan ; plan:state plan:live ; plan:workKind ?kind .
+      FILTER(?kind != plan:newWork)
+    }
+  }
+  FILTER(?out > ?upkeep)
+  # The upkeep may be in a repository that this run did not read. The print says so.
+  FILTER EXISTS { ?run plan:readsRepository ?read , ?another . FILTER(?read != ?another) }
+  ?subject a plan:DeliveryPlan ; plan:state plan:yielded .
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("Delivery plans that have yielded: ", STR(?out), ". Live delivery plans of upkeep: ", STR(?upkeep), ". A plan yields its live place to upkeep alone, one plan for each, and takes it back when that upkeep ends. Make this one `live`, or end it. Before you mend this, look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides.") AS ?message)
+}

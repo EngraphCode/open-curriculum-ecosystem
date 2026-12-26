@@ -3,15 +3,13 @@ title: 'Strategy — Stream: the MCP app (teachers)'
 type: strategy
 status: active
 last_updated: 2026-09-03
-derives_from:
-  - VISION.md
 governed_by:
   - docs/strategy/README.md
 ---
 
 # Stream — the MCP app (teachers)
 
-_Part of the [Strategy corpus](README.md); derives from the [vision](../../VISION.md).
+_Part of the [Strategy corpus](README.md).
 Serves Oak's **teachers** goal._
 
 **Two co-equal, complementary channels.** Teachers reach Oak through the web and through
@@ -33,6 +31,9 @@ teacher's choice of platform, so support extends to any popular assistant, even-
 > delivered from that repository as thin workspaces over published packages; this repository
 > delivers the platform beneath it — the toolkit and Oak's organisation-wide packs — and the
 > app itself until cut-over. The stream's bets and keystones are unchanged._
+>
+> _Dated amendment (2026-12-26): the human engineer ordered the vision page removed, so this note
+> stands here alone._
 
 ## How we win
 

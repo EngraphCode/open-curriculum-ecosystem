@@ -1,0 +1,28 @@
+# Compares the mark in the version that was agreed with that of the plan as it stands, and with that of its outline where the agreement is to a delivery plan that was only named.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:hasAgreement ?agreement .
+  ?agreement plan:agreesTo ?agreed .
+  BIND(STRAFTER(STR(?agreed), "/planning/version/") AS ?uuid)
+  FILTER NOT EXISTS {
+    ?marks plan:markOf ?subject .
+    { ?marks plan:agreementMark ?mark }
+    UNION
+    {
+      ?subject a plan:DeliveryPlan .
+      ?marks plan:outlineMark ?mark .
+      { ?subject plan:state plan:named }
+      UNION
+      {
+        # The main branch has this agreement already, which it could only take in while the plan was named. That no part of it has changed since is for agreement-replaced.
+        GRAPH plan:onMain { ?subject plan:hasAgreement ?agreement }
+      }
+    }
+    FILTER(CONCAT(SUBSTR(?uuid, 20, 4), SUBSTR(?uuid, 25)) = CONCAT("8", ?mark))
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND("This plan does not say what the human engineer agreed to. The `version` in `agreed` stands for the text that they agreed to, and the text here is another. The agreement covers everything in a plan but its `state` and its `requests`, and that of a plan that has ended too. Put back what was agreed. If the plan has to change, ask them to agree to it as it now stands. Then write that agreement in place of the old one, with `id: new`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`. An agreement to a delivery plan that was only `named` goes to the main branch before the rest of the plan is written." AS ?message)
+}

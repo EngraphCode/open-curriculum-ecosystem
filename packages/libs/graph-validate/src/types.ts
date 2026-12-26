@@ -52,7 +52,7 @@ export interface Finding {
  * - `unknown-severity`: a shape has a severity other than `sh:Violation` and `sh:Warning`.
  * - `rule-held-twice`: a rule is in a shape and in a query, or in two queries.
  * - `service-refused`: a query asks another server.
- * - `graph-refused`: a query chooses among graphs, by `GRAPH` or `FROM`.
+ * - `graph-refused`: a query says `FROM`, or `GRAPH` without the address of one graph, or a relation says `GRAPH`.
  * - `unrepeatable-query`: a query reads the clock, or asks for chance.
  * - `unclear-query`: a query has a `<` that may open an address or mean "less
  *   than", or an address or a word with a character escape in it, such as
@@ -62,7 +62,11 @@ export interface Finding {
  *   address that asks for one.
  * - `unused-value`: a value is given that no query asks for.
  * - `bad-row`: a query returns a triple as a value; or a rule query returns
- *   other columns than its three.
+ *   other columns than its three; or an answer of a relation has no node where it needs one.
+ * - `bad-relation`: a relation is no `CONSTRUCT` of statements between two variables that
+ *   it asks for.
+ * - `term-not-declared`: a relation names an address that the vocabulary does not have.
+ * - `relation-feeds-relation`: a relation asks for what a relation makes.
  * - `engine-failed`: an engine threw, for a query that it cannot read as for any
  *   other reason; `cause` holds what it threw.
  */
@@ -83,6 +87,9 @@ export type GraphErrorName =
   | 'unbound-value'
   | 'unused-value'
   | 'bad-row'
+  | 'bad-relation'
+  | 'term-not-declared'
+  | 'relation-feeds-relation'
   | 'engine-failed';
 
 /**

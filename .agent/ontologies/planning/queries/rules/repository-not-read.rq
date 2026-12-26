@@ -1,0 +1,34 @@
+# Compares the repository of each place that a plan names with the repositories whose files were read. It passes over a plan that was dropped, and over one that has ended and that the main branch has as ended already. A job card that is a step of a work plan has ended as that work plan has.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  # The few places that can be at fault are found first, since what follows is slow to ask of every place.
+  {
+    SELECT ?place ?where ?repository
+    WHERE {
+      ?place plan:placeName ?where .
+      BIND(STRBEFORE(?where, "/") AS ?repository)
+      FILTER NOT EXISTS { ?run plan:readsFilesOf ?repository }
+    }
+  }
+  ?subject plan:readFrom ?from ;
+    (plan:hasDocument|plan:findsFirst|plan:updatesAfter|(plan:hasCriterion/plan:hasProof)|plan:hasStep)? ?holder .
+  ?holder (plan:path|plan:runs|plan:script|plan:writes) ?where .
+  # A job card that is a step of a work plan has ended as that work plan has. One by itself has a state of its own.
+  OPTIONAL { ?subject a plan:JobCard ; plan:serves/plan:toPlan ?job }
+  BIND(COALESCE(?job, ?subject) AS ?whose)
+  FILTER NOT EXISTS { ?whose plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
+  FILTER NOT EXISTS {
+    ?whose plan:state/rdf:type/rdfs:subClassOf* plan:EndedState .
+    # A card that is new there is looked at, whenever its job ended.
+    GRAPH plan:onMain { ?whose plan:state ?was . ?subject plan:title ?title }
+    ?was rdf:type/rdfs:subClassOf* plan:EndedState .
+  }
+  FILTER NOT EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("`", ?where, "` is in the repository `", ?repository, "`, whose files were not read. Mend the name, or run the command with `--files ", ?repository, "=<its checkout>`.") AS ?message)
+}

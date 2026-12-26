@@ -1,0 +1,10 @@
+# Reads what the program found wrong with a path in a field of a plan, of a record or of a part of one.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?fault plan:faultOf ?subject ;
+    plan:placeFault ?message .
+  BIND(sh:Violation AS ?severity)
+}

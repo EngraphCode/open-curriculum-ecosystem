@@ -1,41 +1,19 @@
-# A delivery plan has more than 12 work plans that serve it. One that is closed counts too, done or
-# stopped. One that restores something is in no delivery plan, and counts in none. This is a query because
-# it names the work plans that it counted, which the fixed message of a shape cannot. At two over,
-# cap-work-plans-by-two is an error beside it.
-#
-# The names are sorted, so that the message is the same each time.
+# Counts the work plans of each delivery plan, whatever their state.
 PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
-SELECT ?subject ?severity ?message
+SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   {
-    SELECT ?subject (COUNT(?work) AS ?count) (GROUP_CONCAT(?name; separator="; ") AS ?names)
+    SELECT ?subject (COUNT(DISTINCT ?one) AS ?count)
     WHERE {
-      SELECT ?subject ?work (MIN(?label) AS ?name)
-      WHERE {
-        ?subject a plan:DeliveryPlan .
-        ?work plan:serves ?subject ;
-          a plan:WorkPlan .
-        OPTIONAL {
-          ?work plan:title ?title .
-          FILTER(!isBlank(?title))
-        }
-        BIND(COALESCE(STR(?title), STR(?work)) AS ?label)
-      }
-      GROUP BY ?subject ?work
-      ORDER BY ?name ?work
+      ?one plan:serves/plan:toPlan ?subject ; a plan:WorkPlan .
     }
     GROUP BY ?subject
   }
   FILTER(?count > 12)
-  BIND(sh:Warning AS ?severity)
-  BIND(CONCAT(
-    "A delivery plan has at most 12 work plans, and this one has ", STR(?count),
-    ", counting those that are closed: ", ?names,
-    ". A job that is there twice, or that serves no criterion, is first taken out, when a Reviewer who wrote none of the plan agrees. ",
-    "If it is still over, say what the whole plan is for, and what each work plan makes possible. ",
-    "Then split it into at least two delivery plans, each with a result that somebody can use, or that shows whether to go on, before the next is done. ",
-    "Lose no criterion, and rewrite the old result."
-  ) AS ?message)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("There are ", STR(?count), " work plans in this delivery plan, those that have ended among them, and the most is 12. Split it along its concepts into at least two. Before you mend this, look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides.") AS ?message)
 }

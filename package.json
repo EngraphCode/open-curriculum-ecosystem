@@ -45,6 +45,7 @@
     "agent-tools:branch-touched-files": "pnpm -C agent-tools run branch-touched-files",
     "agent-tools:codex-exec": "pnpm -C agent-tools run codex-exec",
     "agent-tools:plans": "pnpm -C agent-tools run plans",
+    "agent-tools:plans:parts": "pnpm -C agent-tools run plans:parts",
     "agent-tools:session-cost": "pnpm -C agent-tools run session-cost",
     "agent-tools:presence": "pnpm -C agent-tools run presence",
     "agent-tools:local-settings": "pnpm -C agent-tools run local-settings",

@@ -1,0 +1,117 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# The rules on what the ontology says of a step from one state to another, on the marks, and on the places.
+
+rule:state-step-whole a sh:NodeShape ;
+  dcterms:identifier "01a2afb3-6163-7bd8-909f-f6a622312c7f" ;
+  rdfs:comment "Counts the levels and the states of the step, and reads the agreement that it asks for." ;
+  sh:targetClass plan:AllowedStep ;
+  sh:node [ sh:property
+    [ sh:path plan:ofLevel ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:fromState ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:toState ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:asksFor ; sh:maxCount 1 ; sh:class plan:AgreementAsked ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "A step has one `plan:ofLevel`, one `plan:fromState`, one `plan:toState`, and at most one `plan:asksFor`, which is `plan:newAgreement` or `plan:renewedAgreement`. The ontology is at fault, and no plan." .
+
+rule:state-step-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2afb3-6163-7b46-864d-429c5995f333" ;
+  rdfs:comment "Compares each thing that is said of the step with what may be said of one." ;
+  sh:targetClass plan:AllowedStep ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type dcterms:identifier plan:ofLevel plan:fromState plan:toState plan:asksFor
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "Of a step only its level, its two states and what it asks for are said. The ontology is at fault, and no plan." .
+
+# When a property stays.
+
+rule:staying-whole a sh:NodeShape ;
+  dcterms:identifier "01a2b15f-8f5a-7204-9930-a589226c9341" ;
+  rdfs:comment "Counts the property, the moment, the reason, the field's name and the advice of each line that says from when a property stays, and compares each thing that is said of it with what may be said of one." ;
+  sh:targetClass plan:Staying ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type dcterms:identifier plan:fieldName plan:growsUntilEnded plan:ofProperty plan:ofHolder plan:staysFrom plan:staysBecause plan:whenLate ) ;
+  sh:node [ sh:property
+    [ sh:path plan:ofProperty ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:staysFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:Moment ] ,
+    [ sh:path plan:staysBecause ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] ] ;
+  sh:or (
+    [ sh:property [ sh:path plan:staysFrom ; sh:hasValue plan:never ] , [ sh:path plan:whenLate ; sh:maxCount 0 ] , [ sh:path plan:fieldName ; sh:maxCount 0 ] ]
+    [ sh:property [ sh:path plan:whenLate ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] , [ sh:path plan:fieldName ; sh:minCount 1 ; sh:maxCount 1 ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A line on when a property stays has one `plan:ofProperty`, one `plan:staysFrom`, which is `plan:always`, `plan:onceStarted`, `plan:onceEnded` or `plan:never`, and one `plan:staysBecause`, in words. Unless it is `plan:never`, it has one `plan:fieldName`, the field as an author knows it, and one `plan:whenLate`, what to do in place of the change. The ontology is at fault, and no plan." .
+
+# What the program says of the marks that it makes.
+
+rule:mark-whole a sh:NodeShape ;
+  dcterms:identifier "01a2b00e-29db-7e41-838c-bbb9a53b9d54" ;
+  rdfs:comment "Counts what each set of marks is of, and its marks of each kind, and reads the form of every mark." ;
+  sh:targetClass plan:MarkOfPart ;
+  sh:node [ sh:property
+    [ sh:path plan:markOf ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:textMark ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{15}$" ] ,
+    [ sh:path plan:agreementMark ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{15}$" ] ,
+    [ sh:path plan:outlineMark ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{15}$" ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "Marks are of one plan or part, with one `plan:textMark`, and one `plan:agreementMark` and one `plan:outlineMark` at most. Each mark is fifteen hexadecimal digits. The ontology or the program is at fault, and no plan." .
+
+rule:mark-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2b00e-29db-7ae0-86c9-c941f21837ae" ;
+  rdfs:comment "Compares each thing that is said of the marks with what may be said of them." ;
+  sh:targetClass plan:MarkOfPart ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:markOf plan:textMark plan:agreementMark plan:outlineMark
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "Of marks only what they are of, the text mark, the agreement mark and the outline mark are said. The ontology or the program is at fault, and no plan." .
+
+# What the program says of the places that plans name.
+
+rule:place-whole a sh:NodeShape ;
+  dcterms:identifier "01a2b068-cd6f-7fc5-af34-440c58d07a8e" ;
+  rdfs:comment "Counts the names, the keys and the findings of each place, and compares each thing that is said of it with what may be said of one." ;
+  sh:targetClass plan:Place ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:placeName plan:placeKey plan:foundAs ) ;
+  sh:node [ sh:property
+    [ sh:path plan:placeName ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:placeKey ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:foundAs ; sh:maxCount 1 ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "A place has one `plan:placeName`, one `plan:placeKey`, one `plan:foundAs` at most, and no other field. The ontology or the program is at fault, and no plan." .
+
+rule:place-fault-whole a sh:NodeShape ;
+  dcterms:identifier "01a2b068-cd72-714b-8e99-7a32f0cc271f" ;
+  rdfs:comment "Counts what each fault of a path is of, where it is and what it says, and compares each thing that is said of it with what may be said of one." ;
+  sh:targetClass plan:PlaceFault ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:faultOf plan:faultIn plan:placeFault ) ;
+  sh:node [ sh:property
+    [ sh:path plan:faultOf ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:faultIn ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:placeFault ; sh:minCount 1 ; sh:maxCount 1 ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "A fault of a path has one `plan:faultOf`, one `plan:faultIn`, one `plan:placeFault`, and no other field. The ontology or the program is at fault, and no plan." .
+
+# What the program says of the lists of repositories.
+
+rule:repository-list-whole a sh:NodeShape ;
+  dcterms:identifier "01a2b081-a9b9-73c3-8d8e-2267b283ed09" ;
+  rdfs:comment "Counts whose each list is and the names in it, and compares each thing that is said of it with what may be said of one." ;
+  sh:targetClass plan:RepositoryList ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:listOf plan:readWith plan:leavesFolder ) ;
+  sh:node [ sh:property
+    [ sh:path plan:listOf ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:readWith ; sh:minCount 1 ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "A list of repositories has one `plan:listOf`, one `plan:readWith` at least, a `plan:leavesFolder` for each folder that it leaves, and no other field. The ontology or the program is at fault, and no plan." .

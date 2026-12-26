@@ -1,2 +1,0 @@
-Stated with nobody acting (1)
-- Take out the exposed reader of station files (beta/delivery-plans/delivery-plan-7.md): has ready work and nothing taken
