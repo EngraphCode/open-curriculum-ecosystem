@@ -1,6 +1,6 @@
 ---
 name: oak-checkpoint
-description: "Close a session safely: verify the work, record what it leaves, and scan for lost context to a fixed point. Use at every session or seat end; or, seat live, as a safety sweep at compaction risk, before a risky operation or at the owner's word."
+description: "Close a session safely: verify the work, record what it leaves, and scan for lost context to a fixed point. Use at every session or seat end; or, seat live, as a safety sweep at a handover, compaction risk, a risky operation or the owner's word."
 ---
 
 <!-- Generated from `.agent/skills/checkpoint/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -21,7 +21,7 @@ description: "Close a session safely: verify the work, record what it leaves, an
 | Wrap up, close out, `/oak-checkpoint`, this skill by name | The whole workflow |
 | This skill by name, and the session is not ending | Steps 1, 2, 4 (read the handoff's 9 and 10), 5, 7, 8 and a boundary record; no terminal act |
 | The bare word, seat live ("checkpoint here"); a pause, a long reviewer batch or a context threshold ahead | Only the light update |
-| A safety sweep, "what would be lost?"; compaction risk, a risky operation ahead, a knowledge-heavy arc done | Only the [safety sweep](../../../.agent/skills/checkpoint/references/knowledge-safety-sweep.md), whichever command carried the request |
+| A safety sweep, "what would be lost?"; a handover with the seat still live, compaction risk, a risky operation ahead, a knowledge-heavy arc done | Only the [safety sweep](../../../.agent/skills/checkpoint/references/knowledge-safety-sweep.md), whichever command carried the request |
 | Stop, pause, freeze, prepare for compaction; a compaction is near or just past | [`compaction.md`](../../../.agent/skills/checkpoint/references/compaction.md), before any other act |
 | You cannot tell | The light update. Say so, and ask |
 
