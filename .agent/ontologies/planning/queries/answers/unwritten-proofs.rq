@@ -18,6 +18,8 @@ WHERE {
     VALUES ?way { plan:test plan:lint plan:tool }
     ?proof plan:proofKind ?way .
     FILTER NOT EXISTS { ?proof plan:runs ?any }
+    # A proof of a job card may give its `command` alone, whose files the card names.
+    FILTER NOT EXISTS { ?plan a plan:JobCard . ?proof plan:command ?line }
   } UNION {
     ?proof plan:proofKind ?way ;
       plan:runs ?file .

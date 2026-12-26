@@ -345,6 +345,22 @@
       }
     },
     {
+      "says": "the proof of a job card gives its command and names no file in `runs`",
+      "changes": [
+        {
+          "in": "example/job-cards/which-names.md",
+          "from": "        runs: example/scripts/pairs.ts\n",
+          "to": ""
+        }
+      ],
+      "sections": {
+        "unwrittenProofs": [
+          "Proofs that nobody writes yet (0)",
+          "none"
+        ]
+      }
+    },
+    {
       "says": "a plan takes the one open request",
       "changes": [
         {

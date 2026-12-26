@@ -411,5 +411,6 @@ refused it could be right. Those two runs do not count and are not kept. They co
 
 **The decision: the questions stay,** on one look, since a level result is no ground for cutting. Case 86 shows no gain. Case 87 differed in one
 run a side, but the earlier text's reply named a real gap in the page, so no gain is shown yet. The page of that case has the name of each tool since, and
-the case has not been run after that mend: it runs with the next change that touches these questions. The answers were read by the session
-that wrote the cases, which knew the sides, and not by a stranger as the rule asks.
+both cards have the commands that a card now needs. Neither case has been run after these mends: 87 runs with the next change
+that touches these questions. The answers were read by the session that wrote the cases, which knew the sides, and not by a stranger as the
+rule asks.

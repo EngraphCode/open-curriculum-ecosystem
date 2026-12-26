@@ -21,7 +21,7 @@ The runner runs each `command` as it stands and writes only the files that `writ
 - **`writes` names each file,** and never a folder. A card that changes no file says `writes: []`.
 - **Each file in `writes` stands in the `command` of a proof,** by its own path or by that of a folder that holds it. The proof has a `command`,
   and needs no `runs`.
-- **Each path that a step or a command speaks of is one that the card names:** in `writes`, in `documents`, or as a `script`. A folder in `documents`
-  covers what lies in it.
+- **Each path that a step or a command speaks of is one that the card names:** in `writes`, in `documents`, as a `script`, or in the `runs` of a
+  proof. A folder in `documents` covers what lies in it.
 
 The check sees that the path of a file stands in the command of a proof. It cannot see whether that command reads the file: question 3 asks it.

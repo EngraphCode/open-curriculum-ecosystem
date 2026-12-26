@@ -30,5 +30,5 @@ WHERE {
     FILTER(STRSTARTS(?file, ?around))
   }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("`", STR(?field), "` speaks of `", ?text, "`, and the card names no such file. Write it as its path from the root of the repository, and name it with the repository before it: in `documents` if it is read, or in `writes` if it is changed. A word that is no path stands in quotes in a command, and without backticks in any other field.") AS ?message)
+  BIND(CONCAT("`", STR(?field), "` speaks of `", ?text, "`, and the card names no such file. Write it as its path from the root of the repository, and name it with the repository before it: in `documents` if it is read, in `writes` if it is changed, or in `runs` if it is the program of a proof. A word that is no path stands in quotes in a command, and without backticks in any other field.") AS ?message)
 }
