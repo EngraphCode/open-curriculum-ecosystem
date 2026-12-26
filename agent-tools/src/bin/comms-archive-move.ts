@@ -33,6 +33,7 @@ import type {
 } from '../collaboration-state/archive/archive-move-types.js';
 import { buildTierPolicyLedger } from '../collaboration-state/archive/disposition-policy.js';
 import type { ClassifiableEvent } from '../collaboration-state/archive/event-classification.js';
+import { PERMANENT_RECORD_ROOTS } from '../collaboration-state/provenance/permanent-record-roots.js';
 import { runProvenanceCheck } from '../collaboration-state/provenance/provenance-scan.js';
 import { createNodeProvenanceScanIo } from '../collaboration-state/provenance/provenance-scan-node.js';
 import { resolveRepoRoot } from '../core/repo-root.js';
@@ -46,13 +47,7 @@ const MANIFEST_PREVIEW_LIMIT = 5;
 const repoRoot = resolveRepoRoot(import.meta.url);
 const commsDir = join(repoRoot, '.agent/state/collaboration/comms');
 const archiveDir = join(repoRoot, '.agent/state/collaboration/comms-archive');
-const docRoots = [
-  join(repoRoot, 'docs/architecture/architectural-decisions'),
-  join(repoRoot, '.agent/practice-core/decision-records'),
-  join(repoRoot, '.agent/memory/active/patterns'),
-  join(repoRoot, '.agent/rules'),
-  join(repoRoot, '.agent/directives'),
-];
+const docRoots = PERMANENT_RECORD_ROOTS.map((root) => join(repoRoot, root));
 const digestPath = join(repoRoot, '.agent/reference/comms-cited-events.md');
 
 const archiveIo = createNodeArchiveMoveIo();

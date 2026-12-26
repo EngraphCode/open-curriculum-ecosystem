@@ -20,21 +20,24 @@ not cover** (fail-closed). A rotation pass runs it first; a non-empty violation
 list blocks the move.
 
 **Scope.** Per PDR-094 Invariant 3 — *a decision record, a pattern, a governance
-doc* — the permanent-record scope is **ADRs, PDRs, patterns, and the governance
-docs under `.agent/rules/` and `.agent/directives/`**
-(`docs/architecture/architectural-decisions/`,
-`.agent/practice-core/decision-records/`, `.agent/memory/active/patterns/`,
-`.agent/rules/`, `.agent/directives/`). ADR-199 §4 wrote the scan as
-"ADRs/PDRs/patterns" and omitted governance docs; an adversarial sweep
-(2026-06-14) found three events cited only in rules — `013de4d4`, `0f03f45c`,
-`a596f140` — so the scan and this digest include governance docs, and ADR-199 §4
-is amended to match in WS7 Phase 3 (12 cited events total). The open "broaden to
-`reference/` + `reports/`" decision was resolved **NO** at execution (2026-06-14,
-first-hand evidence): research artefacts under `reports/` cite ~900 event ids as
-*analysis data points* (the WS1–WS6 corpus study), not doctrine provenance
-anchors; those are research-precious artefacts handled by their own consolidation
-lifecycle. Skills cite zero events. The three events ADR-199 already inline-quotes
-are mirrored here so the digest is the complete machine-checkable coverage ledger.
+doc* — the permanent records are every Markdown page under these folders:
+
+- `docs/`, with the ADRs
+- `.agent/practice-core/decision-records/`
+- `.agent/memory/active/patterns/`
+- `.agent/directives/`, `.agent/skills/`, `.agent/reference/` and `.agent/sub-agents/`
+
+The last line and `docs/` hold the governance docs, the texts that steer agents: an event
+cited only in such a text was missed when the scan read decision records and patterns
+alone. The skills' kept evaluation runs are scanned with the skills. An event named
+only there needs an entry here too, which costs a line and loses nothing. `comms-archive-move`
+runs the same check over the same folders before it moves anything, and a folder
+that cannot be read stops both.
+
+Research artefacts under `.agent/reports/` are not scanned: they cite event ids as
+*analysis data points*, not as the evidence for a doctrine, and their own
+consolidation looks after them. The events that ADR-199 already inline-quotes
+are mirrored here, so the digest is the complete machine-checkable coverage ledger.
 
 ---
 
