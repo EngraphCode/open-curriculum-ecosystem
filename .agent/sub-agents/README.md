@@ -137,7 +137,9 @@ triggers and paths), carry the invocation policy:
 - The conscience checks and workflow stages, the same in every instance: `cricket-judgement`
   (the `cricket-judgement-low`, `-medium` and `-high` variants), `cricket-procedure`
   (`cricket-procedure-xhigh`), and the corpus-analysis stages `corpus-mapper`,
-  `corpus-reducer`, `corpus-voter` and `corpus-meta`.
+  `corpus-reducer`, `corpus-voter` and `corpus-meta`, and the concept-extraction stages
+  `concept-scanner`, `concept-reader`, `concept-judge` and `concept-comparer`
+  (`agent-tools/src/concept-extraction/README.md`).
 - The coordination roles, the same in every instance: `coordinator` (the Coordinator of
   `.agent/sub-agents/roles.md`, run as the main session with `claude --agent coordinator`, its Edit and
   Write tools for Practice Core files and its own checkpoint records only, and Bash only for lookups, the agent-tools CLI and the clock, limits held in prose), and the delegates it starts, each only with a brief, for one
@@ -186,11 +188,12 @@ this host's register of which role each instantiates:
   `prose-expert`, `react-component-expert`, `release-readiness-expert`, `security-expert`,
   `sentry-expert`, `subagent-architect`, `test-expert`, `type-expert`); the conscience checks
   `cricket-judgement` and `cricket-procedure`, as direction reviews; and the corpus-analysis
-  judges `corpus-voter` and `corpus-meta`.
+  judges `corpus-voter` and `corpus-meta`; and the concept-extraction stages `concept-reader`,
+  `concept-judge` and `concept-comparer`.
 - **Runner**, one closed card exactly: `runner`, for a job card; and the corpus-analysis stages
-  `corpus-mapper` and `corpus-reducer`.
+  `corpus-mapper` and `corpus-reducer`, and the concept-extraction stage `concept-scanner`.
 
-Seven definitions run off their role's tier by design, and are named here so that the tier in
+Eleven definitions run off their role's tier by design, and are named here so that the tier in
 `roles.md` is not read as theirs:
 
 - `cricket-judgement` and `cricket-procedure`, direction reviews whose variants each name a
@@ -211,6 +214,9 @@ Seven definitions run off their role's tier by design, and are named here so tha
   voters on `sonnet`, reduce and meta on `opus`). These two Runners are not on `light`, and the two
   Reviewers are on `strong` only where the regime says so. The regime changes at the dispatch
   site, together with the calibration it answers to.
+- The concept-extraction stages `concept-scanner`, `concept-reader`, `concept-judge` and
+  `concept-comparer`, whose templates name no model: whoever starts a run gives the model and the
+  effort of each in the workflow's arguments.
 
 No template here instantiates intake: a seat in that role is a session, or a subagent started with
 a brief.

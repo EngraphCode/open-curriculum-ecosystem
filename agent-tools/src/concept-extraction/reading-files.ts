@@ -1,0 +1,114 @@
+/**
+ * Writes the joined findings out for the agents that read them.
+ *
+ * @packageDocumentation
+ */
+
+import type { JoinedFinding } from './join-findings.js';
+import { linesOf } from './split-text.js';
+import { headingsAbove, paragraphRound } from './text-context.js';
+
+/** One finding with its id and the name of the text that it is from. */
+export interface NamedFinding extends JoinedFinding {
+  readonly id: string;
+  readonly text: string;
+}
+
+/** Quotations further apart than this are shown at the first of them. */
+const MOST_LINES = 40;
+
+const flat = (text: string): string => text.replaceAll(/\s+/g, ' ').trim();
+
+function seen({ seenBy, couldSee }: NamedFinding): string {
+  return couldSee === null
+    ? `seen by ${seenBy.length}`
+    : `seen by ${seenBy.length} of ${Math.max(couldSee, seenBy.length)}`;
+}
+
+function quotationNote({ quotation, differs }: NamedFinding): string {
+  return quotation === 'altered'
+    ? `quotation altered, not in the text: ${differs.join(', ') || 'the order of the words'}`
+    : `quotation ${quotation}`;
+}
+
+const stepsOf = (steps: readonly string[] | undefined): readonly string[] =>
+  steps === undefined ? [] : [`steps: ${steps.map(flat).join(' / ')}`];
+
+/** The other section's wording, where two saw the finding and put it differently. */
+function otherWording({ alsoSaid, ...one }: NamedFinding): readonly string[] {
+  const said = ({ finding, limit, steps }: Pick<NamedFinding, 'finding' | 'limit' | 'steps'>) =>
+    [flat(finding), `(limit: ${flat(limit)})`, ...stepsOf(steps)].join(' ');
+  return alsoSaid === null || said(alsoSaid) === said(one)
+    ? []
+    : [`also worded: ${said(alsoSaid)}`];
+}
+
+/** One finding on one line, with its other wording where two sections saw it. */
+export function findingLine(one: NamedFinding): string {
+  const quoted = one.quotes.map((quote) => `«${flat(quote)}»`).join(' + ');
+  return [
+    one.id,
+    one.text,
+    one.kind,
+    flat(one.finding),
+    ...stepsOf(one.steps),
+    `limit: ${flat(one.limit)}`,
+    ...(one.changedLater === undefined ? [] : [`changed later: ${flat(one.changedLater)}`]),
+    `under: ${flat(one.leadIn)}`,
+    `${seen(one)}, ${quotationNote(one)}`,
+    `quoted: ${quoted}`,
+    ...otherWording(one),
+  ].join(' | ');
+}
+
+/** The findings of one text, each group under the paragraph that it was taken from. */
+export function findingsInPlace(
+  name: string,
+  text: string,
+  findings: readonly NamedFinding[],
+): readonly string[] {
+  const lines = linesOf(text).map((line) => line.trimEnd());
+  const blocks: { first: number; last: number; findings: NamedFinding[] }[] = [];
+  for (const one of findings) {
+    const open = blocks.at(-1);
+    if (one.firstLine !== null && one.lastLine !== null) {
+      const near = one.lastLine - one.firstLine <= MOST_LINES;
+      const round = paragraphRound(lines, one.firstLine, near ? one.lastLine : one.firstLine);
+      if (open !== undefined && round.first <= open.last) {
+        open.last = Math.max(open.last, round.last);
+        open.findings.push(one);
+      } else {
+        blocks.push({ ...round, findings: [one] });
+      }
+    }
+  }
+  const homeless = findings.filter((one) => one.firstLine === null).map(findingLine);
+  return [
+    ...blocks.map(({ first, last, findings: held }) =>
+      [
+        `## ${name}, lines ${first} to ${last}`,
+        `Under: ${headingsAbove(lines, first - 1).join(' > ') || 'no heading'}`,
+        ...lines.slice(first - 1, last).map((line) => `> ${line}`),
+        'Findings:',
+        ...held.map(findingLine),
+      ].join('\n'),
+    ),
+    ...(homeless.length === 0
+      ? []
+      : [[`## ${name}, words quoted that are not in the text`, ...homeless].join('\n')]),
+  ];
+}
+
+/** Share blocks out over files, in their order, none over the size unless one block is. */
+export function intoFiles(blocks: readonly string[], size: number): readonly string[] {
+  const files: string[] = [];
+  for (const block of blocks) {
+    const open = files.at(-1);
+    if (open !== undefined && open.length + block.length + 2 <= size) {
+      files[files.length - 1] = `${open}\n${block}\n`;
+    } else {
+      files.push(`${block}\n`);
+    }
+  }
+  return files;
+}

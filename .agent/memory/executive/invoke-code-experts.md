@@ -463,8 +463,8 @@ their roles:
 - the Cricket panel roles give a priority-and-framing conscience check through
   the [`cricket` skill](../../skills/cognition/cricket/SKILL-CANONICAL.md),
   and never substitute for the reviewers above;
-- the corpus-analysis roles run inside the corpus-analysis workflows in
-  `agent-tools`, which dispatch them.
+- the corpus-analysis roles and the concept-extraction stages run inside the
+  workflows of those names in `agent-tools`, which dispatch them.
 
 ## Worked Examples
 

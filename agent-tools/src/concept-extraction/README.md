@@ -1,0 +1,130 @@
+# Concept extraction
+
+This kit takes the concepts out of any set of texts with a fleet of small models, and checks what
+they found. A program cuts long texts into overlapping sections, a small model reads each section
+with one question at a time, a program joins what they found, and stronger models judge it.
+
+Use it when the texts are too many or too long for one reader and nothing in them may be lost. For a
+few short texts, read them.
+
+## The parts
+
+| Part                        | Where                                                                    |
+| --------------------------- | ------------------------------------------------------------------------ |
+| The splitter and the joiner | `split-text.ts`, `join-findings.ts`, run by `cli.ts`                     |
+| The eight briefs            | `briefs.ts`                                                              |
+| The workflow scripts        | `workflows/`, built into the folder of each run by `split`               |
+| The four types of agent     | `.agent/sub-agents/templates/concept-{scanner,reader,judge,comparer}.md` |
+
+## How a run goes
+
+Choose a new folder for the run, outside the repository, and give every path in full. In the calls
+below, `RUN` is that folder.
+
+1. **Split.** `pnpm agent-tools:concept-extraction split --out RUN <text>...` writes the sections and
+   the three workflow scripts, and prints the number of sections.
+
+2. **Scan.** Start this workflow. It has one agent for each section and each brief, so eight for each section:
+
+   ```js
+   Workflow({
+     scriptPath: 'RUN/scan.workflow.mjs',
+     args: {
+       folder: 'RUN',
+       sections: 28,
+       subject: "a hospital's rules for visitors",
+       audience: 'a nurse on the ward',
+       scanner: { model: 'haiku', effort: 'medium' },
+     },
+   });
+   ```
+
+   `subject` ends the sentence "The text is a section of ...", and `audience` the sentence "The findings are
+   for ...". At most 12 agents work at once. For a large run, start several side by side: give each the same
+   `parts`, such as 4, and its own `part`, from 1. `kinds: ['duty', 'harm']` runs only those briefs.
+
+   Claude Code finds the four types of agent in the checkout that its session was started in. Where they are not
+   there, `agentType` beside `model` and `effort` names another type to use, such as `corpus-mapper`, which also
+   only reads but is given the project's instructions.
+
+3. **Join.** `pnpm agent-tools:concept-extraction join --out RUN <journal>...` takes the `journal.jsonl` of
+   every scan workflow, writes the findings, and prints the totals. `notScanned` names the scans that brought
+   nothing back: start the scan again with that list as `only`, then join again with every journal.
+
+4. **Read and judge.** `place` and `kind` are the numbers that the join printed. Each entry of `score` is the
+   work of one judge: the names of the texts that they score against the original, with spaces between.
+
+   ```js
+   Workflow({
+     scriptPath: 'RUN/judge.workflow.mjs',
+     args: {
+       folder: 'RUN',
+       subject: "a hospital's rules for visitors",
+       place: 6,
+       kind: 5,
+       score: ['visiting-hours', 'parking gifts'],
+       reader: { model: 'sonnet', effort: 'medium' },
+       judge: { model: 'opus', effort: 'high' },
+     },
+   });
+   ```
+
+5. **Compare,** where there is a list already. Give the path of a text file in which each item has an id.
+   With `items`, all the ids, the result also names those that no finding holds. With `skip: ['lacking']` it
+   does not look for what the list lacks.
+
+   ```js
+   Workflow({
+     scriptPath: 'RUN/compare.workflow.mjs',
+     args: {
+       folder: 'RUN',
+       list: '/full/path/of/list.md',
+       place: 6,
+       audience: 'a nurse on the ward',
+       items: ['C01', 'C02'],
+       comparer: { model: 'sonnet', effort: 'high' },
+     },
+   });
+   ```
+
+A finding, a likeness and a gap are claims. Open the text before anything is built on one, above all where a
+person set a limit.
+
+## What the splitter does
+
+A text at or under the section size stays whole. A longer one is cut into the fewest equal sections, then into
+as many again that start half a width later. The last of those runs off the end and goes on from the beginning,
+with a mark at the join. With three:
+
+```text
+file    |===================================|
+set 1   |-----1-----|-----2-----|-----3-----|
+set 2   ~~6~~~|-----4-----|-----5-----|~~6~~~
+
+Section 6 holds the end of the file and then, after the mark, its beginning.
+```
+
+So every line is in two sections, and every cut of one set lies in the middle of a section of the other. Cuts
+are at line ends. Front matter is left out. Each section opens with its file, its line numbers, the headings
+above it and the words that lead in to the list that it begins inside.
+
+## The size of a section
+
+The default is 8,000 characters. In a scan of 125 rules with six briefs, judges scored 16 of them against the
+text. The eleven under 10,000 characters lost at most 3 points that mattered each, and the three over 30,000 lost
+17 to 25 each. Many
+lists also stopped at or near 40 entries, and the shortest text where one came near that had some 8,500 characters.
+
+## What the joiner does
+
+Two findings, one from each set, are one where they are of one kind and quote the same words or words that
+overlap. Two sentences that only share a line stay apart, and so do two findings of one section. Of the two
+wordings, the one that states a limit comes first, and the other is kept beside it. Each finding says how many of
+the sections that could see it did, and whether its quotation is in the text, altered (with the words that differ)
+or missing. Line wraps, comment marks, dashes, quotation marks and end punctuation make no difference.
+
+## What a run leaves in its folder
+
+- `findings.json` and `findings.txt`: every finding, with its id.
+- `by-text/`: the findings of each text, under the paragraphs that they come from.
+- `read/`: the same shared out for the readers, by place and by kind.
