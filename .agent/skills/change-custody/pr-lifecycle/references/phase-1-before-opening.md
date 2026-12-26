@@ -1,6 +1,6 @@
 # PR Lifecycle: before opening
 
-Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pull request is opened, and before a push.
+Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pull request is opened, and for a push of Markdown alone.
 
 ## Phase 1 — Before opening
 
@@ -14,11 +14,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pu
    - Agent memory and state files are merged by the
      [`semantic-merge`](../../semantic-merge/SKILL-CANONICAL.md) skill, by hand.
    - A conflict in them beyond both sides adding lines **stops the merge**: take it to your Coordinator.
-2. **Push by the route of
-   [`bot-identity-on-third-party-systems`](../../../../rules/bot-identity-on-third-party-systems.md),** which
-   judges the ChatGPT Work cloud first. Where the checkout has a bot, that is
-   `pnpm agent-tools merge-bot push --branch <name>`, never a plain `git push`; where it has none, the
-   operator's own credential. The tree is clean first. A push whose hook ran is the proof that the gates
+2. **Push by the skill `commit-and-push`.** A push whose hook ran is the proof that the gates
    pass: do not run them again. A push with `HUSKY=0` is no such proof. It is made only by the Markdown route below
    or as the page for your cloud host says.
 3. **A worktree's branch has its draft from its first push** that carries a commit. Never base a

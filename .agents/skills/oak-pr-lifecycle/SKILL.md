@@ -1,6 +1,6 @@
 ---
 name: oak-pr-lifecycle
-description: "Take a pull request from before opening to merged: description, review harvest, triage, settled rounds, the merge door. Use when opening, shepherding, reviewing or merging one. Not for the commit itself (commit)."
+description: "Take a pull request from before opening to merged: description, review harvest, triage, settled rounds, the merge door. Use when opening, shepherding, reviewing or merging one. Not for committing or pushing (commit-and-push)."
 ---
 
 <!-- Generated from `.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -38,7 +38,7 @@ Read the page for the point you are at, whole, before you act at that point.
 | Read | When |
 | --- | --- |
 | [`work-in-progress.md`](../../../.agent/skills/change-custody/pr-lifecycle/references/work-in-progress.md) | Before new work starts: whether it may, by the count of open pull requests |
-| [phase 1](../../../.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md) | Before a pull request is opened, and before a push |
+| [phase 1](../../../.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md) | Before a pull request is opened, and for a push of Markdown alone |
 | [phase 2](../../../.agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md) | When opening one, and whenever its title or description changes |
 | [`asking-for-a-review.md`](../../../.agent/skills/change-custody/pr-lifecycle/references/asking-for-a-review.md) | Before a review is asked for or posted, and when you review one |
 | [phase 3](../../../.agent/skills/change-custody/pr-lifecycle/references/phase-3-harvest.md) | Each time feedback is read: after opening, after every push, and before you call it ready |

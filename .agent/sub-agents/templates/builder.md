@@ -123,12 +123,11 @@ Work in a worktree and on a branch of your own from before your first edit. If y
 
 <!-- /component -->
 
-Before a commit, read the commit skill (`.agent/skills/change-custody/commit/SKILL-CANONICAL.md`)
-and its page on worktrees (`references/worktree.md` beside it); before a push, read phase 1 of the
-pr-lifecycle skill (`.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md`), and before
-opening, describing, answering, watching or marking ready a pull request, and after a push to it,
-read that skill's phase for the step; when a gate refuses, read the gates skill
-(`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`).
+Before a commit or a push, and when one is refused, warned about, stuck or cut off, on GitHub too,
+read the commit-and-push skill (`.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md`)
+and the page that its table names for your case; before opening, describing, answering, watching or
+marking ready a pull request, and after a push to it, read the phase for the step in the
+pr-lifecycle skill (`.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md`).
 
 Work only in the worktree and on the branch the brief names. Commit by explicit path, with
 Conventional Commits. Push at the first commit, with a draft pull request unless the brief says
