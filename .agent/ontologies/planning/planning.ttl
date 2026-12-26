@@ -1182,7 +1182,7 @@ plan:agreementMark a owl:DatatypeProperty ;
 plan:outlineMark a owl:DatatypeProperty ;
   dcterms:identifier "01a2b027-9a7b-7bb8-907e-68ab5ed6add3" ;
   rdfs:label "outline mark"@en ;
-  skos:definition "The mark that an agreement carries to a delivery plan that was only named at the time. It is of the outline alone: its title, its parent, its place, its intent and the criteria that it advances. A part has none."@en ;
+  skos:definition "The mark that an agreement carries to a delivery plan that was only named at the time. It is of all that the agreement mark is of, but for its checkpoints and its stages, which writing the plan out adds. A part has none."@en ;
   rdfs:domain plan:MarkOfPart ;
   rdfs:range xsd:string .
 
@@ -1587,6 +1587,7 @@ plan:initiativeNewToRetired plan:asksFor plan:newAgreement .
 plan:initiativeActiveToInactive plan:asksFor plan:renewedAgreement .
 plan:initiativeActiveToMet plan:asksFor plan:newAgreement .
 plan:initiativeActiveToRetired plan:asksFor plan:newAgreement .
+plan:initiativeInactiveToActive plan:asksFor plan:newAgreement .
 plan:initiativeInactiveToMet plan:asksFor plan:newAgreement .
 plan:initiativeInactiveToRetired plan:asksFor plan:newAgreement .
 
@@ -1603,6 +1604,7 @@ plan:strategicPlanActiveToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3
 plan:strategicPlanActiveToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7251-afb1-dfb4bb52a396" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:active ; plan:toState plan:stopped .
 plan:strategicPlanDoneToActive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7eef-b15e-b624fed22ccf" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:done ; plan:toState plan:active .
 
+plan:strategicPlanSketchToActive plan:asksFor plan:newAgreement .
 plan:strategicPlanSketchToStopped plan:asksFor plan:renewedAgreement .
 plan:strategicPlanActiveToSketch plan:asksFor plan:renewedAgreement .
 plan:strategicPlanActiveToStopped plan:asksFor plan:renewedAgreement .

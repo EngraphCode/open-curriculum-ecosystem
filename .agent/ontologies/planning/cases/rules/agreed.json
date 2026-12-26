@@ -1228,6 +1228,119 @@
               "of": "example/initiatives/borrowing.md"
             }
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book is agreed while it is only named"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the book is written out, with a work plan of its own"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            }
+          ],
+          "also": [
+            "kind-of-parent at example/work-plans/more.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book is agreed while it is only named"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the book is written out, with a work plan of its own"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "This delivery makes one of the two, and shows it in use.",
+              "to": "This delivery makes one of the two."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book is agreed while it is only named"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the book is written out, with a work plan of its own"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: The result of this delivery is in use.\n",
+              "to": "    text: The result of this delivery is there.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book is agreed while it is only named"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the book is written out, with a work plan of its own"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "title: The loans book\n",
+              "to": "title: The loans book\nwaits_for:\n  - id: b0000013-0000-7000-8000-000000000001\n    plan: {shelf}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "One thing that a household can use by itself.\n",
+              "to": "One thing that a household can use by itself.\n\n![The book](book.png)\n"
+            },
+            {
+              "do": "the book is agreed while it is only named"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the book is written out, with a work plan of its own"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "(book.png)",
+              "to": "(other-book.png)"
+            }
+          ]
         }
       ],
       "twins": [
@@ -1450,6 +1563,22 @@
           },
           {
             "stampOntology": true
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "One thing that a household can use by itself.\n",
+            "to": "One thing that a household can use by itself.\n\n![The book](book.png)\n"
+          },
+          {
+            "do": "the book is agreed while it is only named"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "the book is written out, with a work plan of its own"
           }
         ]
       ]
@@ -2418,6 +2547,9 @@
               "from": "state: named\n",
               "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
             }
+          ],
+          "also": [
+            "agreed-text at example/delivery-plans/book.md"
           ]
         },
         {
@@ -2687,6 +2819,59 @@
               "to": "state: retired\n{{why it was dropped}}"
             }
           ]
+        },
+        {
+          "at": [
+            "example/initiatives/more.md"
+          ],
+          "changes": [
+            {
+              "do": "a second initiative, with nothing under it"
+            },
+            {
+              "agree": "example/initiatives/more.md"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: inactive\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: inactive\n",
+              "to": "state: active\n"
+            }
+          ],
+          "says": {
+            "example/initiatives/more.md": "This plan is now `active`, and there is no new agreement of the human engineer to that. An initiative that stood idle starts only by their word, and an earlier yes to it left it idle or was given before that. An agreement that the main branch already has does not count. Ask them. Until they answer, keep the `state` that the main branch has, or keep a new plan off that branch, start no more work under the plan, and halt what should not go on. When they have agreed, write that in `agreed`, in place of any agreement that is there, with `id: new`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`."
+          }
+        },
+        {
+          "at": [
+            "example/strategic-plans/more.md"
+          ],
+          "changes": [
+            {
+              "do": "a second strategic plan, a sketch"
+            },
+            {
+              "agree": "example/strategic-plans/more.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: sketch\n",
+              "to": "state: active\n"
+            }
+          ],
+          "says": {
+            "example/strategic-plans/more.md": "This plan is now `active`, and there is no new agreement of the human engineer to that. A sketch starts only by their word, and a yes to it as a sketch started nothing. An agreement that the main branch already has does not count. Ask them. Until they answer, keep the `state` that the main branch has, or keep a new plan off that branch, start no more work under the plan, and halt what should not go on. When they have agreed, write that in `agreed`, in place of any agreement that is there, with `id: new`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`."
+          }
         }
       ],
       "twins": [
@@ -2935,27 +3120,6 @@
           {
             "in": "example/initiatives/more.md",
             "from": "state: active\n",
-            "to": "state: inactive\n"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/initiatives/more.md",
-            "from": "state: inactive\n",
-            "to": "state: active\n"
-          }
-        ],
-        [
-          {
-            "do": "a second initiative, with nothing under it"
-          },
-          {
-            "agree": "example/initiatives/more.md"
-          },
-          {
-            "in": "example/initiatives/more.md",
-            "from": "state: active\n",
             "to": "state: met\n"
           },
           {
@@ -3114,6 +3278,59 @@
           },
           {
             "mainHeldThis": true
+          }
+        ],
+        [
+          {
+            "do": "a second initiative, with nothing under it"
+          },
+          {
+            "agree": "example/initiatives/more.md"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: inactive\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: inactive\n",
+            "to": "state: active\n"
+          },
+          {
+            "agree": "example/initiatives/more.md"
+          }
+        ],
+        [
+          {
+            "do": "a second strategic plan, a sketch"
+          },
+          {
+            "agree": "example/strategic-plans/more.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: sketch\n",
+            "to": "state: active\n"
+          },
+          {
+            "agree": "example/strategic-plans/more.md"
           }
         ]
       ]

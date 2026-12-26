@@ -109,7 +109,7 @@ Before each commit that changes a plan, stage every change under that repository
 
 ### 7. Have it agreed
 
-**Show the owner only a new strategic plan, one with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first, as the rule `invoke-code-experts` says. Write `agreed` only from the owner's answer, with `version: new`: the yes covers the text as it stands, so a changed text asks for a new one. Only `state` and `requests` may change without one. An agreed outline that is on `main` may gain `checkpoints` and `stages`. Work under a new strategic plan waits for it. Work under an agreed strategic or delivery plan needs no yes of its own.
+**Show the owner only a new strategic plan, one with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first, as the rule `invoke-code-experts` says. Write `agreed` only from the owner's answer, with `version: new`: the yes covers the text as it stands, so a changed text asks for a new one. Only `state` and `requests` may change without one. An agreed outline that is on `main` may gain `checkpoints` and `stages`, and nothing else. A sketch that becomes `active`, and an `inactive` initiative that does, need a new yes: the earlier one started nothing. Work under a new strategic plan waits for it. Work under an agreed strategic or delivery plan needs no yes of its own.
 
 ### 8. Change it, and end it
 
