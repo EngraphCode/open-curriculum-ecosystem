@@ -57,7 +57,7 @@ warning lower, that is already repo doctrine"*.
 The preservation-over-fitness invariant applies to **memory and state
 surfaces**:
 
-- `.agent/memory/active/field-notes.md` (current session observations)
+- `.agent/memory/active/field-notes.md` (what sessions observed, until it has a home)
 - `.agent/memory/active/patterns/*.md` (reusable pattern entries)
 - `.agent/state/collaboration/shared-comms-log.md` (the event
   stream's canonical render)

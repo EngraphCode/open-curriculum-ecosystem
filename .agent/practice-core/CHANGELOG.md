@@ -18,7 +18,8 @@ Practice Core package.
 - **The change.** The short lessons page, `.agent/memory/active/distilled.md`, is removed. A lesson
   goes from the field notes to the text or check that is open when it matters, and then its note
   goes. A lesson with no home yet stays in the field notes, and each pass of `graduate` decides it
-  again. PDR-011, PDR-024 and PDR-046 say the same.
+  again. PDR-011, PDR-024 and PDR-046 say the same. The other decision records that named the page
+  as a present step no longer do.
 - **Why.** A page of lessons beside the skills made a second source of best practice.
 - **What a receiving repo does.** Where it has such a page, it first decides each entry: into its
   home, dropped with the reason, or back into the field notes with a line that says what it waits
