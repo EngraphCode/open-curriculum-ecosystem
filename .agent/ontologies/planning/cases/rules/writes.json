@@ -661,7 +661,7 @@
             {
               "copy": "example/job-cards/which-names.md",
               "to": "example/job-cards/other.md",
-              "title": "Find which tools are broken"
+              "title": "Find which tools are wanted"
             },
             {
               "in": "example/job-cards/other.md",
@@ -710,7 +710,7 @@
             {
               "copy": "example/job-cards/which-names.md",
               "to": "example/job-cards/other.md",
-              "title": "Find which tools are lost"
+              "title": "Find which tools are wanted"
             },
             {
               "in": "example/job-cards/other.md",

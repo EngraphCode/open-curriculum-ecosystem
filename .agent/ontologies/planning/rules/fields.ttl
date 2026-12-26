@@ -18,7 +18,7 @@ rule:field-datatype a plan:Rule ;
 
 rule:human-proof-below a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6f-7a2a-9f71-9fff0f2e9f63" ;
-  rdfs:comment "Reads the kind of each proof of a work plan or a job card." ;
+  rdfs:comment "Reads the kind of each proof of a work plan. That of a job card is read by `job-card-proof-kind`." ;
   sh:severity sh:Violation .
 
 rule:known-level a plan:Rule ;

@@ -629,8 +629,8 @@
           "changes": [
             {
               "ontology": "job-card.ttl",
-              "from": "plan:hasTheme plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasStep",
-              "to": "plan:hasTheme plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:hasStep"
+              "from": "plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasStep",
+              "to": "plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:hasStep"
             },
             {
               "stampOntology": true
@@ -644,8 +644,8 @@
           "changes": [
             {
               "ontology": "job-card.ttl",
-              "from": "plan:hasTheme plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasStep",
-              "to": "plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasStep"
+              "from": "plan:hasStoppingCriterion plan:hasDocument",
+              "to": "plan:hasStoppingCriterion"
             },
             {
               "stampOntology": true

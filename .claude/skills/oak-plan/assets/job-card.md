@@ -13,10 +13,6 @@ title:
 # The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
 # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
 version:
-# An area of concern that does not end, by its name on the list of themes of the plan's repository.
-# Such as `- practice-and-estate`.
-themes:
-  -
 # What is now intended of the plan.
 # The `state` is one of: `open`, `done`. A card that is not wanted any more is taken out.
 # `open`: To be carried out.
@@ -54,7 +50,7 @@ estimate_minutes:
 writes:
   -
 # What the card asks for, step by step.
-# A job card has `steps`, and at least one of them has `recognises`. A list of steps with nothing to recognise is a script: write the script.
+# A job card has `steps`, and exactly one of them has `recognises`. A list of steps with nothing to recognise is a script: write the script. Where two things have to be recognised, write two cards.
 steps:
   - id: new
     # The position in the order of its parent, counted from 1.
@@ -70,6 +66,10 @@ steps:
     # A step has one `recognises` at most: what the agent has to recognise, and no program could.
     # Such as `A sentence that speaks of tests, in whatever words.`.
     recognises:
+    # The greatest number of things that the agent goes through in the step that recognises something, chosen by whoever writes the card. Where there are more, the run stops before one is judged.
+    # The step with `recognises` has one `at_most`, a whole number from 1, without quotes: the greatest number of things that it goes through. No other step has it. Count the things before you choose it.
+    # Such as `40`.
+    at_most:
     # The program that does the exact part of the step, as its repository and its path from there.
     # A step has one `script` at most: the repository, `/` and the path of the program from there.
     # Such as `open-curriculum-ecosystem/agent-tools/src/bin/plans.ts`.
@@ -91,7 +91,7 @@ criteria:
     # A criterion has at least one of `proofs`, with its `id`, its `kind` and what it `shows`.
     proofs:
       - id: new
-        # The means of the proof.
+        # The means of the proof. On a job card it is one that a program gives: `test`, `lint` or `tool`.
         # The `kind` of a proof is one of: `test`, `lint`, `tool`, `observation`, `human judgement`.
         # `test`: A test of behaviour passes.
         # `lint`: A linter, a type checker or a formatter passes.
@@ -113,13 +113,6 @@ stopping_criteria:
     # The words of the criterion.
     # A stopping criterion has one `text`: what ends the work early.
     text:
-# A decision record that the plan relies on.
-# Such as `- record: ...`.
-decision_records:
-  - id: new
-    # The `id` of the decision record that the link leads to.
-    # A link has one `record`: the `id` of the decision record that it leads to.
-    record:
 # Another document that the plan relies on.
 # Such as `- path: open-curriculum-ecosystem/docs/guide.md`.
 documents:
