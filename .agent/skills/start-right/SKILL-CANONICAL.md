@@ -30,7 +30,7 @@ description: "Ground a session before it works. Use at every session start, solo
    live apps, touches sign-in or privacy, merges a change to what a third party receives or to code
    that every request passes through, or starts a major version or a rewrite; sets direction, priority
    or product scope; changes a rule of theirs, or a package's licence, name or author; puts new
-   wording before the public; or involves another person. No general yes, nor being sure, covers these in the
+   wording before the public; or involves another person. No general yes or certainty covers these in the
    live apps, credentials, overspending, what the hooks block, or reading or writing in another
    organisation.
 4. **Merge a green and clean pull request without waiting for them**, unless line 3 applies or they
@@ -124,11 +124,11 @@ Read the page for the point you are at, in full, before you act.
 ## Ground First (reading order)
 
 Where commands run and there is an `origin`, first run `git fetch origin`. If the checkout is
-behind the default branch (`git rev-list --count HEAD..origin/<default branch>`), read each tracked
+behind the default branch (`git rev-list --count HEAD..origin/<default>`), read each tracked
 page that your own branch has not changed from there with `git show`, and the rest from disk.
 
 Beyond these files, read in part or search; never load a corpus whole. Make the plan visible before
-the first mutation.
+the first edit.
 
 ### 1. Durable directives
 
@@ -141,7 +141,7 @@ Open each page below whole at its moment, before you act, and again after a comp
   does, or write, change, move, delete or judge a test.
 - `RULES_INDEX.md`, the rules and what calls for each: before a kind of act new to this
   session.
-- `orientation.md`, beside those two: when you decide where a text belongs, or two pages disagree.
+- `orientation.md`, there too: when you decide where a text belongs, or two pages disagree.
 
 **On Codex, or where no rules load unasked,** read `RULES_INDEX.md` now, and the rules as
 `AGENT.md` says.
@@ -194,7 +194,7 @@ if you hold a named role; or before you write any other collaboration state.
 
 ### 5. Active plans
 
-Read the active plan(s) named in the thread's next-session record. `pnpm agent-tools:plans` prints
+Read each active plan named in the thread's next-session record. `pnpm agent-tools:plans` prints
 the plans under `.agent/plans/tiers/` that are in progress or ready.
 
 ### 6. Live branch state
