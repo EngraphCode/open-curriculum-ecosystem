@@ -297,7 +297,8 @@
             }
           ],
           "also": [
-            "enters-with-nothing at example/strategic-plans/first-loans.md"
+            "enters-with-nothing at example/strategic-plans/first-loans.md",
+            "ended-with-unmet at example/strategic-plans/first-loans.md"
           ]
         }
       ],
@@ -599,7 +600,8 @@
             }
           ],
           "also": [
-            "enters-with-nothing at example/strategic-plans/more.md"
+            "enters-with-nothing at example/strategic-plans/more.md",
+            "ended-with-unmet at example/strategic-plans/more.md"
           ]
         },
         {
@@ -632,7 +634,8 @@
             }
           ],
           "also": [
-            "enters-with-nothing at example/strategic-plans/more.md"
+            "enters-with-nothing at example/strategic-plans/more.md",
+            "ended-with-unmet at example/strategic-plans/more.md"
           ]
         },
         {

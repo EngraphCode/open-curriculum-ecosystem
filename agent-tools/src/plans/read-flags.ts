@@ -27,7 +27,8 @@ Prints which folder each repository's plans are read from. Then it checks the pl
 rules of the planning ontology, and prints every error. With none, it prints what has happened that is
 a reason to step back, such as an appetite used up, which refuses nothing; what is in progress;
 which work plans are ready, in the order in which to take them up; what each of the others waits
-for; what is stated with nobody acting on it; which proofs nobody writes yet, since they name no
+for; what is stated with nobody acting on it; which goals of a strategic plan no
+delivery plan advances yet; which proofs nobody writes yet, since they name no
 file, or one that is not there and that no plan writes; and the upkeep that goes ahead, or has
 ended, without an agreement of its own, with what it restores: small bug fixes, answers to critical
 advisories, small maintenance, also where it was stopped, and maintenance of a criterion, with

@@ -463,6 +463,9 @@
               "keep": "agreement",
               "of": "example/strategic-plans/first-loans.md"
             }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/first-loans.md"
           ]
         },
         {
@@ -487,7 +490,8 @@
             }
           ],
           "also": [
-            "ended-with-open at example/strategic-plans/first-loans.md"
+            "ended-with-open at example/strategic-plans/first-loans.md",
+            "ended-with-unmet at example/strategic-plans/first-loans.md"
           ]
         },
         {
@@ -516,6 +520,9 @@
               "from": "state: active\n",
               "to": "state: done\n"
             }
+          ],
+          "also": [
+            "ended-with-unmet at example/strategic-plans/more.md"
           ]
         },
         {
@@ -949,6 +956,195 @@
           },
           {
             "agree": "example/initiatives/more.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ended-with-unmet",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {shelf-advances-2}\n    criterion: {strat-c2}\n",
+              "to": ""
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "all the work under the first loans is done"
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: done\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/strategic-plans/first-loans.md"
+            }
+          ],
+          "says": {
+            "example/strategic-plans/first-loans.md": "This strategic plan ends as `done`, and no delivery plan that is `done` advances its criterion \"A tool that is lent can be found.\". If it is still to be met, leave this plan `active` until a delivery plan that names it in `advances` is `done`. If it will not be met, make this plan `stopped`, and name it in `unmet`. If it was found not to be right, have it taken out first, as the page on ending a plan says, in a change that is merged before this one."
+          }
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {shelf-advances-2}\n    criterion: {strat-c2}\n",
+              "to": ""
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: named\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: done\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/strategic-plans/first-loans.md"
+            }
+          ],
+          "says": {
+            "example/strategic-plans/first-loans.md": "This strategic plan ends as `done`, and no delivery plan that is `done` advances its criterion \"A tool that is lent can be found.\". If it is still to be met, leave this plan `active` until a delivery plan that names it in `advances` is `done`. If it will not be met, make this plan `stopped`, and name it in `unmet`. If it was found not to be right, have it taken out first, as the page on ending a plan says, in a change that is merged before this one."
+          }
+        }
+      ],
+      "twins": [
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "all the work under the first loans is done"
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: done\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/strategic-plans/first-loans.md"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {shelf-advances-2}\n    criterion: {strat-c2}\n",
+            "to": ""
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
+          },
+          {
+            "do": "all the work under the first loans is done"
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: done\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/strategic-plans/first-loans.md"
+          },
+          {
+            "mainHeldThis": true
+          }
+        ],
+        [
+          {
+            "remove": "example/delivery-plans/book.md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {shelf-n}\n    criterion: {shelf-c}\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n",
+            "to": "  - id: {new3}\n    at: 2026-02-07T09:00:00Z\n"
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {strat-n}\n    criterion: {strat-c}\n"
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n",
+            "to": "  - id: {new2}\n    at: 2026-02-08T09:00:00Z\n"
+          },
+          {
+            "agree": "example/strategic-plans/first-loans.md"
           }
         ]
       ]

@@ -82,7 +82,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
+              "from": "    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
               "to": "    version: 7\n"
             },
             {
@@ -474,7 +474,7 @@
           },
           {
             "in": "example/delivery-plans/shelf.md",
-            "from": "  - id: 01a2b000-0000-7000-8000-000000000029\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
+            "from": "  - id: 01a2b000-0000-7000-8000-000000000029\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
             "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
           }
         ]
@@ -897,7 +897,7 @@
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
+              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]
@@ -932,7 +932,7 @@
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
+              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]

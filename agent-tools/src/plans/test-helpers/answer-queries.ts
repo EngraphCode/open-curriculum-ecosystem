@@ -20,6 +20,8 @@ SELECT ?id ?standing ?at ?words WHERE {
   BIND(STRAFTER(STR(?request), "/planning/") AS ?id) BIND(STR(?said) AS ?at) } ORDER BY ?at ?words`,
   'events.rq': `${PREFIX}
 SELECT ?plan ?title ?event ?count WHERE { ?plan plan:happened ?event ; plan:title ?title BIND(3 AS ?count) }`,
+  'not-advanced.rq': `${PREFIX}
+SELECT ?plan ?title ?text WHERE { ?plan plan:notAdvanced ?text ; plan:title ?title }`,
   'candidates.rq': `${PREFIX}
 SELECT ?plan ?title WHERE { ?plan a plan:WorkPlan ; plan:title ?title }`,
   'blocked.rq': `${PREFIX}

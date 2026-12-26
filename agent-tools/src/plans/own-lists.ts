@@ -13,6 +13,7 @@ import { typeSafeHasOwn, typeSafeKeys } from '@oaknational/type-helpers';
 
 import { readRows, type AnswerError, type Origins } from './answer-rows.js';
 import { printEvents, readEvent } from './events.js';
+import { printNotAdvanced, readNotAdvanced } from './not-advanced.js';
 import type { ListContext } from './plan-line.js';
 import { printRequestList, readRequestLine } from './request-list.js';
 
@@ -53,6 +54,11 @@ const OWN_LISTS = {
     query: 'events',
     isKnownUnderErrors: false,
     linesOf: linesBy(readEvent, printEvents),
+  },
+  notAdvanced: {
+    query: 'not-advanced',
+    isKnownUnderErrors: false,
+    linesOf: linesBy(readNotAdvanced, printNotAdvanced),
   },
 } as const satisfies Readonly<Record<string, OwnList>>;
 

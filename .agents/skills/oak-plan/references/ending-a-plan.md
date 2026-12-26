@@ -47,3 +47,5 @@ A delivery plan that `restores` serves no bet. In place of 1 and 2 it answers th
 ## The end of a strategic plan
 
 The bet ends when every criterion is met, or when a step back stops it. Where a criterion that the owner agreed is not met, the owner decides.
+
+**No criterion is left behind.** While the plan is under way, the command names each of its criteria that no delivery plan `advances` yet, and refuses nothing: such a goal may wait for its delivery plan. At the end it refuses `done` where no delivery plan that is `done` advances one of them. Either that delivery plan is still to come, or the plan is `stopped` and names the criterion in `unmet`, or the criterion is taken out first, as [above](#before-the-end).

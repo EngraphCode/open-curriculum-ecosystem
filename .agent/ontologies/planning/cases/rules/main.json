@@ -1,13 +1,13 @@
 {
   "texts": {
     "a second criterion": "  - id: {new5}\n    text: Each tool has a label.\n    proofs:\n      - id: {new6}\n        kind: observation\n        shows: Somebody reads the labels.\n",
-    "shelf agreed": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n"
+    "shelf agreed": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n"
   },
   "steps": {
     "the shelf has no agreement of its own": [
       {
         "in": "example/delivery-plans/shelf.md",
-        "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
+        "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
         "to": ""
       }
     ],
@@ -391,7 +391,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
               "to": ""
             },
             {
@@ -441,7 +441,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
               "to": ""
             },
             {
@@ -474,7 +474,7 @@
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "serves:\n  - id: {shelf-serves}\n    plan: {strat}\nadvances:\n  - id: {shelf-advances}\n    criterion: {strat-c}\n",
+              "from": "serves:\n  - id: {shelf-serves}\n    plan: {strat}\nadvances:\n  - id: {shelf-advances}\n    criterion: {strat-c}\n  - id: {shelf-advances-2}\n    criterion: {strat-c2}\n",
               "to": "restores:\n  - id: {shelf-serves}\n    thing: {thing}\n"
             }
           ],
@@ -489,7 +489,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
               "to": ""
             },
             {
@@ -519,7 +519,7 @@
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "serves:\n  - id: {shelf-serves}\n    plan: {strat}\nadvances:\n  - id: {shelf-advances}\n    criterion: {strat-c}\n",
+              "from": "serves:\n  - id: {shelf-serves}\n    plan: {strat}\nadvances:\n  - id: {shelf-advances}\n    criterion: {strat-c}\n  - id: {shelf-advances-2}\n    criterion: {strat-c2}\n",
               "to": "restores:\n  - id: {shelf-serves}\n    thing: {thing}\n"
             },
             {
@@ -528,7 +528,7 @@
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "restores:\n  - id: {shelf-serves}\n    thing: {thing}\n",
-              "to": "serves:\n  - id: {shelf-serves}\n    plan: {strat}\nadvances:\n  - id: {shelf-advances}\n    criterion: {strat-c}\n"
+              "to": "serves:\n  - id: {shelf-serves}\n    plan: {strat}\nadvances:\n  - id: {shelf-advances}\n    criterion: {strat-c}\n  - id: {shelf-advances-2}\n    criterion: {strat-c2}\n"
             },
             {
               "in": "example/delivery-plans/shelf.md",
@@ -544,7 +544,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
               "to": ""
             },
             {
@@ -572,6 +572,11 @@
               "in": "example/delivery-plans/shelf.md",
               "from": "    criterion: {strat-c}\n",
               "to": "    criterion: b0000009-0000-7000-8000-00000000000b\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    criterion: {strat-c2}\n",
+              "to": "    criterion: b0000009-0000-7000-8000-00000000000d\n"
             }
           ]
         },
@@ -949,7 +954,12 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
+              "from": "  - id: {shelf-advances-2}\n    criterion: {strat-c2}\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
               "to": ""
             },
             {
@@ -1027,6 +1037,11 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {shelf-advances-2}\n    criterion: {strat-c2}\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
               "from": "{{shelf agreed}}",
               "to": ""
             },
@@ -1081,6 +1096,11 @@
             "example/delivery-plans/shelf.md"
           ],
           "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {shelf-advances-2}\n    criterion: {strat-c2}\n",
+              "to": ""
+            },
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "{{shelf agreed}}",

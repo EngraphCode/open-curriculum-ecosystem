@@ -94,6 +94,7 @@ async function answerLines(
     printed.ready,
     printed.notReady,
     printed.nobodyActing,
+    lists.get('notAdvanced') ?? [],
     printed.yielded,
     printed.unwrittenProofs,
     printed.withoutAgreement,
