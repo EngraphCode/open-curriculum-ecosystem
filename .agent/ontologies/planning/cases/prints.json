@@ -4,6 +4,10 @@
       "says": "one plan is ready and one waits",
       "changes": [],
       "sections": {
+        "requests": [
+          "Requests (2)",
+          "- example: no plan takes 1 of the 1 open. Of the others, 0 hold for all work and 1 is settled"
+        ],
         "inProgress": [
           "In progress (1)",
           "- The shelf and its list (example/delivery-plans/shelf.md): 2 open, 1 done, 0 stopped"
@@ -326,6 +330,43 @@
           "Proofs that nobody writes yet (2)",
           "- Neighbours borrow before they buy (example/initiatives/borrowing.md): the `tool` of \"Half of the households have borrowed a tool.\" names no file in `runs` yet",
           "- The first loans (example/strategic-plans/first-loans.md): the `test` of \"A tool can be borrowed without asking its owner.\" names no file in `runs` yet"
+        ]
+      }
+    },
+    {
+      "says": "a plan takes the one open request",
+      "changes": [
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "title: The loans book\n",
+          "to": "title: The loans book\nrequests:\n  - id: {new1}\n    request: {request}\n"
+        }
+      ],
+      "sections": {
+        "requests": [
+          "Requests (2)",
+          "- example: no plan takes 0 of the 1 open. Of the others, 0 hold for all work and 1 is settled"
+        ]
+      }
+    },
+    {
+      "says": "the plan that took a request was stopped",
+      "changes": [
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "title: The loans book\n",
+          "to": "title: The loans book\nrequests:\n  - id: {new1}\n    request: {request}\n"
+        },
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "state: named\n",
+          "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\n"
+        }
+      ],
+      "sections": {
+        "requests": [
+          "Requests (2)",
+          "- example: no plan takes 1 of the 1 open. Of the others, 0 hold for all work and 1 is settled"
         ]
       }
     }

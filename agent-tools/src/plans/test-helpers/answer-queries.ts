@@ -6,6 +6,10 @@
 const PREFIX = 'PREFIX plan: <https://example.org/oce/planning#>';
 
 export const answerQueries: Readonly<Record<string, string>> = {
+  'requests.rq': `${PREFIX}
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?repository ?standing (false AS ?isTaken) WHERE {
+  ?request a plan:Request ; plan:readFrom ?repository ; plan:standing/rdfs:label ?standing }`,
   'candidates.rq': `${PREFIX}
 SELECT ?plan ?title WHERE { ?plan a plan:WorkPlan ; plan:title ?title }`,
   'blocked.rq': `${PREFIX}

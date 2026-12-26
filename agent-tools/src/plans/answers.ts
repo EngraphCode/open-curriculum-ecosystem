@@ -1,5 +1,5 @@
 /**
- * What is in progress, which work is ready, what the rest waits for, what is stated with
+ * What the requests are, what is in progress, which work is ready, what the rest waits for, what is stated with
  * nobody acting on it, which proofs nobody writes yet, and what serves what: the rows of the answer queries, joined.
  *
  * What a query already says is not judged again here.
@@ -15,6 +15,7 @@ import {
   readLivePlan,
   readMapRow,
   readName,
+  readRequest,
   readRows,
   readUnwrittenProof,
   type AnswerError,
@@ -23,11 +24,13 @@ import {
   type MapRow,
   type Origins,
   type PlanName,
+  type RequestRow,
   type UnwrittenProof,
 } from './answer-rows.js';
 
 /** The rows of the answer queries. */
 export interface AnswerRows {
+  readonly requests: readonly Row[];
   readonly candidates: readonly Row[];
   readonly blocked: readonly Row[];
   readonly livePlans: readonly Row[];
@@ -56,6 +59,7 @@ export interface MapNode {
 }
 
 export interface Answers {
+  readonly requests: readonly RequestRow[];
   readonly inProgress: readonly LivePlan[];
   /** In the order in which the work is to be taken up. */
   readonly ready: readonly PlanName[];
@@ -67,6 +71,7 @@ export interface Answers {
 
 /** The rows, read. */
 interface ReadAnswers {
+  readonly requests: readonly RequestRow[];
   readonly candidates: readonly PlanName[];
   readonly blocked: readonly BlockedRow[];
   readonly livePlans: readonly LivePlan[];
@@ -76,6 +81,10 @@ interface ReadAnswers {
 }
 
 function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, AnswerError> {
+  const requests = readRows(rows.requests, origins, readRequest);
+  if (!requests.ok) {
+    return requests;
+  }
   const candidates = readRows(rows.candidates, origins, (row) =>
     readName(row, origins, 'candidates.rq'),
   );
@@ -101,6 +110,7 @@ function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, Answer
   const map = readRows(rows.map, origins, readMapRow);
   return map.ok
     ? ok({
+        requests: requests.value,
         candidates: candidates.value,
         blocked: blocked.value,
         livePlans: livePlans.value,
@@ -170,6 +180,7 @@ export function answersOf(rows: AnswerRows, origins: Origins): Result<Answers, A
   }
   const { ready, notReady } = judge(read.value.candidates, read.value.blocked);
   return ok({
+    requests: read.value.requests,
     inProgress: read.value.livePlans,
     ready,
     notReady,

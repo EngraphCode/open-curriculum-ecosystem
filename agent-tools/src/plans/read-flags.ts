@@ -36,7 +36,8 @@ and with no type that is known, is refused. So is a front matter with something 
 code fence, that gives a level of plan, and a symbolic link that could lead to a plan.
 Each repository says in .agent/plans/repositories.json which repositories its plans are read with,
 which folders are left to another check, and which hold plans that are not real, such as templates.
-The print names each of those folders, with how many plans it holds.
+The print names each of those folders, with how many plans it holds. It may also name the register
+of the requests that plans answer. The print then says how many of the open ones no plan takes.
 The rules and the queries are read from ${ONTOLOGY_FOLDER} in the repository that the
 command is run in.
 

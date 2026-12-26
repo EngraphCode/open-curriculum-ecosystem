@@ -58,6 +58,15 @@ export interface UnwrittenProof {
   readonly criterion: string;
 }
 
+/** A request of a register, as far as it is counted. */
+export interface RequestRow {
+  readonly repository: string;
+  /** The word for its standing, such as `open`. */
+  readonly standing: string;
+  /** Whether a plan that was not dropped names it. */
+  readonly isTaken: boolean;
+}
+
 export interface MapRow {
   readonly plan: PlanName;
   /** What it stands under. A vision stands under nothing. */
@@ -150,6 +159,15 @@ export function readUnwrittenProof(
   return kind === undefined || criterion === undefined
     ? badRow('unwritten-proofs.rq', 'no ?kind or no ?criterion')
     : ok({ plan: plan.value, file: textOf(row, 'file'), kind, criterion });
+}
+
+export function readRequest(row: Row): Result<RequestRow, AnswerError> {
+  const repository = textOf(row, 'repository');
+  const standing = textOf(row, 'standing');
+  const isTaken = textOf(row, 'isTaken');
+  return repository === undefined || standing === undefined || isTaken === undefined
+    ? badRow('requests.rq', 'no ?repository, no ?standing or no ?isTaken')
+    : ok({ repository, standing, isTaken: isTaken === 'true' });
 }
 
 export function readMapRow(row: Row, origins: Origins): Result<MapRow, AnswerError> {

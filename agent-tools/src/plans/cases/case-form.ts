@@ -130,6 +130,7 @@ export const printFile = z.strictObject({
       says: z.string(),
       changes: z.array(change),
       sections: z.strictObject({
+        requests: lines,
         inProgress: lines,
         ready: lines,
         notReady: lines,

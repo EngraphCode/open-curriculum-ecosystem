@@ -174,6 +174,20 @@ Each list is a `plan:RepositoryList`, with a `plan:listOf` and a `plan:readWith`
 `plan:onMain`. A name leaves a list in a run that still reads that repository, and finds no plan under way in it. The
 `--root` for it goes in a later change, once the list on main no longer names it.
 
+## Where the requests are read from
+
+`.agent/plans/repositories.json` of a repository may name in `register_of_requests` the file in which the requests stand
+that plans answer, by its path from the top of the repository. The file is JSON, with a list `requirements`. Of each
+request there the command reads its `id`; its `wordings`, each with an `id`, the time in `at` and the `words`; its
+`state`; and, where the state is `replaced`, the id of the later request in `replacedBy`. Each stands in the graph as a
+`plan:Request`. One that was replaced is `settled` there, and has its `plan:replacedBy`. What else the file holds is not
+read. A register that is named and is not there, or cannot be read, stops the run.
+
+A public repository names no register where the requests are private. Its plans still name a request by its `id`.
+
+The print says how many requests each register holds, and first how many of the open ones no plan takes, also where a plan
+breaks a rule. A plan that was dropped takes none.
+
 ## What main held
 
 The plans of the main branch, and its list of repositories, stand in a graph of their own, `plan:onMain`, and nowhere

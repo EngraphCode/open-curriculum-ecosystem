@@ -90,6 +90,7 @@ const CONTEXT = {
   ...LOADER_WORDS,
   DeliveryPlan: `${PLAN}DeliveryPlan`,
   WorkPlan: `${PLAN}WorkPlan`,
+  Request: `${PLAN}Request`,
   title: `${PLAN}title`,
   version: `${PLAN}hasVersion`,
   serves: { '@id': `${PLAN}serves`, '@type': '@id' },
@@ -109,6 +110,23 @@ const CONTEXT = {
       },
     },
   },
+  wordings: {
+    '@id': `${PLAN}hasWording`,
+    '@context': {
+      at: { '@id': `${PLAN}saidAt`, '@type': 'http://www.w3.org/2001/XMLSchema#dateTime' },
+      text: `${PLAN}text`,
+    },
+  },
+  standing: {
+    '@id': `${PLAN}standing`,
+    '@type': '@vocab',
+    '@context': {
+      open: `${PLAN}requestOpen`,
+      settled: `${PLAN}requestSettled`,
+      'holds for all work': `${PLAN}requestForAllWork`,
+    },
+  },
+  replaced_by: { '@id': `${PLAN}replacedBy`, '@type': '@id' },
   agreed_at: { '@id': `${PLAN}agreedAt`, '@type': 'http://www.w3.org/2001/XMLSchema#dateTime' },
   Intent: `${PLAN}intent`,
 };
@@ -132,6 +150,10 @@ const TERMS = `${PREFIXES}
 <${PLANNING}> a owl:Ontology .
 plan:DeliveryPlan a owl:Class ; rdfs:subClassOf plan:Plan .
 plan:WorkPlan a owl:Class ; rdfs:subClassOf plan:Plan .
+plan:Request a owl:Class .
+plan:requestOpen rdfs:label "open" .
+plan:requestSettled rdfs:label "settled" .
+plan:requestForAllWork rdfs:label "holds for all work" .
 plan:readsRepository a owl:DatatypeProperty .
 plan:readsFilesOf a owl:DatatypeProperty .
 plan:RepositoryList a owl:Class .

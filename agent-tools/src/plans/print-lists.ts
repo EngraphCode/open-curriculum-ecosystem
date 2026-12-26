@@ -33,6 +33,9 @@ function linesOf({ repository, lists, passedOver, onMain }: ReadLists): readonly
     ...lists.not_real.map(({ folder, reason }) =>
       line('not real, and passed over', folder, reason),
     ),
+    ...(lists.register_of_requests === undefined
+      ? []
+      : [onOneLine(`${repository}: the requests are read from ${lists.register_of_requests}`)]),
   ];
 }
 

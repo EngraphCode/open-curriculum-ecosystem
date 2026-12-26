@@ -15,6 +15,8 @@ const print = (rows: Partial<AnswerRows>): AnswerSections =>
 
 const beside = (reason: string, plan: string, other: string): Row =>
   planRow(plan, { reason, other: at(other), otherTitle: `The ${other}` });
+const request = (repository: string, standing: string, isTaken: boolean): Row =>
+  rowOf({ repository, standing, isTaken: String(isTaken) });
 const live = (plan: string, open: string, done = '0', stopped = '0'): Row =>
   planRow(plan, { open, done, stopped });
 
@@ -63,6 +65,7 @@ describe('what is ready and what is not', () => {
 
   it('says none where there is nothing', () => {
     expect(print({})).toStrictEqual({
+      requests: [],
       inProgress: ['In progress (0)', 'none'],
       ready: ['Ready (0)', 'none'],
       notReady: ['Not ready (0)', 'none'],
@@ -70,6 +73,24 @@ describe('what is ready and what is not', () => {
       unwrittenProofs: ['Proofs that nobody writes yet (0)', 'none'],
       map: ['What serves what (0)', 'none'],
     });
+  });
+
+  it('says of each register how many of its open requests no plan takes', () => {
+    const { requests } = print({
+      requests: [
+        request('beta', 'open', false),
+        request('alpha', 'open', false),
+        request('alpha', 'open', true),
+        request('alpha', 'settled', false),
+        request('alpha', 'holds for all work', false),
+      ],
+    });
+
+    expect(requests).toStrictEqual([
+      'Requests (5)',
+      '- alpha: no plan takes 1 of the 2 open. Of the others, 1 holds for all work and 1 is settled',
+      '- beta: no plan takes 1 of the 1 open. Of the others, 0 hold for all work and 0 are settled',
+    ]);
   });
 
   it('lets no title make a line of its own', () => {

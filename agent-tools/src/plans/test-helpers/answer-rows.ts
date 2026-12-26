@@ -35,6 +35,7 @@ export function planRow(plan: string, columns: Readonly<Record<string, string>> 
 /** Rows of every query, none but those given. */
 export function rowsOf(rows: Partial<AnswerRows>): AnswerRows {
   return {
+    requests: [],
     candidates: [],
     blocked: [],
     livePlans: [],
