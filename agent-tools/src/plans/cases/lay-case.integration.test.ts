@@ -158,7 +158,7 @@ describe('a case', () => {
   it.each<[string, Change]>([
     ['is no file of the set', { in: 'alpha/z.md', from: 'a', to: 'b' }],
     ['is no plan of the set', { copy: 'alpha/z.md', to: 'alpha/b.md' }],
-    ['is no plan of the set', { move: 'alpha/z.md', to: 'alpha/b.md' }],
+    ['is no file of the set', { move: 'alpha/z.md', to: 'alpha/b.md' }],
     ['is no file of the set', { remove: 'alpha/z.md' }],
     ['0 times', { in: A, from: 'nowhere', to: 'b' }],
     ['2 times', { ontology: 'planning.ttl', from: 'rdfs:subPropertyOf', to: 'b' }],

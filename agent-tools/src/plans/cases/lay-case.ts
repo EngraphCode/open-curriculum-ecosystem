@@ -109,12 +109,13 @@ function copy(
 }
 
 function move(laying: Laying, file: string, to: string): Result<undefined, string> {
-  const text = laying.plans.get(file);
+  const files = laying.plans.has(file) ? laying.plans : laying.records;
+  const text = files.get(file);
   if (text === undefined) {
-    return err(`${file} is no plan of the set`);
+    return err(`${file} is no file of the set`);
   }
-  laying.plans.delete(file);
-  laying.plans.set(to, text);
+  files.delete(file);
+  files.set(to, text);
   return ok(undefined);
 }
 

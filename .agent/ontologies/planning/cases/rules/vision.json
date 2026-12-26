@@ -10,8 +10,20 @@
           "changes": [
             {
               "in": "example/vision.md",
-              "from": "repository:\n  id: {repo}\n  name: example\n",
+              "from": "repository:\n  id: {repo}\n",
               "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/vision.md",
+              "from": "repository:\n  id: {repo}\n",
+              "to": "repository:\n  - id: {repo}\n  - id: {new1}\n"
             }
           ]
         }
@@ -36,7 +48,7 @@
           "changes": [
             {
               "in": "example/vision.md",
-              "from": "agreed:\n  - id: {vision-agreed}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n",
+              "from": "agreed:\n  - id: {vision-agreed}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8241-2f9b3a6b762a\n",
               "to": ""
             }
           ]

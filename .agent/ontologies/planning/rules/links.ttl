@@ -11,6 +11,11 @@ rule:advances-parent a plan:Rule ;
   rdfs:comment "Compares the criteria that a delivery plan advances with those of the strategic plan that it serves." ;
   sh:severity sh:Violation .
 
+rule:initiative-vision-elsewhere a plan:Rule ;
+  dcterms:identifier "01a2b0b8-ea14-7497-980b-ea92e147a11d" ;
+  rdfs:comment "Compares the repository of an initiative with the repository of the vision that it serves." ;
+  sh:severity sh:Violation .
+
 rule:kind-of-parent a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa70-7b35-9bb3-6902ab4e152e" ;
   rdfs:comment "Compares the kind of a work plan with the kind of the delivery plan that it serves." ;
@@ -39,9 +44,4 @@ rule:theme-not-listed a plan:Rule ;
 rule:thing-of-another a plan:Rule ;
   dcterms:identifier "01a2aeb8-0b0c-77e5-8b74-7500df921216" ;
   rdfs:comment "Compares the repository in the path of each thing in use with the one that holds its file." ;
-  sh:severity sh:Violation .
-
-rule:vision-of-another a plan:Rule ;
-  dcterms:identifier "01a2ae9d-fa78-7ca2-a8dd-c5774adbd22b" ;
-  rdfs:comment "Compares the name of the repository of a vision with the one that its file was read from." ;
   sh:severity sh:Violation .

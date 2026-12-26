@@ -7,24 +7,16 @@
 
 # What stands inside a plan, and inside a part of one.
 
-rule:repository-name a sh:PropertyShape ;
-  dcterms:identifier "01a2ae9d-fa5e-7927-9ea0-f48ce7b3d063" ;
-  rdfs:comment "Reads `name` of each repository." ;
-  sh:targetClass plan:Repository ;
-  sh:path plan:repositoryName ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
-  sh:severity sh:Violation ;
-  sh:message "A repository has one `name`." .
-
 rule:repository-no-other a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5e-7b49-84a0-3911b496a385" ;
   rdfs:comment "Compares each field and heading of the repository with the ones that it may have." ;
   sh:targetClass plan:Repository ;
   sh:closed true ;
   sh:ignoredProperties (
-    rdf:type plan:repositoryName
+    rdf:type
   ) ;
   sh:severity sh:Violation ;
-  sh:message "This repository has a field that belongs elsewhere. It has `id`, `name` and no other." .
+  sh:message "This repository has a field that belongs elsewhere. It has its `id` and no other, since the place of the file says which repository it is. Take the rest out." .
 
 rule:criterion-text a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5e-74ff-8bec-1d061d92340b" ;

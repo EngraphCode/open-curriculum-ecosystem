@@ -79,35 +79,6 @@
       ]
     },
     {
-      "rule": "repository-name",
-      "refused": [
-        {
-          "at": [
-            "example/vision.md"
-          ],
-          "changes": [
-            {
-              "in": "example/vision.md",
-              "from": "  name: example\n",
-              "to": "  name: [example, another]\n"
-            }
-          ],
-          "also": [
-            "vision-of-another at example/vision.md"
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "in": "example/vision.md",
-            "from": "  id: {repo}\n",
-            "to": "  id: {new1}\n"
-          }
-        ]
-      ]
-    },
-    {
       "rule": "repository-no-other",
       "refused": [
         {
@@ -117,8 +88,8 @@
           "changes": [
             {
               "in": "example/vision.md",
-              "from": "  name: example\n",
-              "to": "  name: example\n  title: The street\n"
+              "from": "  id: {repo}\n",
+              "to": "  id: {repo}\n  title: The street\n"
             }
           ]
         }

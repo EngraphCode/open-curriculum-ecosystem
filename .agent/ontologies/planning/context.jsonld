@@ -27,10 +27,7 @@
       }
     },
     "repository": {
-      "@id": "https://example.org/oce/planning#visionOf",
-      "@context": {
-        "name": "https://example.org/oce/planning#repositoryName"
-      }
+      "@id": "https://example.org/oce/planning#visionOf"
     },
     "state": {
       "@id": "https://example.org/oce/planning#state",

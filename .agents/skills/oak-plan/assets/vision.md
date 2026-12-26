@@ -13,12 +13,9 @@ title:
 # A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
 version:
 # The repository that the vision is for: the one that holds its file.
-# A vision has exactly one `repository`, with its `id` and its `name`.
+# A vision has exactly one `repository`, with its `id`.
 repository:
   id: new
-  # The name of the repository.
-  # A repository has one `name`.
-  name:
 # An area of concern that does not end, by its name on the list of themes of the plan's repository.
 # Such as `- practice-and-estate`.
 themes:

@@ -885,13 +885,6 @@ plan:agreedAt a owl:DatatypeProperty ;
   rdfs:domain plan:Agreement ;
   rdfs:range xsd:dateTime .
 
-plan:repositoryName a owl:DatatypeProperty ;
-  dcterms:identifier "01a2ae99-3b9d-7511-be2c-96fab3a1dca7" ;
-  rdfs:label "name"@en ;
-  skos:definition "The name of the repository."@en ;
-  rdfs:domain plan:Repository ;
-  rdfs:range xsd:string .
-
 plan:precondition a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9d-7d9f-807d-189585c57b96" ;
   rdfs:label "precondition"@en ;

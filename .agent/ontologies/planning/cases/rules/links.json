@@ -1,4 +1,37 @@
 {
+  "steps": {
+    "another repository is read, and has its vision": [
+      {
+        "repository": "another"
+      },
+      {
+        "write": "another/vision.md",
+        "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8241-2f9b3a6b762a\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8241-2f9b3a6b762a\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+      }
+    ],
+    "a repair by itself of the notice of opening hours": [
+      {
+        "copy": "example/work-plans/list.md",
+        "to": "example/work-plans/alone.md",
+        "title": "Mend the list"
+      },
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+        "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+      },
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+        "to": "  - example/shelf/alone.md"
+      },
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+        "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+      }
+    ]
+  },
   "cases": [
     {
       "rule": "one-vision",
@@ -31,27 +64,26 @@
       "twins": [
         [
           {
-            "repository": "another"
-          },
-          {
-            "write": "another/vision.md",
-            "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\n  name: another\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+            "do": "another repository is read, and has its vision"
           }
         ]
       ]
     },
     {
-      "rule": "vision-of-another",
+      "rule": "initiative-vision-elsewhere",
       "refused": [
         {
           "at": [
-            "example/vision.md"
+            "example/initiatives/borrowing.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
-              "from": "  name: example\n",
-              "to": "  name: another\n"
+              "do": "another repository is read, and has its vision"
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "    plan: {vision}\n",
+              "to": "    plan: {new1}\n"
             }
           ]
         }
@@ -59,11 +91,22 @@
       "twins": [
         [
           {
-            "repository": "another"
+            "do": "another repository is read, and has its vision"
           },
           {
-            "write": "another/vision.md",
-            "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\n  name: another\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+            "copy": "example/initiatives/borrowing.md",
+            "to": "another/initiatives/lending.md",
+            "title": "Neighbours lend"
+          },
+          {
+            "in": "another/initiatives/lending.md",
+            "from": "    plan: {vision}\n",
+            "to": "    plan: {new1}\n"
+          },
+          {
+            "in": "another/initiatives/lending.md",
+            "from": "priority: 1\n",
+            "to": "priority: 2\n"
           }
         ]
       ]
@@ -125,33 +168,26 @@
           ],
           "changes": [
             {
-              "copy": "example/work-plans/list.md",
-              "to": "example/work-plans/alone.md",
-              "title": "Mend the list"
+              "do": "a repair by itself of the notice of opening hours"
             },
             {
-              "in": "example/work-plans/alone.md",
-              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+              "repository": "another"
             },
             {
-              "in": "example/work-plans/alone.md",
-              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
-              "to": "  - example/shelf/alone.md"
+              "move": "example/opening-hours.md",
+              "to": "another/opening-hours.md"
             },
             {
-              "in": "example/work-plans/alone.md",
-              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
-              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+              "in": "another/opening-hours.md",
+              "from": "path: example/docs/guide.md",
+              "to": "path: another/docs/guide.md"
             },
             {
-              "in": "example/vision.md",
-              "from": "  name: example\n",
-              "to": "  name: another\n"
+              "place": "another/docs/guide.md"
             }
           ],
           "also": [
-            "vision-of-another at example/vision.md"
+            "one-vision at all plans"
           ]
         }
       ],
@@ -161,6 +197,11 @@
             "in": "example/initiatives/borrowing.md",
             "from": "title: Neighbours borrow before they buy\n",
             "to": "title: Neighbours borrow before they buy\nthemes: [lending]\n"
+          }
+        ],
+        [
+          {
+            "do": "a repair by itself of the notice of opening hours"
           }
         ]
       ]
@@ -279,11 +320,7 @@
           ],
           "changes": [
             {
-              "repository": "another"
-            },
-            {
-              "write": "another/vision.md",
-              "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\n  name: another\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+              "do": "another repository is read, and has its vision"
             },
             {
               "in": "example/opening-hours.md",
