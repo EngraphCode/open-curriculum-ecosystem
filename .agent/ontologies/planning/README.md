@@ -103,10 +103,6 @@ A plan there may have an older form. What of it cannot be read is left out, and 
 `GRAPH plan:onMain { ?plan plan:leftOut plan:hasAgreement }` finds a plan whose agreement was there and could not be read,
 and `plan:leftOutWord` gives the word of a field that has no property today.
 
-When a plan there was agreed is said twice, whatever form that had: `plan:agreedAtTyped` is the time as it was typed, and
-`plan:agreedAtLatest` the latest moment that it can mean, since a day alone, or a time without a zone, may be later than
-it looks. A rule that asks whether an agreement is later compares it with the second.
-
 So a rule on something that was taken out asks three things of main: that it had it, that `plan:leftOut` names its
 property, and that there is any `plan:leftOutWord`. The word cannot be told to be another thing's: a field that was
 renamed since gives only its old word, and a second front matter only "something under no field". This finds each plan

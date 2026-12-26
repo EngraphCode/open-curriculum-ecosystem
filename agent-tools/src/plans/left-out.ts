@@ -7,11 +7,7 @@
 
 import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
-import type {
-  FrontMatterGraph,
-  LeftOutField,
-  PlanOrigin,
-} from '@oaknational/graph-ingest/front-matter';
+import type { FrontMatterGraph, LeftOutField } from '@oaknational/graph-ingest/front-matter';
 
 import { PLAN } from './vocabulary.js';
 
@@ -33,29 +29,21 @@ function factOf(plan: Quad['subject'], { property, key, under = [] }: LeftOutFie
   return quad(plan, namedNode(`${PLAN}leftOutWord`), literal(said));
 }
 
-/** Find the address of the plan that was read from a file. */
-export function planFinder({
-  quads,
-  origins,
-}: Pick<FrontMatterGraph, 'quads' | 'origins'>): (file: PlanOrigin) => Quad['subject'] | undefined {
-  const plans = quads
-    .filter(({ predicate }) => predicate.value === `${PLAN}readFrom`)
-    .map(({ subject }) => ({ subject, origin: origins.get(subject.value) }));
-  return ({ repository, path }) =>
-    plans.find(({ origin }) => origin?.repository === repository && origin.path === path)?.subject;
-}
-
 /** Say of each plan what was left out of it: the property where there is one, and else the word that was typed. */
 export function leftOutFacts({
   quads,
   origins,
   leftOut,
 }: Pick<FrontMatterGraph, 'quads' | 'origins' | 'leftOut'>): readonly Quad[] {
-  const planOf = planFinder({ quads, origins });
+  const plans = quads
+    .filter(({ predicate }) => predicate.value === `${PLAN}readFrom`)
+    .map(({ subject }) => ({ subject, origin: origins.get(subject.value) }));
   return leftOut
     .filter((field) => !isReadAsTyped(field))
     .flatMap((field) => {
-      const plan = planOf(field);
-      return plan === undefined ? [] : [factOf(plan, field)];
+      const plan = plans.find(
+        ({ origin }) => origin?.repository === field.repository && origin.path === field.path,
+      );
+      return plan === undefined ? [] : [factOf(plan.subject, field)];
     });
 }

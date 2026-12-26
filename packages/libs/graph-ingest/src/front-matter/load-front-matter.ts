@@ -6,7 +6,6 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
-import { valuesAsTyped } from './as-typed.js';
 import type { PlanContext } from './expand.js';
 import { fitPlan } from './fit-plan.js';
 import { addressOfField } from './groups.js';
@@ -105,7 +104,7 @@ function readPlan(
 function partsAsFar(
   text: string,
   headings: readonly string[] | undefined,
-): Result<PlanFileParts & Pick<ReadPlan, 'leftOut' | 'typed'>, readonly PlanFault[]> {
+): Result<PlanFileParts & Pick<ReadPlan, 'leftOut'>, readonly PlanFault[]> {
   const read = readAsFarAsItGoes(text, headings);
   if (!read.ok) {
     return read;
@@ -115,12 +114,7 @@ function partsAsFar(
     return err(unreadable);
   }
   const named = withoutNamelessParts(parts.frontMatter);
-  return ok({
-    ...parts,
-    frontMatter: named.frontMatter,
-    leftOut: [...faults, ...named.faults],
-    typed: valuesAsTyped(text),
-  });
+  return ok({ ...parts, frontMatter: named.frontMatter, leftOut: [...faults, ...named.faults] });
 }
 
 /** Name the file beside each of its faults. */

@@ -1226,21 +1226,6 @@ plan:leftOutWord a owl:DatatypeProperty ;
   rdfs:range xsd:string ;
   skos:example "judged_by" .
 
-plan:agreedAtTyped a owl:DatatypeProperty ;
-  dcterms:identifier "01a2b040-012b-7e21-8f3d-3bfa0b6543eb" ;
-  rdfs:label "agreed at, as typed"@en ;
-  skos:definition "A time that a plan of the main branch gave under a field whose word begins with `agreed`, as it was typed, also where the form of that field cannot be read today. It stands in `plan:onMain` alone, so no shape lets a plan of today have it."@en ;
-  rdfs:domain rdfs:Resource ;
-  rdfs:range xsd:string ;
-  skos:example "2026-01-07" .
-
-plan:agreedAtLatest a owl:DatatypeProperty ;
-  dcterms:identifier "01a2b040-012b-7346-b673-34470330d784" ;
-  rdfs:label "agreed at the latest"@en ;
-  skos:definition "The latest moment that such a time can mean: a day alone lasts to its end, and a time without a zone is that of the last zone in the world to reach it. An agreement is known to be later only where it is after this. It stands in `plan:onMain` alone, so no shape lets a plan of today have it."@en ;
-  rdfs:domain rdfs:Resource ;
-  rdfs:range xsd:dateTime .
-
 # ---------------- what is said of a rule
 
 plan:namesTerm a owl:ObjectProperty ;
