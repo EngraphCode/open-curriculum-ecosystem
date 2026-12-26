@@ -35,7 +35,7 @@ These bind whoever runs the work, and not whoever writes a plan: the Coordinator
 
 ## A strategic plan, its limits and its split
 
-- **Appetite:** at most four delivery plans, fixed when the strategic plan is written. It may be set lower. Those that are live, yielded, done or stopped count.
+- **Appetite:** at most four delivery plans, fixed when the strategic plan is written. It may be set lower. Those that are live, yielded, done or stopped count, and none leaves the count when it is taken out or serves another plan.
 - **When it is split,** the owner is shown how many delivery plans the whole has started, how many its parts now ask for in all, and whether that is still worth it.
 - **A split that would need a new initiative** comes to the owner.
 - **At most three initiatives are `active`,** and at most three strategic plans are active across all of them. Wherever either limit comes into play, the owner decides.

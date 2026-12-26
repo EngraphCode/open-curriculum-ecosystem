@@ -8,7 +8,7 @@
 
 rule:repository-missing a plan:Rule ;
   dcterms:identifier "01a2b081-a9b9-7d9c-8a63-80062f38b006" ;
-  rdfs:comment "Compares the repositories that each list names with those whose plans were read." ;
+  rdfs:comment "Compares the repositories that the lists name, today's and those of the main branch, with those whose plans were read, both ways." ;
   sh:severity sh:Violation .
 
 rule:read-with-lost a plan:Rule ;

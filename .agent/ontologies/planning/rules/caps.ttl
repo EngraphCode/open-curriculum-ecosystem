@@ -35,12 +35,12 @@ rule:cap-active-strategic-plans a plan:Rule ;
 
 rule:cap-appetite a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6d-7c8d-a64d-e057c02dc145" ;
-  rdfs:comment "Counts the delivery plans started for each strategic plan, and compares the number with its appetite." ;
+  rdfs:comment "Counts the delivery plans started for each strategic plan, now or on the main branch, and compares the number with its appetite." ;
   sh:severity sh:Violation .
 
 rule:cap-delivery-plans a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6d-769f-880b-057f0c07a42c" ;
-  rdfs:comment "Counts the delivery plans that serve each strategic plan, whatever their state." ;
+  rdfs:comment "Counts the delivery plans that serve each strategic plan, whatever their state, with each that had ended there on the main branch." ;
   sh:severity sh:Violation .
 
 rule:cap-idle-sketches a plan:Rule ;
@@ -79,7 +79,7 @@ rule:cap-live-in-strategic-plan a plan:Rule ;
 
 rule:cap-work-plans a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6e-7f3d-b1ce-df4a223f2c5d" ;
-  rdfs:comment "Counts the work plans of each delivery plan, whatever their state." ;
+  rdfs:comment "Counts the work plans of each delivery plan, whatever their state, with each that had ended there on the main branch." ;
   sh:severity sh:Violation .
 
 rule:cap-written-ahead a plan:Rule ;

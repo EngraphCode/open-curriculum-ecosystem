@@ -110,7 +110,8 @@ A fact of the program for which `planning.ttl` has no term stops the run, since 
 `.agent/plans/repositories.json` of a repository names in `read_with` each repository with whose plans its own are read,
 itself among them. A repository that names itself alone is read by itself: its limits are counted in it alone, and the
 print says so. A public repository does this where it may not name a private one. The private one names both, and there
-the limits are counted over the two.
+the limits are counted over the two. A run of more than one repository is refused where no list, today's or that of the
+main branch, ties one of them to another, since every limit would count its plans too.
 
 A plan may yield its live place to upkeep in another repository, which a run that reads one repository alone cannot see.
 So `cap-yielded` and `yielded-with-a-place-free` refuse only in a run that reads more than one, and a run that reads one

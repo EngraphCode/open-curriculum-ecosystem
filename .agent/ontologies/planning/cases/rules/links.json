@@ -24,6 +24,13 @@
           "changes": [
             {
               "repository": "another"
+            },
+            {
+              "listOf": "example",
+              "readWith": [
+                "example",
+                "another"
+              ]
             }
           ]
         }
@@ -32,6 +39,13 @@
         [
           {
             "repository": "another"
+          },
+          {
+            "listOf": "example",
+            "readWith": [
+              "example",
+              "another"
+            ]
           },
           {
             "write": "another/vision.md",
@@ -60,6 +74,13 @@
         [
           {
             "repository": "another"
+          },
+          {
+            "listOf": "example",
+            "readWith": [
+              "example",
+              "another"
+            ]
           },
           {
             "write": "another/vision.md",
@@ -280,6 +301,13 @@
           "changes": [
             {
               "repository": "another"
+            },
+            {
+              "listOf": "example",
+              "readWith": [
+                "example",
+                "another"
+              ]
             },
             {
               "write": "another/vision.md",

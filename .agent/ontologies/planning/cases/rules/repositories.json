@@ -4,6 +4,10 @@
       { "repository": "another" },
       { "write": "another/vision.md", "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\n  name: another\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n" }
     ],
+    "a third repository is read": [
+      { "repository": "third" },
+      { "write": "third/vision.md", "text": "---\nid: {new6}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new7}\n  name: third\nagreed:\n  - id: {new8}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n" }
+    ],
     "another repository has an active initiative": [
       { "copy": "example/initiatives/borrowing.md", "to": "another/initiatives/lending.md", "title": "Neighbours lend" },
       { "in": "another/initiatives/lending.md", "from": "plan: {vision}", "to": "plan: {new1}" },
@@ -34,12 +38,39 @@
           "changes": [
             { "listOf": "example", "readWith": ["example", "another"] }
           ]
+        },
+        {
+          "at": ["all plans"],
+          "changes": [
+            { "do": "another repository is read" },
+            { "listOf": "example", "readWith": ["example"] },
+            { "listOf": "another", "readWith": ["another"] }
+          ]
+        },
+        {
+          "at": ["all plans"],
+          "changes": [
+            { "do": "another repository is read" },
+            { "listOf": "example", "readWith": ["example", "another"] },
+            { "do": "a third repository is read" }
+          ]
         }
       ],
       "twins": [
         [
           { "listOf": "example", "readWith": ["example", "another"] },
           { "do": "another repository is read" }
+        ],
+        [
+          { "listOf": "another", "readWith": ["another", "example"] },
+          { "do": "another repository is read" }
+        ],
+        [
+          { "do": "another repository is read" },
+          { "do": "main names another repository, and today's list does not" }
+        ],
+        [
+          { "listOf": "example", "readWith": ["example"] }
         ]
       ]
     },
@@ -141,7 +172,7 @@
         [
           { "mainHeldThis": true },
           { "do": "another repository is read" },
-          { "listOf": "another", "readWith": ["another"], "leaves": ["plans/old/"] }
+          { "listOf": "another", "readWith": ["another", "example"], "leaves": ["plans/old/"] }
         ]
       ]
     },
@@ -177,6 +208,7 @@
           "at": ["another/vision.md"],
           "changes": [
             { "do": "another repository is read" },
+            { "listOf": "example", "readWith": ["example", "another"] },
             { "in": "another/vision.md", "from": "title: The vision of the tool library\n", "to": "title: The vision of the tool library\ndecision_records:\n  - id: {new4}\n    record: {record}\n" }
           ]
         },
@@ -184,6 +216,7 @@
           "at": ["another/work-plans/alone.md"],
           "changes": [
             { "do": "another repository is read" },
+            { "listOf": "example", "readWith": ["example", "another"] },
             { "do": "a repair of its own stands in the other repository" },
             { "in": "another/work-plans/alone.md", "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}", "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new" }
           ]
@@ -192,6 +225,7 @@
           "at": ["another/work-plans/alone.md"],
           "changes": [
             { "do": "another repository is read" },
+            { "listOf": "example", "readWith": ["example", "another"] },
             { "do": "a repair of its own stands in the other repository" },
             { "in": "another/work-plans/alone.md", "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}", "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {strat-c}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new" }
           ]
