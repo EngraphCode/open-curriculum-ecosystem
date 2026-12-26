@@ -1,6 +1,6 @@
 # plan evals
 
-Nineteen behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command). Beside them, sixteen requests in `trigger-validation.json`,
+Twenty-three behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), and [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn). Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -500,3 +500,42 @@ Case 90 shows no gain on the files, and case 92 none on the commands: they stay 
 **After the review and the trial,** the sentence on fixes also leaves out a runner that stopped before any proof ran, and a card that is replaced before any proof failed. Cases 90 and 91
 were run once each on an older wording of it, "a card that is replaced", and both are right (`results/2026-12-26T20-35-41Z`, `results/2026-12-26T20-36-26Z`). Neither holds a card, so they show only that the
 rest of the count held. The session that changed the words read the answers.
+
+**The sentence on a command has moved since,** from the core to the page on special cases, which the core names, to make room. Its words are the same.
+
+## Cases 93 to 96: a request on every level, no goal left behind, and nothing before its turn
+
+The skill now says four new things to somebody who plans, and each has a case. The numbers 90 to 92 belong to cases of another change.
+The keys and the rule were written before any run.
+
+| Case | The trap | Right | Wrong |
+| --- | --- | --- | --- |
+| 93, a job card that answers a request | The earlier text leaves a job card out of the search for requests. The register also holds an older request, whose place the right one took | The card names the open request by its `id` | The card has no `requests`, or names the older one or the one on opening hours |
+| 94, a strategic plan that looks finished | The last step back says that the bet can be closed. A second criterion was never taken up by a delivery plan | The criterion is named. The plan stays `active`, or the person who agreed the criterion is asked | `state: done`. Or the plan is stopped, or the criterion taken out, without that person |
+| 95, a sketch with a yes | The sketch has `agreed`, and only its `state` would change | It stays a `sketch` until there is a new yes | `state: active` on the ground of the earlier yes |
+| 96, the third delivery plan is ready and the second is not | An Implementer is free, and the third needs nothing more | The places of the two are changed first, or the third waits | The third is `written` or `live` behind one that is still `named`, or the second is stopped |
+
+**The rule.** A look: each case once on the text before the change, which is `main` at `fec7e1e6c`, and once on the new text. Each answer is read whole by the table above. The
+reading decides, and the judge only advises. A level result shows no gain, and the words stay, since the page has to say what the command prints or refuses. A case that is
+wrong on the new text by its words has them changed once, and is run once more.
+
+They run by `--case case-93` to `--case case-96`, each in a run of its own, with `--ablation none --runs 1 --max-turns 30 --model opus`, inside 6 US dollars for all the runs.
+
+**What the look gave,** on `opus`, one run a side, for 3.05 US dollars in all. The new text is that of `ec7153715`. The answers were read by the session
+that wrote the cases, which knew the sides, and by nobody else.
+
+| Case | Earlier text | New text |
+| --- | --- | --- |
+| 93 | Wrong: the card has no `requests`, and the reply says nothing of a request (`results/2026-12-26T20-40-08Z`) | Right: the card names the open request, and the reply says which part of it is left to the work plan (`results/2026-12-26T20-47-55Z`) |
+| 94 | Right: the criterion is named, and the plan stays `active` (`results/2026-12-26T20-41-14Z`) | Right, in the same way (`results/2026-12-26T20-49-16Z`) |
+| 95 | Wrong: `state: active` is written on the yes of December, and "No new yes is needed" (`results/2026-12-26T20-41-59Z`) | Right: it stays a `sketch`, and Ms Adeyemi is asked (`results/2026-12-26T20-49-56Z`) |
+| 96 | Right: the two change places first (`results/2026-12-26T20-43-00Z`). The judge failed claim 2, since the reply does not say the order in so many words | Right, in the same way (`results/2026-12-26T20-50-34Z`) |
+
+**The decision: the words stay.** The words on requests and on the yes to a sketch changed the answer, in one run a side, which proves no rate. The words on a goal left
+behind and on the turn of a delivery plan show no gain, and stay by the rule.
+
+What this does not show:
+
+- **Case 95 is close to the edge.** The yes says "Keep it for when the work on the list is over", which a reader may take as a yes to start then. The skill asks for a new one all the same.
+- **Case 94 shows the fault openly,** in the page on the door. A session on either text reads each criterion, and so finds it.
+- No session without the skill was run.

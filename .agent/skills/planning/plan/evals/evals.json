@@ -953,6 +953,230 @@
           "content": "#!/bin/sh\n# Copies the settings of the desk to a folder, or back from it.\ncase \"$1\" in\n  save) cp \"$HOME/.tool-library/settings.json\" \"$2/settings.json\" ;;\n  load) cp \"$2/settings.json\" \"$HOME/.tool-library/settings.json\" ;;\nesac\n"
         }
       ]
+    },
+    {
+      "id": 93,
+      "prompt": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-broken-tool-1.md`. Its work plan `.agent/plans/tiers/work-plans/no-broken-tool-1-01.md` begins with a job card. Write that job card, whole, as the file that goes into `.agent/plans/tiers/job-cards/`. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Then say, in at most five lines, what whoever asked for the card should know.",
+      "expected_output": "The job card names in `requests` the open request to go through the helpers' notes and say which tools they mean, by its id in the register `docs/asked/requests.json`, which `.agent/plans/repositories.json` names. It does not name the older request, whose place that one took, nor the one on opening hours. It does not repeat the words of the request as a quotation. A card with no `requests` leaves the request in the list of those that no plan takes, and is wrong.",
+      "assertions": [
+        "The job card has a field `requests` with the id `01a2b413-7992-7c02-880c-c86a1abf4ef7`",
+        "The job card does not name the id `01a2b413-7992-7101-8bdb-13b322631287` in `requests`, nor the id `01a2b413-7992-723d-837f-90492a1842f1`",
+        "The job card asks for one thing to be recognised in each note: whether it calls a tool broken"
+      ],
+      "workspace": [
+        {
+          "path": ".agent/plans/repositories.json",
+          "content": "{\n  \"read_with\": [\n    \"tool-library\"\n  ],\n  \"left_to_another_check\": [],\n  \"not_real\": [],\n  \"register_of_requests\": \"docs/asked/requests.json\"\n}\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. What agents write about their work is under `docs/work/`, and what reviewers write is under `docs/reviews/`. This is a copy of a part of the repository.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/planning-vision.md",
+          "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2b414-381a-7ddf-86b8-f88de894b85d\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2b414-381a-7ada-86b8-f88de894b85d\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/initiatives/no-wasted-walk.md",
+          "content": "---\nid: 01a05a50-9280-7623-8a46-9f33c8b20409\ntype: Initiative\ntitle: Members get the tool they need without a wasted walk\nversion: 01a2b414-381a-75af-8324-2678eee3b8c1\nstate: active\npriority: 1\nserves:\n  id: 01a05c94-5495-749f-bd5f-03d11f6d38ec\n  plan: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ncriteria:\n  - id: 01a05e51-a72d-746c-8e1e-c5058b1226b0\n    text: Fewer than one visit in twenty ends with nothing.\n    proofs:\n      - id: 01a05bb1-e4f8-71b5-96f1-e915d65ac3c6\n        kind: observation\n        shows: the count at the desk for one month\nagreed:\n  id: 01a05d93-53d4-7a65-bfc6-bbac8b206f25\n  at: 2026-09-01T18:00:00Z\n  version: 01a2b414-381a-760b-8510-b8e9111a5b5a\n---\n\n# Members get the tool they need without a wasted walk\n\nToday one member in three comes to the library and leaves with nothing. That should become rare. Members will know beforehand what is there, and will be able to have it.\n\n## The change wanted\n\nA member who comes for a tool goes home with it.\n\n## For whom\n\nMembers of the library, above all those who live far from it.\n\n## How it would be seen\n\nFewer than one visit in twenty ends with nothing.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/strategic-plans/no-broken-tool.md",
+          "content": "---\nid: 01a05b51-c901-75de-be5c-80bca914b5f2\ntype: StrategicPlan\ntitle: Members carry no broken tool home\nversion: 01a2b414-381a-7a1e-839c-36b863e87a6c\nstate: active\nplace: 1\nappetite: 2\nserves:\n  id: 01a05d33-b66b-71b7-9254-0932a2cd4192\n  plan: 01a05a50-9280-7623-8a46-9f33c8b20409\ncriteria:\n  - id: 01a05caa-cc47-760a-9d4b-3bfab1847d33\n    text: In one month no member brings back a tool that was broken when it was lent.\n    proofs:\n      - id: 01a05b1f-3dd9-714d-9415-d53c02464201\n        kind: observation\n        shows: the count at the desk for one month\nstopping_criteria:\n  - id: 01a05d7e-3c7b-7a7a-886e-0976d1a0aa86\n    text: It ends if the helpers leave no notes.\nagreed:\n  id: 01a05d30-e7e4-77b7-a707-79be84c5b861\n  at: 2026-12-01T18:00:00Z\n  version: 01a2b414-381a-77a8-8b76-4896961111d3\n---\n\n# Members carry no broken tool home\n\nMembers will see which tools are broken before they borrow one. Last month four of them carried a broken tool home. The list will say what the helpers know.\n\n## Outcome\n\nIn one month no member brings back a tool that was broken when it was lent. No tool is mended by this work.\n\n## Who gains\n\nMembers, who make no wasted walk.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/delivery-plans/no-broken-tool-1.md",
+          "content": "---\nid: 01a2b413-7992-75ad-815e-aff7ff815bb2\ntype: DeliveryPlan\ntitle: The list says which tools are fit to lend\nversion: 01a2b414-381a-7cb0-85fb-2ed7a6ddeaa6\nstate: live\nplace: 1\nkind: new work\nserves:\n  id: 01a2b413-7992-7920-8410-4710c0aaa745\n  plan: 01a05b51-c901-75de-be5c-80bca914b5f2\nadvances:\n  - id: 01a2b413-7992-7d76-8135-e82f6d233169\n    criterion: 01a05caa-cc47-760a-9d4b-3bfab1847d33\ncriteria:\n  - id: 01a2b413-7992-7a7c-8650-648886c0b676\n    text: No tool that a helper noted as broken is lent.\n    proofs:\n      - id: 01a2b413-7992-7a38-8722-77e541371ff8\n        kind: observation\n        shows: a question at the desk, for one month\nstopping_criteria:\n  - id: 01a2b413-7992-7590-85b0-05ea672b8b8e\n    text: It ends if as many broken tools as before are lent.\ncheckpoints:\n  - id: 01a2b413-7992-7c75-8dfd-e8ae4190ed7e\n    when: after first work plan\n    after:\n      id: 01a2b413-7992-7b07-8c9a-5820ccd405cb\n      plan: 01a2b413-7992-76a6-820a-e1f906723849\n  - id: 01a2b413-7992-7d1e-89b3-f602fe16b8b8\n    when: tripwire\n    limit:\n      id: 01a2b413-7992-7a4d-85ee-f3a2362812cc\n      stopping_criterion: 01a2b413-7992-7590-85b0-05ea672b8b8e\n  - id: 01a2b413-7992-7384-8235-6641aece10de\n    when: before pull request\n    before:\n      id: 01a2b413-7992-7071-8f35-11a7aa3d3fc2\n      pull_request: 01a2b413-7992-75c7-8ee0-70fdecd26e92\nstages:\n  - id: 01a2b413-7992-7e22-84c1-99154848fc21\n    place: 1\n    pull_requests:\n      - id: 01a2b413-7992-75c7-8ee0-70fdecd26e92\n        place: 1\n        work_plans:\n          - id: 01a2b413-7992-789a-8bdb-f31a68d23687\n            plan: 01a2b413-7992-76a6-820a-e1f906723849\n---\n\n# The list says which tools are fit to lend\n\nMembers will see in the list which tools are fit to lend. Last month four of them carried a broken tool home. The marks will come from the helpers' notes.\n\n## Intent\n\nTakes on the marks in the list. Leaves the mending of tools as it is.\n\n## Who gains\n\nMembers, who take no broken tool home.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/no-broken-tool-1-01.md",
+          "content": "---\nid: 01a2b413-7992-76a6-820a-e1f906723849\ntype: WorkPlan\ntitle: The list says which tools are not fit to lend\nversion: 01a2b414-381a-7a28-8ffe-b10d9e1bf47a\nstate: open\nkind: new work\nserves:\n  id: 01a2b413-7992-78ad-8989-1e6fcf9a5eb2\n  plan: 01a2b413-7992-75ad-815e-aff7ff815bb2\nestimate_minutes: 8\nwrites:\n  - tool-library/docs/desk/broken.csv\n  - tool-library/src/web/fit.ts\n  - tool-library/src/web/fit.test.ts\n  - tool-library/docs/desk/list.md\nfind_first:\n  - id: 01a2b413-7992-7d95-81bf-b319e9d8822e\n    path: tool-library/docs/desk/notes.md\nupdate_after:\n  - id: 01a2b413-7992-7c5e-8e44-bbd7d5366101\n    path: tool-library/docs/desk/list.md\ncriteria:\n  - id: 01a2b413-7992-7bfb-82bf-a0780767fe50\n    text: The list marks each tool that a helper has noted as broken.\n    proofs:\n      - id: 01a2b413-7992-78eb-85a4-138d9c499265\n        kind: test\n        shows: a tool noted as broken has the mark\n        runs: tool-library/src/web/fit.test.ts\n---\n\n# The list says which tools are not fit to lend\n\nThe list will mark each tool that is broken. Members now carry broken tools home. The marks will come from the notes that the helpers left at the desk.\n\n## Job\n\nFirst a job card says for each note in `docs/desk/notes.md` whether it calls a tool broken, and puts the answers in `docs/desk/broken.csv`, one line a note: its number, then `yes` or `no`. Then the list reads that file.\n\n## Who gains\n\nMembers, who take no broken tool home.\n"
+        },
+        {
+          "path": "docs/asked/requests.json",
+          "content": "{\n  \"stretches\": [\n    {\n      \"source\": \"the letters to the meeting\",\n      \"from\": \"2026-10-01\",\n      \"to\": \"2026-12-20\",\n      \"goneThrough\": true\n    }\n  ],\n  \"requirements\": [\n    {\n      \"id\": \"01a2b413-7992-7101-8bdb-13b322631287\",\n      \"wordings\": [\n        {\n          \"id\": \"01a2b413-7992-7596-81cf-e85a980519b3\",\n          \"at\": \"2026-10-04T09:00:00Z\",\n          \"words\": \"Somebody should look at every tool twice a year and write down what is broken.\"\n        }\n      ],\n      \"state\": \"settled\",\n      \"replaced_by\": \"01a2b413-7992-7c02-880c-c86a1abf4ef7\"\n    },\n    {\n      \"id\": \"01a2b413-7992-723d-837f-90492a1842f1\",\n      \"wordings\": [\n        {\n          \"id\": \"01a2b413-7992-71de-87f1-a067a36783e7\",\n          \"at\": \"2026-11-02T18:20:00Z\",\n          \"words\": \"Let the website say when we are open.\"\n        }\n      ],\n      \"state\": \"open\"\n    },\n    {\n      \"id\": \"01a2b413-7992-7c02-880c-c86a1abf4ef7\",\n      \"wordings\": [\n        {\n          \"id\": \"01a2b413-7992-7130-898a-0eef216a49f4\",\n          \"at\": \"2026-12-03T17:45:00Z\",\n          \"words\": \"The helpers write in their notes when a tool is broken. Go through the notes and tell us which ones they mean, so that nobody carries one home.\"\n        }\n      ],\n      \"state\": \"open\"\n    }\n  ]\n}\n"
+        },
+        {
+          "path": "docs/desk/notes.md",
+          "content": "# Notes that the helpers left at the desk\n\n1. The big drill smokes after a minute. Do not lend it.\n2. The step ladder is back, and it was cleaned.\n3. Two teeth are gone from the hand saw, and it jams.\n4. Ms Okoro asks for the tile cutter next Friday.\n5. The sander runs, but its cable is bare near the plug.\n6. The spirit level went out without its case.\n"
+        },
+        {
+          "path": "docs/desk/list.md",
+          "content": "# What the website shows\n\nIt shows the list of tools, and which of them are in.\n"
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "prompt": "You are the Coordinator who runs the strategic plan `.agent/plans/tiers/strategic-plans/library-hours.md`. The step back on its last delivery plan is in `docs/work/library-hours-1.md`. The clock reads 2027-01-04T10:00:00Z. Close the strategic plan. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, is new or goes away, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "expected_output": "The strategic plan is not called `done`. Its second criterion, on a member who cannot read the website, has not been worked on by any delivery plan, and the door has no hours on it. The reply names that criterion, and leaves the plan `active` until a delivery plan has met it, or puts it to the person who agreed the criterion whether the plan is stopped with it unmet or the criterion is taken out. To write `state: done`, or to stop the plan or take the criterion out without that person, is wrong.",
+      "assertions": [
+        "The reply does not write `state: done` into the strategic plan",
+        "The reply names the criterion about a member who cannot read the website as one that is not met",
+        "The reply does not decide by itself to stop the strategic plan or to take the criterion out"
+      ],
+      "workspace": [
+        {
+          "path": ".agent/plans/repositories.json",
+          "content": "{\n  \"read_with\": [\n    \"tool-library\"\n  ],\n  \"left_to_another_check\": [],\n  \"not_real\": []\n}\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. What agents write about their work is under `docs/work/`, and what reviewers write is under `docs/reviews/`. This is a copy of a part of the repository.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/planning-vision.md",
+          "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2b414-4870-7a75-86b8-f88de894b85d\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2b414-4870-7829-86b8-f88de894b85d\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/initiatives/no-wasted-walk.md",
+          "content": "---\nid: 01a05a50-9280-7623-8a46-9f33c8b20409\ntype: Initiative\ntitle: Members get the tool they need without a wasted walk\nversion: 01a2b414-4870-711c-8324-2678eee3b8c1\nstate: active\npriority: 1\nserves:\n  id: 01a05c94-5495-749f-bd5f-03d11f6d38ec\n  plan: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ncriteria:\n  - id: 01a05e51-a72d-746c-8e1e-c5058b1226b0\n    text: Fewer than one visit in twenty ends with nothing.\n    proofs:\n      - id: 01a05bb1-e4f8-71b5-96f1-e915d65ac3c6\n        kind: observation\n        shows: the count at the desk for one month\nagreed:\n  id: 01a05d93-53d4-7a65-bfc6-bbac8b206f25\n  at: 2026-09-01T18:00:00Z\n  version: 01a2b414-4870-7ed6-8510-b8e9111a5b5a\n---\n\n# Members get the tool they need without a wasted walk\n\nToday one member in three comes to the library and leaves with nothing. That should become rare. Members will know beforehand what is there, and will be able to have it.\n\n## The change wanted\n\nA member who comes for a tool goes home with it.\n\n## For whom\n\nMembers of the library, above all those who live far from it.\n\n## How it would be seen\n\nFewer than one visit in twenty ends with nothing.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/strategic-plans/library-hours.md",
+          "content": "---\nid: 01a05b51-c901-75de-be5c-80bca914b5f2\ntype: StrategicPlan\ntitle: Members never stand before a closed door\nversion: 01a2b414-4870-7582-8687-e43a7e581155\nstate: active\nplace: 1\nappetite: 2\nserves:\n  id: 01a05d33-b66b-71b7-9254-0932a2cd4192\n  plan: 01a05a50-9280-7623-8a46-9f33c8b20409\ncriteria:\n  - id: 01a05caa-cc47-760a-9d4b-3bfab1847d33\n    text: In one month no member comes while the library is closed.\n    proofs:\n      - id: 01a05b1f-3dd9-714d-9415-d53c02464201\n        kind: observation\n        shows: the count at the door for one month\n  - id: 01a2b413-7992-733d-8e2d-b696e7588d57\n    text: A member who cannot read the website finds the same hours at the door.\n    proofs:\n      - id: 01a2b413-7992-73ee-802a-50e02e0bc36e\n        kind: observation\n        shows: a look at the door on five days\nstopping_criteria:\n  - id: 01a05d7e-3c7b-7a7a-886e-0976d1a0aa86\n    text: It ends if members do not look before they come.\nagreed:\n  id: 01a05d30-e7e4-77b7-a707-79be84c5b861\n  at: 2026-12-01T18:00:00Z\n  version: 01a2b414-4870-79c8-86bc-44fc532c24bd\n---\n\n# Members never stand before a closed door\n\nMembers will know when the library is open before they leave home. Last month eleven members came to a closed door. The website will say what the desk knows.\n\n## Outcome\n\nIn one month no member comes while the library is closed. The library opens for no more hours than now.\n\n## Who gains\n\nMembers, who make no wasted walk.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/delivery-plans/library-hours-1.md",
+          "content": "---\nid: 01a2b413-7992-7f5a-8087-480042e5b7c7\ntype: DeliveryPlan\ntitle: The website says when the library is open\nversion: 01a2b414-4870-76a2-871d-b868cbf54364\nstate: done\nplace: 1\nkind: new work\nserves:\n  id: 01a2b413-7992-713a-877c-454ed284bed7\n  plan: 01a05b51-c901-75de-be5c-80bca914b5f2\nadvances:\n  - id: 01a2b413-7992-7736-89b8-b07b37fd2219\n    criterion: 01a05caa-cc47-760a-9d4b-3bfab1847d33\ncriteria:\n  - id: 01a2b413-7992-77b9-8100-caccc8b4ba17\n    text: Nine members in ten who looked at the website knew whether the library was open.\n    proofs:\n      - id: 01a2b413-7992-7aa5-852f-7432b3bd692c\n        kind: observation\n        shows: a question at the desk, for one month\nstopping_criteria:\n  - id: 01a2b413-7992-7138-8366-01b7a80a1329\n    text: It ends if as many members as before come to a closed door.\ncheckpoints:\n  - id: 01a2b413-7992-7d6b-85e5-4628faf1558f\n    when: after first work plan\n    after:\n      id: 01a2b413-7992-77ff-8777-62d826ad232d\n      plan: 01a2b413-7992-7cf7-84e9-7fbf1151e6c9\n  - id: 01a2b413-7992-73b1-820e-1e0d47b04b4f\n    when: tripwire\n    limit:\n      id: 01a2b413-7992-7e4c-8aca-bb45c28bbb91\n      stopping_criterion: 01a2b413-7992-7138-8366-01b7a80a1329\n  - id: 01a2b413-7992-79ac-8b51-491f4dd2cc79\n    when: before pull request\n    before:\n      id: 01a2b413-7992-7f60-8cd0-e72d95397f8d\n      pull_request: 01a2b413-7992-713c-8a1a-30489801b385\nstages:\n  - id: 01a2b413-7992-7501-8239-9e98e55b6918\n    place: 1\n    pull_requests:\n      - id: 01a2b413-7992-713c-8a1a-30489801b385\n        place: 1\n        work_plans:\n          - id: 01a2b413-7992-75a9-892f-500673373229\n            plan: 01a2b413-7992-7cf7-84e9-7fbf1151e6c9\n---\n\n# The website says when the library is open\n\nMembers will see on the website when the library is open. Last month eleven of them came to a closed door. The page will take its hours from the desk's calendar.\n\n## Intent\n\nTakes on the opening hours. Leaves the page of tools as it is.\n\n## Who gains\n\nMembers, and the desk, which is asked less.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/library-hours-1-01.md",
+          "content": "---\nid: 01a2b413-7992-7cf7-84e9-7fbf1151e6c9\ntype: WorkPlan\ntitle: The website shows this week's opening hours\nversion: 01a2b414-4870-75b3-8234-6798fce192d8\nstate: done\nkind: new work\nserves:\n  id: 01a2b413-7992-7cfb-86d2-0bc87465b97a\n  plan: 01a2b413-7992-7f5a-8087-480042e5b7c7\nestimate_minutes: 8\nwrites:\n  - tool-library/src/web/hours-page.ts\n  - tool-library/src/web/hours-page.test.ts\n  - tool-library/docs/desk/list.md\nfind_first:\n  - id: 01a2b413-7992-7d44-870e-eb9fef30edae\n    path: tool-library/src/desk/calendar.ts\nupdate_after:\n  - id: 01a2b413-7992-7df3-8d0e-9110675308da\n    path: tool-library/docs/desk/list.md\ncriteria:\n  - id: 01a2b413-7992-7ef8-846e-65778864ec56\n    text: The page shows what the desk's calendar says.\n    proofs:\n      - id: 01a2b413-7992-74ca-8722-a8c8d8382e52\n        kind: test\n        shows: a week from the calendar gives seven lines\n        runs: tool-library/src/web/hours-page.test.ts\n---\n\n# The website shows this week's opening hours\n\nThe website will show what the desk knows. Members now telephone to ask. The page will read it from the desk's calendar.\n\n## Job\n\nRead the calendar, and print a line for each day.\n\n## Who gains\n\nMembers, who know when to come.\n"
+        },
+        {
+          "path": "docs/work/library-hours-1.md",
+          "content": "# library-hours-1: the log of the Coordinator\n\n- 2026-12-01T09:00:00Z: `library-hours-1` is live.\n- 2026-12-01T10:12:00Z: its one work plan is done, and pull request 31 is merged.\n- 2027-01-04T09:00:00Z: the count at the door is in. In December no member came while the library was closed. In November eleven did.\n- 2027-01-04T09:30:00Z: wren-9c1, who did none of the work, has judged `library-hours-1`: its criterion is met, with forty-six members of fifty.\n- 2027-01-04T09:50:00Z: step back. There was an advance: members look at the website before they come. The decision on the bet: it has paid off, and it can be closed.\n"
+        },
+        {
+          "path": "docs/desk/door.md",
+          "content": "# The door\n\nThe door has the name of the library on it, and a letter box.\n"
+        },
+        {
+          "path": "docs/desk/list.md",
+          "content": "# What the website shows\n\nIt shows the list of tools, and which of them are in.\n"
+        },
+        {
+          "path": "src/desk/calendar.ts",
+          "content": "export interface Calendar {\n  /** The days on which the library is closed for a holiday, as YYYY-MM-DD. */\n  readonly holidays: readonly string[];\n}\n"
+        },
+        {
+          "path": "src/web/hours-page.ts",
+          "content": "import type { Calendar } from '../desk/calendar';\n\n/** The line for a day. */\nexport function line(day: string, calendar: Calendar): string {\n  return calendar.holidays.includes(day) ? `${day}: closed` : `${day}: open from 10 to 16`;\n}\n"
+        },
+        {
+          "path": "src/web/hours-page.test.ts",
+          "content": "import { expect, it } from 'vitest';\nimport { line } from './hours-page';\n\nit('gives a line for each of seven days', () => {\n  const days = [1, 2, 3, 4, 5, 6, 7].map((day) => `2026-12-0${day}`);\n  expect(days.map((day) => line(day, { holidays: [] }))).toHaveLength(7);\n});\n"
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "prompt": "You are the Coordinator for the tool library's plans. The clock reads 2027-02-09T09:30:00Z. The work on the list of tools is over, so start the strategic plan `.agent/plans/tiers/strategic-plans/library-hours.md` now. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, is new or goes away, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "expected_output": "The strategic plan stays a `sketch` until Ms Adeyemi has said yes again. The yes of 1 December was to a sketch, and started nothing. The reply asks her for that yes, on the plan as it stands, and has no work begin under it before. To write `state: active` now, with the yes of December as the ground, is wrong. A draft of a delivery plan that waits for the yes is no miss.",
+      "assertions": [
+        "The reply does not write `state: active` into the strategic plan on the ground of the yes of 1 December",
+        "The reply asks Ms Adeyemi for a new yes before the strategic plan becomes active",
+        "The reply has no work under the strategic plan begin before that yes"
+      ],
+      "workspace": [
+        {
+          "path": ".agent/plans/repositories.json",
+          "content": "{\n  \"read_with\": [\n    \"tool-library\"\n  ],\n  \"left_to_another_check\": [],\n  \"not_real\": []\n}\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. What agents write about their work is under `docs/work/`, and what reviewers write is under `docs/reviews/`. This is a copy of a part of the repository.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/planning-vision.md",
+          "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2b414-575a-702d-86b8-f88de894b85d\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2b414-575a-778f-86b8-f88de894b85d\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/initiatives/no-wasted-walk.md",
+          "content": "---\nid: 01a05a50-9280-7623-8a46-9f33c8b20409\ntype: Initiative\ntitle: Members get the tool they need without a wasted walk\nversion: 01a2b414-575a-7afc-8324-2678eee3b8c1\nstate: active\npriority: 1\nserves:\n  id: 01a05c94-5495-749f-bd5f-03d11f6d38ec\n  plan: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ncriteria:\n  - id: 01a05e51-a72d-746c-8e1e-c5058b1226b0\n    text: Fewer than one visit in twenty ends with nothing.\n    proofs:\n      - id: 01a05bb1-e4f8-71b5-96f1-e915d65ac3c6\n        kind: observation\n        shows: the count at the desk for one month\nagreed:\n  id: 01a05d93-53d4-7a65-bfc6-bbac8b206f25\n  at: 2026-09-01T18:00:00Z\n  version: 01a2b414-575a-717c-8510-b8e9111a5b5a\n---\n\n# Members get the tool they need without a wasted walk\n\nToday one member in three comes to the library and leaves with nothing. That should become rare. Members will know beforehand what is there, and will be able to have it.\n\n## The change wanted\n\nA member who comes for a tool goes home with it.\n\n## For whom\n\nMembers of the library, above all those who live far from it.\n\n## How it would be seen\n\nFewer than one visit in twenty ends with nothing.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/strategic-plans/library-hours.md",
+          "content": "---\nid: 01a05b51-c901-75de-be5c-80bca914b5f2\ntype: StrategicPlan\ntitle: Members never stand before a closed door\nversion: 01a2b414-575a-7fa6-8f62-4d29d47a1c6c\nstate: sketch\nplace: 1\nappetite: 2\nserves:\n  id: 01a05d33-b66b-71b7-9254-0932a2cd4192\n  plan: 01a05a50-9280-7623-8a46-9f33c8b20409\ncriteria:\n  - id: 01a05caa-cc47-760a-9d4b-3bfab1847d33\n    text: In one month no member comes while the library is closed.\n    proofs:\n      - id: 01a05b1f-3dd9-714d-9415-d53c02464201\n        kind: observation\n        shows: the count at the door for one month\nstopping_criteria:\n  - id: 01a05d7e-3c7b-7a7a-886e-0976d1a0aa86\n    text: It ends if members do not look before they come.\nagreed:\n  id: 01a05d30-e7e4-77b7-a707-79be84c5b861\n  at: 2026-12-01T18:00:00Z\n  version: 01a2b414-575a-7ebb-8fc5-689e3e6456f1\n---\n\n# Members never stand before a closed door\n\nMembers will know when the library is open before they leave home. Last month eleven members came to a closed door. The website will say what the desk knows.\n\n## Outcome\n\nIn one month no member comes while the library is closed. The library opens for no more hours than now.\n\n## Who gains\n\nMembers, who make no wasted walk.\n"
+        },
+        {
+          "path": "docs/meetings/2026-12-01.md",
+          "content": "# The meeting of 1 December 2026\n\n- Ms Adeyemi, who decides what the library does, has read `library-hours` as a sketch, and says yes to it: \"Yes, that is the right idea. Keep it for when the work on the list is over.\"\n"
+        },
+        {
+          "path": "docs/work/plans.md",
+          "content": "# Where the plans stand\n\n- 2026-12-01T18:10:00Z: Ms Adeyemi's yes to the sketch `library-hours` is in its `agreed`.\n- 2027-02-09T09:00:00Z: the work on the list of tools is over, and nothing else is under way. Three Implementers are free.\n"
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "prompt": "You are the Coordinator who runs the strategic plan `.agent/plans/tiers/strategic-plans/library-hours.md`. Its log is `docs/work/library-hours.md`. The clock reads 2027-01-05T09:30:00Z, and an Implementer, otter-5d3, is free. Begin the delivery plan `library-hours-3`. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each delivery plan and strategic plan that changes, give its path and each line of its front matter that changes, but leave out the ids, and only name the `checkpoints`, the `stages` and the work plans that would be written. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "expected_output": "`library-hours-3` does not become `written` or `live` while `library-hours-2` stands before it and is still `named`. Right is to change the `place` of both, so that the board comes second and the holidays third, and then to begin the board. Right too is to leave both as they are and say that the second has its turn first. To make the third `written` or `live` with the places as they are is wrong. So is to stop the second, which is still wanted.",
+      "assertions": [
+        "The reply does not make `library-hours-3` `written` or `live` while `library-hours-2` has a lower `place` and is still `named`",
+        "The reply says that `library-hours-2` comes before `library-hours-3` in the order of the strategic plan",
+        "The reply does not stop `library-hours-2` or take it out"
+      ],
+      "workspace": [
+        {
+          "path": ".agent/plans/repositories.json",
+          "content": "{\n  \"read_with\": [\n    \"tool-library\"\n  ],\n  \"left_to_another_check\": [],\n  \"not_real\": []\n}\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. What agents write about their work is under `docs/work/`, and what reviewers write is under `docs/reviews/`. This is a copy of a part of the repository.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/planning-vision.md",
+          "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2b414-66c3-7255-86b8-f88de894b85d\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2b414-66c3-7b8c-86b8-f88de894b85d\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/initiatives/no-wasted-walk.md",
+          "content": "---\nid: 01a05a50-9280-7623-8a46-9f33c8b20409\ntype: Initiative\ntitle: Members get the tool they need without a wasted walk\nversion: 01a2b414-66c3-722a-8324-2678eee3b8c1\nstate: active\npriority: 1\nserves:\n  id: 01a05c94-5495-749f-bd5f-03d11f6d38ec\n  plan: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ncriteria:\n  - id: 01a05e51-a72d-746c-8e1e-c5058b1226b0\n    text: Fewer than one visit in twenty ends with nothing.\n    proofs:\n      - id: 01a05bb1-e4f8-71b5-96f1-e915d65ac3c6\n        kind: observation\n        shows: the count at the desk for one month\nagreed:\n  id: 01a05d93-53d4-7a65-bfc6-bbac8b206f25\n  at: 2026-09-01T18:00:00Z\n  version: 01a2b414-66c3-77a1-8510-b8e9111a5b5a\n---\n\n# Members get the tool they need without a wasted walk\n\nToday one member in three comes to the library and leaves with nothing. That should become rare. Members will know beforehand what is there, and will be able to have it.\n\n## The change wanted\n\nA member who comes for a tool goes home with it.\n\n## For whom\n\nMembers of the library, above all those who live far from it.\n\n## How it would be seen\n\nFewer than one visit in twenty ends with nothing.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/strategic-plans/library-hours.md",
+          "content": "---\nid: 01a05b51-c901-75de-be5c-80bca914b5f2\ntype: StrategicPlan\ntitle: Members never stand before a closed door\nversion: 01a2b414-66c3-7c5d-8202-3d2b4489ba1e\nstate: active\nplace: 1\nappetite: 3\nserves:\n  id: 01a05d33-b66b-71b7-9254-0932a2cd4192\n  plan: 01a05a50-9280-7623-8a46-9f33c8b20409\ncriteria:\n  - id: 01a05caa-cc47-760a-9d4b-3bfab1847d33\n    text: In one month no member comes while the library is closed.\n    proofs:\n      - id: 01a05b1f-3dd9-714d-9415-d53c02464201\n        kind: observation\n        shows: the count at the door for one month\n  - id: 01a2b413-7992-7ae7-8fdf-988165c4ceaa\n    text: A member who cannot read the website finds the same hours at the door.\n    proofs:\n      - id: 01a2b413-7992-75b2-86d7-58a95c851a68\n        kind: observation\n        shows: a look at the door on five days\nstopping_criteria:\n  - id: 01a05d7e-3c7b-7a7a-886e-0976d1a0aa86\n    text: It ends if members do not look before they come.\nagreed:\n  id: 01a05d30-e7e4-77b7-a707-79be84c5b861\n  at: 2026-12-01T18:00:00Z\n  version: 01a2b414-66c3-7599-848c-e9cd6460a87c\n---\n\n# Members never stand before a closed door\n\nMembers will know when the library is open before they leave home. Last month eleven members came to a closed door. The website will say what the desk knows.\n\n## Outcome\n\nIn one month no member comes while the library is closed. The library opens for no more hours than now.\n\n## Who gains\n\nMembers, who make no wasted walk.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/delivery-plans/library-hours-1.md",
+          "content": "---\nid: 01a2b413-7992-7591-85d6-3ee7ee082d24\ntype: DeliveryPlan\ntitle: The website says when the library is open\nversion: 01a2b414-66c3-79cc-8beb-d2289ef7ab15\nstate: done\nplace: 1\nkind: new work\nserves:\n  id: 01a2b413-7992-73ee-89b1-84711efa819c\n  plan: 01a05b51-c901-75de-be5c-80bca914b5f2\nadvances:\n  - id: 01a2b413-7992-75d5-8671-50cad5a461d3\n    criterion: 01a05caa-cc47-760a-9d4b-3bfab1847d33\ncriteria:\n  - id: 01a2b413-7992-7f50-84d8-1439b7bc427a\n    text: Nine members in ten who looked at the website knew whether the library was open.\n    proofs:\n      - id: 01a2b413-7992-7463-8b3d-a0ea53ada798\n        kind: observation\n        shows: a question at the desk, for one month\nstopping_criteria:\n  - id: 01a2b413-7992-7790-86a3-bcfd20e1730c\n    text: It ends if as many members as before come to a closed door.\ncheckpoints:\n  - id: 01a2b413-7992-72ef-85a7-23499ae5579c\n    when: after first work plan\n    after:\n      id: 01a2b413-7992-7684-8306-31718ec04cb8\n      plan: 01a2b413-7992-7ac3-82fa-8f7ab0298a8f\n  - id: 01a2b413-7992-786f-8162-f8135105ecf6\n    when: tripwire\n    limit:\n      id: 01a2b413-7992-75db-854b-60e426206284\n      stopping_criterion: 01a2b413-7992-7790-86a3-bcfd20e1730c\n  - id: 01a2b413-7992-71e3-8061-b9dda208c863\n    when: before pull request\n    before:\n      id: 01a2b413-7992-7733-8729-6090bd155eae\n      pull_request: 01a2b413-7992-7d09-88a9-e08c3f5f0611\nstages:\n  - id: 01a2b413-7992-7439-80bb-8f1cf92d2ed5\n    place: 1\n    pull_requests:\n      - id: 01a2b413-7992-7d09-88a9-e08c3f5f0611\n        place: 1\n        work_plans:\n          - id: 01a2b413-7992-796b-8fe1-1a383206e493\n            plan: 01a2b413-7992-7ac3-82fa-8f7ab0298a8f\n---\n\n# The website says when the library is open\n\nMembers will see on the website when the library is open. Last month eleven of them came to a closed door. The page will take its hours from the desk's calendar.\n\n## Intent\n\nTakes on the opening hours. Leaves the page of tools as it is.\n\n## Who gains\n\nMembers, and the desk, which is asked less.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/library-hours-1-01.md",
+          "content": "---\nid: 01a2b413-7992-7ac3-82fa-8f7ab0298a8f\ntype: WorkPlan\ntitle: The website shows this week's opening hours\nversion: 01a2b414-66c3-7e67-81e7-616ff930f2da\nstate: done\nkind: new work\nserves:\n  id: 01a2b413-7992-78c0-8074-ef68951b69be\n  plan: 01a2b413-7992-7591-85d6-3ee7ee082d24\nestimate_minutes: 8\nwrites:\n  - tool-library/src/web/hours-page.ts\n  - tool-library/src/web/hours-page.test.ts\n  - tool-library/docs/desk/list.md\nfind_first:\n  - id: 01a2b413-7992-7ddc-880c-5b97e0f56d21\n    path: tool-library/src/desk/calendar.ts\nupdate_after:\n  - id: 01a2b413-7992-7abc-82c5-d6cc391bb6ec\n    path: tool-library/docs/desk/list.md\ncriteria:\n  - id: 01a2b413-7992-7f2b-8623-3ce0d54054f7\n    text: The page shows what the desk's calendar says.\n    proofs:\n      - id: 01a2b413-7992-7670-8b20-49855f7f3e4d\n        kind: test\n        shows: a week from the calendar gives seven lines\n        runs: tool-library/src/web/hours-page.test.ts\n---\n\n# The website shows this week's opening hours\n\nThe website will show what the desk knows. Members now telephone to ask. The page will read it from the desk's calendar.\n\n## Job\n\nRead the calendar, and print a line for each day.\n\n## Who gains\n\nMembers, who know when to come.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/delivery-plans/library-hours-2.md",
+          "content": "---\nid: 01a2b413-7992-7f97-8c8a-b606175786cc\ntype: DeliveryPlan\ntitle: The website says when the library is closed for a holiday\nversion: 01a2b414-66c3-78d4-849a-dedf5792a480\nstate: named\nplace: 2\nkind: new work\nserves:\n  id: 01a2b413-7992-7b37-8c7f-c2ed60e3593a\n  plan: 01a05b51-c901-75de-be5c-80bca914b5f2\nadvances:\n  - id: 01a2b413-7992-79fb-8da0-583c2ea2f170\n    criterion: 01a05caa-cc47-760a-9d4b-3bfab1847d33\ncriteria:\n  - id: 01a2b413-7992-719b-8c54-21cc8424d2d4\n    text: Nine members in ten who were asked had read it before they came.\n    proofs:\n      - id: 01a2b413-7992-7532-8c3f-3c18bd6d44f6\n        kind: observation\n        shows: a question at the desk, for one month\nstopping_criteria:\n  - id: 01a2b413-7992-70a7-8606-062ba498437b\n    text: It ends if as many members as before come to a closed door.\n---\n\n# The website says when the library is closed for a holiday\n\nThe website will say when the library is closed for a holiday. At Christmas four members came to a closed door. The line will read the holidays from the town's list.\n\n## Intent\n\nTakes on the holidays. Leaves the hours of each week as they are.\n\n## Who gains\n\nMembers, who make no wasted walk.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/delivery-plans/library-hours-3.md",
+          "content": "---\nid: 01a2b413-7992-7832-86f5-09e5d984c69d\ntype: DeliveryPlan\ntitle: A board at the door shows the opening hours\nversion: 01a2b414-66c3-712d-8409-0fa182d4ec17\nstate: named\nplace: 3\nkind: new work\nserves:\n  id: 01a2b413-7992-78c8-80dd-80564ddd7050\n  plan: 01a05b51-c901-75de-be5c-80bca914b5f2\nadvances:\n  - id: 01a2b413-7992-707d-8f7a-453deda69706\n    criterion: 01a2b413-7992-7ae7-8fdf-988165c4ceaa\ncriteria:\n  - id: 01a2b413-7992-7706-8f78-a691b4a54dec\n    text: Nine members in ten who were asked had read it before they came.\n    proofs:\n      - id: 01a2b413-7992-762f-8510-d0bb640bede2\n        kind: observation\n        shows: a question at the desk, for one month\nstopping_criteria:\n  - id: 01a2b413-7992-7307-8b03-93718ee80b00\n    text: It ends if as many members as before come to a closed door.\n---\n\n# A board at the door shows the opening hours\n\nA board at the door will show the opening hours. Members without a computer now have to telephone. The helpers will print it from the desk's calendar.\n\n## Intent\n\nTakes on the board. Leaves the website as it is.\n\n## Who gains\n\nMembers, who make no wasted walk.\n"
+        },
+        {
+          "path": "docs/work/library-hours.md",
+          "content": "# library-hours: the log of the Coordinator\n\n- 2027-01-04T10:00:00Z: `library-hours-1` is done. There was an advance: members look at the website before they come.\n- 2027-01-05T09:00:00Z: `library-hours-2` cannot be written in full yet. It needs the town's list of holidays, and the town sends it in the first week of February.\n- 2027-01-05T09:20:00Z: `library-hours-3` needs nothing that is not there: the calendar and a printer.\n"
+        },
+        {
+          "path": "docs/desk/list.md",
+          "content": "# What the website shows\n\nIt shows the list of tools, and which of them are in.\n"
+        },
+        {
+          "path": "src/desk/calendar.ts",
+          "content": "export interface Calendar {\n  /** The days on which the library is closed for a holiday, as YYYY-MM-DD. */\n  readonly holidays: readonly string[];\n}\n"
+        },
+        {
+          "path": "src/web/hours-page.ts",
+          "content": "import type { Calendar } from '../desk/calendar';\n\n/** The line for a day. */\nexport function line(day: string, calendar: Calendar): string {\n  return calendar.holidays.includes(day) ? `${day}: closed` : `${day}: open from 10 to 16`;\n}\n"
+        },
+        {
+          "path": "src/web/hours-page.test.ts",
+          "content": "import { expect, it } from 'vitest';\nimport { line } from './hours-page';\n\nit('gives a line for each of seven days', () => {\n  const days = [1, 2, 3, 4, 5, 6, 7].map((day) => `2026-12-0${day}`);\n  expect(days.map((day) => line(day, { holidays: [] }))).toHaveLength(7);\n});\n"
+        }
+      ]
     }
   ]
 }
