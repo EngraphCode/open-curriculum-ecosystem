@@ -110,8 +110,8 @@ at the top. Fields:
   untagged platform session id on cloud seats; the harness session id
   otherwise — PDR-027, 2026-08-24 amendment), if available; `unknown`
   otherwise.
-- `agent_name` — optional name for the agent-on-this-thread; chosen
-  by the owner or a descriptive default.
+- `agent_name` — the agent's name, always written; the human engineer
+  need not choose it.
 - `id` — the session's full UUID. With `agent_name` it is the identity
   key; the rule below says when a row is updated and when one is added.
 - `role` — free-form short label (e.g. `drafter`, `executor`,

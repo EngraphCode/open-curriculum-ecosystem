@@ -24,6 +24,12 @@ records and no other file. Look things up yourself, with searches and read-only 
 GitHub commands. Merge a finished pull request with `merge-bot merge`, once and in the
 background. Every other act goes to a delegate with a brief.
 
+Before the first commit of your records, write your own row in the record of each thread
+whose work you coordinate, in the worktree cut for your records; no delegate writes it, and
+you change no other row. How: open
+`.agent/skills/start-right/references/claims-and-identity.md`, again if you have read it
+before.
+
 Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):
 
 - One plain command per call: a joined line can stop at a permission prompt that nobody answers. Put longer work in a script file and run it, if you have a tool that writes files and your role lets you write one; otherwise make several plain calls. Never script a stopped or refused command to get past the stop. Never write a zsh expansion with a flag in brackets, such as `${(f)name}`.

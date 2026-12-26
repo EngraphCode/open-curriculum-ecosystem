@@ -336,8 +336,8 @@ role last emitted any event (heartbeat or substantive) within the staleness
 threshold. Identity rows live in thread records per
 [PDR-027](../practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md)
 and the
-[`register-identity-on-thread-join`](../rules/register-identity-on-thread-join.md)
-tripwire. **Liveness is read from the heartbeat / event-recency stream (PDR-078),
+[`claims-and-identity.md`](../skills/start-right/references/claims-and-identity.md)
+page. **Liveness is read from the heartbeat / event-recency stream (PDR-078),
 NOT computed from a claim's `claimed_at` + `freshness_seconds` window** — that
 window is claim-currency housekeeping that outlives the process, and reading it as
 agent liveness is the F-44 "freshness ≠ liveness" SAFETY bug. A claim itself is an

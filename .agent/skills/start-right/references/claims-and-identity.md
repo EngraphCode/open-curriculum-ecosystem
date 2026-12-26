@@ -35,9 +35,27 @@ says). A seat whose live peers can all
 be messaged directly opens its claim with `--direct-messaging`, in place of a live watcher
 ([`comms-all-channels-watcher`](../../../rules/comms-all-channels-watcher.md)).
 
-Your PDR-027 identity row goes on the branch of the session's work, with its first
-records commit there. A session whose work has no thread writes no row: its claim
-carries its identity. When you write the row, use an existing owner-assigned
+With your first records commit in this repository, on the branch of your work, put yourself
+in the identity table of each thread whose work you do, also in passing; to read a record or
+mend a link in it is not that. Find the threads from the tables of active and paused threads in
+`.agent/memory/operational/repo-continuity.md`, not from memory. Keep the table's own columns. If
+a row has your name and id, or, where it shows no id, your name and `session_id_prefix`, set its
+`last_session` to today, and its model if that changed; otherwise add a row. Never change another
+session's row. Work with no thread writes no row: your claim carries your identity. If another
+agent started you, write no row unless your brief asks for one: the identity tool may give you
+your starter's name. A name comes from the tool or the owner, an id only from the tool; a seed is
+the harness's own session id, never one made up. With no seed, write `unknown` as the prefix, ask
+whoever briefed you for a name, and go on with the work. The `role` is a short label, with any
+pronouns that you have declared; this repository is public, so nothing private goes in it.
+
+`session_id_prefix` is the bare first six characters of the seed (on a cloud seat the platform's
+session id, `CLAUDE_CODE_REMOTE_SESSION_ID`, without its type tag; elsewhere the harness's session
+id), or `unknown`, never the longer token that screens show. It matches a row only where the row
+has no `id`.
+
+A Coordinator writes its own row, in the worktree cut for its records.
+
+When you write the row, use an existing owner-assigned
 `agent_name` if one matches. Otherwise derive a session display name with
 `pnpm agent-tools:agent-identity --platform <label> --format display`, the label
 your platform (`claude-code`, `codex`, or another harness's label). This command and
@@ -64,10 +82,16 @@ example:
 pnpm agent-tools:collaboration-state -- identity preflight --platform claude-code --model <model-id>
 ```
 
+On Codex the same command takes `--platform codex --model GPT-5`, before any shared write.
+
 Codex sessions with `CODEX_THREAD_ID` available must not write new thread rows
 or collaboration state as `Codex` / `unknown`; use the derived `agent_name` and
 `session_id_prefix`. Codex `SessionStart` hooks may inject the same block as
 developer context, but the preflight command remains the correctness check.
+
+A session's prefix lasts and its name can change. Where the two do not agree in a record or a
+message, say so there or in your hand-back, change no row for it, and go on; the work is the
+prefix's. For a session that is gone and has no id, cite the prefix and not the name.
 
 Before staging or committing, which a Coordinator leaves to a delegate, use the always-active commit skill. Commit in a
 worktree: the primary checkout stays on the default branch, and the hook refuses

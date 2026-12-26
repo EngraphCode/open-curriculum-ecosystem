@@ -116,6 +116,14 @@ carries a budget.**
    drain it to its durable home — never to trim the substance
    (conservation invariant; PDR-046).
 
+## Amendment Log
+
+- **2026-12-26 — a few duties may stand in the entry files.** Clause 2
+  has one exception. A duty that holds at every moment, and so has no
+  step of a skill to stand at, may stand as a short text in the
+  platform's entry files. Each is measured before it is added, and each
+  needs the owner's yes. Everything else still loads when it is used.
+
 ## Scope
 
 **Adopter scope**: every Practice-bearing repo on every platform that
