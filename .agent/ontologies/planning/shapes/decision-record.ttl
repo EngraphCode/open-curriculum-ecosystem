@@ -21,8 +21,8 @@ rule:decision-record-no-other a sh:NodeShape ;
   sh:targetClass plan:DecisionRecord ;
   sh:closed true ;
   sh:ignoredProperties (
-    rdf:type plan:title
+    rdf:type plan:title plan:answersRequest
     plan:pageHeading plan:readFrom plan:filePath
   ) ;
   sh:severity sh:Violation ;
-  sh:message "The front matter of a decision record has `id`, `type` and `title` and no other field." .
+  sh:message "The front matter of a decision record has `id`, `type`, `title` and `requests` and no other field." .

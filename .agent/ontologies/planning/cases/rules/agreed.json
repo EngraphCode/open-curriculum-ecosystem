@@ -1341,6 +1341,30 @@
               "to": "(other-book.png)"
             }
           ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/planning-vision.md",
+              "from": "title: The vision of the tool library\n",
+              "to": "title: The vision of the tool library\nrequests:\n  - id: {new1}\n    request: {request}\n"
+            },
+            {
+              "in": "example/planning-vision.md",
+              "from": "A street that shares its tools.",
+              "to": "A street that lends its tools."
+            },
+            {
+              "keep": "agreement",
+              "of": "example/planning-vision.md"
+            }
+          ]
         }
       ],
       "twins": [
@@ -1579,6 +1603,20 @@
           },
           {
             "do": "the book is written out, with a work plan of its own"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/planning-vision.md",
+            "from": "title: The vision of the tool library\n",
+            "to": "title: The vision of the tool library\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/planning-vision.md"
           }
         ]
       ]

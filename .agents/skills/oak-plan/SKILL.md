@@ -48,7 +48,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 3. Where it is not settled what the work is good for, go to `user-value`; where it is not settled what a thing that a step relies on must do, go to `specification`. Never invent the answer in the plan. Only the steps that rest on it wait.
 4. Take each question that is left through the decision lenses of `principles.md`, and write the answer into the plan with the lens that gave it. Ask the owner only what they leave open, or what is the owner's alone.
 
-**For any plan but a vision or a job card, first [look up the owner's requests](../../../.agent/skills/planning/plan/references/requests.md) that it answers.**
+**For any plan, and for a decision record, first [look up the owner's requests](../../../.agent/skills/planning/plan/references/requests.md) that it answers.**
 
 ### 2. Find where the work belongs
 

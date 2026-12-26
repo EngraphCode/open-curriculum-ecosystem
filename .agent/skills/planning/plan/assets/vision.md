@@ -30,6 +30,13 @@ agreed:
   # The version of what was agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
   # `agreed` has one `version`: that of what was agreed to.
   version:
+# Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card.
+# Such as `- request: ...`.
+requests:
+  - id: new
+    # The `id` of the request that the link leads to.
+    # An entry of `requests` has one `request`: the `id` of the request, a UUIDv7 in lower case, copied from the register of requests. A plan that answers two requests has two entries.
+    request:
 # A decision record that the plan relies on.
 # Such as `- record: ...`.
 decision_records:

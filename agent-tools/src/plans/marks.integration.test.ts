@@ -259,6 +259,13 @@ describe('what the marks of a plan leave out', () => {
     );
   });
 
+  it('stays that of a job card when a request is found later that it answers', async () => {
+    const card = changed('type: WorkPlan', 'type: JobCard');
+    const more = `state: open\nrequests:\n  - id: ${REQUEST_LINK}\n    request: a list`;
+
+    expect(await markOf(card.replace('state: open', more))).toStrictEqual(await markOf(card));
+  });
+
   it.each([
     ['its title', 'title: Write the terms', 'title: Write them'],
     ['its level', 'type: WorkPlan', 'type: DeliveryPlan'],

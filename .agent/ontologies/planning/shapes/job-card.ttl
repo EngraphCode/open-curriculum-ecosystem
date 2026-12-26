@@ -142,7 +142,7 @@ rule:job-card-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:title plan:hasVersion
-    plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:leftEmpty plan:hasStep plan:hasCriterion plan:hasStoppingCriterion plan:hasDocument
+    plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:leftEmpty plan:hasStep plan:hasCriterion plan:hasStoppingCriterion plan:answersRequest plan:hasDocument
     plan:whoGains
     plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
     plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath

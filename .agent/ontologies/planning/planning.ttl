@@ -86,7 +86,7 @@ plan:WorkPlan a owl:Class ;
 plan:JobCard a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7186-880b-cba9e776808b" ;
   rdfs:label "Job card"@en ;
-  skos:definition "A closed list of steps for near-deterministic work: one thing to recognise, and nothing to choose, so that whoever runs it needs no judgement of their own. It is decision complete and action complete: whoever runs it needs only the card and what it names, chooses nothing and starts nobody. Nothing in it is ever changed but its `state`, and it is replaced by another card."@en ;
+  skos:definition "A closed list of steps for near-deterministic work: one thing to recognise, and nothing to choose, so that whoever runs it needs no judgement of their own. It is decision complete and action complete: whoever runs it needs only the card and what it names, chooses nothing and starts nobody. Nothing in it is ever changed but its `state` and its `requests`, and it is replaced by another card."@en ;
   rdfs:subClassOf plan:Plan ;
   plan:filePattern "^job-cards/[^/]+[.]md$" ;
   plan:maxLines 60 ;
@@ -565,8 +565,8 @@ plan:hasDecisionRecord a owl:ObjectProperty ;
 plan:answersRequest a owl:ObjectProperty ;
   dcterms:identifier "01a2b0de-6d9b-74fc-8fe6-cac6da064a78" ;
   rdfs:label "requests"@en ;
-  skos:definition "Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
+  skos:definition "Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard plan:DecisionRecord ) ] ;
   rdfs:range plan:RequestLink ;
   rdfs:subPropertyOf plan:holds ;
   skos:example "- request: ..." .
@@ -1827,7 +1827,7 @@ plan:hasCheckpointStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7075-
 plan:hasStageStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7b24-b91d-0bb4a30c656c" ; plan:ofProperty plan:hasStage ; plan:staysFrom plan:never ;
   plan:staysBecause "A job may be split, added or dropped while the plan is under way. Where the human engineer agreed to the plan, the agreement covers them." .
 plan:hasStepStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7f83-a1d0-23f62da1b144" ; plan:ofProperty plan:hasStep ; plan:staysFrom plan:never ;
-  plan:staysBecause "Nothing in a job card changes but its `state`, which `card-never-changed` sees to." .
+  plan:staysBecause "Nothing in a job card changes but its `state` and its `requests`, which `card-never-changed` sees to." .
 plan:leavesUnmetStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7c18-a4a1-1f0654a24fac" ; plan:ofProperty plan:leavesUnmet ; plan:staysFrom plan:never ;
   plan:staysBecause "That a criterion was missed may be seen only after the plan was stopped." .
 plan:waitsForStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7481-98d5-02866a64e3c9" ; plan:ofProperty plan:waitsFor ; plan:staysFrom plan:never ;
