@@ -133,6 +133,26 @@
               "do": "the sign was stopped and is done"
             }
           ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        runs: example/scripts/pairs.ts\n",
+              "to": "        runs: another/tests/pairs.test.ts\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -197,6 +217,38 @@
           },
           {
             "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "{{stopped, with the reason}}"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        runs: example/scripts/pairs.ts\n",
+            "to": "        runs: another/tests/pairs.test.ts\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "mainHeldThis": true
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        runs: example/scripts/pairs.ts\n",
+            "to": "        runs: another/tests/pairs.test.ts\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
+          },
+          {
+            "in": "example/work-plans/list.md",
             "from": "state: open\n",
             "to": "{{stopped, with the reason}}"
           }
@@ -661,6 +713,41 @@
               "to": "criteria:\n  - id: {new5}\n    text: The page is read.\n    proofs:\n      - id: {new6}\n        kind: test\n        shows: It is so.\n        runs: example/tests/loans.test.ts\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        runs: example/scripts/pairs.ts\n",
+              "to": "{{what a test that is not there runs}}"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ],
+          "says": {
+            "example/job-cards/which-names.md": "The job of this card has ended with what it promised, and one of the card's proofs runs `example/tests/loans.test.ts`, which is not there. Put the file there, or mend its path, the capital letters too. Until the file is there, leave the `state` of the job and the proof as they were."
+          }
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        runs: example/scripts/pairs.ts\n",
+              "to": "{{what a test that is not there runs}}"
+            }
+          ]
         }
       ],
       "twins": [
@@ -1009,6 +1096,63 @@
             "in": "example/work-plans/label.md",
             "from": "criteria:\n",
             "to": "criteria:\n  - id: {new5}\n    text: The page is read.\n    proofs:\n      - id: {new6}\n        kind: test\n        shows: It is so.\n        runs: example/tests/loans.test.ts\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        runs: example/scripts/pairs.ts\n",
+            "to": "{{what a test that is not there runs}}"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "{{the script of the step}}",
+            "to": "    script: example/scripts/none.ts\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "mainHeldThis": true
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "{{the script of the step}}",
+            "to": "    script: example/scripts/none.ts\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        runs: example/scripts/pairs.ts\n",
+            "to": "{{what a test that is not there runs}}"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "{{the script of the step}}",
+            "to": "    script: example/scripts/none.ts\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "{{stopped, with the reason}}"
           }
         ]
       ]
