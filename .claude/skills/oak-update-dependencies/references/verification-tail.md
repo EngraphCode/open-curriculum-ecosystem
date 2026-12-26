@@ -57,7 +57,7 @@ Part of [the `update-dependencies` skill](../SKILL.md). Read this before the pul
 - **A wave of several PRs**: the owner sanctioned stacks on 2026-08-11
   ("where appropriate"). A later Director's ruling bases every
   pull request on the default branch, since the merge tool cannot merge a
-  stack, and it is followed until he has settled the two. They merge one at
+  stack, and it is followed until the owner has settled the two. They merge one at
   a time. Where the next one then needs the default
   branch, merge it in, never rebase:
   its tip moves, so settle and count it again before it merges.

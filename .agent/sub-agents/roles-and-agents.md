@@ -103,7 +103,8 @@ a survey whose worth nobody had asked about.
    found out by a fleet: many agents guess alike, and their agreement decides nothing.
 2. **Read three to five units yourself** before you build an instrument for all of them. If a fleet is still warranted,
    prefer a few agents with sharp questions to many with broad ones, and put cheap checks together as a list for one
-   agent; the several judges that a drop for good needs stay. Name the model and the effort of each, as "When You Start Several Agents" in `templates/coordinator.md` says.
+   agent; the several judges that a drop for good needs stay. Name the model and the effort of each, as "When You Start
+   Several Agents" in `templates/coordinator.md` says.
 3. **Write the script, then run one agent for each phase and measure it.** This pilot comes before a fleet of any size,
    on any platform. Multiply by the number of agents in the phase, and price what each agent reads.
    - Give input, cache writes, cache reads and output each by itself, summed over every turn, with the number of turns,
