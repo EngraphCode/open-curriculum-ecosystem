@@ -59,3 +59,57 @@ colour** (`memory_pressure`), not load-avg or swap; and in a busy multi-agent
 window, watcher drain-step deaths are comms-volume cost, not host starvation.
 Owner-evidenced 2026-06-28; the reasoning is in
 [`no-unbounded-host-load`](../../../../.agent/rules/no-unbounded-host-load.md) §4.
+
+### Heat and fan noise, on an Apple silicon Mac
+
+Use this when you are asked to keep the computer quiet or cool. `macmon` (`brew install macmon`) reads the sensors without
+`sudo`. This prints one reading and ends:
+
+```bash
+macmon pipe -s 1 -i 1000 | jq -c '{at:.timestamp,rpm:[.fans[].rpm],max:[.fans[].max_rpm],temp:.temp.cpu_temp_avg,cpu:.cpu_usage_pct}'
+```
+
+- `rpm` is each fan's speed and `max` its limit; `temp` is in degrees Celsius; `cpu` runs from 0 to 1, and is not a percentage.
+- Keep the `-s 1`: without it `pipe` never ends. `macmon` alone opens a full-screen display, and `macmon stress` makes heat.
+- `pmset -g therm` does not answer "is it loud?": it can report no warning while the fans are near their limit.
+
+**Find the cause.** The first command lists the busiest processes. Follow `ppid` upwards, with the second, to the session that
+started one; the third gives the folder, and so the worktree, that it runs in.
+
+```bash
+ps -axo pid,ppid,etime,time,pcpu,command -r | head -n 8 | cut -c1-200
+ps -o pid,ppid,etime,command -p <pid>
+lsof -a -d cwd -p <pid> -Fn
+```
+
+Look for a forgotten search and for several full checks at once. Stop only what you started; for the rest, tell the session
+that owns it.
+
+**Keep watch.** Run this loop in Claude Code's Monitor tool, with `timeout_ms` at 1800000. A Monitor ends after 30 minutes at
+most, so start it again each time. It reads once a minute, and speaks when the fastest fan has been loud for three readings
+(again every ten while it stays so), when it has been quiet for two, and when three readings in a row have failed, as they do
+on a Mac with no fan. The 4500 is a guess at "loud": ask the human engineer, or set it by ear.
+
+```bash
+loud=4500; state=start; high=0; low=0; since=0; bad=0
+while true; do
+  s=$(macmon pipe -s 1 -i 1000 2>/dev/null | jq -r '"\([.fans[].rpm]|max) \(.temp.cpu_temp_avg|floor) \(.cpu_usage_pct*100|floor)"' 2>/dev/null)
+  rpm=${s%% *}
+  if [ -z "$rpm" ] || [ "$rpm" = null ]; then
+    bad=$((bad+1))
+    [ "$bad" -eq 3 ] && echo "WATCH BROKEN: three readings in a row failed"
+    sleep 60; continue
+  fi
+  bad=0; since=$((since+1))
+  if [ "$rpm" -ge "$loud" ]; then high=$((high+1)); low=0; else low=$((low+1)); high=0; fi
+  if [ "$high" -ge 3 ] && { [ "$state" != loud ] || [ "$since" -ge 10 ]; }; then
+    state=loud; since=0
+    echo "LOUD $(date -u +%H:%M:%SZ) rpm, degrees C, cpu %: $s"
+    ps -axo pid,ppid,etime,pcpu,command -r | head -n 7 | cut -c1-170
+  elif [ "$low" -ge 2 ] && [ "$state" != quiet ]; then
+    state=quiet; since=0
+    echo "QUIET $(date -u +%H:%M:%SZ) rpm, degrees C, cpu %: $s"
+  fi
+  sleep 60
+done
+```
