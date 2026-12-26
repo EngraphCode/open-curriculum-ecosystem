@@ -19,6 +19,8 @@ anything here, follow
 | `version.ttl`        | The version, of the text of every file above but the answers and the themes                         |
 | `cases/`             | For each rule, sets of plans that it refuses, and near twins that pass                              |
 
+All that a plan or the ontology names has a UUIDv7; what the program works out in a run, such as a place, a fault or a mark, is a result and has none.
+
 ## The families of rules
 
 Each rule that is a query is in one family: what is said of it is in `rules/<family>.ttl`, and its

@@ -43,7 +43,7 @@ These bind whoever runs the work, and not whoever writes a plan: the Coordinator
 ## Plans that are not active yet
 
 - **A `sketch` is a strategic plan that is not active.** It has no delivery plans until it is, and holds everything else that an active one must have.
-- **An active initiative may hold any number of sketches,** its next bets in order. When it is next planned, each that nobody now means to carry out is taken out, and the owner is told.
+- **An active initiative may hold any number of sketches,** its next bets in order. When it is next planned, each that nobody now means to carry out and that the owner never agreed is taken out, and the owner is told. One that the owner agreed stays, and the owner is asked whether to stop it: only that yes makes it `stopped`.
 - **At most two initiatives are `inactive`.** Such a one holds only sketches. No initiative that is not active holds more than two.
 
 ## A delivery plan over its limit
