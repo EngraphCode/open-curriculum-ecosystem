@@ -122,7 +122,7 @@ When a decision changes a plan, change the plan in the pull request that carries
 - **A plan may be wrong, or no longer useful.** Whoever carries it out first tests what it rests on, and writes into it what they had to change.
 - **Work found on the way is done now, planned or, unless the owner asked for it, left, with the reason.** The upkeep page says when to do it now.
 - **Never turn the owner's silence into a decision.**
-- **Two records that disagree are both named,** with their places, and whoever may decide is asked.
+- **Two records that disagree are both named,** with their places, and whoever decides is asked.
 - **Nothing internal goes into a public repository's plan.**
 
 ## Done When
