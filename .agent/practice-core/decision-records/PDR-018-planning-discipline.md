@@ -25,10 +25,14 @@ aspirations).
   alone.** The host's planning ontology now governs a second kind of plan. Plans
   of that kind state their own state, because such a plan holds current intent,
   and work under one starts only when the line upwards from it reaches something
-  that the owner has agreed or, through upkeep, ends at a thing in use. That
-  something is a strategic or a delivery plan: an agreed initiative is enough only
-  for upkeep that restores a criterion of a plan under it. This entry records a fact,
-  and claims no ruling of the owner.
+  that the owner has agreed or, through the answer to a critical advisory or upkeep
+  no larger than one work plan, ends at a thing in use. That something is a
+  strategic or a delivery plan, or upkeep that stands alone and has an agreement of
+  its own: an agreed vision or initiative starts no work, and upkeep that restores a
+  criterion rests on the agreement to the strategic plan that holds it. This entry
+  records a fact, and claims no ruling of the owner. Corrected on 2026-12-26: it
+  said that an agreed initiative was enough for that upkeep, which the host's check
+  refuses.
 
 - **2026-07-23 amendment — lifecycle-lane realisation superseded in the source
   host (Heron lifts Summit / claude / claude-fable-5; records the owner-ratified
