@@ -1,6 +1,6 @@
 ---
 name: oak-author-skills
-description: Write, change and test a skill, or let one in from outside. Use when adding, installing, rewriting, cutting, splitting or merging one, or when asked for a new rule. Not for judging skill use (graduate).
+description: Write, change and test a skill, or let a skill, pack or plugin in from outside. Use when adding, installing, updating, rewriting, cutting, splitting or merging one, or when asked for a new rule. Not for judging skill use (graduate).
 ---
 
 <!-- Generated from `.agent/skills/lever-authoring/author-skills/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->

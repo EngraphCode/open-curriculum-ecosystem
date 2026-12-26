@@ -23,7 +23,7 @@ You close alone unless the owner, `start-right` or live comms gave you a team du
    - **6a. Surprises and corrections** go to the field notes, with what would change the next session from three places git does not hold. Change none; say `not present` if one is missing:
      - messages by and to you, in `.agent/state/collaboration/comms/`;
      - the platform's plans, such as `~/.claude/plans/`;
-     - your platform's memory: `~/.claude/projects/<project>/memory/`, or `~/.codex/`. What others can use never stays only there.
+     - your platform's memory: `~/.claude/projects/<project>/memory/`, or `~/.codex/`. What others can use never stays only there. Change only your own entries there: another session's entry is never rewritten.
    - **6a.1. A settled lesson** goes into the skill, role, check or code open when it matters, never a new rule; one with no home yet, into the field notes, with its source.
    - **6a.2. Facts you verified** go where the next agent reads: the plan or thread record. Take first what subagents verified, whose context is gone; then failed approaches, and what outlives its cause.
    - **6b. ADR and PDR candidates** go to `pending-graduations.md`, in its schema. **6b.1. An open question** that shapes later work, is not urgent and is in no plan or decision record goes to `open-questions.md`.

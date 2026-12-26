@@ -12,7 +12,7 @@ Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this before you s
 
 ## Its claims and its work
 
-- Take up a claim that has a handover record, once you have read the record and nobody else is named in it. One without goes to the coordinator. One kept for a named successor waits for it, or until the time that it is kept for ends.
+- A claim that has a handover record goes to the session that the record names. Where it names none, the coordinator gives it out; only where there is no coordinator do you take it up, after reading the record. Where the record says that the human engineer paused that session, the claim stays with it. A claim without a record goes to the coordinator. One kept for a named successor waits for it, or until the time that it is kept for ends.
 - Where a session has gone silent past its own rhythm, declare a time, what will be done then, and that the work stays that session's. Then do it, without touching its worktree, branch or claim.
 
 ## Where the silent one is the one that routes

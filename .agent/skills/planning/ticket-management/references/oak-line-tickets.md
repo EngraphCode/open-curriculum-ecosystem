@@ -3,14 +3,15 @@
 Read this only once the human engineer has opened Oak's tracker to us again, and before you write there. It holds nothing for
 the Engraph fork, where no ticket is made.
 
-- **A ticket is made at the human engineer's word.** There is no need for one for everything, and a connector that is there is
-  no request to use it.
+- **Work of a delivery lane opens with its ticket,** made before the work starts, whatever its pull request changes, doctrine
+  and documents too, and the pull request is linked to it. Yet no check in the repository may require a record in an
+  outside service.
+- **Any other ticket is made only at the human engineer's word.** There is no need for one for everything, and a connector
+  that is there is no request to use it.
 - **Every ticket of ours is in the team MCP App Pathfinder, and never in another,** and in the right project from the start.
   Otherwise the figures of two teams are wrong.
 - **The submission project holds only what the coming submissions need.** What lasts goes into the repository first, and the
   ticket then points to it.
-- **Where one is to be made, it is made before the work starts,** and the pull request is linked to it. Yet no
-  check in the repository may require a record in an outside service.
 - **Never move a ticket of another team, or one that the human engineer placed.** One of ours, by who made it and what it
   refers to, is mended where it stands wrongly. Tickets in the OKR and Ontology projects belong there and are not moved;
   a ticket for release work goes into the release project. An old `AIP-` number that leads to an `MCP-` ticket is only

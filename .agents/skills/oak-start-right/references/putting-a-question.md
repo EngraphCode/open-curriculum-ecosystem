@@ -52,6 +52,8 @@ choice to the human engineer. Lines 1 to 18 of the main page hold here too, and 
 
 ## What the card holds
 
+- **One decision, in plain words that stand alone,** with your recommendation, the fact that decides it
+  and anything they might object to.
 - **An act or a sign-in goes on a card too**, and so does what does not block you. You owe one when
   your message says "your call", "shall I" or "say the word", or lays two paths before them.
 - **Each choice is an act, with what it costs.** Say which lens left it open, or why it is theirs, and

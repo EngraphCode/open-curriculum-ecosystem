@@ -2,6 +2,14 @@
 
 Part of [the `start-right` skill](../SKILL.md). Read this when step 4 of the reading order finds that you are not alone, before you go on. If you have already recorded your claim, keep it, and open no second one for the same work.
 
+## The team pages, and when each is read
+
+- [team-bootstrap](team-bootstrap.md): when a team is expected or another live seat shows, before any source claim.
+- [two-seat-mode](two-seat-mode.md): when the team has exactly two active participants.
+- [team-responsibilities](team-responsibilities.md): when a team chooses or changes who does what.
+- [director-craft](director-craft.md): when you are the Coordinator, before you route.
+- [team-cadence](team-cadence.md): once a team session is active, and whenever the work or the team's size changes.
+
 ## Mode Selection
 
 This skill is mode-aware. Read the entry below that matches your role, and the references it

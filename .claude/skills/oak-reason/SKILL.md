@@ -158,6 +158,9 @@ not a box to tick.
    to eager first-hand verification); only if it genuinely cannot, route the decision to your
    Coordinator (`.agent/sub-agents/roles.md`) with your verdict attached — never to the owner as an open question.
    Repeated option-oscillation is the tell that evidence has not forced a choice.
+   When you sort or cut down a set ("keep the top ten"), drop nothing for good on one judge's word,
+   your own included: ask several who look for different things, keep the item, or hold it for a
+   person, and never drop in silence.
 5. **Stress-test before committing.** Are you climbing the reliability ladder too fast (a few
    observations → a model → an identity)? What is the strongest version of the alternative? Quick
    scan for the common failures: premature solution, hidden values dressed as technical, evidence

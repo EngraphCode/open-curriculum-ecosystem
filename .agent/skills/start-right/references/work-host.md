@@ -4,6 +4,8 @@ Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when the env
 
 ## Environment Classification
 
+On this host use the platform's own coordination, and none of the estate's.
+
 Before choosing the mode (`choosing-the-mode.md`) or any team command, use the tri-state classification in
 `.agent/skills/references/cloud-environment-routing.md`. When it selects ChatGPT Work,
 the team route's visibility preconditions cannot be met from that host: the

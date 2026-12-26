@@ -2,6 +2,22 @@
 
 Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when resuming after a compaction or a handoff, and when opened with `continue <thread>`.
 
+## The four first steps
+
+Before you propose, edit or send anything:
+
+1. Read what the human engineer wrote in the last day, in their own messages and not only in the
+   summary or handover; then the plan, and the skill that governs your next act. The main page of a
+   skill may be back; its other pages are not. The messages are in the platform's session logs: in
+   `~/.claude/projects/<project>/`, or in `~/.codex/history.jsonl`.
+2. Look in git, the pull requests and the records for whether your next step has since been done or
+   answered.
+3. List your running tasks before you start one, and go back to your own worktree.
+4. Open the record behind each limit or wait that the summary names. It holds until the record
+   shows that it has ended.
+
+## What a summary does not carry
+
 Regrounding has TWO legs, and the second is the one skipped. After a
 compaction or a handoff, verifying mechanical state — PRs, claims, comms,
 git, the board — is not being up to speed; the governing corpus (the plans

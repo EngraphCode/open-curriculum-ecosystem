@@ -1,7 +1,7 @@
 ---
 name: ticket-management
 classification: active
-description: "Write and tidy tickets: one story each, links, milestones. Use to create, defer, order or link tickets, or when the board is hard to read. On the Engraph fork no ticket is made: use it to see where such work goes instead. Not for plans (plan)."
+description: "Write and tidy tickets: one story each, links, milestones. Use to create, defer, order or link tickets, or before writing on another's issue or board. On the Engraph fork no ticket is made: this says where such work goes. Not for plans (plan)."
 ---
 
 # Ticket Management

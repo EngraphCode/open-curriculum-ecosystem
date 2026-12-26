@@ -140,7 +140,7 @@ says stop, pause, wait or go elsewhere, that holds, and the timer ends.
 - A watch that vanished with no notice while they were active was probably stopped by them. Hunt no fault, and check
   and arm it again only after their pause.
 - **Paused by the human engineer,** stop the watcher and the heartbeat and keep the claim, with a handover record where work is under
-  way. On a bare stop, post nothing. Only their word in that same session lifts it, as far as the word goes: no message passed on by another does.
+  way that says who paused you and when. On a bare stop, post nothing. Only their word in that same session lifts it, as far as the word goes: no message passed on by another does.
   Then see first that your watches run. If the claim was swept meanwhile, open it again from the archived row, and
   attach the handover record again.
 - **Facing a session that has announced such a pause,** take neither its claim nor its silence for an end. Its work goes

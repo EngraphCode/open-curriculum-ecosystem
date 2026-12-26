@@ -76,7 +76,10 @@ Practice change.
    general review. A role with none starts with its brief.
 3. Write the brief by `roles.md` §Briefs, with each limit in words, not a rule's name: what it may
    not touch or may only read, whose name it writes under. A limit set by the owner, the repository
-   or a refusal binds it too; the limits of your own role do not. Name a change by an exact verb. A
+   or a refusal binds it too; the limits of your own role do not. Name a change by an exact verb. An
+   agent whose definition does not hold it (any but our builder, implementer, planner and runners) is
+   told in its brief to change no file of the Practice's foundation, listed in
+   `components/behaviours/foundational-files.md`, and to report what should change. A
    `reviewer` gets its perspective, its stance and only what the perspective's **Given** lists; this
    host has no table of review sizes.
 4. An Implementer, a builder and any other agent that will write or act outwardly or whose report
@@ -117,17 +120,19 @@ a survey whose worth nobody had asked about.
    - Put a ceiling in the script, as a check before each spend, and name who watches the estimate. The harness's own
      `budget` counts output only, and is not that ceiling.
 4. **Have the design read before the human engineer, or whoever holds the work, prices it.** A fault in the design is
-   paid for by every agent in the fleet. A repeat of a form that ran without a fault needs no reader.
-   - **Under an estimate of 100 dollars, one reader** from outside the work reads step 1's block and the script.
-   - **From 100 dollars, a step back first, and then two readers:** `assumptions-expert`, and one who challenges the frame.
-     They start from step 1's block, and only then look at the instrument.
-   - More readers only where a risk that you can name asks for them.
+   paid for by every agent in the fleet.
+   - **A fleet that is estimated to cost more than the reading of its design has three to six readers,** both priced from
+     the pilot. They are chosen by substance: always `assumptions-expert` and one who challenges the frame, and others as
+     the design asks, such as for architecture, test method or the script's mechanics. From 100 dollars, a step back comes
+     first.
+   - **A repeat of a form that ran without a fault, or a fleet that costs less than the reading, needs none.**
+   - They start from step 1's block, and only then look at the instrument.
    - The readers check the plan's facts in the real environment. Whether an agent can start agents on this harness and
      version is proved by one call.
    - Cure or refute each serious finding, and show findings, cures and estimate together. The committed design is then
      the specification.
-   - Where the fleet is an experiment, a pilot that only measures the cost may run before the design is signed. Nothing
-     whose result the experiment will count may.
+   - Where the fleet is an experiment, its design is reviewed and signed, as step 4 of the skill `experiment` says, before
+     any agent runs, a pilot included.
 5. **Before launch, name in each prompt the kinds of command that wait for a yes, such as recursive deletes and network
    writes, and forbid them: nobody can answer the prompt.** One such call held a run of fifteen agents at the last one.
 6. **Launch in separate runs that save their output,** on a named commit, and move results by script. The record of the
