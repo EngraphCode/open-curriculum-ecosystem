@@ -62,7 +62,11 @@ export interface Finding {
  *   address that asks for one.
  * - `unused-value`: a value is given that no query asks for.
  * - `bad-row`: a query returns a triple as a value; or a rule query returns
- *   other columns than its three.
+ *   other columns than its three; or an answer of a relation has no node where it needs one.
+ * - `bad-relation`: a relation is no `CONSTRUCT` of statements between two variables that
+ *   it asks for.
+ * - `term-not-declared`: a relation names an address that the vocabulary does not have.
+ * - `relation-feeds-relation`: a relation asks for what a relation makes.
  * - `engine-failed`: an engine threw, for a query that it cannot read as for any
  *   other reason; `cause` holds what it threw.
  */
@@ -83,6 +87,9 @@ export type GraphErrorName =
   | 'unbound-value'
   | 'unused-value'
   | 'bad-row'
+  | 'bad-relation'
+  | 'term-not-declared'
+  | 'relation-feeds-relation'
   | 'engine-failed';
 
 /**

@@ -10,7 +10,13 @@ import type { FrontMatterError } from '@oaknational/graph-ingest/front-matter';
 import { check, type Finding, type GraphError } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
-import { buildGraph, ruleName, type PlanningGraph, type PlanningOntology } from './build-graph.js';
+import {
+  buildGraph,
+  ruleName,
+  type PlanningGraph,
+  type PlanningOntology,
+  type RelationError,
+} from './build-graph.js';
 import type { PlaceFinder } from './find-places.js';
 import { fileOf, placesOf, wordFor, type Place } from './places.js';
 import type { PlanSet } from './read-roots.js';
@@ -38,18 +44,22 @@ export interface PlanCheck {
 
 /** The rules, the context or a repository's name cannot be used, which is no fault of a plan. */
 export interface RulesError {
-  readonly name: GraphError['name'] | 'bad-context' | 'bad-repository';
+  readonly name: GraphError['name'] | 'bad-context' | 'bad-repository' | 'bad-relation';
   readonly message: string;
   readonly cause?: Error;
 }
 
 /** The faults of files that could not be read, or the one that belongs to no file. */
 function toLoaderFaults(
-  errors: readonly FrontMatterError[],
+  errors: readonly (FrontMatterError | RelationError)[],
 ): Result<readonly PlanFault[], RulesError> {
   const faults: PlanFault[] = [];
   for (const error of errors) {
-    if (error.name === 'bad-context' || error.name === 'bad-repository') {
+    if (
+      error.name === 'bad-context' ||
+      error.name === 'bad-repository' ||
+      error.name === 'bad-relation'
+    ) {
       return err(error);
     }
     const { name, message, key } = error;
