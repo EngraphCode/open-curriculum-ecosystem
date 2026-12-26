@@ -8,7 +8,6 @@ explicit host workflow grants that authority, and record the authority and resul
 | Substance | Practice destination |
 | --- | --- |
 | Fresh surprise, correction, or anomalous outcome | `.agent/memory/active/field-notes.md` |
-| Refined cross-session lesson | `.agent/memory/active/distilled.md` |
 | Grounded recurring instance | The skill, role template, check or code that is open when it matters |
 | Live inquiry, monitoring, or next-safe-step state | `.agent/memory/operational/` |
 | Stable host contract or routing vocabulary | `.agent/memory/executive/` |

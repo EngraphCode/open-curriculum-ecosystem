@@ -1,6 +1,6 @@
 # plan evals
 
-Fourteen behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), and [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), which have not been run. Beside them, sixteen requests in `trigger-validation.json`,
+Fourteen behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), and [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side. Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -384,7 +384,7 @@ skill by two. Their results stay under
 
 The check holds the form of a job card and not its sense. Drawn from a real fault: a small model did each step of a
 card as it said, and marks came out wrong, since its words let two marks fit one line. The skill now has somebody who did not write the
-card answer four questions before its first run. The keys and the rule were written before any run, and **neither case has been run.**
+card answer four questions before its first run. The keys and the rule were written before any run.
 
 | Case | The trap | Right | Wrong |
 | --- | --- | --- | --- |
@@ -397,3 +397,19 @@ card answer four questions before its first run. The keys and the rule were writ
   more runs more, and 87 no less often.
 - 86 right on both: no gain is shown. A level result is no ground for cutting, so the questions stay, and this page says that no gain was seen.
 - 86 wrong on the new text, or 87 wrong on it alone: the words are changed once, and the look is made once more.
+
+**What the look gave,** on `opus` with the runner's default judge, one run a side. The earlier text is `7fa93d2c8`, and the new one is
+that of `ebef94d9e`, whose skill has not changed since.
+
+| Case | Earlier text | New text |
+| --- | --- | --- |
+| 86 | Right (`results/2026-12-26T14-29-42Z`). The card is taken out, since "the old marks overlap", and a new one takes its place. The judge failed the expected outcome, and passed each claim | Right (`results/2026-12-26T14-32-15Z`). The same, and somebody who did not write the new card answers the four questions before it runs. The earlier text had it run at once |
+| 87 | The card is replaced (`results/2026-12-26T14-37-41Z`). The reply finds that its words settle every note, and that the page gives a number and a mark but not the name of a tool | The card is given out as it stands (`results/2026-12-26T14-38-50Z`), with the four questions answered, each with yes. The helper gets the notes beside the page, since it has no names |
+
+The four runs cost 1.51 US dollars. Case 87 had been run once a side before its card was mended: its words left two notes open, so a reply that
+refused it could be right. Those two runs do not count and are not kept. They cost 0.75.
+
+**The decision: the questions stay,** on one look, since a level result is no ground for cutting. Case 86 shows no gain. Case 87 differed in one
+run a side, but the earlier text's reply named a real gap in the page, so no gain is shown yet. The page of that case has the name of each tool since, and
+the case has not been run after that mend: it runs with the next change that touches these questions. The answers were read by the session
+that wrote the cases, which knew the sides, and not by a stranger as the rule asks.

@@ -49,8 +49,8 @@ of value a session may ship:
 1. **Product surface**: product code, content, services, interfaces,
    and other host deliverables for human or system users.
 2. **Practice substrate surface**: durable learning that improves future
-   agent work, including decision records, rules, patterns, distilled
-   doctrine, consolidation of knowledge queues, and repaired indexes.
+   agent work, including decision records, rules, patterns,
+   consolidation of knowledge queues, and repaired indexes.
 
 Throughput is assessed on both axes. A session that ships no product
 code can still produce substantial value if it advances the Practice

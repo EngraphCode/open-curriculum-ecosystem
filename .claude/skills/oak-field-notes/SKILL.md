@@ -25,23 +25,18 @@ Do not read `.agent/memory/active/field-notes.md`, the recent session log, at th
 (the human engineer, 2026-12-25). Search it for the tool, file or message in question when something
 surprises you, and before you try again what went wrong before.
 
-`.agent/memory/active/distilled.md` holds refined cross-session lessons that wait for a permanent
-home. `start-right`, step 3, says when to read it.
-
-A lesson that every session needs is therefore not safe here: `graduate` moves it to the text that is
-open when it matters.
+A lesson that every session needs is therefore not safe here: `graduate` moves it to the text or check
+that is open when it matters, and then takes the note out. A lesson that has no home yet stays here.
 
 If `field-notes.md` does not exist, create `field-notes.md` at
 `.agent/memory/active/field-notes.md` with a session heading and start
-logging. The distillation rotation in the
-[`graduate` skill](../../../.agent/skills/knowledge/graduate/SKILL-CANONICAL.md)
-handles creating `distilled.md` at rotation time.
+logging.
 
 ## Knowledge Preservation Is Absolute — Fitness Is Never a Constraint
 
 **Writing to shared-state records of knowledge is NEVER blocked by
 fitness limits.** This applies to every shared-state knowledge surface:
-the field notes, `distilled.md`, `patterns/*.md`, per-thread next-session
+the field notes, `patterns/*.md`, per-thread next-session
 records, repo-continuity, the shared communication log, decision
 threads, escalations, claims, and any other surface that records what
 agents and the owner know together. The rule is to ALWAYS preserve
@@ -213,7 +208,7 @@ When something surprises you, capture it with this shape:
 ```
 
 Use this for both negative and positive surprise. If a surprise keeps
-reappearing, it is a candidate for `distilled.md`, the skill, role template, check or
+reappearing, it is a candidate for the skill, role template, check or
 code that is open when it matters, a governance update, or an ADR.
 
 ### Cross-Plane Origin Tag (optional)
@@ -235,7 +230,7 @@ and [PDR-030 Plane-Tag Vocabulary](../../../.agent/practice-core/decision-record
   contract). Routes through the session handoff's refresh of the affected
   surface (`checkpoint`).
 - **`Source plane: active`** — default when the observation is about
-  knowledge-loop content (other field notes, distilled, patterns). Can be
+  knowledge-loop content (other field notes, patterns). Can be
   omitted as the field notes are themselves an active-plane surface.
 
 The origin tag is consumed by `graduate` step 5 cross-plane
@@ -261,9 +256,9 @@ Add `### Mistakes Made` or `### Fixes` subsections as needed.
 ## Rotation
 
 When the field notes exceed ~500 lines, follow step 6 of the
-[`graduate` skill](../../../.agent/skills/knowledge/graduate/SKILL-CANONICAL.md) to
-extract high-signal content into `distilled.md`, archive the
-field notes, and start fresh.
+[`graduate` skill](../../../.agent/skills/knowledge/graduate/SKILL-CANONICAL.md): each lesson
+goes to its home, the processed notes are archived, and what has no
+home yet stays.
 
 An entry marked blocking or deferred carries a resolution annotation before the field notes
 rotate: what resolved it and where, or where it is now carried. An open marker that rotates

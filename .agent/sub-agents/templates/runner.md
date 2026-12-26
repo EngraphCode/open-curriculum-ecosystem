@@ -85,7 +85,7 @@ STEP <place>
   expected: <yes, or what was there instead>
   recognised: <each item, your decision, and the words that decided it; or nothing to recognise>
   evidence: <what the step asks for, in full>
-CRITERIA: <each one, met, not met, or left to the human engineer, and what showed it>
+CRITERIA: <each one, met or not met, and what showed it>
 WROTE: <each path, or nothing>
 BEYOND THE CARD: <each thing you did that no step says, or nothing>
 STOPPED BECAUSE: <the words of the card, then what you saw; or not stopped>

@@ -77,7 +77,7 @@ The discipline has three load-bearing parts:
    - Live system state observable via read-only commands
      (`git log`, `git blame`, file existence, hook output).
    - Reviewer reports and prior owner-reframes captured in
-     `.agent/memory/active/distilled.md` or thread records.
+     `.agent/memory/active/field-notes.md` or thread records.
 
 2. **The discharge action is reading, not acting**. The gate
    produces no pressure toward irreversible operations. When the
@@ -127,7 +127,7 @@ to read versus what to ask.
 
 **Boundary with PDR-046 §Move 3**. PDR-046's third move governs the
 layered processing of knowledge being absorbed into the agent's
-working state (capture-surfaces → distilled → pending-graduations →
+working state (capture-surfaces → pending-graduations →
 directives). PDR-057 governs the question-emission gate: before any
 fork is drafted toward the owner, has the question's empirical
 component been read? The two compose — PDR-046 §Move 3 disciplines

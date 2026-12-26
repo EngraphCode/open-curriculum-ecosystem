@@ -210,7 +210,7 @@ false-default firings.
 ## Shared Surfaces Are Unconditionally Writable (2026-07-05 amendment)
 
 Shared memory and coordination-state surfaces — session capture
-buffers, distilled learning registers, continuity records, thread
+buffers, continuity records, thread
 records, claims, comms events, and every other shared record of
 knowledge or coordination state — are writable and committable by
 **any agent, at any time, unconditionally**. A memory-preservation or

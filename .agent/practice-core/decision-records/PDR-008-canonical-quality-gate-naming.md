@@ -298,7 +298,7 @@ names were fixed.
 
 ### Relationship to `pnpm check` as the merge criterion
 
-The distilled-memory rule "the quality-gate criterion is always
+The rule "the quality-gate criterion is always
 `pnpm check` from the repo root, with no filtering, green"
 carries forward in substance. Under PDR-008 the phrasing sharpens:
 
