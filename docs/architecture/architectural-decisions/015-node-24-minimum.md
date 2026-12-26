@@ -73,5 +73,6 @@ as the lower bound: code uses nothing that 24 lacks.
 - `.nvmrc` is 26, so `nvm use` gives a contributor 26; `nvm use 24` selects 24.
 - `@types/node` stays on the 24 line, so code compiles against the API both
   versions have (`docs/engineering/build-system.md` §Dependency updates).
-- CI and the release workflow run Node.js 26. Node.js 24 is not held by a
+- CI and the release workflow run the exact Node.js 26 release that
+  `.github/ci-node-version` names. Node.js 24 is not held by a
   recurring check in CI.

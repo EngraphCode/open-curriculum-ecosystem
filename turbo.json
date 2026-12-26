@@ -37,7 +37,9 @@
     "VERCEL_GIT_REPO_SLUG",
     "PRACTICE_GATE_SLOT_HELD"
   ],
-  "globalDependencies": ["**/.env.*local", "tsconfig.base.json"],
+  // .github/ci-node-version is the exact Node version that CI runs, so raising
+  // it changes the hash of every task.
+  "globalDependencies": ["**/.env.*local", "tsconfig.base.json", ".github/ci-node-version"],
   "tasks": {
     "sdk-codegen": {
       "dependsOn": ["^build"],
