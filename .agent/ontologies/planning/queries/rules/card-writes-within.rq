@@ -7,9 +7,10 @@ WHERE {
   ?subject a plan:JobCard ;
     plan:serves/plan:toPlan ?work ;
     plan:writes ?where .
+  [] plan:placeName ?where ; plan:placeKey ?here .
   FILTER NOT EXISTS {
-    ?work plan:writes ?place .
-    FILTER(?place = ?where || (STRENDS(?place, "/") && STRSTARTS(?where, ?place)))
+    ?work plan:writes/^plan:placeName/plan:placeKey ?there .
+    FILTER(STRSTARTS(?here, ?there))
   }
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("The card changes `", ?where, "`, and its work plan does not. Name the place in the `writes` of the work plan, or take it out here.") AS ?message)

@@ -4,10 +4,11 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?subject a plan:JobCard ; plan:serves/plan:toPlan ?work ; plan:writes ?place .
+  ?subject a plan:JobCard ; plan:serves/plan:toPlan ?work ; plan:writes/^plan:placeName/plan:placeKey ?here .
   ?other a plan:JobCard ; plan:serves/plan:toPlan ?work ; plan:writes ?where .
+  [] plan:placeName ?where ; plan:placeKey ?there .
   FILTER(STR(?subject) < STR(?other))
-  FILTER(?place = ?where || (STRENDS(?place, "/") && STRSTARTS(?where, ?place)) || (STRENDS(?where, "/") && STRSTARTS(?place, ?where)))
+  FILTER(STRSTARTS(?here, ?there) || STRSTARTS(?there, ?here))
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("Another job card of the same work plan, ", STR(?other), ", changes `", ?where, "` too. Cards run side by side, so split them by what they change.") AS ?message)
 }

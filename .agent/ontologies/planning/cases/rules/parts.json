@@ -358,21 +358,6 @@
               "to": "        runs: [example/tests/page.test.ts, example/scripts/pairs.ts]\n"
             }
           ]
-        },
-        {
-          "at": [
-            "example/work-plans/list.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "        runs: example/tests/page.test.ts\n",
-              "to": "        runs: page.test.ts\n"
-            }
-          ],
-          "also": [
-            "repository-not-read at example/work-plans/list.md"
-          ]
         }
       ],
       "twins": [
@@ -1021,11 +1006,8 @@
             {
               "in": "example/job-cards/which-names.md",
               "from": "    script: example/scripts/pairs.ts\n",
-              "to": "    script: pairs.ts\n"
+              "to": "    script: [example/scripts/pairs.ts, example/tests/page.test.ts]\n"
             }
-          ],
-          "also": [
-            "repository-not-read at example/job-cards/which-names.md"
           ]
         }
       ],
@@ -1420,11 +1402,8 @@
             {
               "in": "example/work-plans/list.md",
               "from": "title: List the tools\n",
-              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/*\n"
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: [example/docs/guide.md, example/docs/]\n"
             }
-          ],
-          "also": [
-            "place-not-found at example/work-plans/list.md"
           ]
         }
       ],

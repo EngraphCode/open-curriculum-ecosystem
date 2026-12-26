@@ -19,8 +19,8 @@ import {
 import { isLongRow } from './long-rows.js';
 import { saysSomething } from './says-something.js';
 
-/** A box that is ticked, as the first text of an item of a list. */
-const TICKED = /^\[[xX]\]\s/u;
+/** A box that is ticked, typed or as one character: ☑, ☒, ✅, 🗷 or 🗹. */
+const TICKED = /\[\s*[xX]\s*\]|[\u2611\u2612\u2705\u{1F5F7}\u{1F5F9}]/gu;
 
 const WORDS: ReadonlySet<string> = new Set(['text', 'code_inline', 'text_special']);
 const BREAKS: ReadonlySet<string> = new Set(['softbreak', 'hardbreak']);
@@ -93,7 +93,7 @@ export function readPageTokens(page: string): PageTokens {
   for (const [index, token] of tokens.entries()) {
     line = token.map?.[0] ?? line;
     if (token.type === 'inline') {
-      readInline(token, { line, holder: tokens[index - 1], around: tokens[index - 2] }, found);
+      readInline(token, { line, holder: tokens[index - 1] }, found);
     } else {
       readBlock(token, line, found);
     }
@@ -106,8 +106,6 @@ interface Place {
   readonly line: number;
   /** What opens the heading, the paragraph or the cell that holds it. */
   readonly holder: Token | undefined;
-  /** What stands before that. */
-  readonly around: Token | undefined;
 }
 
 function shownIn({ type, content }: Token): string {
@@ -126,6 +124,7 @@ function readInline({ children, content }: Token, place: Place, found: Found): v
   }
   takeOutComments(html, { content, line, isCell: isCell(place), isText: true }, found);
   const words = pieces.map(shownIn).join('');
+  found.tickedBoxes += tickedIn(pieces);
   if (holder?.type === 'heading_open') {
     found.headings.push(headingOf(holder, words, line));
     return;
@@ -133,14 +132,16 @@ function readInline({ children, content }: Token, place: Place, found: Found): v
   if (saysSomething(words)) {
     found.shownOn.push(line);
   }
-  found.tickedBoxes += Number(isTicked(content, place));
 }
 
 const isCell = ({ holder }: Place): boolean =>
   holder?.type === 'td_open' || holder?.type === 'th_open';
 
-const isTicked = (content: string, { around }: Place): boolean =>
-  around?.type === 'list_item_open' && TICKED.test(content);
+/** Count the ticked boxes that a reader sees. What stands in code is an example. */
+const tickedIn = (pieces: readonly Token[]): number => {
+  const shown = pieces.map((piece) => (piece.type === 'code_inline' ? '`' : shownIn(piece)));
+  return [...shown.join('').matchAll(TICKED)].length;
+};
 
 function headingOf({ tag, map, markup }: Token, words: string, line: number): PageHeading {
   const [from, to] = map ?? [line, line + 1];

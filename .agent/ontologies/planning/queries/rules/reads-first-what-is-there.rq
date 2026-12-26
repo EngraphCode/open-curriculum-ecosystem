@@ -1,0 +1,33 @@
+# Looks for each place that a work plan reads first in the files of its repository and in what the plans that it waits for and that have not ended change, and compares it with the file of the work plan itself.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:readFrom ?from ;
+    plan:filePath ?file ;
+    plan:findsFirst ?holder .
+  ?holder plan:path ?where .
+  FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+  BIND(STRBEFORE(?where, "/") AS ?repository)
+  ?run plan:readsFilesOf ?repository .
+  ?place plan:placeName ?where .
+  FILTER NOT EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }
+  BIND(?where = CONCAT(?from, "/", ?file) AS ?isItself)
+  FILTER(
+    ?isItself
+    || (NOT EXISTS { ?place plan:foundAs ?found } && NOT EXISTS {
+      ?subject (plan:serves/plan:toPlan)?/plan:waitsFor/plan:toPlan/((plan:waitsFor/plan:toPlan)|(^plan:toPlan/^plan:serves))* ?maker .
+      ?maker plan:writes ?made .
+      # A job card has no state, and is over when its work plan is.
+      FILTER NOT EXISTS { ?maker (plan:serves/plan:toPlan)?/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+      FILTER(STRSTARTS(CONCAT(?where, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
+    })
+  )
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("`find_first` names what is read before the work starts. ", IF(?isItself,
+    CONCAT("`", ?where, "` is this work plan itself, which holds no answer that is still to be found. Name the file that does."),
+    CONCAT("There is no `", ?where, "`, and no plan that this one waits for and that is still to be carried out writes it. Name a file or a folder that is there, or wait for the plan that writes it."))) AS ?message)
+}

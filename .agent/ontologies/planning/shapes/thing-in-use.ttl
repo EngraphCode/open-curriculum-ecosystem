@@ -17,11 +17,11 @@ rule:thing-in-use-title a sh:PropertyShape ;
 
 rule:thing-in-use-path a sh:PropertyShape ;
   dcterms:identifier "01a2aeb8-0b0c-7c42-8dcd-52f5aacf78e0" ;
-  rdfs:comment "Counts the paths of the thing, and reads their form." ;
+  rdfs:comment "Counts the paths of the thing." ;
   sh:targetClass plan:ThingInUse ;
-  sh:path plan:path ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[A-Za-z0-9][A-Za-z0-9._-]*/(?!/)(?!.*//)(?![.]{1,2}(?:/|$))(?!.*/[.]{1,2}(?:/|$))[^\\s*?]*$" ;
+  sh:path plan:path ; sh:minCount 1 ; sh:maxCount 1 ;
   sh:severity sh:Violation ;
-  sh:message "A thing in use has one `path`: its repository and its place from there, with no `*`. A folder ends in `/`." .
+  sh:message "A thing in use has one `path`: its repository and its place from there." .
 
 rule:thing-in-use-no-other a sh:NodeShape ;
   dcterms:identifier "01a2aeb8-0b0c-7011-80b4-9d793c5366af" ;

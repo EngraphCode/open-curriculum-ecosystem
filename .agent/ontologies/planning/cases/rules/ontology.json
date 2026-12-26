@@ -50,10 +50,18 @@
           ]
         },
         {
-          "at": ["in no plan (https://example.org/oce/planning#advisory)"],
+          "at": [
+            "in no plan (https://example.org/oce/planning#advisory)"
+          ],
           "changes": [
-            { "ontology": "planning.ttl", "from": "\"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;", "to": "\"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" , \"01a2ae99-3b9c-74d5-9f3c-830acf20f081\" ;" },
-            { "stampOntology": true }
+            {
+              "ontology": "planning.ttl",
+              "from": "\"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;",
+              "to": "\"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" , \"01a2ae99-3b9c-74d5-9f3c-830acf20f081\" ;"
+            },
+            {
+              "stampOntology": true
+            }
           ]
         },
         {
@@ -2033,6 +2041,345 @@
             "ontology": "planning.ttl",
             "from": "plan:MarkOfPart a owl:Class ;",
             "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:agreementMark \"0123456789abcde\" ; plan:outlineMark \"0123456789abcdf\" .\n\nplan:MarkOfPart a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "place-whole",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aPlace)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Place a owl:Class ;",
+              "to": "plan:aPlace a plan:Place ; plan:placeKey \"example/x/\" .\n\nplan:Place a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aPlace)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Place a owl:Class ;",
+              "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" , \"example/y\" ; plan:placeKey \"example/x/\" .\n\nplan:Place a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aPlace)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Place a owl:Class ;",
+              "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" .\n\nplan:Place a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aPlace)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Place a owl:Class ;",
+              "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" ; plan:placeKey \"example/x/\" , \"example/y/\" .\n\nplan:Place a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aPlace)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Place a owl:Class ;",
+              "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" ; plan:placeKey \"example/x/\" ; plan:foundAs \"example/x\" , \"example/x/\" .\n\nplan:Place a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aPlace)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Place a owl:Class ;",
+              "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" ; plan:placeKey \"example/x/\" ; plan:priority 1 .\n\nplan:Place a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Place a owl:Class ;",
+            "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" ; plan:placeKey \"example/x/\" ; plan:foundAs \"example/x\" .\n\nplan:Place a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "place-fault-whole",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aFault)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PlaceFault a owl:Class ;",
+              "to": "plan:aFault a plan:PlaceFault ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aFault)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PlaceFault a owl:Class ;",
+              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan , plan:Vision ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "path-form at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aFault)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PlaceFault a owl:Class ;",
+              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "path-form at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aFault)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PlaceFault a owl:Class ;",
+              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision , plan:Plan ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "path-form at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aFault)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PlaceFault a owl:Class ;",
+              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision .\n\nplan:PlaceFault a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aFault)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PlaceFault a owl:Class ;",
+              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" , \"It is bad.\" .\n\nplan:PlaceFault a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "path-form at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aFault)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PlaceFault a owl:Class ;",
+              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" ; plan:priority 1 .\n\nplan:PlaceFault a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "path-form at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aFault)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PlaceFault a owl:Class ;",
+              "to": "plan:aFault a plan:PlaceFault .\n\nplan:wholeFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "path-form at all plans"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Place a owl:Class ;",
+            "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" ; plan:placeKey \"example/x/\" .\n\nplan:Place a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "repository-list-whole",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aList)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:RepositoryList a owl:Class ;",
+              "to": "plan:aList a plan:RepositoryList ; plan:readWith \"example\" .\n\nplan:RepositoryList a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aList)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:RepositoryList a owl:Class ;",
+              "to": "plan:aList a plan:RepositoryList ; plan:listOf \"example\" , \"other\" ; plan:readWith \"example\" .\n\nplan:RepositoryList a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aList)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:RepositoryList a owl:Class ;",
+              "to": "plan:aList a plan:RepositoryList ; plan:listOf \"example\" .\n\nplan:RepositoryList a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aList)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:RepositoryList a owl:Class ;",
+              "to": "plan:aList a plan:RepositoryList ; plan:listOf \"example\" ; plan:readWith \"example\" ; plan:priority 1 .\n\nplan:RepositoryList a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:RepositoryList a owl:Class ;",
+            "to": "plan:aList a plan:RepositoryList ; plan:listOf \"example\" ; plan:readWith \"example\" .\n\nplan:RepositoryList a owl:Class ;"
           },
           {
             "stampOntology": true

@@ -15,6 +15,8 @@ const KEYS = [
   'page_heading',
   'page_summary',
   'front_matter_characters',
+  'front_matter_comments',
+  'ticked_boxes',
   'id_before',
   'read_from',
   'file_path',
@@ -26,6 +28,8 @@ const [
   PAGE_HEADING,
   PAGE_SUMMARY,
   FRONT_MATTER_CHARACTERS,
+  FRONT_MATTER_COMMENTS,
+  TICKED_BOXES,
   ID_BEFORE,
   READ_FROM,
   FILE_PATH,
@@ -46,6 +50,8 @@ export interface FileFacts {
   readonly pathInGraph?: string;
   readonly page: Omit<PageFacts, 'forms'>;
   readonly frontMatterCharacters: number;
+  /** Apart from the comments of the page, which nobody asks for. */
+  readonly frontMatterComments: number;
   /** The id that the file had before, where the caller knows of one. */
   readonly idBefore?: string;
   /** True for a file whose page may have any headings, and of which only the title is told. */
@@ -68,6 +74,7 @@ export function addedByProgram(facts: FileFacts): Record<string, AddedValue> {
 function aboutPlan({
   page,
   frontMatterCharacters,
+  frontMatterComments,
   idBefore,
 }: FileFacts): Record<string, AddedValue> {
   return {
@@ -76,6 +83,8 @@ function aboutPlan({
     [CHARACTERS]: page.characters,
     [PAGE_SUMMARY]: page.summary,
     [FRONT_MATTER_CHARACTERS]: frontMatterCharacters,
+    [FRONT_MATTER_COMMENTS]: frontMatterComments,
+    [TICKED_BOXES]: page.tickedBoxes,
     ...(idBefore === undefined ? {} : { [ID_BEFORE]: idBefore }),
   };
 }

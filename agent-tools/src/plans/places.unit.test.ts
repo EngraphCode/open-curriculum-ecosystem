@@ -44,7 +44,6 @@ const graph = {
   ],
   wholes: new Set([one.value, two.value]),
   onMain: [],
-  withoutTerm: [],
   origins: new Map([
     [one.value, { repository: 'alpha', path: 'one.md' }],
     [criterion.value, { repository: 'alpha', path: 'one.md' }],

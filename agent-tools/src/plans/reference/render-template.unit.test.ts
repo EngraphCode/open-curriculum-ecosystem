@@ -6,6 +6,7 @@ import { unwrapOrThrow } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { buildGraph, readOntology } from '../build-graph.js';
+import { NO_LISTS } from '../list-facts.js';
 import { NO_PLACES, ontologyFiles } from '../test-helpers/samples.js';
 import { renderTemplate } from './render-template.js';
 import type { FieldEntry, TemplateEntry, TierEntries } from './template-entries.js';
@@ -167,7 +168,7 @@ describe('the text of a template', () => {
     const text = renderTemplate({ ...GARDEN, headings: [intent] });
     const plans = [{ repository: 'alpha', path: 'garden.md', text }];
     const graph = await buildGraph(
-      { plans, records: [], main: [], repositories: ['alpha'] },
+      { plans, records: [], main: [], lists: NO_LISTS, repositories: ['alpha'] },
       ontology,
       NO_PLACES,
     );

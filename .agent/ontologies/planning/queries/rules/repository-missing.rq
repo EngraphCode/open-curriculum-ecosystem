@@ -1,0 +1,13 @@
+# Compares the repositories that each list names with those whose plans were read.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?list plan:listOf ?repository ;
+    plan:readWith ?other .
+  FILTER NOT EXISTS { ?run plan:readsRepository ?other }
+  BIND(<https://example.org/oce/planning> AS ?subject)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("`", ?repository, "/.agent/plans/repositories.json` says that the plans of `", ?repository, "` are read with those of `", ?other, "`, and this run did not read `", ?other, "`. A limit over all of them would be counted over a part. Run the command again, and add `--root ", ?other, "=<the whole path of its folder of plans>`.") AS ?message)
+}

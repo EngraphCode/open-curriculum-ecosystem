@@ -7,9 +7,12 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   ?subject plan:readFrom ?from ;
-    (((plan:hasDocument|plan:findsFirst|plan:updatesAfter)/plan:path)|(plan:hasCriterion/plan:hasProof/plan:runs)|(plan:hasStep/plan:script)|plan:writes|plan:path) ?where .
+    (plan:hasDocument|plan:findsFirst|plan:updatesAfter|(plan:hasCriterion/plan:hasProof)|plan:hasStep)? ?holder .
+  ?holder (plan:path|plan:runs|plan:script|plan:writes) ?where .
   FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
   BIND(STRBEFORE(?where, "/") AS ?repository)
+  ?place plan:placeName ?where .
+  FILTER NOT EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }
   FILTER NOT EXISTS { ?run plan:readsFilesOf ?repository }
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("`", ?where, "` is in the repository `", ?repository, "`, whose files were not read. Mend the name, or run the command with `--files ", ?repository, "=<its checkout>`.") AS ?message)

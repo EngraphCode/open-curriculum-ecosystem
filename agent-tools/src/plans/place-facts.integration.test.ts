@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { buildGraph, readOntology, type PlanningGraph } from './build-graph.js';
 import { placesIn } from './find-places.js';
 import { inOrder } from './in-order.js';
+import { NO_LISTS } from './list-facts.js';
 import { ontologyFiles, WORK_PLAN } from './test-helpers/samples.js';
 import { treeOf } from './test-helpers/tree.js';
 import { PLAN, PLAN_BASE } from './vocabulary.js';
@@ -14,7 +15,6 @@ import { PLAN, PLAN_BASE } from './vocabulary.js';
 const PLACE_FIELDS = JSON.stringify(
   Object.fromEntries(['path', 'runs', 'script', 'writes'].map((name) => [name, PLAN + name])),
 ).slice(1, -1);
-const PLACE_TERMS = ['placeName', 'placeKey', 'placeFault', 'faultOf', 'foundAs'];
 
 const ontology = unwrap(
   readOntology({
@@ -23,15 +23,6 @@ const ontology = unwrap(
       path: 'context.jsonld',
       text: ontologyFiles.context.text.replace('"@context":{', `"@context":{${PLACE_FIELDS},`),
     },
-    terms: [
-      ...ontologyFiles.terms,
-      {
-        path: 'places.ttl',
-        text: [...PLACE_TERMS, 'Place', 'PlaceFault']
-          .map((name) => `<${PLAN}${name}> a <http://www.w3.org/2002/07/owl#Thing> .`)
-          .join('\n'),
-      },
-    ],
   }),
 );
 
@@ -60,7 +51,11 @@ async function graphSavedWith(end: string, ...lines: readonly string[]): Promise
   const text = typedText.replaceAll('\n', end);
   const plans = [{ repository: 'alpha', path: 'one.md', text }];
   return unwrap(
-    await buildGraph({ repositories: ['alpha'], plans, records: [], main: [] }, ontology, places),
+    await buildGraph(
+      { repositories: ['alpha'], plans, records: [], main: [], lists: NO_LISTS },
+      ontology,
+      places,
+    ),
   );
 }
 
@@ -123,12 +118,18 @@ describe('a wrong path', () => {
     ['no repository', '/lab/one.md', 'does not start with the name of a repository'],
     ['a web address', 'https://example.org/one', 'does not start with the name of a repository'],
     ['a pattern', 'alpha/lab/*.md', 'holds `*`, `?` or a back stroke'],
-    ['a pattern in braces', 'alpha/lab/{one,two}.md', 'holds brackets or braces'],
+    [
+      'a pattern in braces',
+      'alpha/lab/{one,two}.md',
+      'holds braces, and there is nothing of that name',
+    ],
     ['a back stroke', 'alpha/lab\\one.md', 'holds `*`, `?` or a back stroke'],
     ['a percent code', 'alpha/lab/two%20words.md', 'holds a percent code'],
     ['an invisible character', 'alpha/lab/o\u200Bne.md', 'holds the character U+200B'],
     ['a space that is no plain one', 'alpha/lab/two\u00A0words.md', 'holds the character U+00A0'],
     ['a space at the end of a name', 'alpha/lab /one.md', 'has a space where a name in it'],
+    ['a heading of a file', 'alpha/lab/one.md#signs', 'holds `#` or `:`, which leads to a place'],
+    ['a line of a file', 'alpha/lab/one.md:12', 'holds `#` or `:`, which leads to a place'],
     ['a way up', 'alpha/lab/../one.md', 'goes up, stays in place'],
     ['two slashes', 'alpha//one.md', 'goes up, stays in place'],
   ])('is told with its line: %s', async (_what, path, why) => {
@@ -167,7 +168,7 @@ describe('a wrong path', () => {
   );
 
   it('is no pattern where nobody looked whether a file has that name', async () => {
-    const graph = await graphOf(typed('writes', 'beta/app/[slug].ts'));
+    const graph = await graphOf(typed('writes', 'beta/app/{slug}.ts'));
 
     expect(valuesOf(graph, 'placeFault')).toStrictEqual([]);
   });

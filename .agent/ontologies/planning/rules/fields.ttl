@@ -6,6 +6,11 @@
 
 # What one plan says: its level, its values, its proofs and its page.
 
+rule:comment-left a plan:Rule ;
+  dcterms:identifier "01a2b074-ebed-7864-85de-f7d5887d76a0" ;
+  rdfs:comment "Reads the number of comments in the front matter." ;
+  sh:severity sh:Violation .
+
 rule:field-datatype a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6f-7fe3-a634-1c7a316b4a93" ;
   rdfs:comment "Compares the type of the value of each field with the one that the ontology gives it." ;
@@ -43,5 +48,5 @@ rule:relationship-range a plan:Rule ;
 
 rule:ticked-box a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa77-7938-a555-749309e0d945" ;
-  rdfs:comment "Looks in every section of the page for a box that is ticked." ;
+  rdfs:comment "Reads the number of boxes that the page shows as ticked." ;
   sh:severity sh:Violation .

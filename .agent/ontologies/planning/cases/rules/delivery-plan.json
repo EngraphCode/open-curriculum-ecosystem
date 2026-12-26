@@ -47,6 +47,32 @@
       ]
     },
     {
+      "rule": "delivery-plan-agreed",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    at: 2026-01-07T09:00:00Z\n",
+              "to": "    at: 2026-01-07T09:00:00Z\n    version: {new9}\n  - id: {new1}\n    at: 2026-01-08T09:00:00Z\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    at: 2026-01-07T09:00:00Z\n",
+            "to": "    at: 2026-01-08T09:00:00Z\n"
+          }
+        ]
+      ]
+    },
+    {
       "rule": "delivery-plan-kind",
       "refused": [
         {

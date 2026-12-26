@@ -183,8 +183,8 @@ conflicts_with:
     # The `id` of the plan that the link leads to.
     # A link has one `plan`: the `id` of the plan that it leads to.
     plan:
-# The human engineer's agreement to this plan. Work goes on only under an agreed strategic plan or delivery plan. A work plan has it only where it restores a thing in use by itself.
-# A plan has one `agreed` at most: the time of the agreement, and the version of what was agreed.
+# The human engineer's agreement to this plan: when he gave it, and to which text.
+# A delivery plan has one `agreed` at most. Work goes on under a delivery plan that he has agreed, or whose strategic plan he has agreed.
 agreed:
   id: new
   # The time at which he agreed, read from the record of his words.
@@ -204,8 +204,8 @@ decision_records:
 # Such as `- path: open-curriculum-ecosystem/docs/guide.md`.
 documents:
   - id: new
-    # A file or a folder, as its repository and its path from there. A folder ends in `/`.
-    # A link has one `path`: the repository, `/` and the path from there, with no pattern in it. A folder ends in `/`.
+    # A file or a folder, as its repository and its path from there, with no pattern in it.
+    # A link has one `path`: the repository, `/` and the path from there.
     path:
 ---
 

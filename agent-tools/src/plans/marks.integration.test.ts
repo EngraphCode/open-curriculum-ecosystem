@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 
 import { buildGraph, readOntology } from './build-graph.js';
 import { inOrder } from './in-order.js';
+import { NO_LISTS } from './list-facts.js';
 import { marksOf, type Marks } from './marks.js';
 import {
   CRITERION,
@@ -137,7 +138,7 @@ describe('the marks of a text that has not changed', () => {
     const plans = [OTHER, inAlpha(PLAN_TEXT)];
     const { quads } = unwrap(
       await buildGraph(
-        { repositories: ['alpha'], plans, records: [], main: [] },
+        { repositories: ['alpha'], plans, records: [], main: [], lists: NO_LISTS },
         ontology,
         NO_PLACES,
       ),

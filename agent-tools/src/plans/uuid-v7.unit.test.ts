@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { markIn, newId, versionOf } from './uuid-v7.js';
+import { beginningOfId, markIn, newId, versionOf } from './uuid-v7.js';
 
 const mint = {
   now: Date.parse('2026-01-02T09:00:00Z'),
@@ -16,6 +16,11 @@ describe('an id', () => {
 
     expect(id).toMatch(V7);
     expect(Number.parseInt(id.replace('-', '').slice(0, 12), 16)).toBe(mint.now);
+  });
+
+  it('begins as every id does that is made at the same time, in the order of the times', () => {
+    expect(newId(mint).startsWith(`${beginningOfId(mint.now)}-7`)).toBe(true);
+    expect(beginningOfId(1) < beginningOfId(mint.now)).toBe(true);
   });
 });
 

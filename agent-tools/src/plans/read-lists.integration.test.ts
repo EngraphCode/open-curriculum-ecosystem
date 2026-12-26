@@ -8,6 +8,7 @@ import { gitOver } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
 import { deliveryPlanText, NOW, workPlanText } from './test-helpers/samples.js';
 import { treeOf, withSlashes } from './test-helpers/tree.js';
+import { PLAN, PLANNING } from './vocabulary.js';
 
 type Tree = Readonly<Record<string, string>>;
 
@@ -15,6 +16,20 @@ const FILE = '.agent/plans/repositories.json';
 const NO_ENTRY = { read_with: ['alpha'], left_to_another_check: [], not_real: [] };
 const drawn = { folder: 'docs/drawn/', reason: 'invented for a guide' };
 const older = { folder: '.agent/plans/older/', check: 'the check of last year' };
+
+/** A rule that refuses each name of each list, to show what a rule can see. */
+const NAMES_ASKED = `
+PREFIX plan: <${PLAN}>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+SELECT ?subject (sh:Violation AS ?severity) ?message
+WHERE {
+  { ?list plan:listOf ?of ; plan:readWith ?name . BIND("today" AS ?when) }
+  UNION
+  { GRAPH plan:onMain { ?list plan:listOf ?of ; plan:readWith ?name } BIND("main" AS ?when) }
+  BIND(<${PLANNING}> AS ?subject)
+  BIND(CONCAT(?when, ": ", ?of, " has ", ?name) AS ?message)
+}
+`;
 
 /** The checkout of `alpha`, with a plan in its folder of plans and two in other folders. */
 const alpha: Tree = {
@@ -68,6 +83,31 @@ describe('the lists of a repository', () => {
       'alpha: left to another check, 1 in .agent/plans/older/: the check of last year',
       'alpha: not real, and passed over, 1 in docs/drawn/: invented for a guide (main does not have this entry)',
       'alpha: compared with main as it stood at base',
+    ]);
+  });
+
+  it('say of a repository that is read by itself that its limits are its own', async () => {
+    const { output } = await withLists({ left_to_another_check: [older], not_real: [drawn] });
+
+    expect(output).toContain(
+      'alpha: its plans are read with no others, so each limit is counted in this repository alone, and not over a project that it is part of',
+    );
+  });
+
+  it('reach the rules, those of today and those of main', async () => {
+    const entries = { left_to_another_check: [older], not_real: [drawn] };
+    const lists = (...names: readonly string[]): string =>
+      JSON.stringify({ ...NO_ENTRY, ...entries, read_with: names });
+    const { output } = await runWith(lists('alpha', 'gamma'), {
+      onMain: lists('alpha', 'beta'),
+      more: { '/repo/.agent/ontologies/planning/queries/rules/names-asked.rq': NAMES_ASKED },
+    });
+
+    expect(output.filter((line) => line.includes('names-asked'))).toStrictEqual([
+      '- all plans: names-asked: main: alpha has alpha',
+      '- all plans: names-asked: main: alpha has beta',
+      '- all plans: names-asked: today: alpha has alpha',
+      '- all plans: names-asked: today: alpha has gamma',
     ]);
   });
 

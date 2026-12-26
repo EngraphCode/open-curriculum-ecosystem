@@ -46,29 +46,19 @@ function leftOutLines(graph: OnMain['graph']): readonly string[] {
   });
 }
 
-function linesOf({ repository, commit, hasLists, graph }: OnMain): readonly string[] {
+function linesOf({ repository, commit, readWith, graph }: OnMain): readonly string[] {
   const lines =
     commit === undefined
       ? ['compared with nothing, since main begins with the commit that is checked out']
       : [
           `compared with main as it stood at ${commit}`,
-          ...(hasLists
+          ...(readWith !== undefined
             ? []
             : [`main has no ${LIST_PATH} there, so today's lists say which of its plans are read`]),
           ...leftOutLines(graph),
         ];
   return lines.map((line) => onOneLine(`${repository}: ${line}`));
 }
-
-/** Name the terms that the ontology lacks, for what the program found out and no rule can ask for. */
-export const printWithoutTerm = (names: readonly string[]): readonly string[] =>
-  names.length === 0
-    ? []
-    : [
-        onOneLine(
-          `The ontology has no term yet for what was found out as ${names.toSorted(inOrder).join(', ')}, so no rule can ask for it.`,
-        ),
-      ];
 
 /** The lines of every repository, in the order of their names. */
 export const printMain = (read: readonly OnMain[]): readonly string[] =>

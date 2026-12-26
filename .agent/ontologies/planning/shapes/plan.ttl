@@ -23,14 +23,6 @@ rule:plan-version a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots." .
 
-rule:plan-agreed a sh:PropertyShape ;
-  dcterms:identifier "01a2ae9d-fa54-7672-a949-f385111813ab" ;
-  rdfs:comment "Counts the agreements to the plan." ;
-  sh:targetClass plan:Plan ;
-  sh:path plan:hasAgreement ; sh:maxCount 1 ;
-  sh:severity sh:Violation ;
-  sh:message "A plan has one `agreed` at most: the time of the agreement, and the version of what was agreed." .
-
 rule:plan-summary a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa54-79c2-8c7b-2c0bf835b267" ;
   rdfs:comment "Reads the text between the title and the first section." ;

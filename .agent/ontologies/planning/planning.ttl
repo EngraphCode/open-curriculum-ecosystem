@@ -489,7 +489,7 @@ plan:hasProof a owl:ObjectProperty ;
 plan:hasAgreement a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-7da2-ace1-f8e4cb98adb2" ;
   rdfs:label "agreed"@en ;
-  skos:definition "The human engineer's agreement to this plan. Work goes on only under an agreed strategic plan or delivery plan. A work plan has it only where it restores a thing in use by itself."@en ;
+  skos:definition "The human engineer's agreement to this plan: when he gave it, and to which text."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:Agreement ;
   rdfs:subPropertyOf plan:holds .
@@ -830,7 +830,7 @@ plan:estimateMinutes a owl:DatatypeProperty ;
 plan:writes a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-7d20-aa30-20f0907e9e3b" ;
   rdfs:label "writes"@en ;
-  skos:definition "A file or a folder that the work changes, as its repository and its path from there. A folder ends in `/`. What is not named is not changed."@en ;
+  skos:definition "A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range xsd:string ;
   skos:example "- open-curriculum-ecosystem/docs/guide.md" .
@@ -874,7 +874,7 @@ plan:answer a owl:DatatypeProperty ;
 plan:path a owl:DatatypeProperty ;
   dcterms:identifier "01a2aea2-f82f-7c55-8339-4c4c2802e6ee" ;
   rdfs:label "path"@en ;
-  skos:definition "A file or a folder, as its repository and its path from there. A folder ends in `/`."@en ;
+  skos:definition "A file or a folder, as its repository and its path from there, with no pattern in it."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:FileLink plan:ThingInUse ) ] ;
   rdfs:range xsd:string .
 
@@ -1094,6 +1094,20 @@ plan:frontMatterCount a owl:DatatypeProperty ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:integer .
 
+plan:frontMatterCommentCount a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b074-ebe5-7411-8680-7c70d98b233e" ;
+  rdfs:label "front matter comment count"@en ;
+  skos:definition "The number of comments in the front matter. Those of the page are not counted."@en ;
+  rdfs:domain plan:Plan ;
+  rdfs:range xsd:integer .
+
+plan:tickedBoxCount a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b074-ebe8-7d4a-ac78-244b5c5c7c29" ;
+  rdfs:label "ticked box count"@en ;
+  skos:definition "The number of boxes that the page shows as ticked, in a list, in a table or in any other text. One in code, or in the address of a link, is not shown as a box."@en ;
+  rdfs:domain plan:Plan ;
+  rdfs:range xsd:integer .
+
 plan:idBefore a owl:DatatypeProperty ;
   dcterms:identifier "01a2aea2-f830-7ddf-be66-8ae2cc960666" ;
   rdfs:label "id before"@en ;
@@ -1199,11 +1213,75 @@ plan:readsFilesOf a owl:DatatypeProperty ;
   rdfs:domain owl:Ontology ;
   rdfs:range xsd:string .
 
-plan:findsPlace a owl:DatatypeProperty ;
-  dcterms:identifier "01a2aea2-f830-7aa8-900e-6f6dd334c0e0" ;
-  rdfs:label "finds place"@en ;
-  skos:definition "A file or a folder that a plan names, as it is named there, and that is in its repository."@en ;
-  rdfs:domain owl:Ontology ;
+plan:RepositoryList a owl:Class ;
+  dcterms:identifier "01a2b081-a9b9-741a-8c1a-749c46603ace" ;
+  rdfs:label "Repository list"@en ;
+  skos:definition "With which repositories the plans of one repository are read, as its `.agent/plans/repositories.json` says. The program says it, of today and of the main branch."@en .
+
+plan:listOf a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b081-a9b9-7139-8697-f430c8bfbf5c" ;
+  rdfs:label "list of"@en ;
+  skos:definition "The name of the repository whose list this is."@en ;
+  rdfs:domain plan:RepositoryList ;
+  rdfs:range xsd:string .
+
+plan:readWith a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b081-a9b9-7db4-8698-e5aa6dc97c94" ;
+  rdfs:label "read with"@en ;
+  skos:definition "The name of a repository with whose plans those of this one are read, itself among them. A repository that names itself alone is read by itself."@en ;
+  rdfs:domain plan:RepositoryList ;
+  rdfs:range xsd:string .
+
+plan:Place a owl:Class ;
+  dcterms:identifier "01a2b068-cd55-7b80-9e5f-9a4bdf6d18f1" ;
+  rdfs:label "Place"@en ;
+  skos:definition "A file or a folder that a plan names, once for each way in which it is typed. The program says it."@en .
+
+plan:placeName a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b068-cd59-747a-a5d0-c66c17f751d2" ;
+  rdfs:label "place name"@en ;
+  skos:definition "The path of the place, as the plan types it."@en ;
+  rdfs:domain plan:Place ;
+  rdfs:range xsd:string .
+
+plan:placeKey a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b068-cd5c-7a8c-a0a5-71e8863d363d" ;
+  rdfs:label "place key"@en ;
+  skos:definition "The path in the one form in which two places are compared. It ends in one slash, so that a place lies in a folder where its key starts with that of the folder. Two ways of typing one path have one key, in another letter case too."@en ;
+  rdfs:domain plan:Place ;
+  rdfs:range xsd:string .
+
+plan:foundAs a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b068-cd5f-75ab-b4c6-9ffdce5bfb07" ;
+  rdfs:label "found as"@en ;
+  skos:definition "The path under which the place is in its repository, which for a folder ends in a slash. A place without this is not there, or nobody looked in its repository."@en ;
+  rdfs:domain plan:Place ;
+  rdfs:range xsd:string .
+
+plan:PlaceFault a owl:Class ;
+  dcterms:identifier "01a2b068-cd62-7e69-8cf3-ee72243f43fd" ;
+  rdfs:label "Place fault"@en ;
+  skos:definition "What is wrong with a path in one field of a plan or of a part of one. The program says it."@en .
+
+plan:faultOf a owl:ObjectProperty ;
+  dcterms:identifier "01a2b068-cd65-7056-9153-e17cd405ac5b" ;
+  rdfs:label "fault of"@en ;
+  skos:definition "The plan, the record or the part whose field has the wrong path."@en ;
+  rdfs:domain plan:PlaceFault ;
+  rdfs:range owl:Thing .
+
+plan:faultIn a owl:ObjectProperty ;
+  dcterms:identifier "01a2b068-cd68-7b2d-a8a6-bb69f6ec5568" ;
+  rdfs:label "fault in"@en ;
+  skos:definition "The place whose path is wrong."@en ;
+  rdfs:domain plan:PlaceFault ;
+  rdfs:range plan:Place .
+
+plan:placeFault a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b068-cd6b-7d2a-b44f-92b230e73bf0" ;
+  rdfs:label "place fault"@en ;
+  skos:definition "On which line the wrong path is, what is wrong with it, and what to write."@en ;
+  rdfs:domain plan:PlaceFault ;
   rdfs:range xsd:string .
 
 plan:onMain a sd:Graph ;
@@ -1354,6 +1432,7 @@ plan:strategicPlanActiveToStopped a plan:AllowedStep ; dcterms:identifier "01a2a
 plan:strategicPlanDoneToActive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7eef-b15e-b624fed22ccf" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:done ; plan:toState plan:active .
 
 plan:strategicPlanSketchToStopped plan:asksFor plan:hisYesAgain .
+plan:strategicPlanActiveToSketch plan:asksFor plan:hisYesAgain .
 plan:strategicPlanActiveToStopped plan:asksFor plan:hisYesAgain .
 plan:strategicPlanDoneToActive plan:asksFor plan:hisYes .
 

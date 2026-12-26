@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { askAnswers } from './answer-queries.js';
 import { buildGraph, readOntology } from './build-graph.js';
 import type { CouldNotRunError } from './command-result.js';
+import { NO_LISTS } from './list-facts.js';
 import { NO_PLACES, ontologyFiles, plansOf } from './test-helpers/samples.js';
 import { PLAN } from './vocabulary.js';
 
@@ -39,7 +40,7 @@ const readRule = (text: string): string =>
 /** Ask one answer query of the sample plans. */
 async function ask(text: string): Promise<string> {
   const ontology = unwrap(readOntology(ontologyFiles));
-  const set = { repositories: ['alpha'], plans: plansOf(), records: [], main: [] };
+  const set = { repositories: ['alpha'], plans: plansOf(), records: [], main: [], lists: NO_LISTS };
   const graph = unwrap(await buildGraph(set, ontology, NO_PLACES));
   return outcomeOf(askAnswers(graph, new Map([['idle', text]])));
 }

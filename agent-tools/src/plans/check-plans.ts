@@ -6,6 +6,7 @@
  */
 
 import { literal, namedNode } from '@oaknational/graph-core/data-factory';
+import type { Literal } from '@oaknational/graph-core/term';
 import type { FrontMatterError } from '@oaknational/graph-ingest/front-matter';
 import { check, type Finding, type GraphError } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
@@ -15,13 +16,14 @@ import {
   ruleName,
   type PlanningGraph,
   type PlanningOntology,
-  type RelationError,
+  type RunSet,
 } from './build-graph.js';
-import { dataOf } from './main-facts.js';
+import { dataOf, type RelationError } from './main-facts.js';
 import type { PlaceFinder } from './find-places.js';
 import { inWords } from './in-words.js';
 import { fileOf, placesOf, type Place } from './places.js';
-import type { PlanSet } from './read-roots.js';
+import type { NoTermError } from './run-facts.js';
+import { beginningOfId } from './uuid-v7.js';
 import { XSD_DATE_TIME } from './vocabulary.js';
 
 /** One place where a plan breaks a rule, or cannot be read. */
@@ -46,21 +48,23 @@ export interface PlanCheck {
 
 /** The rules, the context or a repository's name cannot be used, which is no fault of a plan. */
 export interface RulesError {
-  readonly name: GraphError['name'] | 'bad-context' | 'bad-repository' | 'bad-relation';
+  readonly name:
+    GraphError['name'] | 'bad-context' | 'bad-repository' | 'bad-relation' | NoTermError['name'];
   readonly message: string;
   readonly cause?: Error;
 }
 
 /** The faults of files that could not be read, or the one that belongs to no file. */
 function toLoaderFaults(
-  errors: readonly (FrontMatterError | RelationError)[],
+  errors: readonly (FrontMatterError | RelationError | NoTermError)[],
 ): Result<readonly PlanFault[], RulesError> {
   const faults: PlanFault[] = [];
   for (const error of errors) {
     if (
       error.name === 'bad-context' ||
       error.name === 'bad-repository' ||
-      error.name === 'bad-relation'
+      error.name === 'bad-relation' ||
+      error.name === 'no-term'
     ) {
       return err(error);
     }
@@ -91,6 +95,12 @@ function toRuleFaults(finding: Finding, graph: PlanningGraph): readonly PlanFaul
   }));
 }
 
+/** What a rule may ask of the time: the time itself, and how an id begins that is made then. */
+export const valuesOfTime = (now: string): Readonly<Record<'now' | 'newestId', Literal>> => ({
+  now: literal(now, namedNode(XSD_DATE_TIME)),
+  newestId: literal(beginningOfId(Date.parse(now))),
+});
+
 /** Run the rules over a graph. */
 export async function findFaults(
   graph: PlanningGraph,
@@ -101,7 +111,7 @@ export async function findFaults(
     data: dataOf(graph),
     shapes,
     ruleQueries,
-    values: now === undefined ? {} : { now: literal(now, namedNode(XSD_DATE_TIME)) },
+    values: now === undefined ? {} : valuesOfTime(now),
   });
   return found.ok ? ok(found.value.flatMap((finding) => toRuleFaults(finding, graph))) : found;
 }
@@ -119,12 +129,12 @@ export async function findFaults(
  *   that asks and is given none is refused.
  */
 export async function checkPlans(
-  planSet: PlanSet,
+  runSet: RunSet,
   ontology: PlanningOntology,
   places: PlaceFinder,
   now?: string,
 ): Promise<Result<PlanCheck, RulesError>> {
-  const graph = await buildGraph(planSet, ontology, places);
+  const graph = await buildGraph(runSet, ontology, places);
   if (!graph.ok) {
     const faults = toLoaderFaults(graph.error);
     return faults.ok ? ok({ rulesRan: false, faults: faults.value }) : faults;

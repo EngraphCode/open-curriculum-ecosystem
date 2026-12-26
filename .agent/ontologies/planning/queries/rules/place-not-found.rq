@@ -1,4 +1,4 @@
-# Looks for each place that a plan names in the files of its repository, and in what this plan, the plans under it and the plans that it waits for change.
+# Looks for each place that a plan names, but for what a work plan reads first, in the files of its repository, and in what this plan, the plans under it and the plans that it waits for change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -7,15 +7,25 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   ?subject plan:readFrom ?from ;
-    (((plan:hasDocument|plan:findsFirst|plan:updatesAfter)/plan:path)|(plan:hasCriterion/plan:hasProof/plan:runs)|(plan:hasStep/plan:script)|plan:path) ?where .
+    (plan:hasDocument|plan:updatesAfter|(plan:hasCriterion/plan:hasProof)|plan:hasStep)? ?holder .
+  ?holder (plan:path|plan:runs|plan:script) ?where .
   FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
   BIND(STRBEFORE(?where, "/") AS ?repository)
   ?run plan:readsFilesOf ?repository .
-  FILTER NOT EXISTS { ?run plan:findsPlace ?where }
+  ?place plan:placeName ?where .
+  FILTER NOT EXISTS { ?place plan:foundAs ?found }
+  FILTER NOT EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }
   FILTER NOT EXISTS {
-    ?subject ((plan:waitsFor/plan:toPlan)|(^plan:toPlan/^plan:serves))*/plan:writes ?place .
-    FILTER(?place = ?where || (STRENDS(?place, "/") && STRSTARTS(?where, ?place)))
+    {
+      ?subject (plan:serves/plan:toPlan/plan:waitsFor/plan:toPlan)?/((plan:waitsFor/plan:toPlan)|(^plan:toPlan/^plan:serves))* ?maker .
+    } UNION {
+      ?subject a plan:JobCard ; plan:serves/plan:toPlan ?maker .
+    }
+    ?maker plan:writes ?made .
+    # A job card has no state, and is over when its work plan is.
+    FILTER NOT EXISTS { ?maker (plan:serves/plan:toPlan)?/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+    FILTER(STRSTARTS(CONCAT(?where, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
   }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("There is no `", ?where, "`, and neither this plan nor one that it waits for writes it. Mend the path.") AS ?message)
+  BIND(CONCAT("There is no `", ?where, "`, and no plan that is still to be carried out writes it: not this one, nor one that it waits for, nor the work plan of a job card. Mend the path, its capital letters too, or wait for the plan that writes it. If that plan has ended, the file was not made or is gone.") AS ?message)
 }
