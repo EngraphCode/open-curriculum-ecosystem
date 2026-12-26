@@ -13,6 +13,7 @@ import { ok, type Result } from '@oaknational/result';
 import type { CouldNotRunError } from './command-result.js';
 import { placesIn, type PlaceFinder } from './find-places.js';
 import { readMain, type OnMain, type Reading } from './main-plans.js';
+import { refuseOneIdTwice } from './one-id-on-main.js';
 import type { ReadLists } from './print-lists.js';
 import type { Asked } from './read-flags.js';
 import { checkoutOf, readCheckout, type Sources as TodaysSources } from './read-lists.js';
@@ -104,6 +105,10 @@ export async function gather(
       return read;
     }
     all.push(read.value);
+  }
+  const apart = refuseOneIdTwice(all.map(({ main }) => main));
+  if (!apart.ok) {
+    return apart;
   }
   const checkouts = new Map([
     ...all.map(({ repository, top }) => [repository, top] as const),
