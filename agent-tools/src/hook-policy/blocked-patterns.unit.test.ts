@@ -434,7 +434,7 @@ describe('buildPreToolUseDenyResponse', () => {
       concept: 'history-destruction',
       reappraisal:
         'Preserve in-flight work; never use git to remove work — make forward-going filesystem changes instead.',
-      citation: '.agent/rules/never-use-git-to-remove-work.md',
+      citation: '.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md',
     });
 
     expect(response.hookSpecificOutput.permissionDecision).toBe('deny');
@@ -446,7 +446,9 @@ describe('buildPreToolUseDenyResponse', () => {
     expect(reason).toContain('history-destruction');
     expect(reason).toContain('never use git to remove work');
     expect(reason).toContain('not a command to swap for a sibling');
-    expect(reason).toContain('Citation: .agent/rules/never-use-git-to-remove-work.md');
+    expect(reason).toContain(
+      'Citation: .agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md',
+    );
   });
 
   it('says an entry matched on arguments also refuses a git command the guard does not read', () => {

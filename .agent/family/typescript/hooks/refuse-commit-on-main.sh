@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-# Shared branch guard (.agent/rules/never-commit-to-main.md): a default
+# Shared branch guard: a default
 # branch advances only via reviewed pull requests. The guard refuses `main`
 # and `master` by name, in any case, and the branch `refs/remotes/origin/HEAD`
 # names (the repository's default branch), each read the way `merge-bot push`
@@ -45,6 +45,6 @@ if [ -n "$guard_current_folded" ] && [ "$guard_current_folded" = "$guard_default
 fi
 if [ -n "$guard_refused" ]; then
   echo "❌ Refusing to commit on '$guard_current_branch' — a default branch advances only via pull requests."
-  echo "💡 ${GUARD_HINT:-In a linked worktree that only you use: git switch -c <branch>. In the primary, or any shared checkout, never switch: cut a worktree (.agent/rules/never-commit-to-main.md)}"
+  echo "💡 ${GUARD_HINT:-In a linked worktree that only you use: git switch -c <branch>. In the primary, or any shared checkout, never switch: cut a worktree from the remote base and make your change again there (skill set-up-worktree-lane)}"
   exit 1
 fi

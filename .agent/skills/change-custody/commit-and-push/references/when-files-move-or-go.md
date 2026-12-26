@@ -2,7 +2,7 @@
 
 Read this when the change renames, deletes or stops tracking a file, or undoes many at once, or when a path that the
 default branch already holds is to be cleared. It is part of [the skill `commit-and-push`](../SKILL-CANONICAL.md), whose
-Invariants bind here too.
+Invariants hold here too.
 
 ## What you never do here
 
@@ -21,8 +21,12 @@ Invariants bind here too.
   and how it came there, and ask. Of files that are in no commit, only the drafts that you made on purpose in this
   session are yours to delete.
 - **Before you delete or undo many files at once,** print the list and read it. Search for the form of an import and not
-  for a bare path, which also matches comments. For a range, read `git diff --stat` of exactly that range: one with two
+  for a bare path, which also matches comments. Decide for each kind whether and how it may be touched: generated files, fixed
+  records and other agents' edits each by itself. For a range, read `git diff --stat` of exactly that range: one with two
   dots mixes in the other side's changes, so use three (`A...B`).
+- **Read a generator or a build script before you run it to find a fault:** it may begin by deleting files.
+- **Files that the operating system leaves,** such as `.DS_Store`, are nobody's work: delete them where you find them, and keep
+  them in the ignore list.
 
 When you remove work, write what went and why in the field notes, or the next agent builds it again. In a message, say
 that a text was restored "verbatim" only when every restored line is unchanged.

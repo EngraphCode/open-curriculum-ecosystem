@@ -2,7 +2,7 @@
 
 Read this when git reports a lock, when a commit or a push hangs or was cut off, or when a commit landed on the wrong
 branch, or with content or parents that you did not stage. It is part of [the skill
-`commit-and-push`](../SKILL.md), whose Invariants bind here too.
+`commit-and-push`](../SKILL.md), whose Invariants hold here too.
 
 ## What you never do here
 

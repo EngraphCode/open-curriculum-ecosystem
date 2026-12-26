@@ -1,7 +1,7 @@
 # Commit And Push: before a merge commit
 
 Read this before `git merge` or `git pull`, and before you commit a merge, in any checkout. It is part of [the skill
-`commit-and-push`](../SKILL-CANONICAL.md), whose Invariants bind here too.
+`commit-and-push`](../SKILL-CANONICAL.md), whose Invariants hold here too.
 
 ## What you never do here
 

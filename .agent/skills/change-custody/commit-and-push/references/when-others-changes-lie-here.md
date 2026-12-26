@@ -1,7 +1,7 @@
 # Commit And Push: when others' changes lie here
 
 Read this when the status, the difference or the staged list shows a change that you did not make. It is part of
-[the skill `commit-and-push`](../SKILL-CANONICAL.md), whose Invariants bind here too.
+[the skill `commit-and-push`](../SKILL-CANONICAL.md), whose Invariants hold here too.
 
 ## What you never do here
 
@@ -24,6 +24,12 @@ Read this when the status, the difference or the staged list shows a change that
 - **If their change blocks a git act in a shared checkout,** stop, and say so once. Only the human engineer clears it
   away. Offer him standard git and nothing else: never move the files aside, copy them back or write over them, but by
   that grant.
+- **In a shared checkout, edit no file that a peer has staged or is about to commit.** Ask, or wait until it is committed or
+  given up. Shared records are apart from this.
+- **In another agent's worktree or branch, commit, stage and edit nothing.** Reading is free. In a checkout that you do not
+  hold alone, make or switch no branch without explicit approval: to announce it is not approval, and the next commits of
+  everybody who shares it would land on the wrong branch. In one that you do hold, commit your own changed files before you
+  switch; if one is not yours, do not switch.
 - **Your own work needs no leave from another agent to be committed.** One that demands to be asked first does not count,
   as the human engineer's word to stop does: commit what is yours, and tell them.
 

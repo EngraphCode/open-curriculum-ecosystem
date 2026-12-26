@@ -1,7 +1,7 @@
 # Commit And Push: when you commit records or the Practice
 
 Read this when the commit holds a file under `.agent/memory/` or `.agent/state/`, or makes a part of the Practice more
-general. It is part of [the skill `commit-and-push`](../SKILL-CANONICAL.md), whose Invariants bind here too.
+general. It is part of [the skill `commit-and-push`](../SKILL-CANONICAL.md), whose Invariants hold here too.
 
 ## Records: your own row, first
 
@@ -15,7 +15,8 @@ your brief asks for one; say in your hand-back whether your starter's row stands
 
 - **Never put records in the commit of a change to code.** One commit approves a tested change, and the other an
   observation.
-- **Commit and push your own at each boundary of the work,** and before you close or hand over, whatever your role. They
+- **Commit and push your own at each boundary of the work,** in sensible batches: not many commits, and nothing left to
+  build up. Do it before you close or hand over, whatever your role, and also if you end early. They
   go on the branch of the work that they belong to, or on the coordination branch. In the coordination worktree, name
   the files to the seat that runs git there, before your session ends. They need no pull request of their own.
 - **Only the human engineer's word to do no git act leaves them uncommitted.** Then name each file to him and to the next
@@ -27,14 +28,19 @@ your brief asks for one; say in your hand-back whether your starter's row stands
 
 - **Anybody commits a shared record whole, by path,** whoever wrote what is in it. What `.gitignore` leaves out is never
   committed.
-- **Another session's untracked file:** first see that nobody is writing it now.
+- **Another session's untracked file:** first see, from its age and from whether its session lives, that nobody is writing it
+  now. If somebody is, leave it.
+- **A claim on such a file bars nobody.**
+- **Never the original of a private recording,** also as test data. A cleaned copy goes in, with an index that names the
+  original for those who hold it.
 - **Outside those two folders,** a file that another session left uncommitted is still that session's.
 
 ## Records: before you add them
 
 - **Check each write at once, by name:** `pnpm exec prettier --check --ignore-unknown -- <files>` and
   `pnpm exec markdownlint-cli2 --no-globs -- <files>`. The push check reads the whole working tree, so a fault left in a
-  shared checkout refuses the next push, whoever makes it. Check a block that you will append before you append it.
+  shared checkout refuses the next push, whoever makes it. Keep its links and paths working too, and mend your own fault at
+  once. Check a block that you will append before you append it.
 - **After a scripted edit,** read the record once as it is rendered, whole: no check sees a doubled heading mark. After a
   change of a word, search for it across the ends of lines too.
 - **After a change to a pattern file,** run `pnpm --filter ./agent-tools validate-patterns-index:fix`, and commit the
