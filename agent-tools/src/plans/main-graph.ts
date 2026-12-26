@@ -86,6 +86,7 @@ export async function graphThen(
   const noType = [...untold].map(([path, message]) => ({
     name: 'unknown-key' as const,
     key: 'type',
+    property: RDF_TYPE,
     repository,
     path,
     message: `Its \`type\`: ${message}`,

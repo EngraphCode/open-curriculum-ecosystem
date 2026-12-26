@@ -53,6 +53,16 @@ function leavesUnder(
   return [wrap(node, node)];
 }
 
+/** The keys on the path to the one value of a leaf, the outermost first. */
+export function keysOf(node: FrontMatterNode): readonly string[] {
+  if (node.kind === 'scalar') {
+    return [];
+  }
+  return node.kind === 'list'
+    ? node.items.flatMap(keysOf)
+    : node.fields.flatMap(({ key, value }) => [key, ...keysOf(value)]);
+}
+
 /** The line of a key on the path to the one value of a leaf. */
 export function lineOfKey(node: FrontMatterNode, key: string): number | undefined {
   if (node.kind === 'scalar') {

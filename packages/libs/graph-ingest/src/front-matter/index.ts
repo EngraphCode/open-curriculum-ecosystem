@@ -19,6 +19,7 @@ export type {
   FrontMatterError,
   FrontMatterGraph,
   FrontMatterOptions,
+  LeftOutField,
   PlanFileErrorName,
   PlanOrigin,
   PlanText,

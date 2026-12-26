@@ -53,6 +53,8 @@ export interface ReadFields {
 interface Holder {
   readonly key: string;
   readonly line: number;
+  /** The fields that the key stands in, the outermost first. */
+  readonly under: readonly string[];
 }
 
 /**
@@ -79,10 +81,10 @@ export function readFields(
     untrue: [],
     twice: [],
   };
-  const fields = readMap(root, walk, false);
+  const fields = readMap(root, walk, []);
   refuseHashTexts(walk);
   const { faults, untrue, twice } = walk;
-  const isUntrue = ({ key, line }: Holder): boolean =>
+  const isUntrue = ({ key, line }: Pick<Holder, 'key' | 'line'>): boolean =>
     untrue.some((holder) => holder.key === key && holder.line === line);
   return ok({ fields: leaveOut(fields, { field: isUntrue }), faults, unreadable: twice });
 }
@@ -96,7 +98,7 @@ function refuseHashTexts(walk: Walk): void {
       walk.faults.push({ name: 'bad-value', message });
     } else {
       walk.untrue.push(holder);
-      refuse(walk, 'bad-value', { key: holder.key, line }, HASH_TEXT_LOST);
+      refuse(walk, 'bad-value', { ...holder, line }, HASH_TEXT_LOST);
     }
   }
 }
@@ -104,36 +106,37 @@ function refuseHashTexts(walk: Walk): void {
 /** What only a whole file says of itself: the program works out what each part of it is. */
 const OF_THE_FILE = 'type';
 
-function readMap(map: YAMLMap, walk: Walk, isPart: boolean): FrontMatterMap {
+function readMap(map: YAMLMap, walk: Walk, under: readonly string[]): FrontMatterMap {
   const seen = new Set<string>();
   const fields: FrontMatterField[] = [];
   for (const pair of map.items) {
-    const holder = readKey(pair.key, walk);
+    const holder = readKey(pair.key, walk, under);
     if (holder === undefined) {
       continue;
     }
     if (seen.has(holder.key)) {
       walk.twice.push(refuse(walk, 'bad-front-matter', holder, 'is typed twice'));
     }
-    if (isPart && holder.key === OF_THE_FILE) {
+    if (under.length > 0 && holder.key === OF_THE_FILE) {
       walk.untrue.push(holder);
       refuse(walk, 'program-key', holder, 'belongs to the file alone: leave it out here');
     }
     seen.add(holder.key);
     const value = readNode(pair.value, holder, walk);
     if (value !== undefined) {
-      fields.push({ ...holder, value });
+      fields.push({ key: holder.key, line: holder.line, value });
     }
   }
   return { kind: 'map', fields };
 }
 
-function readKey(node: unknown, walk: Walk): Holder | undefined {
-  const holder = holderOf(node, walk);
+function readKey(node: unknown, walk: Walk, under: readonly string[]): Holder | undefined {
+  const holder = holderOf(node, walk, under);
   if (holder === undefined) {
     walk.faults.push({
       name: 'bad-front-matter',
       message: 'A key of the front matter must be a word, and one is empty or is a list or a map.',
+      ...(under.length > 0 && { under }),
     });
     return undefined;
   }
@@ -147,11 +150,11 @@ function readKey(node: unknown, walk: Walk): Holder | undefined {
 }
 
 /** A key as it was typed, or nothing where it is no word. */
-function holderOf(node: unknown, walk: Walk): Holder | undefined {
+function holderOf(node: unknown, walk: Walk, under: readonly string[]): Holder | undefined {
   if (!isScalar(node) || !node.range || !node.source) {
     return undefined;
   }
-  return { key: node.source, line: walk.lineOf(node.range[0]) };
+  return { key: node.source, line: walk.lineOf(node.range[0]), under };
 }
 
 function lossFault(node: unknown, walk: Walk): KeyFault | undefined {
@@ -162,7 +165,7 @@ function lossFault(node: unknown, walk: Walk): KeyFault | undefined {
 /** Read the value of a field, or an item of its list. */
 function readNode(node: unknown, field: Holder, walk: Walk): FrontMatterNode | undefined {
   const line = isNode(node) && node.range ? walk.lineOf(node.range[0]) : field.line;
-  const holder = { key: field.key, line };
+  const holder = { ...field, line };
   const loss = lossFault(node, walk);
   if (loss !== undefined) {
     refuse(walk, loss.name, holder, loss.message);
@@ -173,7 +176,7 @@ function readNode(node: unknown, field: Holder, walk: Walk): FrontMatterNode | u
       refuse(walk, 'bad-front-matter', holder, IN_BRACKETS);
       return undefined;
     }
-    return readMap(node, walk, true);
+    return readMap(node, walk, [...field.under, field.key]);
   }
   if (isSeq(node)) {
     const items = node.items.map((item) => readNode(item, holder, walk));
@@ -219,7 +222,8 @@ function isScalarValue(value: unknown): value is FrontMatterScalar['value'] {
 
 function refuse(walk: Walk, name: PlanFault['name'], holder: Holder, what: string): PlanFault {
   const message = `Line ${holder.line}: ${holder.key} ${what}.`;
-  const fault = { name, message, key: holder.key };
+  const { key, under } = holder;
+  const fault = { name, message, key, ...(under.length > 0 && { under }) };
   walk.faults.push(fault);
   return fault;
 }

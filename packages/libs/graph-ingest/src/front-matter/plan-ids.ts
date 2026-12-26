@@ -48,11 +48,12 @@ function readPartIds(fields: FrontMatterMap): {
 } {
   const parts: string[] = [];
   const faults: PlanFault[] = [];
-  for (const { key, line, id } of partsIn(fields)) {
+  for (const { key, under, line, id } of partsIn(fields, [])) {
     if (id !== undefined && UUID_V7.test(id)) {
       parts.push(id);
     } else {
-      faults.push(badId(`Line ${line}: Each entry of ${key} needs an id, a UUIDv7 in lower case.`));
+      const message = `Line ${line}: Each entry of ${key} needs an id, a UUIDv7 in lower case.`;
+      faults.push({ ...badId(message), under });
     }
   }
   return { parts, faults };
@@ -61,17 +62,20 @@ function readPartIds(fields: FrontMatterMap): {
 interface Part {
   /** The field that the part stands under. */
   readonly key: string;
+  /** That field with those that it stands in, the outermost first. */
+  readonly under: readonly string[];
   readonly line: number;
   readonly id: string | undefined;
 }
 
 /** Every map inside a map. An empty one is left to the check on groups of fields. */
-function partsIn({ fields }: FrontMatterMap): readonly Part[] {
+function partsIn({ fields }: FrontMatterMap, above: readonly string[]): readonly Part[] {
   return fields.flatMap(({ key, line, value }) =>
     mapsIn(value).flatMap((map) => {
+      const under = [...above, key];
       const own = map.fields.find((field) => field.key === ID);
       const at = own?.line ?? map.fields[0]?.line ?? line;
-      return [{ key, line: at, id: textOf(own?.value) }, ...partsIn(map)];
+      return [{ key, under, line: at, id: textOf(own?.value) }, ...partsIn(map, under)];
     }),
   );
 }

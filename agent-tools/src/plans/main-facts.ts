@@ -11,6 +11,7 @@ import type { FrontMatterGraph } from '@oaknational/graph-ingest/front-matter';
 import { derive, type GraphError, type ReadyRelation } from '@oaknational/graph-validate';
 import { ok, type Result } from '@oaknational/result';
 
+import { leftOutFacts } from './left-out.js';
 import { markFacts, marksOf, type MarkTerms } from './marks.js';
 import { heldFacts, partFacts, type HeldFacts } from './run-facts.js';
 import { ON_MAIN, PLAN } from './vocabulary.js';
@@ -32,9 +33,15 @@ const apart = <T extends Quad['subject'] | Quad['object']>(
 const onMain = ({ subject, predicate, object }: Quad): Quad =>
   quad(apart(subject), predicate, apart(object), namedNode(ON_MAIN));
 
-/** What is said of the plans of one repository, as it is said of today's, but for what lies in their places. */
+/**
+ * What is said of the plans of one repository, as it is said of today's, but for what lies in their
+ * places; and what was left out of each, which is nothing in a plan of today.
+ */
 function saidOf(graph: FrontMatterGraph, { classes, markTerms, terms }: FactTerms): HeldFacts {
-  const { facts, withoutTerm } = heldFacts(markFacts(marksOf(graph, markTerms)), terms);
+  const { facts, withoutTerm } = heldFacts(
+    [...markFacts(marksOf(graph, markTerms)), ...leftOutFacts(graph)],
+    terms,
+  );
   return { facts: [...graph.quads, ...partFacts(graph.quads, classes), ...facts], withoutTerm };
 }
 

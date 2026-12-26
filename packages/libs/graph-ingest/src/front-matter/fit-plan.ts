@@ -9,7 +9,7 @@ import { expandPlan, type PlanContext } from './expand.js';
 import { faultOf, judgeValues } from './find-faults.js';
 import { valuesForGroups } from './groups.js';
 import { leaveOut } from './leave-out.js';
-import { leavesOf } from './leaves.js';
+import { keysOf, leavesOf, type FrontMatterLeaf } from './leaves.js';
 import type { ReadPlan } from './load-plan.js';
 import { withoutPlanId } from './plan-ids.js';
 import type { FrontMatterMap, FrontMatterNode, PlanFault } from './types.js';
@@ -27,7 +27,7 @@ export async function fitPlan(plan: ReadPlan, context: PlanContext): Promise<Rea
     const fault = forGroup ?? (await faultOf(leaf, context, judgeValues));
     if (fault !== undefined) {
       out.add(leaf.single);
-      faults.set(fault.message, fault);
+      faults.set(fault.message, withKeysAbove(fault, leaf));
     }
   }
   return {
@@ -35,6 +35,13 @@ export async function fitPlan(plan: ReadPlan, context: PlanContext): Promise<Rea
     frontMatter: leaveOut(frontMatter, { value: (node) => out.has(node) }),
     leftOut: [...plan.leftOut, ...faults.values()],
   };
+}
+
+/** Say which fields the key of a fault stands in: it is a key on the path to the value that was tried. */
+function withKeysAbove(fault: PlanFault, { alone }: FrontMatterLeaf): PlanFault {
+  const keys = keysOf(alone);
+  const at = keys.lastIndexOf(fault.key ?? '');
+  return at > 0 ? { ...fault, under: keys.slice(0, at) } : fault;
 }
 
 async function isWhole(frontMatter: FrontMatterMap, context: PlanContext): Promise<boolean> {

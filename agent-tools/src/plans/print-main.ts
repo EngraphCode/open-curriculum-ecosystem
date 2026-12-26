@@ -8,16 +8,12 @@
 import type { FileFault } from '@oaknational/graph-ingest/front-matter';
 
 import { inOrder } from './in-order.js';
+import { isReadAsTyped } from './left-out.js';
 import type { OnMain } from './main-plans.js';
 import { fileOf } from './places.js';
 import { LIST_PATH } from './plan-lists.js';
 import { onOneLine } from './print.js';
 import { PLAN } from './vocabulary.js';
-
-/** The faults that change nothing of what the page is read as. */
-const READ_AS_TYPED: ReadonlySet<string> = new Set(['raw-html', 'long-row', 'unclosed-block']);
-
-const isAsTyped = ({ name }: FileFault): boolean => READ_AS_TYPED.has(name);
 
 const said = (what: string, faults: readonly FileFault[]): string =>
   faults.length === 0 ? '' : ` ${what}: ${faults.map(({ message }) => message).join(' ')}`;
@@ -43,9 +39,9 @@ function leftOutLines(graph: OnMain['graph']): readonly string[] {
     const named = title === undefined ? file : `${title} (${file})`;
     const notCompared = said(
       'Not compared',
-      faults.filter((fault) => !isAsTyped(fault)),
+      faults.filter((fault) => !isReadAsTyped(fault)),
     );
-    const asTyped = said('Compared as it was typed', faults.filter(isAsTyped));
+    const asTyped = said('Compared as it was typed', faults.filter(isReadAsTyped));
     return `on main, ${named} does not have today's form, and is read as far as it goes.${notCompared}${asTyped}`;
   });
 }

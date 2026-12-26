@@ -57,6 +57,11 @@ there as in the plans that are checked, so a rule compares the two: `GRAPH plan:
 and a query that does not name that graph, sees nothing of it. Inside `GRAPH` there are the plans of main alone, with the
 marks and the derived relations of them, and not the ontology or the places: what is asked of those stands outside.
 
+A plan there may have an older form. What of it cannot be read is left out, and is said of the plan:
+`GRAPH plan:onMain { ?plan plan:leftOut plan:hasAgreement }` finds a plan whose agreement was there and could not be read,
+and `plan:leftOutWord` gives the word of a field that has no property today. So a rule that asks whether something was
+taken out asks for both: that main had it, or that it was left out.
+
 In a case, main held nothing until a change says `"mainHeldThis": true`. It then held the plans as the changes before that
 one leave them, and the changes after it are today's.
 

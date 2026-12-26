@@ -8,6 +8,7 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlanContext } from './expand.js';
 import { fitPlan } from './fit-plan.js';
+import { addressOfField } from './groups.js';
 import { loadPlan, type LoadedPlan, type ReadPlan } from './load-plan.js';
 import { idsOf, readPlanIds, withoutNamelessParts } from './plan-ids.js';
 import { readContext } from './read-context.js';
@@ -17,6 +18,7 @@ import type {
   FrontMatterError,
   FrontMatterGraph,
   FrontMatterOptions,
+  LeftOutField,
   PlanFault,
   PlanOrigin,
   PlanText,
@@ -59,7 +61,7 @@ export async function loadFrontMatter(
     );
   }
   const faults = loaded.flatMap((plan) => (plan.ok ? [] : plan.error));
-  return faults.length > 0 ? err(faults) : ok(joinPlans(valuesOf(loaded)));
+  return faults.length > 0 ? err(faults) : ok(joinPlans(valuesOf(loaded), context.value));
 }
 
 /** Read every file, and fit one of another time to the context. */
@@ -121,8 +123,15 @@ function valuesOf<T, E>(results: readonly Result<T, E>[]): readonly T[] {
   return results.flatMap((result) => (result.ok ? [result.value] : []));
 }
 
+/** Say beside a field that is left out which property it is, where the context has one for it. */
+function withProperty(fault: PlanFault, context: unknown): Omit<LeftOutField, keyof PlanOrigin> {
+  const { key, under = [] } = fault;
+  const property = addressOfField(key === undefined ? under : [...under, key], context);
+  return property === undefined ? fault : { ...fault, property };
+}
+
 /** One graph of all the plans, and the file of every subject in it. */
-function joinPlans(plans: readonly LoadedPlan[]): FrontMatterGraph {
+function joinPlans(plans: readonly LoadedPlan[], { context }: PlanContext): FrontMatterGraph {
   const origins = new Map<string, PlanOrigin>();
   for (const { origin, subjects } of plans) {
     for (const subject of subjects) {
@@ -136,7 +145,7 @@ function joinPlans(plans: readonly LoadedPlan[]): FrontMatterGraph {
     pages,
     typed: plans.map(({ origin, values }) => ({ ...origin, values })),
     leftOut: plans.flatMap(({ origin, leftOut }) =>
-      leftOut.map((fault) => ({ ...fault, ...origin })),
+      leftOut.map((fault) => ({ ...withProperty(fault, context), ...origin })),
     ),
   };
 }

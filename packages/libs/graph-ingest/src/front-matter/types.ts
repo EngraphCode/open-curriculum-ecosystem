@@ -68,11 +68,17 @@ export interface FrontMatterGraph {
   /** What each file gives in its front matter, and on which lines. */
   readonly typed: readonly TypedFile[];
   /** What is not in today's form in files that are read as far as they go. None in any others. */
-  readonly leftOut: readonly FileFault[];
+  readonly leftOut: readonly LeftOutField[];
 }
 
 /** A fault, with the file that it is in. */
 export type FileFault = PlanFault & PlanOrigin;
+
+/** A field or a section that is left out of what a file says, or a fault of a page that is read as it was typed. */
+export type LeftOutField = FileFault & {
+  /** The address that the context has for it. One that lacks its `id` is known by the field that it stands in. */
+  readonly property?: string;
+};
 
 /**
  * A fault in what the loader was given. `bad-context` and `bad-repository`
@@ -147,6 +153,8 @@ export interface PlanFault extends Caused {
   readonly message: string;
   /** The field, the heading or the id at fault, where there is one. */
   readonly key?: string;
+  /** The fields that `key` stands in, the outermost first, where it stands in any. */
+  readonly under?: readonly string[];
 }
 
 /** One value of the front matter, as its author typed it. */
