@@ -153,7 +153,7 @@ describe('the check of plans', () => {
         'Proofs that nobody writes yet (1)',
         '- The terms (alpha/plans/delivery-plan.md): it is proved by `alpha/tests/a.test.ts`, which is not there',
         '',
-        'Goes ahead without an agreement (0)',
+        'Goes ahead without an agreement of its own (0)',
         'none',
         '',
         'What serves what (2)',

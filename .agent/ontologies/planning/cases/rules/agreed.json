@@ -159,6 +159,13 @@
         "write": "example/work-plans/hours.md",
         "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- A household knows before it leaves home whether the library is open.\n"
       }
+    ],
+    "that work plan is maintenance that nobody agreed to": [
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "{{new work for the shelf}}",
+        "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
+      }
     ]
   },
   "cases": [
@@ -226,21 +233,6 @@
           ],
           "changes": [
             {
-              "do": "a second work plan like that of the list"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "{{new work for the shelf}}",
-              "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
-          "changes": [
-            {
               "in": "example/strategic-plans/first-loans.md",
               "from": "{{strategic plan agreed}}",
               "to": ""
@@ -274,26 +266,6 @@
               "in": "example/work-plans/alone.md",
               "from": "{{new work for the shelf}}",
               "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {strat-c}"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/work-plans/alone.md"
-          ],
-          "changes": [
-            {
-              "do": "a second work plan like that of the list"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "{{new work for the shelf}}",
-              "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
-            },
-            {
-              "in": "example/work-plans/alone.md",
-              "from": "state: open",
-              "to": "state: done"
             }
           ]
         },
@@ -473,6 +445,70 @@
         },
         {
           "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
+            },
+            {
+              "do": "the book is written out, with a work plan of its own"
+            },
+            {
+              "do": "the book is upkeep of a thing in use"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "kind: new work",
+              "to": "kind: maintenance"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: written\n",
+              "to": "state: live\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "agreed:\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/more.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
+            },
+            {
+              "do": "the book is written out, with a work plan of its own"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "agreed:\n",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/delivery-plans/book.md"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000030\n    plan: {book}",
+              "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000030\n    thing: {thing}"
+            }
+          ]
+        },
+        {
+          "at": [
             "example/work-plans/alone.md"
           ],
           "changes": [
@@ -480,19 +516,42 @@
               "do": "a second work plan like that of the list"
             },
             {
-              "do": "that work plan is maintenance that is agreed"
+              "do": "that work plan is maintenance that nobody agreed to"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: maintenance\n",
+              "to": "kind: new work\n"
+            }
+          ],
+          "also": [
+            "work-plan-parent at example/work-plans/alone.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "do": "a second work plan like that of the list"
+            },
+            {
+              "do": "that work plan is maintenance that nobody agreed to"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: maintenance\n",
+              "to": "kind: new work\n"
             },
             {
               "mainHeldThis": true
             },
             {
               "in": "example/work-plans/alone.md",
-              "from": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
             }
-          ],
-          "also": [
-            "agreement-replaced at example/work-plans/alone.md"
           ]
         }
       ],
@@ -687,6 +746,43 @@
             "in": "example/work-plans/hours.md",
             "from": "kind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\n",
             "to": "kind: critical advisory\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+          }
+        ],
+        [
+          {
+            "do": "a second work plan like that of the list"
+          },
+          {
+            "do": "that work plan is maintenance that nobody agreed to"
+          }
+        ],
+        [
+          {
+            "do": "a second work plan like that of the list"
+          },
+          {
+            "do": "that work plan is maintenance that nobody agreed to"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "state: open",
+            "to": "state: done"
+          }
+        ],
+        [
+          {
+            "do": "a second work plan like that of the list"
+          },
+          {
+            "do": "that work plan is maintenance that nobody agreed to"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "state: open",
+            "to": "state: done"
           }
         ]
       ]
@@ -1271,28 +1367,68 @@
       "rule": "agreement-replaced",
       "refused": [
         {
-          "at": ["example/delivery-plans/shelf.md"],
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
           "changes": [
-            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "---\n---\n{{shelf agreed}}---\n" },
-            { "mainHeldThis": true },
-            { "in": "example/delivery-plans/shelf.md", "from": "---\n---\n{{shelf agreed}}---\n", "to": "---\n" }
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}---\n",
+              "to": "---\n---\n{{shelf agreed}}---\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "---\n---\n{{shelf agreed}}---\n",
+              "to": "---\n"
+            }
           ]
         },
         {
-          "at": ["example/delivery-plans/shelf.md"],
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
           "changes": [
-            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "---\n---\n{{shelf agreed}}---\n" },
-            { "mainHeldThis": true },
-            { "in": "example/delivery-plans/shelf.md", "from": "---\n---\n{{shelf agreed}}---\n", "to": "---\n" },
-            { "in": "example/delivery-plans/shelf.md", "from": "One thing that", "to": "Something that" }
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}---\n",
+              "to": "---\n---\n{{shelf agreed}}---\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "---\n---\n{{shelf agreed}}---\n",
+              "to": "---\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "One thing that",
+              "to": "Something that"
+            }
           ]
         },
         {
-          "at": ["example/delivery-plans/shelf.md"],
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
           "changes": [
-            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "---\n---\n{{shelf agreed}}---\n" },
-            { "mainHeldThis": true },
-            { "in": "example/delivery-plans/shelf.md", "from": "---\n---\n{{shelf agreed}}---\n", "to": "{{agreed again}}---\n" }
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}---\n",
+              "to": "---\n---\n{{shelf agreed}}---\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "---\n---\n{{shelf agreed}}---\n",
+              "to": "{{agreed again}}---\n"
+            }
           ]
         },
         {
@@ -1866,14 +2002,49 @@
           "also": [
             "started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "do": "a second work plan like that of the list"
+            },
+            {
+              "do": "that work plan is maintenance that is agreed"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
+            }
+          ]
         }
       ],
       "twins": [
         [
-          { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "{{shelf agreed}}---\n---\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n---\n" },
-          { "mainHeldThis": true },
-          { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n---\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n---\n", "to": "{{agreed again}}---\n" },
-          { "in": "example/delivery-plans/shelf.md", "from": "One thing that", "to": "Something that" }
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "{{shelf agreed}}---\n",
+            "to": "{{shelf agreed}}---\n---\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n---\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "{{shelf agreed}}---\n---\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n---\n",
+            "to": "{{agreed again}}---\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "One thing that",
+            "to": "Something that"
+          }
         ],
         [
           {

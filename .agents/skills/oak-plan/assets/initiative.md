@@ -74,7 +74,7 @@ stopping_criteria:
     # The words of the criterion.
     # A stopping criterion has one `text`: what ends the work early.
     text:
-# The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan or a job card by itself.
+# The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself.
 # An initiative has one `agreed` at most. The agreement to it starts no work: that needs one to a strategic plan or a delivery plan under it.
 agreed:
   id: new

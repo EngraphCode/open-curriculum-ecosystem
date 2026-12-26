@@ -62,17 +62,6 @@ rule:job-card-restores a sh:NodeShape ;
   sh:severity sh:Violation ;
   sh:message "`restores` has one entry at most: the `criterion` of a strategic plan, or a `thing` in use, by its `id`." .
 
-rule:job-card-maintenance a sh:NodeShape ;
-  dcterms:identifier "01a2b0fd-b000-7b35-8c92-98bdf177ef5a" ;
-  rdfs:comment "Compares the kind of the work with whether the card restores a thing in use." ;
-  sh:targetClass plan:JobCard ;
-  sh:or (
-    [ sh:path ( plan:restores plan:toThing ) ; sh:maxCount 0 ]
-    [ sh:not [ sh:path plan:workKind ; sh:hasValue plan:maintenance ] ]
-  ) ;
-  sh:severity sh:Violation ;
-  sh:message "Maintenance of a thing in use needs an agreement of the human engineer, which a job card cannot hold. Write it as a work plan with `restores` and `agreed`." .
-
 rule:job-card-advisory a sh:NodeShape ;
   dcterms:identifier "01a2b0fd-b000-7acb-86f0-8360783f4430" ;
   rdfs:comment "Compares the kind of the work with whether an advisory is given." ;

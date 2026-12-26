@@ -291,6 +291,21 @@
             "from": "kind: bug fix\n",
             "to": "kind: critical advisory\nadvisory: CVE-2022-25883\n"
           }
+        ],
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "    criterion: {yard-c}\n",
+            "to": "    thing: {thing}\n"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "kind: bug fix\n",
+            "to": "kind: maintenance\n"
+          }
         ]
       ]
     },
@@ -337,68 +352,6 @@
             "in": "example/job-cards/ladder-line.md",
             "from": "    criterion: {yard-c}\n",
             "to": "    thing: {thing}\n"
-          }
-        ]
-      ]
-    },
-    {
-      "rule": "job-card-maintenance",
-      "refused": [
-        {
-          "at": [
-            "example/job-cards/ladder-line.md"
-          ],
-          "changes": [
-            {
-              "do": "a line of the guide is put back by one job card"
-            },
-            {
-              "in": "example/job-cards/ladder-line.md",
-              "from": "    criterion: {yard-c}\n",
-              "to": "    thing: {thing}\n"
-            },
-            {
-              "in": "example/job-cards/ladder-line.md",
-              "from": "kind: bug fix\n",
-              "to": "kind: maintenance\n"
-            }
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "do": "a line of the guide is put back by one job card"
-          },
-          {
-            "in": "example/job-cards/ladder-line.md",
-            "from": "    criterion: {yard-c}\n",
-            "to": "    thing: {thing}\n"
-          },
-          {
-            "in": "example/job-cards/ladder-line.md",
-            "from": "kind: bug fix\n",
-            "to": "kind: critical advisory\nadvisory: CVE-2022-25883\n"
-          }
-        ],
-        [
-          {
-            "do": "a line of the guide is put back by one job card"
-          },
-          {
-            "in": "example/job-cards/ladder-line.md",
-            "from": "    criterion: {yard-c}\n",
-            "to": "    thing: {thing}\n"
-          }
-        ],
-        [
-          {
-            "do": "a line of the guide is put back by one job card"
-          },
-          {
-            "in": "example/job-cards/ladder-line.md",
-            "from": "kind: bug fix\n",
-            "to": "kind: maintenance\n"
           }
         ]
       ]

@@ -67,8 +67,11 @@ const unwrittenLine = ({ plan, file, kind, criterion }: UnwrittenProof): string 
       : `it is proved by \`${file}\`, which is not there`,
   );
 
-const withoutAgreementLine = ({ plan, kind, state, thing }: WithoutAgreement): string =>
-  lineOf(plan, `${kind}, ${state}. It restores ${planText(thing)}`);
+const withoutAgreementLine = ({ plan, kind, state, thing, isCovered }: WithoutAgreement): string =>
+  lineOf(
+    plan,
+    `${kind}, ${state}. It restores ${planText(thing)}${isCovered ? ', and goes ahead under the agreement to that' : ''}`,
+  );
 
 /** A number of things, with the verb that it takes. */
 const some = (count: number, one: string, more: string): string =>
@@ -168,7 +171,7 @@ export function printAnswers(answers: Answers): AnswerSections {
       unwrittenProofs.map(unwrittenLine).toSorted(inOrder),
     ),
     withoutAgreement: section(
-      'Goes ahead without an agreement',
+      'Goes ahead without an agreement of its own',
       withoutAgreement.map(withoutAgreementLine),
     ),
     map: section(

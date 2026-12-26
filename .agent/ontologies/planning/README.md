@@ -127,7 +127,7 @@ rule for one property that stays: change its line.
 
 Three things are no matter of one property and one moment, and have a rule of their own. `accepted-stays` holds a plan, in
 the change that ends it, to the criteria that the main branch has. `not-agreed` asks for an agreement to work that is
-called the answer to an advisory, or a bug fix, and that the main branch has as work which needs it, also before it starts.
+called the answer to an advisory, a bug fix or maintenance, and that the main branch has as work which needs it, also before it starts.
 `started-left-main` keeps the plan itself.
 
 ## Comparing two texts of a plan
