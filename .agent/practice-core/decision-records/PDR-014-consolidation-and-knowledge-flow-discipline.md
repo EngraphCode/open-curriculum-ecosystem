@@ -24,7 +24,7 @@ staircase).
 
 ## Context
 
-The knowledge loop (field notes → distilled → permanent docs / patterns /
+The knowledge loop (field notes → permanent docs / patterns /
 PDRs) is the mechanism by which ephemeral session learning becomes
 stable Practice. Consolidation is the workflow that operates the
 flow. Three disciplines emerged as load-bearing for consolidation
@@ -104,8 +104,7 @@ require the multi-session read.
 Practically:
 
 - When a thread spans multiple sessions, consolidation reviews
-  the rotated field notes, the distilled entries added during the
-  thread window, the consolidation reports from prior sessions,
+  the rotated field notes, the consolidation reports from prior sessions,
   and the current field notes — as one corpus.
 - Patterns observed in a single session are candidate; patterns
   observed across ≥2 sessions on the same thread are stronger
@@ -142,7 +141,7 @@ Practically:
   processed-marker boundary is the starting point for any later
   "since last marker" pass.
 - Findings route through the same graduation destinations as any
-  consolidation finding: refined memory, pending-graduations registers,
+  consolidation finding: pending-graduations registers,
   host-local pattern instances, ADRs, PDRs (including PDRs with
   `pdr_kind: pattern` for ecosystem-agnostic abstractions), rules,
   command rubrics, scanners, or permanent documentation.
@@ -195,7 +194,7 @@ executability and delivers confusion.
 
 ## Graduation-target routing
 
-When a captured candidate (in field notes, distilled, register, plan
+When a captured candidate (in field notes, register, plan
 body, or elsewhere) is ready to graduate, **the home is decided
 from the candidate's shape, not from convenience or proximity**.
 Multiple homes may be appropriate; composition is preferred to
@@ -216,7 +215,7 @@ Knowledge does not move only from doctrine into examples. It loops.
   load-bearing, it may feed recipes, rules, principles, scanners,
   quality gates, ADRs, PDRs, or PDR amendments.
 - Enforcement surfaces feed back into practice. Failures, owner
-  corrections, and surprising successes re-enter field notes/distilled as
+  corrections, and surprising successes re-enter the field notes as
   new evidence.
 
 The routing decision below chooses the next durable home for a
@@ -261,7 +260,6 @@ once the durable recipe or runbook exists.
 | `command rubric` (canonical commands surface, one file per workflow) | Operationalises a doctrine at the firing point inside a workflow step |
 | `plan-body` | Plan-local meta-decision (scope, sequencing, fitness tolerance, deferrals) — not portable beyond the plan |
 | `practice-md` (the trinity's `practice.md`) | Visible Artefact Map presence; cross-cuts other surfaces |
-| `distilled entry` (host's refined-memory file) | Hard-won single-sentence rule-of-thumb that changes behaviour |
 | `register entry` | Captured candidate for which the decision lenses do not yet give a clear answer — not yet graduated |
 
 ### Routing decision (run in order; first match wins, then check composition)

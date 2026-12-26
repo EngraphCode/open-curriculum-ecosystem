@@ -52,7 +52,6 @@ const group: ScopedContentBlockGroup = {
   ],
   exclude_paths: [
     'principles.md',
-    'distilled.md',
     'PDR-043',
     'PDR-044',
     'PDR-047',
@@ -155,7 +154,7 @@ describe('findAddedScopedBlock — indefinite-deferral trip-list', () => {
     // `.agent/rules/` matches no include path, so this is protected by the
     // include gate; the canonical `no-hedging-vocabulary.md` exclude entry
     // guards only against a future include-widening, mirroring the
-    // expediency group's principles.md/distilled.md convention.
+    // expediency group's principles.md convention.
     expect(
       findAddedScopedBlock(
         'The family includes parked and siblings.',

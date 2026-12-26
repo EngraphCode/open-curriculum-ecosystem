@@ -1,6 +1,6 @@
 ---
 name: oak-semantic-merge
-description: Merge agent memory and state files (field notes, repo-continuity, distilled, thread records, registers) by reconciling concepts, not lines. Use when a merge, rebase or cherry-pick would combine diverged copies. Not for code branches (complex-merge).
+description: Merge agent memory and state files (field notes, repo-continuity, thread records, registers) by reconciling concepts, not lines. Use when a merge, rebase or cherry-pick would combine diverged copies. Not for code branches (complex-merge).
 ---
 
 <!-- Generated from `.agent/skills/change-custody/semantic-merge/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -12,7 +12,7 @@ description: Merge agent memory and state files (field notes, repo-continuity, d
 
 ## Applicability
 
-Merge agent memory and state files (field notes, repo-continuity, distilled, thread records, registers) by reconciling CONCEPTS, not lines. Use whenever these files diverge across branches or sessions and a merge, rebase, cherry-pick, or post-update `gh pr merge` would combine them — git line-merges silently corrupt the meaning.
+Merge agent memory and state files (field notes, repo-continuity, thread records, registers) by reconciling CONCEPTS, not lines. Use whenever these files diverge across branches or sessions and a merge, rebase, cherry-pick, or post-update `gh pr merge` would combine them — git line-merges silently corrupt the meaning.
 
 ## Why this exists
 
@@ -69,7 +69,7 @@ Two mandatory consequences:
 
 Whenever a memory or state file has diverged on two branches or sessions and a merge,
 rebase, cherry-pick, or post-branch-update `gh pr merge` would combine them. Files in
-scope (non-exhaustive): `repo-continuity.md`, `field-notes.md`, `distilled.md`,
+scope (non-exhaustive): `repo-continuity.md`, `field-notes.md`,
 `director-handoff.md`, thread `*.next-session.md` records, `pending-graduations.md`,
 `open-questions`, and any file carrying a `merge_class:` frontmatter key.
 
@@ -145,7 +145,7 @@ side is ever dropped to fit a structure or a limit.**
 7. **Verify losslessness — do not trust the conflict count.** No conflict
    markers remain; the commit has both parents; `markdownlint` is clean. Then check that no
    concept was lost, because the dangerous files are the **auto-merged** ones (e.g.
-   `distilled.md` emptied by a drain on one side vs full on the other), not the ones that
+   `field-notes.md` emptied by a rotation on one side vs full on the other), not the ones that
    raised a conflict. For each memory file in the merge: (a) **heading/entry set-diff** —
    diff the entry headings of every clean side against the chosen result; an *empty
    miss-set* proves only that no heading was lost, so read each clean side's changed entries

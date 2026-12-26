@@ -66,16 +66,15 @@ self-improving, and it works through a few loops:
   the non-negotiables (test-first, no type shortcuts, fail fast, never
   disable a check, no compatibility layers) and are enforced by lint,
   compiler and reviewer rather than by vigilance.
-- **The knowledge loop makes knowledge compound.** Capture → refine → graduate →
-  enforce: the field notes capture mistakes and discoveries, `distilled.md`
-  carries the refined cross-session lessons, and the consolidation skill
-  (`graduate`) graduates settled lessons into rules, skills,
+- **The knowledge loop makes knowledge compound.** Capture → distil → graduate →
+  enforce: the field notes capture mistakes and discoveries, and the
+  consolidation skill (`graduate`) moves settled lessons into skills,
   validators or decision records. Fitness frontmatter on the permanent
   documents (line and character ceilings with a split strategy) stops the
   loop from simply moving accumulation downstream. The loop is
   self-referential: lessons about consolidation flow through it too.
-- **Continuity survives sessions.** The field notes serve the current session,
-  `distilled.md` the next one, `memory/operational/repo-continuity.md` the
+- **Continuity survives sessions.** The field notes hold what was learned until
+  it has a home, `memory/operational/repo-continuity.md` the
   hand-over, plans the weeks-long work, and ADRs and PDRs the permanent
   decisions.
 - **The Practice travels.** The portable part (the Practice Core under
@@ -93,8 +92,6 @@ The most readable parts of `.agent/` for humans:
 
 - [directives/principles.md](directives/principles.md) — the code quality and
   architecture rules that govern all work
-- [memory/active/distilled.md](memory/active/distilled.md) — refined
-  cross-session lessons
 - [practice-core/decision-records/](practice-core/decision-records/) — the
   Practice's portable decision records (PDRs); the repository's own
   architecture decisions are ADRs under its decision-record directory

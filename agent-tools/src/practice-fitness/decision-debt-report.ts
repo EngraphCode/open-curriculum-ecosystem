@@ -31,7 +31,7 @@ const TRIAGE = [
   '    - Doctrine-drafting in the buffer: are entries growing into the artefact they',
   '      should already have become?',
   '    - Over-eager capture: should ripe candidates graduate now, and unstable ones live',
-  '      in distilled-memory instead of the register?',
+  '      in the field notes instead of the register?',
 ].join('\n');
 
 function summariseFindings(findings: DecisionDebtResult['findings']): string[] {

@@ -20,7 +20,7 @@ protocol describes lands there or on a product branch, never on local
 ## Context
 
 A multi-agent team session accumulates two structurally different kinds of
-change while it runs: **coordination/knowledge state** (field notes, distilled,
+change while it runs: **coordination/knowledge state** (field notes,
 memory buffers, thread records, ARC channels, claims archives — the
 substance a team needs to see and build on live) and **work product** (source,
 docs, config changes destined for the product). Before this protocol, both

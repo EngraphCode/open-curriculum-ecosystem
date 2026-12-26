@@ -93,7 +93,7 @@ Worked instances in this repo:
 
 | Enforcer | Path scope | Exclusion mechanism | Cataloguing role |
 |---|---|---|---|
-| `policy.json` `preToolUseContent.scoped_blocks` (hedging vocabulary literals) | `.agent/practice-core/`, `.agent/plans/`, `docs/architecture/`, `docs/governance/`, `**/*.plan.md` | **Explicit exclude_paths**: `principles.md`, `distilled.md`, PDR-043, PDR-044, PDR-047 | These docs catalogue the trip-list members by definition |
+| `policy.json` `preToolUseContent.scoped_blocks` (hedging vocabulary literals) | `.agent/practice-core/`, `.agent/plans/`, `docs/architecture/`, `docs/governance/`, `**/*.plan.md` | **Explicit exclude_paths**: `principles.md`, PDR-043, PDR-044, PDR-047 | These docs catalogue the trip-list members by definition |
 | `policy.json` `preToolUseContent.scoped_blocks` (SHA-fingerprint regex on permanent docs) | ADRs, practice-core, principles.md, testing-strategy.md | **Per-line context exclusion**: fenced code blocks, inline-code spans, `(historical reference)` markers | Code blocks are data context; inline code spans are technical citations; historical-reference markers explicitly opt in to citing legacy SHAs |
 | `validate-fitness-vocabulary.mjs` | All live surfaces | **Self-exclusion by placement**: the validator's source lives outside the validated surface, so the cataloguing happens in code (not in any markdown that the validator scans) | The validator is the canonical enumeration of the vocabulary; placing its source where the scanner does not look is a structural alternative to an `exclude_paths` list |
 

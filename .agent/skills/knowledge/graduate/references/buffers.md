@@ -68,7 +68,7 @@ the commit message.
 A corpus-analysis run ([PDR-122](../../../../practice-core/decision-records/PDR-122-agentic-judgment-pipelines.md))
 commits a report and a keep-set (a tier table). They are intake equal to the buffers.
 
-- The report is never edited, and the set is never copied into `distilled.md`. What is drained is kept in the
+- The report is never edited, and the set is never copied into the field notes. What is drained is kept in the
   disposition workstream of the plan that owns the set.
 - Decide each entry as above. A corroborated re-find has come back by definition: apply the check under `duplicate`.
 - **Order:** proven-real false kills and cross-regime disagreements, then novel keeps, then corroborated re-finds, whose

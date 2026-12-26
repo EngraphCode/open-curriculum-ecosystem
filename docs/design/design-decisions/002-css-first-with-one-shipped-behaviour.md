@@ -53,4 +53,5 @@ consumers, never shipped as styled behaviour.
   behaviourless; the system's one shipped behaviour is the pre-paint theme
   applier; interaction comes from headless primitives."
 - `.design-sync/conventions.md` carries the working statement; ADR-213 the
-  tier architecture; ADR-217 the server-rendered consumption shape.
+  tier architecture; ADR-217, in the sections that still
+  hold, how the system’s files are copied, served and tested.

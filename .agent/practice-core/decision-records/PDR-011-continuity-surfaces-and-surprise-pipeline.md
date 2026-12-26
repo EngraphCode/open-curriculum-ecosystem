@@ -4,7 +4,7 @@ pdr_kind: governance
 
 # PDR-011: Continuity Surfaces and the Surprise Pipeline
 
-**Status**: Accepted (amended 2026-04-20, amended 2026-04-21, amended 2026-04-25, amended 2026-05-29, amended 2026-06-07, amended 2026-06-08, amended 2026-06-12, amended 2026-07-28, amended 2026-09-17, amended 2026-12-02, amended 2026-12-24)
+**Status**: Accepted (amended 2026-04-20, amended 2026-04-21, amended 2026-04-25, amended 2026-05-29, amended 2026-06-07, amended 2026-06-08, amended 2026-06-12, amended 2026-07-28, amended 2026-09-17, amended 2026-12-02, amended 2026-12-24, amended 2026-12-25)
 **Date**: 2026-04-18 (amended 2026-04-20 — contract host abstracted
 from "primary session-continuation prompt" to "canonical repo-local
 surface set"; field set split into portable minimum plus optional
@@ -31,6 +31,10 @@ unit).
 
 ## Amendment Log
 
+- **2026-12-25** (owner's word): the refined memory surface (`distilled.md` or
+  its like) is withdrawn. A lesson goes from the field notes to its permanent
+  home, and one with no home yet stays in the field notes. Where this or
+  another decision record names that surface, read the field notes.
 - **2026-06-19** (PDR-105 Task 2 — reference-direction burndown): **the
   `tracks/` and `workstreams/` operational surfaces are retired.** §"The
   continuity contract" no longer lists single-writer tactical track cards
@@ -281,7 +285,6 @@ A Practice-bearing repo typically already has fragmentary machinery:
 - Session prompts carry live operational state.
 - Ephemeral memory ("field notes" or equivalent) captures recent
   learning.
-- Refined memory (distilled learnings) captures stable rules.
 - Consolidation workflows graduate stable understanding into
   permanent surfaces.
 - Experience files record qualitative shifts in understanding.
@@ -369,7 +372,7 @@ be preserved independently:
 |---|---|---|
 | **Operational** | Can the next session recover orientation and act safely? | A live continuity contract on a named surface; plans that are current; commands that work |
 | **Epistemic** | Can the next session recover understanding, uncertainty, and recent corrections truthfully? | Recorded surprises; open-questions list; low-confidence areas named; recent corrections captured |
-| **Institutional** | Can learning outlive the current session, model instance, or operator? | Graduated patterns, distilled learnings, ADRs, PDRs, experience files |
+| **Institutional** | Can learning outlive the current session, model instance, or operator? | Graduated patterns, ADRs, PDRs, experience files |
 
 A system that provides only operational continuity (plan state) but
 loses epistemic continuity (what was uncertain) will appear to resume
@@ -586,7 +589,7 @@ Memory and state are sibling artefact classes:
 
 | Class | Lifecycle | Truth scope | Examples |
 |---|---|---|---|
-| **Memory** | Durable; entries survive across sessions | Truth-across-time (lessons-learned) | Field notes, distilled, patterns, threads, executive cards |
+| **Memory** | Durable; entries survive across sessions | Truth-across-time (lessons-learned) | Field notes, patterns, threads, executive cards |
 | **State** | Ephemeral; entries archive or expire | Truth-of-now (signal-like) | Shared communication log, structured claims (WS1+), conversation files (WS3+) |
 
 The state class is introduced for **cross-agent coordination signal**
@@ -622,10 +625,10 @@ capture → distil → graduate → enforce
   ephemeral memory surface (field notes or equivalent) in a structured
   surprise format (what was expected / what happened / why the gap /
   what changes as a result).
-- **Distil**: at consolidation, high-signal surprises extract into
-  refined memory (distilled learnings or equivalent) as reusable
-  rules.
-- **Graduate**: at further consolidation, stable distilled rules move
+- **Distil**: at consolidation, each high-signal surprise is stated as
+  a reusable lesson. This is an act of the pass, and has no page of its
+  own.
+- **Graduate**: in the same pass, stable lessons move
   into permanent surfaces (ADRs, PDRs, patterns, directives).
 - **Enforce**: graduated rules become blocking gates, situational
   triggers, or reviewer invocations — the rule acts automatically on
@@ -756,7 +759,7 @@ Diagnostic signals that a link in the loop has broken:
 
 - **Ephemeral memory stops capturing surprises** — the capture stage
   has degraded.
-- **Distilled memory cannot extract patterns about its own quality** —
+- **Distillation cannot extract patterns about its own quality** —
   the refinement stage is too narrow.
 - **Consolidation never graduates insights about consolidation** —
   the graduation stage has stalled.
@@ -833,8 +836,8 @@ Alternatives rejected:
   consolidation gate bridging them.
 - Every repo has an ephemeral memory surface (field notes or equivalent)
   used for surprise capture in a structured format.
-- Every repo has a refined memory surface (distilled or equivalent)
-  used for cross-session rule accumulation.
+- A lesson with no home yet stays in the ephemeral memory surface, and
+  each consolidation decides it again.
 - Every surprise or correction significant enough to change a
   mental model is captured in structured format at the time of
   occurrence, not reconstructed later.

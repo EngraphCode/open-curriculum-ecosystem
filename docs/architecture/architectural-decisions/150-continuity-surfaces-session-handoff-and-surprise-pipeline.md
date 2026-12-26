@@ -1,6 +1,6 @@
 # ADR-150: Continuity Surfaces, Session Handoff, and Surprise Pipeline
 
-**Status**: Accepted (amended 2026-04-20, 2026-04-21, 2026-05-29, 2026-06-07, 2026-06-08, 2026-06-12, 2026-06-19, 2026-07-28, 2026-09-17, 2026-12-02, 2026-12-06, 2026-12-24)
+**Status**: Accepted (amended 2026-04-20, 2026-04-21, 2026-05-29, 2026-06-07, 2026-06-08, 2026-06-12, 2026-06-19, 2026-07-28, 2026-09-17, 2026-12-02, 2026-12-06, 2026-12-24, 2026-12-25)
 **Date**: 2026-04-02 (amended 2026-04-20 — §3 abstracted from
 prompt-host to canonical repo-local surface; §4 generalised; Rationale
 and Consequences language aligned to the amendment per OAC Phase 4.3;
@@ -17,6 +17,10 @@ doctrine carried forward in the parallel PDR-011 amendment)
 
 ## Amendment Log
 
+- **2026-12-25 — the short lessons page is withdrawn** (PDR-011, entry of 2026-12-25, on the
+  human engineer's word), so this record no longer names it. In the learning path for surprise and
+  correction, "distilled learnings" is no longer something that a surprise is promoted to: it goes
+  from the field notes to a pattern, a governance update or an ADR.
 - **2026-12-24 — §4 no longer names the `GO` workflow.** The platform's own loop and goal
   mechanisms do its work, and the skill was deleted by the owner's choice of 2026-12-24. When to
   re-ground is unchanged. The human engineer approved this change on 2026-12-24.
@@ -200,7 +204,7 @@ This repository already has strong memory and documentation machinery:
 
 - active plans carry execution authority
 - session prompts carry live operational state
-- the field notes and distilled layers capture recent and stabilised learning
+- the field notes capture recent learning
 - `graduate` graduates stable understanding into permanent surfaces
 
 What it lacked was a clean boundary between ordinary session continuity and
@@ -262,7 +266,7 @@ or reached through the `session-handoff` consolidation gate:
 - plan or milestone closure
 - settled doctrine or design rationale exists only in ephemeral artefacts
 - practice exchange needs processing
-- field notes/distilled/pattern fitness pressure requires action
+- field notes/pattern fitness pressure requires action
 - repeated surprises or corrections suggest a new rule, skill change, ADR, or
   governance change
 - documentation drift or stale cross-references need graduation
@@ -310,7 +314,7 @@ Formalise the learning path for surprise and correction:
 `capture -> distil -> graduate -> enforce`
 
 Initial capture happens in the field notes using a structured surprise format.
-Promotion still follows the existing bar for distilled learnings, patterns,
+Promotion still follows the existing bar for patterns,
 governance updates, or ADRs. No automatic shortcut to permanent doctrine is
 introduced.
 

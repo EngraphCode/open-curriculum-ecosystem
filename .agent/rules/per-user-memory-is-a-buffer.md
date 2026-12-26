@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Platform-specific per-user memory (Claude Code and Codex per-user stores, and any other harness's) is a buffer with a drainage contract into in-repo canonical surfaces (field notes/distilled/skills/PDRs), not a personal accumulator. Sweep own platform at session-handoff and graduate; cross-platform ingestion is consolidation-time.
+description: Platform-specific per-user memory (Claude Code and Codex per-user stores, and any other harness's) is a buffer with a drainage contract into in-repo canonical surfaces (field notes/skills/PDRs), not a personal accumulator. Sweep own platform at session-handoff and graduate; cross-platform ingestion is consolidation-time.
 ---
 
 # Platform-Specific Per-User Memory Is a Buffer
@@ -14,7 +14,7 @@ Vendor-managed per-user memory surfaces — Claude Code
 and any other harness's equivalent store — are
 **platform-specific buffers** with a drainage contract into the
 in-repo canonical surfaces. They are not personal accumulators and
-not a substitute for `field-notes.md` / `distilled.md` / skills / rules / PDRs.
+not a substitute for `field-notes.md` / skills / rules / PDRs.
 
 ## The Invariant
 
@@ -72,7 +72,7 @@ Mutable operational state has a home already — the live-state surfaces
 (`repo-continuity.md`, thread records, `active-claims.json`) re-derived every
 session. Durable memory points at those; it does not freeze a copy of their
 contents as a claim. This guard applies to every durable memory surface
-(per-user `MEMORY.md` and entries, `distilled.md`, patterns), not only the
+(per-user `MEMORY.md` and entries, the field notes, patterns), not only the
 per-user buffer.
 
 ## How to Apply
@@ -83,7 +83,7 @@ surface** for substance with cross-platform value. The sweep
 produces either:
 
 - **A positive finding** — substance mirrored to `field-notes.md` /
-  `distilled.md` / skill / PDR with a named in-repo
+  skill / PDR with a named in-repo
   destination. The per-entry memory file may be marked
   "Graduated to <path>" as an audit trail; its `MEMORY.md` index
   line is retired (§Per-User Memory Lifecycle step 3).

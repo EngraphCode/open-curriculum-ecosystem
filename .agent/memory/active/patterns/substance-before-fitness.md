@@ -59,7 +59,7 @@ Two conservation moves are part of the pattern:
 
 Checking the character count after each sentence and trimming the
 concept to fit, or declining to rotate/distil a napkin because
-`distilled.md` is already heavy. This produces content shaped by a
+the target file is already heavy. This produces content shaped by a
 budget rather than by the concept's own substance. The result looks
 complete but fails to teach — key connections, examples, and
 implications are silently dropped. The agent is often unaware they are
