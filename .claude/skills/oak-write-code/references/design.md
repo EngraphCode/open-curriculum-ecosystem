@@ -18,6 +18,20 @@ engineer: "Precedent is NOT correctness". Machinery has been built inside a shap
 - **Do not guard the human engineer's past decisions against them.** Where a frame is wrong, reshape it openly, with their yes
   where it is theirs. A stopgap that they agreed to is valid until the proper form replaces it.
 
+## Does the data support it
+
+Before you settle the shape of a tool, a feature, a schema, a migration or a refactor, check that the data, the contract or
+the plan supports it. Months went into tools on an axis that the data did not have.
+
+- **Walk the user's way step by step,** and ask at each "does the data support this?", not "can we build this?".
+- **A cheap scan of the real source comes before code.** If it refutes the premise, mend the shape at its source, with no
+  optional field, fallback or glue. A premise that the human engineer had approved goes back to them first.
+- **Each contract, tool, resource, prompt, field and reviewer's condition cites** the plan, decision, schema or fact that
+  assigns it. If the reason must be made up, strike it.
+- **A key that is present on every record is not thereby an identity:** does the source guarantee it unique? Place and
+  membership are relations.
+- **Before you make a surface because a text says that something writes to it,** read that writer's own contract.
+
 ## A second user has come
 
 1. **Find the owner.** Ask which module should answer for the behaviour, and search the whole repository for a copy that you

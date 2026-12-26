@@ -35,8 +35,8 @@ holds the history.
 
 ## Workflow
 
-1. **Name the reader.** Say who reads this file, and at what moment of
-   acting. A file with no reader at such a moment is deleted.
+1. **Name the reader.** Say who reads this file, at what moment of
+   acting, and what decision it changes. A file with no reader at such a moment is deleted.
 2. **Sort what it holds by kind**, reading whole where the file is small
    and saying which parts were read by title where it is not:
    - _history_: what was said, decided or done, and why;

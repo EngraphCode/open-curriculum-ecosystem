@@ -29,6 +29,19 @@ well. Distinct from its neighbours: not reflecting on whether you are about to d
 thing (`metacognition`), and not authoring a repo plan artefact (`plan`, which *uses* these
 moves). Fires on analysis / decision / diagnosis / design work — not every turn.
 
+## Trace the Problem First
+
+Before you take up a finding, a ticket or a queued item, trace the problem to something that the human
+engineer saw, or to a fault that you reproduced in what is ours. The human engineer: "it might just be
+the opinion of a prior agent, redigested repeatedly until it gained authority."
+
+- Set aside a problem that exists only because our own check assumes it, until that assumption is
+  verified.
+- Read whether the record that is given as the reason orders the thing or only guides, and build no
+  machinery for guidance. An item that defends itself in jargon is a warning.
+- Hold each thing that comes in against what the work is for: most need a judgement, and often no
+  action.
+
 ## The Direct Trial Gate
 
 Before writing a plan, opening a broad scan, creating a benchmark matrix, or asking another agent
