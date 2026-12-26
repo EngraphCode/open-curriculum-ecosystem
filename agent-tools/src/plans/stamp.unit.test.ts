@@ -90,4 +90,30 @@ describe('a stamp', () => {
     expect(agreedAs('StrategicPlan', 'active')).not.toBe(agreedAs('StrategicPlan', 'sketch'));
     expect(agreedAs('DeliveryPlan', 'live')).toBe(agreedAs('DeliveryPlan', 'written'));
   });
+
+  it('reads a type in quotes as the same type without them', () => {
+    const card = stamp(PLAN.replace('WorkPlan', '"JobCard"'), mint);
+
+    expect(agreedAs('"StrategicPlan"', 'active')).not.toBe(agreedAs('"StrategicPlan"', 'sketch'));
+    expect(agreedAs('"DeliveryPlan"', 'live')).toBe(agreedAs('"DeliveryPlan"', 'written'));
+    expect(lineOf(card, 'id')).toBe(lineOf(card, 'version'));
+  });
+
+  it('gives an id and a version that are asked for in quotes, or beside a comment', () => {
+    const agreed = 'agreed: # his yes\n  - id: "new" # its own\n    version: \'new\'\n';
+    const text = stamp(
+      PLAN.replace('id: new', 'id: "new"').replace('criteria:', `${agreed}criteria:`),
+      mint,
+    );
+
+    expect(text).not.toContain('new');
+    expect(text).toMatch(/^id: [0-9a-f-]{36}\nversion: [0-9a-f-]{36}$/mu);
+    expect(text).toMatch(/^ {2}- id: [0-9a-f-]{36} # its own\n {4}version: [0-9a-f-]{36}$/mu);
+  });
+
+  it('leaves alone what only looks like a field, in a text of several lines', () => {
+    const text = PLAN.replace('text: It is so', 'text: |\n      id: new\n      type: JobCard');
+
+    expect(stamp(text, mint)).toContain('      id: new\n      type: JobCard\n');
+  });
 });

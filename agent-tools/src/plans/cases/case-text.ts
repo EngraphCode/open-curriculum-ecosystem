@@ -6,7 +6,7 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
-import { stamp, withAgreedVersion } from '../stamp.js';
+import { stamp, withAgreementOpen } from '../stamp.js';
 
 const ID_LINE = /^ *(?:- )?id: (\S+)$/gmu;
 /** The ids of a copy differ from those of its file in their first eight digits. */
@@ -38,11 +38,8 @@ export const MINT = {
   digits: (count: number): string => '0'.repeat(count),
 };
 
-/** The text with its agreement open, for the stamp to fill. */
-const agreedNow = (text: string): string => withAgreedVersion(text, () => 'new');
-
 /** The text with its agreement made to it as it stands, and stamped. */
-export const agreedAsItStands = (text: string): string => stamp(agreedNow(text), MINT);
+export const agreedAsItStands = (text: string): string => stamp(withAgreementOpen(text), MINT);
 
 const VERSION_LINE = /^version: .*$/mu;
 const OWN_ID = /^id: .*$/mu;
@@ -61,7 +58,7 @@ export function stamped(
   if (text === base) {
     return text;
   }
-  const agreed = kept.has(`agreement of ${file}`) ? text : agreedNow(text);
+  const agreed = kept.has(`agreement of ${file}`) ? text : withAgreementOpen(text);
   const fresh = stamp(agreed, MINT);
   const versioned = kept.has(`version of ${file}`) ? withLineOf(fresh, text, VERSION_LINE) : fresh;
   return kept.has(`card id of ${file}`) ? withLineOf(versioned, text, OWN_ID) : versioned;
