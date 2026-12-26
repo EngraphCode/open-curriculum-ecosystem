@@ -190,9 +190,7 @@ Four foundational rules, named here as load-bearing principles:
 
 ### a. Don't Break the Build Without a Fix Plan
 
-The rule
-[`dont-break-build-without-fix-plan`](../rules/dont-break-build-without-fix-plan.md)
-owns the non-negotiable invariant:
+The invariant:
 
 > Build, type-check, lint, format, markdown, depcruise, knip, and static
 > checks stay green even during TDD. RED is allowed only as intentional
@@ -202,9 +200,7 @@ owns the non-negotiable invariant:
 A peer agent's pristine staged work depends on the same gates passing on
 the same working tree. Breaking the build without a fix plan converts a
 local quality issue into a coupling failure across parallel agent
-sessions. The
-[`dont-break-build-without-fix-plan`](../rules/dont-break-build-without-fix-plan.md)
-rule operationalises this for cross-agent context.
+sessions.
 
 ### b. Don't Operate in Another Agent's Area Without Consulting the Surface
 
@@ -213,20 +209,17 @@ transaction surface currently named in another agent's recent
 shared-communication-log entry or in an active claim entry in
 `active-claims.json` (see the tracked [state contract](../state/README.md)).
 
-The
-[`respect-active-agent-claims`](../rules/respect-active-agent-claims.md)
-rule fires as a tripwire: *do not proceed until you have consulted the
-surface and decided how to coordinate*. It does **not** fire as: *refuse
-if a claim exists*. The companion
-[`register-active-areas-at-session-open`](../rules/register-active-areas-at-session-open.md)
-rule operationalises the consult-and-register half of the same tripwire.
+*Do not proceed until you have consulted the surface and decided how to
+coordinate.* That a claim exists is no refusal. The page on
+[claims and identity](../skills/start-right/references/claims-and-identity.md)
+says how a claim is made and an overlap weighed.
 
 ### c. Commit in Your Own Worktree
 
 Use the [commit-and-push skill](../skills/change-custody/commit-and-push/SKILL-CANONICAL.md). Each
 lane commits by path in its own worktree, with an index of its own. The primary
 checkout receives no commit. In the coordination worktree one seat at a time runs
-git ([`coordination-branch-rotation`](../rules/coordination-branch-rotation.md), Action 5).
+git.
 
 Peer-pair review is not commit authorship: implementers own staging/commit;
 reviewers gate by verdict.
@@ -234,7 +227,7 @@ reviewers gate by verdict.
 The load-bearing coordination rules are explicit pathspec staging and commit,
 whole-tree hook respect, durable `.agent` state when it belongs to the current
 bundle, and a peer-claim re-read after helper-mediated state writes. Operational
-recipes live in [`stage-by-explicit-pathspec`][stage-by-explicit-pathspec] and
+recipes live in the [commit-and-push skill][commit-and-push] and
 the [channel card][channels-card].
 When gatekeeper, marshal, and implementer are different agents, each verifies
 the named gate evidence and exact pathspec immediately before the commit.
@@ -365,9 +358,7 @@ shared log; if no entries other than your own exist and the comms log shows
 no live peer, the session is solo: register the session claim and proceed
 without broadcasts (`use-agent-comms-log` §Scale ceremony to the audience).
 The single write, the claim, is load-bearing: it is the discovery seed for
-whatever sequential agent comes next. The
-[`register-active-areas-at-session-open`](../rules/register-active-areas-at-session-open.md)
-rule operationalises this early-return.
+whatever sequential agent comes next.
 
 The fast-path is not an exception to the protocol; it is the protocol's
 minimum-overhead shape under low contention. Solo sessions do not pay
@@ -451,7 +442,7 @@ layer.
 [channels-card]: ../memory/executive/agent-collaboration-channels.md
 [threads-readme]: ../memory/operational/threads/README.md
 [pdr-015]: ../practice-core/decision-records/PDR-015-reviewer-authority-and-dispatch.md
-[stage-by-explicit-pathspec]: ../rules/stage-by-explicit-pathspec.md
+[commit-and-push]: ../skills/change-custody/commit-and-push/SKILL-CANONICAL.md
 [founding-pattern]: ../memory/collaboration/parallel-track-pre-commit-gate-coupling.md
 [lifecycle]: ../memory/operational/collaboration-state-lifecycle.md
 [conversation-schema]: ../../agent-tools/src/collaboration-state/schemas/conversation.schema.json

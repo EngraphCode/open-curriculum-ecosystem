@@ -35,7 +35,7 @@ New to the repo? Read these five ADRs first for the architectural foundations:
 - [ADR-004: Abstract Notion SDK Behind Interface](004-no-direct-notion-sdk-usage.md) ← **Deprecated** (workspace removed)
 - [ADR-005: Automatic PII Scrubbing](005-automatic-pii-scrubbing.md)
 - [ADR-006: Cellular Architecture Pattern](006-cellular-architecture-pattern.md) ← **Superseded in part by [ADR-040](040-neutral-architecture-and-identity-allowlist.md)**
-- [ADR-007: Accept Current Technical Debt as Architectural Markers](007-accept-current-technical-debt.md) ← **Superseded by [No Warning Toleration](../../../.agent/rules/no-warning-toleration.md)**
+- [ADR-007: Accept Current Technical Debt as Architectural Markers](007-accept-current-technical-debt.md) ← **Superseded by [When a check refuses, "A warning"](../../../.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md#a-warning)**
 - [ADR-008: Ecosystem Architecture Vision](008-ecosystem-architecture-vision.md)
 - [ADR-009: Mathematical Foundation for Architecture](009-mathematical-foundation-for-architecture.md)
 - [ADR-010: Use tsup for Bundling](010-tsup-for-bundling.md)

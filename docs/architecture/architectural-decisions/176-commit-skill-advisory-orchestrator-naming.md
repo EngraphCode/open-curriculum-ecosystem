@@ -71,8 +71,8 @@ advisory orchestrator:
 
 A non-zero advisory orchestrator exit is **never** licence to propose
 `--no-verify`, construct a doctrinal-collision framing, or reshape the
-commit. Per
-[`no-verify-requires-fresh-authorisation`](../../../.agent/rules/no-verify-requires-fresh-authorisation.md),
+commit. By the
+[commit-and-push skill](../../../.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md),
 `--no-verify` is owner-initiated only.
 
 ## Consequences
