@@ -334,6 +334,30 @@
           "also": [
             "theme-not-listed at example/work-plans/sign.md"
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {list-c}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: by-name\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -342,6 +366,13 @@
             "in": "example/work-plans/list.md",
             "from": "title: List the tools\n",
             "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: {record}\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
           }
         ]
       ]

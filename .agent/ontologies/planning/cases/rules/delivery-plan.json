@@ -836,6 +836,17 @@
             "from": "title: The loans book\n",
             "to": "title: The loans book\ndecision_records:\n  - id: {new1}\n    record: {record}\n"
           }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "title: The shelf and its list\n",
+            "to": "title: The shelf and its list\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          }
         ]
       ]
     }

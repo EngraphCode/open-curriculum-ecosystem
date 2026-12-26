@@ -291,6 +291,18 @@ describe('loadFrontMatter, on files with a fault', () => {
     });
   });
 
+  it('takes a link to nothing that was given where the field may lead outside, and in no other field', async () => {
+    const options = { ...OPTIONS, mayLeadOutside: new Set(['advances']) };
+    const read = (field: string): ReturnType<typeof loadFrontMatter> =>
+      loadFrontMatter([plan(ONE, field)], options);
+
+    expect((await read(`advances: ${NOBODY}`)).ok).toBe(true);
+    expect(await read(`serves: ${NOBODY}`)).toMatchObject({
+      ok: false,
+      error: [{ name: 'links-nowhere', key: 'serves' }],
+    });
+  });
+
   it.each([
     ['a word that the processor drops', 'state: "@foo"', 'state "@foo" is on no list'],
     ['a day that no month has', 'taken_on: 2026-02-30', 'taken_on "2026-02-30" is not a real'],

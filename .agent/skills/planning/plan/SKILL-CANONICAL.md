@@ -22,7 +22,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 - **Work under a plan in `tiers/` starts only when its delivery plan or its strategic plan has `agreed`.** An agreed vision or initiative is not enough. Upkeep: see [when it needs a yes](references/upkeep.md#when-it-needs-a-yes).
 - **An older node, which is a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, or has ratified the strategic node that names it and leaves its writing to the Implementer, where that node or the design it serves fixes the mechanism.
 - **Only the owner loosens, drops or leaves unmet what the owner agreed,** and only the owner ends an initiative. Any other criterion is loosened only when a Reviewer who neither planned nor built the work finds it not appropriate. The owner is told.
-- **Whoever takes up a work plan puts its checks in place first:** each `test`, `lint` and `tool` of its criteria, in the file that it `runs`, before the rest of the work.
+- **Whoever takes up a work plan puts its checks in place first:** each `test`, `lint` and `tool` of its criteria, in the file that it `runs`.
 - **A plan with a criterion missed is not `done`.** A merged pull request, a closed session or a green gate does not show that one is met.
 - **Upkeep goes to the owner** when it is bigger than one delivery plan, or when only wording decides whether it is upkeep. So does removing the cause, at the third repair of one thing; the repair itself goes ahead.
 - **Whoever runs the work keeps its limits:** four agents at once, and two fixes and reruns. A mend that ends harm to people never waits for the count.
@@ -106,7 +106,7 @@ Before each commit that changes a plan, stage every change under that repository
 
 ### 7. Have it agreed
 
-**Show the owner only a new strategic plan, one with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first, as the rule `invoke-code-experts` says. Write `agreed` only from the owner's answer, with `version: new`: the yes covers the text as it stands, so a changed text asks for a new one. Only `state` may change without one. An agreed outline that is on `main` may gain `checkpoints` and `stages`. Work under a new strategic plan waits for it. Work under an agreed strategic or delivery plan needs no yes of its own.
+**Show the owner only a new strategic plan, one with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first, as the rule `invoke-code-experts` says. Write `agreed` only from the owner's answer, with `version: new`: the yes covers the text as it stands, so a changed text asks for a new one. Only `state` and `requests` may change without one. An agreed outline that is on `main` may gain `checkpoints` and `stages`. Work under a new strategic plan waits for it. Work under an agreed strategic or delivery plan needs no yes of its own.
 
 ### 8. Change it, and end it
 

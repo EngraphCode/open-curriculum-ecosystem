@@ -162,9 +162,16 @@ agreed:
   # The time at which he agreed, read from the record of his words.
   # `agreed` has one `at`, a time with its zone, such as 2026-12-23T13:06:05Z.
   at:
-  # The version of what he agreed to: the plan as it stood, without its `state`. Write `new` when he has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
+  # The version of what he agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when he has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
   # `agreed` has one `version`: that of what he agreed to.
   version:
+# Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of his words here. His agreement does not cover this field, so a request that is found later is added without asking him again.
+# Such as `- request: ...`.
+requests:
+  - id: new
+    # The `id` of the request that the link leads to.
+    # An entry of `requests` has one `request`: the `id` of the request, a UUIDv7 in lower case, copied from the register of requests. A plan that answers two requests has two entries.
+    request:
 # A decision record that the plan relies on.
 # Such as `- record: ...`.
 decision_records:

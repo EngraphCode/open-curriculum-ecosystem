@@ -411,6 +411,13 @@
             "from": "title: Neighbours borrow before they buy\n",
             "to": "title: Neighbours borrow before they buy\nstopping_criteria:\n  - id: {new1}\n    text: Nobody borrows for a year.\n"
           }
+        ],
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "title: Neighbours borrow before they buy\n",
+            "to": "title: Neighbours borrow before they buy\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          }
         ]
       ]
     }

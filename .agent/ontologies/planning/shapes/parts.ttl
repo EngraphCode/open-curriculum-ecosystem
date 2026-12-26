@@ -421,6 +421,25 @@ rule:restored-link-no-other a sh:NodeShape ;
   sh:severity sh:Violation ;
   sh:message "This entry of `restores` has a field that belongs elsewhere. It has `id`, one of `criterion` and `thing`, and no other." .
 
+rule:request-link-request a sh:PropertyShape ;
+  dcterms:identifier "01a2b0de-6d9b-75e9-88d3-ade45669c681" ;
+  rdfs:comment "Reads `request` of each request link, and the form of the id in it." ;
+  sh:targetClass plan:RequestLink ;
+  sh:path plan:toRequest ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" ;
+  sh:severity sh:Violation ;
+  sh:message "An entry of `requests` has one `request`: the `id` of the request, a UUIDv7 in lower case, copied from the register of requests. A plan that answers two requests has two entries." .
+
+rule:request-link-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2b0de-6d9b-7875-8d9d-07f66fbb5b75" ;
+  rdfs:comment "Compares each field of the request link with the ones that it may have." ;
+  sh:targetClass plan:RequestLink ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:toRequest
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This entry of `requests` has a field that belongs elsewhere. It has `id`, `request` and no other, since what was asked stands in the register of requests." .
+
 rule:stopping-criterion-link-stopping-criterion a sh:PropertyShape ;
   dcterms:identifier "01a2aea3-1300-7fa9-8ec3-a7b011c3f061" ;
   rdfs:comment "Reads `stopping_criterion` of each stopping criterion link." ;

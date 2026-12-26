@@ -40,6 +40,11 @@ export interface FrontMatterOptions {
   readonly asFarAsItGoes?: boolean;
   /** True where the files are only a part of the set, so that a link to none of them is no fault. */
   readonly isPartOfSet?: boolean;
+  /**
+   * The fields, by the word that is typed, whose link may lead to something that none of the files
+   * gives. Such a link is no fault here, so whoever reads the graph has to say that it leads nowhere.
+   */
+  readonly mayLeadOutside?: ReadonlySet<string>;
 }
 
 /** Where a subject was written. */

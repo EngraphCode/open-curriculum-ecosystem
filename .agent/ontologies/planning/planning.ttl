@@ -191,6 +191,12 @@ plan:RestoredLink a owl:Class ;
   skos:definition "One link from a plan to a criterion, or to a thing in use."@en ;
   rdfs:subClassOf plan:Part .
 
+plan:RequestLink a owl:Class ;
+  dcterms:identifier "01a2b0de-6d9b-7754-8ac9-bbaa703885c3" ;
+  rdfs:label "Link to a request"@en ;
+  skos:definition "One link from a plan to a request."@en ;
+  rdfs:subClassOf plan:Part .
+
 plan:RecordLink a owl:Class ;
   dcterms:identifier "01a2aea2-f82a-7ada-ba53-b287adaa6f77" ;
   rdfs:label "Link to a decision record"@en ;
@@ -538,6 +544,15 @@ plan:hasDecisionRecord a owl:ObjectProperty ;
   rdfs:subPropertyOf plan:holds ;
   skos:example "- record: ..." .
 
+plan:answersRequest a owl:ObjectProperty ;
+  dcterms:identifier "01a2b0de-6d9b-74fc-8fe6-cac6da064a78" ;
+  rdfs:label "requests"@en ;
+  skos:definition "Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of his words here. His agreement does not cover this field, so a request that is found later is added without asking him again."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
+  rdfs:range plan:RequestLink ;
+  rdfs:subPropertyOf plan:holds ;
+  skos:example "- request: ..." .
+
 plan:hasDocument a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-7004-87ed-bdfb089a82af" ;
   rdfs:label "documents"@en ;
@@ -740,10 +755,17 @@ plan:toRecord a owl:ObjectProperty ;
   rdfs:domain plan:RecordLink ;
   rdfs:range plan:DecisionRecord .
 
+plan:toRequest a owl:ObjectProperty ;
+  dcterms:identifier "01a2b0de-6d9b-7dc0-8aeb-b499c30764a5" ;
+  rdfs:label "request"@en ;
+  skos:definition "The `id` of the request that the link leads to."@en ;
+  rdfs:domain plan:RequestLink ;
+  rdfs:range plan:Request .
+
 plan:agreesTo a owl:ObjectProperty ;
   dcterms:identifier "01a2aea2-f82e-717a-a09b-dc0b30f883d0" ;
   rdfs:label "version"@en ;
-  skos:definition "The version of what he agreed to: the plan as it stood, without its `state`. Write `new` when he has agreed, and `pnpm agent-tools:plans --stamp` writes the version."@en ;
+  skos:definition "The version of what he agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when he has agreed, and `pnpm agent-tools:plans --stamp` writes the version."@en ;
   rdfs:domain plan:Agreement ;
   rdfs:range plan:Version ;
   rdfs:subPropertyOf plan:holds .
@@ -1102,7 +1124,7 @@ plan:textMark a owl:DatatypeProperty ;
 plan:agreementMark a owl:DatatypeProperty ;
   dcterms:identifier "01a2b00e-29db-765d-8ce1-f0814a1eab00" ;
   rdfs:label "agreement mark"@en ;
-  skos:definition "The mark that an agreement to a plan carries: the text mark with `state` left out too, so that every part of the plan is in it, its stages and its checkpoints among them. A part has none."@en ;
+  skos:definition "The mark that an agreement to a plan carries: the text mark with `state` and `requests` left out too, so that every other part of the plan is in it, its stages and its checkpoints among them. A part has none."@en ;
   rdfs:domain plan:MarkOfPart ;
   rdfs:range xsd:string .
 

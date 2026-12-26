@@ -22,12 +22,14 @@ const PROOF = '01900000-0000-7000-8000-000000000004';
 const OTHER_CRITERION = '01900000-0000-7000-8000-000000000005';
 const AGREEMENT = '01900000-0000-7000-8000-000000000006';
 const LINK = '01900000-0000-7000-8000-000000000007';
+const REQUEST_LINK = '01900000-0000-7000-8000-000000000009';
 
 /** The fields of the samples, and those that the marks treat in a way of their own. */
 const FIELDS = JSON.stringify({
   state: { '@id': `${PLAN}state`, '@type': '@vocab' },
   agreed: { '@id': `${PLAN}hasAgreement`, '@context': { at: `${PLAN}agreedAt` } },
   restores: { '@id': `${PLAN}restores`, '@context': { of: `${PLAN}toCriterion` } },
+  requests: { '@id': `${PLAN}answersRequest`, '@context': { request: `${PLAN}toRequest` } },
   place: `${PLAN}place`,
   writes: `${PLAN}writes`,
   'Who gains': `${PLAN}whoGains`,
@@ -41,6 +43,7 @@ plan:hasVersion rdfs:subPropertyOf plan:holds .
 plan:hasProof rdfs:subPropertyOf plan:holds .
 plan:hasAgreement rdfs:subPropertyOf plan:holds .
 plan:restores rdfs:subPropertyOf plan:holds .
+plan:answersRequest rdfs:subPropertyOf plan:holds .
 plan:whoGains rdfs:label "Who gains"@en ; rdfs:subPropertyOf plan:section .
 plan:Mark a owl:Class .
 plan:markOf a owl:ObjectProperty .
@@ -217,11 +220,15 @@ describe('what the marks of a plan leave out', () => {
     );
   });
 
-  it('is its state too, for an agreement alone', async () => {
-    const [before, after] = [
-      await markOf(PLAN_TEXT),
-      await markOf(changed('state: open', 'state: done')),
-    ];
+  it.each([
+    ['its state', 'state: open', 'state: done'],
+    [
+      'a request that it answers',
+      'state: open',
+      `state: open\nrequests:\n  - id: ${REQUEST_LINK}\n    request: a list`,
+    ],
+  ])('is %s too, for an agreement alone', async (_what, from, to) => {
+    const [before, after] = [await markOf(PLAN_TEXT), await markOf(changed(from, to))];
 
     expect(after?.agreement).toStrictEqual(before?.agreement);
     expect(after?.text).not.toBe(before?.text);

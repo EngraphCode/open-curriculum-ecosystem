@@ -1106,6 +1106,13 @@
             "from": "title: List the tools\n",
             "to": "title: List the tools\nstopping_criteria:\n  - id: {new1}\n    text: There are no tools.\n"
           }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          }
         ]
       ]
     }

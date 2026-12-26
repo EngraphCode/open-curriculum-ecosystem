@@ -146,7 +146,10 @@ export function readOntology(files: OntologyFiles): Result<PlanningOntology, Cou
   });
 }
 
-/** What a file of plans is read with, on main as today. */
+/**
+ * What a file of plans is read with, on main as today. A request stands in a register, which not
+ * every run reads, so a link to one may lead to nothing that was given.
+ */
 export const formsOf = ({
   context,
   headings,
@@ -154,6 +157,11 @@ export const formsOf = ({
   context,
   headings,
   base: PLAN_BASE,
+  mayLeadOutside: new Set(
+    [...wordsOf(context)].flatMap(([address, word]) =>
+      address === `${PLAN}toRequest` ? [word] : [],
+    ),
+  ),
 });
 
 /** Whether there is any rule, without which a check would find nothing wrong. */

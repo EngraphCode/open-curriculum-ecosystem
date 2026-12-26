@@ -255,6 +255,18 @@
               "to": "## Job\n\nLook.\n\n## Who gains"
             }
           ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "title: Find which tools have two names\n",
+              "to": "title: Find which tools have two names\nrequests:\n  - id: {new1}\n    request: {request}\n"
+            }
+          ]
         }
       ],
       "twins": [
