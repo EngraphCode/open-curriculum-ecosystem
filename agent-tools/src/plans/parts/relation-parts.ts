@@ -11,7 +11,12 @@ import { err, ok, type Result } from '@oaknational/result';
 import { readOntology, type PlanningOntology } from '../build-graph.js';
 import type { RelationCases, RelationSet } from '../cases/case-form.js';
 import type { Ground } from '../cases/lay-case.js';
-import { relationDifferences, relationName, statementsOf } from '../cases/relation-cases.js';
+import {
+  neverMade,
+  relationDifferences,
+  relationName,
+  statementsOf,
+} from '../cases/relation-cases.js';
 import type { CouldNotRunError } from '../command-result.js';
 import type { TextFile } from '../file-system.js';
 import type { OntologyFiles } from '../read-ontology.js';
@@ -53,6 +58,10 @@ async function tryRelation(
   let left = parts;
   for (const [index, set] of sets.entries()) {
     const name = `${relation}, set ${String(index + 1)},`;
+    const [never] = neverMade(set, whole, ids);
+    if (never !== undefined) {
+      return err({ name: 'bad-case', message: `${name} ${never}` });
+    }
     const graph = await graphOf(set.changes, ground, ontology);
     if (!graph.ok) {
       return err({ name: 'bad-case', message: `${name} cannot be run: ${graph.error}` });

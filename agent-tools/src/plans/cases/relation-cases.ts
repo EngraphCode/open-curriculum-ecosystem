@@ -10,7 +10,7 @@
 import { posix } from 'node:path';
 
 import type { Quad } from '@oaknational/graph-core/term';
-import type { DerivedRelation } from '@oaknational/graph-validate';
+import type { DerivedRelation, ReadyRelation } from '@oaknational/graph-validate';
 import type { Result } from '@oaknational/result';
 
 import type { PlanningOntology } from '../build-graph.js';
@@ -34,6 +34,44 @@ export const statementsOf = (quads: readonly Quad[]): ReadonlySet<string> =>
       [subject, predicate, object].map(({ value }) => shortOf(value)).join(' '),
     ),
   );
+
+/** The form of a statement in a case, by the names of the ids in `ground.json`. */
+const STATEMENT = /^\{([^{}]+)\} (\S+) \{([^{}]+)\}$/u;
+
+/** Why a relation could never make this statement, or nothing. */
+function whyNever(
+  statement: string,
+  properties: readonly string[],
+  ids: Readonly<Record<string, string>>,
+): string | undefined {
+  const [, subject, property, object] = STATEMENT.exec(statement) ?? [];
+  if (subject === undefined || property === undefined || object === undefined) {
+    return 'which is not written as `{name} property {name}`.';
+  }
+  const unknown = [subject, object].find((name) => !Object.hasOwn(ids, name));
+  if (unknown !== undefined) {
+    return `and \`ground.json\` has no id "${unknown}".`;
+  }
+  return properties.includes(property)
+    ? undefined
+    : `and this relation makes no "${property}", but "${properties.join('", "')}".`;
+}
+
+/**
+ * The statements of a set that its relation could never make, as lines. A twin that says one would
+ * pass whatever the relation does.
+ */
+export function neverMade(
+  { makes, makesNot }: RelationSet,
+  relation: ReadyRelation,
+  ids: Readonly<Record<string, string>>,
+): readonly string[] {
+  const properties = [...new Set(relation.makes.map(({ predicate }) => shortOf(predicate)))];
+  return [...makes, ...makesNot].flatMap((one) => {
+    const why = whyNever(one, properties, ids);
+    return why === undefined ? [] : [`says "${one}", ${why}`];
+  });
+}
 
 /** How what a relation made differs from what a set says of it, as lines. */
 export function relationDifferences(
@@ -92,8 +130,10 @@ export async function judgeRelations(
 ): Promise<readonly string[]> {
   const wrong = [...unmatched(cases, ontology)];
   for (const { relation, sets } of cases) {
+    const ready = ontology.relations.find(({ name }) => relationName(name) === relation);
     for (const [index, set] of sets.entries()) {
-      const lines = judgeSet(relation, set, await lay(set.changes), ids);
+      const never = ready === undefined ? [] : neverMade(set, ready, ids);
+      const lines = never.length > 0 ? never : judgeSet(relation, set, await lay(set.changes), ids);
       wrong.push(...lines.map((line) => `${relation}, set ${String(index + 1)}, ${line}`));
     }
   }

@@ -22,6 +22,15 @@ const RESTING = {
   makesNot: [FACT],
 };
 
+/** Twins that no relation could ever make, so that they would pass whatever it does. */
+const NOT_STATEMENTS = [
+  ['{lable} carries {shelf}', 'and `ground.json` has no id "lable".'],
+  ['{label} carries {shlef}', 'and `ground.json` has no id "shlef".'],
+  ['{label} caries {shelf}', 'and this relation makes no "caries", but "carries".'],
+  ['{label} serves {shelf}', 'and this relation makes no "serves", but "carries".'],
+  ['label carries {shelf}', 'which is not written as `{name} property {name}`.'],
+] as const;
+
 type Files = Readonly<Record<string, string>>;
 
 const treeWith = (sets: readonly unknown[], more: Files = {}) =>
@@ -96,6 +105,12 @@ describe('the cases of a relation', () => {
 
     expect(errors.join('\n')).toContain(said);
   });
+
+  it.each(NOT_STATEMENTS)('are refused where a twin says %s', async (twin, why) => {
+    expect(await wrongIn([{ ...SAID, makesNot: [twin] }])).toStrictEqual([
+      `carries, set 1, says "${twin}", ${why}`,
+    ]);
+  });
 });
 
 describe('the parts of a relation', () => {
@@ -110,6 +125,13 @@ describe('the parts of a relation', () => {
     expect(errors[0]).toMatch(
       /^NO CASE \| carries \| queries\/relations\/carries\.rq:3:\d+ \| filter \| /u,
     );
+  });
+
+  it.each(NOT_STATEMENTS)('are not tried where a twin says %s', async (twin, why) => {
+    expect(await partsOf([{ ...SAID, makesNot: [twin] }, RESTING])).toMatchObject({
+      exitCode: 2,
+      errors: [`bad-case: carries, set 1, says "${twin}", ${why}`],
+    });
   });
 
   it('are tried in a run of all', async () => {
