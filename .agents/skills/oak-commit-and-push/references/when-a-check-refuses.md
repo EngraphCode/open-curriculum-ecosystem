@@ -62,9 +62,11 @@ where there is no Coordinator. Its cure is the next work. While the break lasts,
   secret goes out. So do by hand what guards those:
   - before a commit, read `git branch --show-current` and `git var GIT_COMMITTER_IDENT`, run the message check and the
     guard against a major version (below), and, once the files are added, `pnpm agent-tools:secret-scan --staged`;
-  - before a push, run `pnpm agent-tools:secret-scan --remote origin --refs-file <file>`. The file holds one line,
-    `refs/heads/<branch> <your commit> refs/heads/<branch> <the remote's commit>`, with full ids, and forty zeros for a
-    branch that is not there yet.
+  - before a push, run `pnpm agent-tools:secret-scan --remote origin --refs-file <file>`, the file by its full path, in your
+    scratch folder. The file holds one line,
+    `refs/heads/<branch> <your commit> refs/heads/<branch> <the remote's commit>`, with full ids (`git rev-parse HEAD`, and
+    `git ls-remote origin refs/heads/<branch>` after a `git fetch origin`), and forty zeros for a branch that is not there
+    yet.
   - If one of them refuses, or cannot run, make no commit or push.
 - **Close a series that was committed with the hooks off** by hand, before its last commit:
   1. run the guard against a major version on every message,

@@ -69,13 +69,18 @@ the freshly fetched default branch, landed there and since changed, or kept in a
 to Invariants 1 and 4, for that path alone. The banned commands stay banned: you only write forward.
 
 1. Show the proof for each path in a table: for what is on disk, for what is staged if that differs, and with the hash
-   that `git hash-object <path>` prints. One path without proof keeps the whole worktree out of the grant.
-2. Bring the path to what `HEAD` holds, one path at a time:
+   that `git hash-object <path>` prints. For a symlink the proof is `readlink <path>` set beside what
+   `git show HEAD:<path>` prints, in place of the hash, since `git hash-object` follows the link. One path without proof
+   keeps the whole worktree out of the grant.
+2. Bring the path to what `HEAD` holds, one path at a time, and only once you know that nobody else is writing it: an
+   edit saved between your last look and the `mv` is lost. In a checkout that others use, ask them first; silence is no
+   yes. If you cannot know, leave the path and report it.
    - **A regular file, on disk and in `HEAD`** (`! test -L <path> && test -f <path>`): make a new file beside it, with
      `mktemp "$(dirname <path>)/.proven.XXXXXX"`, and write `git show HEAD:<path>` into that. Give it the mode that
      `git ls-tree HEAD -- <path>` names: `chmod 755` for `100755`, `chmod 644` for `100644`. Only if `git show` exits 0,
      and `git hash-object <path>` still prints the hash in your table, `mv` the new file over the path. Never redirect
-     into the path itself, which also writes over a second hard link.
+     into the path itself, which also writes over a second hard link. A `.proven.*` file left over from your own run of
+     these steps is yours to delete.
    - **A symlink, on disk and in `HEAD`** (`test -L <path>`, and the mode `120000`): `ln -sfn` to the target that
      `git show HEAD:<path>` prints. Over a regular file this command destroys it.
    - Then `git add <path>`.

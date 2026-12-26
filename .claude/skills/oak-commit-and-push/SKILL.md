@@ -53,8 +53,8 @@ there too.
      then leave the file and name it. First see that nobody is writing it now.
    - A path that is proved to be kept, by the grant that Invariant 1 names.
 
-   If it blocks a git act in a shared checkout, stop and say so once: only the human engineer clears it away. Just
-   before you write over, move or delete any whole file, read its live difference.
+   If it blocks a git act in a shared checkout, stop and say so once: only the human engineer clears it away, but for that
+   grant. Just before you write over, move or delete any whole file, read its live difference.
 5. **Do not touch git's lock file:** do not remove it or wait on it, and do nothing to the process that holds it.
    - If a process holds it, wait for that process to end. If none does, try once more.
    - If it is still locked, or the process hangs, take it to a person.
