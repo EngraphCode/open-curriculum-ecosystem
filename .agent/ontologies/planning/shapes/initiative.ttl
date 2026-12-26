@@ -31,7 +31,7 @@ rule:initiative-agreed a sh:PropertyShape ;
   sh:targetClass plan:Initiative ;
   sh:path plan:hasAgreement ; sh:maxCount 1 ;
   sh:severity sh:Violation ;
-  sh:message "An initiative has one `agreed` at most. His agreement to it starts no work: that needs his agreement to a strategic plan or a delivery plan under it." .
+  sh:message "An initiative has one `agreed` at most. The agreement to it starts no work: that needs one to a strategic plan or a delivery plan under it." .
 
 rule:initiative-criteria a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa55-751e-84a9-024c388f414a" ;

@@ -20,7 +20,7 @@ WHERE {
       { ?subject plan:hasAgreement ?old . FILTER NOT EXISTS { ?old plan:agreedAt ?time ; plan:agreesTo ?version } }
     }
     ?subject a ?level .
-    BIND("The main branch has an agreement of the human engineer to this plan that is not in the form of today, so no program can hold the plan to it. A plan with such an agreement is not brought over. Take this plan out, and write it as another plan, in a file and with an `id` of its own. Do the two in two changes, one merged after the other: in one change, a new file that is much like the old one is read as the old one moved, and is refused. Ask him to agree to the new plan. Write his agreement there with `id: new`, the time of his words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`." AS ?message)
+    BIND("The main branch has an agreement of the human engineer to this plan that is not in the form of today, so no program can hold the plan to it. A plan with such an agreement is not brought over. Take this plan out, and write it as another plan, in a file and with an `id` of its own. Do the two in two changes, one merged after the other: in one change, a new file that is much like the old one is read as the old one moved, and is refused. Ask the human engineer to agree to the new plan. Write that agreement there with `id: new`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`." AS ?message)
   } UNION {
     GRAPH plan:onMain { ?subject plan:hasAgreement ?was . ?was plan:agreedAt ?before }
     ?subject a ?level .
@@ -36,7 +36,7 @@ WHERE {
       ?new plan:agreedAt ?at .
       FILTER(?new != ?was && ?at > ?before)
     }
-    BIND("The main branch has an agreement of the human engineer to this plan. Here it is gone or changed, and no later one is in its place. An agreement stays as it is until he agrees again. Put back what the main branch has. If the plan has to change, ask him to agree to it as it now stands, and write that with `id: new`, the time of his words in `at`, and `version: new`. It has to be later than the old one. Then run `pnpm agent-tools:plans --stamp`." AS ?message)
+    BIND("The main branch has an agreement of the human engineer to this plan. Here it is gone or changed, and no later one is in its place. An agreement stays as it is until there is a new one. Put back what the main branch has. If the plan has to change, ask them to agree to it as it now stands, and write that with `id: new`, the time of their words in `at`, and `version: new`. It has to be later than the old one. Then run `pnpm agent-tools:plans --stamp`." AS ?message)
   } UNION {
     # The plan itself is gone, and its agreement with it.
     GRAPH plan:onMain {
@@ -53,12 +53,12 @@ WHERE {
         ?above a plan:StrategicPlan .
       }
     }
-    BIND(CONCAT("The human engineer agreed to this plan, which the main branch has in ", ?file, ". Here the plan is gone, and his agreement with it. Put the file back. If the plan was moved, it keeps its `id`. A vision always stays, and is changed in its own file, with a new agreement of his. If another plan is not wanted any more, ask him, and when he agrees, write that agreement in it and make it `stopped`, or `retired` for an initiative. A plan that has ended may be taken out together with its strategic plan, or after it.") AS ?message)
+    BIND(CONCAT("The human engineer agreed to this plan, which the main branch has in ", ?file, ". Here the plan is gone, and the agreement with it. Put the file back. If the plan was moved, it keeps its `id`. A vision always stays, and is changed in its own file, with a new agreement. If another plan is not wanted any more, ask the human engineer, and when they agree, write that agreement in it and make it `stopped`, or `retired` for an initiative. A plan that has ended may be taken out together with its strategic plan, or after it.") AS ?message)
   } UNION {
     ?subject plan:hasAgreement ?moved .
     GRAPH plan:onMain { ?other plan:hasAgreement ?moved }
     FILTER(?other != ?subject)
-    BIND("The agreement in this plan is one that the human engineer gave to another plan, as the main branch shows. An agreement is to one plan, and does not move to another. Take it out of this plan. If this plan needs his agreement, ask him for it, and write it with `id: new`, the time of his words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`." AS ?message)
+    BIND("The agreement in this plan is one that the human engineer gave to another plan, as the main branch shows. An agreement is to one plan, and does not move to another. Take it out of this plan. If this plan needs an agreement, ask them for one, and write it with `id: new`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`." AS ?message)
   }
   BIND(sh:Violation AS ?severity)
 }

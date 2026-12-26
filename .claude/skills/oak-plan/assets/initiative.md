@@ -74,17 +74,17 @@ stopping_criteria:
     # The words of the criterion.
     # A stopping criterion has one `text`: what ends the work early.
     text:
-# The human engineer's agreement to this plan: when he gave it, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan or a job card by itself.
-# An initiative has one `agreed` at most. His agreement to it starts no work: that needs his agreement to a strategic plan or a delivery plan under it.
+# The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan or a job card by itself.
+# An initiative has one `agreed` at most. The agreement to it starts no work: that needs one to a strategic plan or a delivery plan under it.
 agreed:
   id: new
-  # The time at which he agreed, read from the record of his words.
+  # The time of the agreement, read from the record of the human engineer's words.
   # `agreed` has one `at`, a time with its zone, such as 2026-12-23T13:06:05Z.
   at:
-  # The version of what he agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when he has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
-  # `agreed` has one `version`: that of what he agreed to.
+  # The version of what was agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
+  # `agreed` has one `version`: that of what was agreed to.
   version:
-# Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of his words here. His agreement does not cover this field, so a request that is found later is added without asking him again.
+# Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one.
 # Such as `- request: ...`.
 requests:
   - id: new

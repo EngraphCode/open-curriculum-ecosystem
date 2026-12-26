@@ -187,7 +187,7 @@ function headForVersion(text: string): Head | undefined {
 /**
  * Give a text the versions that it lacks: its own, where the one that it has is not of this text,
  * and that of what is agreed, where an agreement asks for it. A version that an agreement already
- * has is his, and is left alone.
+ * has says what was agreed to, and is left alone.
  */
 function withVersions(text: string, head: Head, marks: Marks, mint: Mint): string {
   const field = (name: string): Pair | undefined => pairOf(head.fields, name);

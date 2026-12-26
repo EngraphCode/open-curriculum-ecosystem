@@ -99,7 +99,7 @@
         "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
       }
     ],
-    "he pauses the initiative of the ladder": [
+    "the initiative of the ladder is paused later, by a new agreement": [
       {
         "in": "example/initiatives/ladders.md",
         "from": "state: active\n",
@@ -566,7 +566,7 @@
               "mainHeldThis": true
             },
             {
-              "do": "he pauses the initiative of the ladder"
+              "do": "the initiative of the ladder is paused later, by a new agreement"
             }
           ]
         },
@@ -649,7 +649,7 @@
             "mainHeldThis": true
           },
           {
-            "do": "he pauses the initiative of the ladder"
+            "do": "the initiative of the ladder is paused later, by a new agreement"
           },
           {
             "in": "example/work-plans/alone.md",
@@ -670,7 +670,7 @@
             "to": "state: done\n"
           },
           {
-            "do": "he pauses the initiative of the ladder"
+            "do": "the initiative of the ladder is paused later, by a new agreement"
           },
           {
             "mainHeldThis": true
@@ -687,7 +687,7 @@
             "mainHeldThis": true
           },
           {
-            "do": "he pauses the initiative of the ladder"
+            "do": "the initiative of the ladder is paused later, by a new agreement"
           },
           {
             "in": "example/work-plans/alone.md",

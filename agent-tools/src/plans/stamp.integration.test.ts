@@ -171,7 +171,7 @@ describe('a stamp', () => {
 
   it('gives an id and a version that are asked for in quotes, or beside a comment', async () => {
     const agreed =
-      'agreed: # his yes\n  - id: "new" # its own\n    at: 2026-01-01T09:00:00Z\n    version: \'new\'\n';
+      'agreed: # the yes\n  - id: "new" # its own\n    at: 2026-01-01T09:00:00Z\n    version: \'new\'\n';
     const text = await stamp(
       PLAN.replace('id: new', 'id: "new"').replace('criteria:', `${agreed}criteria:`),
     );

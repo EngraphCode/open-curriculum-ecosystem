@@ -29,7 +29,7 @@ rule:delivery-plan-agreed a sh:PropertyShape ;
   sh:targetClass plan:DeliveryPlan ;
   sh:path plan:hasAgreement ; sh:maxCount 1 ;
   sh:severity sh:Violation ;
-  sh:message "A delivery plan has one `agreed` at most. Work goes on under a delivery plan that he has agreed, or whose strategic plan he has agreed." .
+  sh:message "A delivery plan has one `agreed` at most. Work goes on under a delivery plan that is agreed, or whose strategic plan is agreed." .
 
 rule:delivery-plan-parent a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa58-74a0-b3b9-04188dda36a6" ;

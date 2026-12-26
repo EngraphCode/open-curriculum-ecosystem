@@ -1307,7 +1307,7 @@
             },
             {
               "ontology": "planning.ttl",
-              "from": "plan:workPlanOpenToStopped plan:asksFor plan:hisYesAgain .\nplan:workPlanReopenedToStopped plan:asksFor plan:hisYesAgain .\n",
+              "from": "plan:workPlanOpenToStopped plan:asksFor plan:renewedAgreement .\nplan:workPlanReopenedToStopped plan:asksFor plan:renewedAgreement .\n",
               "to": ""
             },
             {
@@ -1522,8 +1522,8 @@
           "changes": [
             {
               "ontology": "planning.ttl",
-              "from": "plan:initiativeActiveToMet plan:asksFor plan:hisYes .",
-              "to": "plan:initiativeActiveToMet plan:asksFor plan:hisYes , plan:hisYesAgain ."
+              "from": "plan:initiativeActiveToMet plan:asksFor plan:newAgreement .",
+              "to": "plan:initiativeActiveToMet plan:asksFor plan:newAgreement , plan:renewedAgreement ."
             },
             {
               "stampOntology": true
@@ -1537,7 +1537,7 @@
           "changes": [
             {
               "ontology": "planning.ttl",
-              "from": "plan:initiativeActiveToMet plan:asksFor plan:hisYes .",
+              "from": "plan:initiativeActiveToMet plan:asksFor plan:newAgreement .",
               "to": "plan:initiativeActiveToMet plan:asksFor plan:done ."
             },
             {
@@ -1550,8 +1550,8 @@
         [
           {
             "ontology": "planning.ttl",
-            "from": "plan:initiativeActiveToMet plan:asksFor plan:hisYes .",
-            "to": "plan:initiativeActiveToMet plan:asksFor plan:hisYesAgain ."
+            "from": "plan:initiativeActiveToMet plan:asksFor plan:newAgreement .",
+            "to": "plan:initiativeActiveToMet plan:asksFor plan:renewedAgreement ."
           },
           {
             "stampOntology": true
@@ -1583,7 +1583,7 @@
           {
             "ontology": "planning.ttl",
             "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
-            "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\nplan:workPlanOpenToDone plan:asksFor plan:hisYes .\n"
+            "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\nplan:workPlanOpenToDone plan:asksFor plan:newAgreement .\n"
           },
           {
             "stampOntology": true

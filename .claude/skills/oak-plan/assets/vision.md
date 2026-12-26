@@ -20,15 +20,15 @@ repository:
 # Such as `- practice-and-estate`.
 themes:
   -
-# The human engineer's agreement to this plan: when he gave it, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan or a job card by itself.
-# A vision stands only by the word of the human engineer. Give the time at which he agreed to it, once, in `agreed`.
+# The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan or a job card by itself.
+# A vision stands only by the word of the human engineer. Give the time at which they agreed to it, once, in `agreed`.
 agreed:
   id: new
-  # The time at which he agreed, read from the record of his words.
+  # The time of the agreement, read from the record of the human engineer's words.
   # `agreed` has one `at`, a time with its zone, such as 2026-12-23T13:06:05Z.
   at:
-  # The version of what he agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when he has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
-  # `agreed` has one `version`: that of what he agreed to.
+  # The version of what was agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
+  # `agreed` has one `version`: that of what was agreed to.
   version:
 # A decision record that the plan relies on.
 # Such as `- record: ...`.

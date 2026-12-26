@@ -21,7 +21,7 @@ rule:vision-agreed a sh:PropertyShape ;
   sh:targetClass plan:Vision ;
   sh:path plan:hasAgreement ; sh:minCount 1 ; sh:maxCount 1 ;
   sh:severity sh:Violation ;
-  sh:message "A vision stands only by the word of the human engineer. Give the time at which he agreed to it, once, in `agreed`." .
+  sh:message "A vision stands only by the word of the human engineer. Give the time at which they agreed to it, once, in `agreed`." .
 
 rule:vision-section-the-vision a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa55-713e-9108-663b4316a9a7" ;

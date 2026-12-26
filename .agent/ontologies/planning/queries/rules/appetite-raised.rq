@@ -8,5 +8,5 @@ WHERE {
   ?subject plan:appetite ?now .
   FILTER(?now > ?before)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("The `appetite` is ", STR(?now), " here, and ", STR(?before), " on the main branch. It is set once, before the work starts, so that work which does not pay ends in time. It may be lowered and is never raised, by a new agreement of the human engineer either. Put back ", STR(?before), ". When that many delivery plans have started, end this strategic plan. What is still worth doing goes into another strategic plan, which he agrees by itself.") AS ?message)
+  BIND(CONCAT("The `appetite` is ", STR(?now), " here, and ", STR(?before), " on the main branch. It is set once, before the work starts, so that work which does not pay ends in time. It may be lowered and is never raised, by a new agreement of the human engineer either. Put back ", STR(?before), ". When that many delivery plans have started, end this strategic plan. What is still worth doing goes into another strategic plan, with an agreement of its own.") AS ?message)
 }

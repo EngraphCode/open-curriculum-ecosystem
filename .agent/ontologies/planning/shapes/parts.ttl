@@ -164,7 +164,7 @@ rule:agreement-version a sh:PropertyShape ;
   sh:targetClass plan:Agreement ;
   sh:path plan:agreesTo ; sh:minCount 1 ; sh:maxCount 1 ;
   sh:severity sh:Violation ;
-  sh:message "`agreed` has one `version`: that of what he agreed to." .
+  sh:message "`agreed` has one `version`: that of what was agreed to." .
 
 rule:agreement-no-other a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa60-7b25-8862-1f26e40e3db6" ;

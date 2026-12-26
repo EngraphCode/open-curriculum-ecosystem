@@ -12,10 +12,10 @@ WHERE {
     ?work (plan:serves/plan:toPlan)? ?subject ;
       plan:state ?now .
     ?now rdf:type/rdfs:subClassOf* plan:StartedState .
-    BIND("Stop the work and ask him." AS ?next)
+    BIND("Stop the work and ask them." AS ?next)
   } UNION {
     ?subject a plan:WorkPlan ; plan:state ?now ; plan:restores ?restored .
-    BIND("Stop the work and ask him. A work plan by itself cannot wait on the main branch for his agreement, so keep this plan off that branch until he has answered." AS ?next)
+    BIND("Stop the work and ask them. A work plan by itself cannot wait on the main branch for their agreement, so keep this plan off that branch until they have answered." AS ?next)
   } UNION {
     # Other work that is now called the answer to an advisory. It is seen when it is called so, and not only when it starts.
     ?subject a plan:DeliveryPlan ; plan:workKind plan:criticalAdvisory ; plan:state ?now .
@@ -33,7 +33,7 @@ WHERE {
     ?subject a ?size ;
       plan:workKind ?kind ;
       plan:restores/plan:toThing ?thing .
-    # A bug fix the size of a delivery plan asks for his agreement like any other delivery plan.
+    # A bug fix the size of a delivery plan asks for an agreement like any other delivery plan.
     FILTER(?kind = plan:criticalAdvisory || (?kind = plan:bugFix && ?size = plan:WorkPlan))
     # What the main branch has as work that needs an agreement needs it still, whatever its author calls it now.
     FILTER NOT EXISTS {
@@ -45,5 +45,5 @@ WHERE {
     }
   }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("The human engineer has agreed neither to this work nor to a delivery plan or a strategic plan above it. Work needs that before it starts, and work that is done needed it too. An agreement to the vision or to an initiative starts no work. Two kinds of upkeep of a thing in use go ahead without one: the answer to a critical advisory, and a bug fix that is one work plan or one job card by itself. Any other upkeep needs it, such as a repair the size of a delivery plan, or maintenance that stands by itself. A bug fix restores what worked before. The Coordinator decides what counts as a repair, and not whoever builds it. Work that the main branch has as another kind, or under another plan, does not go ahead by another `kind`: put back what the main branch has, or ask the human engineer. ", ?next, " When he has agreed, write that in `agreed` of the plan that he agreed to, with `id: new`, the time of his words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`.") AS ?message)
+  BIND(CONCAT("The human engineer has agreed neither to this work nor to a delivery plan or a strategic plan above it. Work needs that before it starts, and work that is done needed it too. An agreement to the vision or to an initiative starts no work. Two kinds of upkeep of a thing in use go ahead without one: the answer to a critical advisory, and a bug fix that is one work plan or one job card by itself. Any other upkeep needs it, such as a repair the size of a delivery plan, or maintenance that stands by itself. A bug fix restores what worked before. The Coordinator decides what counts as a repair, and not whoever builds it. Work that the main branch has as another kind, or under another plan, does not go ahead by another `kind`: put back what the main branch has, or ask the human engineer. ", ?next, " When they have agreed, write that in `agreed` of the plan that they agreed to, with `id: new`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`.") AS ?message)
 }

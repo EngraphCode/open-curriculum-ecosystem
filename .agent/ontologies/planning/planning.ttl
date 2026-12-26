@@ -233,7 +233,7 @@ plan:ThingInUse a owl:Class ;
 plan:Request a owl:Class ;
   dcterms:identifier "01a2b0de-6d9b-744e-867b-7a258f0a7ec7" ;
   rdfs:label "Request"@en ;
-  skos:definition "One thing that the human engineer asked for, in each wording that he gave it."@en ;
+  skos:definition "One thing that the human engineer asked for, in each wording that they gave it."@en ;
   skos:scopeNote "It stands in the register of requests of a repository. Which plans answer it is said by the plans, and never here."@en .
 
 plan:Wording a owl:Class ;
@@ -548,7 +548,7 @@ plan:hasWording a owl:ObjectProperty ;
 plan:hasAgreement a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-7da2-ace1-f8e4cb98adb2" ;
   rdfs:label "agreed"@en ;
-  skos:definition "The human engineer's agreement to this plan: when he gave it, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan or a job card by itself."@en ;
+  skos:definition "The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan or a job card by itself."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:Agreement ;
   rdfs:subPropertyOf plan:holds .
@@ -565,7 +565,7 @@ plan:hasDecisionRecord a owl:ObjectProperty ;
 plan:answersRequest a owl:ObjectProperty ;
   dcterms:identifier "01a2b0de-6d9b-74fc-8fe6-cac6da064a78" ;
   rdfs:label "requests"@en ;
-  skos:definition "Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of his words here. His agreement does not cover this field, so a request that is found later is added without asking him again."@en ;
+  skos:definition "Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:RequestLink ;
   rdfs:subPropertyOf plan:holds ;
@@ -792,7 +792,7 @@ plan:toRequest a owl:ObjectProperty ;
 plan:agreesTo a owl:ObjectProperty ;
   dcterms:identifier "01a2aea2-f82e-717a-a09b-dc0b30f883d0" ;
   rdfs:label "version"@en ;
-  skos:definition "The version of what he agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when he has agreed, and `pnpm agent-tools:plans --stamp` writes the version."@en ;
+  skos:definition "The version of what was agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version."@en ;
   rdfs:domain plan:Agreement ;
   rdfs:range plan:Version ;
   rdfs:subPropertyOf plan:holds .
@@ -964,7 +964,7 @@ plan:path a owl:DatatypeProperty ;
 plan:agreedAt a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-725a-9233-8f8251d7e7e6" ;
   rdfs:label "at"@en ;
-  skos:definition "The time at which he agreed, read from the record of his words."@en ;
+  skos:definition "The time of the agreement, read from the record of the human engineer's words."@en ;
   rdfs:domain plan:Agreement ;
   rdfs:range xsd:dateTime .
 
@@ -1158,7 +1158,7 @@ plan:agreementMark a owl:DatatypeProperty ;
 plan:outlineMark a owl:DatatypeProperty ;
   dcterms:identifier "01a2b027-9a7b-7bb8-907e-68ab5ed6add3" ;
   rdfs:label "outline mark"@en ;
-  skos:definition "The mark that an agreement carries to a delivery plan that was only named when he agreed. It is of the outline alone: its title, its parent, its place, its intent and the criteria that it advances. A part has none."@en ;
+  skos:definition "The mark that an agreement carries to a delivery plan that was only named at the time. It is of the outline alone: its title, its parent, its place, its intent and the criteria that it advances. A part has none."@en ;
   rdfs:domain plan:MarkOfPart ;
   rdfs:range xsd:string .
 
@@ -1444,9 +1444,9 @@ plan:Beginning a owl:Class ;
   skos:definition "What a step goes from where the main branch has no such plan."@en ;
   rdfs:subClassOf plan:ListedValue .
 
-plan:YesAsked a owl:Class ;
+plan:AgreementAsked a owl:Class ;
   dcterms:identifier "01a2afb3-6162-7e46-889e-ded63d3a0de5" ;
-  rdfs:label "Yes that is asked for"@en ;
+  rdfs:label "Agreement that is asked for"@en ;
   skos:definition "Which agreement of the human engineer a step asks for."@en ;
   rdfs:subClassOf plan:ListedValue .
 
@@ -1455,14 +1455,14 @@ plan:new a plan:Beginning ;
   rdfs:label "new"@en ;
   skos:definition "The main branch has no such plan."@en .
 
-plan:hisYes a plan:YesAsked ;
+plan:newAgreement a plan:AgreementAsked ;
   dcterms:identifier "01a2afb3-6162-7775-8b85-be455646978d" ;
-  rdfs:label "his yes"@en ;
+  rdfs:label "new agreement"@en ;
   skos:definition "A new agreement to the plan as it now stands, whether or not it carried one before."@en .
 
-plan:hisYesAgain a plan:YesAsked ;
+plan:renewedAgreement a plan:AgreementAsked ;
   dcterms:identifier "01a2afb3-6162-74b2-a4c1-ef0c6e98ae5b" ;
-  rdfs:label "his yes again"@en ;
+  rdfs:label "renewed agreement"@en ;
   skos:definition "A new agreement to the plan as it now stands, where it carried one before."@en .
 
 plan:ofLevel a owl:ObjectProperty ;
@@ -1491,7 +1491,7 @@ plan:asksFor a owl:ObjectProperty ;
   rdfs:label "asks for"@en ;
   skos:definition "The agreement that the step asks for. A step without this asks for none."@en ;
   rdfs:domain plan:AllowedStep ;
-  rdfs:range plan:YesAsked .
+  rdfs:range plan:AgreementAsked .
 
 # The steps of an initiative.
 
@@ -1505,12 +1505,12 @@ plan:initiativeInactiveToActive a plan:AllowedStep ; dcterms:identifier "01a2afb
 plan:initiativeInactiveToMet a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-709b-92ba-7ede45f136e1" ; plan:ofLevel plan:Initiative ; plan:fromState plan:inactive ; plan:toState plan:met .
 plan:initiativeInactiveToRetired a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7187-ab03-c71d27eb7867" ; plan:ofLevel plan:Initiative ; plan:fromState plan:inactive ; plan:toState plan:retired .
 
-plan:initiativeNewToRetired plan:asksFor plan:hisYes .
-plan:initiativeActiveToInactive plan:asksFor plan:hisYesAgain .
-plan:initiativeActiveToMet plan:asksFor plan:hisYes .
-plan:initiativeActiveToRetired plan:asksFor plan:hisYes .
-plan:initiativeInactiveToMet plan:asksFor plan:hisYes .
-plan:initiativeInactiveToRetired plan:asksFor plan:hisYes .
+plan:initiativeNewToRetired plan:asksFor plan:newAgreement .
+plan:initiativeActiveToInactive plan:asksFor plan:renewedAgreement .
+plan:initiativeActiveToMet plan:asksFor plan:newAgreement .
+plan:initiativeActiveToRetired plan:asksFor plan:newAgreement .
+plan:initiativeInactiveToMet plan:asksFor plan:newAgreement .
+plan:initiativeInactiveToRetired plan:asksFor plan:newAgreement .
 
 # The steps of a strategic plan.
 
@@ -1525,10 +1525,10 @@ plan:strategicPlanActiveToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3
 plan:strategicPlanActiveToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7251-afb1-dfb4bb52a396" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:active ; plan:toState plan:stopped .
 plan:strategicPlanDoneToActive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7eef-b15e-b624fed22ccf" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:done ; plan:toState plan:active .
 
-plan:strategicPlanSketchToStopped plan:asksFor plan:hisYesAgain .
-plan:strategicPlanActiveToSketch plan:asksFor plan:hisYesAgain .
-plan:strategicPlanActiveToStopped plan:asksFor plan:hisYesAgain .
-plan:strategicPlanDoneToActive plan:asksFor plan:hisYes .
+plan:strategicPlanSketchToStopped plan:asksFor plan:renewedAgreement .
+plan:strategicPlanActiveToSketch plan:asksFor plan:renewedAgreement .
+plan:strategicPlanActiveToStopped plan:asksFor plan:renewedAgreement .
+plan:strategicPlanDoneToActive plan:asksFor plan:newAgreement .
 
 # The steps of a delivery plan.
 
@@ -1551,10 +1551,10 @@ plan:deliveryPlanYieldedToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3
 plan:deliveryPlanYieldedToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-79c8-99a7-25b9dc1b88ec" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:yielded ; plan:toState plan:stopped .
 plan:deliveryPlanDoneToLive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-789f-baf3-c64b3e7d119e" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:done ; plan:toState plan:live .
 
-plan:deliveryPlanNamedToStopped plan:asksFor plan:hisYesAgain .
-plan:deliveryPlanWrittenToStopped plan:asksFor plan:hisYesAgain .
-plan:deliveryPlanLiveToStopped plan:asksFor plan:hisYesAgain .
-plan:deliveryPlanYieldedToStopped plan:asksFor plan:hisYesAgain .
+plan:deliveryPlanNamedToStopped plan:asksFor plan:renewedAgreement .
+plan:deliveryPlanWrittenToStopped plan:asksFor plan:renewedAgreement .
+plan:deliveryPlanLiveToStopped plan:asksFor plan:renewedAgreement .
+plan:deliveryPlanYieldedToStopped plan:asksFor plan:renewedAgreement .
 
 # The steps of a work plan. One that is opened again does not go back to `open`, since it has started.
 
@@ -1567,8 +1567,8 @@ plan:workPlanDoneToReopened a plan:AllowedStep ; dcterms:identifier "01a2b179-cb
 plan:workPlanReopenedToDone a plan:AllowedStep ; dcterms:identifier "01a2b179-cb26-7b1a-a35f-4efb95754982" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:reopened ; plan:toState plan:done .
 plan:workPlanReopenedToStopped a plan:AllowedStep ; dcterms:identifier "01a2b179-cb26-7e6e-bc6a-eb9136d390dc" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:reopened ; plan:toState plan:stopped .
 
-plan:workPlanOpenToStopped plan:asksFor plan:hisYesAgain .
-plan:workPlanReopenedToStopped plan:asksFor plan:hisYesAgain .
+plan:workPlanOpenToStopped plan:asksFor plan:renewedAgreement .
+plan:workPlanReopenedToStopped plan:asksFor plan:renewedAgreement .
 
 # The steps of a job card that is upkeep by itself. One that was done and fell short is not opened again: another card takes its place.
 

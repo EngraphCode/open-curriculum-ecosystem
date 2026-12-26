@@ -393,7 +393,7 @@ They agree.
     .replace('# The terms\n', '# The terms\n\nOne list of them.\n')
     .concat('\n## Who gains\n\n- Each reader.\n');
 
-  it('stays when the outline that he agreed to is written out, and nothing in it changes', async () => {
+  it('stays when the outline that was agreed to is written out, and nothing in it changes', async () => {
     const agreed = (await markOf(outline))?.agreement;
 
     expect((await markOf(writtenOut))?.outline).toBe(agreed);

@@ -7,5 +7,5 @@ WHERE {
   ?subject plan:hasAgreement/plan:agreedAt ?at .
   FILTER(?at > <urn:value:now>)
   BIND(sh:Violation AS ?severity)
-  BIND("The `at` of `agreed` lies in the future. Read the time from the record of his words." AS ?message)
+  BIND("The `at` of `agreed` lies in the future. Read the time from the record of the human engineer's words." AS ?message)
 }

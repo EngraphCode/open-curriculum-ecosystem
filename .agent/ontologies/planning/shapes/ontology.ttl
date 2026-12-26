@@ -15,9 +15,9 @@ rule:state-step-whole a sh:NodeShape ;
     [ sh:path plan:ofLevel ; sh:minCount 1 ; sh:maxCount 1 ] ,
     [ sh:path plan:fromState ; sh:minCount 1 ; sh:maxCount 1 ] ,
     [ sh:path plan:toState ; sh:minCount 1 ; sh:maxCount 1 ] ,
-    [ sh:path plan:asksFor ; sh:maxCount 1 ; sh:class plan:YesAsked ] ] ;
+    [ sh:path plan:asksFor ; sh:maxCount 1 ; sh:class plan:AgreementAsked ] ] ;
   sh:severity sh:Violation ;
-  sh:message "A step has one `plan:ofLevel`, one `plan:fromState`, one `plan:toState`, and at most one `plan:asksFor`, which is `plan:hisYes` or `plan:hisYesAgain`. The ontology is at fault, and no plan." .
+  sh:message "A step has one `plan:ofLevel`, one `plan:fromState`, one `plan:toState`, and at most one `plan:asksFor`, which is `plan:newAgreement` or `plan:renewedAgreement`. The ontology is at fault, and no plan." .
 
 rule:state-step-no-other a sh:NodeShape ;
   dcterms:identifier "01a2afb3-6163-7b46-864d-429c5995f333" ;

@@ -23,7 +23,7 @@
         ]
       }
     ],
-    "he agrees again to the strategic plan": [
+    "the strategic plan is agreed again": [
       {
         "in": "example/strategic-plans/first-loans.md",
         "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
@@ -1126,7 +1126,7 @@
               "to": "appetite: 3\n"
             },
             {
-              "do": "he agrees again to the strategic plan"
+              "do": "the strategic plan is agreed again"
             }
           ]
         }
@@ -1142,7 +1142,7 @@
             "to": "appetite: 2\n"
           },
           {
-            "do": "he agrees again to the strategic plan"
+            "do": "the strategic plan is agreed again"
           }
         ],
         [
@@ -1155,7 +1155,7 @@
             "to": "A household borrows a tool, or a ladder, and brings it back."
           },
           {
-            "do": "he agrees again to the strategic plan"
+            "do": "the strategic plan is agreed again"
           }
         ]
       ]
