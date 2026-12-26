@@ -1,6 +1,4 @@
 # Compares the places that every two open work plans change, where both can run now, with the relationships that they state.
-# It names `live`, since only a plan that has its live place has work that can run now: one that yielded is under
-# way too, and waits.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

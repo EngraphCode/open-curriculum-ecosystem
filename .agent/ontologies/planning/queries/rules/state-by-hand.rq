@@ -1,4 +1,4 @@
-# Compares the states that each rule, answer and relation names with those that it is said to mean.
+# Compares the states that each rule, answer and relation names with those that it is said to mean, and looks for the reason.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -11,12 +11,20 @@ WHERE {
     ?state rdf:type/rdfs:subClassOf* plan:State .
     FILTER NOT EXISTS { ?subject plan:meansState ?state }
     BIND("names" AS ?does)
-    BIND("Ask for the kind of state that is meant, `plan:StartedState`, `plan:EndedState` or `plan:DroppedState`. Where the rule means this one state and no kind, say so with `plan:meansState`, and say why in a comment" AS ?mend)
+    BIND("Ask for the kind of state that is meant, `plan:StartedState`, `plan:EndedState` or `plan:DroppedState`. Where the rule means this one state and no kind, say so with `plan:meansState`, and say why with `plan:meansStateBecause`" AS ?mend)
   } UNION {
     ?subject plan:meansState ?state .
     FILTER NOT EXISTS { ?subject plan:namesTerm ?state }
     BIND("is said to mean" AS ?does)
     BIND("It does not name it. Take the `plan:meansState` out" AS ?mend)
+  } UNION {
+    ?subject plan:meansState ?state .
+    FILTER NOT EXISTS {
+      ?subject plan:meansStateBecause ?reason .
+      FILTER(isLiteral(?reason) && REGEX(STR(?reason), "\\S"))
+    }
+    BIND("is said to mean" AS ?does)
+    BIND("No reason stands beside that. Say why it means this state and no kind, in words, with `plan:meansStateBecause`" AS ?mend)
   }
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("This rule or query ", ?does, " the state `", REPLACE(STR(?state), "^.*#", ""), "`. ", ?mend, ". The ontology is at fault, and no plan.") AS ?message)

@@ -8,7 +8,7 @@ anything here, follow
 | -------------------- | --------------------------------------------------------------------------------------------------- |
 | `planning.ttl`       | The terms, in OWL: classes, properties, listed values and sizes                                     |
 | `borrowed-terms.ttl` | Every term of another vocabulary that a query or a shape may name, with its reason                  |
-| `states-meant.ttl`   | The states that a shape, an answer or a relation means by name                                      |
+| `states-meant.ttl`   | The states that a shape, an answer or a relation means by name, and why                             |
 | `context.jsonld`     | The word that an author types for each term                                                         |
 | `shapes/`            | The rules that are shapes, in SHACL, a file for each level, and what is said of each                |
 | `queries/rules/`     | The rules that are queries, in SPARQL, a file for each rule                                         |
@@ -51,8 +51,8 @@ the class `StartedState`, `EndedState` or `DroppedState`, and not for the states
 state is started and not ended.
 
 Where a rule means one state and no kind, as a cap that counts live plans does, `plan:meansState` says which: for a
-rule that is a query in `rules/<family>.ttl`, and for a shape, an answer or a relation in `states-meant.ttl`. The rule
-`state-by-hand` refuses any other.
+rule that is a query in `rules/<family>.ttl`, and for a shape, an answer or a relation in `states-meant.ttl`. Beside it
+`plan:meansStateBecause` says why. The rule `state-by-hand` refuses any other, and one with no reason.
 
 ## Naming a term
 

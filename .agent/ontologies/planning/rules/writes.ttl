@@ -30,4 +30,5 @@ rule:writes-together a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa79-753e-8da7-720d8769a179" ;
   rdfs:comment "Compares the places that every two open work plans change, where both can run now, with the relationships that they state." ;
   plan:meansState plan:live ;
+  plan:meansStateBecause "Only a plan that has its live place has work that can run now. One that yielded is under way too, and waits." ;
   sh:severity sh:Violation .

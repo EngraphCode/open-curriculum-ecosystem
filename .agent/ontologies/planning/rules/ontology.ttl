@@ -53,5 +53,5 @@ rule:ontology-steps a plan:Rule ;
 
 rule:state-by-hand a plan:Rule ;
   dcterms:identifier "01a2afc7-ae91-7dad-b590-940f2cdffb96" ;
-  rdfs:comment "Compares the states that each rule, answer and relation names with those that it is said to mean." ;
+  rdfs:comment "Compares the states that each rule, answer and relation names with those that it is said to mean, and looks for the reason." ;
   sh:severity sh:Violation .

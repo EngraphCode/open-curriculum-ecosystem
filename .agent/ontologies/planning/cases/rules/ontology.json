@@ -1404,23 +1404,8 @@
           "changes": [
             {
               "ontology": "states-meant.ttl",
-              "from": "rule:delivery-plan-stages plan:meansState plan:named , plan:stopped .",
-              "to": "rule:delivery-plan-stages plan:meansState plan:named , plan:stopped , plan:live ."
-            },
-            {
-              "stampOntology": true
-            }
-          ]
-        },
-        {
-          "at": [
-            "in no plan (https://example.org/oce/planning-shapes#delivery-plan-stages)"
-          ],
-          "changes": [
-            {
-              "ontology": "states-meant.ttl",
-              "from": "rule:delivery-plan-stages plan:meansState plan:named , plan:stopped .",
-              "to": "rule:delivery-plan-stages plan:meansState plan:named , plan:stopped , plan:live ."
+              "from": "rule:delivery-plan-stages plan:meansState plan:named , plan:stopped ;",
+              "to": "rule:delivery-plan-stages plan:meansState plan:named , plan:stopped , plan:live ;"
             },
             {
               "stampOntology": true
@@ -1441,6 +1426,89 @@
               "stampOntology": true
             }
           ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "plan:state plan:stopped"
+            },
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rule:waits-for-dropped a plan:Rule ;\n",
+              "to": "rule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "plan:state plan:stopped"
+            },
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rule:waits-for-dropped a plan:Rule ;\n",
+              "to": "rule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped ;\n  plan:meansStateBecause \"\" ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "plan:state plan:stopped"
+            },
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rule:waits-for-dropped a plan:Rule ;\n",
+              "to": "rule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped ;\n  plan:meansStateBecause \" \" ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "plan:state plan:stopped"
+            },
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rule:waits-for-dropped a plan:Rule ;\n",
+              "to": "rule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped ;\n  plan:meansStateBecause rdfs:label ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "field-datatype at in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ]
         }
       ],
       "twins": [
@@ -1453,7 +1521,7 @@
           {
             "ontology": "rules/order.ttl",
             "from": "rule:waits-for-dropped a plan:Rule ;\n",
-            "to": "rule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped ;\n"
+            "to": "rule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped ;\n  plan:meansStateBecause \"Only one that was stopped is meant.\" ;\n"
           },
           {
             "stampOntology": true

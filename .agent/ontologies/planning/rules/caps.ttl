@@ -15,12 +15,14 @@ rule:cap-active-initiatives a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6c-723f-91c4-22f553013936" ;
   rdfs:comment "Counts the active initiatives over every repository read." ;
   plan:meansState plan:active ;
+  plan:meansStateBecause "The cap is on the initiatives that are `active`, and that state has a number of its own." ;
   sh:severity sh:Violation .
 
 rule:cap-active-strategic-plans a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6d-79ee-a91d-08156e9b62ce" ;
   rdfs:comment "Counts the active strategic plans over every repository read." ;
   plan:meansState plan:active ;
+  plan:meansStateBecause "The cap is on the strategic plans that are `active`, and that state has a number of its own." ;
   sh:severity sh:Violation .
 
 rule:cap-appetite a plan:Rule ;
@@ -37,24 +39,28 @@ rule:cap-idle-sketches a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6d-730c-9eec-8c2658f2d36f" ;
   rdfs:comment "Counts the sketches of each initiative that is not active." ;
   plan:meansState plan:active , plan:sketch ;
+  plan:meansStateBecause "The cap is on plans that are `sketch`, and it holds in every initiative but one that is `active`." ;
   sh:severity sh:Violation .
 
 rule:cap-inactive-initiatives a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6d-7bc8-ac90-ca3fe7bcc890" ;
   rdfs:comment "Counts the inactive initiatives over every repository read." ;
   plan:meansState plan:inactive ;
+  plan:meansStateBecause "The cap is on the initiatives that are `inactive`. One that has ended takes no place." ;
   sh:severity sh:Violation .
 
 rule:cap-live-in-all a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6d-7697-a6c6-73e5665a2e7e" ;
   rdfs:comment "Counts the live delivery plans over every repository read." ;
   plan:meansState plan:live ;
+  plan:meansStateBecause "The cap is on live places, and a plan that has yielded has given its place up." ;
   sh:severity sh:Violation .
 
 rule:cap-live-in-strategic-plan a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6e-7d14-80ab-7a6b98226151" ;
   rdfs:comment "Counts the live delivery plans of each strategic plan." ;
   plan:meansState plan:live ;
+  plan:meansStateBecause "The cap is on live places, and a plan that has yielded has given its place up." ;
   sh:severity sh:Violation .
 
 rule:cap-work-plans a plan:Rule ;
@@ -66,12 +72,14 @@ rule:cap-written-ahead a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6e-7d89-bcc7-21fd755749c7" ;
   rdfs:comment "Counts the delivery plans of each strategic plan that are written and not live." ;
   plan:meansState plan:written ;
+  plan:meansStateBecause "The cap is on plans that are written in full before they start. One that is only `named` is not." ;
   sh:severity sh:Violation .
 
 rule:cap-yielded a plan:Rule ;
   dcterms:identifier "01a2aeed-37c4-7676-8525-790314f66f1f" ;
   rdfs:comment "Counts the delivery plans that have yielded, and compares the number with that of the live delivery plans of upkeep." ;
   plan:meansState plan:live , plan:yielded ;
+  plan:meansStateBecause "A plan yields its live place to a live plan of upkeep, so the two states are counted against each other." ;
   sh:severity sh:Violation .
 
 rule:over-size a plan:Rule ;

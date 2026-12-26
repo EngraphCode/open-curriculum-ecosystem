@@ -1200,6 +1200,13 @@ plan:meansState a owl:ObjectProperty ;
   rdfs:domain rdfs:Resource ;
   rdfs:range plan:State .
 
+plan:meansStateBecause a owl:DatatypeProperty ;
+  dcterms:identifier "01a2aff3-2868-73e6-abe9-402cdfd7278f" ;
+  rdfs:label "means state because"@en ;
+  skos:definition "Why a rule, an answer or a relation asks for the states that it is said to mean, and for no kind of state."@en ;
+  rdfs:domain rdfs:Resource ;
+  rdfs:range xsd:string .
+
 # ---------------- the steps from one state to another
 
 plan:AllowedStep a owl:Class ;
