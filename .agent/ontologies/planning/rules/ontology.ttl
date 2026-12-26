@@ -33,5 +33,20 @@ rule:ontology-rules a plan:Rule ;
 
 rule:ontology-version a plan:Rule ;
   dcterms:identifier "01a2aea3-130b-7b73-a7bc-c9f7ee866796" ;
-  rdfs:comment "Compares the last fifteen digits of the version of the ontology with the digest of its files." ;
+  rdfs:comment "Counts the versions of the ontology, and compares the last fifteen digits of the version with the digest of its files." ;
+  sh:severity sh:Violation .
+
+rule:term-not-declared a plan:Rule ;
+  dcterms:identifier "01a2afab-c7bd-71d0-b46d-cef8699a3630" ;
+  rdfs:comment "Reads each address that a rule names, and compares it with what the ontology declares and with the other vocabularies." ;
+  sh:severity sh:Violation .
+
+rule:ontology-states a plan:Rule ;
+  dcterms:identifier "01a2afb0-782b-7393-8566-2ee35fe044ae" ;
+  rdfs:comment "Reads the states that the ontology gives each level that can have one, which of them count as started and as ended, and the shape that holds a plan of that level to them." ;
+  sh:severity sh:Violation .
+
+rule:ontology-steps a plan:Rule ;
+  dcterms:identifier "01a2afb3-6163-7c00-a7c4-6f8a013cd502" ;
+  rdfs:comment "Compares each step from one state to another with the states of its level and with the other steps, and looks for a state that no step leads to." ;
   sh:severity sh:Violation .

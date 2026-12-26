@@ -4,11 +4,12 @@
  * @packageDocumentation
  */
 
-import { PLAN_FILE_ERROR_NAMES } from '@oaknational/graph-ingest/front-matter';
+import { setImmediate } from 'node:timers/promises';
+
 import { err, ok, type Result } from '@oaknational/result';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
-import { readOntology, ruleNames, type PlanningOntology } from '../build-graph.js';
+import { readOntology, type PlanningOntology } from '../build-graph.js';
 import { askAnswers, type AnswerQueries } from '../answer-queries.js';
 import { checkPlans, type PlanCheck, type PlanFault } from '../check-plans.js';
 import type { CouldNotRunError } from '../command-result.js';
@@ -16,6 +17,7 @@ import { inOrder } from '../in-order.js';
 import { printAnswers } from '../print-answers.js';
 import type { OntologyFiles } from '../read-ontology.js';
 import type { Change, PrintCase, RuleCases } from './case-form.js';
+import { chooseCases, familiesOf, type Choice, type PlacedCases } from './choose-cases.js';
 import { layCase, type Ground } from './lay-case.js';
 
 /** What the rules are read from, kept from one case to the next where no case changes them. */
@@ -69,7 +71,13 @@ function differences(found: ReadonlySet<string>, wanted: ReadonlySet<string>): r
   ].toSorted(inOrder);
 }
 
-/** Lay one set and say, under its name, how what is refused differs from what is wanted. */
+/**
+ * Lay one set and say, under its name, how what is refused differs from what is wanted.
+ *
+ * @remarks The query engine gives back the memory of a graph that nothing holds only when the
+ * program turns to its next task, and one engine cannot hold the graphs of every set at once. So
+ * each set is judged in a task of its own.
+ */
 async function judge(
   name: string,
   changes: readonly Change[],
@@ -77,6 +85,7 @@ async function judge(
   ground: Ground,
   ontologies: Ontologies,
 ): Promise<readonly string[]> {
+  await setImmediate();
   const checked = await checkSet(ground, changes, ontologies);
   const wrong = checked.ok
     ? differences(new Set(checked.value.faults.map(nameOf)), new Set(wanted))
@@ -131,26 +140,9 @@ async function runPrint(
   });
 }
 
-const withNoCase = (rules: readonly string[], cases: readonly RuleCases[]): readonly string[] =>
-  rules
-    .filter((rule) => !cases.some((one) => one.rule === rule))
-    .map((rule) => `${rule} has no case`);
-
-/** Each rule, and each fault of the loader, that has no case, and each case of no rule. */
-function uncovered(cases: readonly RuleCases[], ontology: PlanningOntology): readonly string[] {
-  const rules = [...ruleNames(ontology), ...PLAN_FILE_ERROR_NAMES];
-  const covered = cases.map(({ rule }) => rule);
-  return [
-    ...withNoCase(rules, cases),
-    ...covered
-      .filter((rule, index) => !rules.includes(rule) || covered.indexOf(rule) !== index)
-      .map((rule) => `${rule} is no rule, or has its cases in two places`),
-  ];
-}
-
 /** Every case there is. */
 export interface AllCases {
-  readonly rules: readonly RuleCases[];
+  readonly rules: readonly PlacedCases[];
   readonly prints: readonly PrintCase[];
   /** The queries that the prints are made from. */
   readonly queries: AnswerQueries;
@@ -183,31 +175,29 @@ async function judgeAll(
 /**
  * Run the cases over the base set, which itself has to break no rule.
  *
- * @param only - the rules whose cases are run, in place of all the cases
+ * @param choice - the rules and the families whose cases are run, in place of all the cases
  */
 export async function runCases(
   all: AllCases,
   ground: Ground,
-  only: readonly string[] = [],
+  choice: Choice,
 ): Promise<Result<CasesRun, CouldNotRunError>> {
   const ontologies = new Ontologies();
   const ontology = ontologies.of(ground.ontology);
   if (!ontology.ok) {
     return ontology;
   }
-  const isAll = only.length === 0;
-  const { rules, prints } = all;
-  const chosen = isAll
-    ? all
-    : { ...all, rules: rules.filter(({ rule }) => only.includes(rule)), prints: [] };
-  const lacking = isAll ? uncovered(rules, ontology.value) : withNoCase(only, chosen.rules);
-  const ofRules = chosen.rules.reduce(
-    (sum, { refused, twins }) => sum + refused.length + twins.length,
-    0,
-  );
+  const families = familiesOf(ground.ontology, ontology.value);
+  if (!families.ok) {
+    return families;
+  }
+  const { cases, wrong } = chooseCases(all.rules, choice, ontology.value, families.value);
+  const isAll = choice.rules.length === 0 && choice.families.length === 0;
+  const chosen = { ...all, rules: cases, prints: isAll ? all.prints : [] };
+  const ofRules = cases.reduce((sum, { refused, twins }) => sum + refused.length + twins.length, 0);
   return ok({
-    sets: 1 + ofRules + (isAll ? prints.length : 0),
-    rules: chosen.rules.length,
-    wrong: [...lacking, ...(await judgeAll(chosen, ground, ontologies))],
+    sets: 1 + ofRules + chosen.prints.length,
+    rules: cases.length,
+    wrong: [...wrong, ...(await judgeAll(chosen, ground, ontologies))],
   });
 }

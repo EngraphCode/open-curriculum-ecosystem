@@ -53,9 +53,12 @@
       "twins": [
         [
           {
-            "in": "example/work-plans/list.md",
-            "from": "title: List the tools\n",
-            "to": "title: List the tools\nthemes: [lending]\n"
+            "ontology": "planning.ttl",
+            "from": "01a2ae99-3b9c-74d5-9f3c-830acf20f080",
+            "to": "01a2ae99-3b9c-74d5-9f3c-830acf20f081"
+          },
+          {
+            "stampOntology": true
           }
         ]
       ]
@@ -182,14 +185,44 @@
               "to": "and no person edits it by hand"
             }
           ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "version.ttl",
+              "from": "<https://example.org/oce/planning> owl:versionIRI",
+              "to": "# <https://example.org/oce/planning> owl:versionIRI"
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "version.ttl",
+              "from": "<https://example.org/oce/planning> owl:versionIRI",
+              "to": "<https://example.org/oce/planning> owl:versionIRI <https://example.org/oce/planning/version/01a2b000-0000-7000-8000-000000000000> .\n<https://example.org/oce/planning> owl:versionIRI"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [
         [
           {
-            "in": "example/work-plans/list.md",
-            "from": "title: List the tools\n",
-            "to": "title: List the tools\nthemes: [lending]\n"
+            "ontology": "planning.ttl",
+            "from": "How early the work",
+            "to": "How soon the work"
+          },
+          {
+            "stampOntology": true
           }
         ]
       ]
@@ -231,9 +264,12 @@
       "twins": [
         [
           {
-            "in": "example/work-plans/list.md",
-            "from": "title: List the tools\n",
-            "to": "title: List the tools\nthemes: [lending]\n"
+            "ontology": "planning.ttl",
+            "from": "  plan:maxLines 40 ;\n  plan:maxCharacters 2000 ;\n",
+            "to": "  plan:maxLines 50 ;\n  plan:maxCharacters 2000 ;\n"
+          },
+          {
+            "stampOntology": true
           }
         ]
       ]
@@ -275,9 +311,12 @@
       "twins": [
         [
           {
-            "in": "example/work-plans/list.md",
-            "from": "title: List the tools\n",
-            "to": "title: List the tools\nthemes: [lending]\n"
+            "ontology": "rules/order.ttl",
+            "from": "Follows, from each plan, what it waits for",
+            "to": "Reads, from each plan on, what it waits for"
+          },
+          {
+            "stampOntology": true
           }
         ]
       ]
@@ -313,6 +352,9 @@
             {
               "stampOntology": true
             }
+          ],
+          "also": [
+            "term-not-declared at in no plan (https://example.org/oce/planning-shapes#vision-no-other)"
           ]
         },
         {
@@ -462,6 +504,661 @@
             "ontology": "parts.ttl",
             "from": "    rdf:type plan:proofKind plan:shows plan:runs\n  ) ;\n",
             "to": "    rdf:type plan:proofKind plan:shows\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "term-not-declared",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "plan:toPlan/plan:state plan:named",
+              "to": "plan:toPlan/plan:stat plan:named"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "plan:toPlan/plan:state plan:named",
+              "to": "plan:toPlan/plan:state plan:name"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "a plan:WorkPlan ;",
+              "to": "a plan:Workplan ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "plan:toPlan/plan:state plan:named",
+              "to": "plan:toPlan/<https://example.org/oce/planning#stat> plan:named"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "PREFIX plan: <https://example.org/oce/planning#>",
+              "to": "PREFIX plan: <https://example.org/oce/planing#>"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "PREFIX plan: <https://example.org/oce/planning#>",
+              "to": "BASE <https://example.org/oce/>\nPREFIX plan: <https://example.org/oce/planning#>"
+            },
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "plan:toPlan/plan:state plan:named",
+              "to": "plan:toPlan/<planning/stat> plan:named"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#work-plan-parent)"
+          ],
+          "changes": [
+            {
+              "ontology": "work-plan.ttl",
+              "from": "[ sh:path plan:hasAgreement ; sh:maxCount 0 ]",
+              "to": "[ sh:path plan:hasAgrement ; sh:maxCount 0 ]"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#work-plan-parent)"
+          ],
+          "changes": [
+            {
+              "ontology": "work-plan.ttl",
+              "from": "( plan:criticalAdvisory plan:bugFix plan:maintenance )",
+              "to": "( plan:criticalAdvisary plan:bugFix plan:maintenance )"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "named-with-work-plans.rq",
+            "from": "plan:toPlan/plan:state plan:named",
+            "to": "plan:toPlan/<https://example.org/oce/planning#state> plan:named"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "named-with-work-plans.rq",
+            "from": "# Reads the state",
+            "to": "# Reads `plan:stat`, the state"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "# ---------------- the sections of a page\n",
+            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\n# ---------------- the sections of a page\n"
+          },
+          {
+            "ontology": "vision.ttl",
+            "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
+            "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:colour"
+          },
+          {
+            "ontology": "named-with-work-plans.rq",
+            "from": "a plan:WorkPlan ;",
+            "to": "a plan:WorkPlan ; !plan:colour ?colour ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "parts.ttl",
+            "from": "rule:proof-no-other a sh:NodeShape ;\n",
+            "to": "rule:proof-runs-once a sh:PropertyShape ;\n  dcterms:identifier \"01a2af78-2276-7f88-8781-7c54178e399d\" ;\n  rdfs:comment \"Counts the values.\" ;\n  sh:path plan:runs ; sh:maxCount 1 ;\n  sh:severity sh:Violation ;\n  sh:message \"Give one.\" .\n\nrule:proof-no-other a sh:NodeShape ;\n"
+          },
+          {
+            "ontology": "parts.ttl",
+            "from": "    rdf:type plan:proofKind plan:shows plan:runs\n  ) ;\n",
+            "to": "    rdf:type plan:proofKind plan:shows\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "plan.ttl",
+            "from": "sh:path plan:title ; sh:minCount 1 ;",
+            "to": "sh:path plan:title ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ; sh:minCount 1 ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ontology-states",
+      "refused": [
+        {
+          "at": [
+            "all plans",
+            "in no plan (https://example.org/oce/planning#open)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:WorkPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:WorkPlanState ] .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanNewToOpen)",
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanNewToDone)",
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanNewToStopped)",
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanOpenToDone)",
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanOpenToStopped)",
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanDoneToOpen)"
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:WorkPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:WorkPlanState ] .\n",
+              "to": "plan:WorkPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:WorkPlanState ] .\nplan:WorkPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:DeliveryPlanState ] .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "ontology-steps at all plans"
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "work-plan.ttl",
+              "from": "sh:class plan:WorkPlanState",
+              "to": "sh:class plan:State"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:met a plan:InitiativeState , plan:EndedState ;",
+              "to": "plan:met a plan:InitiativeState ;"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:retired a plan:InitiativeState , plan:DroppedState ;",
+              "to": "plan:retired a plan:InitiativeState ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:sketch a plan:StrategicPlanState ;",
+              "to": "plan:sketch a plan:StrategicPlanState , plan:StartedState ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#paused)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:open a plan:WorkPlanState ;\n",
+              "to": "plan:paused a plan:State ;\n  dcterms:identifier \"01a2afb0-1f3e-7c55-9a41-6d2b8e07c913\" ;\n  rdfs:label \"paused\"@en ;\n  skos:definition \"Put aside for a while.\"@en .\n\nplan:open a plan:WorkPlanState ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:open a plan:WorkPlanState ;\n",
+            "to": "plan:paused a plan:WorkPlanState , plan:StartedState ;\n  dcterms:identifier \"01a2afb0-1f3e-7c55-9a41-6d2b8e07c913\" ;\n  rdfs:label \"paused\"@en ;\n  skos:definition \"Put aside for a while.\"@en .\n\nplan:open a plan:WorkPlanState ;\n"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+            "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\nplan:workPlanOpenToPaused a plan:AllowedStep ; dcterms:identifier \"01a2afb4-5c21-7d08-b3e6-1f90a7c4d2e5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:paused .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:met a plan:InitiativeState , plan:EndedState ;",
+            "to": "plan:met a plan:InitiativeState ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ontology-steps",
+      "refused": [
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:strategicPlanNewToSketch a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6162-708b-86b5-dce728008150\" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:new ; plan:toState plan:sketch .\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:strategicPlanActiveToSketch a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6162-7a06-8819-f887c9b0801e\" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:active ; plan:toState plan:sketch .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanNewToOpen a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-7796-be20-6c8e4827ffb2\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:new ; plan:toState plan:open .\nplan:workPlanNewToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-7c96-a8f4-01330158f76d\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:new ; plan:toState plan:done .\nplan:workPlanNewToStopped a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-7533-9b28-b196f4e73cdf\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:new ; plan:toState plan:stopped .\nplan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\nplan:workPlanOpenToStopped a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-724e-b711-d8f741495960\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:stopped .\nplan:workPlanDoneToOpen a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-79a6-9d14-e6cfe8493e3f\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:done ; plan:toState plan:open .\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToStopped plan:asksFor plan:hisYesAgain .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:live ; plan:toState plan:done .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:met .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanDoneToNew)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\nplan:workPlanDoneToNew a plan:AllowedStep ; dcterms:identifier \"01a2afb4-5c21-7d08-b3e6-1f90a7c4d2e5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:done ; plan:toState plan:new .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:done ; plan:toState plan:done .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)",
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDoneToo)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\nplan:workPlanOpenToDoneToo a plan:AllowedStep ; dcterms:identifier \"01a2afb4-5c21-7d08-b3e6-1f90a7c4d2e5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:strategicPlanActiveToSketch a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6162-7a06-8819-f887c9b0801e\" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:active ; plan:toState plan:sketch .\n",
+            "to": ""
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+            "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\nplan:workPlanStoppedToOpen a plan:AllowedStep ; dcterms:identifier \"01a2afb4-5c21-7d08-b3e6-1f90a7c4d2e5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:stopped ; plan:toState plan:open .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "state-step-whole",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:fromState plan:open ; plan:toState plan:done .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan , plan:DeliveryPlan ; plan:fromState plan:open ; plan:toState plan:done .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:toState plan:done .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open , plan:stopped ; plan:toState plan:done .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done , plan:stopped .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanOpenToDone)",
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanOpenToStopped)"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#initiativeActiveToMet)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:initiativeActiveToMet plan:asksFor plan:hisYes .",
+              "to": "plan:initiativeActiveToMet plan:asksFor plan:hisYes , plan:hisYesAgain ."
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#initiativeActiveToMet)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:initiativeActiveToMet plan:asksFor plan:hisYes .",
+              "to": "plan:initiativeActiveToMet plan:asksFor plan:done ."
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:initiativeActiveToMet plan:asksFor plan:hisYes .",
+            "to": "plan:initiativeActiveToMet plan:asksFor plan:hisYesAgain ."
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "state-step-no-other",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done ; plan:priority 1 .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+            "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\nplan:workPlanOpenToDone plan:asksFor plan:hisYes .\n"
           },
           {
             "stampOntology": true

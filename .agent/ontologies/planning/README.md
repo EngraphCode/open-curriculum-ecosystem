@@ -20,8 +20,11 @@ anything here, follow
 ## The families of rules
 
 Each rule that is a query is in one family: what is said of it is in `rules/<family>.ttl`, and its
-cases are in `cases/rules/<family>.json`. The other files there hold the cases of the rules that are shapes, and of
-the reading of a page.
+cases are in `cases/rules/<family>.json`. The rules that are shapes are in a family too, which has the name of their
+file in `shapes/`, and the faults that stop a page from being read are in the family `reading`. A rule whose cases are
+in the file of another family is refused by name.
+
+The families of the rules that are queries:
 
 | Family     | What its rules speak of                                              |
 | ---------- | -------------------------------------------------------------------- |
@@ -46,6 +49,17 @@ gives stands beside that when the rules and the answers read it. It makes statem
 that `planning.ttl` declares between two nodes. It is refused where it names a term that the ontology does not have, where it gives
 an answer without a node, and where it asks for what a relation makes, itself among them: none sees what another gives,
 so their order changes nothing.
+
+## Running the cases
+
+`pnpm planning-ontology:check` runs every case, as CI does. While you work on some of the rules, run theirs alone:
+
+```sh
+pnpm --filter @oaknational/agent-tools validate-planning-ontology --family order
+pnpm --filter @oaknational/agent-tools validate-planning-ontology --rule wait-cycle
+```
+
+Each may be given more than once, and both together. A name that is no rule's or no family's is an error.
 
 ## Joining two lanes
 
