@@ -49,26 +49,26 @@ export interface OnMain {
   readonly commit: string | undefined;
   /** Whether main itself is checked out, so that this is what it held before its last merge. */
   readonly isMainItself: boolean;
-  /** The repositories that its list named, or nothing where main had no lists there, and those of today are used. */
-  readonly readWith: readonly string[] | undefined;
-  /** Every folder that its lists named. */
-  readonly folders: ReadonlySet<string>;
+  /** Its lists, or nothing where main had none there, and those of today are used. */
+  readonly lists: PlanLists | undefined;
   /** The id that a file had there, by its path now from the folder of plans, also where it was moved. */
   readonly ids: ReadonlyMap<string, string>;
   /** What its plans say, as far as today's form can hold it. */
   readonly graph: FrontMatterGraph;
 }
 
+/** The lists of main, and those by which its plans are found, which are today's where main had none. */
+interface ListsThen extends Pick<OnMain, 'lists'> {
+  readonly used: PlanLists;
+}
+
 /**
  * The lists as they stood. Main has none until the change that brings them is merged. Until then no
  * plan there was read by this check, and the lists of that change say which ones are to be.
  */
-function listsThen(
-  past: Past,
-  { repository, lists }: Today,
-): Result<{ readonly lists: PlanLists } & Pick<OnMain, 'folders' | 'readWith'>, CouldNotRunError> {
+function listsThen(past: Past, { repository, lists }: Today): Result<ListsThen, CouldNotRunError> {
   if (!past.files.has(LIST_PATH)) {
-    return ok({ lists, folders: new Set(), readWith: undefined });
+    return ok({ used: lists, lists: undefined });
   }
   const read = textsThen(past, [LIST_PATH]);
   if (!read.ok) {
@@ -76,11 +76,7 @@ function listsThen(
   }
   const then = readPlanLists(`${repository}/${LIST_PATH}`, read.value.get(LIST_PATH) ?? '');
   return then.ok
-    ? ok({
-        lists: then.value,
-        folders: new Set(foldersNotRead(then.value)),
-        readWith: then.value.read_with,
-      })
+    ? ok({ used: then.value, lists: then.value })
     : err({
         name: 'bad-lists-on-main',
         message: `${then.error.message}. That is how it stood on main at ${past.commit}, so it cannot be told which plans main had. ${ANOTHER_COMMIT}`,
@@ -146,7 +142,7 @@ async function readPast(
   if (!lists.ok) {
     return lists;
   }
-  const plans = plansThen(past, today, foldersNotRead(lists.value.lists), words);
+  const plans = plansThen(past, today, foldersNotRead(lists.value.used), words);
   if (!plans.ok) {
     return plans;
   }
@@ -163,12 +159,10 @@ async function readPast(
     const id = ids.get(before);
     return id === undefined ? [] : [[now, id] as const];
   });
-  const { folders, readWith } = lists.value;
   return ok({
     repository: today.repository,
     commit: past.commit,
-    readWith,
-    folders,
+    lists: lists.value.lists,
     ids: new Map([...ids, ...moves]),
     graph: graph.value,
   });
@@ -190,8 +184,7 @@ export async function readMain(
       repository: today.repository,
       commit,
       isMainItself,
-      readWith: undefined,
-      folders: new Set(),
+      lists: undefined,
       ids: new Map(),
       graph: NOTHING,
     });

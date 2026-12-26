@@ -9,7 +9,7 @@ import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlaceFinder } from '../find-places.js';
-import { NO_LISTS, type RepositoryLists } from '../list-facts.js';
+import { NO_LISTS, type RepositoryList, type RepositoryLists } from '../list-facts.js';
 import { withFile, type OntologyFiles } from '../read-ontology.js';
 import { stampedVersion } from '../stamp-ontology.js';
 import { withIds, type Change, type GroundFacts } from './case-form.js';
@@ -50,7 +50,7 @@ interface Laying {
   readonly places: Set<string>;
   readonly unread: Set<string>;
   readonly repositories: Set<string>;
-  readonly readWith: Map<string, readonly string[]>;
+  readonly lists: Map<string, RepositoryList>;
   readonly kept: Set<string>;
   main: readonly PlanText[];
   listsOnMain: RepositoryLists['onMain'];
@@ -129,7 +129,8 @@ function aboutRun(laying: Laying, change: Change): void {
   } else if ('repository' in change) {
     laying.repositories.add(change.repository);
   } else if ('listOf' in change) {
-    laying.readWith.set(change.listOf, change.readWith);
+    const { listOf: repository, readWith, leaves } = change;
+    laying.lists.set(repository, { repository, readWith, leaves });
   } else if ('before' in change) {
     laying.before.set(change.before, change.id);
   } else if ('keep' in change) {
@@ -180,7 +181,7 @@ function layingOver({ plans, records, ontology, facts }: Ground): Laying {
     unread: new Set(),
     repositories: new Set([...plans.keys()].map(repositoryOf)),
     kept: new Set(),
-    readWith: new Map(),
+    lists: new Map(),
     main: [],
     listsOnMain: NO_LISTS.onMain,
     ontology,

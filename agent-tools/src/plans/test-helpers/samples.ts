@@ -137,6 +137,7 @@ plan:readsFilesOf a owl:DatatypeProperty .
 plan:RepositoryList a owl:Class .
 plan:listOf a owl:DatatypeProperty .
 plan:readWith a owl:DatatypeProperty .
+plan:leavesFolder a owl:DatatypeProperty .
 plan:Place a owl:Class .
 plan:placeName a owl:DatatypeProperty .
 plan:placeKey a owl:DatatypeProperty .

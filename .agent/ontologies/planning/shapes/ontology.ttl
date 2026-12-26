@@ -90,9 +90,9 @@ rule:repository-list-whole a sh:NodeShape ;
   rdfs:comment "Counts whose each list is and the names in it, and compares each thing that is said of it with what may be said of one." ;
   sh:targetClass plan:RepositoryList ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type plan:listOf plan:readWith ) ;
+  sh:ignoredProperties ( rdf:type plan:listOf plan:readWith plan:leavesFolder ) ;
   sh:node [ sh:property
     [ sh:path plan:listOf ; sh:minCount 1 ; sh:maxCount 1 ] ,
     [ sh:path plan:readWith ; sh:minCount 1 ] ] ;
   sh:severity sh:Violation ;
-  sh:message "A list of repositories has one `plan:listOf`, one `plan:readWith` at least, and no other field. The ontology or the program is at fault, and no plan." .
+  sh:message "A list of repositories has one `plan:listOf`, one `plan:readWith` at least, a `plan:leavesFolder` for each folder that it leaves, and no other field. The ontology or the program is at fault, and no plan." .

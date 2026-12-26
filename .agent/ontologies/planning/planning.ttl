@@ -1216,7 +1216,7 @@ plan:readsFilesOf a owl:DatatypeProperty ;
 plan:RepositoryList a owl:Class ;
   dcterms:identifier "01a2b081-a9b9-741a-8c1a-749c46603ace" ;
   rdfs:label "Repository list"@en ;
-  skos:definition "With which repositories the plans of one repository are read, as its `.agent/plans/repositories.json` says. The program says it, of today and of the main branch."@en .
+  skos:definition "With which repositories the plans of one repository are read, and which of its folders are left to another check, as its `.agent/plans/repositories.json` says. The program says it, of today and of the main branch."@en .
 
 plan:listOf a owl:DatatypeProperty ;
   dcterms:identifier "01a2b081-a9b9-7139-8697-f430c8bfbf5c" ;
@@ -1229,6 +1229,13 @@ plan:readWith a owl:DatatypeProperty ;
   dcterms:identifier "01a2b081-a9b9-7db4-8698-e5aa6dc97c94" ;
   rdfs:label "read with"@en ;
   skos:definition "The name of a repository with whose plans those of this one are read, itself among them. A repository that names itself alone is read by itself."@en ;
+  rdfs:domain plan:RepositoryList ;
+  rdfs:range xsd:string .
+
+plan:leavesFolder a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b0a6-6381-7d85-8c09-0a9f26b84597" ;
+  rdfs:label "leaves folder"@en ;
+  skos:definition "A folder of the repository whose plans are left to another check, as its path from the top. It ends in a slash."@en ;
   rdfs:domain plan:RepositoryList ;
   rdfs:range xsd:string .
 

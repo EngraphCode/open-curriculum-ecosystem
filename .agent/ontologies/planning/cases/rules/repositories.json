@@ -9,6 +9,16 @@
       { "in": "another/initiatives/lending.md", "from": "plan: {vision}", "to": "plan: {new1}" },
       { "in": "another/initiatives/lending.md", "from": "priority: 1", "to": "priority: 2" }
     ],
+    "a repair of its own stands in the other repository": [
+      { "copy": "example/work-plans/list.md", "to": "another/work-plans/alone.md", "title": "Mend the list" },
+      { "in": "another/work-plans/alone.md", "from": "  - example/shelf/list.md\n  - example/docs/guide.md", "to": "  - example/shelf/alone.md" },
+      { "in": "another/work-plans/alone.md", "from": "b000000a-0000-7000-8000-00000000003c\n    path: example/docs/guide.md", "to": "b000000a-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md" },
+      { "in": "another/work-plans/alone.md", "from": "waits_for:\n  - id: b000000a-0000-7000-8000-00000000003d\n    plan: {label}\n", "to": "" }
+    ],
+    "the job of the label is planned in another repository": [
+      { "listOf": "another", "readWith": ["another", "example"] },
+      { "move": "example/work-plans/label.md", "to": "another/work-plans/label.md" }
+    ],
     "main names another repository, and today's list does not": [
       { "listOf": "example", "readWith": ["example", "another"] },
       { "mainHeldThis": true },
@@ -69,6 +79,111 @@
           { "do": "another repository has an active initiative" },
           { "listOf": "example", "readWith": ["example", "another"] },
           { "mainHeldThis": true }
+        ]
+      ]
+    },
+    {
+      "rule": "folder-left-out",
+      "refused": [
+        {
+          "at": ["all plans"],
+          "changes": [
+            { "listOf": "example", "readWith": ["example"], "leaves": ["plans/old/"] },
+            { "mainHeldThis": true },
+            { "listOf": "example", "readWith": ["example"], "leaves": ["plans/old/", "plans/new/"] }
+          ]
+        },
+        {
+          "at": ["all plans"],
+          "changes": [
+            { "mainHeldThis": true },
+            { "listOf": "example", "readWith": ["example"], "leaves": ["plans/new/"] }
+          ]
+        },
+        {
+          "at": ["all plans"],
+          "changes": [
+            { "listOf": "example", "readWith": ["example"], "leaves": ["plans/old/2025/"] },
+            { "mainHeldThis": true },
+            { "listOf": "example", "readWith": ["example"], "leaves": ["plans/old/"] }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          { "listOf": "example", "readWith": ["example"], "leaves": ["plans/old/", "plans/older/"] },
+          { "mainHeldThis": true },
+          { "listOf": "example", "readWith": ["example"], "leaves": ["plans/old/"] }
+        ],
+        [
+          { "listOf": "example", "readWith": ["example"], "leaves": ["plans/old/"] },
+          { "mainHeldThis": true },
+          { "listOf": "example", "readWith": ["example"], "leaves": ["plans/old/2025/"] }
+        ],
+        [
+          { "mainHeldThis": true },
+          { "do": "another repository is read" },
+          { "listOf": "another", "readWith": ["another"], "leaves": ["plans/old/"] }
+        ]
+      ]
+    },
+    {
+      "rule": "link-past-the-list",
+      "refused": [
+        {
+          "at": ["example/delivery-plans/shelf.md", "example/work-plans/list.md", "example/work-plans/sign.md"],
+          "changes": [
+            { "do": "another repository is read" },
+            { "do": "the job of the label is planned in another repository" },
+            { "in": "example/work-plans/sign.md", "from": "criteria:\n", "to": "shares_interface_with:\n  - id: {new4}\n    plan: {label}\ncriteria:\n" }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md", "example/work-plans/list.md", "example/work-plans/sign.md"],
+          "changes": [
+            { "do": "another repository is read" },
+            { "do": "the job of the label is planned in another repository" },
+            { "in": "example/work-plans/sign.md", "from": "criteria:\n", "to": "conflicts_with:\n  - id: {new4}\n    plan: {label}\ncriteria:\n" }
+          ]
+        },
+        {
+          "at": ["another/work-plans/label.md"],
+          "changes": [
+            { "do": "another repository is read" },
+            { "do": "the job of the label is planned in another repository" },
+            { "listOf": "example", "readWith": ["example", "another"] },
+            { "listOf": "another", "readWith": ["another"] }
+          ]
+        },
+        {
+          "at": ["another/vision.md"],
+          "changes": [
+            { "do": "another repository is read" },
+            { "in": "another/vision.md", "from": "title: The vision of the tool library\n", "to": "title: The vision of the tool library\ndecision_records:\n  - id: {new4}\n    record: {record}\n" }
+          ]
+        },
+        {
+          "at": ["another/work-plans/alone.md"],
+          "changes": [
+            { "do": "another repository is read" },
+            { "do": "a repair of its own stands in the other repository" },
+            { "in": "another/work-plans/alone.md", "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}", "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new" }
+          ]
+        },
+        {
+          "at": ["another/work-plans/alone.md"],
+          "changes": [
+            { "do": "another repository is read" },
+            { "do": "a repair of its own stands in the other repository" },
+            { "in": "another/work-plans/alone.md", "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}", "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {strat-c}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new" }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          { "do": "another repository is read" },
+          { "do": "the job of the label is planned in another repository" },
+          { "listOf": "example", "readWith": ["example", "another"] }
         ]
       ]
     }
