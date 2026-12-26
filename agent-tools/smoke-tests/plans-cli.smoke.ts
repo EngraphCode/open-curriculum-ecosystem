@@ -1,17 +1,21 @@
 import { spawnSync, type SpawnSyncReturns } from 'node:child_process';
 import {
   accessSync,
+  chmodSync,
   constants,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
+  statSync,
   symlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
@@ -24,7 +28,9 @@ import { deliveryPlanText, workPlanText } from '../src/plans/test-helpers/sample
  * In a throwaway repository of git it puts the sample ontology with its base set and one case, and
  * a folder of plans of which one has a proof of a kind that the rule refuses. Then: the case is
  * accepted; a case that is no fault is refused; and the `plans` command prints the one line of the
- * fault, and stamps a plan. The links stand beside the repository, since none is allowed in one.
+ * fault, and stamps a plan, which keeps its permissions, beside one that is closed to it and is
+ * left as it was, with nothing beside it. The links stand beside the repository, since none is
+ * allowed in one.
  */
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -40,6 +46,10 @@ const LISTS = {
   left_to_another_check: [],
   not_real: [{ folder: '.agent/ontologies/planning/cases/', reason: 'the cases of the rules' }],
 };
+
+const NEW_PLAN = '---\nid: new\ntype: WorkPlan\n---\n';
+/** Permissions that no new file is given by itself, so that a stamp has to have kept them. */
+const OWN_MODE = 0o666;
 
 const base = mkdtempSync(join(tmpdir(), 'plans-cli-smoke-'));
 /** The repository, with room beside it for what is in none. */
@@ -100,7 +110,7 @@ function lay(): void {
 function layPlans(): void {
   put('plans/delivery-plan.md', deliveryPlanText);
   put('plans/work-plan.md', workPlanText({ proofKind: 'reading' }));
-  put('../new/plans/plan.md', '---\nid: new\ntype: WorkPlan\n---\n');
+  put('../new/plans/plan.md', NEW_PLAN);
   put('../new/.agent/plans/repositories.json', JSON.stringify({ ...LISTS, not_real: [] }));
   git('init', '--quiet', '../new');
   symlinkSync(join(root, 'plans'), join(base, 'linked-root'));
@@ -111,6 +121,34 @@ function layPlans(): void {
 /** The plans command over one root, whose plans had no ids in the one commit that there is. */
 const check = (folder: string): SpawnSyncReturns<string> =>
   run(PLANS, '--root', `alpha=${folder}`, '--against', 'HEAD');
+
+/** Stamp two plans of which one is closed to writing, and say what is wrong with what is left. */
+function stampBeside(): readonly string[] {
+  const folder = join(base, 'new', 'plans');
+  const closed = join(folder, 'closed.md');
+  put('../new/plans/closed.md', NEW_PLAN);
+  chmodSync(closed, 0o444);
+  chmodSync(join(folder, 'plan.md'), OWN_MODE);
+  const ran = run(PLANS, '--stamp', '--root', 'alpha=../new/plans');
+  const left = {
+    files: readdirSync(folder),
+    mode: statSync(join(folder, 'plan.md')).mode & 0o777,
+    closed: readFileSync(closed, 'utf8'),
+  };
+  const right = { files: ['closed.md', 'plan.md'], mode: OWN_MODE, closed: NEW_PLAN };
+  return [
+    ...judge(
+      'the stamp of what it may write',
+      ran,
+      2,
+      'Stamped 1 of 2 plans\n- alpha/plans/plan.md\n',
+    ),
+    ...judge('the stamp of what it may not', ran, 2, '- alpha/plans/closed.md: unwritable: '),
+    ...(isDeepStrictEqual(left, right)
+      ? []
+      : [`the stamp left ${JSON.stringify(left)}, and not ${JSON.stringify(right)}`]),
+  ];
+}
 
 function findFaults(): readonly string[] {
   const shebang = readFileSync(PLANS, 'utf8').startsWith('#!/usr/bin/env node')
@@ -130,12 +168,7 @@ function findFaults(): readonly string[] {
     ...judge('the plans command', check('plans'), 1, `Errors (1)\n${FAULT}\n`),
     ...judge('a root that is a link', check('../linked-root'), 1, FAULT),
     ...judge('a link in a root', check('../with-link'), 2, 'link: '),
-    ...judge(
-      'the stamp',
-      run(PLANS, '--stamp', '--root', 'alpha=../new/plans'),
-      0,
-      'Stamped 1 of 1 plans',
-    ),
+    ...stampBeside(),
     ...judge('the plans command with no plans', withNoPlans, 0, 'This repository has no plans in '),
     ...[PLANS, CASES].flatMap((artefact) => [
       ...judge(`${artefact} --help`, run(artefact, '--help'), 0, 'Usage: '),

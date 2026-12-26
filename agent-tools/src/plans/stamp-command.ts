@@ -12,7 +12,7 @@ import type { Result } from '@oaknational/result';
 import type { PlanningOntology } from './build-graph.js';
 import { couldNotRun, type CommandResult } from './command-result.js';
 import { findEveryPlan } from './every-plan.js';
-import type { PlanWriter, ReadError, TextFile } from './file-system.js';
+import type { ReadError, TextFile } from './file-system.js';
 import { inOrder } from './in-order.js';
 import { foldersNotRead } from './plan-lists.js';
 import { fileOf } from './places.js';
@@ -24,6 +24,7 @@ import { planIn, type Root } from './read-roots.js';
 import { stamp } from './stamp.js';
 import { stampedVersion } from './stamp-ontology.js';
 import type { Mint } from './uuid-v7.js';
+import { writeOne, type PlanWriter, type WriteError } from './write-file.js';
 
 const said = (output: readonly string[]): CommandResult => ({ exitCode: 0, output, errors: [] });
 
@@ -37,7 +38,7 @@ export interface Stamping extends Sources {
 /** A file that was not stamped, with a line for each cause. */
 const notStamped = (
   plan: PlanText,
-  faults: readonly FrontMatterError[],
+  faults: readonly (FrontMatterError | WriteError)[],
 ): { readonly file: string; readonly lines: readonly string[] } => ({
   file: fileOf(plan),
   lines: faults.map(({ name, message }) => onOneLine(`- ${fileOf(plan)}: ${name}: ${message}`)),
@@ -45,7 +46,8 @@ const notStamped = (
 
 /**
  * Write an id for each `id: new`, and a new version into each plan whose text has changed, wherever
- * the plan lies. A plan that cannot be read is named with its faults, and the run ends as a failure.
+ * the plan lies. A plan that cannot be read or written is named with why, the others are stamped,
+ * and the run ends as a failure.
  */
 export async function stampPlans(
   roots: readonly Root[],
@@ -64,13 +66,19 @@ export async function stampPlans(
   );
   const written: string[] = [];
   const left: ReturnType<typeof notStamped>[] = [];
+  let isClosed = false;
   for (const { file, plan } of found) {
     const stamped = await stamp(plan, mint, ontology);
     if (!stamped.ok) {
       left.push(notStamped(plan, stamped.error));
     } else if (stamped.value !== plan.text) {
-      await fileSystem.writeFile(file, stamped.value);
-      written.push(fileOf(plan));
+      const put = await writeOne(fileSystem, file, stamped.value);
+      if (put.ok) {
+        written.push(fileOf(plan));
+      } else {
+        isClosed = true;
+        left.push(notStamped(plan, [put.error]));
+      }
     }
   }
   const causes = left.toSorted((a, b) => inOrder(a.file, b.file)).flatMap((one) => one.lines);
@@ -85,7 +93,8 @@ export async function stampPlans(
   return left.length === 0
     ? said(output)
     : {
-        exitCode: 1,
+        // A plan is at fault with 1, and not where the disk is.
+        exitCode: isClosed ? 2 : 1,
         output: [...output, '', ...section('Not stamped', causes, String(left.length))],
         errors: [],
       };
@@ -109,6 +118,9 @@ export async function stampOntology(
     return couldNotRun({ name: 'no-version', message: stamped.error });
   }
   const { path: file, text, version } = stamped.value;
-  await fileSystem.writeFile(path.join(cwd, ONTOLOGY_FOLDER, file), text);
-  return said([`The version of the ontology is ${version}`]);
+  const place = path.join(cwd, ONTOLOGY_FOLDER, file);
+  const put = await writeOne(fileSystem, place, text);
+  return put.ok
+    ? said([`The version of the ontology is ${version}`])
+    : couldNotRun({ ...put.error, message: `${place}: ${put.error.message}` });
 }

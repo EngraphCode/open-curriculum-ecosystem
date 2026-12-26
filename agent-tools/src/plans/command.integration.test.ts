@@ -79,6 +79,7 @@ async function runWith(
   fileSystem: PlanFileSystem,
   runGit: GitRunner,
   argv: readonly string[],
+  closed: readonly string[] = [],
 ): Promise<Run> {
   const written: Record<string, string> = {};
   const result = await runPlansCommand({
@@ -89,6 +90,9 @@ async function runWith(
     fileSystem: {
       ...fileSystem,
       writeFile: async (file, text) => {
+        if (closed.includes(withSlashes(file))) {
+          throw Object.assign(new Error('permission denied'), { code: 'EACCES' });
+        }
         written[withSlashes(file)] = text;
       },
     },
@@ -435,6 +439,56 @@ describe('what the command writes', () => {
       expect.stringMatching(/^- alpha\/plans\/b\.md: bad-front-matter: .*line 3/iu),
       '- alpha/plans/c.md: unknown-key: Line 4: colour is not a field here.',
     ]);
+  });
+
+  it('goes on past a plan that cannot be written, and names what was written and what was not', async () => {
+    const plan = '---\nid: new\ntype: WorkPlan\n---\n';
+    const files = {
+      ...ontologyTree,
+      '/plans/a.md': plan,
+      '/plans/b.md': plan,
+      '/plans/c.md': plan,
+    };
+    const argv = ['--stamp', '--root', 'alpha=/plans'];
+
+    const { written, ...ended } = await runWith(
+      treeOf({ ...lists, ...files }),
+      noPlansBefore(files),
+      argv,
+      ['/plans/b.md'],
+    );
+
+    expect(Object.keys(written)).toStrictEqual(['/plans/a.md', '/plans/c.md']);
+    expect(ended).toStrictEqual({
+      exitCode: 2,
+      output: [
+        'alpha: read with alpha, beta',
+        'Stamped 2 of 3 plans',
+        '- alpha/plans/a.md',
+        '- alpha/plans/c.md',
+        '',
+        'Not stamped (1)',
+        '- alpha/plans/b.md: unwritable: It could not be written (EACCES), and is as it was.',
+      ],
+      errors: [],
+    });
+  });
+
+  it('is no version of the ontology where its file cannot be written', async () => {
+    const file = `${IN}/version.ttl`;
+    const { written, ...ended } = await runWith(
+      treeOf(ontologyTree),
+      noPlansBefore(ontologyTree),
+      ['--stamp-ontology'],
+      [file],
+    );
+
+    expect(written).toStrictEqual({});
+    expect(ended).toStrictEqual({
+      exitCode: 2,
+      output: [],
+      errors: [`unwritable: ${file}: It could not be written (EACCES), and is as it was.`],
+    });
   });
 
   it('stamps a plan that lies outside the folder of plans, and says what it passed over', async () => {

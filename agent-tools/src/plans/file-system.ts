@@ -1,5 +1,5 @@
 /**
- * The one place where the planning commands touch a disk, and the reading of a
+ * The one place where the planning commands read a disk, and the reading of a
  * file or of a tree of files through it.
  *
  * The file system is injected, so a test hands over a small tree in memory.
@@ -7,7 +7,7 @@
  * @packageDocumentation
  */
 
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { err, ok, type Result } from '@oaknational/result';
@@ -33,13 +33,8 @@ export interface PlanFileSystem {
   readonly readFile: (file: string) => Promise<Uint8Array>;
 }
 
-/** The same, for a command that writes too. */
-export interface PlanWriter extends PlanFileSystem {
-  readonly writeFile: (file: string, text: string) => Promise<void>;
-}
-
 /** The computer's own file system. */
-export const nodeFileSystem: PlanWriter = {
+export const nodeFileSystem: PlanFileSystem = {
   readdir: async (folder) => {
     const entries = await readdir(folder, { withFileTypes: true });
     return entries.map((entry) => ({
@@ -50,7 +45,6 @@ export const nodeFileSystem: PlanWriter = {
     }));
   },
   readFile: async (file) => readFile(file),
-  writeFile: async (file, text) => writeFile(file, text, 'utf8'),
 };
 
 /** A file by its path, with a `/` between its parts, from the folder it was read from. */

@@ -30,7 +30,6 @@ import {
   type CommandResult,
   type CouldNotRunError,
 } from './command-result.js';
-import type { PlanWriter } from './file-system.js';
 import { gather, type Gathered } from './gather.js';
 import { inOrder } from './in-order.js';
 import { planWordsOf } from './plan-words.js';
@@ -42,6 +41,7 @@ import { OWN_ROOT, readFlags, USAGE, type Asked, type AskedRoot } from './read-f
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
 import { stampOntology, stampPlans } from './stamp-command.js';
 import { newId, type Mint } from './uuid-v7.js';
+import type { PlanWriter } from './write-file.js';
 
 /** What the command is run with. */
 export interface PlansCommandInput extends CommandInput {
