@@ -11,8 +11,8 @@ altitude — then layer the rest as they pull; synthesise, never transcribe a
 document. The whole-repo overview draws on these layers (open with the first two,
 offer the rest — do not dump all five at once):
 
-1. **What it is** — from `README.md` and `VISION.md`.
-2. **Why it matters** — the impact, from `VISION.md`.
+1. **What it is** — from `README.md`.
+2. **Why it matters** — the challenge the work answers, from `docs/strategy/diagnosis.md`.
 3. **What is distinctive** — the Headline Invariants (below), condensed to the few
    that land hardest for this reader; name the rest in a line.
 4. **Where it is now** — the newest progress report, resolved live.
@@ -28,7 +28,7 @@ The paced, one-at-a-time interactive walk: surface a live doc, let them read,
 move on at their pace, and **act only with explicit go-ahead**. Pitch the order
 by their angle — an engineer heads toward getting set up (the `README.md` Quick
 Start) and the contribution levels (`CONTRIBUTING.md`); a strategy reader heads
-toward VISION, the curriculum domain, and the newest
+toward `docs/strategy/README.md`, the curriculum domain, and the newest
 progress report; a Practice-curious reader heads toward how agent-first work
 happens here. Surface the Headline Invariants one at a time as orientation,
 routing into the named doc wherever they want depth. The tour can lead into
@@ -57,7 +57,7 @@ recited from memory):
   introduction to working with AI coding agents. In a checkout of this
   repository, offer it as a one-step declinable prelude; then continue here.
 - **Strategy and impact** order naturally as the README's "Documentation" list →
-  `VISION.md` → `docs/domain/curriculum-guide.md` → the newest progress report
+  `docs/strategy/README.md` → `docs/domain/curriculum-guide.md` → the newest progress report
   (resolved live), with a pointer to where future reports land.
 - **The planning corpus** starts at `.agent/plans/README.md` — the planning
   estate's own index, which names the plan types and the layout — then the
@@ -71,8 +71,8 @@ recited from memory):
   canonical curriculum doc — `docs/domain/curriculum-guide.md` — is allowed; what
   is forbidden is *you* narrating curriculum structure yourself, from memory or
   derivation. Point, don't describe.)
-- **Impact and provenance** (education and product experts) draws on `VISION.md`
-  for intended impact and the provenance and governance row of the document map
+- **Impact and provenance** (education and product experts) draws on
+  `docs/strategy/README.md` for intended impact and the provenance and governance row of the document map
   for the sources and their licensing. Make no compliance claims (see the Honesty Invariants); point a
   direct compliance question to the official surface.
 

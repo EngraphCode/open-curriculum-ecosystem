@@ -18,7 +18,7 @@ docs, and never from memory.
 | `README.md` | Routes by what the reader wants, status, what is here, Quick Start (install and verify) |
 | `docs/engineering/setup.md` | Prerequisites, the Windows (via WSL) path, key commands |
 | `docs/architecture/README.md` §Architectural invariants | The six ADR-backed invariants that make the repo distinctive (each links its authoritative doc, which wins) — the single source; never restate them |
-| `VISION.md` (repo root) | What we're changing, why it matters, and the map to how |
+| `docs/strategy/README.md` and `docs/strategy/diagnosis.md` | What the work is for: the challenge it answers, its value streams, and the choices made for each |
 | `CONTRIBUTING.md` | Contributor flow, contribution levels, external-contribution posture |
 | `CONTRIBUTING.md` §Working with AI Coding Agents | How to start, steer, and close agent sessions; the skill vocabulary |
 | `docs/engineering/working-with-this-repo-for-devs.md` | The practical dev guide — how you direct the work, what the agents do around you, and what keeps the quality honest |
@@ -32,6 +32,6 @@ docs, and never from memory.
 | `docs/engineering/mcp-servers-for-contributors.md` | Sanctioned MCP set (teammates) |
 | `docs/engineering/related-repos.md` | Repos a teammate may clone alongside (teammates) |
 | `docs/architecture/README.md`, the SDK READMEs (`packages/sdks/oak-curriculum-sdk`, `packages/sdks/oak-search-sdk`) and the graph packages (`packages/core/graph-core`, `packages/sdks/graph-corpus-sdk`) | The data and technical architecture — SDK, graph stack, semantic search — for engineers, integrators, and data analysts/scientists |
-| `VISION.md`, `ATTRIBUTION.md`, `LICENCE-DATA.md`, ADR-157, and `docs/governance/DATA-SOURCES.md` | Intended impact and data-source provenance/governance, for education and product experts — name the sources and their licences; never describe curriculum content |
+| `docs/strategy/README.md`, `ATTRIBUTION.md`, `LICENCE-DATA.md`, ADR-157, and `docs/governance/DATA-SOURCES.md` | Intended impact and data-source provenance/governance, for education and product experts — name the sources and their licences; never describe curriculum content |
 | **Oak-org (public site only, always fetched):** `https://www.thenational.academy/about-us/who-we-are` | Oak's official positioning and pillars — **framing context** for why this repo matters; relay what Oak officially says, never this repo's own derivation |
 | **Oak-org (public site only):** `https://www.thenational.academy/about-us/meet-the-team#documents` and the documents it links (Oak's strategy, the annual plan, the impact evaluations) | Oak's official strategy, impact, and measurement — **on-interest depth**; cite and relay the official wording. **Text only — never a person's name** (`meet-the-team` is a navigational URL, not a source to quote people from) |
