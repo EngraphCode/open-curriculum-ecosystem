@@ -39,6 +39,7 @@ The families of the rules that are queries:
 | `ids`          | Ids and versions                                                     |
 | `links`        | What a plan serves, up to the vision, and what it belongs to         |
 | `ontology`     | The ontology itself                                                  |
+| `main`         | What has to stay on the main branch                                  |
 | `order`        | What comes before what: waits and places in an order                 |
 | `paths`        | The files that a plan names, and where the plan itself is            |
 | `repositories` | Which repositories a run reads together                              |

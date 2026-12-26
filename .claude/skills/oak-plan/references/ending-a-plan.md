@@ -21,6 +21,8 @@ A plan does not end while one that serves it is open: the command refuses it. An
 
 The day and the hands stand in git, and not in the plan.
 
+**The file stays where it is.** Main is the memory that every limit counts from, so the command refuses a plan that had started and is gone. An ended plan is taken out only together with its whole strategic plan, once that has ended, and a finished repair only together with what it restored. What has not started, such as a sketch or an open job card, may be taken out.
+
 **Work called done that turns out to miss a criterion is opened again:** a work plan is `open`, and a delivery plan `live`.
 
 ## Did the owner agree to this criterion?

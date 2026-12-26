@@ -562,7 +562,8 @@
             { "agree": "example/initiatives/more.md" },
             { "mainHeldThis": true },
             { "remove": "example/initiatives/more.md" }
-          ]
+          ],
+          "also": ["started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000004)"]
         },
         {
           "at": ["in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009)"],
@@ -579,7 +580,8 @@
             { "do": "a second strategic plan, active, that he agreed" },
             { "mainHeldThis": true },
             { "remove": "example/strategic-plans/more.md" }
-          ]
+          ],
+          "also": ["started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009)"]
         },
         {
           "at": ["in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)"],
@@ -597,7 +599,8 @@
             { "agree": "example/delivery-plans/book.md" },
             { "mainHeldThis": true },
             { "remove": "example/delivery-plans/book.md" }
-          ]
+          ],
+          "also": ["started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)"]
         },
         {
           "at": ["in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"],
@@ -618,7 +621,8 @@
             { "agree": "example/work-plans/alone.md" },
             { "mainHeldThis": true },
             { "remove": "example/work-plans/alone.md" }
-          ]
+          ],
+          "also": ["started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"]
         }
       ],
       "twins": [
@@ -696,7 +700,8 @@
           { "do": "that work plan is maintenance that he agreed" },
           { "in": "example/work-plans/alone.md", "from": "state: open\n", "to": "state: done\n" },
           { "mainHeldThis": true },
-          { "remove": "example/work-plans/alone.md" }
+          { "remove": "example/work-plans/alone.md" },
+          { "remove": "example/opening-hours.md" }
         ]
       ]
     },

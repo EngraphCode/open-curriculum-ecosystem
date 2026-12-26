@@ -420,6 +420,12 @@
             {
               "do": "the shelf is taken out, with its work"
             }
+          ],
+          "also": [
+            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010)",
+            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000018)",
+            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025)",
+            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028)"
           ]
         }
       ],
@@ -1068,6 +1074,12 @@
             {
               "do": "the same strategic plan has more new work that is live"
             }
+          ],
+          "also": [
+            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010)",
+            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000018)",
+            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025)",
+            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028)"
           ]
         },
         {
@@ -1210,9 +1222,6 @@
           },
           {
             "mainHeldThis": true
-          },
-          {
-            "do": "the shelf is taken out, with its work"
           },
           {
             "do": "the same strategic plan has more new work that is live"
@@ -1557,6 +1566,9 @@
               "from": "          - id: d0000000-0000-7000-8000-000000000001\n            plan: b0000009-0000-7000-8000-000000000018\n",
               "to": ""
             }
+          ],
+          "also": [
+            "started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000018)"
           ]
         }
       ],

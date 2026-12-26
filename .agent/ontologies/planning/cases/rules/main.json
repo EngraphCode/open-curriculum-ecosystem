@@ -1,0 +1,297 @@
+{
+  "steps": {
+    "the shelf has no agreement of its own": [
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+        "to": ""
+      }
+    ],
+    "the shelf is taken out with its work": [
+      {
+        "remove": "example/delivery-plans/shelf.md"
+      },
+      {
+        "remove": "example/work-plans/label.md"
+      },
+      {
+        "remove": "example/work-plans/list.md"
+      },
+      {
+        "remove": "example/work-plans/sign.md"
+      },
+      {
+        "remove": "example/job-cards/which-names.md"
+      }
+    ],
+    "the ladder is repaired by a work plan": [
+      {
+        "copy": "example/work-plans/list.md",
+        "to": "example/work-plans/alone.md",
+        "title": "Mend the list"
+      },
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+        "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+      },
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+        "to": "  - example/shelf/alone.md"
+      },
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+        "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+      }
+    ],
+    "a line of the guide is put back by one job card": [
+      {
+        "write": "example/job-cards/ladder-line.md",
+        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
+      }
+    ],
+    "the strategic plan of the ladder is taken out with its work": [
+      {
+        "remove": "example/strategic-plans/yard.md"
+      },
+      {
+        "remove": "example/delivery-plans/ladder.md"
+      },
+      {
+        "remove": "example/work-plans/rail.md"
+      }
+    ],
+    "a finished work plan repairs a thing in use": [
+      {
+        "copy": "example/work-plans/list.md",
+        "to": "example/work-plans/alone.md",
+        "title": "Mend the list"
+      },
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+        "to": "kind: critical advisory\nadvisory: CVE-2022-25883\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
+      },
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+        "to": "  - example/shelf/alone.md"
+      },
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+        "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+      },
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "state: open\n",
+        "to": "state: done\n"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "rule": "started-left-main",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010)",
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000018)"
+          ],
+          "changes": [
+            {
+              "do": "the shelf has no agreement of its own"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the shelf is taken out with its work"
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7728-8492-8b6372b4f76a)",
+            "in no plan (https://example.org/oce/planning/01a2b0f0-7317-7dd3-814e-ab2465004f4b)"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/delivery-plans/ladder.md"
+            },
+            {
+              "remove": "example/work-plans/rail.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"
+          ],
+          "changes": [
+            {
+              "do": "the ladder is repaired by a work plan"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/work-plans/alone.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"
+          ],
+          "changes": [
+            {
+              "do": "a finished work plan repairs a thing in use"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/work-plans/alone.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/1a2b0000-0000-7000-8d26-3e804f568b36)"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/job-cards/ladder-line.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "the strategic plan of the ladder is taken out with its work"
+          }
+        ],
+        [
+          {
+            "do": "the ladder is repaired by a work plan"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "the strategic plan of the ladder is taken out with its work"
+          },
+          {
+            "remove": "example/work-plans/alone.md"
+          }
+        ],
+        [
+          {
+            "do": "a finished work plan repairs a thing in use"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/work-plans/alone.md"
+          },
+          {
+            "remove": "example/opening-hours.md"
+          }
+        ],
+        [
+          {
+            "do": "the ladder is repaired by a work plan"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/work-plans/alone.md"
+          }
+        ],
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/job-cards/ladder-line.md"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/delivery-plans/book.md"
+          }
+        ],
+        [
+          {
+            "do": "the shelf has no agreement of its own"
+          },
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more.md",
+            "title": "More loans"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "place: 1",
+            "to": "place: 2"
+          },
+          {
+            "agree": "example/strategic-plans/more.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    plan: {strat}\n",
+            "to": "    plan: b0000009-0000-7000-8000-000000000009\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    criterion: {strat-c}\n",
+            "to": "    criterion: b0000009-0000-7000-8000-00000000000b\n"
+          }
+        ]
+      ]
+    }
+  ]
+}
