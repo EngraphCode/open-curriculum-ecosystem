@@ -729,7 +729,7 @@ for this host.
 ### The voice reviewer (P20)
 
 Oak's outward editorial voice is `prose-expert`'s second layer, applied only to
-outward-facing copy (`VISION.md`, strategy, the public README narrative,
+outward-facing copy (strategy, the public README narrative,
 partner-facing material) per `editorial-tone.md`'s scope. Universal craft applies to any authored document.
 
 ### The domain reviewers
@@ -807,7 +807,7 @@ around it.
 4. Elasticsearch mappings, queries, analysers, synonyms, ELSER, RRF,
    reranking, ingest, or Elastic Serverless capabilities ->
    `elasticsearch-expert`
-5. Outward-facing copy (`VISION.md`, strategy, public README narrative) ->
+5. Outward-facing copy (strategy, public README narrative) ->
    `prose-expert` (both layers)
 
 ### This host's matrix rows
@@ -815,7 +815,7 @@ around it.
 | Change Category | Required Specialist(s) |
 |---|---|
 | Structural/boundary changes | `architecture-expert-barney` and/or `architecture-expert-fred` and/or `architecture-expert-betty` and/or `architecture-expert-wilma` |
-| Outward-facing copy (`VISION.md`, strategy, public README narrative) | `prose-expert` (craft plus the Oak voice where `editorial-tone.md` applies) |
+| Outward-facing copy (strategy, public README narrative) | `prose-expert` (craft plus the Oak voice where `editorial-tone.md` applies) |
 | MCP protocol compliance, tool/resource/prompt definition validation, transport/session patterns | `mcp-expert` |
 | Elasticsearch mappings, queries, analysers, synonyms, ELSER, RRF, reranking, ingest, evaluation, Elastic Serverless capability | `elasticsearch-expert` |
 | Clerk middleware, token verification, OAuth proxy, PRM, `@clerk/mcp-tools`, Clerk SDK usage | `clerk-expert` |
@@ -824,7 +824,7 @@ around it.
 
 ### This host's worked examples
 
-**Outward copy change** (`VISION.md`, strategy, public README narrative,
+**Outward copy change** (strategy, public README narrative,
 partner-facing material): Invoke `prose-expert` immediately — both its layers
 apply (universal craft plus the Oak voice per `editorial-tone.md`). Add
 `docs-adr-expert` if the change also touches documentation structure or

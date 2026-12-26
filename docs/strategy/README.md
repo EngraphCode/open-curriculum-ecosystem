@@ -5,8 +5,6 @@ doc_role: index
 status: active
 last_updated: 2026-09-03
 audience: 'Oak leadership (decide) and the delivery team (build)'
-derives_from:
-  - VISION.md
 ---
 
 # Strategy
@@ -27,10 +25,10 @@ That's the [diagnosis](diagnosis.md), and it's the spine the rest hangs from.
 
 ## How to read this
 
-The vision has two parts — serving Oak's mission, and the agent-first transformation. The
+The work has two parts — serving Oak's mission, and the agent-first transformation. The
 strategy's first organising principle is the **four value streams** — the [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) (MCP) [app](https://modelcontextprotocol.io/extensions/apps/overview), the
 engineering tools, the agentic framework, and the Oak Innovation Kit — held together at a
-portfolio tier. The two-part vision and the four-stream strategy are the same picture at two
+portfolio tier. The two parts and the four streams are the same picture at two
 zooms: the app and the tools serve the mission; the framework is both the engine that builds
 them and a value stream in its own right; and the Innovation Kit exists to turn their latent capability
 into excellent working experiences that expand understanding, generate trustworthy evidence,
@@ -81,7 +79,7 @@ scoped demonstrations and the evidence discipline that lets their learning compo
 Every strategic and delivery `*.plan.md` node traces to a **strategic choice** here: each
 strategic node serves exactly one published choice, and each delivery plan serves one
 strategic node, inheriting its upward trace. A strategic plan under `.agent/plans/tiers/`
-serves an initiative instead. Every choice traces to a vision element, and every vision element to one
+serves an initiative instead. Every choice rolls up to its stream, and every stream to one
 of Oak's goals — so the choices are an enumerable, stable set with IDs, and the spine reads
 upward for coherence.
 
@@ -130,7 +128,6 @@ conformance rather than strategy content.
 
 ## Related
 
-- [Vision](../../VISION.md) — the change and the two parts.
 - **Strategic node identity:** `innovation-kit` — one plan-estate outcome; its plan record
   owns current shape, ratification state, and typed parent edge.
 - [Innovation Kit research and proposed definition](../../.agent/research/innovation-kit/README.md) —

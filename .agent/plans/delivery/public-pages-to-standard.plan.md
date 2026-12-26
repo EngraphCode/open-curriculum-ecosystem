@@ -133,6 +133,9 @@ the fork's programme notice and fork wording left the entry pages.
 
 Every other page the README links gets link and wording checks only.
 
+Dated amendment (2026-12-26): the human engineer ordered the vision page removed. Its row above falls
+away, and it is no longer a source of approved wording.
+
 ## Owner inputs
 
 The owner answered all seven on 2026-11-15.

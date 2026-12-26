@@ -3,15 +3,13 @@ title: 'Strategy — Stream: the Oak Innovation Kit (responsible imagination and
 type: strategy
 status: active
 last_updated: 2026-08-30
-derives_from:
-  - VISION.md
 governed_by:
   - docs/strategy/README.md
 ---
 
 # Stream — the Oak Innovation Kit (responsible imagination and evidence)
 
-_Part of the [Strategy corpus](README.md); derives from the [vision](../../VISION.md).
+_Part of the [Strategy corpus](README.md).
 Serves Oak's **ecosystem** goal — and, inward, Oak's capability to discover how new products
 and experiences could serve teachers and builders._
 

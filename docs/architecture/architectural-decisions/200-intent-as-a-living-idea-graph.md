@@ -15,6 +15,8 @@
   idea-graph SDK no longer forbids a shared part until a family of graphs exists. The SDK's design first
   says which shapes it shares with `graph-corpus-sdk`, because a second consumer makes one owner for a
   shared shape due, and code may be factored out at any time.
+  **Amended 2026-12-26:** in §Open, "Harvest-source breadth", the harvest no longer reads the vision page, and
+  §Value no longer names it, because the human engineer ordered that page removed on that date.
 - **Thread:** `strategy-and-plan-estate-holistic-review`.
 - **Supersedes/refines:** sharpens the architecture sketched in `repo-intent-graph.plan.md` and
   `plan-node-schema.v0.md` — those plans become consumers of this decision and cite it, not the reverse
@@ -41,7 +43,7 @@ re-express them in a wholly new strategy-aligned corpus, losing no valuable idea
 The repo's intent becomes a **living knowledge-graph of ideas** — the ideas that express what this
 repository is for and why — with the human-navigable documents as their co-equal embodiment. This idea
 knowledge-graph is the **first** of a family of repo knowledge-graphs (§Future state). This section is the
-canonical statement of the value; `VISION.md`, the strategy corpus, and the governing plans link here
+canonical statement of the value; the strategy corpus and the governing plans link here
 rather than restate it.
 
 **Substrate value — what the rewrite itself delivers (the interim completion milestone).** When the idea
@@ -439,6 +441,8 @@ direction this architecture is chosen to enable.
   (those are the highest-altitude idea-projections) and the no-loss audit is complete end-to-end.
   `VISION.md` + the strategy corpus are **already-authored documents that stand** (tweaks at most); the
   harvest extracts their ideas, it does not re-author them.
+  **Dated amendment (2026-12-26):** the human engineer ordered the vision page removed, so the harvest
+  reads the strategy corpus and the plans.
 - **Authoring model — RESOLVED (owner, 2026-06-22).** The new `stream → thread → plan` corpus is
   **co-authored (human + agent)** — the human owns higher-altitude shaping, agents draft plan-level
   documents from the synthesised ideas. The rewrite is of the **plan** corpus under the standing
