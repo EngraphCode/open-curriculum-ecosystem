@@ -1247,6 +1247,7 @@ plan:strategicPlanNewToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3
 plan:strategicPlanSketchToActive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7df0-9292-062b670b0971" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:sketch ; plan:toState plan:active .
 plan:strategicPlanSketchToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7664-8e89-9768e5379aa4" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:sketch ; plan:toState plan:done .
 plan:strategicPlanSketchToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7c97-b533-a33d17409084" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:sketch ; plan:toState plan:stopped .
+# Back to a sketch, because an initiative that is not active holds only sketches.
 plan:strategicPlanActiveToSketch a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-7a06-8819-f887c9b0801e" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:active ; plan:toState plan:sketch .
 plan:strategicPlanActiveToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6162-75d2-af35-39be1264f23d" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:active ; plan:toState plan:done .
 plan:strategicPlanActiveToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7251-afb1-dfb4bb52a396" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:active ; plan:toState plan:stopped .
@@ -1268,6 +1269,7 @@ plan:deliveryPlanNamedToWritten a plan:AllowedStep ; dcterms:identifier "01a2afb
 plan:deliveryPlanNamedToLive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7220-b828-c83c71fa6a75" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:named ; plan:toState plan:live .
 plan:deliveryPlanNamedToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7fc3-820e-e1ec06a533c1" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:named ; plan:toState plan:done .
 plan:deliveryPlanNamedToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7952-8813-b5c08d1c8141" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:named ; plan:toState plan:stopped .
+# Back to a name, because only the next delivery plan in the order is written in full, and the order may change.
 plan:deliveryPlanWrittenToNamed a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-70f5-823d-969880919ea3" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:written ; plan:toState plan:named .
 plan:deliveryPlanWrittenToLive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7dc4-848f-c8938d804d27" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:written ; plan:toState plan:live .
 plan:deliveryPlanWrittenToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7794-b89f-c74806ea40df" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:written ; plan:toState plan:done .

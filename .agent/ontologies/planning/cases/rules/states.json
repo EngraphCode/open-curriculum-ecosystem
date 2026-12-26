@@ -26,6 +26,36 @@
             "carried-once at example/work-plans/list.md",
             "carried-once at example/work-plans/sign.md"
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md",
+            "example/work-plans/list.md",
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: named\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "checkpoints:\n  - id: {k1}\n    when: after first work plan\n    after:\n      id: {k1a}\n      plan: {label}\n  - id: {k2}\n    when: tripwire\n    limit:\n      id: {k2l}\n      stopping_criterion: {shelf-s}\n  - id: {k3}\n    when: midpoint\n  - id: {k4}\n    when: before pull request\n    before:\n      id: {k4b}\n      pull_request: {pr1}\n  - id: {k5}\n    when: before pull request\n    before:\n      id: {k5b}\n      pull_request: {pr2}\nstages:\n  - id: {st1}\n    place: 1\n    pull_requests:\n      - id: {pr1}\n        place: 1\n        work_plans:\n          - id: {pr1w}\n            plan: {label}\n          - id: {pr1w2}\n            plan: {list}\n  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n        work_plans:\n          - id: {pr2w}\n            plan: {sign}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: done\n",
+              "to": "state: stopped\nwhy: The shelf was given away.\nreconsider_when: A new shelf is found.\n"
+            }
+          ],
+          "also": [
+            "carried-once at example/work-plans/label.md",
+            "carried-once at example/work-plans/list.md",
+            "carried-once at example/work-plans/sign.md",
+            "waits-for-dropped at example/work-plans/list.md"
+          ]
         }
       ],
       "twins": [
@@ -57,6 +87,27 @@
               "from": "state: active\n",
               "to": "state: sketch\n"
             }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md",
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: sketch\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: yielded\n"
+            }
+          ],
+          "also": [
+            "cap-yielded at example/delivery-plans/shelf.md"
           ]
         }
       ],
