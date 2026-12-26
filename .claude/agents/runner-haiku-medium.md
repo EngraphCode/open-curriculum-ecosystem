@@ -1,6 +1,6 @@
 ---
 name: runner-haiku-medium
-description: 'Carries out one job card exactly, on Haiku at medium effort, and brings back the evidence of each step. Start it for near deterministic work that a job card describes; any session or agent may. Its whole prompt is the full path of the card. Where the card leaves something open, it stops and reports. Not for work with no card (write one first, by the skill plan), nor for work that leaves a choice, a plan or a review to make, which go to implementer, planner and reviewer.'
+description: 'Carries out one job card exactly, on Haiku at medium effort, and brings back the evidence of each step. Start it for near deterministic work that a job card describes; any session or agent may. Its whole prompt is the full path of the card, and the root of each other repository that it names. Where the card leaves something open, it stops and reports. Not for work with no card (write one first, by the skill plan), nor for work that leaves a choice, a plan or a review to make, which go to implementer, planner and reviewer.'
 tools: Read, Bash, Write, Edit
 disallowedTools: Agent, Workflow, Skill
 permissionMode: default

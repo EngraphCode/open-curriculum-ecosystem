@@ -151,7 +151,7 @@ triggers and paths), carry the invocation policy:
   `builder` to write.
 - The job-card runner, the same in every instance: `runner` (the `runner-haiku-medium`,
   `runner-sonnet-low` and `runner-sonnet-medium` variants, on Claude alone), which any session or
-  agent may start with the path of a job card as its whole prompt. It carries out the card's steps,
+  agent may start. Its whole prompt is the full path of the card, and the root of each other repository that it names. It carries out the card's steps,
   writes only what the card names, stops at the first thing that is not as the card says or that the
   card leaves open, and hands back the evidence.
 - This host's own (OCE): the domain specialists `clerk-expert`, `elasticsearch-expert`,
