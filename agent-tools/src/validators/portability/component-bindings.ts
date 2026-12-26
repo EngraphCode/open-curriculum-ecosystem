@@ -117,8 +117,8 @@ export const COMPONENT_RULES: ComponentRules = {
   },
   'behaviours/unfinished-work': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },
   // The text follows .agent/rules/subagent-practice-core-protection.md: change it when that rule
-  // changes. The coordinator goes without, since it may edit the foundational set. The runner's
-  // System prompt says it in its own words, since a copy cannot stand in that block.
+  // changes. The coordinator goes without, since it may edit the foundational set. The runner
+  // says it in its own words, since it stops there, and does not go on and report.
   'behaviours/foundational-files': {
     carriedBy: 'only',
     definitions: EDITING_SUBAGENTS,

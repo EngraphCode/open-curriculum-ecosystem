@@ -267,7 +267,7 @@ narrative explainer in [`.agent/hooks/README.md`](hooks/README.md).
 | [prose-expert](sub-agents/templates/prose-expert.md)                             | Prose craft; the outward voice per `editorial-tone.md`   |
 | [onboarding-expert](sub-agents/templates/onboarding-expert.md)                   | Cold-start readability of docs and handoffs              |
 | [release-readiness-expert](sub-agents/templates/release-readiness-expert.md)     | Release gates                                            |
-| [runner](sub-agents/templates/runner.md)                                         | Carries out one job card on the smallest model           |
+| `runner-haiku-medium`, `runner-sonnet-low`, `runner-sonnet-medium`               | Carry out one job card, from [one template](sub-agents/templates/runner.md) |
 | `corpus-mapper`, `corpus-meta`, `corpus-reducer`, `corpus-voter`                 | Parallax corpus roles                                    |
 | `cricket-judgement-low`, `cricket-judgement-medium`, `cricket-judgement-high`, `cricket-procedure-xhigh` | Cricket panel roles (the effort-inversion quartet) |
 
