@@ -144,6 +144,88 @@
               "id": "{new1}"
             }
           ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/more.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more.md",
+              "title": "More loans"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: sketch\nplace: 2"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "id: b0000009-0000-7000-8000-000000000009\nversion",
+              "to": "id: {new1}\nversion"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
+              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+            },
+            {
+              "before": "example/strategic-plans/more.md",
+              "id": "b0000009-0000-7000-8000-000000000009"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/anew.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more.md",
+              "title": "More loans"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: sketch\nplace: 2"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "move": "example/strategic-plans/more.md",
+              "to": "example/strategic-plans/anew.md"
+            },
+            {
+              "in": "example/strategic-plans/anew.md",
+              "from": "id: b0000009-0000-7000-8000-000000000009\nversion",
+              "to": "id: {new1}\nversion"
+            },
+            {
+              "in": "example/strategic-plans/anew.md",
+              "from": "  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
+              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+            },
+            {
+              "before": "example/strategic-plans/anew.md",
+              "id": "b0000009-0000-7000-8000-000000000009"
+            }
+          ]
         }
       ],
       "twins": [
@@ -163,6 +245,40 @@
           {
             "before": "example/job-cards/which-names.md",
             "id": "{new1}"
+          }
+        ],
+        [
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more.md",
+            "title": "More loans"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: active\nplace: 1",
+            "to": "state: sketch\nplace: 2"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n",
+            "to": ""
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "move": "example/strategic-plans/more.md",
+            "to": "example/strategic-plans/anew.md"
+          },
+          {
+            "in": "example/strategic-plans/anew.md",
+            "from": "id: b0000009-0000-7000-8000-000000000009\nversion",
+            "to": "id: {new1}\nversion"
+          },
+          {
+            "in": "example/strategic-plans/anew.md",
+            "from": "  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
           }
         ]
       ]
