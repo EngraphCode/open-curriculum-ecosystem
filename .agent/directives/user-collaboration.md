@@ -52,6 +52,13 @@ authorities, what does sensible look like?" A card framed as two texts in
 competition is refused by its author before it is sent (graduated 2026-10-01 at the
 owner's card).
 
+## Say What the Work Is For
+
+Open a report on a piece of work with what it is for, why, for whom and when. The work closes when
+that holds in what has landed: green checks and settled threads make it safe, not done. At a
+handover, confirm in the owner's words what "done" covers. A mechanism
+is not a purpose, and a design is not an effect.
+
 ## Working Model
 
 The collaboration model is dialogue, not an authority hierarchy. The owner is

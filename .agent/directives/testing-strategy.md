@@ -136,8 +136,7 @@ would falsify the guard, prove the test bites) is in
   or mutations, no `vi.stubGlobal`, no `vi.mock`, no `vi.doMock`, no
   `vi.useFakeTimers` or `vi.setSystemTime`.
   Product code must accept configuration, and a clock or scheduler, as
-  parameters. See
-  [`no-global-state-in-tests`][di]. For React components that fetch or derive async
+  parameters. For React components that fetch or derive async
   state, the DI seam that makes this holdable is the view-binder
   split — views take state as props, a two-line binder owns the
   hook, tests render the view with literal states, zero mocks
@@ -275,8 +274,8 @@ would falsify the guard, prove the test bites) is in
   corrective is to remove the conditional, fix the ambiguity at the
   source, and write deterministic behaviour-proving tests that do
   not constrain implementation. `it.each` over a literal dataset is
-  NOT conditional — it is deterministic enumeration. Full rule:
-  [`no-conditional-tests.md`][no-cond].
+  NOT conditional — it is deterministic enumeration.
+  The skill `write-code`, page `tests`, has the cure for each cause.
 
 - **No wall-clock ceilings in gated tests** - A wall-clock assertion
   (`expect(elapsed).toBeLessThan(500)` or any finite ms ceiling) in a
@@ -298,20 +297,16 @@ would falsify the guard, prove the test bites) is in
   the Bash-guard matcher), and the two-size ratio would have shown it in ten
   seconds.
 
-[no-cond]: ../rules/no-conditional-tests.md
-
 - **No ambient global state access** - Tests MUST NOT read or mutate
   `process.env`, use `vi.stubGlobal`, `vi.mock` or `vi.doMock`, or
   replace the clock with `vi.useFakeTimers` or `vi.setSystemTime`. If a
   function needs configuration or the time, refactor it to accept the
-  configuration, or a clock or scheduler, as a parameter. See
-  [`no-global-state-in-tests`][di].
+  configuration, or a clock or scheduler, as a parameter.
   A validation check's composition root (a smoke or E2E check's runner
   config, global setup or entry script) may read ambient env, validate
   it, and inject the result. Test files and other setup files must not read
   or mutate `process.env`.
 
-[di]: ../rules/no-global-state-in-tests.md
 [testing-patterns-value-proxies]: ../../docs/engineering/testing-patterns.md#acceptance-value-proxies
 
 - **No process spawning in tests** - Test code MUST NOT
@@ -332,7 +327,6 @@ would falsify the guard, prove the test bites) is in
   `file-backed-stdio-for-spawned-gate-children` pattern describes the
   shape being proven). An existing suite that spawns is a defect under
   this rule, cured the same way.
-  `test-immediate-fails.md` item 8 points here.
 
 - **No reading the `.agent/` knowledge substrate in tests** - Tests MUST
   NOT read from `.agent/**/*` for any reason (owner doctrine 2026-06-22,
@@ -470,8 +464,7 @@ wider net. The scope words stay, because the questions they name stay:
   [`testing-patterns.md` §Test File
   Classification](../../docs/engineering/testing-patterns.md#test-file-classification).
   A file named as an E2E check that imports product code and runs it
-  in the test process is an integration test under the wrong name
-  (`test-immediate-fails` item 20), whatever its suffix or directory.
+  in the test process is an integration test under the wrong name, whatever its suffix or directory.
 
 - **Smoke check**: proves the behaviour of a system's SHIPPED FORM, as
   broad user-interface interactions — the built artefact, invoked
@@ -817,8 +810,7 @@ the workspace-config package's `vitest-e2e` export (P2), or
 workspace-specific) and a `test:e2e` script in `package.json`. A file they govern that drives a separately
 running system is an E2E check (§Out-of-process checks); one that
 imports product code and runs it in the test process is an integration
-test under the wrong name
-(`test-immediate-fails` item 20). The `exclude` keeps them out of the
+test under the wrong name. The `exclude` keeps them out of the
 in-process test run, which admits no IO.
 
 ## Test Assertion Placement

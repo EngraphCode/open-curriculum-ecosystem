@@ -133,7 +133,7 @@ The `graduate` skill audits this alignment at consolidation time.
 ## Citation Directionality
 
 Cross-cutting with
-[`no-moving-targets-in-permanent-docs`](../rules/no-moving-targets-in-permanent-docs.md):
+[a text that stays](../skills/change-custody/pr-lifecycle/references/a-text-that-stays.md#nothing-in-it-that-drifts):
 permanent docs (Level 1, plus those Level 2 mechanisms that are
 permanent — ADRs, PDRs, governance, principles, testing-strategy,
 rules) MUST NOT cite plans, plan paths, plan section identifiers,
