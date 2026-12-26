@@ -9,10 +9,7 @@ import {
 export const AGENTS_PROJECTION_START = '<!-- CODEX_TEAM_ALERT_BOOTSTRAP_GENERATED_START -->';
 export const AGENTS_PROJECTION_END = '<!-- CODEX_TEAM_ALERT_BOOTSTRAP_GENERATED_END -->';
 
-const REQUIRED_AGENTS_POINTERS = [
-  'Read [AGENT.md](.agent/directives/AGENT.md)',
-  'See [RULES_INDEX.md](RULES_INDEX.md) for the canonical rules list.',
-] as const;
+const REQUIRED_AGENTS_POINTERS = ['Read [AGENT.md](.agent/directives/AGENT.md)'] as const;
 
 /** Insert or replace the generated AGENTS.md block without changing its static pointers. */
 export function renderAgentsWithTeamAlertProjection(
