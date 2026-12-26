@@ -2,7 +2,9 @@
 
 **Status**: Accepted (owner-ratified, 2026-06-23); amended 2026-06-27
 (tier-classification accuracy — instance tier vs tracked repo tier; no change to
-the ratified disposition decision)
+the ratified disposition decision); amended 2026-12-25 (the short lessons page is
+withdrawn, PDR-011, entry of 2026-12-25, on the human engineer's word, so this
+record no longer names it; no other decision changes)
 **Date**: 2026-06-23
 **Decision Makers**: Owner + consolidation lane (Narwhal tracks Lagoon)
 **Related**:

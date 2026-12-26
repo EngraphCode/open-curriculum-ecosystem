@@ -1,6 +1,6 @@
 # ADR-150: Continuity Surfaces, Session Handoff, and Surprise Pipeline
 
-**Status**: Accepted (amended 2026-04-20, 2026-04-21, 2026-05-29, 2026-06-07, 2026-06-08, 2026-06-12, 2026-06-19, 2026-07-28, 2026-09-17, 2026-12-02, 2026-12-06, 2026-12-24)
+**Status**: Accepted (amended 2026-04-20, 2026-04-21, 2026-05-29, 2026-06-07, 2026-06-08, 2026-06-12, 2026-06-19, 2026-07-28, 2026-09-17, 2026-12-02, 2026-12-06, 2026-12-24, 2026-12-25)
 **Date**: 2026-04-02 (amended 2026-04-20 — §3 abstracted from
 prompt-host to canonical repo-local surface; §4 generalised; Rationale
 and Consequences language aligned to the amendment per OAC Phase 4.3;
@@ -17,6 +17,10 @@ doctrine carried forward in the parallel PDR-011 amendment)
 
 ## Amendment Log
 
+- **2026-12-25 — the short lessons page is withdrawn** (PDR-011, entry of 2026-12-25, on the
+  human engineer's word), so this record no longer names it. In the learning path for surprise and
+  correction, "distilled learnings" is no longer something that a surprise is promoted to: it goes
+  from the field notes to a pattern, a governance update or an ADR.
 - **2026-12-24 — §4 no longer names the `GO` workflow.** The platform's own loop and goal
   mechanisms do its work, and the skill was deleted by the owner's choice of 2026-12-24. When to
   re-ground is unchanged. The human engineer approved this change on 2026-12-24.

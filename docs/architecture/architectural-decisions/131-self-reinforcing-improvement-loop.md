@@ -1,7 +1,11 @@
 # ADR-131: Self-Reinforcing Improvement Loop
 
 **Status**: Accepted. Amended 2026-05-10 to mark command-specific examples as
-historical during command retirement.
+historical during command retirement. Amended 2026-12-25: the short lessons
+page is withdrawn (PDR-011, entry of 2026-12-25, on the human engineer's word),
+so this record no longer names it. The table of interactions loses its
+"Distilled" stage: the field notes now lead straight to the permanent docs and
+the Practice Core, and the experience files to the permanent docs.
 **Date**: 2026-03-08
 **Related**: [ADR-119 (Agentic Engineering Practice)](119-agentic-engineering-practice.md), [ADR-124 (Practice Propagation Model)](124-practice-propagation-model.md), [ADR-144 (Three-Zone Fitness Model)](144-two-threshold-fitness-model.md), [How the Agentic Engineering System Works](../../foundation/agentic-engineering-system.md) (human-readable engineering narrative)
 

@@ -46,6 +46,9 @@ ad-hoc. Example values: `loaded-every-session`, `read-on-demand`,
 model concept and a candidate for portable Practice doctrine pending a second
 Practice-bearing repo); the local cure is already live in
 `pending-graduations.md` frontmatter.
+**Amended**: 2026-12-25 — the short lessons page is withdrawn (PDR-011, entry of
+2026-12-25, on the human engineer's word), so this record no longer names it; no
+other decision changes.
 **Related**: [ADR-131 (Self-Reinforcing Improvement Loop)](131-self-reinforcing-improvement-loop.md),
 [ADR-119 (Agentic Engineering Practice)](119-agentic-engineering-practice.md),
 [ADR-127 (Documentation as Foundational Infrastructure)](127-documentation-as-foundational-infrastructure.md),
