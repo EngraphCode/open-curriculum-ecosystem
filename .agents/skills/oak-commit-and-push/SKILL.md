@@ -63,7 +63,7 @@ description: Commit finished work, push it, and mend what a check refuses, on Gi
    stop and say so. On ChatGPT Work cloud, that host's page says whose sign-in is used.
 9. **Delete no remote branch by a push.**
 10. **When the human engineer says stop, pause, hold or freeze,** commit and push nothing until he lifts it. If he named one
-    thing, this holds for that alone. No timer and no other agent does. `start-right`, line 10, says what else stops.
+    thing, this holds for that alone. No timer and no other agent lifts it. `start-right`, line 10, says what else stops.
 11. **Mark no breaking change in the message:** not `BREAKING CHANGE` in any letter case, with a space or a hyphen, and no
     `!` before the header's colon. Describe such a change in the body, in other words. A major version is a person's
     decision.
