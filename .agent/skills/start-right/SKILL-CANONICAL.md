@@ -112,6 +112,7 @@ Read the page for the point you are at, in full, before you act.
 | [checkouts](references/checkouts.md) | In the primary checkout at session open and after each merge; on finding an uncommitted change there; in a fresh worktree or clone, before any gate |
 | [quality-gates](references/quality-gates.md) | Before the first commit or push, and when a gate refuses |
 | [regrounding](references/regrounding.md) | When you resume, and when opened with `continue <thread>` |
+| [waiting-and-watching](references/waiting-and-watching.md) | Before a watch, timer, loop or wait |
 | [thorough](references/thorough.md) | For high-risk, cross-workspace, architectural or planning-heavy work, before any team routing |
 | [team-bootstrap](references/team-bootstrap.md) | When a team is expected or another live seat shows, before any source claim |
 | [two-seat-mode](references/two-seat-mode.md) | When the team has exactly two active participants |

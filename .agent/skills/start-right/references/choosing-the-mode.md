@@ -32,10 +32,7 @@ names; the rest remains background.
   - arms no comms watcher and no heartbeat, posts no team-start report,
     waits for no peer, elects no gate-runner and makes no closing
     broadcast about a watcher or heartbeat it never armed
-    ([`comms-all-channels-watcher`](../../../rules/comms-all-channels-watcher.md)
-    is a team-session rule, and
-    [`watcher-stops-after-three-quiet-periods`](../../../rules/watcher-stops-after-three-quiet-periods.md)
-    says a solo seat does not arm the watcher);
+    (both serve a team);
   - on an inherited dirty tree reads the last result of the gates itself, as
     `inherited-tree.md` §Reading the gates says;
   - is its own closeout owner and closes with `checkpoint`;

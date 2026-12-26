@@ -37,6 +37,8 @@ resume. Prediction: the skill-use report shows no "text not read" ask after a
 compaction; falsifier: one such ask in a session that resumed with this file
 read.
 
+For what ran before the gap, read [waiting-and-watching](waiting-and-watching.md), "After a compaction, a restart or a gap".
+
 ## Taking over what another began
 
 **Keep to what the handoff wants, and work out afresh how it is done.** Before you follow a step, run the

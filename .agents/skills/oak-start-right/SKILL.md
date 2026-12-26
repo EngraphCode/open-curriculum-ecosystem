@@ -113,6 +113,7 @@ Read the page for the point you are at, in full, before you act.
 | [checkouts](../../../.agent/skills/start-right/references/checkouts.md) | In the primary checkout at session open and after each merge; on finding an uncommitted change there; in a fresh worktree or clone, before any gate |
 | [quality-gates](../../../.agent/skills/start-right/references/quality-gates.md) | Before the first commit or push, and when a gate refuses |
 | [regrounding](../../../.agent/skills/start-right/references/regrounding.md) | When you resume, and when opened with `continue <thread>` |
+| [waiting-and-watching](../../../.agent/skills/start-right/references/waiting-and-watching.md) | Before a watch, timer, loop or wait |
 | [thorough](../../../.agent/skills/start-right/references/thorough.md) | For high-risk, cross-workspace, architectural or planning-heavy work, before any team routing |
 | [team-bootstrap](../../../.agent/skills/start-right/references/team-bootstrap.md) | When a team is expected or another live seat shows, before any source claim |
 | [two-seat-mode](../../../.agent/skills/start-right/references/two-seat-mode.md) | When the team has exactly two active participants |
