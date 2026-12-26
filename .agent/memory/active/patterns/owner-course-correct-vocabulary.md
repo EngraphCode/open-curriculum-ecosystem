@@ -69,7 +69,7 @@ is forming. The named surface holds the canonical cure.
 |------------------------------------------------------|--------------------------------------------------------------------------|--------------------------------------------------------------------------|
 | "I'll just bypass the hook with `--no-verify`"       | Hook failures treated as obstacles rather than questions                 | `.agent/rules/no-verify-requires-fresh-authorisation.md`; `feedback_hook_failures_are_questions` |
 | "Let me delete `.git/index.lock`"                    | Foreign lock from a parallel agent being misread as stuck state          | `feedback_no_delete_git_lock`; `feedback_no_lock_wait_loops`             |
-| "I'll add `as any` for now"                          | Type assertion at a boundary where schema flow is broken                 | `.agent/rules/strict-validation-at-boundary.md`; type-expert dispatch    |
+| "I'll add `as any` for now"                          | Type assertion at a boundary where schema flow is broken                 | the skill `write-code`, step 5; type-expert dispatch                    |
 | "Cheap option vs proper option"                      | Cheap-cure framing entering an option list                               | `feedback_no_cheap_cure_option`; the skill `reason`, "A Word in Defence" |
 | "Maybe", "could", "perhaps"                          | Hedging vocabulary as a softening reflex                                 | the skill `reason`, "A Word in Defence"                                  |
 | "Should I run this?" (after the owner already said go) | Re-confirmation drift; converting authorisation into perpetual ask     | `feedback_no_responsibility_passback`                                    |

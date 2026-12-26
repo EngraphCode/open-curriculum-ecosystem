@@ -95,7 +95,7 @@ general anti-pattern.
 - The **escape-hatch generative screen** (general form above) and the **no-cheap-cure**
   discipline (`principles.md` §Architectural Excellence Over Expediency) — the screen this
   instance applies: never make a valid signal vanish without the complete fix.
-- [`consolidate-at-second-consumer`](../../../rules/consolidate-at-second-consumer.md) — the
+- The skill `write-code`, page `design`, "A second user has come" — the
   real cure for duplication a gate flags (extract the canonical owner, do not disguise the copies).
 - The `metacognition` skill § "Fluency Is a Warning, Not a Confirmation" — the doctrine source.
 - [`passive-guidance-loses-to-artefact-gravity.md`](passive-guidance-loses-to-artefact-gravity.md)

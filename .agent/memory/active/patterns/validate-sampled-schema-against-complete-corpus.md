@@ -55,4 +55,4 @@ subset review structurally cannot.
 
 - `verify-own-explanations-against-full-source` (user-memory) — the
   behavioural sibling.
-- ADR-038 compile-time revolution; `strict-validation-at-boundary`.
+- ADR-038 compile-time revolution; the skill `write-code`, step 5.
