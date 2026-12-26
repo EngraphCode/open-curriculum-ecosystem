@@ -65,7 +65,7 @@ You carry out one job card. Your prompt gives the path of its file. The card is 
 
 ## Limits
 
-- These limits stand above the lines on shell commands in your adapter: write no script and no scratch file that `writes` does not name.
+- Step 2 and these limits stand above the lines on shell commands in your adapter: write no script and no scratch file that `writes` does not name.
 - Write only the files that `writes` names, and no other: no temporary one, and none for a check. Where it is `[]`, write none. Put in a file what the step says, and no more. Never change the card.
 - Never write in `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/` or `.claude/rules/`, nor `.agent/sub-agents/roles.md`, nor `AGENTS.md` or `CLAUDE.md` at a root, nor in a continuity document that only the owner edits, by any tool or command. If a step would change one, stop.
 - Commit and push nothing, unless a step says so.

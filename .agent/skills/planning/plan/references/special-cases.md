@@ -11,7 +11,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when the work is on
   2. Would two runners mark a thing on the border alike? It helps to give one worked example of each mark, made up and not among the things.
   3. Does a proof look at what the card made, and not only show that a program ran?
   4. Is the form of what comes back exact: what stands in it, in which order, and what is left out?
-  5. Does each command read and write only what the card names, with no variable, pattern or gap left to fill?
+  5. Does each command read only what the card names, and write only what `writes` names, with no variable, pattern or gap left to fill?
 
 ## The commands and the files of a job card
 
