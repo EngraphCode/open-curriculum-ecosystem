@@ -33,7 +33,8 @@ difference, and the estate validator enforces it.
 This corpus is the work surface (owner ruling 2026-09-08, verbatim: "we
 have an entire, sophisticated, in-repo planning system with multiple
 layers of discoverability!"): a lane pointer a seat would leave for a
-successor becomes a plan or a line in one, or is not done, with the reason;
+successor becomes a plan or a line in one, or, if the owner did not ask
+for it, is not done, with the reason;
 and a question for the owner stands once, under what it holds up — never a board in prose, a
 register file, or a queue surface such as repository issues.
 

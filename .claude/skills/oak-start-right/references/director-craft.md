@@ -41,9 +41,9 @@ is done well.
   command (`.agent/sub-agents/templates/coordinator.md`).
 - **Seat count follows parallel work.** When the critical path narrows to one gated blocker, fold
   the functions into fewer seats: one investigating seat and you. A seat that runs continuously
-  through its arc is preferred to two that hand each other work. Name the count of open threads
-  when the owner opens another while others converge, and propose finishing first. A team running
-  without its Coordinator is an anomaly to surface.
+  through its arc is preferred to two that hand each other work; a subagent still ends at its limit.
+  Name the count of open threads when the owner opens another while others converge, and propose
+  finishing first. A team running without its Coordinator is an anomaly to surface.
 
 ## What waits for the human engineer
 

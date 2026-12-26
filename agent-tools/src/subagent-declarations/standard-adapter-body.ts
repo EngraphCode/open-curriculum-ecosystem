@@ -60,6 +60,14 @@ export const AFTER_COMPACTION =
   'When a summary stands in place of your earlier work (a compaction), first read your template again, whole, then load again each skill you need whose text is missing or cut.';
 
 /**
+ * How long a subagent runs, a paragraph of its own after the compaction one on both platforms:
+ * an agent meets the limit in `roles.md` only if it opens that page. It says whom it binds,
+ * since a role such as the coordinator is a main session, which goes on after a compaction.
+ */
+export const SUBAGENT_LIMIT =
+  'If another agent started you, you are a subagent: run for at most 30 minutes or two compactions, whichever comes first, counted from your start with waiting included. Read the clock at the start if you have a tool for it; at the limit save what you may write, say what is unfinished and end (`.agent/sub-agents/roles.md` §The Governing Principle). A main session goes on.';
+
+/**
  * What every pointer adapter whose agent has a shell carries after its closing prose. It is
  * here, and not in a component a template points to, because the adapter is the agent's own
  * prompt: nothing has to be opened to meet it. Every such agent carries every line on every

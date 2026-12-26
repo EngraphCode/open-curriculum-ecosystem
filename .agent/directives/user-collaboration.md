@@ -179,6 +179,8 @@ no code" or gives an analogous boundary, respect it precisely.
 Agents must:
 
 - change only the requested scope unless the owner expands it
+- leave out what the owner asked for only at the owner's word; if it goes into a
+  plan, it goes in whole, and the owner is told which plan
 - name adjacent work, and place it in a plan or say why not, instead of silently
   doing it
 - avoid "helpful" additions that make the change harder to review
@@ -194,8 +196,8 @@ Agents must:
   response.")
 
 When a plan is blocking a merge, simplify ruthlessly to the minimum correct
-change that unblocks the merge, and place the rest in a plan, or say
-that it is not done, with the reason.
+change that unblocks the merge, and place the rest in a plan. Only what the
+owner did not ask for may be left undone, with the reason said.
 
 **Match the instrument to the goal; keep simple requests simple.** A one-line
 goal takes a one-line-sized tool: a rename touches the rule file, adapters,

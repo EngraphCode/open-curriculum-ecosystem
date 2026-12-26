@@ -3,7 +3,13 @@ import { describe, expect, it } from 'vitest';
 
 import type { CapabilityModels } from './capabilities.js';
 import { renderSubagentAdapters } from './render-subagent-adapters.js';
-import { AFTER_COMPACTION, PRE_POINTER, READ_WHOLE, SHELL_LINES } from './standard-adapter-body.js';
+import {
+  AFTER_COMPACTION,
+  PRE_POINTER,
+  READ_WHOLE,
+  SHELL_LINES,
+  SUBAGENT_LIMIT,
+} from './standard-adapter-body.js';
 import type { FanOutDeclaration, RoleDeclaration } from './subagent-declaration.js';
 
 /**
@@ -44,6 +50,8 @@ const CLAUDE_ALPHA = [
   '',
   AFTER_COMPACTION,
   '',
+  SUBAGENT_LIMIT,
+  '',
   'This file is a thin Claude Code adapter. The canonical reviewer instructions live in the',
   'template referenced above.',
   '',
@@ -66,6 +74,8 @@ const CODEX_ALPHA = [
   `Read and follow \`.agent/sub-agents/templates/alpha.md\`. ${READ_WHOLE.codex}`,
   '',
   AFTER_COMPACTION,
+  '',
+  SUBAGENT_LIMIT,
   '',
   'This file is a thin Codex adapter. The canonical reviewer instructions live in',
   'the template referenced above.',
@@ -113,6 +123,8 @@ const CLAUDE_PROSE = [
   '',
   AFTER_COMPACTION,
   '',
+  SUBAGENT_LIMIT,
+  '',
   'Review and report only. Do not modify files. The calling agent executes any',
   'rewrite you recommend.',
   '',
@@ -134,6 +146,8 @@ const CODEX_PROSE = [
   `Read and follow \`.agent/sub-agents/templates/prose.md\` Then stop. ${READ_WHOLE.codex}`,
   '',
   AFTER_COMPACTION,
+  '',
+  SUBAGENT_LIMIT,
   '',
   'Codex prose note.',
   '',
@@ -181,6 +195,8 @@ const CLAUDE_CRICKET_HIGH = [
   `Your first action MUST be to read and internalise \`.agent/sub-agents/templates/cricket.md\`. ${READ_WHOLE.claude}`,
   '',
   AFTER_COMPACTION,
+  '',
+  SUBAGENT_LIMIT,
   '',
   'Judge and report from the supplied context.',
   '',
