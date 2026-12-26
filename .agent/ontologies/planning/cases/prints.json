@@ -625,6 +625,11 @@
           "text": "---\nid: d0000007-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Sharpen the tools, the job\nstate: open\nkind: maintenance\nserves:\n  - id: d0000007-0000-7000-8000-000000000030\n    plan: d0000007-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/upkeep.md\ndecisions:\n  - id: d0000007-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000007-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000007-0000-7000-8000-000000000035\n    path: example/shelf/upkeep.md\ncriteria:\n  - id: d0000007-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000007-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Sharpen the tools, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- A household can read what is on the shelf.\n"
         },
         {
+          "in": "example/delivery-plans/book.md",
+          "from": "place: 2\n",
+          "to": "place: 4\n"
+        },
+        {
           "mainHeldThis": true
         },
         {
