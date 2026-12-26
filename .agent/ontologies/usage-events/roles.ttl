@@ -29,7 +29,7 @@ usage:implementer a usage:Role ;
 usage:runner a usage:Role ;
   rdfs:label "runner"@en ;
   skos:definition "Carries out one job card exactly."@en ;
-  usage:platformName "corpus-mapper" , "corpus-reducer" .
+  usage:platformName "runner" , "corpus-mapper" , "corpus-reducer" .
 
 usage:reviewer a usage:Role ;
   rdfs:label "reviewer"@en ;

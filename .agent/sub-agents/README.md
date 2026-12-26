@@ -149,6 +149,10 @@ triggers and paths), carry the invocation policy:
   settings (Codex's subagents page, <https://learn.chatgpt.com/docs/agent-configuration/subagents>, read
   2026-12-19): the main session is started workspace-write for `implementer`, `planner` and
   `builder` to write.
+- The job-card runner, the same in every instance: `runner`, which any session or agent may start with
+  the path of a job card as its whole prompt. It is on `light`, carries out the card's steps, writes
+  only what the card names, stops at the first thing that is not as the card says, and hands back the
+  evidence.
 - This host's own (OCE): the domain specialists `clerk-expert`, `elasticsearch-expert`,
   `mcp-expert`, `sentry-expert` and `ground-truth-designer`; the four lenses render as the
   `variants` of `architecture-expert.md`'s declaration (`architecture-expert-barney`, `-betty`,
@@ -175,8 +179,8 @@ this host's register of which role each instantiates:
   `sentry-expert`, `subagent-architect`, `test-expert`, `type-expert`); the conscience checks
   `cricket-judgement` and `cricket-procedure`, as direction reviews; and the corpus-analysis
   judges `corpus-voter` and `corpus-meta`.
-- **Runner**, one closed card exactly: the corpus-analysis stages `corpus-mapper` and
-  `corpus-reducer`.
+- **Runner**, one closed card exactly: `runner`, for a job card; and the corpus-analysis stages
+  `corpus-mapper` and `corpus-reducer`.
 
 Six definitions run off their role's tier by design, and are named here so that the tier in
 `roles.md` is not read as theirs:
@@ -192,7 +196,7 @@ Six definitions run off their role's tier by design, and are named here so that 
 - The corpus-analysis stages `corpus-mapper`, `corpus-reducer`, `corpus-voter` and `corpus-meta`,
   whose templates name no model: the workflow that dispatches each stage passes its model and
   effort, the run's calibrated regime (`agent-tools/src/corpus-analysis/workflows/`: map and the
-  voters on `sonnet`, reduce and meta on `opus`). The two Runners are not on `light`, and the two
+  voters on `sonnet`, reduce and meta on `opus`). These two Runners are not on `light`, and the two
   Reviewers are on `strong` only where the regime says so. The regime changes at the dispatch
   site, together with the calibration it answers to.
 

@@ -256,7 +256,8 @@ waits, and you say so.
 ## Checks
 
 You start every check, and each workflow a delegate asks for: your delegates start no workflow, and
-no agent but runners for job cards and Cricket suites.
+no agent but runners for job cards and Cricket suites. Near deterministic work goes on a job card to
+the agent `runner`, from you too: its whole prompt is the card's full path.
 
 - `roles.md` §Coordinator, **Checks**, lists what a job and a delivery plan owe: go down it when
   either starts, after each work plan, when a tripwire fires or a premise is corrected, before each

@@ -36,22 +36,24 @@ export type ComponentRules = Readonly<Record<string, ComponentBinding>>;
  */
 const EDITING_SUBAGENTS = ['builder', 'implementer', 'planner'];
 
-const CORPUS_AND_CRICKET = [
+/** The definitions that carry none of the texts below, save where a rule names one. */
+const CLOSED_TASKS = [
   'corpus-mapper',
   'corpus-meta',
   'corpus-reducer',
   'corpus-voter',
   'cricket-judgement',
   'cricket-procedure',
+  'runner',
 ];
 
 /** This repository's bindings. */
 export const COMPONENT_RULES: ComponentRules = {
   'principles/reviewer-mandate': {
     carriedBy: 'all-but',
-    definitions: ['adjudicator', 'coordinator', ...EDITING_SUBAGENTS, ...CORPUS_AND_CRICKET],
+    definitions: ['adjudicator', 'coordinator', ...EDITING_SUBAGENTS, ...CLOSED_TASKS],
   },
-  'behaviours/flag-conflicts': { carriedBy: 'all-but', definitions: CORPUS_AND_CRICKET },
+  'behaviours/flag-conflicts': { carriedBy: 'all-but', definitions: CLOSED_TASKS },
   'behaviours/read-first': {
     carriedBy: 'only',
     definitions: [
@@ -115,10 +117,11 @@ export const COMPONENT_RULES: ComponentRules = {
   },
   'behaviours/unfinished-work': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },
   // The text follows .agent/rules/subagent-practice-core-protection.md: change it when that rule
-  // changes. The coordinator goes without, since it may edit the foundational set.
+  // changes. The coordinator goes without, since it may edit the foundational set. The runner's
+  // System prompt says it in its own words, since a copy cannot stand in that block.
   'behaviours/foundational-files': {
     carriedBy: 'only',
     definitions: EDITING_SUBAGENTS,
-    everyEditorBut: ['coordinator'],
+    everyEditorBut: ['coordinator', 'runner'],
   },
 };
