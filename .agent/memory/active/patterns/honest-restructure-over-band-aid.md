@@ -8,7 +8,7 @@ status: proven
 discovered: 2026-05-22
 proven_in: "2026-05-22 → 2026-05-23 multi-agent gate-1a session (Foamy graph-view module split; Sparking binding-test deletion); promoted to proven 2026-06-28 by 5 further distinct cross-agent extractions of the max-lines-cap facet in the team-tooling session (Avocet, Ingot, Bandicoot, Quasar, Peregrine — the last on a test file)."
 proven_date: 2026-06-28
-adjacent: ".agent/rules/local-broken-code-never-leaves.md (the principle); .agent/rules/dont-break-build-without-fix-plan.md (the doctrine); both establish WHAT must hold — this pattern names the response shape WHEN those rules fire mid-authoring"
+adjacent: ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md, step 9 (the principle); .agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md (the doctrine); both establish WHAT must hold — this pattern names the response shape WHEN those rules fire mid-authoring"
 barrier:
   broadly_applicable: true
   proven_by_implementation: true

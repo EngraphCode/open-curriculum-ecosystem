@@ -107,7 +107,7 @@ your successor's acknowledgement.
 ## What You Edit
 
 **Practice Core files and your own checkpoint records, and no other file.** The first are
-`AGENTS.md`, `CLAUDE.md`, `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/`,
+`AGENTS.md`, `CLAUDE.md`, `.agent/practice-core/`, `.agent/directives/`, a `rules/` folder under `.agent/`,
 `.agent/sub-agents/roles.md` and `.claude/rules/`, which is rendered and never edited by hand.
 Subagents are barred from all of them, and from any owner-edited continuity document the repository
 names. Your checkpoint records are what your own checkpoint writes, your handoff and session records

@@ -38,7 +38,7 @@ Before understanding how the pieces interact, it helps to know where they are.
 | Location                                                                                 | What lives there                                                  | Audience                       |
 | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------ |
 | [`.agent/directives/`](../../.agent/directives/)                                         | Authoritative rules, testing strategy, schema-first directive     | Agents (operational grounding) |
-| [`.agent/rules/`](../../.agent/rules/)                                                   | Individual canonical rules, referenced by platform adapters       | Agents (always-applied)        |
+| [`.agent/skills/`](../../.agent/skills/)                                                 | What an agent needs for one kind of work, read as it does it      | Agents (at each kind of work)  |
 | [`.agent/practice-core/`](../../.agent/practice-core/)                                   | Portable blueprint: the Practice's DNA that travels between repos | Agents + Practice maintainers  |
 | [`.agent/plans/`](../../.agent/plans/)                                                   | Executable work plans with lifecycle management                   | Agents (execution context)     |
 | [`.agent/memory/`](../../.agent/memory/)                                                 | Session learning: field notes, code patterns                      | Agents (institutional memory)  |
@@ -57,7 +57,7 @@ The Practice operates in three layers, each building on the one below. See [`pra
 - **Structure** — the organisational patterns that define _what_ it consists of. [Directives](../../.agent/directives/), [plans](../../.agent/plans/), [ADRs](../architecture/architectural-decisions/), [specialist reviewers](../../.agent/sub-agents/), [quality gates](../../.agent/directives/principles.md), and [institutional memory](../../.agent/memory/).
 - **Tooling** — the platform-specific implementations that define _how_ it is used. Canonical content in `.agent/`, platform adapters, entry points. This layer means the same rules and capabilities work whether you're using Claude Code, Codex, another standards-compliant agent harness, or a Linear coding session.
 
-The layers interact: philosophy governs what structures are created (e.g. "if a behaviour must be automatic, it needs a rule, not just a skill"). Structure enables tooling (e.g. canonical rules become platform-specific always-applied triggers). Tooling feeds back into philosophy through the knowledge loop.
+The layers interact: philosophy governs what structures are created (e.g. "if a behaviour must be automatic, it needs a hook or a gate, not just a skill"). Structure enables tooling (e.g. canonical skills become each platform's own skill files). Tooling feeds back into philosophy through the knowledge loop.
 
 ## Control Loops — How Quality Is Maintained
 

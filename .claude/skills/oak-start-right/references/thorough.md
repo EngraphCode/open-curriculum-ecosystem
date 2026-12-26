@@ -15,8 +15,7 @@ Enforce this file's directives in the current session before substantial work. I
    active-claim, shared-comms, active-plan, and git-state checks with a
    smaller directive-only subset.
 3. Resolve referenced directories through their indexes instead of copying
-   their inventories into this skill. In particular, use `RULES_INDEX.md` for
-   the rules and the relevant thread record for thread
+   their inventories into this skill. In particular, use the relevant thread record for thread
    state.
 4. Convert the workflow content into active commitments for this session:
    - let the hooks run the quality gates, and read and cure a refusal through the `commit-and-push` skill;
@@ -50,11 +49,6 @@ Read and internalise these documents:
 
 A compaction keeps none of these documents: a thorough start invoked after one reads them again, and a
 summary of a directive is never read in its place.
-
-For Codex or any other platform that does not auto-load canonical
-rules, read every canonical `.agent/rules/*.md` file listed in
-`RULES_INDEX.md` before substantive work. Treat `RULES_INDEX.md` as the live
-inventory rather than copying the rule list here.
 
 Thorough grounding extends the core's grounding. Also apply the core's §Live state (operational memory) and §Live branch state, and `human-and-host.md` §Collaborating human (resolve, don't assume) so the touched thread record,
 active claims, shared comms, decision/escalation state, active plans,

@@ -11,7 +11,7 @@ proven_in: >-
   session: three instances where one agent's untracked work-in-progress
   blocked another agent's whole-tree pre-commit or push checks.
 proven_date: 2026-05-23
-adjacent: ".agent/rules/local-broken-code-never-leaves.md; .agent/rules/dont-break-build-without-fix-plan.md; .agent/memory/active/patterns/honest-restructure-over-band-aid.md"
+adjacent: ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md; .agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md; .agent/memory/active/patterns/honest-restructure-over-band-aid.md"
 barrier:
   broadly_applicable: true
   proven_by_implementation: true

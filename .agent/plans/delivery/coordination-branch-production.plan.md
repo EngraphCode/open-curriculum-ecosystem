@@ -99,8 +99,8 @@ exactly the window where a well-formed-looking twin can still appear.
 - [ ] Slice 1 (one PR, code+tests, ≤2 review rounds): the agent-tools
       command — derive, fetch, adopt-or-mint, upstream tracking — with
       the grammar validator and its refusal tests in the same changeset.
-- [ ] Slice 2 (one PR, docs): re-true `coordination-branch-rotation`
-      and the coordination-fold skill to name the command as the only
+- [ ] Slice 2 (one PR, docs): re-true
+      the coordination-fold skill to name the command as the only
       door; retire the interim check text where it lives.
 
 ## Out of scope

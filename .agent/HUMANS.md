@@ -37,10 +37,8 @@ This repo uses a three-layer model:
 3. **`CLAUDE.md`, `AGENTS.md` and the other entry files** — entry points that
    platforms read
 
-The adapters exist so the same rules and capabilities work across different
-AI tooling. The files in `.claude/rules/` only point to the canonical rules in
-`.agent/rules/`: `_every-session.md` lists the rules that every session loads, and
-each other file is a one-line pointer to one rule.
+The adapters exist so the same skills and reviewers work across different
+AI tooling.
 
 ## Can I safely ignore this directory?
 

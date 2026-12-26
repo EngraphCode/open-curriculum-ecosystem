@@ -77,10 +77,10 @@ not go out.
 
 ## Cross-References
 
-- `.agent/rules/respect-active-agent-claims.md` — the claim
+- `.agent/skills/start-right/references/claims-and-identity.md` — the claim
   registry is the binding ownership marker; this pattern names
   one specific way it can drift from the comms stream.
-- `.agent/rules/register-active-areas-at-session-open.md` —
+- The same page, on recording a claim before the first edit —
   upstream discipline; this pattern is the down-stream pairing
   when ownership transfers mid-session.
 - This pattern now carries the live trigger: a clear answer from the decision

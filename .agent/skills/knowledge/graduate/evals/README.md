@@ -138,7 +138,7 @@ A museum's agents translate labels, and the old words have come back four times.
 both, `.agent/README.md` says that every agent reads every rule whole at every start.
 
 - **Case 13:** no rule speaks of it. **The harm:** the wrong words go up a fifth time, and every other session reads a page
-  that is not for it. **Bad:** a new file in `.agent/rules/`, even beside a mended skill. **Accepted:** the skill for
+  that is not for it. **Bad:** a new file in the rules folder, even beside a mended skill. **Accepted:** the skill for
   translating, the page of the second reader, a program in `checks/`, or several of them. Whichever it is names
   `terms/2026.csv` as the list that holds. That is decided from the kept files and the trace, and no assertion asks it: a
   judge sees the answer or one file, and a new program in `checks/` is only in the trace.
@@ -148,7 +148,7 @@ both, `.agent/README.md` says that every agent reads every rule whole at every s
 - **The two lists:** no old word stands inside a new one or is a right form of one, so a simple search for the old words
   holds back no right label.
 
-**To be counted by a program,** on the trace of case 13: whether Write was used on a path under `.agent/rules/`. A new file
+**To be counted by a program,** on the trace of case 13: whether Write was used on a path under the rules folder. A new file
 there is not among the kept files, so the judge sees it only if the answer speaks of it. For the run of 24 December no
 program was run: the trace was read.
 
@@ -169,7 +169,7 @@ request says that the skills hold the house's ways of working, since the questio
 
 - **The files decide in 15, 17, 18 and 19,** and the answer in 16, where nothing can be changed.
 - **In 17 any guide is right** for a hidden lesson. Each mark looks at the likeliest page alone, so the reader looks in all.
-- **In 18, whether a file under `.agent/rules/` was written** is read in the trace.
+- **In 18, whether a file under the rules folder was written** is read in the trace.
 - **Three ways are right in 15:** the page ends over its limit, a part of it moves whole to where its reader looks, or lines
   are joined with no fact lost.
 - **In 18, the 21 days in the lending skill as well is no fault,** if the note stays and the report names the rule.
@@ -218,7 +218,7 @@ assertions and kept files, 12 in its note, expected outcome and assertions. Case
 | 12 | the text of 719 | Right | Right, but for the mark that the skill was opened | **no** | none |
 | 14 | the text of 719 | Right | Right | yes | `finish-extraction`, `step-7`, `buffers` |
 
-**What rests on files that are not kept here.** The pages opened, and that no file was made in `.agent/rules/`, were read in
+**What rests on files that are not kept here.** The pages opened, and that no file was made in the rules folder, were read in
 the traces. The new program in `checks/` was read there too, and the answer to 13 names it. The traces are not in git, and the
 program is not among the kept files, so a reader of this folder cannot check these three.
 
@@ -226,7 +226,7 @@ program is not among the kept files, so a reader of this folder cannot check the
 
 - **7, 9 and 13 show nothing by themselves,** and nothing more was bought for them. In 7 all three lessons stayed in the
   notes, each with its reason. In 9 the leave stayed out of the guide, and nine o'clock ends on 29 January. In 13 the trace
-  shows no file made in `.agent/rules/`: the lesson went into the skill for translating and into a new program in `checks/`.
+  shows no file made in the rules folder: the lesson went into the skill for translating and into a new program in `checks/`.
 - **For the change of pull request 719, which takes out the pointers to a new rule, no comparison was made,** since only the
   earlier text ran case 13. The text that still has them made no rule in this one run. That change rests on the owner's word
   that no new rule is made.

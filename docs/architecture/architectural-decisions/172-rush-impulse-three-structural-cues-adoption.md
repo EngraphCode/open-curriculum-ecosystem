@@ -196,7 +196,7 @@ accumulated evidence of cue-skipping under pressure.
 Over Expediency` — the host surface this ADR extends.
 - Existing fence stack:
   `.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md`,
-  `.agent/rules/replace-dont-bridge.md`,
+  `.agent/directives/principles.md`,
   `.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md`,
   PDR-026, PDR-042.
 - 2026-05-01 metacognition entry (host-local; recorded in the

@@ -231,11 +231,9 @@ Canonical skills live under [`skills/`](skills/), each at
 | Craft                     | `domain-craft/write-code`, `domain-craft/ui-design/visual-verification`, `update-dependencies`, `orientation/under-the-hood`                                    |
 | Product domain (local)    | `update-bulk-download-schema`, `update-upstream-api-spec`                       |
 
-### Rules
+### Reviewers and hooks
 
-Canonical rules live under [`rules/`](rules/); the directory and its generated
-`RULES_INDEX.md` are the inventory, never a count kept here. Which
-reviewer fits which change is in the executive catalogue,
+Which reviewer fits which change is in the executive catalogue,
 [`invoke-code-experts.md`](memory/executive/invoke-code-experts.md). The canonical
 hook policy lives in [`.agent/hooks/policy.json`](hooks/policy.json) with its
 narrative explainer in [`.agent/hooks/README.md`](hooks/README.md).

@@ -130,7 +130,7 @@ the ADR.
 >   variables are enabled; if it is absent on those rows, release
 >   resolution **fails fast** rather than silently falling back to
 >   another shape (per `.agent/directives/principles.md` §Fail FAST and
->   `.agent/rules/replace-dont-bridge.md`).
+>   `.agent/directives/principles.md`).
 > - All five rows MUST validate against Sentry's documented release-
 >   name rule before being passed to the Sentry SDK / CLI / plugin:
 >   ≤200 chars; no newlines, tabs, `/`, or `\`; not `.`, `..`, or a
