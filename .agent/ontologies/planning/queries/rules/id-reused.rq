@@ -1,4 +1,4 @@
-# Compares each plan with the one that has its id on the main branch: they are two plans where the levels differ, or where the title, the file and every part but the link to the parent do.
+# Compares each plan with the one that has its id on the main branch: they are two plans where the levels differ, or where the title and the file do and no part but the link to the parent has the id and the words that it had.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -14,11 +14,14 @@ WHERE {
       && NOT EXISTS {
         ?subject ?held ?part .
         FILTER(?held != plan:serves)
-        ?mark plan:markOf ?part .
-        GRAPH plan:onMain { ?subject ?holds ?part }
+        ?mark plan:markOf ?part ; plan:textMark ?text .
+        GRAPH plan:onMain {
+          ?subject ?holds ?part .
+          ?before plan:markOf ?part ; plan:textMark ?text .
+        }
       }
     )
   )
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("On the main branch this `id` is that of another plan, \"", ?was, "\" in ", ?file, ". An `id` stays with one plan, or all that names the old plan would mean this one. If this is a new plan, write `id: new` for it and for each of its parts, and run `pnpm agent-tools:plans --stamp` with the same roots. If it is the old plan under another title and in another file, put back the `id` of each part that it still has.") AS ?message)
+  BIND(CONCAT("On the main branch this `id` is that of another plan, \"", ?was, "\" in ", ?file, ". An `id` stays with one plan, or all that names the old plan would mean this one. If this is a new plan, write `id: new` for it and for each of its parts, and run `pnpm agent-tools:plans --stamp` with the same roots. If it is the old plan under another title and in another file, put back the `id` of each part that it still has, and leave the words of one of them, or its title, as they were until the next change.") AS ?message)
 }

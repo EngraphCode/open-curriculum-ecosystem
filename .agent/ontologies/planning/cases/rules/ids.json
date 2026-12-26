@@ -242,6 +242,88 @@
               "to": "other/strategic-plans/anew.md"
             }
           ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/anew.md"
+          ],
+          "changes": [
+            {
+              "do": "main has a second strategic plan, a sketch"
+            },
+            {
+              "do": "its id is another"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "title: More loans\n",
+              "to": "title: Other loans\n"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "\n# More loans\n",
+              "to": "\n# Other loans\n"
+            },
+            {
+              "move": "example/strategic-plans/more.md",
+              "to": "example/strategic-plans/anew.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "other/strategic-plans/anew.md"
+          ],
+          "changes": [
+            {
+              "do": "main has a second strategic plan, a sketch"
+            },
+            {
+              "do": "its id is another"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "title: More loans\n",
+              "to": "title: Other loans\n"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "\n# More loans\n",
+              "to": "\n# Other loans\n"
+            },
+            {
+              "move": "example/strategic-plans/more.md",
+              "to": "other/strategic-plans/anew.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/anew.md"
+          ],
+          "changes": [
+            {
+              "do": "main has a second strategic plan, a sketch"
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/anew.md",
+              "title": "More loans"
+            },
+            {
+              "remove": "example/strategic-plans/more.md"
+            },
+            {
+              "in": "example/strategic-plans/anew.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: sketch\nplace: 2"
+            },
+            {
+              "in": "example/strategic-plans/anew.md",
+              "from": "serves:\n  - id: b000000a-",
+              "to": "serves:\n  - id: b0000009-"
+            }
+          ]
         }
       ],
       "twins": [
@@ -268,21 +350,22 @@
             "do": "main has a second strategic plan, a sketch"
           },
           {
-            "do": "its id is another"
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/anew.md",
+            "title": "Other loans"
           },
           {
-            "in": "example/strategic-plans/more.md",
-            "from": "title: More loans\n",
-            "to": "title: Other loans\n"
+            "remove": "example/strategic-plans/more.md"
           },
           {
-            "in": "example/strategic-plans/more.md",
-            "from": "\n# More loans\n",
-            "to": "\n# Other loans\n"
+            "in": "example/strategic-plans/anew.md",
+            "from": "state: active\nplace: 1",
+            "to": "state: sketch\nplace: 2"
           },
           {
-            "move": "example/strategic-plans/more.md",
-            "to": "example/strategic-plans/anew.md"
+            "in": "example/strategic-plans/anew.md",
+            "from": "serves:\n  - id: b000000a-",
+            "to": "serves:\n  - id: b0000009-"
           }
         ],
         [
@@ -477,6 +560,28 @@
               "to": "state: sketch\nplace: 2"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/names.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/work-plans/list.md"
+            },
+            {
+              "write": "example/work-plans/names.md",
+              "text": "{{a work plan with the id of the list}}"
+            },
+            {
+              "in": "example/work-plans/names.md",
+              "from": "{new1}",
+              "to": "{list-d}"
+            }
+          ]
         }
       ],
       "twins": [
@@ -529,6 +634,11 @@
             "in": "example/work-plans/names.md",
             "from": "{new1}",
             "to": "{list-d}"
+          },
+          {
+            "in": "example/work-plans/names.md",
+            "from": "question: Who gives a tool its name?\n    answer: Its owner.",
+            "to": "question: In which order do the tools stand?\n    answer: By name."
           }
         ]
       ]
@@ -660,6 +770,56 @@
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - id: {list-d}\n    question",
+              "to": "  - id: {new2}\n    question"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "decisions:\n",
+              "to": "decisions:\n  - id: {list-d}\n    question: In which order do the tools stand?\n    answer: By name.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "decisions:\n",
+              "to": "decisions:\n  - id: {new5}\n    question: Which tools does the list leave out?\n    answer: None.\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{new5}",
+              "to": "{new6}"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-d}",
+              "to": "{new5}"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{new6}",
+              "to": "{list-d}"
+            }
+          ]
         }
       ],
       "twins": [
@@ -714,13 +874,58 @@
           },
           {
             "in": "example/work-plans/list.md",
-            "from": "  - id: {list-d}\n    question",
-            "to": "  - id: {new2}\n    question"
+            "from": "  - id: {list-d}\n    question: In which order do the tools stand?\n    answer: By name.\n",
+            "to": "  - id: {new2}\n    question: Which tools does the list leave out?\n    answer: None.\n"
           },
           {
             "in": "example/work-plans/label.md",
             "from": "decisions:\n",
             "to": "decisions:\n  - id: {list-d}\n    question: In which order do the tools stand?\n    answer: By name.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "decisions:\n",
+            "to": "decisions:\n  - id: {new5}\n    question: Which tools does the list leave out?\n    answer: None.\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "answer: None.",
+            "to": "answer: The broken ones."
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "answer: By name.",
+            "to": "answer: By size."
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "find_first:\n",
+            "to": "find_first:\n  - id: {new3}\n    path: example/docs/guide.md\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{new3}\n    path: example/docs/guide.md",
+            "to": "{new3}\n    path: example/docs/"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "find_first:\n",
+            "to": "find_first:\n  - id: {new3}\n    path: example/docs/guide.md\n"
           }
         ]
       ]

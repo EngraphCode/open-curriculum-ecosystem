@@ -1,4 +1,4 @@
-# Compares each part of a plan whose id the main branch does not have with each part that the main branch has in the same plan and that is gone, by the marks of what they say.
+# Compares each part of a plan with each part that the main branch has in the same plan, by the marks of what they say. An id has changed where what stood under it stands under another alone, and that other said something else on the main branch, or was not there.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -11,12 +11,16 @@ WHERE {
     ?holder ?held ?was .
     ?mark plan:markOf ?was ; plan:textMark ?text .
   }
-  FILTER NOT EXISTS { ?was a ?still }
-  BIND(STRAFTER(STR(?was), "/planning/") AS ?before)
   ?plan (plan:hasCriterion|plan:hasDecision|plan:hasCheckpoint|plan:hasStage|plan:hasPullRequest)* ?holds .
   ?holds ?held ?subject .
   ?beside plan:markOf ?subject ; plan:textMark ?text .
-  FILTER NOT EXISTS { GRAPH plan:onMain { ?subject a ?then } }
+  FILTER NOT EXISTS {
+    ?plan (plan:hasCriterion|plan:hasDecision|plan:hasCheckpoint|plan:hasStage|plan:hasPullRequest)* ?still .
+    ?still ?held ?was .
+    ?same plan:markOf ?was ; plan:textMark ?text .
+  }
+  FILTER NOT EXISTS { GRAPH plan:onMain { ?then plan:markOf ?subject ; plan:textMark ?text } }
+  BIND(STRAFTER(STR(?was), "/planning/") AS ?before)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("The part with the `id` ", STRAFTER(STR(?subject), "/planning/"), " has the `id` ", ?before, " on the main branch, and says the same there. A part keeps its `id`, as a plan does. Put the old one back, here and wherever this plan names it. Look at the part that this one stands in too: its `id` may have changed with it.") AS ?message)
+  BIND(CONCAT("The part with the `id` ", STRAFTER(STR(?subject), "/planning/"), " has the `id` ", ?before, " on the main branch, and says the same there. A part keeps its `id`, as a plan does. Put the old one back, here and wherever this plan names it. If it now stands with other words, or in another plan, give those another `id`. Look at the part that this one stands in too: its `id` may have changed with it.") AS ?message)
 }

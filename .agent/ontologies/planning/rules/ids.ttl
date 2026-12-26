@@ -13,12 +13,12 @@ rule:card-never-changed a plan:Rule ;
 
 rule:id-changed a plan:Rule ;
   dcterms:identifier "01a2aea3-130b-7c26-87e0-74608f70949f" ;
-  rdfs:comment "Compares the id of each plan with the id that the same file, or the one that it was moved from, had on the main branch, and with the id of each plan of the same level and title that main has and that is gone." ;
+  rdfs:comment "Compares the id of each plan with the id that the same file, or the one that it was moved from, had on the main branch, and with the id of each plan of the same level that main has, that is gone, and whose title or a part of which, but for the link to the parent, this plan has." ;
   sh:severity sh:Violation .
 
 rule:id-reused a plan:Rule ;
   dcterms:identifier "01a2b07e-257d-755a-8831-7eedf4501ead" ;
-  rdfs:comment "Compares each plan with the one that has its id on the main branch: they are two plans where the levels differ, or where the title, the file and every part but the link to the parent do." ;
+  rdfs:comment "Compares each plan with the one that has its id on the main branch: they are two plans where the levels differ, or where the title and the file do and no part but the link to the parent has the id and the words that it had." ;
   sh:severity sh:Violation .
 
 rule:id-time a plan:Rule ;
@@ -28,7 +28,7 @@ rule:id-time a plan:Rule ;
 
 rule:part-id-changed a plan:Rule ;
   dcterms:identifier "01a2b080-7edf-7d08-97e3-e91371344eee" ;
-  rdfs:comment "Compares each part of a plan whose id the main branch does not have with each part that the main branch has in the same plan and that is gone, by the marks of what they say." ;
+  rdfs:comment "Compares each part of a plan with each part that the main branch has in the same plan, by the marks of what they say. An id has changed where what stood under it stands under another alone, and that other said something else on the main branch, or was not there." ;
   sh:severity sh:Violation .
 
 rule:uuid-form a plan:Rule ;
