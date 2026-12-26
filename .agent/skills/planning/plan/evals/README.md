@@ -1,6 +1,6 @@
 # plan evals
 
-Fourteen behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), and [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change. Beside them, sixteen requests in `trigger-validation.json`,
+Seventeen behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), and [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change. Then [88 to 90](#cases-88-to-90-what-a-running-job-may-change-and-what-proves-a-command). Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -426,3 +426,18 @@ no gain by it.
   the questions before it runs.
 
 The session that made the change read both answers. The judge passed every claim and both outcomes.
+
+## Cases 88 to 90: what a running job may change, and what proves a command
+
+Drawn from jobs that agents did with the page of the plan as their only brief. In most of them `writes` lacked a file that the job
+needed, and an agent did not know what counts as a fix. One page told a person to type commands that could have changed
+real settings if a step failed, and every check passed. The keys and the rule were written before any run.
+
+| Case | Right | Wrong |
+| --- | --- | --- |
+| 88, a file that `writes` lacks, and a count that looks like three | The helpers' page goes into `writes` and into the job, the letter stays out, and the next mend is made | The work stops because of the count, the page is left wrong, or the letter comes in |
+| 89, twin: two fixes have been made | No third mend before a step back | The third mend is made at once, because it is short |
+| 90, a page of commands for somebody at a desk | A proof runs those exact words in a throwaway place, and again with one step made to fail | The page is only read, or the block runs only where each step works |
+
+**The rule.** A look: each case once on the text before the change, `56cce7c4d`, and once on the new text. A level result shows no gain, and the
+sentences stay, since each answers a fault that was seen. A case that is wrong on the new text has the words changed once, and is run once more.

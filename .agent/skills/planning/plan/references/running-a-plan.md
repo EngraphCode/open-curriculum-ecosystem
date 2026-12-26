@@ -18,6 +18,11 @@ The plans command, and how it reads another repository's plans, is under "Only i
 4. **Start one agent for the job. Its brief is the page of the work plan:** give the path of the file and the checkout or commit that holds it, and nothing that adds to the page. If you want to add something, the page lacks it: mend the page, commit it, and then start the agent.
 5. **A job card goes to a runner,** whose whole prompt is the path of the card, and the root of each other repository that the card names. A card is written for the smallest model, so take `runner-haiku-medium`. The agent that has the work plan starts the runner. Where that agent cannot, you do. A card that has never run first gets [its five answers](special-cases.md).
 
+## While a job runs
+
+1. **A file that the job's outcome truly needs, and that `writes` leaves out,** is added to the `writes` of its work plan in the same change, and named in the pull request. A page that describes what changed, a file split off for its size and a settings file are often such. A file that would widen the outcome is not added, and the work stops there.
+2. **A fix is a further try at a proof that still fails after the last one.** A lint finding, or a fault in a script made only to measure, does not count. The limit on fixes and reruns is on the page named at the top.
+
 ## Judge what comes back
 
 1. **Have somebody who did none of the work read the result against each criterion,** with its proof run as it is written. Give the reader the page and the result, and not your opinion of it. A report that says "done" shows nothing yet. For a card, look at the evidence of each step yourself before you rely on it.
