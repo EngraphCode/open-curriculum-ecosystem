@@ -501,7 +501,8 @@ Case 90 shows no gain on the files, and case 92 none on the commands: they stay 
 were run once each on an older wording of it, "a card that is replaced", and both are right (`results/2026-12-26T20-35-41Z`, `results/2026-12-26T20-36-26Z`). Neither holds a card, so they show only that the
 rest of the count held. The session that changed the words read the answers.
 
-**The sentence on a command has moved since,** from the core to the page on special cases, which the core names, to make room. Its words are the same.
+**The sentence on a command has moved since,** from the core to the page on special cases, which the core names, to make room. Its words are the same. Case 92 was run
+once on the text with the sentence there, and is right (`results/2026-12-26T21-01-50Z`): its proofs run the exact words in a throwaway home, with each step made to fail in turn.
 
 ## Cases 93 to 96: a request on every level, no goal left behind, and nothing before its turn
 
