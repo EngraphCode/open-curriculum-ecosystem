@@ -1066,3 +1066,16 @@ Two days, one lane, compacted several times. One instance each.
 - `skill:proportionality` missed: each refusal of the guard was sized alone, and what the row of them
   cost together was looked at only near the end.
 - `skill:field-notes` missed: these notes were written at the close.
+
+## 2026-12-26 — an Implementer for Quoll weaves Quietude (a1e2b5): removing a worktree after a merge
+
+_Waits for:_ nothing. Both steps already stand in `.agent/rules/worktree-hygiene.md`; this is a case
+where they paid. Told to the writer by the Coordinator, and not seen by the writer.
+
+- **The look at ignored files saved what no warning would have.** After pull request 853 had merged,
+  its two worktrees were removed. The look came first, and found traces of eval runs that
+  `git worktree remove` would have deleted and said nothing about. They were copied to the session's
+  scratch folder before the removal.
+- **"Uncommitted" was not "unsaved".** The second worktree held 17 uncommitted files. Each was matched
+  by its blob hash to a version in `main`'s history, and then cleared under the standing grant for
+  proven paths.
