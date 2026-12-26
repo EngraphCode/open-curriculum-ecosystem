@@ -2,6 +2,7 @@
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
+# "something under no field" is what main held in a second front matter, where an agreement may have stood.
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   {
@@ -10,7 +11,7 @@ WHERE {
       UNION
       { ?subject plan:leftOut plan:hasAgreement }
       UNION
-      { ?subject plan:leftOutWord ?old . FILTER(STRSTARTS(?old, "agreed")) }
+      { ?subject plan:leftOutWord ?old . FILTER(STRSTARTS(?old, "agreed") || ?old = "something under no field") }
     }
     ?subject a ?level .
     # The same agreement, in every part. A mark is of what could be read, so what could not be is asked for too.
@@ -18,7 +19,7 @@ WHERE {
       ?subject plan:hasAgreement ?same .
       ?mark plan:markOf ?same ; plan:textMark ?text .
       GRAPH plan:onMain { ?subject plan:hasAgreement ?same . ?mark plan:textMark ?text }
-      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:leftOutWord ?word } FILTER(STRSTARTS(?word, "agreed")) }
+      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:leftOutWord ?word } FILTER(STRSTARTS(?word, "agreed") || ?word = "something under no field") }
     }
     # One with an id of its own, later than the latest moment that any time typed there can mean.
     FILTER NOT EXISTS {

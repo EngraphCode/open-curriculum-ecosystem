@@ -462,6 +462,22 @@
             { "in": "example/delivery-plans/shelf.md", "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n", "to": "  - id: {new9}\n    at: 2026-01-07T22:00:00Z\n" },
             { "agree": "example/delivery-plans/shelf.md" }
           ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "---\n---\n{{shelf agreed}}---\n" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "---\n---\n{{shelf agreed}}---\n", "to": "---\n" }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "{{shelf agreed}}---\n---\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n---\n" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n---\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n---\n", "to": "{{shelf agreed}}---\n" }
+          ]
         }
       ],
       "twins": [
@@ -535,6 +551,16 @@
           { "mainHeldThis": true },
           { "in": "example/delivery-plans/shelf.md", "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n", "to": "  - id: {new9}\n    at: 2026-01-07T23:00:01Z\n" },
           { "agree": "example/delivery-plans/shelf.md" }
+        ],
+        [
+          { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "---\n---\n{{shelf agreed}}---\n" },
+          { "mainHeldThis": true },
+          { "in": "example/delivery-plans/shelf.md", "from": "---\n---\n{{shelf agreed}}---\n", "to": "{{agreed again}}---\n" }
+        ],
+        [
+          { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "{{shelf agreed}}---\n---\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n---\n" },
+          { "mainHeldThis": true },
+          { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n---\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n---\n", "to": "{{agreed again}}---\n" }
         ]
       ]
     }
