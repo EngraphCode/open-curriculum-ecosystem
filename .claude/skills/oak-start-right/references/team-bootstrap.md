@@ -108,8 +108,7 @@ a Codex one.
    gate-state report is observable, and the rename suggestion has been
    surfaced. Pass the agreed coordination role via `--role <role>`
    (director, peer, marshal, curator, implementer, ...) so the team
-   shape is resolvable from the registry by peers and glance surfaces
-   (such as the statusline session-shape indicators); the vocabulary is
+   shape is resolvable from the registry by peers and glance surfaces; the vocabulary is
    open and honest-by-convention. **If the claim being picked up carries a
    `handoff_record_path` field**, read the named handoff record under
    `.agent/state/collaboration/handoffs/` end to end BEFORE any source

@@ -209,7 +209,10 @@ Deliverable A shares no surface with B and is parallel-safe.
   honesty-gate; the gate reads a role field from claim records — verify oak's
   claim shape first-hand and hand-merge, never assume castr field parity.
   Tests: fresh director-role claim → observing-directed; stale/role-less →
-  observing. Depends: b4-c1.
+  observing. Depends: b4-c1. **2026-12-26:** this item no longer applies. The
+  statusline shows no team shape, so `teamShape` and the reading of the claims
+  are gone from its code. The other mentions of `observing-directed` in this
+  plan, in its decisions and in the B4 criterion, go with it.
 - **ws-b5-c1-feather-badges** — `featherBadge()` per-channel rendering
   REPLACING the single wing: colour ink on U+258C membership bar, U+21C5
   cross-host, U+25CF invalid, overflow badge; keep oak's 3-arg

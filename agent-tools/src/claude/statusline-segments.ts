@@ -67,9 +67,9 @@ export interface StatuslineParts {
   /** Claude Code model display name. */
   readonly model: string | undefined;
   /**
-   * Resolved session coordination shape (own role, team shape, ArcAngel
-   * liveness); undefined when no shape was resolved for the tick, which renders
-   * identically to a soloist with no live rapid channel — no indicators.
+   * Resolved session coordination shape (ArcAngel liveness); undefined when no
+   * shape was resolved for the tick, which renders identically to a session
+   * with no live rapid channel — no wing.
    */
   readonly sessionShape: SessionShape | undefined;
   /**
@@ -149,7 +149,6 @@ export function buildSegments(parts: StatuslineParts, room: number): Segments {
   const identity = formatIdentity(
     parts.identity,
     parts.identityPrefix,
-    parts.sessionShape?.ownRole,
     roomBesideLeastMarks(parts.sessionMarks, room),
   );
   const indicators = formatSessionIndicators(parts.sessionShape);

@@ -2,106 +2,57 @@
  * Coordination-indicator formatting for the Claude Code statusline.
  *
  * @remarks
- * Owns the glanceable coordination vocabulary — the Director demark on the
- * identity, the team-shape icon, and the ArcAngel wing — separated from the
- * layout composition in `statusline-render.ts` so each file holds one concern
- * and the glyph set can grow without pressing the renderer's size budget.
+ * Owns the identity segment and the ArcAngel wing, separated from the layout
+ * composition in `statusline-render.ts` so each file holds one concern.
  * Holds no I/O: it formats from an already-resolved {@link SessionShape}.
  *
  * @packageDocumentation
  */
 
-import { DIM, MAGENTA, RESET } from './statusline-ansi.js';
+import { MAGENTA, RESET } from './statusline-ansi.js';
 import { type SessionShape } from './statusline-session-shape.js';
 import { cutTo, widthOf } from './statusline-width.js';
 
-/**
- * Session-shape indicator glyphs — five verified in the owner's terminals
- * (2026-06-13): DIRECTOR_MARK, TEAM_DIRECTED_ICON, TEAM_PEER_ICON, TEAM_SOLO_ICON,
- * ARC_WING. The original peer glyph U+1F465 (busts) tofu'd and was replaced by
- * U+1F91D. TEAM_OBSERVING_ICON (U+1F440, eyes) was added 2026-06-14 for the
- * non-member "others are active here" shape and is PENDING owner terminal
- * verification. ASCII fallbacks if a font regresses: `[D]` `[T]` `[P]` `[S]`
- * `[A]` `[o]`.
- */
-const DIRECTOR_MARK = '\u{1F9ED}';
-const TEAM_DIRECTED_ICON = '\u{1F46A}';
-const TEAM_PEER_ICON = '\u{1F91D}';
-const TEAM_SOLO_ICON = '\u{1F9CD}';
-const TEAM_OBSERVING_ICON = '\u{1F440}';
+/** The ArcAngel wing (a feather). ASCII fallback if a font regresses: `[A]`. */
 const ARC_WING = '\u{1FAB6}';
 
 /** The fewest columns in which a cut name still shows anything: one letter and the mark of the cut. */
 const LEAST_CUT_NAME = 2;
 
 /**
- * Format the identity segment as `<name> (<session_id_prefix>)`, suffixing the
- * Director demark when this session's fresh claim carries the director role.
+ * Format the identity segment as `<name> (<session_id_prefix>)`.
  * The prefix is the cross-repo join key (names are per-estate derivations —
  * inter-Practice protocol, identity-display clause); a missing prefix renders
  * `unknown` per PDR-027 rather than dropping silently. Undefined identity drops
- * the whole segment (and the demark with it — a directorship needs an identity
- * to resolve). Deliberate MCP-145 hold-out: a single-identity view renders the
+ * the whole segment. Deliberate MCP-145 hold-out: a single-identity view renders the
  * bare join key, never the display token — nothing to disambiguate, and the
  * operator's paste value must be the join key.
  *
  * @param room - The columns that the segment may take; the name is cut short to
- *   fit, and where not even its start fits, the prefix and the demark go.
+ *   fit, and where not even its start fits, the prefix goes.
  */
 export function formatIdentity(
   identity: string | undefined,
   identityPrefix: string | undefined,
-  ownRole: string | undefined,
   room: number,
 ): string | undefined {
   if (identity === undefined) {
     return undefined;
   }
-  const demark = ownRole === 'director' ? ` ${DIRECTOR_MARK}` : '';
   const prefix = ` (${identityPrefix ?? 'unknown'})`;
-  const nameRoom = room - widthOf(prefix + demark);
+  const nameRoom = room - widthOf(prefix);
   if (widthOf(identity) <= nameRoom) {
-    return `${MAGENTA}${identity}${prefix}${RESET}${demark}`;
+    return `${MAGENTA}${identity}${prefix}${RESET}`;
   }
   return nameRoom < LEAST_CUT_NAME
     ? `${MAGENTA}${cutTo(identity, room)}${RESET}`
-    : `${MAGENTA}${cutTo(identity, nameRoom)}${prefix}${RESET}${demark}`;
+    : `${MAGENTA}${cutTo(identity, nameRoom)}${prefix}${RESET}`;
 }
 
 /**
- * Format the team-shape icon and ArcAngel wing as one segment, or undefined
- * when there is nothing to show — only an unknown shape (or no resolved shape)
- * with no live channel renders blank; a confident solo carries its own marker.
+ * Format the ArcAngel wing, or undefined when no rapid channel is live for this
+ * session or no shape was resolved.
  */
 export function formatSessionIndicators(shape: SessionShape | undefined): string | undefined {
-  if (shape === undefined) {
-    return undefined;
-  }
-  const team = teamIcon(shape.teamShape);
-  const wing = shape.arcActive ? ARC_WING : undefined;
-  const indicators = [team, wing].filter((glyph) => glyph !== undefined).join(' ');
-  return indicators.length === 0 ? undefined : indicators;
-}
-
-/**
- * Map a resolved team shape to its glyph: `solo` shows its own marker;
- * `observing` (others active, this session not registered) shows a dimmed eyes
- * glyph — distinct from membership and deliberately quieter, so the glance
- * reads as "be collision-aware" rather than "you are on a team"; `unknown`
- * shows nothing (an unreadable surface reads as absence, never a false solo).
- */
-function teamIcon(teamShape: SessionShape['teamShape']): string | undefined {
-  if (teamShape === 'directed') {
-    return TEAM_DIRECTED_ICON;
-  }
-  if (teamShape === 'peer') {
-    return TEAM_PEER_ICON;
-  }
-  if (teamShape === 'solo') {
-    return TEAM_SOLO_ICON;
-  }
-  if (teamShape === 'observing') {
-    return `${DIM}${TEAM_OBSERVING_ICON}${RESET}`;
-  }
-  return undefined;
+  return shape?.arcActive === true ? ARC_WING : undefined;
 }

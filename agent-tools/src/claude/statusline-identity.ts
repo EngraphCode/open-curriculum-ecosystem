@@ -4,7 +4,7 @@
  *
  * @remarks
  * Reads the JSON object Claude Code passes on stdin and prints the statusline.
- * It renders the agent identity (with coordination glyphs), the model, context %
+ * It renders the agent identity (with the ArcAngel wing), the model, context %
  * and working branch, the working location, and — in a team checkout with linked
  * worktrees — the shared coordination branch on its own row.
  *
@@ -19,15 +19,15 @@
  * agent-identity name (PDR-027) comes from the function behind the
  * `agent-identity` CLI, called in this process: a start of that program costs
  * more than all the rest of a redraw. Git facts come from {@link gatherGitFacts}
- * against the working directory in the payload; the session-shape glyphs from two
- * cheap reads of the primary checkout's coordination state. The marks `Lead` and `finished:`
+ * against the working directory in the payload; the ArcAngel wing from one cheap
+ * listing of the primary checkout's rapid channels. The marks `Lead` and `finished:`
  * come from `lead.txt`, in the primary checkout of the folder the session was
  * started in (see `statusline-session-marks-io.ts`).
  *
  * Failure handling is split by segment. The **location facts** (working branch,
  * coordination branch) fail LOUD — an unexpected git error renders a visible
  * token, never a silent fallback (see `statusline-git-io.ts`). **Cosmetic**
- * details (dirty mark, worktree name, coordination glyphs) degrade to absent. A
+ * details (dirty mark, worktree name, ArcAngel wing) degrade to absent. A
  * top-level guard renders a loud token rather than crashing the adapter to a
  * blank line. (Loud surfacing of git *failures* is distinct from making a
  * session's working location correct when its cwd is not the agent's worktree —
@@ -36,15 +36,13 @@
  * @packageDocumentation
  */
 
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readdirSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, join, relative } from 'node:path';
 
 import { agentIdentityCliEnvironmentFromProcessEnv } from '../bin/agent-identity-cli-environment.js';
 import { runAgentIdentityCli } from '../bin/agent-identity-cli.js';
 import { sessionIdPrefix } from '../collaboration-state/identity.js';
-import { parseCollaborationRegistry } from '../collaboration-state/state-parsers.js';
-import { type CollaborationRegistry } from '../collaboration-state/types.js';
 import {
   createProcessTable,
   createSessionFolder,
@@ -100,8 +98,8 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
     {
       identity,
       // The PDR-027 cross-repo join key, derived by the one canonical helper.
-      // Not folded into `identity`: the raw name below also feeds session-shape
-      // registry matching, which matches on the bare agent_name.
+      // Not folded into `identity`: the raw name below also feeds the
+      // session shape, which matches channel names on the bare name.
       identityPrefix,
       sessionMarks: gatherSessionMarks(process.env.CLAUDE_PROJECT_DIR, identityPrefix),
       dir: basename(cwd),
@@ -172,11 +170,11 @@ function deriveIdentity(seed: string | undefined): string | undefined {
 }
 
 /**
- * Gather the session-shape inputs and resolve the coordination indicators for
- * this tick, against the PRIMARY checkout root (resolved by {@link gatherGitFacts}
- * — a worktree seat must read the live registry, not its own checked-out copy).
- * These reads soft-fail to undefined: the coordination GLYPHS are best-effort
- * glances, distinct from the load-bearing location facts.
+ * Gather the session-shape inputs and resolve the ArcAngel wing for this tick,
+ * against the PRIMARY checkout root (resolved by {@link gatherGitFacts} — a
+ * worktree seat must read the live channels, not its own checked-out copy).
+ * The read soft-fails to undefined: the wing is a best-effort glance, distinct
+ * from the load-bearing location facts.
  */
 function gatherSessionShape(
   primaryRoot: string | undefined,
@@ -184,26 +182,9 @@ function gatherSessionShape(
 ): SessionShape {
   return resolveSessionShape({
     ownAgentName,
-    registry: primaryRoot === undefined ? undefined : readActiveClaimsRegistry(primaryRoot),
     experimentsListing: primaryRoot === undefined ? undefined : listExperiments(primaryRoot),
     nowIso: new Date().toISOString(),
   });
-}
-
-/**
- * Read and parse the active-claims registry from the primary checkout;
- * undefined when the file is absent or unparsable (the session-shape
- * resolver treats that as no visible team).
- */
-function readActiveClaimsRegistry(primaryRoot: string): CollaborationRegistry | undefined {
-  let text: string;
-  try {
-    text = readFileSync(join(primaryRoot, '.agent/state/collaboration/active-claims.json'), 'utf8');
-  } catch {
-    return undefined;
-  }
-  const parsed = parseCollaborationRegistry(text);
-  return parsed.ok ? parsed.value : undefined;
 }
 
 function listExperiments(primaryRoot: string): readonly ExperimentsEntry[] | undefined {

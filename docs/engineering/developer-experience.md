@@ -76,15 +76,9 @@ state support, and deliberately drops what is absent.
   `needs you: ? · Kestrel` that others may wait too: see
   [Where the `needs you:` line comes from](#where-the-needs-you-line-comes-from).
 - **Identity row** — the session's derived agent name and join-key
-  prefix, e.g. `Panther rides Midnight (7efb00)`, with coordination
-  glyphs:
-  - 🧭 — this session holds the Director seat (renders while the
-    session's director-role claim is fresh in the collaboration
-    registry);
-  - 👪 / 🤝 / 🧍 — team shape: directed team / peers / confident solo;
-  - 👀 — others are active and this session is not registered
-    (be collision-aware);
-  - 🪶 — a live ArcAngel rapid-comms channel involves this session.
+  prefix, e.g. `Panther rides Midnight (7efb00)`, and 🪶
+  beside it while a live ArcAngel rapid-comms channel involves this
+  session.
 
   Two marks may follow the name: `Lead` on the
   [Lead Coordinator's](../../.agent/sub-agents/roles.md) own session, and
@@ -185,12 +179,12 @@ placeholders (a genuine `0` is a value and renders as `0%`):
   carries `rate_limits` — Claude Code includes it only for Claude.ai
   subscriber auth, only after the first model response in the session.
   Console API-key billing never populates it.
-- The **Director demark and team glyphs** need the collaboration
-  registry to be readable from the primary checkout, and the demark
-  needs the session's own director-role claim to be fresh.
+- The **🪶** needs the rapid-comms folder to be readable from the primary
+  checkout, and a channel there that names this session's agent and was
+  written in the last 30 minutes.
 - The **`Lead` and `finished:` marks** need `lead.txt`. Where the file is
   missing or cannot be read, no mark and no warning is shown.
-- **Cosmetic details** (dirty mark, worktree name, glyphs) degrade to
+- **Cosmetic details** (dirty mark, worktree name, 🪶) degrade to
   absent on read failures; only the location facts fail loud.
 
 #### Environment controls

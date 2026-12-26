@@ -203,10 +203,9 @@ platform adapters alongside (for example `.claude/skills/`); these are the every
 The bar at the bottom of a Claude Code session is a live glance surface:
 a `needs you:` line when any session on the computer waits for you,
 the agent's derived name, with `Lead` on the Lead Coordinator's session and
-`finished: <job>` where a job is signed off, and coordination glyphs (🧭 means
-it holds the Director seat; 👪/🤝/🧍 show the team shape), the model with context and
+`finished: <job>` where a job is signed off, the model with context and
 usage percentages, and the git location including the primary
-checkout's branch. What each row means, why a segment may be absent,
+checkout's branch. What each row and mark means, why a segment may be absent,
 and the environment controls — including a payload-diagnosis log — are
 covered in
 [Developer Experience §The Claude Code statusline](developer-experience.md#the-claude-code-statusline).
