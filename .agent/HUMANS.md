@@ -38,9 +38,9 @@ This repo uses a three-layer model:
    platforms read
 
 The adapters exist so the same rules and capabilities work across different
-AI tooling. If you see similar-looking files in `.claude/rules/` and
-`.agent/rules/`, the `.claude/` version is a one-line pointer to the canonical
-`.agent/` version.
+AI tooling. The files in `.claude/rules/` only point to the canonical rules in
+`.agent/rules/`: `_every-session.md` lists the rules that every session loads, and
+each other file is a one-line pointer to one rule.
 
 ## Can I safely ignore this directory?
 

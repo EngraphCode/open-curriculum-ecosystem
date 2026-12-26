@@ -231,7 +231,7 @@ Use these links by trigger:
   [Troubleshooting][troubleshooting], [Runbook Index][runbook-index] (operational
   procedures — ES index lifecycle, deploy, release, UAT, ingest; PDR-120)
 - Strategy and domain: [Strategy][strategy], [Curriculum Guidance][curriculum],
-  [Experience Recording](../experience/README.md)
+  [Letters and experience files](../skills/checkpoint/references/formation-letter.md)
 - Authoring outward copy: [Editorial Tone](./editorial-tone.md) — apply when
   writing the strategy or the public-facing parts of the README; never
   to plans or developer-facing docs

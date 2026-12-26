@@ -13,7 +13,7 @@ Operationalises
 
 **Continuity-surface edits land as their own session-end commit, never bundled with the cycle commit that produced them.**
 
-Continuity-surface edits include: `field-notes.md`, `repo-continuity.md`, thread next-session records under `threads/`, `pending-graduations.md`, experience files under `.agent/experience/`, comms-event drift, `comms-seen/*.json` watcher state, `active-claims.json` after closures, `closed-claims.archive.json`, and the regenerated `shared-comms-log.md`.
+Continuity-surface edits include: `field-notes.md`, `repo-continuity.md`, thread next-session records under `threads/`, `pending-graduations.md`, comms-event drift, `comms-seen/*.json` watcher state, `active-claims.json` after closures, `closed-claims.archive.json`, and the regenerated `shared-comms-log.md`.
 
 At session-end, the closing agent commits its own continuity-surface drift, new files included and ignored files left out, with a `chore(continuity)` subject, on the branch of the work it belongs to or on the coordination branch, in that branch's own worktree, and pushes it. It makes no handover pull request for it. A lane's worktree needs no commit window, so another agent's window is no reason to leave the drift. In the coordination worktree one seat at a time runs git ([`coordination-branch-rotation`](coordination-branch-rotation.md), Action 5): any other seat names its files to that seat, which commits and pushes them before the writer's session ends. Beyond files so named, this rule gives no leave to commit another agent's files. Only the owner's word to do no git act leaves the drift uncommitted: the agent then names the files to the next agent and to the owner.
 
@@ -24,7 +24,7 @@ Continuity edits are structurally produced AFTER the cycle's product code. They 
 Bundling continuity drift into a cycle commit also conflates two different ratifications:
 
 - Cycle commit ratifies a **tested change**: gates pass, reviewer cadence absorbed, atomic-landing invariant met.
-- Continuity commit ratifies an **observation about the session**: field notes are surprises, thread records are state snapshots, experience files are subjective texture.
+- Continuity commit ratifies an **observation about the session**: field notes are surprises, thread records are state snapshots.
 
 Different acceptance criteria. Bundling them obscures both.
 

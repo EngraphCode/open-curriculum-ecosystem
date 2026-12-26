@@ -60,7 +60,7 @@ guides: [writing the command](running-commands-writing-the-command.md),
 
 - **Filesystem probes use absolute paths — a persistent shell cwd fakes
   vanished files** (2026-07-26): after a `cd` into a workspace, a
-  root-relative `ls .agent/experience/` reports "no such directory" while
+  root-relative `ls` of a folder under `.agent/` reports "no such directory" while
   the file exists, and a `find` from the same cwd "confirms" the vanish. A
   vanished-file conclusion needs a root-anchored (absolute-path) check
   before it is a conclusion.

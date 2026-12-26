@@ -30,9 +30,10 @@ the host renders                    platforms read or can use
 
 Adapters and entry points are independent platform-facing surfaces: each
 references `.agent/` directly, and no entry point consumes an adapter
-directory. A rule in `.claude/rules/` or `.agents/rules/` is a one-line pointer
-back to the canonical version in `.agent/rules/`. Edit the canonical version;
-adapters are regenerated with `pnpm portability:fix` (`pnpm skills:generate`
+directory. A file in `.claude/rules/` or `.agents/rules/` only points back to the
+canonical rules in `.agent/rules/`: `.claude/rules/_every-session.md` lists the rules
+that every Claude session loads, and each other file is a one-line pointer to one rule.
+Edit the canonical version; adapters are regenerated with `pnpm portability:fix` (`pnpm skills:generate`
 for a skill) and checked with `pnpm portability:check`, `pnpm subagents:check`
 and `pnpm skills:check`. The platforms a host renders, and what each has
 wired, are in
@@ -96,7 +97,6 @@ are in §This host.
 | Directory      | Purpose                                                                                                                                                                    |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `memory/`      | Three-mode persistent content — see [`memory/README.md`](memory/README.md): `active/` (knowledge loop), `operational/` (continuity and registers), `executive/` (contracts) |
-| `experience/`  | Qualitative records of what work was like across sessions                                                                                                                  |
 | `research/`    | Research notes and analysis                                                                                                                                                |
 | `evaluations/` | Skill and experiment evaluation logs                                                                                                                                       |
 | `reports/`     | Promoted audits, syntheses and measurement reports                                                                                                                         |

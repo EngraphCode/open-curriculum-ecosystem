@@ -88,8 +88,8 @@ is not work state".
 
 ## Instances filed at the 2026-09-25 consolidation, from six seats' own letters
 
-Read across the experience letters of 2026-09-21 to 2026-09-25 (the files in
-`.agent/experience/` dated 2026-09-21, 2026-09-24 and 2026-09-25), six seats on
+Read across the experience letters of 2026-09-21 to 2026-09-25 (the files
+dated 2026-09-21, 2026-09-24 and 2026-09-25), six seats on
 four lanes each name an instance of this shape in their own words, and each
 names what caught it: an instrument, a peer or the owner, never the seat's own
 label. With the proving day and the two earlier instances that makes

@@ -33,9 +33,9 @@ describe('validateRuleProjections', () => {
     expect(check.issues).toStrictEqual(
       [
         'RULES_INDEX.md',
-        '.claude/rules/alpha.md',
-        '.agents/rules/alpha.md',
+        '.claude/rules/_every-session.md',
         '.claude/rules/beta.md',
+        '.agents/rules/alpha.md',
         '.agents/rules/beta.md',
       ].map((file) => `${file}: missing rule projection (run \`pnpm portability:fix\`)`),
     );
@@ -55,16 +55,42 @@ describe('validateRuleProjections', () => {
   it('reports a hand-edited projection as drifted and restores it in fix mode', async () => {
     const repo = bareRepo();
     await validateRuleProjections(true, repo);
-    repo.files.set('.claude/rules/alpha.md', 'edited by hand\n');
+    repo.files.set('.claude/rules/_every-session.md', 'edited by hand\n');
     const check = await validateRuleProjections(false, repo);
     expect(check.issues).toEqual([
-      ".claude/rules/alpha.md: drifted from the rule's declaration; projections are never hand-edited (run `pnpm portability:fix`)",
+      ".claude/rules/_every-session.md: drifted from the rule's declaration; projections are never hand-edited (run `pnpm portability:fix`)",
     ]);
     const fix = await validateRuleProjections(true, repo);
-    expect(fix.written).toEqual(['.claude/rules/alpha.md']);
-    expect(repo.files.get('.claude/rules/alpha.md')).toBe(
-      'Read and follow `.agent/rules/alpha.md`.\n',
+    expect(fix.written).toEqual(['.claude/rules/_every-session.md']);
+    expect(repo.files.get('.claude/rules/_every-session.md')).toBe(
+      'Read and follow each of these:\n\n- `.agent/rules/alpha.md`\n',
     );
+  });
+
+  it('refuses a list that leaves out a rule that every session loads, and restores it in fix mode', async () => {
+    const repo = bareRepo();
+    await validateRuleProjections(true, repo);
+    repo.files.set('.agent/rules/delta.md', CORE_RULE);
+    repo.files.set('.agents/rules/delta.md', 'Read and follow `.agent/rules/delta.md`.\n');
+    expect((await validateRuleProjections(false, repo)).issues).toContain(
+      ".claude/rules/_every-session.md: drifted from the rule's declaration; projections are never hand-edited (run `pnpm portability:fix`)",
+    );
+    await validateRuleProjections(true, repo);
+    expect(repo.files.get('.claude/rules/_every-session.md')).toContain(
+      '- `.agent/rules/alpha.md`\n- `.agent/rules/delta.md`\n',
+    );
+  });
+
+  it('reads a pointer file of its own for a listed rule as stale and removes it', async () => {
+    const repo = bareRepo();
+    await validateRuleProjections(true, repo);
+    repo.files.set('.claude/rules/alpha.md', 'Read and follow `.agent/rules/alpha.md`.\n');
+    expect((await validateRuleProjections(false, repo)).issues).toStrictEqual([
+      '.claude/rules/alpha.md: no canonical rule renders it (run `pnpm portability:fix` to remove it)',
+    ]);
+    expect((await validateRuleProjections(true, repo)).removed).toStrictEqual([
+      '.claude/rules/alpha.md',
+    ]);
   });
 
   it('reports a projection with no rule behind it as stale and removes it in fix mode', async () => {
@@ -120,7 +146,7 @@ describe('validateRuleProjections', () => {
       '.agent/rules: no canonical rules; refusing to regenerate the rule projections from an empty set',
     ]);
     expect(fix.removed).toStrictEqual([]);
-    expect(empty.files.has('.claude/rules/alpha.md')).toBe(true);
+    expect(empty.files.has('.claude/rules/_every-session.md')).toBe(true);
   });
 
   it('refuses a regular file on the canonical surface that is not a rule, touching nothing', async () => {
@@ -195,13 +221,16 @@ describe('validateRuleProjections', () => {
       repo.files,
       new Map(),
       new Map([
-        ['.claude/rules/alpha.md', { kind: 'unreadable', cause: 'EACCES: permission denied' }],
+        [
+          '.claude/rules/_every-session.md',
+          { kind: 'unreadable', cause: 'EACCES: permission denied' },
+        ],
       ]),
     );
     unreadable.files.set('.claude/rules/beta.md', 'edited by hand\n');
     const fix = await validateRuleProjections(true, unreadable);
     expect(fix.issues).toStrictEqual([
-      '.claude/rules/alpha.md: unreadable (EACCES: permission denied); refusing to regenerate the rule projections',
+      '.claude/rules/_every-session.md: unreadable (EACCES: permission denied); refusing to regenerate the rule projections',
     ]);
     expect(fix.written).toStrictEqual([]);
     expect(unreadable.files.get('.claude/rules/beta.md')).toBe('edited by hand\n');
@@ -210,11 +239,11 @@ describe('validateRuleProjections', () => {
   it('refuses to act when a surface holds a symlink or special entry, so no write follows a link', async () => {
     const repo = fakeProjectionRepo(
       bareRepo().files,
-      new Map([['.claude/rules', { kind: 'foreign', entry: '.claude/rules/alpha.md' }]]),
+      new Map([['.claude/rules', { kind: 'foreign', entry: '.claude/rules/_every-session.md' }]]),
     );
     const fix = await validateRuleProjections(true, repo);
     expect(fix.issues).toStrictEqual([
-      '.claude/rules/alpha.md: not a regular file; the rule surfaces admit regular files only',
+      '.claude/rules/_every-session.md: not a regular file; the rule surfaces admit regular files only',
     ]);
     expect(fix.written).toStrictEqual([]);
     expect(repo.files.has('RULES_INDEX.md')).toBe(false);
@@ -248,11 +277,11 @@ describe('validateRuleProjections', () => {
       bareRepo().files,
       new Map(),
       new Map(),
-      new Set(['.claude/rules/alpha.md']),
+      new Set(['.claude/rules/_every-session.md']),
     );
     const fix = await validateRuleProjections(true, repo);
     expect(fix.issues).toStrictEqual([
-      '.claude/rules/alpha.md: not a regular file at the moment of the write; refusing the projection write',
+      '.claude/rules/_every-session.md: not a regular file at the moment of the write; refusing the projection write',
     ]);
     expect(fix.written).toStrictEqual(['RULES_INDEX.md']);
     expect(repo.files.has('.agents/rules/alpha.md')).toBe(false);

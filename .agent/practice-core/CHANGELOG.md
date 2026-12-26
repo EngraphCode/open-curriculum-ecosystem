@@ -4,6 +4,18 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-26 — letters and experience files are private
+
+- **The change.** `practice.md` and `practice-verification.md` no longer name a folder for
+  experience files in the repository. The files of `.agent/experience/` are removed from it, and
+  letters and experience files are kept in the private records of the project.
+- **Why.** They tell what work was like for an agent and for the people it worked with, and a
+  public repository is no place for that.
+- **What a receiving repo does.** Where it is public, it copies its files to a private place,
+  proves the copy, and only then removes them. Its checkpoint skill says that they are
+  kept in the project's private records, and names no private repository. A lesson taken from such
+  a file is stated afresh, with nothing private in it.
+
 ## [open-curriculum-ecosystem] 2026-12-26 — PDR-065 agrees with the shorter start
 
 - **The change.** PDR-065 has a dated line: in its Mode A, a session reads in full what the host's
