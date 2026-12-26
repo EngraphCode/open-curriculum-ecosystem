@@ -15,7 +15,7 @@
  * - **the exit code says whether there is a verdict**: {@link EXIT_OK};
  *   {@link EXIT_FAILURE} when the refs file cannot be read; {@link EXIT_USAGE}
  *   when the call named none; {@link EXIT_REFUSED} when the push deletes a ref
- *   and sends commits, which the rule `deletions-never-ride-a-push` refuses.
+ *   and sends commits, which is refused.
  *   The hook stops the push on every non-zero code.
  *
  * Explanations for a person go to stderr.
@@ -40,12 +40,11 @@ const DELETIONS_ONLY_NOTICE =
   'pre-push gates to check.\n';
 
 const MIXED_REFUSAL =
-  'push shape: REFUSED. This push deletes a ref and sends commits to another ' +
-  '(rule: deletions-never-ride-a-push).\n' +
+  'push shape: REFUSED. This push deletes a ref and sends commits to another.\n' +
   '  Push the commits on their own, so the gates check them. A person may then delete ' +
   'the refs in a second push.\n' +
   '  An agent never deletes by push: `pnpm agent-tools merge-bot retire --branch <name>` ' +
-  'deletes a merged branch, and the rule gives the route for an abandoned one.\n';
+  'deletes a merged branch. For any other branch, see worktree-hygiene §6.\n';
 
 /** Where the command writes: the verdict word, and the lines for a person. */
 export interface PushShapeOutput {

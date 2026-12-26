@@ -269,10 +269,8 @@ git-landing references. The rule:
 
 - _"event-id for substrate; SHA-prefix for git-landing"_
 
-Codified here for the WS-8 substrate; a follow-on amendment to
-`.agent/rules/sha-prefix-in-collaboration-content.md` should pick
-up the line and apply it repo-wide. The amendment is named as a
-follow-on, not as part of this ADR's substance.
+Codified here for the WS-8 substrate; the line holds repo-wide, and a commit id is written by its
+first nine characters.
 
 ## Mechanism
 
@@ -601,8 +599,7 @@ self-mod-authorisation events: `kind='directed' AND subject ~
 a candidate addition to ADR-183's namespace; not yet ratified,
 and not a precondition for this ADR).
 
-The follow-on amendments named in §Citation discipline (extending
-`.agent/rules/sha-prefix-in-collaboration-content.md`) and in
-§Substrate-as-API schema-versioning reserve (the coordination
-clause when C5 lands) are tracked as future-work items, not
-preconditions for this ADR's Acceptance.
+The follow-on amendment named in §Substrate-as-API
+schema-versioning reserve (the coordination clause when C5 lands)
+is tracked as a future-work item, not a precondition for this
+ADR's Acceptance.

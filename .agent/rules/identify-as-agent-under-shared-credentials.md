@@ -107,7 +107,7 @@ This is the GitHub-surface complement to two mechanisms that already attribute
 agent work elsewhere: the `Co-Authored-By` trailer that the
 [commit-and-push skill](../skills/change-custody/commit-and-push/SKILL-CANONICAL.md) adds to commit messages, and
 the PDR-027 name+UUID identity that
-[`register-identity-on-thread-join`](./register-identity-on-thread-join.md)
+[`claims-and-identity.md`](../skills/start-right/references/claims-and-identity.md)
 carries on internal collaboration state. Outward posts via shared credentials
 had no equivalent; this rule closes that gap.
 
@@ -151,7 +151,7 @@ and those are where the marker matters most. This is a no-exceptions discipline
 
 ## Related Surfaces
 
-- [`register-identity-on-thread-join`](./register-identity-on-thread-join.md) —
+- [`claims-and-identity.md`](../skills/start-right/references/claims-and-identity.md) —
   PDR-027 identity discipline for internal collaboration state.
 - [`use-agent-comms-log`](./use-agent-comms-log.md) — internal comms identity.
 - [PDR-027](../practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md)

@@ -30,6 +30,24 @@ discipline binds to this PDR's tuple format).
 
 ## Amendment Log
 
+- **2026-12-26 — the additive-identity rule stands at the steps that
+  write a row.** A line in the skill that commits, at a session's first
+  records commit, with the page on claims and identity that it opens,
+  and a line over each identity table may take the place of the
+  always-applied rule that §Consequences asks for; the gate at session
+  close and the audit stay. Corollary 3 changes: `agent_name` is always
+  written, and the owner need not choose it. Where a table shows no
+  `id`, name and prefix are the key, as for legacy rows. In records, a
+  name and a prefix that do not agree are reported and not rounded off.
+  This rests on what the owner suggested for routing, 2026-05-05: "the
+  name might change, but the session prefix will not, maybe the routing
+  should use them as a pair. They are not 1:1, the name can change
+  without the prefix changing, and the prefix can change if an identity
+  is preserved across multiple sessions... but still, we have additional
+  information we could use to at least request further information or
+  discuss options". Live routing has since gone by `(agent_name, id)`
+  (PDR-076a).
+
 - **2026-12-23 — the identity row goes with the first records commit.**
   The owner agreed these words: "The row goes on the branch of the
   session's work, with its first records commit there. A session whose

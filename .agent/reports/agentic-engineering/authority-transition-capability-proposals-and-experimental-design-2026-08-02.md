@@ -842,7 +842,6 @@ Reviewers can use these questions without adopting the proposal:
 - [PDR-078 — Liveness-Heartbeat Contract](../../practice-core/decision-records/PDR-078-liveness-heartbeat-contract.md).
 - [PDR-091 — Precedence Is Not Approval](../../practice-core/decision-records/PDR-091-precedence-is-not-approval.md).
 - [PDR-107 — Directive Supersedes and Reconciles ADR](../../practice-core/decision-records/PDR-107-directive-supersedes-and-reconciles-adr.md).
-- [PDR-114 — Knowledge Surfaces Are Curated Suggestions, Not Control-Flow](../../practice-core/decision-records/PDR-114-knowledge-surfaces-are-curated-suggestions-not-control-flow.md).
 - [Curator-pass canonical skill](../../skills-under-assessment/knowledge/curator-pass/SKILL-CANONICAL.md).
 - [Practice lineage](../../practice-core/practice-lineage.md).
 - [Standardising skills research](../../research/agentic-engineering/standardising-skills.md).

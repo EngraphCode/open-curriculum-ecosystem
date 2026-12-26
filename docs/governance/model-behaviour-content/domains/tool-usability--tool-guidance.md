@@ -644,7 +644,8 @@ browseSubject: {
         action: 'Get units for a specific subject and key stage',
         tool: 'get-key-stages-subject-units',
         example: 'get-key-stages-subject-units({ keyStage: "ks2", subject: "maths" })',
-        returns: 'Units organised by year',
+        returns:
+          'Units organised by year, at most the first 20; the tool description names the route to the rest',
       },
       {
         step: 3,
@@ -663,7 +664,7 @@ browseSubject: {
 - **Can an agent see it?** Not separately traced — the words are in live code, but this pass has not traced which registered surface carries them
 - **Where it lives:** `packages/sdks/oak-curriculum-sdk/src/mcp/tool-guidance-workflows.ts`
 - **Who owns the words:** This repository — the words are authored here.
-- **Since the audit baseline:** Unchanged since the audit baseline.
+- **Since the audit baseline:** Expanded since the audit baseline.
 - **Kind of surface:** tool-guidance · **Impact tier:** high-impact
 
 ### C045 — workflow: trackProgression
@@ -1001,12 +1002,7 @@ NOTE: Programme slugs are the full form — `<subject>-<phase>-year-<year>` plus
 **What it says now:**
 
 ```text
-[
-    'get-key-stages-subject-assets',
-    `${ASSET_DOWNLOAD_NOTE}${largePayloadNote(
-      'Narrow with `unit` and/or `type` (asset type), or use `get-lessons-assets` for one lesson.',
-    )}`,
-  ],
+Narrow with `unit` and/or `type` (asset type), or use `get-lessons-assets` for one lesson.
 ```
 
 **What it is for:** Name the real narrowing for the key-stage+subject assets tool so the agent scopes with unit/type or falls back to one lesson.

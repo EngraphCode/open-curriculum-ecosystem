@@ -836,7 +836,7 @@ executive memory has feedback loops. Phase 6 names it.
   graduation channel via pending-graduations register → ordinary
   capture-distil-graduate); citations to ADR-131 and the three-
   mode memory README. Operationalised in this repo by
-  [`.agent/rules/executive-memory-drift-capture.md`](../../../rules/executive-memory-drift-capture.md)
+  [`.agent/rules/executive-memory-drift-capture.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/7530909fe644be9a20c347528209d8411f8797bc/.agent/rules/executive-memory-drift-capture.md)
   (landed Session 4 Task 4.5).
 
 **Changes** (host-local branch):

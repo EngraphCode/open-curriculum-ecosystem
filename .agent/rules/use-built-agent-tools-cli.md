@@ -37,7 +37,7 @@ agents that are *using* it concurrently.
   agents, identity drift will happen unless your session has bound to the
   built artefact at session start; if you observe mid-session identity
   drift (a name change between calls under the same `session_id_prefix`),
-  route by [`(agent_name, id)`](register-identity-on-thread-join.md#identity-routing-uses-name-id-name-prefix-is-the-register-coordinate)
+  route by [`(agent_name, id)`](../practice-core/decision-records/PDR-076a-agent-identity-tuple-name-and-uuid.md)
   and surface the drift in comms.
 
 ## When The Built Tool Falls Short
@@ -156,7 +156,7 @@ recorded: "you shouldn't have asked").
 
 - [`agent-tools/README.md`](../../agent-tools/README.md) §Unified entrypoint —
   how the built-artefact contract is realised in the pnpm script surface.
-- [`register-identity-on-thread-join.md`](register-identity-on-thread-join.md) —
-  the routing-layer rule that handles drift gracefully when it does happen.
+- [`claims-and-identity.md`](../skills/start-right/references/claims-and-identity.md) —
+  what a session does when a name and its prefix do not agree.
 - [`use-agent-comms-log.md`](use-agent-comms-log.md) — comms-event author
   attribution depends on identity stability.

@@ -4,6 +4,46 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-26 — nine rules and one decision record are retired
+
+- **The change.** The rules `deletions-never-ride-a-push`, `sha-prefix-in-collaboration-content`,
+  `markdown-code-blocks-must-have-language`, `field-notes-always-active`, `agents-default-no-gender`,
+  `register-identity-on-thread-join`, `apply-architectural-principles`,
+  `follow-collaboration-practice` and `executive-memory-drift-capture` are removed.
+  PDR-114 is removed: the Practice does not tell agents whether or not to follow a skill.
+  PDR-061 has a note: the pronoun default stands in the entry files, and no longer in a rule file.
+- **Why.** The human engineer agreed on 2026-12-25 to the removal of the first six, and decided on
+  2026-12-26 that every rule goes and that what is useful in it moves to skills. A program refuses
+  what the first and third forbid, and the secret scan's refusal says how a commit id is written. The
+  entry files hold the duty to write field notes and the default on pronouns. The commit skill and the
+  page on claims and identity hold the identity row. The last three repeated other texts:
+  `principles.md`, `AGENT.md` and `user-collaboration.md` hold what two of them said, and the
+  field-notes skill now says when a note carries the executive-plane tag, and why.
+- **What a receiving repo does.** It removes each rule only once its own checks and texts hold what
+  that rule protects.
+
+## [open-curriculum-ecosystem] 2026-12-26 — the entry files carry a few texts, and a row's name is always written
+
+- **The change.** PDR-009 and PDR-124: an entry file may carry, beside its pointer, the few short
+  texts that every agent needs at every start. PDR-027 and PDR-029: the additive-identity rule may
+  stand at the steps that write a row, and `agent_name` is always written.
+  `practice-verification.md`, the directive `agent-collaboration` and four rules name the new places.
+- **Why.** Rules give way to skills, checks and a few short texts. What a pointer names is not loaded
+  with it, and most agents never opened the rule files. The human engineer agreed to the notes on
+  2026-12-25.
+- **What a receiving repo does.** Adopt the four notes together with its own entry files, its commit
+  skill and its page on identity. It removes no rule file before the words that replace it stand.
+
+## [open-curriculum-ecosystem] 2026-12-26 — PDR-018 says which agreement starts work
+
+- **The change.** The entry of 2026-12-24 in PDR-018 is corrected. An agreed vision or initiative
+  starts no work. Upkeep that restores a criterion rests on the agreement to the strategic plan that
+  holds it. Upkeep of a thing in use goes ahead without an agreement only where it answers a critical
+  advisory or is no larger than one work plan.
+- **Why.** The entry said that an agreed initiative was enough for some upkeep, and the host's check
+  refuses that.
+- **What a receiving repo does.** Adopt the entry as it now stands, if it adopted the earlier one.
+
 ## [open-curriculum-ecosystem] 2026-12-26 — letters and experience files are private
 
 - **The change.** `practice.md` and `practice-verification.md` no longer name a folder for

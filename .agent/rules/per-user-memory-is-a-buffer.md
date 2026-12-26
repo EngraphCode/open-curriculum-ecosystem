@@ -149,7 +149,7 @@ does not depend on agent recall.
   the sibling context-economy rule (directive-file *editing* below
   the context limit of PDR-052). Cross-platform per-user sweeps are
   session-open-budget work deferred to consolidation per PDR-124.
-- [`executive-memory-drift-capture`](executive-memory-drift-capture.md) —
+- [`field-notes` skill](../skills/knowledge/field-notes/SKILL-CANONICAL.md) —
   when executive-memory drift surfaces, the corrective capture
   may seed both per-user memory AND field notes; this rule names the
   flow from one to the other.

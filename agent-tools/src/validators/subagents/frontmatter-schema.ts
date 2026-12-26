@@ -90,6 +90,7 @@ const claudeFrontmatterSchema = z.strictObject({
   permissionMode: z.enum(CLAUDE_PERMISSION_MODES).optional(),
   color: z.enum(CLAUDE_COLORS).optional(),
   maxTurns: z.number().int().positive().optional(),
+  omitClaudeMd: z.boolean().optional(),
   skills: z.union([z.string().min(1), z.array(z.string().min(1))]).optional(),
   mcpServers: z.unknown().optional(),
   hooks: z.unknown().optional(),

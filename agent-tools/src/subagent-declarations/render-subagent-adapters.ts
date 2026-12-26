@@ -15,7 +15,7 @@
  * the estate's formatter keeps (`yaml-scalar.ts` states it); every other field value is plain where YAML reads it plain and quoted by
  * the same rule otherwise; the Claude field order is the one that reproduces
  * every file, `tools`, `disallowedTools`, `color`, `permissionMode`, `model`, `effort`, then
- * `maxTurns` written as its number; the Codex form and what it refuses are
+ * `maxTurns` and `omitClaudeMd`, written bare; the Codex form and what it refuses are
  * `render-codex-adapter.ts`.
  *
  * One Claude shape departs from the pointer skeleton (`claude-fields.ts`): a role whose
@@ -63,6 +63,7 @@ const CLAUDE_KEY_ORDER = [
   'model',
   'effort',
   'maxTurns',
+  'omitClaudeMd',
 ] as const;
 
 function pointerBody(spec: AdapterSpec): string {
@@ -85,7 +86,7 @@ export function claudeFieldsOf(spec: AdapterSpec): ClaudeFields {
     : declared;
 }
 
-/** One Claude field as its lines: `inherit` tools as no line, `none` as the null value, a number bare. */
+/** One Claude field as its lines: `inherit` tools as no line, `none` as the null value, a number or a boolean bare. */
 function claudeFieldLine(key: (typeof CLAUDE_KEY_ORDER)[number], fields: ClaudeFields): string[] {
   const value = fields[key];
   if (value === undefined || (key === 'tools' && value === 'inherit')) {
@@ -94,7 +95,7 @@ function claudeFieldLine(key: (typeof CLAUDE_KEY_ORDER)[number], fields: ClaudeF
   if (key === 'tools' && value === ZERO_TOOLS) {
     return ['tools:'];
   }
-  return [`${key}: ${typeof value === 'number' ? String(value) : yamlScalar(value)}`];
+  return [`${key}: ${typeof value === 'string' ? yamlScalar(value) : String(value)}`];
 }
 
 /**

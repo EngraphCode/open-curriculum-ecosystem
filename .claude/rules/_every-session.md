@@ -2,8 +2,6 @@ Read and follow each of these:
 
 - `.agent/rules/agent-state-observable.md`
 - `.agent/rules/agentic-judgment-conserve-by-default.md`
-- `.agent/rules/agents-default-no-gender.md`
-- `.agent/rules/apply-architectural-principles.md`
 - `.agent/rules/bot-identity-on-third-party-systems.md`
 - `.agent/rules/capture-practice-tool-feedback.md`
 - `.agent/rules/channel-by-audience-lifetime-and-consumer.md`
@@ -17,19 +15,15 @@ Read and follow each of these:
 - `.agent/rules/continuity-surface-commits-as-orphans.md`
 - `.agent/rules/coordination-branch-rotation.md`
 - `.agent/rules/cross-repo-sessions-run-the-join-ceremony.md`
-- `.agent/rules/deletions-never-ride-a-push.md`
 - `.agent/rules/design-from-impact-not-the-cowpath.md`
 - `.agent/rules/design-work-for-small-prs.md`
 - `.agent/rules/directed-routing-requires-absorption-ack.md`
 - `.agent/rules/documentation-hygiene.md`
 - `.agent/rules/dont-break-build-without-fix-plan.md`
 - `.agent/rules/downstream-checkout-never-writes-upstream-surfaces.md`
-- `.agent/rules/executive-memory-drift-capture.md`
 - `.agent/rules/exit-codes-in-band-never-piped.md`
-- `.agent/rules/field-notes-always-active.md`
 - `.agent/rules/fleet-design-review-before-expensive-fleets.md`
 - `.agent/rules/follow-agent-collaboration-practice.md`
-- `.agent/rules/follow-collaboration-practice.md`
 - `.agent/rules/follow-the-practice.md`
 - `.agent/rules/foreign-board-write-discipline.md`
 - `.agent/rules/handoff-messages-self-contained.md`
@@ -76,7 +70,6 @@ Read and follow each of these:
 - `.agent/rules/read-diagnostic-artefacts-in-full.md`
 - `.agent/rules/records-are-technical-not-emotional.md`
 - `.agent/rules/register-active-areas-at-session-open.md`
-- `.agent/rules/register-identity-on-thread-join.md`
 - `.agent/rules/replace-dont-bridge.md`
 - `.agent/rules/respect-active-agent-claims.md`
 - `.agent/rules/review-feedback-defaults-to-triage.md`
