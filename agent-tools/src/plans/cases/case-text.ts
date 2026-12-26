@@ -4,8 +4,11 @@
  * @packageDocumentation
  */
 
-import { err, ok, type Result } from '@oaknational/result';
+import type { PlanText } from '@oaknational/graph-ingest/front-matter';
+import { err, mapErr, ok, type Result } from '@oaknational/result';
 
+import type { PlanningOntology } from '../build-graph.js';
+import { fileOf } from '../places.js';
 import { stamp, withAgreementOpen } from '../stamp.js';
 
 const ID_LINE = /^ *(?:- )?id: (\S+)$/gmu;
@@ -38,8 +41,16 @@ export const MINT = {
   digits: (count: number): string => '0'.repeat(count),
 };
 
-/** The text with its agreement made to it as it stands, and stamped. */
-export const agreedAsItStands = (text: string): string => stamp(withAgreementOpen(text), MINT);
+/** The text of a plan with its agreement made to it as it stands, and stamped, or why it cannot be. */
+export async function agreedAsItStands(
+  plan: PlanText,
+  ontology: PlanningOntology,
+): Promise<Result<string, string>> {
+  const agreed = { ...plan, text: withAgreementOpen(plan.text) };
+  return mapErr(await stamp(agreed, MINT, ontology), (faults) =>
+    ['cannot be agreed to:', ...faults.map(({ message }) => message)].join(' '),
+  );
+}
 
 const VERSION_LINE = /^version: .*$/mu;
 const OWN_ID = /^id: .*$/mu;
@@ -48,18 +59,23 @@ const OWN_ID = /^id: .*$/mu;
 const withLineOf = (text: string, other: string, line: RegExp): string =>
   text.replace(line, line.exec(other)?.[0] ?? '');
 
-/** Stamp a changed file, and let its agreement be to the text as it now is. */
-export function stamped(
-  file: string,
-  text: string,
-  base: string | undefined,
+/**
+ * Stamp a changed file, and let its agreement be to the text as it now is. A file that cannot be
+ * read stays as it is, for the check to say so.
+ */
+export async function stamped(
+  plan: PlanText,
   kept: ReadonlySet<string>,
-): string {
-  if (text === base) {
+  ontology: PlanningOntology,
+): Promise<string> {
+  const { text } = plan;
+  const file = fileOf(plan);
+  const agreed = kept.has(`agreement of ${file}`) ? text : withAgreementOpen(text);
+  const stampedText = await stamp({ ...plan, text: agreed }, MINT, ontology);
+  if (!stampedText.ok) {
     return text;
   }
-  const agreed = kept.has(`agreement of ${file}`) ? text : withAgreementOpen(text);
-  const fresh = stamp(agreed, MINT);
+  const fresh = stampedText.value;
   const versioned = kept.has(`version of ${file}`) ? withLineOf(fresh, text, VERSION_LINE) : fresh;
   return kept.has(`card id of ${file}`) ? withLineOf(versioned, text, OWN_ID) : versioned;
 }

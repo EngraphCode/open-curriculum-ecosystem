@@ -36,6 +36,8 @@ export interface FrontMatterOptions {
    * be read, with no id or with the id of another is refused all the same.
    */
   readonly asFarAsItGoes?: boolean;
+  /** True where the files are only a part of the set, so that a link to none of them is no fault. */
+  readonly isPartOfSet?: boolean;
 }
 
 /** Where a subject was written. */

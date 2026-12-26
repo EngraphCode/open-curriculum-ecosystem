@@ -359,18 +359,106 @@ const versionIn = async (files: Tree): Promise<string> =>
 describe('what the command writes', () => {
   it('puts ids and a version into a new plan, and leaves one alone that has its version', async () => {
     const first = await runPlans(
-      { '/plans/a.md': '---\nid: new\ntype: Note\n---\n' },
+      { ...ontologyTree, '/plans/a.md': '---\nid: new\ntype: WorkPlan\n---\n' },
       '--stamp',
       '--root',
       'alpha=/plans',
     );
-    const second = await runPlans(first.written, '--stamp', '--root', 'alpha=/plans');
+    const second = await runPlans(
+      { ...ontologyTree, ...first.written },
+      '--stamp',
+      '--root',
+      'alpha=/plans',
+    );
 
-    expect(first.output).toStrictEqual(['Stamped 1 of 1 plans', '- alpha/a.md']);
+    expect(first.output).toStrictEqual([
+      'alpha: read with alpha, beta',
+      'Stamped 1 of 1 plans',
+      '- alpha/a.md',
+    ]);
     expect(first.written['/plans/a.md']).toMatch(
       /^---\nid: [0-9a-f-]{36}\nversion: [0-9a-f-]{36}\n/u,
     );
-    expect(second).toMatchObject({ output: ['Stamped 0 of 1 plans'], written: {} });
+    expect(second).toMatchObject({
+      output: ['alpha: read with alpha, beta', 'Stamped 0 of 1 plans'],
+      written: {},
+    });
+  });
+
+  it('names each plan that it cannot stamp, with the cause and the line, and ends with 1', async () => {
+    const files = {
+      ...ontologyTree,
+      '/plans/a.md': '---\nid: new\n---\n',
+      '/plans/b.md': '---\nid: new\ntitle: "One\n---\n',
+      '/plans/c.md': '---\nid: new\ncolour: red\n---\n',
+    };
+
+    const { exitCode, output, written } = await runPlans(
+      files,
+      '--stamp',
+      '--root',
+      'alpha=/plans',
+    );
+
+    expect({ exitCode, written: Object.keys(written) }).toStrictEqual({
+      exitCode: 1,
+      written: ['/plans/a.md'],
+    });
+    expect(output).toStrictEqual([
+      'alpha: read with alpha, beta',
+      'Stamped 1 of 3 plans',
+      '- alpha/a.md',
+      '',
+      'Not stamped (2)',
+      expect.stringMatching(/^- alpha\/b\.md: bad-front-matter: .*line 3/iu),
+      '- alpha/c.md: unknown-key: Line 3: colour is not a field here.',
+    ]);
+  });
+
+  it('stamps a plan that lies outside the folder of plans, and says what it passed over', async () => {
+    const plan = '---\nid: new\ntype: WorkPlan\n---\n';
+    const files = {
+      ...ontologyTree,
+      '/docs/a.md': plan,
+      '/old/b.md': plan,
+      '/plans/README.md': 'Words.',
+      '/.agent/plans/repositories.json': JSON.stringify({
+        read_with: ['alpha'],
+        left_to_another_check: [],
+        not_real: [{ folder: 'old/', reason: 'They are examples.' }],
+      }),
+    };
+
+    const { exitCode, output, written } = await runPlans(
+      files,
+      '--stamp',
+      '--root',
+      'alpha=/plans',
+    );
+
+    expect({ exitCode, written: Object.keys(written) }).toStrictEqual({
+      exitCode: 0,
+      written: ['/docs/a.md'],
+    });
+    expect(output).toStrictEqual([
+      'alpha: read with alpha',
+      'alpha: not real, and passed over, 1 in old/: They are examples.',
+      'Stamped 1 of 1 plans',
+      '- alpha/../docs/a.md',
+    ]);
+  });
+
+  it('stamps the folder alone where no checkout holds it, and says so', async () => {
+    const files = { ...ontologyTree, '/plans/a.md': '---\nid: new\n---\n' };
+    const run = await runWith(treeOf(files), () => err(new Error('no checkout')), [
+      '--stamp',
+      '--root',
+      'alpha=/plans',
+    ]);
+
+    expect(run.exitCode).toBe(0);
+    expect(run.output[0]).toMatch(/^alpha: only the plans in its folder were looked for, since /u);
+    expect(run.output).toContain('Stamped 1 of 1 plans');
   });
 
   it('writes the version of the ontology into its own file, the same for the same text', async () => {

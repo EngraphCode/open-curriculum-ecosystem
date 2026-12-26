@@ -51,13 +51,15 @@ Options (none is required):
                                    commit where the branch left it or, on main itself, at the commit
                                    before the merge. Default: ${MAIN}
   --map                            Print last what serves what, as a nested list of the plans.
-  --stamp                          Write into each plan an id for each \`id: new\`, and a new
-                                   \`version\` where the text has changed, and check nothing.
+  --stamp                          Write into each plan, wherever it lies, an id for each \`id: new\`,
+                                   and a new \`version\` where the text has changed, and run no rule.
+                                   Each plan that cannot be read is named, with the cause.
   --stamp-ontology                 Write the version of the ontology into it, and check nothing.
   --ids <number>                   Print as many new ids, and do nothing else.
   --help                           Print this.
 
-Exit codes: 0 with no error in a plan, 1 with one, 2 when the check could not be made.
+Exit codes: 0 with no error in a plan, 1 with one or with a plan that was not stamped, 2 when the
+command could not do its work.
 
 Examples:
   pnpm agent-tools:plans --root ${OWN_ROOT.repository}=${OWN_ROOT.folder}

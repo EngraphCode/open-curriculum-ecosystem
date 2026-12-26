@@ -206,3 +206,22 @@ export async function readOntologyFiles(
     ruleQueries,
   });
 }
+
+/** The ontology with another text in one of its files. */
+export function withFile(
+  { answerQueries, context, terms, themes, shapes, ruleQueries, versioned }: OntologyFiles,
+  path: string,
+  text: string,
+): OntologyFiles {
+  const put = (files: readonly TextFile[]): readonly TextFile[] =>
+    files.map((file) => (file.path === path ? { path, text } : file));
+  return {
+    context: context.path === path ? { path, text } : context,
+    terms: put(terms),
+    themes: put(themes),
+    answerQueries: put(answerQueries),
+    shapes: put(shapes),
+    ruleQueries: put(ruleQueries),
+    versioned: put(versioned),
+  };
+}

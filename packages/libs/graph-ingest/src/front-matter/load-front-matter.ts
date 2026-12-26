@@ -30,9 +30,9 @@ import type {
  * On any fault it returns the faults of every file, and no graph. A link is
  * looked up only when the ids of every file could be read, since a link to a
  * file that could not be read is not known to be broken. Nor is it looked up
- * where the files are read as far as they go.
+ * where the files are read as far as they go, or are only a part of the set.
  *
- * @param files - every file of the set, since a link may point to any of them
+ * @param files - every file of the set, since a link may point to any of them, unless `isPartOfSet` is given
  * @param options - the context, the base address and the headings a page may have
  */
 export async function loadFrontMatter(
@@ -50,7 +50,7 @@ export async function loadFrontMatter(
   const read = await readPlans(files, options, context.value);
   const plans = valuesOf(read);
   const addresses = plans.flatMap(({ ids }) => idsOf(ids).map((id) => `${options.base}${id}`));
-  const isWhole = plans.length === files.length && options.asFarAsItGoes !== true;
+  const isWhole = plans.length === files.length && looksUpLinks(options);
   const known = isWhole ? new Set(addresses) : undefined;
   const loaded: Result<LoadedPlan, readonly FrontMatterError[]>[] = [];
   for (const plan of read) {
@@ -63,6 +63,12 @@ export async function loadFrontMatter(
   const faults = loaded.flatMap((plan) => (plan.ok ? [] : plan.error));
   return faults.length > 0 ? err(faults) : ok(joinPlans(valuesOf(loaded), context.value));
 }
+
+/** True where the files are the whole set, and each is read whole. */
+const looksUpLinks = ({
+  asFarAsItGoes = false,
+  isPartOfSet = false,
+}: FrontMatterOptions): boolean => !asFarAsItGoes && !isPartOfSet;
 
 /** Read every file, and fit one of another time to the context. */
 async function readPlans(

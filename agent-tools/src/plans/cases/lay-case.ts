@@ -8,12 +8,18 @@
 import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
-import type { TextFile } from '../file-system.js';
 import type { PlaceFinder } from '../find-places.js';
-import type { OntologyFiles } from '../read-ontology.js';
+import { withFile, type OntologyFiles } from '../read-ontology.js';
 import { stampedVersion } from '../stamp-ontology.js';
 import { withIds, type Change, type GroundFacts } from './case-form.js';
-import { agreedAsItStands, copyOf, MINT, replaceOnce, retitled, stamped } from './case-text.js';
+import { copyOf, MINT, replaceOnce, retitled } from './case-text.js';
+import {
+  agreedPlan,
+  repositoryOf,
+  stampedPlans,
+  toPlanText,
+  type ReadsOntology,
+} from './stamp-case.js';
 
 /** What every case is laid over. */
 export interface Ground {
@@ -46,14 +52,6 @@ interface Laying {
   ontology: OntologyFiles;
 }
 
-const repositoryOf = (file: string): string => file.slice(0, file.indexOf('/'));
-
-const toPlanText = (file: string, text: string): PlanText => ({
-  repository: repositoryOf(file),
-  path: file.slice(file.indexOf('/') + 1),
-  text,
-});
-
 /** Change a file of the set, or say that there is none, or why it cannot be changed. */
 function inFile(
   laying: Laying,
@@ -68,25 +66,6 @@ function inFile(
   }
   files.set(file, changed.value);
   return ok(undefined);
-}
-
-/** The ontology with another text in one of its files. */
-function withFile(
-  { answerQueries, context, terms, themes, shapes, ruleQueries, versioned }: OntologyFiles,
-  path: string,
-  text: string,
-): OntologyFiles {
-  const put = (files: readonly TextFile[]): readonly TextFile[] =>
-    files.map((file) => (file.path === path ? { path, text } : file));
-  return {
-    context: context.path === path ? { path, text } : context,
-    terms: put(terms),
-    themes: put(themes),
-    answerQueries: put(answerQueries),
-    shapes: put(shapes),
-    ruleQueries: put(ruleQueries),
-    versioned: put(versioned),
-  };
 }
 
 function inOntology(
@@ -158,10 +137,6 @@ function make(laying: Laying, change: Change): Result<undefined, string> {
   if ('stampOntology' in change) {
     return stampOntology(laying);
   }
-  if ('agree' in change) {
-    laying.kept.add(`agreement of ${change.agree}`);
-    return inFile(laying, change.agree, (text) => ok(agreedAsItStands(text)));
-  }
   if ('from' in change) {
     return inFile(laying, change.in, (text) => replaceOnce(text, change.from, change.to));
   }
@@ -203,29 +178,49 @@ function layingOver({ plans, records, ontology, facts }: Ground): Laying {
   };
 }
 
-/** Every plan as it now stands, stamped. */
-const stampedPlans = ({ plans, kept }: Laying, ground: Ground): readonly PlanText[] =>
-  [...plans].map(([file, text]) =>
-    toPlanText(file, stamped(file, text, ground.plans.get(file), kept)),
-  );
+/** Agree to a plan as it now stands, and keep that agreement. */
+async function agree(
+  laying: Laying,
+  file: string,
+  reads: ReadsOntology,
+): Promise<Result<undefined, string>> {
+  laying.kept.add(`agreement of ${file}`);
+  const agreed = await agreedPlan(laying, file, reads);
+  return inFile(laying, file, () => agreed);
+}
 
 /** Lay the changes of a case over the base set, or say which of them cannot be made. */
-export function layCase(ground: Ground, changes: readonly Change[]): Result<LaidCase, string> {
+export async function layCase(
+  ground: Ground,
+  changes: readonly Change[],
+  reads: ReadsOntology,
+): Promise<Result<LaidCase, string>> {
   const laying = layingOver(ground);
   for (const change of changes) {
     if ('mainHeldThis' in change) {
-      laying.main = stampedPlans(laying, ground);
+      const held = await stampedPlans(laying, ground.plans, reads);
+      if (!held.ok) {
+        return held;
+      }
+      laying.main = held.value;
       continue;
     }
-    const made = make(laying, withIds(change, ground.facts.ids));
+    const made =
+      'agree' in change
+        ? await agree(laying, change.agree, reads)
+        : make(laying, withIds(change, ground.facts.ids));
     if (!made.ok) {
       return made;
     }
   }
+  const now = await stampedPlans(laying, ground.plans, reads);
+  if (!now.ok) {
+    return now;
+  }
   const { records, before, places, unread, repositories, main, ontology } = laying;
   return ok({
     main,
-    plans: stampedPlans(laying, ground).map((plan) => {
+    plans: now.value.map((plan) => {
       const idBefore = before.get(`${plan.repository}/${plan.path}`);
       return idBefore === undefined ? plan : { ...plan, idBefore };
     }),

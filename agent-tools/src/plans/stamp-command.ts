@@ -6,42 +6,149 @@
 
 import path from 'node:path';
 
-import type { Result } from '@oaknational/result';
+import type { FrontMatterError, PlanText } from '@oaknational/graph-ingest/front-matter';
+import { ok, type Result } from '@oaknational/result';
 
-import { couldNotRun, type CommandResult } from './command-result.js';
+import type { PlanningOntology } from './build-graph.js';
+import { couldNotRun, type CommandResult, type CouldNotRunError } from './command-result.js';
 import type { PlanWriter, ReadError, TextFile } from './file-system.js';
 import { inOrder } from './in-order.js';
+import { foldersNotRead } from './plan-lists.js';
+import { fileOf } from './places.js';
+import { printLists } from './print-lists.js';
+import { onOneLine, section } from './print.js';
+import { checkoutOf, readCheckout, type Sources } from './read-lists.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
-import { readRoots, type Root } from './read-roots.js';
+import { fromPlans, readRoots, type Root } from './read-roots.js';
 import { stamp } from './stamp.js';
 import { stampedVersion } from './stamp-ontology.js';
 import type { Mint } from './uuid-v7.js';
 
 const said = (output: readonly string[]): CommandResult => ({ exitCode: 0, output, errors: [] });
 
-/** Write an id for each `id: new`, and a new version into each plan whose text has changed. */
+/** What the plans are read and written with. */
+export interface Stamping extends Sources {
+  readonly fileSystem: PlanWriter;
+  readonly mint: Mint;
+  readonly ontology: PlanningOntology;
+}
+
+/** The plans of a repository that lie outside its folder of plans, and what is said of where they were looked for. */
+interface Elsewhere {
+  readonly plans: readonly PlanText[];
+  readonly lines: readonly string[];
+}
+
+/** Find the plans of a root that lie outside its folder. Without a checkout there is nowhere to look. */
+async function findElsewhere(
+  root: Root,
+  inFolder: readonly PlanText[],
+  sources: Sources,
+): Promise<Result<Elsewhere, CouldNotRunError>> {
+  const { repository } = root;
+  const checkout = checkoutOf(root, sources);
+  if (!checkout.ok) {
+    const line = `${repository}: only the plans in its folder were looked for, since it is in no checkout of git.`;
+    return ok({ plans: [], lines: [onOneLine(line)] });
+  }
+  const isRead = new Set(
+    inFolder.map((plan) => path.posix.join(checkout.value.plansFolder, plan.path)),
+  );
+  const found = await readCheckout(root, checkout.value, isRead, sources);
+  if (!found.ok) {
+    return found;
+  }
+  const { lists, elsewhere } = found.value;
+  return ok({
+    plans: elsewhere.map((file) => ({
+      repository,
+      path: fromPlans(checkout.value, file.path),
+      text: file.text,
+    })),
+    // Which entries are new to the main branch is for the check to say, which reads it.
+    lines: printLists([{ ...lists, onMain: new Set(foldersNotRead(lists.lists)) }]),
+  });
+}
+
+/** A plan, and the folder that its path is from. */
+interface Found {
+  readonly folder: string;
+  readonly plan: PlanText;
+}
+
+/** Find every plan of the roots, wherever it lies in its checkout. */
+async function findAll(
+  roots: readonly Root[],
+  sources: Sources,
+): Promise<
+  Result<{ readonly found: readonly Found[]; readonly lines: readonly string[] }, CouldNotRunError>
+> {
+  const read = await readRoots(roots, sources.fileSystem);
+  if (!read.ok) {
+    return read;
+  }
+  const found: Found[] = [];
+  const lines: string[] = [];
+  for (const root of roots) {
+    const own = read.value.plans.filter(({ repository }) => repository === root.repository);
+    const elsewhere = await findElsewhere(root, own, sources);
+    if (!elsewhere.ok) {
+      return elsewhere;
+    }
+    const { folder } = root;
+    found.push(...[...own, ...elsewhere.value.plans].map((plan) => ({ folder, plan })));
+    lines.push(...elsewhere.value.lines);
+  }
+  return ok({ found, lines });
+}
+
+/** A file that was not stamped, with a line for each cause. */
+const notStamped = (
+  plan: PlanText,
+  faults: readonly FrontMatterError[],
+): { readonly file: string; readonly lines: readonly string[] } => ({
+  file: fileOf(plan),
+  lines: faults.map(({ name, message }) => onOneLine(`- ${fileOf(plan)}: ${name}: ${message}`)),
+});
+
+/**
+ * Write an id for each `id: new`, and a new version into each plan whose text has changed, wherever
+ * the plan lies. A plan that cannot be read is named with its faults, and the run ends as a failure.
+ */
 export async function stampPlans(
   roots: readonly Root[],
-  fileSystem: PlanWriter,
-  mint: Mint,
+  stamping: Stamping,
 ): Promise<CommandResult> {
-  const read = await readRoots(roots, fileSystem);
-  if (!read.ok) {
-    return couldNotRun(read.error);
+  const { fileSystem, mint, ontology } = stamping;
+  const all = await findAll(roots, stamping);
+  if (!all.ok) {
+    return couldNotRun(all.error);
   }
-  const folders = new Map(roots.map(({ repository, folder }) => [repository, folder]));
+  const { found, lines } = all.value;
   const written: string[] = [];
-  for (const { repository, path: file, text } of read.value.plans) {
-    const stamped = stamp(text, mint);
-    if (stamped !== text) {
-      await fileSystem.writeFile(path.join(folders.get(repository) ?? '', file), stamped);
-      written.push(`${repository}/${file}`);
+  const left: ReturnType<typeof notStamped>[] = [];
+  for (const { folder, plan } of found) {
+    const stamped = await stamp(plan, mint, ontology);
+    if (!stamped.ok) {
+      left.push(notStamped(plan, stamped.error));
+    } else if (stamped.value !== plan.text) {
+      await fileSystem.writeFile(path.join(folder, plan.path), stamped.value);
+      written.push(fileOf(plan));
     }
   }
-  return said([
-    `Stamped ${String(written.length)} of ${String(read.value.plans.length)} plans`,
-    ...written.toSorted(inOrder).map((file) => `- ${file}`),
-  ]);
+  const causes = left.toSorted((a, b) => inOrder(a.file, b.file)).flatMap((one) => one.lines);
+  const output = [
+    ...lines,
+    `Stamped ${String(written.length)} of ${String(found.length)} plans`,
+    ...written.toSorted(inOrder).map((file) => onOneLine(`- ${file}`)),
+  ];
+  return left.length === 0
+    ? said(output)
+    : {
+        exitCode: 1,
+        output: [...output, '', ...section('Not stamped', causes, String(left.length))],
+        errors: [],
+      };
 }
 
 /** Write a version of the text of the ontology's files into the file that holds it. */

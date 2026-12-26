@@ -19,6 +19,7 @@ import {
 import type { Change, RuleCases } from '../cases/case-form.js';
 import { layCase, type Ground } from '../cases/lay-case.js';
 import { readMain } from '../cases/read-main.js';
+import type { ReadsOntology } from '../cases/stamp-case.js';
 import type { CouldNotRunError } from '../command-result.js';
 import type { NotMade, Part, PartSeen } from './part.js';
 import { readParts, type RuleParts } from './read-parts.js';
@@ -87,12 +88,14 @@ export async function graphOf(
   ground: Ground,
   base: PlanningOntology,
 ): Promise<Result<PlanningGraph, string>> {
-  const laid = layCase(ground, changes);
+  const reads: ReadsOntology = (files) =>
+    files === ground.ontology ? ok(base) : readOntology(files);
+  const laid = await layCase(ground, changes, reads);
   if (!laid.ok) {
     return laid;
   }
   const { plans, records, repositories, places, ontology: files } = laid.value;
-  const ontology = files === ground.ontology ? ok(base) : readOntology(files);
+  const ontology = reads(files);
   if (!ontology.ok) {
     return err(ontology.error.message);
   }

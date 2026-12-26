@@ -3,15 +3,25 @@
 import { mapErr, unwrapOrThrow } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { ontologyFiles } from '../test-helpers/samples.js';
+import { readOntology } from '../build-graph.js';
+import { ontologyFiles as samples } from '../test-helpers/samples.js';
+import { PLAN } from '../vocabulary.js';
 import type { Change } from './case-form.js';
 import { layCase, type LaidCase } from './lay-case.js';
 
+const AGREED_WORD = `"agreed":{"@id":"${PLAN}hasAgreement"}`;
+const ontologyFiles = {
+  ...samples,
+  context: {
+    path: 'context.jsonld',
+    text: samples.context.text.replace('"@context":{', `"@context":{${AGREED_WORD},`),
+  },
+};
 const A = 'alpha/a.md';
 const plan = `---
 id: 01900000-0000-7000-8000-00000000000a
 version: none
-type: Note
+type: WorkPlan
 title: One
 agreed:
   id: 01900000-0000-7000-8000-00000000000b
@@ -27,8 +37,8 @@ const ground = {
   facts: { now: '2026-01-02T09:00:00Z', places: ['alpha/src/'], ids: { a: 'the-id' } },
 };
 
-const lay = (...changes: readonly Change[]): LaidCase =>
-  unwrapOrThrow(mapErr(layCase(ground, changes), (why) => new Error(why)));
+const lay = async (...changes: readonly Change[]): Promise<LaidCase> =>
+  unwrapOrThrow(mapErr(await layCase(ground, changes, readOntology), (why) => new Error(why)));
 const textOf = ({ plans }: LaidCase, path = 'a.md'): string =>
   plans.find((one) => one.path === path)?.text ?? '';
 const versionOf = ({ ontology }: LaidCase): string | undefined =>
@@ -40,39 +50,39 @@ const VERSION = /^version: [0-9a-f-]{36}$/mu;
 const AGREED = /^ {2}version: [0-9a-f-]{36}$/mu;
 
 describe('a case', () => {
-  it('leaves what it does not change, letter for letter', () => {
-    expect(textOf(lay())).toBe(plan);
+  it('leaves what it does not change, letter for letter', async () => {
+    expect(textOf(await lay())).toBe(plan);
   });
 
-  it('stamps what it changes, with the agreement made to the text as it now is', () => {
-    const text = textOf(lay(TITLE));
+  it('stamps what it changes, with the agreement made to the text as it now is', async () => {
+    const text = textOf(await lay(TITLE));
 
     expect(text).toContain('title: the-id');
     expect(text).toMatch(VERSION);
     expect(text).toMatch(AGREED);
   });
 
-  it('has nothing on main unless it says so', () => {
-    expect(lay(TITLE).main).toStrictEqual([]);
+  it('has nothing on main unless it says so', async () => {
+    expect((await lay(TITLE)).main).toStrictEqual([]);
   });
 
-  it('has on main what stood before, stamped as today is, and today what came after', () => {
-    const laid = lay(TITLE, { mainHeldThis: true }, { in: A, from: '# One', to: '# Two' });
+  it('has on main what stood before, stamped as today is, and today what came after', async () => {
+    const laid = await lay(TITLE, { mainHeldThis: true }, { in: A, from: '# One', to: '# Two' });
 
-    expect(laid.main).toStrictEqual(lay(TITLE).plans);
-    expect(textOf(laid)).toBe(textOf(lay(TITLE, { in: A, from: '# One', to: '# Two' })));
+    expect(laid.main).toStrictEqual((await lay(TITLE)).plans);
+    expect(textOf(laid)).toBe(textOf(await lay(TITLE, { in: A, from: '# One', to: '# Two' })));
   });
 
-  it('keeps on main a plan that is taken away after it', () => {
-    const laid = lay({ mainHeldThis: true }, { remove: A });
+  it('keeps on main a plan that is taken away after it', async () => {
+    const laid = await lay({ mainHeldThis: true }, { remove: A });
 
     expect(laid.main.map(({ path }) => path)).toStrictEqual(['a.md']);
     expect(laid.plans).toStrictEqual([]);
   });
 
-  it('keeps the version or the agreement where it is told to', () => {
-    const version = textOf(lay(TITLE, { keep: 'version', of: A }));
-    const agreement = textOf(lay(TITLE, { keep: 'agreement', of: A }));
+  it('keeps the version or the agreement where it is told to', async () => {
+    const version = textOf(await lay(TITLE, { keep: 'version', of: A }));
+    const agreement = textOf(await lay(TITLE, { keep: 'agreement', of: A }));
 
     expect(version).toMatch(/^version: none$/mu);
     expect(version).toMatch(AGREED);
@@ -80,24 +90,24 @@ describe('a case', () => {
     expect(agreement).toMatch(/^ {2}version: none$/mu);
   });
 
-  it('keeps an agreement that was made between two changes', () => {
-    const before = textOf(lay({ agree: A }));
-    const after = textOf(lay({ agree: A }, TITLE));
+  it('keeps an agreement that was made between two changes', async () => {
+    const before = textOf(await lay({ agree: A }));
+    const after = textOf(await lay({ agree: A }, TITLE));
 
     expect(AGREED.exec(after)?.[0]).toBe(AGREED.exec(before)?.[0]);
     expect(VERSION.exec(after)?.[0]).not.toBe(VERSION.exec(before)?.[0]);
   });
 
-  it('copies a plan with other ids and its own title', () => {
-    const copy = textOf(lay({ copy: A, to: 'alpha/b.md', title: 'Two' }), 'b.md');
+  it('copies a plan with other ids and its own title', async () => {
+    const copy = textOf(await lay({ copy: A, to: 'alpha/b.md', title: 'Two' }), 'b.md');
 
     expect(copy).toMatch(/^title: Two$/mu);
     expect(copy).toMatch(/^# Two$/mu);
     expect(copy).not.toContain('01900000');
   });
 
-  it('moves, removes and writes a file', () => {
-    const { plans, records } = lay(
+  it('moves, removes and writes a file', async () => {
+    const { plans, records } = await lay(
       { move: A, to: 'beta/b.md' },
       { remove: 'alpha/r.md' },
       { write: 'alpha/c.md', text: '{a}' },
@@ -112,7 +122,7 @@ describe('a case', () => {
   });
 
   it('says what is there, what is read, and which id a file had', async () => {
-    const { plans, places, repositories } = lay(
+    const { plans, places, repositories } = await lay(
       { place: 'alpha/new.ts' },
       { noPlace: 'alpha/src/' },
       { repository: 'beta' },
@@ -129,19 +139,19 @@ describe('a case', () => {
     expect(plans[0]?.idBefore).toBe('the-id');
   });
 
-  it('changes a file of the ontology, and not that of the next case', () => {
+  it('changes a file of the ontology, and not that of the next case', async () => {
     const change: Change = { ontology: 'planning.ttl', from: '"Intent"', to: '"Aim"' };
 
-    expect(lay(change).ontology.terms[0]?.text).toContain('"Aim"');
-    expect(lay().ontology).toBe(ontologyFiles);
+    expect((await lay(change)).ontology.terms[0]?.text).toContain('"Aim"');
+    expect((await lay()).ontology).toBe(ontologyFiles);
   });
 
-  it('gives a changed ontology the version of its text only where it is told to', () => {
+  it('gives a changed ontology the version of its text only where it is told to', async () => {
     const change: Change = { ontology: 'planning.ttl', from: '"Intent"', to: '"Aim"' };
-    const stamped = lay(change, { stampOntology: true });
+    const stamped = await lay(change, { stampOntology: true });
 
-    expect(versionOf(lay(change))).toBe(versionOf(lay()));
-    expect(versionOf(stamped)).not.toBe(versionOf(lay()));
+    expect(versionOf(await lay(change))).toBe(versionOf(await lay()));
+    expect(versionOf(stamped)).not.toBe(versionOf(await lay()));
     expect(stamped.ontology.terms[0]?.text).toContain('"Aim"');
   });
 
@@ -153,8 +163,8 @@ describe('a case', () => {
     ['0 times', { in: A, from: 'nowhere', to: 'b' }],
     ['2 times', { ontology: 'planning.ttl', from: 'rdfs:subPropertyOf', to: 'b' }],
     ['is no file of it', { ontology: 'odd.ttl', from: 'a', to: 'b' }],
-  ])('cannot be laid where what it changes %s', (said, change) => {
-    const laid = layCase(ground, [change]);
+  ])('cannot be laid where what it changes %s', async (said, change) => {
+    const laid = await layCase(ground, [change], readOntology);
 
     expect(!laid.ok && laid.error).toContain(said);
   });

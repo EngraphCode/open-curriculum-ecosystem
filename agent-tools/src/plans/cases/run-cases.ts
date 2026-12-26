@@ -45,7 +45,7 @@ async function checkSet(
   changes: readonly Change[],
   ontologies: Ontologies,
 ): Promise<Result<PlanCheck, string>> {
-  const laid = layCase(ground, changes);
+  const laid = await layCase(ground, changes, (files) => ontologies.of(files));
   if (!laid.ok) {
     return laid;
   }

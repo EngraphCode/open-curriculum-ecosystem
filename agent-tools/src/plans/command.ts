@@ -130,9 +130,6 @@ async function checkGathered(
 const NO_PLANS = `This repository has no plans in \`${OWN_ROOT.folder}\`, nor anywhere else. For another repository's, give \`--root <repository>=<whole path>\`.`;
 
 async function runOver(asked: Asked, input: PlansCommandInput): Promise<CommandResult> {
-  if (asked.mode === 'stamp') {
-    return stampPlans(asked.roots, input.fileSystem, input.mint);
-  }
   const files = await readOntologyFiles(input.cwd, input.fileSystem);
   const ontology = files.ok ? readOntology(files.value) : files;
   if (!ontology.ok) {
@@ -141,6 +138,10 @@ async function runOver(asked: Asked, input: PlansCommandInput): Promise<CommandR
   const { fileSystem, runGit } = input;
   const { against } = asked;
   const words = planWordsOf(ontology.value);
+  if (asked.mode === 'stamp') {
+    const { mint } = input;
+    return stampPlans(asked.roots, { fileSystem, runGit, words, mint, ontology: ontology.value });
+  }
   const forms = formsOf(ontology.value);
   const gathered = await gather(asked, { fileSystem, runGit, against, words, forms });
   if (!gathered.ok) {

@@ -7,7 +7,14 @@
  * @packageDocumentation
  */
 
-import { marksOfFile, type FileMarks } from '@oaknational/graph-ingest/front-matter';
+import {
+  loadFrontMatter,
+  marksOfFile,
+  type FileMarks,
+  type FrontMatterError,
+  type PlanText,
+} from '@oaknational/graph-ingest/front-matter';
+import { err, ok, type Result } from '@oaknational/result';
 import {
   isMap,
   isNode,
@@ -19,6 +26,7 @@ import {
   type YAMLMap,
 } from 'yaml';
 
+import { formsOf, type PlanningOntology } from './build-graph.js';
 import { markIn, newId, versionOf, type Mint } from './uuid-v7.js';
 
 /** What an author writes in the place of an id or a version that the program is to give. */
@@ -72,10 +80,14 @@ const pairOf = (fields: YAMLMap, name: string): Pair | undefined =>
 const textOf = (pair: Pair | undefined): string =>
   isScalar(pair?.value) && typeof pair.value.value === 'string' ? pair.value.value : '';
 
-/** Where the value of a field stands in the file, an empty one too. */
+/** Where the value of a field stands in the file, an empty one too. Quotes around it are no part of it. */
 function placeOf(pair: Pair | undefined, { start }: Head): Omit<Edit, 'text'> | undefined {
-  const range = isScalar(pair?.value) ? pair.value.range : undefined;
-  return range ? { from: start + range[0], to: start + range[1] } : undefined;
+  const value = isScalar(pair?.value) ? pair.value : undefined;
+  if (!value?.range) {
+    return undefined;
+  }
+  const quote = value.type === 'QUOTE_DOUBLE' || value.type === 'QUOTE_SINGLE' ? 1 : 0;
+  return { from: start + value.range[0] + quote, to: start + value.range[1] - quote };
 }
 
 /** A value in the front matter, and where it stands in the file. */
@@ -104,15 +116,17 @@ const toBeGiven = (node: Node, name: string, head: Head): readonly Omit<Edit, 't
     .filter(({ value }) => value === TO_BE_GIVEN)
     .map(({ place }) => place);
 
-/** Put a new id in the place of each `id: new`. */
+/** Put a new id in the place of each `id: new`, and ask for a version where the plan's own is left empty. */
 function withIds(text: string, mint: Mint): string {
   const head = headOf(text);
-  return head === undefined
-    ? text
-    : edited(
-        text,
-        toBeGiven(head.fields, 'id', head).map((place) => ({ ...place, text: newId(mint) })),
-      );
+  if (head === undefined) {
+    return text;
+  }
+  const own = placeOf(pairOf(head.fields, 'version'), head);
+  return edited(text, [
+    ...toBeGiven(head.fields, 'id', head).map((place) => ({ ...place, text: newId(mint) })),
+    ...(own !== undefined && own.from === own.to ? [{ ...own, text: ` ${TO_BE_GIVEN}` }] : []),
+  ]);
 }
 
 /** Ask for a new version in each agreement that has one, as where a plan is agreed to as it now stands. */
@@ -147,11 +161,8 @@ function afterId(id: Pair | undefined, head: Head, version: string): readonly Ed
 function ownEdits(head: Head, version: string, isCard: boolean): readonly Edit[] {
   const [own, id] = [pairOf(head.fields, 'version'), pairOf(head.fields, 'id')];
   const [ownPlace, idPlace] = [placeOf(own, head), isCard ? placeOf(id, head) : undefined];
-  const isEmpty = ownPlace !== undefined && ownPlace.from === ownPlace.to;
   return [
-    ...(ownPlace === undefined
-      ? afterId(id, head, version)
-      : [{ ...ownPlace, text: isEmpty ? ` ${version}` : version }]),
+    ...(ownPlace === undefined ? afterId(id, head, version) : [{ ...ownPlace, text: version }]),
     ...(idPlace === undefined ? [] : [{ ...idPlace, text: version }]),
   ];
 }
@@ -161,23 +172,33 @@ const CARD = 'JobCard';
 /** An agreement to a plan of this type is to its state too, which the mark of its whole text covers. */
 const STRATEGIC = 'StrategicPlan';
 
+/** The front matter that a version can be put into, or nothing where the plan's own is no single value. */
+function headForVersion(text: string): Head | undefined {
+  const head = headOf(text);
+  const own = head === undefined ? undefined : pairOf(head.fields, 'version');
+  return head !== undefined && own !== undefined && placeOf(own, head) === undefined
+    ? undefined
+    : head;
+}
+
 /**
  * Give a text the versions that it lacks: its own, where the one that it has is not of this text,
  * and that of what is agreed, where an agreement asks for it. A version that an agreement already
  * has is his, and is left alone.
  */
-function withVersions(text: string, { content, substance }: FileMarks, mint: Mint): string {
-  const head = headOf(text);
-  if (head === undefined) {
-    return text;
-  }
-  const own = textOf(pairOf(head.fields, 'version'));
-  const type = textOf(pairOf(head.fields, 'type'));
+function withVersions(
+  text: string,
+  head: Head,
+  { content, substance }: FileMarks,
+  mint: Mint,
+): string {
+  const field = (name: string): Pair | undefined => pairOf(head.fields, name);
+  const own = textOf(field('version'));
+  const type = textOf(field('type'));
   const isCard = type === CARD;
   const agreed = type === STRATEGIC ? content : substance[0];
-  const isOfThisText =
-    markIn(own) === content && (!isCard || textOf(pairOf(head.fields, 'id')) === own);
-  const agreements = pairOf(head.fields, 'agreed')?.value;
+  const isOfThisText = markIn(own) === content && (!isCard || textOf(field('id')) === own);
+  const agreements = field('agreed')?.value;
   const places = isNode(agreements) ? toBeGiven(agreements, 'version', head) : [];
   return edited(text, [
     ...places.map((place) => ({ ...place, text: versionOf(agreed, mint) })),
@@ -185,14 +206,40 @@ function withVersions(text: string, { content, substance }: FileMarks, mint: Min
   ]);
 }
 
+/** Say of a file that its version has a form in which none can be put. */
+const noPlaceForVersion = ({ repository, path }: PlanText): FrontMatterError => ({
+  name: 'bad-value',
+  repository,
+  path,
+  key: 'version',
+  message: 'The version of the plan is no single value. Write `version: new` in its place.',
+});
+
 /**
  * Put an id in the place of each `id: new`, and the version of what is agreed in the place of
  * `version: new` in an agreement, and give the text a new version where the one that it
- * has is not of this text. A text that has its version comes back as it was, and so does one whose
- * front matter is not there or cannot be read.
+ * has is not of this text. A text that has its version comes back as it was.
+ *
+ * A file that the check could not read is given no version, and its faults come back in place of
+ * its text. A link to another plan is no matter of the stamp, which reads one file by itself.
  */
-export function stamp(text: string, mint: Mint): string {
-  const withEach = withIds(text, mint);
-  const marks = marksOfFile(withEach);
-  return marks === undefined ? text : withVersions(withEach, marks, mint);
+export async function stamp(
+  plan: PlanText,
+  mint: Mint,
+  ontology: PlanningOntology,
+): Promise<Result<string, readonly FrontMatterError[]>> {
+  const { repository, path } = plan;
+  const text = withIds(plan.text, mint);
+  const read = await loadFrontMatter([{ repository, path, text }], {
+    ...formsOf(ontology),
+    isPartOfSet: true,
+  });
+  if (!read.ok) {
+    return read;
+  }
+  const marks = marksOfFile(text);
+  const head = headForVersion(text);
+  return marks === undefined || head === undefined
+    ? err([noPlaceForVersion(plan)])
+    : ok(withVersions(text, head, marks, mint));
 }
