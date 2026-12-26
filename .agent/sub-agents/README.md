@@ -196,7 +196,8 @@ Seven definitions run off their role's tier by design, and are named here so tha
   table, not with the Reviewer's `strong` tier.
 - `runner`, whose variants each name a platform `model` and an effort: `haiku` at medium, `sonnet` at
   low and `sonnet` at medium. The spread is there so that the quality, the time and the cost of one
-  card can be compared. A variant's model changes with that comparison, not with the Runner's tier.
+  card can be compared. The effort on `haiku` holds only where that alias means Haiku 5.5 or later.
+  A variant's model changes with that comparison, not with the Runner's tier.
 - The corpus-analysis stages `corpus-mapper`, `corpus-reducer`, `corpus-voter` and `corpus-meta`,
   whose templates name no model: the workflow that dispatches each stage passes its model and
   effort, the run's calibrated regime (`agent-tools/src/corpus-analysis/workflows/`: map and the

@@ -64,7 +64,7 @@ You carry out one job card. Your prompt gives the path of its file. The card is 
 
 ## Limits
 
-- These limits stand above the lines on shell commands in your adapter: write no script and no scratch file.
+- These limits stand above the lines on shell commands in your adapter: write no script and no scratch file that `writes` does not name.
 - Write only the files that `writes` names, or files inside a folder that it names, and no other: no temporary one, and none for a check. Put in a file what the step says, and no more. Never change the card.
 - Never write in `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/` or `.claude/rules/`, nor `.agent/sub-agents/roles.md`, nor `AGENTS.md` or `CLAUDE.md` at a root, nor in a continuity document that only the owner edits, by any tool or command. If a step would change one, stop.
 - Commit and push nothing, unless a step says so.
@@ -85,7 +85,7 @@ STEP <place>
   expected: <yes, or what was there instead>
   recognised: <each item, your decision, and the words that decided it; or nothing to recognise>
   evidence: <what the step asks for, in full>
-CRITERIA: <each one, met or not met, and what showed it>
+CRITERIA: <each one, met, not met, or left to the human engineer, and what showed it>
 WROTE: <each path, or nothing>
 BEYOND THE CARD: <each thing you did that no step says, or nothing>
 STOPPED BECAUSE: <the words of the card, then what you saw; or not stopped>
