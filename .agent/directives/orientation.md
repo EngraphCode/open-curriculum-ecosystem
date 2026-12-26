@@ -21,10 +21,10 @@ for the operational-memory surfaces and authority order within them.
 
 | Layer | Purpose | Surfaces | Read trigger |
 | --- | --- | --- | --- |
-| **Doctrine** | Read-and-internalise; sets stance for every session | `.agent/directives/` (`AGENT.md` is the index, and the rest are read by trigger per its §Essential Links) | Session open — Ground First step 1 |
+| **Doctrine** | Read-and-internalise; sets stance for every session | `.agent/directives/` (`AGENT.md` is the index, and the rest are read by trigger per its §Essential Links) | Session open for `AGENT.md` and `principles.md`; the rest at the moments that Ground First step 1 and §Essential Links name |
 | **Portable Doctrine** | Cross-repo Practice doctrine; travels with Practice Core | `.agent/practice-core/` (trinity, PDRs, patterns) | Orientation + when Practice questions arise |
 | **Active Memory** | Knowledge loop — capture, distil, graduate, enforce | `.agent/memory/active/` (field notes, patterns, archive) | As Ground First step 3 says: the field notes are searched, not read at session open; the patterns when that step or `AGENT.md` names their moment |
-| **Operational Memory** | Continuity / session-resume state | `.agent/memory/operational/` (repo-continuity, threads) | Session open — Ground First step 4 |
+| **Operational Memory** | Continuity / session-resume state | `.agent/memory/operational/` (repo-continuity, threads) | At the moments that Ground First step 4 names |
 | **Executive Memory** | Stable organisational contracts and catalogues | `.agent/memory/executive/` (artefact inventory, reviewer catalogue, adapter matrix) | Ad-hoc lookup when taking an action the surface governs |
 | **Plans** | Scope, sequencing, acceptance criteria | `.agent/plans/` (the plan-node estate, laid out as the README in that directory states; the pre-migration corpus is conserved in a dated directory beside it) | When picking up a lane |
 | **Reference** | Curated library — owner-vetted evergreen read-to-learn material; promotion-gated ([PDR-032](../practice-core/decision-records/PDR-032-reference-tier-as-curated-library.md)) | `.agent/reference/` | When consulting promoted reference material |

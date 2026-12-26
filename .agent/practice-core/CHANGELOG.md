@@ -4,6 +4,27 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-26 — PDR-065 agrees with the shorter start
+
+- **The change.** PDR-065 has a dated line: in its Mode A, a session reads in full what the host's
+  session-start workflow loads, and each other page of the foundation set at the moment that the
+  workflow names.
+- **Why.** The skill `start-right` starts so since 2026-12-25, and the record still said that the
+  whole set is read at the start.
+- **What a receiving repo does.** Adopt the line together with the shorter start.
+
+## [open-curriculum-ecosystem] 2026-12-25 — no page between the field notes and a lesson's home
+
+- **The change.** The short lessons page, `.agent/memory/active/distilled.md`, is removed. A lesson
+  goes from the field notes to the text or check that is open when it matters, and then its note
+  goes. A lesson with no home yet stays in the field notes, and each pass of `graduate` decides it
+  again. PDR-011, PDR-024 and PDR-046 say the same.
+- **Why.** A page of lessons beside the skills made a second source of best practice.
+- **What a receiving repo does.** Where it has such a page, it first decides each entry: into its
+  home, dropped with the reason, or back into the field notes with a line that says what it waits
+  for. Then it deletes the page and every pointer to it. It never deletes a page that still holds a
+  lesson.
+
 ## [open-curriculum-ecosystem] 2026-12-25 — how long a subagent runs, and who drops a request
 
 - **The change.** `roles.md`: a subagent does not run for more than 30 minutes or two compactions,
@@ -49,18 +70,6 @@ Practice Core package.
   amendment log, so this entry is the record of its change.
 - **What a receiving repo does.** Adopt the texts. The state line that each of two agents sends
   during a long turn stays.
-
-## [open-curriculum-ecosystem] 2026-12-25 — no page between the field notes and a lesson's home
-
-- **The change.** The short lessons page, `.agent/memory/active/distilled.md`, is removed. A lesson
-  goes from the field notes to the text or check that is open when it matters, and then its note
-  goes. A lesson with no home yet stays in the field notes, and each pass of `graduate` decides it
-  again. PDR-011, PDR-024 and PDR-046 say the same.
-- **Why.** A page of lessons beside the skills made a second source of best practice.
-- **What a receiving repo does.** Where it has such a page, it first decides each entry: into its
-  home, dropped with the reason, or back into the field notes with a line that says what it waits
-  for. Then it deletes the page and every pointer to it. It never deletes a page that still holds a
-  lesson.
 
 ## [open-curriculum-ecosystem] 2026-12-25 — field notes hold observations, not patterns
 

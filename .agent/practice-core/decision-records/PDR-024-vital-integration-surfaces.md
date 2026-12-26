@@ -24,6 +24,9 @@ pdr_kind: governance
 **Amended**: 2026-12-24 — the row on PDR-010 no longer names a triplet,
 because that record no longer requires a companion skill. The human
 engineer approved this change on 2026-12-24.
+**Amended**: 2026-12-25 — the row "Refinement surface" goes, because
+PDR-011 withdraws that surface. The human engineer approved its removal
+on 2026-12-25.
 
 ## Context
 
