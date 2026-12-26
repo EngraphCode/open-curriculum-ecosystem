@@ -269,7 +269,8 @@ git-landing references. The rule:
 
 - _"event-id for substrate; SHA-prefix for git-landing"_
 
-Codified here for the WS-8 substrate, and applied repo-wide.
+Codified here for the WS-8 substrate; the line holds repo-wide, and a commit id is written by its
+first nine characters.
 
 ## Mechanism
 
