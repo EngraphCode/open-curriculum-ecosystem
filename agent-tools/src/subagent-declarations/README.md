@@ -4,7 +4,7 @@ A canonical sub-agent template under `.agent/sub-agents/templates/` declares wha
 carry in its frontmatter: its `description`, the platforms that carry an adapter, and per
 platform only what deviates from the estate's standard adapter body (`.agent/sub-agents/README.md`
 §Declarations). The declaration is the one source for the Claude and Codex adapters
-and the `[agents."<name>"]` tail of `.codex/config.toml` (`compute-dont-hope`): `pnpm
+and the `[agents."<name>"]` tail of `.codex/config.toml`: `pnpm
 portability:fix` renders them from it and `pnpm portability:check` recomputes them byte for
 byte, so none is ever edited by hand. This module owns the declaration shape, its reader and
 the renderers; the validator leg and its drift check live in `validators/portability/`.

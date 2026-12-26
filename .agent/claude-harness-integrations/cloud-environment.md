@@ -156,9 +156,9 @@ Conditions that keep the policy honest:
   detects them (tri-state: 0 is this class, 1 only "not this class", any
   other exit a detector error and a blocker), and within them only a hook
   step that a defect below keeps from running; local human development keeps
-  hooks. The canonical [`no-verify-requires-fresh-authorisation`](../rules/no-verify-requires-fresh-authorisation.md)
-  rule carries this standing ruling as a scoped narrowing — outside this
-  scope its per-invocation requirement is unchanged.
+  hooks. Outside this scope the skill
+  [`commit-and-push`](../skills/change-custody/commit-and-push/SKILL-CANONICAL.md) holds: no hook is skipped without the
+  owner's word for that one commit or push.
 - **The blocking in-session substitute set** — the skipped hooks' checks are
   enumerated here once, each mapped to its substitute; skipping any of the
   in-session four recreates the gap `HUSKY=0` opens:
@@ -245,8 +245,8 @@ Conditions that keep the policy honest:
   pull request's `run-quality-gates` reaches a successful conclusion on that
   head (owner word 2026-12-10, quoted above); an in-session full `pnpm check`
   spaces pushes but does not lift this.
-- `HUSKY=0` is the mechanism; `--no-verify` remains blocked and separately
-  governed by `no-verify-requires-fresh-authorisation`.
+- `HUSKY=0` is the mechanism; `--no-verify` remains blocked, and only the
+  owner starts it, for one commit or push.
 
 **Companion commission (same ruling): the check-performance profiling
 lane.** The owner also commissioned profiling and improving full-check
@@ -317,7 +317,7 @@ under the fallback ruling above.
   `.github/merge-bot.json.example`) does not exist in a fresh cloud checkout,
   so an owner-authorised merge executed through the
   session's GitHub connector runs under the OPERATOR credential — a
-  credential-selection gap against `bot-identity-on-third-party-systems`,
+  gap, since an agent's writes go out as the bot,
   recorded as an environment fact, never a practice to normalise.
 - **A cloud seat cannot message a local seat**, so a cloud-to-local
   handoff rides the pull-request record: the full handoff landed as a
@@ -387,8 +387,8 @@ The script exits non-zero on any failure and session creation then fails
 with the script output in the session-start card — deliberately. A session
 on a half-built environment is worse than no session.
 
-One tracked vendor warning (per no-warning-toleration's third-party
-clause): `apt-get update` reports the git-core PPA's InRelease signature
+One tracked vendor warning (a warning from a third party's own fault,
+which cannot be cured here): `apt-get update` reports the git-core PPA's InRelease signature
 uses a weak algorithm (`rsa1024`). The key is Launchpad's, not this
 repo's, so the warning cannot be fixed at source; the signature still
 verifies and provisioning proceeds. Triage disposition: if apt escalates

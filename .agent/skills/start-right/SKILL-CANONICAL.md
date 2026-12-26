@@ -30,8 +30,9 @@ description: "Ground a session before it works. Use at every session start, solo
    live apps, touches sign-in or privacy, merges a change to what a third party receives or to code
    that every request passes through, or starts a major version or a rewrite; sets direction, priority
    or product scope; changes a rule of theirs, or a package's licence, name or author; puts new
-   wording before the public; or involves another person. A general "carry on" is no yes to a change
-   of these kinds in the live apps.
+   wording before the public; or involves another person. No general yes, and no confidence of your own,
+   covers these in the live apps, nor credentials, spending above the agreed band, what the hook policy blocks, or
+   another organisation's surfaces, for reading too.
 4. **Merge a green and clean pull request without waiting for them**, unless line 3 applies or they
    have held it. Clean means that every review comment is fixed or answered.
 5. **Ask with the question tool**: they are not notified of a question written in a message. Ask for
@@ -202,6 +203,8 @@ the plans under `.agent/plans/tiers/` that are in progress or ready.
 git status --short
 git log --oneline --decorate -5
 ```
+
+Where a coordination branch is live, read the date in its name: past 72 hours, `coordination-fold` comes first.
 
 ### 7. Before the first edit
 

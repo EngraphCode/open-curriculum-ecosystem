@@ -9,7 +9,7 @@
  * generator (closure item 6, 2b-ii; `render-subagent-adapters.ts`) renders the Claude and
  * Codex adapters under `pnpm portability:fix` and `pnpm portability:check`
  * recomputes them, the Codex registry's blocks too (`render-codex-registry.ts`), so none is
- * edited by hand (`compute-dont-hope`).
+ * edited by hand.
  *
  * Two shapes, never both: a ROLE declares one description and, only where a platform's
  * fields deviate from the estate's defaults, those fields; a FAN-OUT (the cricket templates)

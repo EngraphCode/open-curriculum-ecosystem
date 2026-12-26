@@ -64,7 +64,7 @@ pnpm install && pnpm build
 
 Build first, always: the ESLint flat config and the statusline resolve from `dist/`, so
 an unbuilt worktree silently fails `lint` and shows no statusline
-([worktree-hygiene.md](../../.agent/rules/worktree-hygiene.md)). The installer puts the
+([`set-up-worktree-lane`](../../.agent/skills/set-up-worktree-lane/SKILL-CANONICAL.md)). The installer puts the
 pinned shellcheck in the worktree's ignored `.tools/bin`, which the shell lint in
 `pnpm check` runs at push.
 
@@ -178,6 +178,6 @@ The committed cache is the build source; a warn-only check surfaces staleness:
 ## References
 
 - [schema-first-execution.md](../../.agent/directives/schema-first-execution.md) — the Cardinal Rule.
-- [worktree-hygiene.md](../../.agent/rules/worktree-hygiene.md) — build-before-work; one lane, one worktree.
+- [`set-up-worktree-lane`](../../.agent/skills/set-up-worktree-lane/SKILL-CANONICAL.md) — build-before-work; one lane, one worktree.
 - [build-system.md](./build-system.md) — SDK-codegen build order and caching.
 - Runbook index: [docs/operations/README.md](../operations/README.md#runbook-index).

@@ -132,7 +132,8 @@ not a box to tick.
    causal hypothesis) + constraints + what success looks like — *before* any option. If your
    statement already contains a solution ("we need X"), you have skipped the problem.
 3. **Surface the warrant — and its falsifier.** For the key claim or chosen option, what unstated
-   assumption carries the weight? What observation would surprise you if it were wrong? The real
+   assumption carries the weight? What observation would surprise you if it were wrong? Before you
+   rest on a claim, or on a mechanism of this project, read [relying on a claim](../../../.agent/skills/cognition/reason/references/relying-on-a-claim.md). The real
    disagreement and the real risk both live in the warrant. A warrant resting on observations
    states how many independent ones and against what comparison
    ([`one-instance-is-an-observation`](../../../.agent/rules/one-instance-is-an-observation.md));

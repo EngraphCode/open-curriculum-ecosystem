@@ -33,8 +33,7 @@ prefix) and never discriminates cutting INSTANCES. Two checkouts
 cutting from the same `origin/main` tip on the same UTC day mint the
 identical name. That case is out of this mechanism's scope by design
 — the estate runs one
-coordination branch at a time (the no-parallel-long-lived-branches
-rule), so a deliberate second same-tip surface is a coordination event
+coordination branch at a time, so a deliberate second same-tip surface is a coordination event
 to arrange explicitly between seats, never something the name alone
 makes safe.
 

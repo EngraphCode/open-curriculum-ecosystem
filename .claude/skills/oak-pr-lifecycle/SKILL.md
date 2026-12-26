@@ -27,9 +27,9 @@ Every pull request, from before it is opened until it is merged and read once mo
 
 ## Drafts and branches
 
-- **A remote branch with no pull request is not safe.** The owner: "a remote branch without a PR is NOT considered safe, the work will rot or be orphaned". Closing one never preserves its work.
+- **A remote branch with no pull request is not safe:** each has at least a draft, a coordination branch, a probe and a spike too. Three stand without one: the default branch, a mirror of an upstream's, and that of a closed-out pull request until it may be deleted. The owner: "a remote branch without a PR is NOT considered safe, the work will rot or be orphaned". Closing one never preserves its work.
 - **A draft lasts only while a session is working on it.** When the lane pauses or ends, or the session closes, each of its pull requests is merged or closed out; "frozen", "parked" and "kept for pickup" are neither. A lane that another running session has taken on has not ended.
-- **To close one out,** first put anything worth keeping on the default branch, unfinished work as a record of what was found and what is left. Then close it with a comment that gives the reason and the head commit. Its branch follows [`worktree-hygiene`](../../../.agent/rules/worktree-hygiene.md) §6.
+- **To close one out,** first put anything worth keeping on the default branch, unfinished work as a record of what was found and what is left. Then close it with a comment that gives the reason and the head commit. Its branch follows [leaving a worktree](../../../.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md).
 
 ## Where the rest is
 

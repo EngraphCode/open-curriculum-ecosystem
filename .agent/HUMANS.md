@@ -58,7 +58,7 @@ feedback. The Practice is the interconnected system that keeps that safe and
 self-improving, and it works through a few loops:
 
 - **Control loops keep quality up.** The gate aggregate (`pnpm check`, and
-  the gates outside it listed in the gates skill) is always blocking: there
+  the gates outside it listed in the skill `start-right`, on its page about quality gates) is always blocking: there
   is no "non-blocking warning" category. Specialist reviewer agents (a
   gateway `code-expert` that triages to architecture, test, type, security,
   config and documentation experts) review non-trivial changes inside the

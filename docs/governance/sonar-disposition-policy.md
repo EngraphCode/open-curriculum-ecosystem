@@ -34,14 +34,14 @@ clears it_, and, outside `agent-tools/`, _which sites instantiate it_.
 - [`principles.md`][principles] §Strict and Complete and §Architectural
   Excellence Over Expediency.
 - [`safety-and-security.md`][safety] — repository security baseline.
-- [`never-disable-checks`][no-disable] — quality gates stay on. The one rule
+- [When a check refuses][check-stays-on] — quality gates stay on. The one rule
   this policy lets an analyser project ignore is S4036 under `agent-tools/`
   (the second exception); beyond it the policy documents the substantive
   judgement Sonar's hotspot model defers to a human.
 
 [principles]: ../../.agent/directives/principles.md
 [safety]: ./safety-and-security.md
-[no-disable]: ../../.agent/rules/never-disable-checks.md
+[check-stays-on]: ../../.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md
 
 ## One-Outcome Rule (owner-ruled 2026-09-08)
 
@@ -837,8 +837,8 @@ no file in the tree: the scanner CLI reads it from
 `sonar-project.properties`, which automatic analysis ignores. Automatic
 analysis applies it only as the server-side project setting Ignore Issues on
 Multiple Criteria. Wherever it is set, it suppresses a rule across every current and future matching
-file, blind to per-site context, so it is forbidden under
-[`never-disable-checks`][no-disable] with one owner-chosen exception: the
+file, blind to per-site context, so it is forbidden, as
+[the check stays on][check-stays-on], with one owner-chosen exception: the
 S4036 criterion for `agent-tools/`, set on both analyser projects
 (§One-Outcome Rule, the second exception). No other rule-ignore criterion may
 be set on either analyser project. A dead copy of such a block once lived in the unread
@@ -864,7 +864,7 @@ architectural reason; (2) owner authorisation — an agent may propose but must 
 enact; (3) the `.sonarcloud.properties` update. The reason must be substantive —
 "the gate is failing" is not a reason. Narrowing the duplication denominator for a
 path range is functionally a gate-scope change, so it goes through the same
-discipline as any [`never-disable-checks`][no-disable]-adjacent decision.
+discipline as any other change that [narrows a check][check-stays-on].
 
 A glob added to `sonar.exclusions` goes through the same three steps. A
 binary file-type glob names an extension only, never a directory and never a
@@ -1053,5 +1053,5 @@ are analysed as before.
 - [`safety-and-security.md`](./safety-and-security.md) — security baseline.
 - [`development-practice.md`](./development-practice.md) — quality gate
   taxonomy.
-- [`.agent/rules/never-disable-checks.md`](../../.agent/rules/never-disable-checks.md)
+- [When a check refuses](../../.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md)
   — gates stay on; this policy lives alongside Sonar, not instead of it.

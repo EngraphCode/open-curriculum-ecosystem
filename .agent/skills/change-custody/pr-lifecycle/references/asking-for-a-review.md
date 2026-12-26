@@ -18,4 +18,12 @@ The owner: "There is no automatic requirement for a review, GitHub reviews are r
 
 ## When you review
 
+**A submitted review goes under the operator's own sign-in,** in any state and with everything that the same call carries, since a review by the bot leaves the pull request as blocked as before. Every other write there goes out as the bot, but for a request to Copilot where [the bot's page](../../../../reference/merge-bot.md) records that the bot's own request does not register, and for the ChatGPT Work cloud.
+
+- **The operator lent the name, and not the judgement.** Review first-hand before you approve, and say in the review that an agent wrote it, and which.
+- **The account that opened a pull request can neither approve it nor ask for changes on it.** Where that is the operator's, the review is a comment. An approval then needs another account: send that case on, and do not work round it.
+- **Every change to code is reviewed first-hand in its pull request before it merges,** however small it is. A local reviewer's counts, and the author's own check does not. `--no-review-reason-file` is for a change that holds no code.
+- **Call a maintainer's account a person's,** and never "a bot", though agents may write through it. Weigh what a review there says on its merits.
+- **A request to review a private recording** gives its path, size, hash, times, the version of the tool and the shape of the command, and never its content. Whoever asks for the content is sent to your Coordinator.
+
 Derive what changed from the diff first, and hold the description against it: one that undersells its diff is a finding. The records of a review land on that pull request's branch, never on a contributor's fork, brought level with the default branch in the same push if it is behind. On a fork, or where you cannot push, post review comments and one signed comment. The owner: "I never wanted the review in a separate PR". One of its own needs the owner's word.

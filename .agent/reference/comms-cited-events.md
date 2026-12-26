@@ -495,8 +495,8 @@ gate; owner-directs-through-Director).
 - **Emitted**: 2026-09-24T14:29:04.124Z · **Kind**: directed → Luna stirs Radiance · **Cited for**:
   the watcher over the message stream
 
-> a watch error is never a change; it falls back to the poll timer or fails loudly. … Under
-> no-unbounded-host-load, any watcher spinning at 85 to 96 percent stops now, before the cure.
+> a watch error is never a change; it falls back to the poll timer or fails loudly. …
+> […] any watcher spinning at 85 to 96 percent stops now, before the cure.
 
 ## `f7dce9ef`
 

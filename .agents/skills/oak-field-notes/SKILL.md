@@ -119,7 +119,7 @@ it goes at once in the worktree of the session's work, or in the coordination
 worktree when one is live. With no such worktree, it goes on the branch of the
 work, or on the live coordination branch; where there is neither, cut a
 coordination branch in a worktree
-(`.agent/rules/coordination-branch-rotation.md`, clause 3). An append made in
+(skill `coordination-fold`). An append made in
 the primary has no carrier and stops its next fast-forward (2026-12-10).
 Prediction: no fast-forward of the primary stops on an append; falsifier: one
 such stop.
@@ -132,7 +132,7 @@ the committing seat's own and its peers' alike. No append waits past the end of
 its writer's session: before the session ends, the seat that runs git there
 commits and pushes it. Check each append as it
 lands, with the formatter and markdownlint by name, as
-`.agent/rules/lint-after-edit.md` gives them (one unlinted append stopped a
+`commit-and-push`, `when-a-check-refuses`, gives them (one unlinted append stopped a
 fold's push, 2026-09-27).
 
 ## What to Log

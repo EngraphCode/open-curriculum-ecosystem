@@ -878,7 +878,7 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **Putting a file back without a blocked git command.** The hook refuses the git commands that
   overwrite a working-tree file from a commit (the path form of checkout, `restore`, and a
   `show` redirected onto the same path). The sanctioned route is the standing grant for proven
-  paths in `.agent/rules/never-use-git-to-remove-work.md`: the path's content is first proved
+  paths (`.agent/skills/change-custody/commit-and-push/references/when-files-move-or-go.md`): the path's content is first proved
   on the freshly fetched base and the proof recorded per path; the committed content is then
   written to a new sibling file and renamed over the path, never redirected or copied into the
   existing file, which writes through its inode to any second hard link. A file the owner has

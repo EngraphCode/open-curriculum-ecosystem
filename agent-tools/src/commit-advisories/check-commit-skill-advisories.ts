@@ -17,8 +17,7 @@
  * fitness check that this advisory carries.
  *
  * A non-zero exit from this script is NEVER licence to propose `--no-verify`
- * (forbidden by `feedback_no_verify_fresh_permission` and the
- * `no-verify-requires-fresh-authorisation` rule), construct a doctrinal-
+ * (only the human engineer starts that, for one commit), construct a doctrinal-
  * collision framing, or otherwise reshape the commit. See
  * [PDR-053](.agent/practice-core/decision-records/PDR-053-orchestrator-vs-gate-structural-cure.md)
  * and [ADR-176](docs/architecture/architectural-decisions/176-commit-skill-advisory-orchestrator-naming.md)

@@ -104,7 +104,7 @@ run whether or not anyone is watching. For an agent on an engineer's machine:
   other agent platforms the same limits are rules the agent follows, not a
   guard that stops it.
 - **At commit.** A hook refuses a commit on the default branch
-  ([the rule](../../.agent/rules/never-commit-to-main.md)). Staged files must
+  ([the skill](../../.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md)). Staged files must
   pass format, Markdown and lint checks, and the commit message its own lint.
 - **At push.** The whole of `pnpm check` runs on the machine before anything
   leaves it. A failure stops the push.

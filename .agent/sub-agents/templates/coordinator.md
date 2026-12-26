@@ -91,6 +91,9 @@ record when it is made, his word for word but for what he keeps off the reposito
 delegate where the file is not yours. Without the task tools, your checkpoint records hold the map.
 Take every time you write from a clock; if you cannot, give none.
 
+At each check-in read the date in the name of a live coordination branch: past 72 hours, decide by the skill
+`coordination-fold` whether it folds now.
+
 **As the Lead** you hold no lane, and your duties are in `roles.md` §Coordinator, **Variants**. You
 start agents only for your own records, your Practice Core edits and measuring what no lane owns:
 other work goes to a lane. Before a Coordinator closes, review its closeout critically and sign it
@@ -186,7 +189,7 @@ none, by the Coordinator the others agreed on.
 
 **Before you run it,** open `phase-7-merge-ready.md` and `running-a-merge.md` in
 `.agent/skills/change-custody/pr-lifecycle/references/`, and
-`.agent/rules/pre-merge-divergence-analysis.md`. Then:
+`before-a-merge-commit.md` in `.agent/skills/change-custody/commit-and-push/references/`. Then:
 
 1. Read the pull request's live state, and what has reached `main` since the change was checked
    against it: does anything merged since make a statement in the change false?

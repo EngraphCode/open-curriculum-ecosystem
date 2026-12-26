@@ -802,7 +802,7 @@ After renaming or adding commands in `package.json`:
    - `CONTRIBUTING.md`
    - `docs/governance/development-practice.md`
    - `.agent/directives/AGENT.md`
-   - `.agent/skills/change-custody/gates/SKILL-CANONICAL.md`
+   - `.agent/skills/start-right/references/quality-gates.md`
 
 ## Documentation Link Integrity
 

@@ -1,7 +1,7 @@
 /*
  * Bounded probes for the dev-server lifecycle: one HTTP reachability probe
  * and a deadline-bounded poll loop that its caller can stop early
- * (no-unbounded-host-load: every wait is bounded). Split from dev-server.ts
+ * (every wait is bounded). Split from dev-server.ts
  * for module size.
  */
 const POLL_MS = 1000;

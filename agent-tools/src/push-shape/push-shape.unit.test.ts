@@ -74,7 +74,9 @@ describe('runPushShape', () => {
     const { explained } = runOver(`${DELETION}\n${UPDATE}\n`);
     expect(explained).toContain('An agent never deletes by push');
     expect(explained).toContain('pnpm agent-tools merge-bot retire --branch <name>');
-    expect(explained).toContain('For any other branch, see worktree-hygiene §6.');
+    expect(explained).toContain(
+      'For any other branch, prove first that its content is on the default branch, or that it was explicitly abandoned',
+    );
   });
 
   // The hook waives its gates on the deletions-only verdict alone, so a run

@@ -9,7 +9,7 @@
  * or a file, and only files with a scanned extension are read. One walker owns
  * those semantics (`consolidate-at-second-consumer`); each caller supplies
  * its own roots, extensions and scope exclusions, and the universe comes
- * from git rather than from a list (`compute-dont-hope`). The projection leg
+ * from git rather than from a list. The projection leg
  * consumes `isEnoent`; the walker is here for the validators that cite paths
  * and scripts.
  *

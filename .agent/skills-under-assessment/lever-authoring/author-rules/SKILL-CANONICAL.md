@@ -12,7 +12,7 @@ that a seat which reads it, whole or cut short, does the right thing at the mome
 rule is for.
 
 The seat writes a rule. A sub-agent never does
-(`.agent/rules/subagent-practice-core-protection.md`). A reviewer of a rule judges it
+(`.agent/sub-agents/components/behaviours/foundational-files.md`). A reviewer of a rule judges it
 against the standard below.
 
 The standard states each requirement in a sentence. Where another file holds the detail,
@@ -86,7 +86,7 @@ as they bind a skill. The first two bullets below are theirs, in brief.
   order to forbid it keeps the idea alive
   (`.agent/rules/no-tombstones-for-removed-ideas.md`).
 - **Forbidden strings are described, never quoted**, outside the rule that owns them
-  (`.agent/rules/hook-policy-substring-discipline.md`): the hook policy matches
+  (`.agent/hooks/README.md`): the hook policy matches
   substrings, and a quoted pattern in a rule body can refuse the edit that writes it.
 
 ### Evals
@@ -107,7 +107,7 @@ chain, and names it.
 
 - British spelling. Markdown that passes `markdownlint`. Links that resolve.
 - A change that makes a rule more general carries the trailer
-  `.agent/rules/record-generalisation-moves.md` describes, in the commit that makes it.
+  `.agent/skills/change-custody/commit-and-push/references/when-you-commit-records-or-the-practice.md` describes, in the commit that makes it.
 
 ## Procedure
 

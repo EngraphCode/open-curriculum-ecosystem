@@ -2,8 +2,7 @@
 //
 // Rules live in `.markdownlint.json` (auto-read by cli2 as the `config` object);
 // this file owns ONLY the lint footprint (`globs` + `ignores`). Keep this file's
-// `ignores` in lock-step with the gate doctrine in
-// `.agent/rules/no-warning-toleration.md` §Scope discipline: canon surfaces lint
+// `ignores` in lock-step with the skill `commit-and-push`, `changing-a-check`: canon surfaces lint
 // by default; reference / synthesis / archive / generated material is excluded.
 // Moving a folder in or out of this list is a deliberate governance act.
 //

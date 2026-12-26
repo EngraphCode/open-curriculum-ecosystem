@@ -83,7 +83,7 @@ or closed out before the session leaves (`pr-lifecycle`: a draft lasts only
 while a session is working on it). Only where another session has taken it on
 does its claim stay active until it merges or closes, and the closeout names
 the pull request, its next step and that session. The coordination branch's pull
-request is no lane's: `coordination-branch-rotation` says when it folds.
+request is no lane's: the skill `coordination-fold` says when it folds.
 
 When a later agent picks up a session, claim, or boundary that was retained for
 handoff, they must notify the other agents before acting. The pickup message

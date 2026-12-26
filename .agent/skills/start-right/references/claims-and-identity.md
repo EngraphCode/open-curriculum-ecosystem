@@ -27,7 +27,15 @@ open decision-thread and escalation files before deciding whether to
 proceed, ping, append a decision thread, request a sidebar, record a
 joint decision, open or close an escalation, or ask the owner (in a
 team with a Coordinator, every other seat takes an escalation or a question for the
-owner to its Coordinator). A seat whose live peers can all
+owner to its Coordinator).
+
+An overlap is weighed, and is no lock. Go on with care where the parts do not touch; send a message for a plain question; open a
+conversation where both must keep to the answer; escalate when you cannot agree. The holder of a claim is the authority on the state
+of its lane, and where its branch holds the mend already, no second session works on it. Shared records may be written whoever claims
+them. A clean look is a snapshot: announce a sweep before it starts, and look again just before you act. A claim counts for four hours
+from its last heartbeat unless it says otherwise.
+
+ A seat whose live peers can all
 be messaged directly opens its claim with `--direct-messaging`, in place of a live watcher.
 
 With your first records commit in this repository, on the branch of your work, put yourself

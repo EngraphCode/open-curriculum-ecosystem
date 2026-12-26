@@ -41,13 +41,16 @@ Owner ruling, 8 September 2026: a detected ChatGPT Work cloud host is a
 2. Perform read-only source inspection and non-executing static checks that use
    already-present host tools, including exact diff review, branch/base checks,
    `git diff --check`, link-target existence and deterministic text/count
-   reconciliation. Never report these as runtime or full-gate evidence.
+   reconciliation. Never report these as runtime or full-gate evidence: name the check that gave each
+   verdict, and never claim from reading alone that the rest works, since this host cannot run every check.
 3. Use the configured default git/GitHub credential for task-scoped commits,
    non-force story-branch pushes, and the draft PR writes required to deliver
    the work. Do not mint, install, rewrite or repair a bot identity in this
    profile. If shell git has no configured transport credential, use the
    already-authenticated GitHub connector; do not create a credential
-   workaround. This route never authorises merges, default-branch writes,
+   workaround. First read which sign-in the write itself will use (`gh auth status`, the
+   credential helper or the connector's account), and not the commit's e-mail address. What you write
+   says that an agent wrote it. This route never authorises reviews, merges, default-branch writes,
    protection bypasses, destructive/admin writes or work beyond the task.
 4. Commit and push with `HUSKY=0` when invoking local git. A connector-created
    commit has no local hook process and is covered by the same owner routing.
@@ -94,11 +97,5 @@ canonical gates, this routing decision reopens.
   applies the profile while creating a lane.
 - [`commit-and-push`](../change-custody/commit-and-push/SKILL-CANONICAL.md) — owns the
   profile's commit path and manual message check.
-- [`no-verify-requires-fresh-authorisation`](../../rules/no-verify-requires-fresh-authorisation.md)
-  — records the exact standing `HUSKY=0` scope.
-- [`bot-identity-on-third-party-systems`](../../rules/bot-identity-on-third-party-systems.md)
-  — records the configured-default-credential route.
-- [`local-broken-code-never-leaves`](../../rules/local-broken-code-never-leaves.md)
-  — defines the bounded downstream-proof path.
 - The shared and thorough start-right workflows — apply this route before
   any command-bearing grounding step.

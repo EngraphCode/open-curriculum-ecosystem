@@ -23,7 +23,7 @@ a PDR is proposed or applied, and before a directive or a rule is edited.
       - **Only a Coordinator edits these files or, where none runs, a solo session with the owner's permission. Never a
         sub-agent,** in any pass
         ([PDR-003](../../../../practice-core/decision-records/PDR-003-sub-agent-protection-of-foundational-practice-docs.md)).
-        [`subagent-practice-core-protection`](../../../../rules/subagent-practice-core-protection.md) lists them: the
+        [The words that every editing sub-agent carries](../../../../sub-agents/components/behaviours/foundational-files.md) list them: the
         whole Practice Core with its PDRs, the directives and the rules among them.
       - **In a dedicated pass** that seat writes on best effort, and the owner does NOT approve each amendment
         beforehand
