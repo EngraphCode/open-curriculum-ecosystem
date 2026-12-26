@@ -50,6 +50,7 @@ const CONTEXT = {
   front_matter_characters: `${TERM}frontMatterCharacters`,
   front_matter_comments: `${TERM}frontMatterComments`,
   ticked_boxes: `${TERM}tickedBoxes`,
+  left_empty: `${TERM}leftEmpty`,
   id_before: `${TERM}idBefore`,
   read_from: `${TERM}readFrom`,
   file_path: `${TERM}filePath`,
@@ -300,6 +301,27 @@ describe('loadFrontMatter, on files with a fault', () => {
     expect(await read(`serves: ${NOBODY}`)).toMatchObject({
       ok: false,
       error: [{ name: 'links-nowhere', key: 'serves' }],
+    });
+  });
+
+  it('takes an empty list and says so where the field may be one, and in no other field', async () => {
+    const options = { ...OPTIONS, mayBeEmpty: new Set(['advances']) };
+    const read = (field: string): ReturnType<typeof loadFrontMatter> =>
+      loadFrontMatter([plan(ONE, field)], options);
+    const saidEmpty = async (field: string): Promise<readonly string[]> => {
+      const result = await read(field);
+      return result.ok
+        ? result.value.quads
+            .filter(({ predicate }) => predicate.value === `${TERM}leftEmpty`)
+            .map(({ object }) => object.value)
+        : ['refused'];
+    };
+
+    expect(await saidEmpty('advances: []')).toStrictEqual(['advances']);
+    expect(await saidEmpty('state: live')).toStrictEqual([]);
+    expect(await read('serves: []')).toMatchObject({
+      ok: false,
+      error: [{ name: 'bad-value', key: 'serves' }],
     });
   });
 

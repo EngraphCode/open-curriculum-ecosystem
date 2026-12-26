@@ -1,0 +1,34 @@
+# Compares each path in a command of a job card, and each between backticks in what a step says, with the files that the card names, and with what lies in the folders among its documents. The command of a proof may name a folder that holds a file that the card changes.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?card a plan:JobCard ;
+    plan:hasStep|(plan:hasCriterion/plan:hasProof) ?subject .
+  ?said plan:saidBy ?subject ;
+    plan:isPath true ;
+    plan:saidIn/rdfs:label ?field ;
+    plan:saidText ?text .
+  FILTER NOT EXISTS {
+    ?card plan:writes|(plan:hasDocument/plan:path)|(plan:hasStep/plan:script)|(plan:hasCriterion/plan:hasProof/plan:runs) ?named .
+    [] plan:placeName ?named ; plan:placeKey ?key .
+    ?said plan:mayMean ?key .
+  }
+  FILTER NOT EXISTS {
+    ?card plan:hasDocument/plan:path ?read .
+    [] plan:placeName ?read ; plan:placeKey ?folder .
+    ?said plan:mayMean ?within .
+    FILTER(STRSTARTS(?within, ?folder))
+  }
+  FILTER NOT EXISTS {
+    ?card plan:hasCriterion/plan:hasProof ?subject ;
+      plan:writes ?changed .
+    [] plan:placeName ?changed ; plan:placeKey ?file .
+    ?said plan:mayMean ?around .
+    FILTER(STRSTARTS(?file, ?around))
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("`", STR(?field), "` speaks of `", ?text, "`, and the card names no such file. Write it as its path from the root of the repository, and name it with the repository before it: in `documents` if it is read, in `writes` if it is changed, as the `script` of a step, or in `runs` if it is the program of a proof. A word that is no path stands in quotes in a command, and without backticks in any other field.") AS ?message)
+}

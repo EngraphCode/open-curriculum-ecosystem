@@ -124,7 +124,8 @@
               }
             },
             "shows": "https://example.org/oce/planning#shows",
-            "runs": "https://example.org/oce/planning#runs"
+            "runs": "https://example.org/oce/planning#runs",
+            "command": "https://example.org/oce/planning#command"
           }
         }
       }
@@ -328,6 +329,7 @@
         "recognises": "https://example.org/oce/planning#recognises",
         "at_most": "https://example.org/oce/planning#atMost",
         "script": "https://example.org/oce/planning#script",
+        "command": "https://example.org/oce/planning#command",
         "expected": "https://example.org/oce/planning#expected",
         "evidence": "https://example.org/oce/planning#evidence"
       }
@@ -338,6 +340,7 @@
     "front_matter_characters": "https://example.org/oce/planning#frontMatterCount",
     "front_matter_comments": "https://example.org/oce/planning#frontMatterCommentCount",
     "ticked_boxes": "https://example.org/oce/planning#tickedBoxCount",
+    "left_empty": "https://example.org/oce/planning#leftEmpty",
     "page_heading": "https://example.org/oce/planning#pageHeading",
     "page_summary": "https://example.org/oce/planning#summary",
     "id_before": "https://example.org/oce/planning#idBefore",

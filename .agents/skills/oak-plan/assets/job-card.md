@@ -45,7 +45,8 @@ advisory:
 # How long the work is expected to take, from the agent's start until its own proofs pass.
 # `estimate_minutes` is one whole number from 1 to 2, without quotes. A longer job is split into more cards.
 estimate_minutes:
-# A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed.
+# A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed. A job card names files only, and says `writes: []` where it changes none.
+# A job card has `writes`: each file that it changes, as the repository, `/` and the path from there. A card that changes no file says `writes: []`.
 # Such as `- open-curriculum-ecosystem/docs/guide.md`.
 writes:
   -
@@ -70,10 +71,14 @@ steps:
     # The step with `recognises` has one `at_most`, a whole number from 1, without quotes: the greatest number of things that it goes through. No other step has it. Count the things before you choose it.
     # Such as `40`.
     at_most:
-    # The program that does the exact part of the step, as its repository and its path from there.
+    # The program that does the exact part of the step, as its repository and its path from there. The step's `command` runs it.
     # A step has one `script` at most: the repository, `/` and the path of the program from there.
     # Such as `open-curriculum-ecosystem/agent-tools/src/bin/plans.ts`.
     script:
+    # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one.
+    # A step has one `command` at most: the whole line, as it is typed at the root of the card's own repository, with no `cd`. A step with a `script` has one, which runs that script.
+    # Such as `node scripts/count-pairs.mjs notes/pairs.md`.
+    command:
     # The state that the step leaves, named in advance.
     # A step has one `expected`: the state that it leaves.
     expected:
@@ -106,6 +111,10 @@ criteria:
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
+        # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one.
+        # A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`. On a job card each proof has one, and needs no `runs`.
+        # Such as `node scripts/count-pairs.mjs notes/pairs.md`.
+        command:
 # What ends the work before its criteria are met. A delivery plan has at least one. In any other plan give one where something could show that the work is not worth finishing, and otherwise take the field out.
 # Such as `- text: ...`.
 stopping_criteria:

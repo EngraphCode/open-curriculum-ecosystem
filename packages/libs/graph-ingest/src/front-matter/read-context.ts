@@ -39,6 +39,7 @@ export async function readContext(
     page,
     frontMatterCharacters: 0,
     frontMatterComments: 0,
+    leftEmpty: ['none'],
     idBefore: 'none',
     isRecord: false,
   });
