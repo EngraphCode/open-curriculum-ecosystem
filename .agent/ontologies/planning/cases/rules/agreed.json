@@ -654,6 +654,473 @@
           }
         ]
       ]
+    },
+    {
+      "rule": "agreement-replaced",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": "agreed: 2026-01-07\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed: 2026-01-07\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": "agreed_at: 2026-01-07\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed_at: 2026-01-07\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-09T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-09T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "One thing that",
+              "to": "Something that"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": "agreed:\n  - id: {new9}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "One thing that",
+              "to": "Something that"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": "agreed:\n  - id: {new9}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "One thing that",
+              "to": "Something that"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n",
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "One thing that",
+              "to": "Something that"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md",
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/list.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "move": "example/delivery-plans/shelf.md",
+              "to": "example/delivery-plans/list.md"
+            },
+            {
+              "in": "example/delivery-plans/list.md",
+              "from": "title: The shelf and its list",
+              "to": "title: The list"
+            },
+            {
+              "in": "example/delivery-plans/list.md",
+              "from": "# The shelf and its list",
+              "to": "# The list"
+            },
+            {
+              "in": "example/delivery-plans/list.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n    by: the owner\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n    by: the owner\n",
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+            "to": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "One thing that",
+            "to": "Something that"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+            "to": "agreed: 2026-01-07\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "agreed: 2026-01-07\n",
+            "to": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "One thing that",
+            "to": "Something that"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+            "to": "agreed_at: 2026-01-07\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "agreed_at: 2026-01-07\n",
+            "to": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    text: Nobody has used it after two open mornings.\n",
+            "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "move": "example/delivery-plans/shelf.md",
+            "to": "example/delivery-plans/list.md"
+          },
+          {
+            "in": "example/delivery-plans/list.md",
+            "from": "title: The shelf and its list",
+            "to": "title: The list"
+          },
+          {
+            "in": "example/delivery-plans/list.md",
+            "from": "# The shelf and its list",
+            "to": "# The list"
+          },
+          {
+            "in": "example/delivery-plans/list.md",
+            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+            "to": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "move": "example/delivery-plans/shelf.md",
+            "to": "example/delivery-plans/list.md"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/list.md"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+            "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n    by: the owner\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n    by: the owner\n",
+            "to": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+            "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+            "to": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+            "to": "judged_by: a reviewer\nagreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "judged_by: a reviewer\n",
+            "to": ""
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+            "to": "judged_by: a reviewer\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "judged_by: a reviewer\n",
+            "to": ""
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/job-cards/which-names.md"
+          }
+        ]
+      ]
     }
   ]
 }

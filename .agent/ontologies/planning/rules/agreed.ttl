@@ -20,3 +20,8 @@ rule:not-agreed a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa71-75bd-8aac-bfed8c91c78f" ;
   rdfs:comment "Follows the path up from each delivery plan that is live or has yielded, and from each open work plan that stands by itself, and looks for an agreement to it or to a delivery plan or strategic plan above it. A critical advisory on a thing in use needs none." ;
   sh:severity sh:Violation .
+
+rule:agreement-replaced a plan:Rule ;
+  dcterms:identifier "01a2b022-8ee4-705e-96ad-63dbeb3b072c" ;
+  rdfs:comment "Compares the agreement of each plan, in every part, with the one that the main branch has for the same plan, and where they differ asks for another `id` and a later `at`. An agreement that could not be read there in full counts as another. It compares the plans of the agreement too. Whether an agreement has the mark of the present text is for `agreed-text`." ;
+  sh:severity sh:Violation .
