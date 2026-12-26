@@ -47,10 +47,10 @@ SELECT ?subject (sh:Violation AS ?severity) ?message
 WHERE {
   ?subject a plan:Request ; plan:standing ?standing ; plan:readFrom ?from ;
     plan:hasWording ?wording .
-  ?wording plan:text ?text ; plan:saidAt ?at .
+  ?wording plan:text ?text ; plan:saidAt|plan:saidOn ?at .
   ?standing rdfs:label ?label .
   OPTIONAL { ?subject plan:replacedBy/plan:hasWording/plan:text ?later }
-  BIND(CONCAT(?from, ", ", STR(?label), ", ", STR(?at), ", ", ?text, " ", COALESCE(?later, "")) AS ?message)
+  BIND(CONCAT(?from, ", ", STR(?label), ", ", STR(?at), IF(EXISTS { ?wording plan:saidOn ?at }, " (a day alone)", ""), ", ", ?text, " ", COALESCE(?later, "")) AS ?message)
 }
 `;
 
@@ -102,6 +102,18 @@ describe('the register of requests', () => {
       `${askedAt(20)}, settled, 2026-01-01T09:00:00Z, By number. By name.`,
       `${askedAt(30)}, holds for all work, 2026-01-01T09:00:00Z, Be kind. `,
       `${askedAt(40)}, settled, 2026-01-01T09:00:00Z, A sign. `,
+    ]);
+  });
+
+  it('gives a wording with a day alone as that day, with no time made up', async () => {
+    const onDay = { ...wording(11, 'By name.'), at: '2026-01-01' };
+    const { output } = await runWith(
+      registerOf({ ...byName, wordings: [onDay, wording(12, 'By its name.')] }),
+      { more: { '/repo/.agent/ontologies/planning/queries/rules/words-asked.rq': WORDS_ASKED } },
+    );
+    expect(output.filter((line) => line.includes('words-asked'))).toStrictEqual([
+      `${askedAt(10)}, open, 2026-01-01 (a day alone), By name. `,
+      `${askedAt(10)}, open, 2026-01-01T09:00:00Z, By its name. `,
     ]);
   });
 
@@ -174,11 +186,15 @@ describe('the register of requests', () => {
       /a UUIDv7/u,
     ],
     ['has a request with no wording', registerOf({ ...byName, wordings: [] }), /wordings/u],
-    [
-      'has the day of the words and no time',
-      registerOf({ ...byName, wordings: [{ ...wording(11, 'By name.'), at: '2026-01-01' }] }),
-      /the whole time of the words/u,
-    ],
+    ...[
+      ['a time with no zone', '2026-01-01T09:00:00'],
+      ['a day that there is not', '2026-02-30'],
+      ['a month alone', '2026-01'],
+    ].map(([what = '', at = '']): [string, string, RegExp] => [
+      `has words with ${what}`,
+      registerOf({ ...byName, wordings: [{ ...wording(11, 'By name.'), at }] }),
+      /the whole time of the words.*or the day alone/u,
+    ]),
     ['has a state that is not known', registerOf({ ...byName, state: 'met' }), /state/u],
     ['has one id twice', registerOf(byName, byName), new RegExp(`${id(10)} twice`, 'u')],
     [

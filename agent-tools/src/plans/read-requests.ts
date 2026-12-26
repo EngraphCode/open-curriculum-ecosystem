@@ -24,9 +24,9 @@ const request = z.object({
     .array(
       z.object({
         id,
-        at: z.iso.datetime({
-          offset: true,
-          error: 'give the whole time of the words with its zone, such as 2001-02-03T04:05:06Z',
+        at: z.union([z.iso.datetime({ offset: true }), z.iso.date()], {
+          error:
+            'give the whole time of the words with its zone, such as 2001-02-03T04:05:06Z, or the day alone, such as 2001-02-03, where no time is known',
         }),
         words: z.string(),
       }),
@@ -80,7 +80,8 @@ const frontMatterOf = ({ id: own, wordings, state, replacedBy }: Request): strin
     'wordings:',
     ...wordings.flatMap((wording) => [
       `  - id: ${wording.id}`,
-      `    at: ${wording.at}`,
+      // A day alone is said as a day, so that nothing makes up a time for it.
+      `    ${wording.at.includes('T') ? 'at' : 'on'}: ${wording.at}`,
       `    text: ${JSON.stringify(wording.words)}`,
     ]),
     // Nothing is left to do for a request whose place another took.

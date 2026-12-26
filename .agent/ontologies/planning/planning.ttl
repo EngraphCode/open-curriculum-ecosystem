@@ -239,7 +239,7 @@ plan:Request a owl:Class ;
 plan:Wording a owl:Class ;
   dcterms:identifier "01a2b0de-6d9b-7947-8876-9b4671e40b25" ;
   rdfs:label "Wording"@en ;
-  skos:definition "One saying of a request, word for word, with its time."@en ;
+  skos:definition "One saying of a request, word for word, with its time, or with its day where no time is known."@en ;
   rdfs:subClassOf plan:Part .
 
 plan:Rule a owl:Class ;
@@ -974,6 +974,14 @@ plan:saidAt a owl:DatatypeProperty ;
   skos:definition "The time at which it was said, read from the record of the words."@en ;
   rdfs:domain plan:Wording ;
   rdfs:range xsd:dateTime .
+
+plan:saidOn a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b321-db85-7c3b-8144-a90146760626" ;
+  rdfs:label "on"@en ;
+  skos:definition "The day on which it was said, where the record of the words gives no time."@en ;
+  skos:scopeNote "It is the day in UTC, with no zone. It takes the place of the time, which is not known. No time is made up for it, and no midnight."@en ;
+  rdfs:domain plan:Wording ;
+  rdfs:range xsd:date .
 
 plan:precondition a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9d-7d9f-807d-189585c57b96" ;
