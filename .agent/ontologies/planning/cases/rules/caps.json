@@ -22,6 +22,13 @@
           "example"
         ]
       }
+    ],
+    "he agrees again to the strategic plan": [
+      {
+        "in": "example/strategic-plans/first-loans.md",
+        "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n",
+        "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+      }
     ]
   },
   "cases": [
@@ -745,6 +752,62 @@
             "in": "example/work-plans/more-1.md",
             "from": "state: done",
             "to": "state: open"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "appetite-raised",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "appetite: 3\n",
+              "to": "appetite: 2\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "appetite: 2\n",
+              "to": "appetite: 3\n"
+            },
+            {
+              "do": "he agrees again to the strategic plan"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "appetite: 3\n",
+            "to": "appetite: 2\n"
+          },
+          {
+            "do": "he agrees again to the strategic plan"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "Power tools are left out.",
+            "to": "Power tools and ladders are left out."
+          },
+          {
+            "do": "he agrees again to the strategic plan"
           }
         ]
       ]
