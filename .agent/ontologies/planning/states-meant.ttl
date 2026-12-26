@@ -1,0 +1,17 @@
+@prefix answer: <https://example.org/oce/planning-answers#> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+
+# Which states a shape, an answer or a relation means by their names, where it means those and no kind of state. A rule
+# that is a query has this beside the rest that is said of it, in `rules/`. An answer is `answer:<name>`, and a
+# relation is `https://example.org/oce/planning-relations#<name>`.
+
+# A delivery plan that is only named, or that was stopped before it was written in full, may be without them.
+rule:delivery-plan-checkpoints plan:meansState plan:named , plan:stopped .
+rule:delivery-plan-stages plan:meansState plan:named , plan:stopped .
+
+# Only a plan that has its live place gives out work.
+answer:candidates plan:meansState plan:live .
+
+# The print has a line for each live place, and a number for each state of its work plans by its name.
+answer:live-plans plan:meansState plan:live , plan:open , plan:done , plan:stopped .

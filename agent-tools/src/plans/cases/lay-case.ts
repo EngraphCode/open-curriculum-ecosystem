@@ -69,7 +69,7 @@ function inFile(
 
 /** The ontology with another text in one of its files. */
 function withFile(
-  { context, terms, themes, shapes, ruleQueries, versioned }: OntologyFiles,
+  { answerQueries, context, terms, themes, shapes, ruleQueries, versioned }: OntologyFiles,
   path: string,
   text: string,
 ): OntologyFiles {
@@ -79,6 +79,7 @@ function withFile(
     context: context.path === path ? { path, text } : context,
     terms: put(terms),
     themes: put(themes),
+    answerQueries: put(answerQueries),
     shapes: put(shapes),
     ruleQueries: put(ruleQueries),
     versioned: put(versioned),
@@ -89,8 +90,8 @@ function inOntology(
   laying: Laying,
   { ontology: path, from, to }: Extract<Change, { ontology: string }>,
 ): Result<undefined, string> {
-  const { themes, versioned } = laying.ontology;
-  const file = [...versioned, ...themes].find((one) => one.path === path);
+  const { answerQueries, themes, versioned } = laying.ontology;
+  const file = [...versioned, ...themes, ...answerQueries].find((one) => one.path === path);
   const changed = file === undefined ? err('is no file of it') : replaceOnce(file.text, from, to);
   if (!changed.ok) {
     return err(`the ontology: ${path} ${changed.error}`);

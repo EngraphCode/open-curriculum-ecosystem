@@ -25,6 +25,12 @@ export const VERSION_BASE = `${ONTOLOGY}/version/`;
 /** What the address of every rule starts with. The rest is the rule's name. */
 export const RULE_BASE = `${ONTOLOGY}-shapes#`;
 
+/** What the address of every query of an answer starts with, before its name. */
+export const ANSWER_BASE = `${ONTOLOGY}-answers#`;
+
+/** What the address of every relation that is derived starts with, before its name. */
+export const RELATION_BASE = `${ONTOLOGY}-relations#`;
+
 const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
 const RDFS = 'http://www.w3.org/2000/01/rdf-schema#';
 

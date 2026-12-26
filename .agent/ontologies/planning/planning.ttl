@@ -1184,14 +1184,19 @@ plan:findsPlace a owl:DatatypeProperty ;
 plan:namesTerm a owl:ObjectProperty ;
   dcterms:identifier "01a2afab-c7bd-7e1c-a74e-d8992b4ce441" ;
   rdfs:label "names term"@en ;
-  skos:definition "An address that a rule names, or a shape that is a part of one: a class, a property, a listed value, or a term of another vocabulary."@en ;
+  skos:definition "An address that a rule names, or a shape that is a part of one, or a query of an answer or of a relation: a class, a property, a listed value, or a term of another vocabulary."@en ;
   rdfs:domain rdfs:Resource ;
   rdfs:range rdfs:Resource .
+
+plan:BorrowedTerm a owl:Class ;
+  dcterms:identifier "01a2afdf-248c-7758-8fc3-6a46d80da286" ;
+  rdfs:label "Borrowed term"@en ;
+  skos:definition "A term of another vocabulary that a query or a shape may name. The list of them is `borrowed-terms.ttl`, which says of each what it is there for."@en .
 
 plan:meansState a owl:ObjectProperty ;
   dcterms:identifier "01a2afc7-ae8d-76bc-acfa-a65cb8e21fa8" ;
   rdfs:label "means state"@en ;
-  skos:definition "A state that a rule which is a query names because it asks for that one, and not for a kind of state, such as one that has started or ended."@en ;
+  skos:definition "A state that a rule, or a query of an answer or of a relation, names because it asks for that one, and not for a kind of state, such as one that has started or ended."@en ;
   rdfs:domain rdfs:Resource ;
   rdfs:range plan:State .
 

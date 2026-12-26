@@ -9,6 +9,9 @@ const FOLDER = `/repo/${ONTOLOGY_FOLDER}`;
 const files = {
   [`${FOLDER}/context.jsonld`]: '{}',
   [`${FOLDER}/planning.ttl`]: '',
+  [`${FOLDER}/borrowed-terms.ttl`]: '',
+  [`${FOLDER}/states-meant.ttl`]: '',
+  [`${FOLDER}/queries/answers/map.rq`]: 'map',
   [`${FOLDER}/version.ttl`]: '',
   [`${FOLDER}/rules/order.ttl`]: 'order',
   [`${FOLDER}/themes.ttl`]: '',
@@ -37,6 +40,8 @@ describe('the folders of rules', () => {
         ruleQueries: [{ path: 'no-cycle.rq', text: 'no cycle' }],
         terms: [
           { path: 'planning.ttl' },
+          { path: 'borrowed-terms.ttl' },
+          { path: 'states-meant.ttl' },
           { path: 'version.ttl' },
           { path: 'rules/order.ttl', text: 'order' },
         ],

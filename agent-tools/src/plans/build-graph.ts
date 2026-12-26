@@ -28,14 +28,16 @@ import { placeFacts } from './place-facts.js';
 import { QUERY_ENDING, type OntologyFiles } from './read-ontology.js';
 import type { PlanSet } from './read-roots.js';
 import { readThemes, readTurtle, type OntologyError } from './read-turtle.js';
-import { deriveFrom, readRelations } from './relations.js';
+import { deriveFrom, readRelations, relationFiles } from './relations.js';
 import { markFact, ruleFacts, rulesInShapes } from './rule-facts.js';
 import { classesOfParts, heldFacts, partFacts, runFacts } from './run-facts.js';
 import {
+  ANSWER_BASE,
   PLAN,
   PLAN_BASE,
   RDFS_LABEL,
   RDFS_SUB_PROPERTY_OF,
+  RELATION_BASE,
   RULE_BASE,
   SHACL,
 } from './vocabulary.js';
@@ -129,12 +131,16 @@ export function readOntology(
   }
   const shapes = withDerivedPlaces(written.value, terms.value, madeBy(relations.value));
   const ruleQueries = files.ruleQueries.map((file) => toRuleQuery(file, RULE_BASE));
+  const others = [
+    ...files.answerQueries.map((file) => toRuleQuery(file, ANSWER_BASE)),
+    ...relationFiles(files.versioned).map((file) => toRuleQuery(file, RELATION_BASE)),
+  ];
   return ok({
     context: files.context.text,
     terms: [
       ...terms.value,
       ...themes.value,
-      ...ruleFacts(shapes, ruleQueries),
+      ...ruleFacts(shapes, ruleQueries, others),
       markFact(files.versioned),
     ],
     classes: classesOfParts(terms.value),

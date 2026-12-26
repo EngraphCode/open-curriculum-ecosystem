@@ -26,18 +26,12 @@ import { OWL_OBJECT_PROPERTY, PLAN, RDF_TYPE } from './vocabulary.js';
 
 /**
  * What a relation may name: a term of the ontology only where the ontology says what it is, and an
- * address of another vocabulary only where the ontology itself uses it.
+ * address of another vocabulary only where the list of the borrowed terms has it.
  */
 function vocabularyOf(terms: readonly Quad[]): Vocabulary {
   const types = terms.filter(({ predicate }) => predicate.value === RDF_TYPE);
-  const used = terms.flatMap(({ subject, predicate, object }) =>
-    [subject, predicate, object].map(({ value }) => value),
-  );
   return {
-    terms: new Set([
-      ...types.map(({ subject }) => subject.value),
-      ...used.filter((address) => !address.startsWith(PLAN)),
-    ]),
+    terms: new Set(types.map(({ subject }) => subject.value)),
     relations: new Set(
       types
         .filter(

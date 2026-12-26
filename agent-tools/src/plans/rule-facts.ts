@@ -36,16 +36,21 @@ const namesFacts = ([rule, named]: readonly [string, ReadonlySet<string>]): read
 /**
  * Say of each rule that it is one, and what it names, and put what the shapes say beside it, their
  * closed lists included.
+ *
+ * @param others - the queries that are no rules: those of the answers and of the relations
  */
 export function ruleFacts(
   shapes: readonly Quad[],
   ruleQueries: readonly RuleQuery[],
+  others: readonly RuleQuery[],
 ): readonly Quad[] {
   const rules = [...rulesInShapes(shapes), ...ruleQueries.map(({ rule }) => rule)];
   return [
     ...rules.map((rule) => quad(namedNode(rule), namedNode(RDF_TYPE), namedNode(IS_RULE))),
     ...[...namedInShapes(shapes)].flatMap(namesFacts),
-    ...ruleQueries.flatMap(({ rule, text }) => namesFacts([rule, namedInQuery(text)])),
+    ...[...ruleQueries, ...others].flatMap(({ rule, text }) =>
+      namesFacts([rule, namedInQuery(text)]),
+    ),
     ...shapes,
   ];
 }

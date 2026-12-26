@@ -40,6 +40,8 @@ export interface OntologyFiles extends Omit<RuleFiles, 'families' | 'relations'>
    * Turtle.
    */
   readonly terms: readonly TextFile[];
+  /** The queries that the answers are made of, which are no rules, and no part of the version. */
+  readonly answerQueries: readonly TextFile[];
   /** Each list of themes, as Turtle. It holds a scheme and its concepts, and nothing else. */
   readonly themes: readonly TextFile[];
   /**
@@ -55,8 +57,14 @@ export const THEMES_PATH = `${ONTOLOGY_FOLDER}/themes.ttl`;
 /** The file that holds the version of the ontology, and nothing else. */
 export const VERSION_FILE = 'version.ttl';
 
+/** The terms, those that are borrowed, the states that a shape or an answer means, and the version. */
+const OWN_TERMS = ['planning.ttl', 'borrowed-terms.ttl', 'states-meant.ttl', VERSION_FILE] as const;
+
 /** The folder of what is said of the rules that are queries. */
 const FAMILIES = 'rules';
+
+/** The folder of the queries of the answers. */
+const ANSWERS = 'queries/answers';
 
 /** The folder of the relations that are derived before the rules are run, a query for each. */
 export const RELATIONS = 'queries/relations';
@@ -171,13 +179,17 @@ export async function readOntologyFiles(
   if (!context.ok) {
     return context;
   }
-  const own = await readAll(['planning.ttl', VERSION_FILE], fileSystem, folder);
+  const own = await readAll(OWN_TERMS, fileSystem, folder);
   if (!own.ok) {
     return own;
   }
   const themes = await readAll([THEMES_PATH, ...moreThemes], fileSystem, cwd);
   if (!themes.ok) {
     return themes;
+  }
+  const answers = await readRuleFolder(fileSystem, path.join(folder, ANSWERS), QUERY_ENDING);
+  if (!answers.ok) {
+    return answers;
   }
   const rules = await readAllRules(cwd, fileSystem);
   if (!rules.ok) {
@@ -187,6 +199,7 @@ export async function readOntologyFiles(
   return ok({
     context: context.value,
     terms: [...own.value, ...families],
+    answerQueries: under(ANSWERS, answers.value),
     themes: themes.value,
     versioned: [context.value, ...own.value, ...families, ...shapes, ...ruleQueries, ...relations],
     shapes,

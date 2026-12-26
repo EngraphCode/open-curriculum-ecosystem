@@ -164,6 +164,8 @@ WHERE { ?subject plan:agreedAt ?at . FILTER(?at > <urn:value:now>) }
 const context = { path: 'context.jsonld', text: JSON.stringify({ '@context': CONTEXT }) };
 const terms = [
   { path: 'planning.ttl', text: TERMS },
+  { path: 'borrowed-terms.ttl', text: '' },
+  { path: 'states-meant.ttl', text: '' },
   { path: 'version.ttl', text: VERSION },
   { path: 'rules/agreed.ttl', text: FAMILY },
 ];
@@ -175,6 +177,7 @@ export const ontologyFiles: OntologyFiles = {
   context,
   terms,
   themes: [],
+  answerQueries: [],
   shapes,
   ruleQueries,
   versioned: [context, ...terms, ...shapes, ...ruleQueries],

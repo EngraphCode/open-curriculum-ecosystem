@@ -30,6 +30,7 @@ const files = treeOf({
       ontologyFiles.context,
       ...ontologyFiles.terms,
       { path: 'themes.ttl', text: themesOf('alpha') },
+      { path: 'queries/answers/map.rq', text: '' },
       ...ontologyFiles.shapes.map(({ path, text }) => ({ path: `shapes/${path}`, text })),
       ...ontologyFiles.ruleQueries.map(({ path, text }) => ({
         path: `queries/rules/${path}`,

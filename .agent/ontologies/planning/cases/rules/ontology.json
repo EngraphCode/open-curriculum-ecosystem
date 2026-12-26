@@ -674,6 +674,88 @@
               "stampOntology": true
             }
           ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "rdfs:subClassOf* plan:DroppedState",
+              "to": "rdfs:subClasOf* plan:DroppedState"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#work-plan-parent)"
+          ],
+          "changes": [
+            {
+              "ontology": "work-plan.ttl",
+              "from": "[ sh:path plan:hasAgreement ; sh:maxCount 0 ]",
+              "to": "[ sh:path dcterms:titel ; sh:maxCount 0 ]"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-answers#blocked)"
+          ],
+          "changes": [
+            {
+              "ontology": "queries/answers/blocked.rq",
+              "from": "plan:title ?title .",
+              "to": "plan:titel ?title ."
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "borrowed-terms.ttl",
+              "from": "owl:Thing a plan:BorrowedTerm",
+              "to": "rdfs:subClasOf a plan:BorrowedTerm .\nowl:Thing a plan:BorrowedTerm"
+            },
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "rdfs:subClassOf* plan:DroppedState",
+              "to": "rdfs:subClasOf* plan:DroppedState"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "borrowed-terms.ttl",
+              "from": "owl:Thing a plan:BorrowedTerm",
+              "to": "plan:stat a plan:BorrowedTerm ; rdfs:comment \"None.\" .\nowl:Thing a plan:BorrowedTerm"
+            },
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "plan:toPlan/plan:state plan:named",
+              "to": "plan:toPlan/plan:stat plan:named"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [
@@ -734,9 +816,29 @@
         ],
         [
           {
+            "ontology": "borrowed-terms.ttl",
+            "from": "owl:Thing a plan:BorrowedTerm",
+            "to": "sh:datatype a plan:BorrowedTerm ; rdfs:comment \"The type of each value.\" .\n<http://www.w3.org/2001/XMLSchema#string> a plan:BorrowedTerm ; rdfs:comment \"The type of a text.\" .\nowl:Thing a plan:BorrowedTerm"
+          },
+          {
             "ontology": "plan.ttl",
             "from": "sh:path plan:title ; sh:minCount 1 ;",
             "to": "sh:path plan:title ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ; sh:minCount 1 ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "borrowed-terms.ttl",
+            "from": "owl:Thing a plan:BorrowedTerm",
+            "to": "rdfs:seeAlso a plan:BorrowedTerm ; rdfs:comment \"Where a reader finds more.\" .\nowl:Thing a plan:BorrowedTerm"
+          },
+          {
+            "ontology": "waits-for-dropped.rq",
+            "from": "rdfs:subClassOf* plan:DroppedState",
+            "to": "(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
           },
           {
             "stampOntology": true
@@ -1229,6 +1331,51 @@
               "ontology": "rules/order.ttl",
               "from": "rule:waits-for-dropped a plan:Rule ;\n",
               "to": "rule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#delivery-plan-stages)"
+          ],
+          "changes": [
+            {
+              "ontology": "states-meant.ttl",
+              "from": "rule:delivery-plan-stages plan:meansState plan:named , plan:stopped .",
+              "to": "rule:delivery-plan-stages plan:meansState plan:named , plan:stopped , plan:live ."
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#delivery-plan-stages)"
+          ],
+          "changes": [
+            {
+              "ontology": "states-meant.ttl",
+              "from": "rule:delivery-plan-stages plan:meansState plan:named , plan:stopped .",
+              "to": "rule:delivery-plan-stages plan:meansState plan:named , plan:stopped , plan:live ."
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-answers#live-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "states-meant.ttl",
+              "from": "plan:open , plan:done , plan:stopped",
+              "to": "plan:open , plan:done"
             },
             {
               "stampOntology": true

@@ -7,6 +7,8 @@ anything here, follow
 | File or folder     | What it holds                                                                        |
 | ------------------ | ------------------------------------------------------------------------------------ |
 | `planning.ttl`     | The terms, in OWL: classes, properties, listed values and sizes                      |
+| `borrowed-terms.ttl` | Every term of another vocabulary that a query or a shape may name, with its reason |
+| `states-meant.ttl` | The states that a shape, an answer or a relation means by name                      |
 | `context.jsonld`   | The word that an author types for each term                                          |
 | `shapes/`          | The rules that are shapes, in SHACL, a file for each level, and what is said of each |
 | `queries/rules/`   | The rules that are queries, in SPARQL, a file for each rule                          |
@@ -48,8 +50,15 @@ A new file in `rules/` makes a new family, and is read with no other change.
 the class `StartedState`, `EndedState` or `DroppedState`, and not for the states by name. A plan is under way where its
 state is started and not ended.
 
-Where a rule means one state and no kind, as a cap that counts live plans does, `rules/<family>.ttl` says which, with
-`plan:meansState`. The rule `state-by-hand` refuses any other. It does not read `queries/answers/`, nor the shapes.
+Where a rule means one state and no kind, as a cap that counts live plans does, `plan:meansState` says which: for a
+rule that is a query in `rules/<family>.ttl`, and for a shape, an answer or a relation in `states-meant.ttl`. The rule
+`state-by-hand` refuses any other.
+
+## Naming a term
+
+A query or a shape that names a term which is not there finds nothing, and says so to nobody. So the rule
+`term-not-declared` refuses each name that `planning.ttl` does not declare and `borrowed-terms.ttl` does not list, in the
+rules, the answers and the relations. A new term of another vocabulary is added to that list on purpose, with its reason.
 
 ## The relations that are derived
 

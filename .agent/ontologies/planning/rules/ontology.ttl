@@ -38,7 +38,7 @@ rule:ontology-version a plan:Rule ;
 
 rule:term-not-declared a plan:Rule ;
   dcterms:identifier "01a2afab-c7bd-71d0-b46d-cef8699a3630" ;
-  rdfs:comment "Reads each address that a rule names, and compares it with what the ontology declares and with the other vocabularies." ;
+  rdfs:comment "Reads each address that a rule, an answer or a relation names, and compares it with what the ontology declares and with the list of the terms that it borrows." ;
   sh:severity sh:Violation .
 
 rule:ontology-states a plan:Rule ;
@@ -53,5 +53,5 @@ rule:ontology-steps a plan:Rule ;
 
 rule:state-by-hand a plan:Rule ;
   dcterms:identifier "01a2afc7-ae91-7dad-b590-940f2cdffb96" ;
-  rdfs:comment "Compares the states that each rule which is a query names with those that it is said to mean." ;
+  rdfs:comment "Compares the states that each rule, answer and relation names with those that it is said to mean." ;
   sh:severity sh:Violation .

@@ -56,6 +56,9 @@ const ontology: Tree = {
   [`${ONTOLOGY}/context.jsonld`]: JSON.stringify({ '@context': WORDS }),
   [TERMS]: termsWith(),
   [`${ONTOLOGY}/version.ttl`]: '',
+  [`${ONTOLOGY}/borrowed-terms.ttl`]: '',
+  [`${ONTOLOGY}/states-meant.ttl`]: '',
+  [`${ONTOLOGY}/queries/answers/map.rq`]: '',
   [`${ONTOLOGY}/rules/.DS_Store`]: '',
   [`${ONTOLOGY}/themes.ttl`]: '',
   [SHAPES]: `${PREFIXES}
