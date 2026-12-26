@@ -77,7 +77,7 @@ A work plan leaves nothing to decide, so a mend cannot be planned before its cau
 
 ## Something found, with no outside signal
 
-**Work that somebody should do is done now, placed in a plan, or not done, with the reason.** "Done now" is for work that needs no new yes, and for one job no larger than a work plan. Its commit says what shows that it is done, and who checked it. What needs a second job is placed in a plan.
+**Work that somebody should do is done now, placed in a plan, or, if the owner did not ask for it, not done, with the reason.** "Done now" is for work that needs no new yes, and for one job no larger than a work plan. Its commit says what shows that it is done, and who checked it. What needs a second job is placed in a plan.
 
 Two things are not yet work:
 

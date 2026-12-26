@@ -119,7 +119,7 @@ When a decision changes a plan, change the plan in the pull request that carries
 ## Invariants
 
 - **A plan may be wrong, or no longer useful.** Whoever carries it out first tests what it rests on, and writes into it what they had to change.
-- **Work found on the way is done now, placed in a plan, or not done, with the reason.** The page on upkeep says when it may be done now.
+- **Work found on the way is done now, placed in a plan, or, if the owner did not ask for it, not done, with the reason.** The page on upkeep says when it may be done now.
 - **Never turn the owner's silence into a decision.**
 - **Two records that disagree are both named,** with their places, and whoever may decide is asked.
 - **Nothing internal goes into a plan in a public repository.**
