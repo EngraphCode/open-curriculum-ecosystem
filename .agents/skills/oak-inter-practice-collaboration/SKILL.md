@@ -1,6 +1,6 @@
 ---
 name: oak-inter-practice-collaboration
-description: "Join a Practice estate other than your own and exchange with it safely: the join ceremony. Use when a session's worktree repo and coordination home differ, or before writing, registering or claiming in such an estate. Not for a read-only look."
+description: Join another Practice estate and exchange with it safely. Use when a session's repo and coordination home differ, before writing, registering or claiming in one, or before touching the upstream of a fork. Not for reading a peer estate.
 ---
 
 <!-- Generated from `.agent/skills/inter-practice-collaboration/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -12,7 +12,7 @@ description: "Join a Practice estate other than your own and exchange with it sa
 
 ## Applicability
 
-Join a foreign Practice estate and exchange safely with zero prior knowledge of it — the runnable join ceremony for cross-estate work. Fires whenever a session's worktree repo and coordination home are different repos, or the session is about to write into, register presence in, or claim work in the substrate of any Practice estate other than its own; read-only estate looks are unceremonied, and a solo write into a QUIET Practice estate takes the lighter governance-only path. Enacts the inter-Practice collaboration protocol PDR.
+Join a foreign Practice estate and exchange safely with zero prior knowledge of it: the runnable join ceremony for cross-estate work.
 
 **Governance**: the runnable enactment of
 [PDR-125](../../../.agent/practice-core/decision-records/PDR-125-inter-practice-collaboration-protocol.md)
@@ -43,10 +43,11 @@ ceremony fires before that first action.
 
 ## Where the rest is
 
-Two situations have their own file. When one applies, read its file in full before you act.
+Three situations have their own file. When one applies, read its file in full before you act.
 
 | Read | When |
 | --- | --- |
+| [`references/upstream-repository.md`](../../../.agent/skills/inter-practice-collaboration/references/upstream-repository.md) | Before you read or write anything of the repository that this one was forked from, or of its organisation. Nothing is written there until the human engineer lifts the ban for it, and only what he has opened is read |
 | [`references/quiet-estate.md`](../../../.agent/skills/inter-practice-collaboration/references/quiet-estate.md) | Before a solo write into a Practice estate other than your own that looks to have no live seats, before calling it QUIET or skipping any ceremony step: how QUIET is classified, and what the lighter path still requires (steps 1 and 2 below, and a fresh branch) |
 | [`references/porting-and-joint-text.md`](../../../.agent/skills/inter-practice-collaboration/references/porting-and-joint-text.md) | Before cutting a port from a donor estate, before amending a peer's joint text, before opening or merging a pull request for text that more than one estate carries, and when a Core record needs a cure in every estate that carries it |
 

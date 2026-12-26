@@ -13,8 +13,7 @@ derive-first per
 
 1. **Local git identity is the default answer** — zero interaction
    cost and present in every checkout. It resolves nothing when it
-   names a bot or shared credential (see
-   [`identify-as-agent-under-shared-credentials`](../../../rules/identify-as-agent-under-shared-credentials.md));
+   names a bot or shared credential;
    and it is config, not authentication, so treat it as a default,
    never proof.
 2. **A per-user-authenticated service is the authoritative

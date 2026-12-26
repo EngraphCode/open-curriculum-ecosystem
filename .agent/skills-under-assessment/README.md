@@ -46,6 +46,6 @@ not need the skill loaded.
 
 Move its folder to the same path under `.agent/skills/`, bring its
 description, title and body to the standard in
-`.agent/rules/skill-naming-and-description-quality.md` and
+`.agent/skills/lever-authoring/author-skills/references/what-a-skill-may-hold.md` and
 `.agent/skills/skill-canonical-template.md`, run `pnpm skills:generate`,
 and add it to `.agent/practice-index.md`.

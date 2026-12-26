@@ -1,6 +1,6 @@
 ---
 name: oak-author-skills
-description: Write, change and test a skill. Use when adding, rewriting, cutting, splitting or merging one, or when asked for a new rule. Not for judging skill use (graduate).
+description: Write, change and test a skill, or let one in from outside. Use when adding, installing, rewriting, cutting, splitting or merging one, or when asked for a new rule. Not for judging skill use (graduate).
 ---
 
 <!-- Generated from `.agent/skills/lever-authoring/author-skills/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -9,7 +9,7 @@ description: Write, change and test a skill. Use when adding, rewriting, cutting
 
 ## Applicability
 
-- **Use when**: a skill is added, rewritten, shortened, split or merged; a sentence is put into one or taken out; somebody asks for a new rule.
+- **Use when**: a skill is added, rewritten, shortened, split or merged; a sentence is put into one or taken out; somebody asks for a new rule; a skill, pack or plugin is to come in from outside.
 - **Not for**: a typing slip or a broken link, where nothing that an agent is told to do changes; reading the record of how skills were used (`graduate`).
 - **Right looks like**: each line tells an agent something that it could not have worked out, or guards against a harm that the line names.
 - **Wrong looks like**: advice that any agent follows anyway; a guard cut because a test came out level; a changed text that nobody tried.
@@ -22,12 +22,12 @@ An agent that opens the skill does the named activity better than it would have 
 
 ## Workflow
 
-1. **Write down what the change rests on:** what went wrong or would go wrong, a ruling of the human engineer's, or a protection that it upholds. If you find none, change nothing and say so.
-2. **Write no new rule.** What somebody asks for "as a rule" goes into a skill, or to another home where no skill can hold it, and an old rule may still be corrected. Open [`references/where-a-requirement-goes.md`](../../../.agent/skills/lever-authoring/author-skills/references/where-a-requirement-goes.md) when you are asked for a rule, turn one into a skill, or must decide where one requirement goes. Where another text orders a new rule, this step holds until that text is mended.
-3. **Find the skill whose moment it is:** the one that an agent has open when the act begins, not the one that shares the subject. Read its `evals/README.md`, which may say why a line was left out before. If no skill owns the moment, write it into none: say which skill could take it, or propose one to the human engineer, and leave any old text where it is.
-4. **Adding, merging or retiring a skill needs the human engineer's yes,** and only he removes a way of thinking. The permission to use a skill without being asked is his to give too: an agent that writes it widens its own access.
+1. **Write down what the change rests on:** what went wrong or would go wrong, a ruling of the human engineer's, or a protection that it upholds. If you find none, change nothing and say so. From a correction, write only as wide as the class of case that the human engineer named: the circumstance, what was wrong, and the cure. One clear instance is enough, and no "never" for all cases comes from one: three bans once made from two corrections each forbade good work. Write an exception in his name only where a ruling of his makes it, just as wide as he gave it.
+2. **Write no new rule.** What would have been one becomes a line in a skill, on a page or in a check. Until an old rule has left, it may still be corrected. Open [`references/where-a-requirement-goes.md`](../../../.agent/skills/lever-authoring/author-skills/references/where-a-requirement-goes.md) when you are asked for a rule, turn one into a skill, or must decide where one requirement goes. Where another text orders a new rule, this step holds until that text is mended.
+3. **Name whom it serves, and search before you add.** The skills here are for making this repository and its workings, and not for the product's content. Search for the subject, not only your own words, in the places that may hold it and in the open pull requests that touch it. Where a skill and another text say the same, the skill keeps it, with its cases, and the other points there. **Then find the skill whose moment it is:** the one that an agent has open when the act begins, not the one that shares the subject. Read its `evals/README.md`, which may say why a line was left out before. If no skill owns the moment, write it into none: say which skill could take it, or propose one to the human engineer, and leave any old text where it is.
+4. **Adding, merging or retiring a skill needs the human engineer's yes,** and only he removes a way of thinking. The permission to use a skill without being asked is his to give too: an agent that writes it widens its own access. **Let no skill, pack or plugin in from outside before a recorded security review of what in it can run,** also when he asks for it in the middle of a session: before you install, copy or update one, open [`references/a-skill-from-outside.md`](../../../.agent/skills/lever-authoring/author-skills/references/a-skill-from-outside.md).
 5. **Keep a line, new or old, if it says what a reader cannot know or would get wrong:** a fact of the house, a ruling, a named failure. If it is none of these, and no guard, it goes once the reader of step 12 agrees, and step 11 still holds. A level result is no ground for cutting. **A way of thinking, such as `metacognition` or `reason`, is not put to this test line by line.** It earns its place by what it makes an agent ask itself before it decides, and is judged by its decisions: what it weighed that an agent without it missed, and never steps done or uses counted.
-6. **What does grave harm at a moment easily missed needs a program that refuses it, or a line that every session loads, as well.** A skill that is not opened holds nothing. Keep the skill's line until that stands. After that, step 7 still decides.
+6. **What does grave harm at a moment easily missed needs a program that refuses it, or a line that every session loads, as well.** A skill that is not opened holds nothing, and a sharper reminder is no cure for a fault that came back although the text was there. Keep the skill's line until that stands. After that, step 7 still decides.
 7. **Before a line goes, ask whether it is a guard.** One often reads like general advice, so look up why it was written. It stays, with its harm named in the same line. Only the human engineer's yes drops or weakens a guard, or a line that rests on his words.
 8. **Measure the room, then put each line at the step where its act begins,** the act first and the reason in one clause. What holds on every run stands in the body, and what must hold late in a session stands early in it: after a compaction a platform may bring back only the head of the body, and no reference.
    - For an agent that another started and that works long, a skill is no sure home at all: put it in what every session loads, or in that agent's definition.
@@ -69,7 +69,6 @@ The reader answers yes to each question. A no names the question and the lines, 
 - **Measure** with `wc -m <file>`. The body has at most 14,000 characters, and a reference that every use reads counts with it.
 - **A skill's permission** is two entries in `.claude/settings.json`, `Skill(oak-<name>)` and `Skill(oak-<name>:*)`. They wait for the human engineer.
 - **What is committed is published:** this repository is public.
-- **A rule that stays** is linked from the root `AGENTS.md`, the file that Codex reads first, outside the block between the two GENERATED markers. A Coordinator edits that file.
 - **Building the review system and running a review are two skills,** as agreed.
 - **The reader** is `docs-adr-expert`, beside those that `.agent/rules/invoke-code-experts.md` names.
 - Open [`references/only-in-this-repository.md`](../../../.agent/skills/lever-authoring/author-skills/references/only-in-this-repository.md) for a new skill, for what every session loads, for the checks, and before a run is paid for.

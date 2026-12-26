@@ -60,8 +60,7 @@ non-repository profile stay first-class.
 block, warn, or treat its absence as a gap to fill, and never make a
 correctness property depend on it.
 
-This is a **durable** home, unlike the per-user memory buffer of the core's step 3
-(`per-user-memory-is-a-buffer`) — so when a session learns a stable preference
+This is a **durable** home, unlike the per-user memory buffer of the core's step 3 — so when a session learns a stable preference
 that keeps being re-derived, graduating it into the profile is the cure. The
 reverse also holds: a profile entry that turns out to matter to more than one
 person is doctrine, and belongs in a tracked surface instead.

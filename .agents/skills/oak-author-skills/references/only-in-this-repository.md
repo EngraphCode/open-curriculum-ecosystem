@@ -7,17 +7,16 @@ This page holds for the Open Curriculum Ecosystem alone, as the section of the s
 | What | Where |
 | --- | --- |
 | The form to copy for a new skill | `.agent/skills/skill-canonical-template.md` |
-| What a name and a description must do | `.agent/rules/skill-naming-and-description-quality.md` |
 | Which skills a session is sent to, and which it chooses | `.agent/skills/references/operating-procedure-skills.md`. Enter a new skill there |
 | A document that several skills open and none of them owns | `.agent/skills/references/` |
-| Whether something is a skill at all, or a directive, an agent, a check or a plan | `.agent/rules/capability-landing-decision-procedure.md`, but for what it says of new rules |
+| Whose skills stand where: the Practice's, the product's, and those from outside | `.agent/skills/README.md` |
 | What every session loads | `.agent/directives/AGENT.md`, to which `CLAUDE.md` and `AGENTS.md` lead. `start-right` may say to main sessions what binds them throughout, and agents that somebody starts do not load it |
 | The principles, and the decision lenses | `.agent/directives/principles.md` |
 | How a skill is reviewed from its use | `.agent/plans/runbooks/skill-review.plan.md`. Its steps 9 and 10 say how the earlier text and the new one are run |
 | How the record of a skill's use is read | `.agent/skills/references/skill-use-evidence.md` |
 | The rounds behind what the skill says of three tries, and of an exception in a guard | `.agent/skills/update-bulk-download-schema/evals/README.md` |
 
-This skill holds against the template, and against the rule `capability-landing-decision-procedure`, until each is mended.
+Where the template differs from this skill, this skill holds.
 
 **What the human engineer's yes in step 4 rests on:** removing a skill needs his sign-off by his own words, and that merging and retiring fall under it is our reading. That adding one needs it is our sentence, to which he agreed.
 

@@ -44,6 +44,16 @@ done. Before a plan is marked complete or archived, move all its documentation t
      entries); `~/.codex/memories/`, `~/.codex/history.jsonl`, `~/.codex/archived_sessions/`; another harness's own,
      where present. Name each absent or unreadable surface (`not present`), and never skip it in silence or invent a
      path. What is of use across platforms goes to the field notes, or straight to its home if stable.
+     - Such a memory is a buffer on the way to the repository. The look ends in a named place there, or in "nothing" with
+       its reason. Never claim a look that was not made.
+     - First the text stands in its home; then the entry is marked with that place and keeps its words; then its line
+       leaves the index. Old lines of entries that have moved go too.
+     - The folder is shared by every session on the computer: write your own dated block, resume from yours and not from
+       the latest, and never rewrite another's.
+     - A lasting note gives no state that will change as a fact: it says where the state stands, and to read it again.
+     - At a session's start only your own platform's memory is read. The same thing in a second platform's memory is due to
+       move.
+     - Craft for one platform may stay. Facts about the person go to the operator's profile.
    - **Entry points:** `CLAUDE.md`, `AGENTS.md`, `skills.md` and their like, swept again after `session-handoff`.
 
 ## Plan supersession discipline

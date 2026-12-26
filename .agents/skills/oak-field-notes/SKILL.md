@@ -77,10 +77,7 @@ fitness target or limit are:
 Capture is sacred; fitness is a signal that consolidation or
 graduation is overdue, never a signal to write less.
 
-**Why**: Owner-named twice in the 2026-04-29 sessions. First during
-the TS6 migration session: the agent truncated a field note because
-the file was at 282/300 lines and pointed to deeper artefacts as a
-substitute. Second during the consolidation refresh: "writing to the
+The human engineer, 2026-04-29: "writing to the
 napkin, distilled, and similar records of shared state is NEVER
 blocked by fitness function limits, the rule is to ALWAYS preserve
 knowledge, and then flag that the file needs follow-up attention;
@@ -110,8 +107,7 @@ too. Write to it whenever you learn something worth recording:
   field notes for it first.
 - **One or two cases are an observation.** Write what happened, where,
   and against what. Name no pattern, class or habit, of a tool, a reviewer
-  or an agent, below three independent cases
-  (`one-instance-is-an-observation`). Do not wait for a second case to
+  or an agent, below three independent cases. Do not wait for a second case to
   write it down or to mend it.
 
 The primary checkout holds the default branch, so no capture is written there:
@@ -146,7 +142,11 @@ next session:
   differently.
 - **Tool/environment surprises**: things about this repo, its
   tooling, or its patterns that you did not expect.
-- **Practice/tooling feedback**: frustrations, friction, surprises,
+- **Why an idea was rejected, or work was removed.** What was not done
+  leaves no trace, and the next agent builds the removed thing again. The
+  reason for a decision that you act on goes into its lasting home then.
+- **Practice/tooling feedback**, at the level of what was to be done, and
+  not of this one tool: frustrations, friction, surprises,
   insights, ideas, wishlist items, or general impressions from using the
   Practice or a host-local tool that implements a Practice capability. In
   this repo that includes `agent-tools`; in other repos it includes the
@@ -172,6 +172,13 @@ next session:
   written HERE, never chat-only, preferably at occurrence — the full
   doctrine lives in step 6e.2 of
   [`session-handoff`](../../../.agent/skills/checkpoint/references/session-handoff.md).
+
+**Nothing that must last stands only in a message, a pull request's text, a
+plan or a ticket:** all pass. Write it into its permanent page when it
+arises, and how the system is built now into the architecture pages or a
+decision record. The session that held the talk writes the note. What
+arrives while a gate holds the tree is written, linted and committed on the
+branch of the work the moment the gate ends.
 
 Be specific. "Made an error" is useless. "Assumed the API
 returns a list but it returns a paginated object with `.items`"

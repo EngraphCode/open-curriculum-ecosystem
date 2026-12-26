@@ -41,6 +41,13 @@ it as `graduated` or `duplicate`, read the permanent home and confirm that the s
 says "moved" or "homed" is a claim, and not a proof. A rejected entry or a withdrawn question leaves with its reason in
 the commit message.
 
+- **First ask what stands only there, what depends on it, and whether it can still be reached afterwards.** A source is
+  processed only when every part of its substance has a fate that can be seen: a lasting home, a route still to go, a
+  named double, or a named obstacle. A log that says so is not enough, and neither is the move to the archive.
+- **A store with no history,** such as a platform's memory, is checked item by item against the homes before it goes. That
+  little is found is success, and no reason to go on digging.
+- **From something that failed, was wrong or was replaced, save nothing,** unless a piece is proved afresh at the source. A
+  false claim from a dead text once entered a plan that the human engineer then ratified.
 - An entry that has a home leaves its buffer in the pull request that carries the home, or after that one has merged
   and you have read the home on the default branch. Never before.
 - The act conserves knowledge. Never call it a way to make a fitness check pass.

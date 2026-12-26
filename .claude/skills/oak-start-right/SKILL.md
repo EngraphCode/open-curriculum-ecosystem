@@ -157,7 +157,7 @@ ADR-029, ADR-030 and ADR-031.
   search them when something surprises you or went wrong before.
 - `.agent/memory/active/patterns/README.md`, the pattern index, when you design a tripwire
 - Your own platform's per-user memory and session logs, where it keeps any
-  (`per-user-memory-is-a-buffer` gives the paths; on Codex also `~/.codex/history.jsonl`).
+  (`~/.claude/projects/<project>/memory/`; `~/.codex/memories/` and `~/.codex/history.jsonl`).
 
 If this machine has `${PRACTICE_HOME:-$HOME/.practice}/profile/`, pull, check and read the profile as
 [operator-profile](../../../.agent/skills/start-right/references/operator-profile.md) says. If it has none, you say nothing of it.

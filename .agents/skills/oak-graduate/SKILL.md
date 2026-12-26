@@ -21,7 +21,14 @@ distil-and-graduate edge of capture → distil → graduate → enforce (ADR-150
 - **Who runs it.** No role is needed. When the checkpoint's consolidation gate fires, the seat that runs the checkpoint
   runs this: the seat itself in a one-seat session, the closeout owner in a team, the Coordinator where there is one,
   who runs it at every closeout. A dedicated pass belongs to the seat the owner gives it to.
-- **One instance is enough** to graduate a lesson (PDR-100).
+- **One instance is enough** to graduate a lesson (PDR-100). Give it with its count and what would show it wrong; it
+  says nothing of how often the fault comes.
+- **Count before you name.** Where a record draws a pattern, class, tendency or rule from cases, the same sentence gives
+  how many there were, what makes them independent, and what they are compared with. Below three it is an observation:
+  write what happened, where and against what, with the strongest other explanation. It may lead to a probe, a test case
+  or a row, and not to a category, a weight or a special case, since a category made from one row bends every later
+  count. Cases on which a weight, threshold or rule was chosen do not prove it: record which are which. Every named
+  pattern carries what would show it wrong. A citation of one that is established needs no count.
 
 ## Trigger Checklist
 
@@ -48,6 +55,19 @@ at the act, the PDR that travels, the top of the page the next worker opens. It 
 - Never chase a number, trim understanding, or hold back a capture to make a report look better.
 - Never offer a softer fitness report as proof, and never use one as a gate.
 - Do not rush. This is slow, thoughtful work.
+
+## Limits on a change
+
+- **A text that the human engineer ratified changes only on his recorded word.** Quote that word before a verdict that
+  touches the text, and give none against it: a better argument is not enough. A verdict once overturned a point that he
+  had ratified, and he learned of it afterwards. Any other decision record, accepted or proposed, changes with whoever
+  decided it named, and the date. He may overrule any of it.
+- **Change the content, sections or cross-references of a file in `.agent/directives/` only while less than 70 per cent
+  of the session's context is used,** as measured and not as felt. A full context fills gaps by guessing, and every agent
+  reads these files at its start. How it is read, and what follows at 70 or above, is in step 8.
+- **Before you archive, replace or retire a file or a store,** ask what stands only there, what depends on it, and
+  whether it can still be reached afterwards. Archiving feels like keeping, and can take the only copy
+  ([`references/buffers.md`](../../../.agent/skills/knowledge/graduate/references/buffers.md)).
 
 ## Mode Contract
 
