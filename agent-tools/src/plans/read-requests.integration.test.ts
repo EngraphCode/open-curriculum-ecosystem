@@ -147,7 +147,7 @@ describe('the register of requests', () => {
       '',
       'Goes ahead without an agreement of its own (0)',
       'none',
-      'A plan with an error may be missing from this list.',
+      'A plan with an error may be missing from this list, or be on it although it is refused.',
     ]);
   });
 

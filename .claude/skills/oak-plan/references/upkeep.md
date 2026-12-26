@@ -46,17 +46,30 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 | A repair or maintenance of a criterion | The owner's `agreed` on the strategic plan that holds the criterion |
 | Any other upkeep of a thing in use that is the size of a delivery plan | `agreed` on itself, or on the strategic plan that it serves |
 
-**Where no plan file can hold it:** as long as the repository has no vision under `tiers/`, or its CI refuses a `thing`, upkeep of a thing in use that needs nothing in this table, and that is one job no larger than a work plan, goes ahead with no plan file, as work that is [done now](#something-found-with-no-outside-signal). Its commit says what shows that it is done, and who checked it. It has a pull request of its own, which names it as upkeep and gives its class, such as maintenance.
+**Where no plan file can hold it:** as long as the repository has no vision under `tiers/`, or its CI refuses a `thing`, upkeep of a thing in use that needs nothing in this table, and that is one job no larger than a work plan, goes ahead with no plan file, as work that is [done now](#something-found-with-no-outside-signal). Its commit says what shows that it is done, and who checked it. It has a pull request of its own, which names it as upkeep and gives its class, such as maintenance. The description of that pull request holds this exact line:
+
+```text
+Small upkeep: goes ahead without an agreement of its own.
+```
+
+In this repository anybody with `gh` lists them all, open, merged and closed, by one search:
+
+```bash
+gh pr list --repo EngraphCode/open-curriculum-ecosystem --state all --limit 1000 \
+  --search '"Small upkeep: goes ahead without an agreement of its own." in:body'
+```
+
+This holds until the plans are in use here and CI takes a `thing`. From then on small upkeep has a plan file, and the list that the command prints takes over.
 
 Work that `main` has under another plan is no upkeep because its `kind` was changed: it still needs the agreement.
 
-**The list.** Under "Goes ahead without an agreement of its own" the command prints upkeep that goes ahead or has ended, with what it restores: bug fixes and maintenance of a thing in use, the answers to critical advisories on one, and maintenance of a criterion, with the strategic plan whose agreement covers it. Small maintenance that was stopped is there too. Under errors the list is printed as well, and a plan in error may be missing from it. It leaves out:
+**The list.** Under "Goes ahead without an agreement of its own" the command prints upkeep that goes ahead or has ended, with what it restores: bug fixes and maintenance of a thing in use, the answers to critical advisories on one, and maintenance of a criterion, with the strategic plan whose agreement covers it. Small maintenance that was stopped is there too. Under errors the list is printed as well, and a plan in error may be missing from it, or be on it although it is refused. It leaves out:
 
 - repairs and answers to advisories that were stopped;
 - delivery plans that were stopped or have not started;
 - repairs of a criterion, and upkeep that has an `agreed` of its own;
 - the work of a live delivery plan;
-- small upkeep that was done with no plan file, which has only its commit and its pull request.
+- small upkeep that was done with no plan file, which has only its commit and its pull request, and is found by the search above.
 
 The Coordinator and the reviewer read the list, and look for new work in it, and for one job that was cut into several.
 

@@ -125,7 +125,8 @@ const printRequests = ({
 const withoutAgreementSection = (upkeep: readonly WithoutAgreement[]): readonly string[] =>
   section('Goes ahead without an agreement of its own', upkeep.map(withoutAgreementLine));
 
-const MAY_BE_MISSING = 'A plan with an error may be missing from this list.';
+const LIST_UNDER_ERRORS =
+  'A plan with an error may be missing from this list, or be on it although it is refused.';
 
 /** The sections that stand under errors. */
 export const printUnderErrors = ({
@@ -133,7 +134,7 @@ export const printUnderErrors = ({
   ...requests
 }: AnswersUnderErrors): Record<keyof AnswersUnderErrors, readonly string[]> => ({
   ...printRequests(requests),
-  withoutAgreement: [...withoutAgreementSection(withoutAgreement), MAY_BE_MISSING],
+  withoutAgreement: [...withoutAgreementSection(withoutAgreement), LIST_UNDER_ERRORS],
 });
 
 /** A plan and all that stands under it, two spaces to a level. */

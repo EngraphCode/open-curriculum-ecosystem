@@ -119,7 +119,7 @@ describe('the check of plans', () => {
         '',
         'Goes ahead without an agreement of its own (0)',
         'none',
-        'A plan with an error may be missing from this list.',
+        'A plan with an error may be missing from this list, or be on it although it is refused.',
       ],
       errors: [],
       written: {},
@@ -144,7 +144,7 @@ WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
     expect(output.slice(-3)).toStrictEqual([
       'Goes ahead without an agreement of its own (1)',
       '- The terms (alpha/plans/delivery-plan.md): maintenance, open. It restores The terms (alpha/plans/delivery-plan.md)',
-      'A plan with an error may be missing from this list.',
+      'A plan with an error may be missing from this list, or be on it although it is refused.',
     ]);
   });
 
@@ -235,7 +235,7 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       '',
       'Goes ahead without an agreement of its own (0)',
       'none',
-      'A plan with an error may be missing from this list.',
+      'A plan with an error may be missing from this list, or be on it although it is refused.',
     ]);
   });
 
