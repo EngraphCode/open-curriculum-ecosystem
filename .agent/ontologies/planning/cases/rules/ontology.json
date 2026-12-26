@@ -756,6 +756,66 @@
               "stampOntology": true
             }
           ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "borrowed-terms.ttl",
+              "from": "owl:Thing a plan:BorrowedTerm",
+              "to": "rdfs:seeAlso a plan:BorrowedTerm ; rdfs:comment \"\" .\nowl:Thing a plan:BorrowedTerm"
+            },
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "rdfs:subClassOf* plan:DroppedState",
+              "to": "(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "borrowed-terms.ttl",
+              "from": "owl:Thing a plan:BorrowedTerm",
+              "to": "rdfs:seeAlso a plan:BorrowedTerm ; rdfs:comment \" \" .\nowl:Thing a plan:BorrowedTerm"
+            },
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "rdfs:subClassOf* plan:DroppedState",
+              "to": "(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "borrowed-terms.ttl",
+              "from": "owl:Thing a plan:BorrowedTerm",
+              "to": "rdfs:seeAlso a plan:BorrowedTerm ; rdfs:comment rdfs:label .\nowl:Thing a plan:BorrowedTerm"
+            },
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "rdfs:subClassOf* plan:DroppedState",
+              "to": "(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [

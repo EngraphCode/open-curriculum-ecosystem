@@ -1,5 +1,5 @@
 # Reads each address that a rule, an answer or a relation names, and compares it with what the ontology declares and with the list of the terms that it borrows.
-# A term of the ontology itself is declared, and never borrowed.
+# A term of the ontology itself is declared, and never borrowed. A reason is a text that is more than spaces.
 # An address that begins with `urn:value:` stands for a value that the program gives, such as the time.
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX plan: <https://example.org/oce/planning#>
@@ -18,8 +18,9 @@ WHERE {
   FILTER NOT EXISTS {
     ?term a plan:BorrowedTerm ; rdfs:comment ?reason .
     FILTER(!STRSTARTS(STR(?term), "https://example.org/oce/planning#"))
+    FILTER(isLiteral(?reason) && REGEX(STR(?reason), "\\S"))
   }
   FILTER(!STRSTARTS(STR(?term), "urn:value:"))
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("This rule or query names `", STR(?term), "`, which the ontology does not declare, so what asks for it finds nothing. Write the name as `planning.ttl` has it, or declare it there. A term of another vocabulary is in `borrowed-terms.ttl`, with its reason. The ontology is at fault, and no plan.") AS ?message)
+  BIND(CONCAT("This rule or query names `", STR(?term), "`, which the ontology does not declare, so what asks for it finds nothing. Write the name as `planning.ttl` has it, or declare it there. A term of another vocabulary is in `borrowed-terms.ttl`, with its reason in words as its `rdfs:comment`. The ontology is at fault, and no plan.") AS ?message)
 }
