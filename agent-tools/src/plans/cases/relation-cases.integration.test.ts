@@ -4,7 +4,13 @@ import { describe, expect, it } from 'vitest';
 
 import type { CommandResult } from '../command-result.js';
 import { runPartsCommand } from '../parts/parts-command.js';
-import { CASES, caseFiles, ONTOLOGY, ontologyTree } from '../test-helpers/ontology-tree.js';
+import {
+  BAD_PROOF,
+  CASES,
+  caseFiles,
+  ONTOLOGY,
+  ontologyTree,
+} from '../test-helpers/ontology-tree.js';
 import { DELIVERY_PLAN, WORK_PLAN } from '../test-helpers/samples.js';
 import { treeOf } from '../test-helpers/tree.js';
 import { PLAN } from '../vocabulary.js';
@@ -104,6 +110,15 @@ describe('the cases of a relation', () => {
     const errors = await wrongIn([], { [`/repo/${CASES}/relations.json`]: text });
 
     expect(errors.join('\n')).toContain(said);
+  });
+
+  it('are refused where a set breaks a rule', async () => {
+    const [change] = BAD_PROOF.changes;
+    const changes = [...RESTING.changes, change];
+
+    expect(await wrongIn([SAID, { ...RESTING, changes }])).toStrictEqual([
+      'carries, set 2, is refused by proof-kind at alpha/work-plan.md',
+    ]);
   });
 
   it.each(NOT_STATEMENTS)('are refused where a twin says %s', async (twin, why) => {

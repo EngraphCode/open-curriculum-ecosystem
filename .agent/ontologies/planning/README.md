@@ -76,6 +76,7 @@ A relation that finds nothing breaks no rule, so each relation has cases of its 
 plans, with statements that it has to make of them (`makes`) and that it may not (`makesNot`), each as
 `{name} property {name}`, by the names of the ids in `cases/ground.json`. A statement that the relation could never make,
 of an id that is not there or of a property that it does not make, is refused, since a twin that says one always passes.
+So is a set that breaks a rule.
 `pnpm agent-tools:plans:parts --relation <name>` names each part of it that no set misses. The `plans` command prints how
 many facts each relation made.
 
