@@ -116,9 +116,11 @@ export function readLivePlan(row: Row, origins: Origins): Result<LivePlan, Answe
   if (!plan.ok) {
     return plan;
   }
-  const [open = NaN, done = NaN, stopped = NaN] = ['open', 'done', 'stopped'].map((column) =>
-    Number(textOf(row, column)),
-  );
+  const [open = Number.NaN, done = Number.NaN, stopped = Number.NaN] = [
+    'open',
+    'done',
+    'stopped',
+  ].map((column) => Number(textOf(row, column)));
   return Number.isNaN(open + done + stopped)
     ? badRow('live-plans.rq', 'no count in ?open, in ?done or in ?stopped')
     : ok({ plan: plan.value, open, done, stopped });
