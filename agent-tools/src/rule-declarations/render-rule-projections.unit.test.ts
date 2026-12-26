@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   renderAgentsRuleAdapter,
-  renderClaudeRuleAdapter,
+  renderClaudeRules,
   renderRuleProjections,
   renderRulesIndex,
   RULES_INDEX_HEADING,
@@ -36,46 +36,45 @@ const braced: RuleDeclaration = {
   globs: ['**/*.{ts,tsx,mts}', 'e2e/**/*'],
 };
 
-describe('renderClaudeRuleAdapter', () => {
-  it('renders a core rule as a plain pointer', () => {
-    expect(renderClaudeRuleAdapter(core)).toBe(
-      'Read and follow `.agent/rules/compute-dont-hope.md`.\n',
-    );
+describe('renderClaudeRules', () => {
+  it('lists every rule without globs in one file, in name order', () => {
+    expect(renderClaudeRules([unscoped, core])).toStrictEqual([
+      {
+        path: '.claude/rules/_every-session.md',
+        text: [
+          'Read and follow each of these:',
+          '',
+          '- `.agent/rules/compute-dont-hope.md`',
+          '- `.agent/rules/ping-before-escalate.md`',
+          '',
+        ].join('\n'),
+      },
+    ]);
   });
 
-  it('renders a scoped rule with a paths list above the plain pointer', () => {
-    expect(renderClaudeRuleAdapter(scoped)).toBe(
-      [
-        '---',
-        'paths:',
-        '  - "**/*.ts"',
-        '  - "**/*.tsx"',
-        '---',
-        '',
-        'Read and follow `.agent/rules/no-type-shortcuts.md`.',
-        '',
-      ].join('\n'),
-    );
+  it('renders a scoped rule as a file of its own, a paths list above the pointer, and leaves it off the list', () => {
+    const [list, ...scopedFiles] = renderClaudeRules([core, scoped]);
+    expect(list?.text).not.toContain('no-type-shortcuts');
+    expect(scopedFiles).toStrictEqual([
+      {
+        path: '.claude/rules/no-type-shortcuts.md',
+        text: [
+          '---',
+          'paths:',
+          '  - "**/*.ts"',
+          '  - "**/*.tsx"',
+          '---',
+          '',
+          'Read and follow `.agent/rules/no-type-shortcuts.md`.',
+          '',
+        ].join('\n'),
+      },
+    ]);
   });
 
-  it('never renders an @ import: a scoped rule points in a code span like every other rule', () => {
-    expect(renderClaudeRuleAdapter(braced)).toBe(
-      [
-        '---',
-        'paths:',
-        '  - "**/*.{ts,tsx,mts}"',
-        '  - e2e/**/*',
-        '---',
-        '',
-        'Read and follow `.agent/rules/use-result-pattern.md`.',
-        '',
-      ].join('\n'),
-    );
-  });
-
-  it('renders a glob-less situational rule as a plain pointer', () => {
-    expect(renderClaudeRuleAdapter(unscoped)).toBe(
-      'Read and follow `.agent/rules/ping-before-escalate.md`.\n',
+  it('keeps a brace glob whole', () => {
+    expect(renderClaudeRules([braced])[1]?.text).toContain(
+      '  - "**/*.{ts,tsx,mts}"\n  - e2e/**/*\n',
     );
   });
 });
@@ -103,12 +102,14 @@ describe('renderRulesIndex', () => {
 });
 
 describe('renderRuleProjections', () => {
-  it('projects every declaration onto the two adapter surfaces plus the index, path-keyed', () => {
-    const projections = renderRuleProjections([core]);
+  it('projects the declarations onto the two adapter surfaces plus the index, path-keyed', () => {
+    const projections = renderRuleProjections([core, scoped]);
     expect(projections.map((projection) => projection.path)).toEqual([
       'RULES_INDEX.md',
-      '.claude/rules/compute-dont-hope.md',
+      '.claude/rules/_every-session.md',
+      '.claude/rules/no-type-shortcuts.md',
       '.agents/rules/compute-dont-hope.md',
+      '.agents/rules/no-type-shortcuts.md',
     ]);
     expect(projections.every((projection) => projection.text.endsWith('\n'))).toBe(true);
   });

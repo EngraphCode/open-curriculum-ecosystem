@@ -16,7 +16,7 @@ describe('isMarkdownOnlyChange', () => {
   it('is true for Markdown at the root and in any folder', () => {
     expect(isMarkdownOnlyChange(['README.md'])).toBe(true);
     expect(isMarkdownOnlyChange(['linkedin/post.md'])).toBe(true);
-    expect(isMarkdownOnlyChange(['.claude/rules/read-agent-md.md'])).toBe(true);
+    expect(isMarkdownOnlyChange(['.claude/rules/_every-session.md'])).toBe(true);
     expect(isMarkdownOnlyChange(['docs/a.md', 'apps/oak-search-cli/README.md'])).toBe(true);
     expect(isMarkdownOnlyChange(['.github/PULL_REQUEST_TEMPLATE.md'])).toBe(true);
     expect(isMarkdownOnlyChange(['docs.md', '.agent.md', 'docs-archive/a.md'])).toBe(true);
