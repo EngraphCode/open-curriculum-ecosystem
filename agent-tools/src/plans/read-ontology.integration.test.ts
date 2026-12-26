@@ -53,6 +53,7 @@ describe('the folders of rules', () => {
     ['rules/parts/README.md', '.ttl'],
     ['queries/rules/late.ttl', '.rq'],
     ['queries/rules/parts/late.sparql', '.rq'],
+    ['queries/relations/late.sparql', '.rq'],
   ])('refuse %s, and say that a rule there ends in %s', async (stray, ending) => {
     const result = await readOntologyFiles(
       '/repo',

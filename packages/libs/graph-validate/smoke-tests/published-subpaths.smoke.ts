@@ -12,12 +12,12 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 
 import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
-import { check, openGraph, select } from '@oaknational/graph-validate';
+import { check, derive, readyRelations, select, withGraph } from '@oaknational/graph-validate';
 
 import manifest from '../package.json' with { type: 'json' };
 
 const published = {
-  '.': { check, openGraph, select },
+  '.': { check, derive, readyRelations, select, withGraph },
 };
 
 const missing: string[] = [];
@@ -60,10 +60,18 @@ assert.deepEqual(
   ],
 );
 
-const graph = published['.'].openGraph(data);
-assert.ok(graph.ok);
-const rows = published['.'].select(graph.value, 'SELECT ?o { <urn:value:it> ?p ?o }', {
-  it: subject,
-});
+const rows = published['.'].withGraph(data, (graph) =>
+  published['.'].select(graph, 'SELECT ?o { <urn:value:it> ?p ?o }', { it: subject }),
+);
 assert.ok(rows.ok);
 assert.deepEqual(rows.value, [new Map([['o', literal('b')]])]);
+
+const relations = published['.'].readyRelations(
+  [{ name: 'back', text: 'CONSTRUCT { ?o <urn:back> ?s } WHERE { ?s <urn:to> ?o }' }],
+  { terms: new Set(['urn:to']), relations: new Set(['urn:back']) },
+);
+assert.ok(relations.ok);
+const [from, to] = [namedNode('urn:a'), namedNode('urn:b')];
+const derived = published['.'].derive([quad(from, namedNode('urn:to'), to)], relations.value);
+assert.ok(derived.ok);
+assert.deepEqual(derived.value, [quad(to, namedNode('urn:back'), from)]);

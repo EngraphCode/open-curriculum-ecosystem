@@ -5,6 +5,9 @@ import { err, isErr, ok, type Result } from '@oaknational/result';
 /** Runs git with the given arguments from `cwd` and returns its stdout. */
 export type GitRunner = (args: readonly string[], cwd: string) => Result<string, Error>;
 
+/** The most that git may print, in bytes: the paths of a large repository pass the one mebibyte that Node allows by itself. */
+const MOST_PRINTED = 64 * 1024 * 1024;
+
 /**
  * The real git runner: runs `git` by name, with `PATH` as the trust root, and
  * translates a non-zero exit into an `err` Result at this single library
@@ -17,6 +20,7 @@ export const realGitRunner: GitRunner = (args, cwd) => {
       execFileSync('git', [...args], {
         cwd,
         encoding: 'utf8',
+        maxBuffer: MOST_PRINTED,
         stdio: ['ignore', 'pipe', 'pipe'],
       }),
     );

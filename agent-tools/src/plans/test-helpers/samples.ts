@@ -129,9 +129,13 @@ export function shapesFile(path: string, shapes: string): { path: string; text: 
 
 const TERMS = `${PREFIXES}
 <${PLANNING}> a owl:Ontology .
-plan:WorkPlan a owl:Class .
+plan:DeliveryPlan a owl:Class ; rdfs:subClassOf plan:Plan .
+plan:WorkPlan a owl:Class ; rdfs:subClassOf plan:Plan .
+plan:readsRepository a owl:DatatypeProperty .
+plan:readsFilesOf a owl:DatatypeProperty .
+plan:findsPlace a owl:DatatypeProperty .
 plan:intent rdfs:label "Intent"@en ; rdfs:subPropertyOf plan:section .
-plan:hasCriterion rdfs:subPropertyOf plan:holds ; rdfs:range plan:Criterion .
+plan:hasCriterion plan:onlyInPlans true ; rdfs:subPropertyOf plan:holds ; rdfs:range plan:Criterion .
 `;
 
 const VERSION = `${PREFIXES}

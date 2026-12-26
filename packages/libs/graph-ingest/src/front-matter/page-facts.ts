@@ -9,6 +9,7 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
+import { pageForms, type PageForms } from './page-form.js';
 import { readPageTokens, type PageHeading, type PageTokens } from './page-tokens.js';
 import { saysSomething } from './says-something.js';
 import type { PlanFault } from './types.js';
@@ -28,6 +29,8 @@ export interface PageFacts {
   /** What stands above the first section, without the title, or empty as a section's text is. */
   readonly summary: string;
   readonly sections: readonly SectionFacts[];
+  /** What a reader sees of the page, in the one form by which two texts of it are compared. */
+  readonly forms: PageForms;
   /** How many comments the page holds. Those of the front matter are no part of the page. */
   readonly comments: number;
   readonly tickedBoxes: number;
@@ -64,19 +67,25 @@ export function readPageFacts(
 }
 
 function factsOf(read: ReadPage): PageFacts {
-  const { headings, text, comments, tickedBoxes } = read;
+  const { headings, text, comments, tickedBoxes, tokens } = read;
+  const heading = titleOf(read);
   const sections = headings.filter(({ level }) => level === SECTION);
   const end = sections[0]?.from ?? text.length;
   const opening = headings.filter(({ level, from }) => level === TITLE && from < end);
   return {
     lines: text.length,
     characters: Array.from(text.join('\n')).length,
-    heading: titleOf(read),
+    heading,
     summary: saidIn(read, { from: 0, to: end }, opening),
     sections: sections.map(({ words, to }, index) => ({
       heading: words,
       text: saidIn(read, { from: to, to: sections[index + 1]?.from ?? text.length }, []),
     })),
+    forms: pageForms(
+      tokens,
+      sections.map(({ words }) => words),
+      heading !== undefined,
+    ),
     comments,
     tickedBoxes,
   };

@@ -17,9 +17,12 @@ const lastCell = blankNode('last-cell');
 const term = (name: string): ReturnType<typeof namedNode> => namedNode(`${PLAN}${name}`);
 
 const graph = {
+  stated: [],
   words: new Map([
     [`${PLAN}hasProof`, 'proofs'],
     [`${PLAN}hasStage`, 'stages'],
+    [`${PLAN}shows`, 'shows'],
+    [`${PLAN}estimate`, 'estimate'],
   ]),
   quads: [
     quad(one, term('title'), literal('One')),
@@ -39,6 +42,7 @@ const graph = {
     quad(lastCell, namedNode(RDF_FIRST), literal('the last stage')),
   ],
   wholes: new Set([one.value, two.value]),
+  withoutTerm: [],
   origins: new Map([
     [one.value, { repository: 'alpha', path: 'one.md' }],
     [criterion.value, { repository: 'alpha', path: 'one.md' }],
@@ -80,19 +84,19 @@ describe('placesOf', () => {
     [
       'a theme that the ontology describes, in no plan, though two plans carry it',
       theme,
-      [{ place: `in no plan (${theme.value})` }],
+      [{ place: `in no plan (${theme.value})`, inWords: 'in no plan (soil)' }],
     ],
     [
       'a theme that nothing describes, by the plan that carries it',
       onlyCarried,
-      [{ place: 'beta/two.md', title: 'Two', heldBy: 'hasTheme' }],
+      [{ place: 'beta/two.md', title: 'Two' }],
     ],
     [
-      'a part with an address, by its file and its id',
+      'a part with an address, by its file, its title and its id',
       criterion,
-      [{ place: 'alpha/one.md', part: 'c1' }],
+      [{ place: 'alpha/one.md', part: 'c1', title: 'One' }],
     ],
-    ['a plan, by its file alone', one, [{ place: 'alpha/one.md' }]],
+    ['a plan, by its file and its title', one, [{ place: 'alpha/one.md', title: 'One' }]],
     [
       'a nameless part of no plan, with no label',
       blankNode('b7'),

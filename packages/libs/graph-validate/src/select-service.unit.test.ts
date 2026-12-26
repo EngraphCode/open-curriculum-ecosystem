@@ -1,7 +1,7 @@
 import { namedNode, quad } from '@oaknational/graph-core/data-factory';
 import { describe, expect, it } from 'vitest';
 
-import { openGraph } from './open-graph.js';
+import { withGraph } from './open-graph.js';
 import { select } from './select.js';
 import { ex } from './test-helpers/turtle.js';
 
@@ -15,8 +15,7 @@ function outcome(body: string): string {
 
 /** The name of the error for a whole query, or "accepted". */
 function outcomeOf(query: string): string {
-  const graph = openGraph([quad(node, node, node)]);
-  const result = graph.ok ? select(graph.value, query, {}) : graph;
+  const result = withGraph([quad(node, node, node)], (graph) => select(graph, query, {}));
   return result.ok ? 'accepted' : result.error.name;
 }
 

@@ -7,6 +7,7 @@ import type { GitRunner } from '../coordination/git.js';
 import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
 import type { PlanFileSystem } from './file-system.js';
+import { gitOver } from './test-helpers/git.js';
 import { ONTOLOGY, ontologyTree } from './test-helpers/ontology-tree.js';
 import {
   CRITERION,
@@ -22,23 +23,42 @@ type Tree = Readonly<Record<string, string>>;
 
 const IN = `/repo/${ONTOLOGY}`;
 const MINT = { now: Date.parse(NOW), digits: (count: number): string => '0'.repeat(count) };
+/** What each checkout says of itself: the one that holds the ontology, and the one that holds the roots. */
+const lists = {
+  '/repo/.agent/plans/repositories.json': JSON.stringify({
+    read_with: ['open-curriculum-ecosystem'],
+    left_to_another_check: [],
+    not_real: [],
+  }),
+  '/.agent/plans/repositories.json': JSON.stringify({
+    read_with: ['alpha', 'beta'],
+    left_to_another_check: [],
+    not_real: [],
+  }),
+};
+
 /** Git over a commit that holds no plan. */
-const NO_PLANS_BEFORE: GitRunner = () => ok('');
-const NO_COMMIT: GitRunner = () => err(new Error('unknown revision'));
+const noPlansBefore = (files: Tree): GitRunner => gitOver({ tops: ['/', '/repo/'], files });
+const noCommit =
+  (files: Tree): GitRunner =>
+  (args, cwd) =>
+    args.includes('--verify')
+      ? err(new Error('unknown revision'))
+      : noPlansBefore(files)(args, cwd);
 
 /** Git over a commit that holds the work plan with its id. */
-const WORK_PLAN_BEFORE: GitRunner = ([verb]) => {
-  switch (verb) {
-    case 'rev-parse':
-      return ok('abc\n');
-    case 'ls-tree':
-      return ok('work-plan.md\n');
-    case 'grep':
-      return ok(`abc:work-plan.md\0${String(2)}\0id: ${WORK_PLAN}\n`);
-    default:
-      return ok('');
-  }
-};
+const workPlanBefore =
+  (files: Tree): GitRunner =>
+  (args, cwd) => {
+    switch (args[0]) {
+      case 'ls-tree':
+        return ok('plans/work-plan.md\n');
+      case 'grep':
+        return ok(`abc:plans/work-plan.md\0${String(2)}\0id: ${WORK_PLAN}\n`);
+      default:
+        return noPlansBefore(files)(args, cwd);
+    }
+  };
 
 const plans = {
   '/plans/delivery-plan.md': deliveryPlanText,
@@ -82,7 +102,7 @@ async function runWith(
 }
 
 const runPlans = async (files: Tree, ...argv: readonly string[]): Promise<Run> =>
-  runWith(treeOf(files), NO_PLANS_BEFORE, argv);
+  runWith(treeOf({ ...lists, ...files }), noPlansBefore(files), argv);
 
 describe('the check of plans', () => {
   it('prints a broken rule with its file and its part, gives no answer, and ends with 1', async () => {
@@ -96,9 +116,10 @@ describe('the check of plans', () => {
       exitCode: 1,
       output: [
         'alpha = /plans',
+        'alpha: read with alpha, beta',
         '',
         'Errors (1)',
-        '- alpha/work-plan.md at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]',
+        '- Write the terms (alpha/work-plan.md) at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]',
       ],
       errors: [],
       written: {},
@@ -112,6 +133,7 @@ describe('the check of plans', () => {
       exitCode: 0,
       output: [
         'alpha = /plans',
+        'alpha: read with alpha, beta',
         '',
         'Errors (0)',
         'none',
@@ -146,7 +168,7 @@ describe('the check of plans', () => {
 
     expect(exitCode).toBe(1);
     expect(output).toContain(
-      '- alpha/work-plan.md: agreed-later: it is agreed at a time that is still to come',
+      '- Write the terms (alpha/work-plan.md): agreed-later: it is agreed at a time that is still to come',
     );
   });
 
@@ -174,10 +196,10 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
 
     const { output } = await runPlans(files, '--root', 'alpha=/plans');
 
-    expect(output.slice(2)).toStrictEqual([
+    expect(output.slice(3)).toStrictEqual([
       'Errors (2)',
       '- all plans: any-work: a class has a title [title]',
-      '- in no plan (https://example.org/elsewhere): elsewhere: it is a text',
+      '- in no plan (elsewhere): elsewhere: it is a text',
     ]);
   });
 
@@ -212,9 +234,11 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
 
     const { output } = await runPlans(files, '--root', 'beta=/two', '--root', 'alpha=../one');
 
-    expect(output.slice(0, 6)).toStrictEqual([
+    expect(output.slice(0, 8)).toStrictEqual([
       'alpha = ../one',
       'beta = /two',
+      'alpha: read with alpha, beta',
+      'beta: read with alpha, beta',
       '',
       'Errors (2)',
       expect.stringMatching(/^- alpha\/a\.md: no-front-matter: /u),
@@ -229,9 +253,14 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
         sh:path plan:idBefore ; sh:maxCount 0 ; sh:message "it had an id" .`,
     );
     const files = { ...ontologyTree, ...plans, [`${IN}/shapes/before.ttl`]: shapes.text };
-    const { output } = await runWith(treeOf(files), WORK_PLAN_BEFORE, ['--root', 'alpha=/plans']);
+    const { output } = await runWith(treeOf({ ...lists, ...files }), workPlanBefore(files), [
+      '--root',
+      'alpha=/plans',
+    ]);
 
-    expect(output.join('\n')).toContain('- alpha/work-plan.md: id-kept: it had an id');
+    expect(output.join('\n')).toContain(
+      '- Write the terms (alpha/work-plan.md): id-kept: it had an id',
+    );
   });
 });
 
@@ -240,7 +269,7 @@ describe('the plans of its own repository', () => {
     ['no folder for them', {}],
     ['only a page about them', { '/repo/.agent/plans/tiers/README.md': '# Plans' }],
   ])('are none, and it says how to read those of another, where there is %s', async (_, files) => {
-    const { exitCode, output } = await runPlans(files);
+    const { exitCode, output } = await runPlans({ ...ontologyTree, ...files });
 
     expect(exitCode).toBe(0);
     expect(output.join('\n')).toMatch(
@@ -249,14 +278,16 @@ describe('the plans of its own repository', () => {
   });
 
   it('are not said to be none where a file stands in the place of their folder', async () => {
+    const tree = treeOf(ontologyTree);
     const fileSystem: PlanFileSystem = {
-      ...treeOf({}),
-      readdir: async () => {
-        throw Object.assign(new Error('not a directory'), { code: 'ENOTDIR' });
-      },
+      ...tree,
+      readdir: async (folder) =>
+        withSlashes(folder) === '/repo/.agent/plans/tiers'
+          ? Promise.reject(Object.assign(new Error('not a directory'), { code: 'ENOTDIR' }))
+          : tree.readdir(folder),
     };
 
-    const { exitCode, errors } = await runWith(fileSystem, NO_PLANS_BEFORE, []);
+    const { exitCode, errors } = await runWith(fileSystem, noPlansBefore({}), []);
 
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toMatch(/^missing-root: .* is not a folder\. /u);
@@ -268,7 +299,7 @@ describe('the plans of its own repository', () => {
     const { output } = await runPlans(files);
 
     expect(output[0]).toBe('open-curriculum-ecosystem = .agent/plans/tiers');
-    expect(output[3]).toMatch(/^- open-curriculum-ecosystem\/bad\.md: no-front-matter/u);
+    expect(output[4]).toMatch(/^- open-curriculum-ecosystem\/bad\.md: no-front-matter/u);
   });
 });
 
@@ -285,7 +316,12 @@ describe('a check that cannot be made', () => {
       ROOT,
       'stray-file: /plans/late.txt ',
     ],
-    ['two roots with one name', {}, ['--root', 'a=/one', '--root', 'a=/two'], 'bad-root-name: '],
+    [
+      'two roots with one name',
+      ontologyTree,
+      ['--root', 'a=/one', '--root', 'a=/two'],
+      'bad-root-name: ',
+    ],
     ['a root with a bad name', ontologyTree, ['--root', 'al pha=/plans'], 'bad-root-name: '],
     ['a folder of records that is not there', all, [...ROOT, '--records', 'a=/gone'], 'missing-'],
     ['no rules beside the plans', plans, ROOT, 'missing-file: '],
@@ -325,7 +361,7 @@ describe('a check that cannot be made', () => {
   });
 
   it('ends with 2 where git does not have the commit to compare with', async () => {
-    const { exitCode, errors } = await runWith(treeOf(all), NO_COMMIT, ROOT);
+    const { exitCode, errors } = await runWith(treeOf({ ...lists, ...all }), noCommit(all), ROOT);
 
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toMatch(/^no-main-branch: .*git fetch origin/u);

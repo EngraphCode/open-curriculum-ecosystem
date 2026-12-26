@@ -9,7 +9,7 @@ import type { Literal, NamedNode, Quad } from '@oaknational/graph-core/term';
 import { ok, type Result } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { openGraph } from './open-graph.js';
+import { withGraph, type OpenGraph } from './open-graph.js';
 import { select, type Row } from './select.js';
 import { ex, turtle } from './test-helpers/turtle.js';
 import type { GraphError } from './types.js';
@@ -26,8 +26,7 @@ function ask(
   query: string,
   values: Readonly<Record<string, NamedNode | Literal>> = {},
 ): Result<readonly Row[], GraphError> {
-  const graph = openGraph(data);
-  return graph.ok ? select(graph.value, query, values) : graph;
+  return withGraph(data, (graph) => select(graph, query, values));
 }
 
 describe('select', () => {
@@ -213,13 +212,54 @@ describe('a value in a query', () => {
   });
 });
 
-describe('openGraph', () => {
+const EVERYTHING = 'SELECT ?s ?p ?o { ?s ?p ?o }';
+
+function seen(graph: OpenGraph): Result<readonly Row[], GraphError> {
+  return select(graph, EVERYTHING, {});
+}
+
+describe('withGraph', () => {
   const node = namedNode(ex('a'));
 
   it.each([
     ['a triple used as a term', quad(node, node, tripleTerm(node, node, node))],
     ['an address that is not whole', quad(node, node, namedNode('plan'))],
   ])('refuses %s', (_, bad) => {
-    expect(openGraph([bad])).toMatchObject({ ok: false, error: { name: 'bad-term' } });
+    expect(withGraph([bad], ok)).toMatchObject({ ok: false, error: { name: 'bad-term' } });
+  });
+
+  it('gives a graph for its use alone, so that nobody has to close one', () => {
+    const kept = withGraph([quad(node, node, node)], ok);
+
+    expect(kept.ok && select(kept.value, EVERYTHING, {})).toMatchObject({
+      ok: false,
+      error: { name: 'engine-failed' },
+    });
+  });
+
+  it('takes the graph back when its use throws', () => {
+    const kept: OpenGraph[] = [];
+    const use = (graph: OpenGraph): Result<URL, GraphError> => {
+      kept.push(graph);
+      return ok(new URL('no address'));
+    };
+
+    expect(() => withGraph([quad(node, node, node)], use)).toThrow('Invalid URL');
+    expect(kept.map((graph) => select(graph, EVERYTHING, {}).ok)).toStrictEqual([false]);
+  });
+
+  it('shows one graph nothing of another, before it or around it', () => {
+    const other = namedNode(ex('b'));
+    const alone = withGraph([quad(other, other, other)], seen);
+    const inside = withGraph([quad(node, node, node)], () =>
+      withGraph([quad(other, other, other)], seen),
+    );
+    const row = new Map([
+      ['s', other],
+      ['p', other],
+      ['o', other],
+    ]);
+
+    expect([alone, inside]).toStrictEqual([ok([row]), ok([row])]);
   });
 });

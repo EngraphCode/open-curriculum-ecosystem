@@ -10,6 +10,7 @@ anything here, follow
 | `context.jsonld`   | The word that an author types for each term                                          |
 | `shapes/`          | The rules that are shapes, in SHACL, a file for each level, and what is said of each |
 | `queries/rules/`   | The rules that are queries, in SPARQL, a file for each rule                          |
+| `queries/relations/` | The relations that are derived before the rules run, a `CONSTRUCT` for each. No relation, no folder |
 | `rules/`           | What each rule of `queries/rules/` calculates, a file for each family                |
 | `queries/answers/` | The queries that the command prints the answers of                                   |
 | `themes.ttl`       | The themes of this repository                                                        |
@@ -49,6 +50,14 @@ state is started and not ended.
 
 Where a rule means one state and no kind, as a cap that counts live plans does, `rules/<family>.ttl` says which, with
 `plan:meansState`. The rule `state-by-hand` refuses any other. It does not read `queries/answers/`, nor the shapes.
+
+## The relations that are derived
+
+Each query in `queries/relations/` is asked of the graph as the plans, the terms and the program make it, and what it
+gives stands beside that when the rules and the answers read it. It makes statements between two variables, of properties
+that `planning.ttl` declares between two nodes. It is refused where it names a term that the ontology does not have, where it gives
+an answer without a node, and where it asks for what a relation makes, itself among them: none sees what another gives,
+so their order changes nothing.
 
 ## Running the cases
 

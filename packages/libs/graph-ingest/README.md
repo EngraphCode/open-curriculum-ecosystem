@@ -31,6 +31,11 @@ address given as a context is refused.
 - **Marks.** The program gives each file a mark of its text: the first 15 hexadecimal
   digits of a SHA-256, with `id`, `version` and `agreed` left out and white space
   collapsed. So a version can be told from the text that it is a version of.
+- **What a reader sees.** Beside the graph, `pages` holds one form of the title, the summary and
+  each section of every page, made from what the Markdown parser gives. Two pages that show the
+  same text in another way, such as an item under another or a link to another address, have two
+  forms. White space, the end of a wrapped line, a comment and the signs that were typed make no
+  difference. It is to be compared, and not read.
 - **Records.** A file given as `isRecord` may have any headings. Its title is read, and
   its sections are not.
 - **Links.** A link by `id` to a plan, or to a part of one, that no file gives is
