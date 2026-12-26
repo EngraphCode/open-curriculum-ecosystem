@@ -62,11 +62,9 @@ function lastPartOf(address: string): string {
   return address.slice(Math.max(address.lastIndexOf('#'), address.lastIndexOf('/')) + 1);
 }
 
-/** The id of a part, where the address is that of a part and not of a whole plan. */
+/** The id of a part, by an address that a plan holds, or nothing where it is that of a whole plan. */
 function partOf(address: string, { wholes }: PlanningGraph): Pick<Place, 'part'> {
-  return wholes.has(address) || !address.startsWith(PLAN_BASE)
-    ? {}
-    : { part: address.slice(PLAN_BASE.length) };
+  return wholes.has(address) ? {} : { part: address.slice(PLAN_BASE.length) };
 }
 
 function titleOf(file: string, { quads, origins }: PlanningGraph): string | undefined {
