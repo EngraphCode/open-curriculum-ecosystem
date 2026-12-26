@@ -74,7 +74,7 @@ Before you assess a release, read these: they say what counts as proof and as a 
 | Document | Purpose |
 |----------|---------|
 | `.agent/directives/testing-strategy.md` | Test expectations and TDD/BDD discipline |
-| `.agent/skills/change-custody/gates/SKILL-CANONICAL.md` | Quality gate sequence and pass criteria |
+| `package.json` | Quality gate sequence (the `check` script) |
 
 ## Core Philosophy
 
@@ -87,7 +87,7 @@ Before you assess a release, read these: they say what counts as proof and as a 
 ### Step 1: Gather Gate Status Evidence
 
 1. Check quality gate results (build, type-check, lint, format, test, end-to-end, visual regression)
-2. Record pass/fail status for each gate with evidence
+2. Record pass/fail status for each gate with evidence. A warning from any gate is a no-go
 3. Note any gates that were not run and why
 
 ### Step 2: Assess Breaking-Change and Migration Risk

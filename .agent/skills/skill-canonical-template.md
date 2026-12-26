@@ -83,9 +83,9 @@ Three that meet the bar:
 
 | Skill            | Description                                                                                                                                                                                                                                               | Characters |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| `commit`         | Create a conventional commit that meets this repository's commit checks, staged by explicit path. Use for every commit, in any checkout. Not for pushing or opening a pull request (pr-lifecycle).                                                        | 194        |
+| `commit-and-push` | Commit finished work, push it, and mend what a check refuses, on GitHub too. Use before every commit or push, and when one is refused, warned about, stuck or cut off. Not for opening or merging a pull request (pr-lifecycle). | 224 |
 | `semantic-merge` | Merge agent memory and state files (field notes, repo-continuity, thread records, registers) by reconciling concepts, not lines. Use when a merge, rebase or cherry-pick would combine diverged copies. Not for code branches (complex-merge). | 238        |
-| `pr-lifecycle`   | Take a pull request from before opening to merged: description, review harvest, triage, settled rounds, the merge door. Use when opening, shepherding, reviewing or merging one. Not for the commit itself (commit).                                      | 212        |
+| `pr-lifecycle` | Take a pull request from before opening to merged: description, review harvest, triage, settled rounds, the merge door. Use when opening, shepherding, reviewing or merging one. Not for committing or pushing (commit-and-push). | 225 |
 
 Count a draft with `python3 -c 'print(len(input()))'`, pasting the
 one-line draft at its prompt. That counts code points, as the skill-form

@@ -40,9 +40,7 @@ synthesise-and-conclude reflex:
   emulator → host renderer → surface; client → transport → server → store) and
   never let one layer's result stand in for another's. Draw the layer stack
   once, up front.
-- **Apply the timestamp-zone discipline** —
-  [`verify-dont-trust`](../../.agent/rules/verify-dont-trust.md)
-  §Timestamp-Zone Discipline: UTC is the canonical analysis clock, every
+- **Label every timestamp's zone:** UTC is the canonical analysis clock, every
   timestamp's zone labelled, conversions shown, and never a timeline
   inferred from a truncated log view.
 - **Hand over the exact command you verified**, never a retyped approximation

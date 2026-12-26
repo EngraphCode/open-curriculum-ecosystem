@@ -3,8 +3,7 @@
  * strategic-choice registry and the closed impact-areas registry.
  *
  * @remarks
- * Both registries are recomputed from live surfaces on every run
- * (validators-must-recompute-not-just-record), and both fail closed on
+ * Both registries are recomputed from live surfaces on every run, and both fail closed on
  * a vacuous parse — an empty registry would green every plan.
  *
  * @packageDocumentation

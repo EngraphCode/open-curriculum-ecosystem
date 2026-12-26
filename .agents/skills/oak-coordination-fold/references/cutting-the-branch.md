@@ -33,8 +33,7 @@ prefix) and never discriminates cutting INSTANCES. Two checkouts
 cutting from the same `origin/main` tip on the same UTC day mint the
 identical name. That case is out of this mechanism's scope by design
 — the estate runs one
-coordination branch at a time (the no-parallel-long-lived-branches
-rule), so a deliberate second same-tip surface is a coordination event
+coordination branch at a time, so a deliberate second same-tip surface is a coordination event
 to arrange explicitly between seats, never something the name alone
 makes safe.
 
@@ -63,7 +62,7 @@ file by one plain command from any checkout of the clone:
 set -euo pipefail
 # A single-branch clone has no remote-tracking ref for the default branch
 # yet: read the name from the remote and fetch it to an explicit tracking
-# ref first (the downstream-checkout rule's recipe), then set-head.
+# ref first, then set-head.
 NAME="$(git ls-remote --symref origin HEAD | sed -n 's#^ref: refs/heads/\(.*\)\tHEAD$#\1#p')"
 git fetch origin "${NAME}:refs/remotes/origin/${NAME}"
 git remote set-head origin --auto
@@ -80,9 +79,9 @@ The script prints the branch, its worktree and the time of the cut. Make that wo
 (`set-up-worktree-lane`, step 3). Once that has succeeded, run
 `pnpm agent-tools merge-bot push --branch <branch>` in it, in a call of its own.
 
-The push is the bot's, never a plain `git push`; a checkout with no bot configured pushes on
-its operator's credential
-([`pr-lifecycle` phase 1](../../../../.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md), item 2).
+The push is the bot's, never a plain `git push`; only where the clone's primary
+checkout has no bot set up does it go out on the operator's credential
+([`commit-and-push`](../../../../.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md), its last part).
 
 Resolve the base ONCE and pass the same full sha to both the mint and
 the cut: two separate resolutions of the default branch race a concurrent

@@ -4,7 +4,7 @@
  * `pnpm run dev` when the port is free — with a bounded ready-wait that a
  * dying dev server cuts short, and a teardown that only ever kills what
  * this module spawned, proves the port released, and prints the proof
- * (no-unbounded-host-load: every wait is bounded).
+ * (every wait is bounded).
  * OWNERSHIP CONTRACT: a spawned handle's `stop()` must be called on every
  * exit path by the caller that received it — the child is detached, so an
  * orchestrator that exits without stopping leaves the group alive. This

@@ -9,7 +9,7 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this after a pull request 
 3. **Read everything once more** ([phase 3](phase-3-harvest.md)), when no review that was asked for is unfinished and no review run is live. A round that was running at the merge still posts. Name any surface you could not read. If the owner says that it is settled, it is settled.
    - **A late finding goes to a new branch with its own pull request,** never to the merged branch: a push there lands nowhere.
 4. **Put what is left over in a tracked home** before the lane closes: the plan that owns the work, or the thread record that the next seat reads. The closing event points there. An event alone is not a home: events are untracked and are cleared away.
-5. **Clean up,** by [`worktree-hygiene`](../../../../.agent/rules/worktree-hygiene.md) §3 and §6. First check, against a freshly fetched default branch, whether the head is its ancestor.
+5. **Clean up,** as [leaving a worktree](../../../../.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md) says. First check, against a freshly fetched default branch, whether the head is its ancestor.
    - Remove the worktree first, then delete the branch as the bot with `merge-bot retire`, which needs no leave for a proven ancestor. Never `git push --delete`. Confirm that it is gone.
    - A branch that is no ancestor is deleted only when a recorded comparison proves that its content is in the default branch, or when somebody with the standing to abandon it has said so in a place that can be cited. Record its tip, and read it again just before.
    - Update the continuity records and close the claims.

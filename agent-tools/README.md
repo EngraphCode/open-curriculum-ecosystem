@@ -61,7 +61,7 @@ pnpm agent-tools:test
 pnpm agent-tools:test:e2e
 pnpm agent-tools agent-identity --seed example-session-id-001 --format display
 pnpm agent-tools collaboration-state identity preflight --platform codex --model GPT-5
-pnpm agent-tools context-cost --glob '.agent/rules/*.md'
+pnpm agent-tools context-cost --glob '.agent/directives/*.md'
 pnpm agent-tools arc-metrics --vendor claude --json
 pnpm agent-tools skill-use harvest --dry-run
 pnpm agent-tools skill-use report --since 2026-11-01
@@ -100,7 +100,7 @@ Examples:
 pnpm agent-tools agent-identity --seed example-session-id-001 --format json
 pnpm agent-tools collaboration-state claims list --active .agent/state/collaboration/active-claims.json
 pnpm agent-tools branch-touched-files --json
-pnpm agent-tools context-cost --glob '.agent/rules/*.md'
+pnpm agent-tools context-cost --glob '.agent/directives/*.md'
 pnpm agent-tools --log-json agent-identity --seed example-session-id-001
 ```
 

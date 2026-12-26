@@ -151,8 +151,7 @@ are added there, with their tests, in the pull request that adds the element.
   script no test touches is run on the real tree, where it exits 0, and on a
   planted breach, where it exits non-zero.
 - **An exit code is read in band.** It is taken from the command itself, never
-  from the end of a pipe
-  ([`exit-codes-in-band-never-piped`](../../../.agent/rules/exit-codes-in-band-never-piped.md)).
+  from the end of a pipe.
 - **A second account shares none of the element's work.** A test that restates
   the implementation proves that the code equals itself.
 - **"X is proved by Y" is tried against Y** with a case that should fail.
@@ -183,8 +182,7 @@ the element.
 | A timing reads slower beyond the limit    | The design has a cost. Find its cause, by the method below                                                                                                                                                                                     | A looser line; a type, a gate or a check at a public face removed                      |
 
 No check is disabled and no line is excused
-([`never-disable-checks`](../../../.agent/rules/never-disable-checks.md);
-["No comment excuses a line"](../../../packages/foundations/README.md#no-comment-excuses-a-line)).
+(["No comment excuses a line"](../../../packages/foundations/README.md#no-comment-excuses-a-line)).
 
 ## The method for a cost
 
@@ -206,8 +204,7 @@ Speed is decided by evidence: measure, find the cause and show it, then decide.
    to judge every batch, so one timing runs at a time, with nothing else heavy
    on the machine.
 2. **Make figures by program.** A figure reaches a page from the tool's output,
-   never from memory
-   ([`compute-dont-hope`](../../../.agent/rules/compute-dont-hope.md)). Every
+   never from memory. Every
    run is kept whole. The tool writes as its first line the command, the
    commit, whether the tree held uncommitted changes, the version of Node, and
    the machine with what the host reports of it. A saved run is what the tool

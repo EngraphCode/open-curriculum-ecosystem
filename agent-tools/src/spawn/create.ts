@@ -52,7 +52,7 @@ function addSpawnWorktree(
 ): Result<SpawnedWorktree, Error> {
   const added = runGit(
     // `--no-track`: the branch gets no upstream until its own first push sets one, so it
-    // never tracks the base it was cut from (.agent/rules/worktree-hygiene.md §0).
+    // never tracks the base it was cut from.
     ['worktree', 'add', '--no-track', worktree.worktreePath, '-b', worktree.branch, worktree.base],
     coordinationHome,
   );

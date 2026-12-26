@@ -4,9 +4,9 @@ import { parseArgs } from './cli-options.js';
 
 describe('parseArgs', () => {
   it('parses one glob with default text output', () => {
-    expect(parseArgs(['--glob', '.agent/rules/*.md'])).toStrictEqual({
+    expect(parseArgs(['--glob', '.agent/directives/*.md'])).toStrictEqual({
       ok: true,
-      options: { globs: ['.agent/rules/*.md'], json: false, help: false },
+      options: { globs: ['.agent/directives/*.md'], json: false, help: false },
     });
   });
 

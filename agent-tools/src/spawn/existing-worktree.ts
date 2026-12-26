@@ -27,7 +27,7 @@ export type ExistingWorktree =
 /**
  * Detect whether a worktree already occupies {@link worktreePath} (the
  * idempotent-retry pre-check), reading `git worktree list --porcelain` — never
- * mutating, so never-use-git-to-remove-work is respected. A list failure is
+ * mutating, so no work can be lost. A list failure is
  * treated as `absent` so the subsequent `worktree add` still runs and fails loud
  * on a genuine collision; the pre-check is an optimisation, not a gate.
  */

@@ -1,6 +1,6 @@
 /**
  * Deterministic disposition from voter verdicts — layer-2 counting. Code computes the
- * disposition; the two voters never emit one (`.agent/rules/validators-must-recompute-not-just-record.md`).
+ * disposition; the two voters never emit one.
  *
  * @remarks
  * Two independent voters judge each judgment-needed cluster against the four conjunctive

@@ -1,6 +1,6 @@
 # PR Lifecycle: before opening
 
-Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pull request is opened, and before a push.
+Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pull request is opened, and for a push of Markdown alone.
 
 ## Phase 1 — Before opening
 
@@ -15,15 +15,22 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pu
    - Agent memory and state files are merged by the
      [`semantic-merge`](../../semantic-merge/SKILL-CANONICAL.md) skill, by hand.
    - A conflict in them beyond both sides adding lines **stops the merge**: take it to your Coordinator.
-2. **Push by the route of
-   [`bot-identity-on-third-party-systems`](../../../../rules/bot-identity-on-third-party-systems.md),** which
-   judges the ChatGPT Work cloud first. Where the checkout has a bot, that is
-   `pnpm agent-tools merge-bot push --branch <name>`, never a plain `git push`; where it has none, the
-   operator's own credential. The tree is clean first. A push whose hook ran is the proof that the gates
+2. **Push by the skill `commit-and-push`.** A push whose hook ran is the proof that the gates
    pass: do not run them again. A push with `HUSKY=0` is no such proof. It is made only by the Markdown route below
    or as the page for your cloud host says.
-3. **A worktree's branch has its draft from its first push** that carries a commit. Never base a
-   pull request on another's branch (`worktree-hygiene` §1).
+   - Before it, see the change itself work, since that it compiles and lints proves nothing: a changed test runs; a command
+     prints and exits as it should; a page renders and its main path is walked in a browser; a route answers; a migration
+     goes forward and back; after a refactor, the tests pass and what you touched is seen to run as before.
+   - What only CI, production or a schedule can run goes out with a written plan that says which later run will prove it,
+     and why, and with everything outside that one point working.
+3. **Every pushed branch has its draft from the first push** that carries a commit. Never base a
+   pull request on another branch: a branch built ahead
+   on another of your own opens against the default branch all the same.
+   - List `origin/<base>..HEAD` first: this story's own commits and its merges of the base, and nothing else. While the
+     parent has not landed, list against the parent. Once it has landed by a merge commit, merge the default branch in; by
+     a squash, cut again and bring your own commits across.
+   - Where another branch's commits show, cut a new branch from the base, bring your commits across, close the old pull
+     request with a pointer to its successor, and open that.
 4. **Size it for review,** by [the sizes that a plan is cut to](../../../planning/plan/references/special-cases.md#small-by-design):
    past what is acceptable there, split it before opening. Past about 300 added lines or 8 files, look for a second story in it now; records
    are exempt from this second test (PDR-132). About eight claims settle in two rounds of review. What invites a deep review, such as a design or a rewritten rule,
@@ -47,10 +54,12 @@ waits on its ticket (on the Engraph fork, its plan). Branch, first commit and dr
 
 ## A Markdown-only push
 
-The owner's standing ruling of 23 December 2026, in
-[`no-verify-requires-fresh-authorisation`](../../../../rules/no-verify-requires-fresh-authorisation.md),
-lets a push of Markdown alone skip the pre-push hook. Commit as usual, with the
-commit hooks on. Then run this block whole, as one command, in the worktree
+The owner's standing ruling of 23 December 2026 lets a push of Markdown alone skip the pre-push hook: "for low-risk
+pushes, such as markdown files only, we run the formatter, then commit and push with HUSKY=0 and let the GitHub CI
+checks be the guards". The same day he said yes to "May a push that changes only Markdown still skip the local checks
+when main has been merged into the branch without conflicts?" The ruling allows `HUSKY=0` and nothing else, and only
+where every file in every commit that the push sends is Markdown; a generated file of another kind goes through the
+hooks. It opens again when CI covers less than the local gates. Commit as usual, with the commit hooks on. Then run this block whole, as one command, in the worktree
 and on the branch to push:
 
 ```bash

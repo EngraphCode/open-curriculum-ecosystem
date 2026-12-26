@@ -235,8 +235,8 @@ prefix substitution cannot fail fast: if the mint fails for any reason — a bad
 string, and `gh` treats an empty `GH_TOKEN` as _unset_ and falls back to the
 keyring. The command then runs as the signed-in human, who may be
 bypass-capable, which is the owner-credential fallback
-[`bot-identity-on-third-party-systems`](../../.agent/rules/bot-identity-on-third-party-systems.md)
-bans outright. A separate assignment with `|| exit 1` stops there instead, and
+[the bot's page](../../.agent/reference/merge-bot.md#agent-actions-run-as-the-bot--attribution-by-identity)
+rules out. A separate assignment with `|| exit 1` stops there instead, and
 the length check stops a mint that exits 0 with nothing.
 
 Each minted token is scoped at mint time to this repository and to exactly
@@ -408,9 +408,8 @@ Creating and installing a GitHub App on an organisation repository requires
 admin rights on the organisation, so an organisation admin sets the bot up.
 Who needs the bot for a merge is said at the top of this page; an agent's
 writes to a pull request use it whatever the credential, apart from the
-exceptions in the rule
-[`bot-identity-on-third-party-systems`](../../.agent/rules/bot-identity-on-third-party-systems.md)
-(§Agent actions run as the bot).
+exceptions that
+[the bot's page for agents](../../.agent/reference/merge-bot.md#agent-actions-run-as-the-bot--attribution-by-identity) names.
 
 1. `https://github.com/organizations/<org>/settings/apps/new` — name it,
    untick **Webhook → Active**.
@@ -594,8 +593,7 @@ GitHub refuses a direct push either way. An unreadable default branch,
 or an `origin` that is not that one repository, fails the push (exit 1)
 rather than guessing. So does a checkout that changes branch while the
 target is settled: with no `--branch`, the branch and the commit are one
-snapshot of HEAD (see
-[`bot-identity-on-third-party-systems`](../../.agent/rules/bot-identity-on-third-party-systems.md)).
+snapshot of HEAD.
 
 GitHub has refused a freshly minted token's push at its first request,
 before git runs the pre-push hook. The transcript is these two lines and
@@ -676,8 +674,8 @@ pnpm agent-tools merge-bot retire --branch <name>
   open pull requests: that a branch is merged and unwanted is the caller's
   judgement. It has no form for an unmerged branch: an explicitly abandoned
   one, the other circumstance in which an agent may delete a remote branch
-  (`worktree-hygiene` §6), is refused here and deleted singly, its tip
-  recorded and read again just before, as §6 says. The `coordination-fold` skill's cut step here has done these
+  ([leaving a worktree](../../.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md)), is refused here and deleted singly, its tip
+  recorded and read again just before. The `coordination-fold` skill's cut step here has done these
   proofs and deletes by hand (`git merge-base --is-ancestor` twice, a REST
   delete as the bot, `git branch -d`); this command is that recipe with its
   proofs made structural.

@@ -165,8 +165,8 @@ licenses degraded practice — the refusal message teaches the correct
 path (e.g. mint the ticket), never an override; (2) the impulse to
 design a valve is itself the signal to examine, because it imports a
 rush-assumption this estate rejects. The same absoluteness governs
-risk-of-loss operations (`never-use-git-to-remove-work` §A Safety Proof
-Never Licenses the Class): a discipline's value is that it holds
+risk-of-loss operations (no proof that it is safe this time allows one):
+a discipline's value is that it holds
 precisely when a locally-sound argument says it could bend.
 
 **No change freezes.** Owner, 2026-07-30, on submission day, declining a
@@ -545,9 +545,10 @@ this way produces cleaner boundaries and simpler classification.
 - **Never use git to remove work** — We move forward via filesystem
   changes (Edit, Write, `rm`); git is for committed history only.
   Working-tree-overwrite commands silently wipe in-flight edits;
-  reach for Edit, Write, or `rm` instead. See
-  [`.agent/rules/never-use-git-to-remove-work.md`](../rules/never-use-git-to-remove-work.md)
-  for the full rule and the `PreToolUse` hook enforcement.
+  reach for Edit, Write, or `rm` instead (`rm` only within the
+  skill's limit on deleting files). The
+  [commit-and-push skill](../skills/change-custody/commit-and-push/SKILL-CANONICAL.md) has the whole
+  limit, and a `PreToolUse` hook enforces it.
 
 ### Refactoring
 
@@ -650,17 +651,17 @@ paths, setup files) don't apply.
   Type checks, linting, formatting, tests, Git hooks (`--no-verify`),
   CI steps — none of them. The **`gate-off-fix-gate-on`** sequence
   (disable, fix, re-enable) is a named anti-pattern; the gate stays
-  on throughout. See [`never-disable-checks.md`](../rules/never-disable-checks.md)
-  for the operational discipline.
+  on throughout. See
+  [when a check refuses](../skills/change-custody/commit-and-push/references/when-a-check-refuses.md).
 - **No warning toleration, anywhere** - Warnings are not deferrable
   in any system the repo influences (build, quality gates, runtime,
   monitoring). A warning is the cheap, early version of the failure
   it names. Fix the root cause in the same work-item, or escalate
   the warning to a hard error in the same commit. Acknowledged-and-
-  deferred warnings consistently explode at the next stage. See
-  `.agent/rules/no-warning-toleration.md` for the operational
-  discipline (covers esbuild/tsc/ESLint/vitest/depcruise/knip and
-  Sentry runtime/uptime surfaces).
+  deferred warnings consistently explode at the next stage. This
+  covers esbuild, tsc, ESLint, vitest, depcruise and knip, and what
+  Sentry reports at runtime. See
+  [when a check refuses](../skills/change-custody/commit-and-push/references/when-a-check-refuses.md).
 - **An enforcement-scope gap is not a requirement gap** - Repo-wide
   standards (Result over throw, strict types, the rule corpus) govern
   every workspace regardless of where a lint rule happens to be
@@ -709,7 +710,7 @@ paths, setup files) don't apply.
   a false-positive-prone grep test. A bare fix without the guarding
   check is an incomplete disposition. Operationalised in
   [testing-strategy.md §When a Defect Is Found](testing-strategy.md)
-  and [`pr-comments-resolve-and-recheck.md`](../rules/pr-comments-resolve-and-recheck.md).
+  and [the triage of findings](../skills/change-custody/pr-lifecycle/references/phase-4-triage.md).
 - **The change carries the what, the commit carries the why** - No per-change justification
   ledger is kept beside the code. Major decisions belong in ADRs and PDRs. Where a governed
   text needs re-review when it moves, the instrument is an anchor on that text which a
@@ -735,9 +736,9 @@ paths, setup files) don't apply.
   the proof is observed behaviour, not the absence of red. Pushing
   broken code burns peer-agent and reviewer cycles on diagnosis the
   author could have closed with one more local check, and pollutes
-  the shared branch with state nobody can trust. See
-  [`local-broken-code-never-leaves.md`](../rules/local-broken-code-never-leaves.md)
-  for the operational discipline.
+  the shared branch with state nobody can trust. The
+  [commit-and-push skill](../skills/change-custody/commit-and-push/SKILL-CANONICAL.md) says what may be
+  pushed.
 - **Never weaken a gate to solve a testing problem** - If a test
   needs content that a gate forbids (e.g. an `eslint-disable`
   comment to test the `no-eslint-disable` rule), solve via string

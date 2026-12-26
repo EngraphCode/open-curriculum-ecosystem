@@ -64,7 +64,7 @@ the hooks run there too, and can add files to your commit.
 In a checkout that agents share, such as the coordination worktree,
 one seat at a time runs git. Any other seat writes its file, runs no
 git, and names the paths to that seat
-(`.agent/rules/coordination-branch-rotation.md`, Action 5).
+(the skill `coordination-fold`).
 
 ## Mitigations in every checkout
 

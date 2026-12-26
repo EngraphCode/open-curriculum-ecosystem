@@ -152,7 +152,7 @@ not the outcome, a process kill wider than its name, a review-cost gate that pri
 name does not mention (thirteen in three days, 2026-09-26 to 28, one seat, none caught before
 the instrument ran). The fluent move reads the name as the coverage: run the check against its
 pass case and its fail case before acting on its verdict
-([`verify-dont-trust`](../../../.agent/rules/verify-dont-trust.md): a gate never observed failing is not verified).
+(a gate never observed failing is not verified).
 
 A standing goal-hook is the same pressure made ambient (owner-ratified 2026-08-07): under any
 goal-hook, boundary rituals — the grounding sentence, the falsifier-check — bind HARDER, not

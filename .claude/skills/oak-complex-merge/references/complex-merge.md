@@ -17,7 +17,7 @@ learned from the WS3 merge (2026-03-30).
 
 Read these documents before starting:
 
-- `.agent/rules/pre-merge-divergence-analysis.md`
+- [Before a merge commit](../../../../.agent/skills/change-custody/commit-and-push/references/before-a-merge-commit.md)
 - `.agent/reference/pre-merge-analysis.md`
 - `.agent/directives/principles.md` (TDD, fail-fast, no compatibility layers)
 
@@ -123,7 +123,7 @@ functions in it with the old signature."
 
 Sweep the documents and plans for statements that the other branch has made
 false, as §4i of the [guide](../../../../.agent/reference/pre-merge-analysis.md) says.
-`pre-merge-divergence-analysis` orders this at any size of merge.
+This is done at any size of merge.
 
 ## Phase 5: Create Characterisation Tests
 
@@ -187,7 +187,7 @@ handlers. Read the other branch's wrapped handlers for the canonical pattern.
    the checks that decide it, and no others
 3. Invoke specialist reviewers on the merge result
 4. Commit the merge. First read
-   [`commit`'s page on merge commits](../../../../.agent/skills/change-custody/commit/references/merge.md). Stage by
+   [`commit-and-push`'s page on merge commits](../../../../.agent/skills/change-custody/commit-and-push/references/before-a-merge-commit.md). Stage by
    path every fix made since the conflicts were resolved, then read:
 
    ```bash
@@ -217,5 +217,5 @@ Write session learnings to the field notes:
 
 ## References
 
-- `.agent/rules/pre-merge-divergence-analysis.md` — canonical rule
+- [Before a merge commit](../../../../.agent/skills/change-custody/commit-and-push/references/before-a-merge-commit.md) — what every merge asks
 - `.agent/reference/pre-merge-analysis.md` — detailed guide

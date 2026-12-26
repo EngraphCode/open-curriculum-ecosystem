@@ -108,10 +108,8 @@ Run each landing command as one plain command, or Codex does not match it:
 The forbidden rules are guardrails, as a Claude seat's deny list is: a flag
 matches only in the position right after the subcommand and only as spelled,
 so `git commit -F m --no-verify`, an abbreviation such as `--no-verif` or a
-bundled `-nF m` is still allowed by prefix. The doctrine stands beside the
-rules:
-[`no-verify-requires-fresh-authorisation`](../.agent/rules/no-verify-requires-fresh-authorisation.md),
-the [commit](../.agent/skills/change-custody/commit/SKILL-CANONICAL.md) and
+bundled `-nF m` is still allowed by prefix. What they guard is in
+the [commit and push](../.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md) and
 [pull request](../.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md)
 workflows.
 
@@ -156,7 +154,7 @@ repository: it rewrites the project config whole.
 Codex custom workflows do not appear as project-defined slash commands.
 Codex's `/` popup is the built-in command surface; repo workflows in
 `.agents/skills/` are invoked through `/skills` or by typing a `$skill-name`
-mention such as `$oak-gates`.
+mention such as `$oak-commit-and-push`.
 
 Reviewer subagents are not skills. Skills add reusable task procedures to the
 current agent; project agents create separately configured agent roles.

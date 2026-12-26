@@ -49,9 +49,9 @@ export const CONTEXT_COST_HELP_TEXT = [
   '  -h, --help         Show this help.',
   '',
   'Examples:',
-  "  agent-tools context-cost --glob '.agent/rules/*.md'",
+  "  agent-tools context-cost --glob '.agent/directives/*.md'",
   "  agent-tools context-cost --glob '.agent/skills/**/SKILL.md' --glob '.agent/skills/**/SKILL-CANONICAL.md'",
-  "  agent-tools context-cost --glob '.agent/rules/*.md' --json",
+  "  agent-tools context-cost --glob '.agent/directives/*.md' --json",
 ].join('\n');
 
 export function parseArgs(argv: readonly string[]): ParseResult {

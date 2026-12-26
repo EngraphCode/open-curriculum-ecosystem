@@ -92,7 +92,7 @@ describe('createSpawnWorktree', () => {
   it('resumes idempotently when the target worktree already exists on the target branch (no add, no removal)', () => {
     // A prior `agent spawn` created the worktree+branch but a later step (build)
     // failed, leaving it on disk. Retrying must RESUME (so the caller re-runs build)
-    // rather than erroring — and without removing anything (never-use-git-to-remove-work).
+    // rather than erroring — and without removing anything.
     const { runGit, calls } = recordingGit(porcelainBlock(GIT_SIBLING_WORKTREE, 'feat/spawn-flow'));
 
     const result = createSpawnWorktree({

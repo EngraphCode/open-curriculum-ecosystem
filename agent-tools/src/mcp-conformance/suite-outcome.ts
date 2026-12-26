@@ -34,7 +34,7 @@ export interface EvidenceFields {
    * report. A vendor deprecation or configuration warning arrives here while
    * the run exits 0 and matches its baseline; dropping it would let the
    * wrapper report a clean verdict over a warning nobody ever sees
-   * (no-warning-toleration). Diagnostics, not evidence — the retained raw
+   * Diagnostics, not evidence — the retained raw
    * report is the evidence.
    */
   readonly mcpjamStderr?: string;

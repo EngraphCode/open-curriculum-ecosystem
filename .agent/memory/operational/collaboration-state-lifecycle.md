@@ -35,7 +35,7 @@ pnpm agent-tools:collaboration-state -- identity preflight --platform codex --mo
 ### Open a Claim
 
 1. Apply the
-   [`register-active-areas-at-session-open`][register-rule] rule: list
+   [page on claims and identity][register-rule]: list
    intended areas, scan `active-claims.json` for overlap, decide how to
    coordinate.
 2. Use the collaboration-state helper to append a new claim under
@@ -214,5 +214,5 @@ and [`escalation.schema.json`](../../../agent-tools/src/collaboration-state/sche
 via `$comment_provenance` annotations. Schema files are the canonical home for
 field-level metadata; this lifecycle file holds operational recipes only.
 
-[register-rule]: ../../rules/register-active-areas-at-session-open.md
+[register-rule]: ../../skills/start-right/references/claims-and-identity.md
 [pdr-029]: ../../practice-core/decision-records/PDR-029-perturbation-mechanism-bundle.md

@@ -1,7 +1,7 @@
 # Tickets on Oak's line
 
-Read this only once the human engineer has opened Oak's tracker to us again, and before you write there. It holds nothing for
-the Engraph fork, where no ticket is made.
+Read this before you write on Oak's tracker, and only where the entry page, `CLAUDE.md` or `AGENTS.md`, leaves it open to us.
+It holds nothing for the Engraph fork, where no ticket is made.
 
 - **Work of a delivery lane opens with its ticket,** made before the work starts, whatever its pull request changes, doctrine
   and documents too, and the pull request is linked to it. Yet no check in the repository may require a record in an

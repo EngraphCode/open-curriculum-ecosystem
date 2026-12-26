@@ -2,8 +2,6 @@
 
 Read [AGENT.md](.agent/directives/AGENT.md)
 
-See [RULES_INDEX.md](RULES_INDEX.md) for the canonical rules list.
-
 ## For agents that work in this repository
 
 1. Before you act on, record or pass on a statement of how things stand, your own earlier note
@@ -46,6 +44,14 @@ your role may not edit: tell the agent who wrote it, if they are still at work, 
 hand-back, and do not take it to the human engineer. What you have sent or committed you put right
 in a new message or with your next change, never by rewriting history. Write the lesson in the field
 notes at once, as the paragraph on them says.
+
+## The present limit on Oak's systems
+
+A present state, not a way of working. By the human engineer's decision, until they lift it, there is
+no access to Oak's systems by default. Oak's GitHub may be read and is never written to: no push,
+pull request, comment, review, issue or label. All work goes to the Engraph fork. Oak's tracker,
+documents and chat (its Linear, Notion and Slack) are neither read nor written. Oak's public web
+pages are outside this limit.
 
 ## Code review
 

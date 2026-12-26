@@ -3,9 +3,9 @@
 # Refuse a rebase that would rewrite a default branch — git fires this hook before any
 # rewrite; $1 is the upstream, $2 names the branch being rebased and is
 # absent when rebasing the checked-out branch. Mechanics live in the shared
-# guard (never-commit-to-main rule).
+# guard.
 GUARD_BRANCH="${2:-}"
-GUARD_HINT="Rebase on a branch instead — a default branch advances only via pull requests."
+GUARD_HINT="Do not rebase: what comes in from the default branch is merged, on a branch of your own. A default branch advances only via pull requests."
 . .husky/refuse-commit-on-main.sh
 
 # Also refuse when a protected default (main, master, or the branch the origin

@@ -106,7 +106,7 @@ describe('runSpawnCli', () => {
 
   it('opens a draft PR at spawn-end on a fresh (no-commit) branch, passing the worktree, branch, base, and slug', () => {
     // The outcome 1C delivers: after create + build, a draft PR exists for the
-    // freshly-spawned lane (worktree-hygiene rule 1). The empty-commit mechanism
+    // freshly-spawned lane. The empty-commit mechanism
     // lives in openDraftPr; here we pin that the CLI invokes it on a fresh spawn
     // with the lane's coordinates and surfaces the resulting PR.
     let received: { worktreePath: string; branch: string; base: string; slug: string } | undefined;

@@ -64,7 +64,7 @@ vocabulary until the run is warning-free, then **prove the gate still
 fires**: plant a violation the gate must catch, watch it go red, restore
 byte-exact. If the probe reveals the gate was ALREADY dead before the bump,
 the pass may not close on a quiet note — a dead gate behind a green
-aggregate is the exact hole the never-disable-checks doctrine names. Either
+aggregate lets every fault of its kind through unseen. Either
 fix the blindness in-lane when the cure is mechanical and introduces no new
 decisions (wire it, re-probe red, keep it blocking), or escalate it as a
 dedicated, owner-visible remediation item (a decision-register entry or

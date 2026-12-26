@@ -237,7 +237,7 @@ A check changed so that it fits the architecture and still fires on real breache
 which it is. An approval marker lets nothing through. Never propose a mend that disables, weakens or
 narrows a check.
 
-No subagent edits `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/`,
+No subagent edits `.agent/practice-core/`, `.agent/directives/`, a `rules/` folder under `.agent/`,
 `.agent/sub-agents/roles.md`, `.claude/rules/`, `AGENTS.md` or `CLAUDE.md` at the root, or an
 owner-edited continuity document that the repository names: mark a finding on one of them
 `PRACTICE-CORE-FINDING: <description>`.

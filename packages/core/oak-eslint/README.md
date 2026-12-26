@@ -136,8 +136,7 @@ ADR-153 `value is X` type-guard). When activating a new rule:
 - If the violation surface cannot be cleared soundly in one landing, the
   conformance work is sequenced FIRST and the rule lands at `error` as that
   sequence's final slice — never at `warn` over a violation inventory.
-  Downgrading an existing `error` rule to `warn` remains forbidden
-  (`never-disable-checks`).
+  Downgrading an existing `error` rule to `warn` remains forbidden.
 
 ### Flat-config gotchas (verified in-repo)
 

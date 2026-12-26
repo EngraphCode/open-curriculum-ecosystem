@@ -16,7 +16,7 @@ import { contentHashOf } from './capture-manifest';
 import type { FidelityPair } from './pairing-types';
 import type { PairResult } from './report';
 
-/* The teardown bracket is the no-unbounded-host-load invariant: a
+/* The teardown bracket keeps the host free of leaked servers: a
  * spawned dev server must be reaped on EVERY exit path. Collaborators
  * are injected, so the bracket proves with plain-function fakes and no
  * real processes, sockets, or filesystem — and diffPair's four

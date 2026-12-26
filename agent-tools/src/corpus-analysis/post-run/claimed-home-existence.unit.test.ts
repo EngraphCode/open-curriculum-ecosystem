@@ -21,10 +21,10 @@ const canonical = (entries: Record<string, string>) => {
 };
 
 describe('existingClaimedHomePaths', () => {
-  it('excludes a claimed home outside the two corroboration roots (patterns and rules) even when it exists on disk', () => {
+  it('excludes a claimed home outside the corroboration roots even when it exists on disk', () => {
     const realpath = canonical({
       '/repo': '/repo',
-      '/repo/.agent/rules': '/repo/.agent/rules',
+      '/repo/.agent/skills': '/repo/.agent/skills',
       '/repo/.agent/memory/active/patterns': '/repo/.agent/memory/active/patterns',
       '/repo/.git/HEAD': '/repo/.git/HEAD',
       '/repo/.agent/memory/active/patterns/x.md': '/repo/.agent/memory/active/patterns/x.md',
@@ -44,16 +44,30 @@ describe('existingClaimedHomePaths', () => {
     expect([...existing]).toEqual(['.agent/memory/active/patterns/x.md']);
   });
 
+  it.each([
+    '.agent/memory/active/patterns/x.md',
+    '.agent/skills/cognition/reason/references/x.md',
+    '.agent/reference/x.md',
+    '.agent/sub-agents/components/behaviours/x.md',
+    'docs/engineering/x.md',
+  ])('corroborates a claimed home in a place that keeps lessons: %s', (home) => {
+    const existing = existingClaimedHomePaths(
+      { claims: [{ candidateId: 'C01', claimedHomePaths: [home] }], repoRoot: '/repo' },
+      { realpath: (path) => resolve(path), isRegularFile: () => true },
+    );
+    expect([...existing]).toEqual([home]);
+  });
+
   it('excludes a claimed home that leaves its root through a parent segment after the root prefix', () => {
     const realpath = canonical({
       '/repo': '/repo',
-      '/repo/.agent/rules': '/repo/.agent/rules',
+      '/repo/.agent/skills': '/repo/.agent/skills',
       '/repo/.agent/memory/active/patterns': '/repo/.agent/memory/active/patterns',
       '/repo/.git/HEAD': '/repo/.git/HEAD',
     });
     const existing = existingClaimedHomePaths(
       {
-        claims: [{ candidateId: 'C01', claimedHomePaths: ['.agent/rules/../../.git/HEAD'] }],
+        claims: [{ candidateId: 'C01', claimedHomePaths: ['.agent/skills/../../.git/HEAD'] }],
         repoRoot: '/repo',
       },
       { realpath, isRegularFile: () => true },
@@ -64,13 +78,13 @@ describe('existingClaimedHomePaths', () => {
   it('excludes a claimed home under a root whose canonical path leaves that root through a symlink, containment being asserted against the matched root', () => {
     const realpath = canonical({
       '/repo': '/repo',
-      '/repo/.agent/rules': '/repo/.agent/rules',
+      '/repo/.agent/skills': '/repo/.agent/skills',
       '/repo/.agent/memory/active/patterns': '/repo/.agent/memory/active/patterns',
-      '/repo/.agent/rules/linked.md': '/repo/.git/HEAD',
+      '/repo/.agent/skills/linked.md': '/repo/.git/HEAD',
     });
     const existing = existingClaimedHomePaths(
       {
-        claims: [{ candidateId: 'C01', claimedHomePaths: ['.agent/rules/linked.md'] }],
+        claims: [{ candidateId: 'C01', claimedHomePaths: ['.agent/skills/linked.md'] }],
         repoRoot: '/repo',
       },
       { realpath, isRegularFile: () => true },
@@ -81,13 +95,13 @@ describe('existingClaimedHomePaths', () => {
   it('excludes a claimed home under a corroboration root that is itself a symlink out of the repo root', () => {
     const realpath = canonical({
       '/repo': '/repo',
-      '/repo/.agent/rules': '/outside/rules',
+      '/repo/.agent/skills': '/outside/skills',
       '/repo/.agent/memory/active/patterns': '/repo/.agent/memory/active/patterns',
-      '/repo/.agent/rules/secret.md': '/outside/rules/secret.md',
+      '/repo/.agent/skills/secret.md': '/outside/skills/secret.md',
     });
     const existing = existingClaimedHomePaths(
       {
-        claims: [{ candidateId: 'C01', claimedHomePaths: ['.agent/rules/secret.md'] }],
+        claims: [{ candidateId: 'C01', claimedHomePaths: ['.agent/skills/secret.md'] }],
         repoRoot: '/repo',
       },
       { realpath, isRegularFile: () => true },
@@ -98,57 +112,55 @@ describe('existingClaimedHomePaths', () => {
   it('excludes a claimed home under a corroboration root that is a directory, not a regular file', () => {
     const realpath = canonical({
       '/repo': '/repo',
-      '/repo/.agent/rules': '/repo/.agent/rules',
+      '/repo/.agent/skills': '/repo/.agent/skills',
       '/repo/.agent/memory/active/patterns': '/repo/.agent/memory/active/patterns',
-      '/repo/.agent/rules/nested': '/repo/.agent/rules/nested',
-      '/repo/.agent/rules/a.md': '/repo/.agent/rules/a.md',
+      '/repo/.agent/skills/nested': '/repo/.agent/skills/nested',
+      '/repo/.agent/skills/a.md': '/repo/.agent/skills/a.md',
     });
     const existing = existingClaimedHomePaths(
       {
         claims: [
-          { candidateId: 'C01', claimedHomePaths: ['.agent/rules/nested', '.agent/rules/a.md'] },
+          { candidateId: 'C01', claimedHomePaths: ['.agent/skills/nested', '.agent/skills/a.md'] },
         ],
         repoRoot: '/repo',
       },
       // Stands in for `lstat().isFile()` over this fixture: only the `.md` entry is a file.
       { realpath, isRegularFile: (path) => path.endsWith('.md') },
     );
-    expect([...existing]).toEqual(['.agent/rules/a.md']);
+    expect([...existing]).toEqual(['.agent/skills/a.md']);
   });
 
   it('resolves a repo-relative claimed home against the provided repo root, not the process cwd', () => {
     const realpath = canonical({
       '/repo': '/repo',
-      '/repo/.agent/rules': '/repo/.agent/rules',
+      '/repo/.agent/skills': '/repo/.agent/skills',
       '/repo/.agent/memory/active/patterns': '/repo/.agent/memory/active/patterns',
-      '/repo/.agent/rules/stage-by-explicit-pathspec.md':
-        '/repo/.agent/rules/stage-by-explicit-pathspec.md',
+      '/repo/.agent/skills/stage-by-path.md': '/repo/.agent/skills/stage-by-path.md',
     });
     const existing = existingClaimedHomePaths(
       {
         claims: [
           {
             candidateId: 'C01',
-            claimedHomePaths: ['.agent/rules/stage-by-explicit-pathspec.md'],
+            claimedHomePaths: ['.agent/skills/stage-by-path.md'],
           },
         ],
         repoRoot: '/repo',
       },
       { realpath, isRegularFile: () => true },
     );
-    expect(existing.has('.agent/rules/stage-by-explicit-pathspec.md')).toBe(true);
+    expect(existing.has('.agent/skills/stage-by-path.md')).toBe(true);
   });
 
   it('corroborates a claimed home given in absolute form, as the meta stage emits it, and still excludes an absolute one outside the corroboration roots', () => {
     const realpath = canonical({
       '/repo': '/repo',
-      '/repo/.agent/rules': '/repo/.agent/rules',
+      '/repo/.agent/skills': '/repo/.agent/skills',
       '/repo/.agent/memory/active/patterns': '/repo/.agent/memory/active/patterns',
       '/repo/.git/HEAD': '/repo/.git/HEAD',
-      '/repo/.agent/rules/stage-by-explicit-pathspec.md':
-        '/repo/.agent/rules/stage-by-explicit-pathspec.md',
+      '/repo/.agent/skills/stage-by-path.md': '/repo/.agent/skills/stage-by-path.md',
     });
-    const absoluteHome = resolve('/repo', '.agent/rules/stage-by-explicit-pathspec.md');
+    const absoluteHome = resolve('/repo', '.agent/skills/stage-by-path.md');
     const existing = existingClaimedHomePaths(
       {
         claims: [
@@ -164,12 +176,12 @@ describe('existingClaimedHomePaths', () => {
   it('excludes a claimed home that is absent from disk', () => {
     const realpath = canonical({
       '/repo': '/repo',
-      '/repo/.agent/rules': '/repo/.agent/rules',
+      '/repo/.agent/skills': '/repo/.agent/skills',
       '/repo/.agent/memory/active/patterns': '/repo/.agent/memory/active/patterns',
     });
     const existing = existingClaimedHomePaths(
       {
-        claims: [{ candidateId: 'C02', claimedHomePaths: ['.agent/rules/ghost.md'] }],
+        claims: [{ candidateId: 'C02', claimedHomePaths: ['.agent/skills/ghost.md'] }],
         repoRoot: '/repo',
       },
       { realpath, isRegularFile: () => true },
@@ -192,7 +204,7 @@ describe('existingClaimedHomePaths', () => {
   it('returns the original claimed strings, deduplicated across claims, mixing existing and missing homes', () => {
     const realpath = canonical({
       '/repo': '/repo',
-      '/repo/.agent/rules': '/repo/.agent/rules',
+      '/repo/.agent/skills': '/repo/.agent/skills',
       '/repo/.agent/memory/active/patterns': '/repo/.agent/memory/active/patterns',
       '/repo/.agent/memory/active/patterns/fluency-is-a-failure-vector.md':
         '/repo/.agent/memory/active/patterns/fluency-is-a-failure-vector.md',
@@ -204,7 +216,7 @@ describe('existingClaimedHomePaths', () => {
             candidateId: 'C04',
             claimedHomePaths: [
               '.agent/memory/active/patterns/fluency-is-a-failure-vector.md',
-              '.agent/rules/ghost.md',
+              '.agent/skills/ghost.md',
             ],
           },
           {

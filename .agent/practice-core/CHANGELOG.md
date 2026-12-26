@@ -4,6 +4,34 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-26 — thirty rules on commits, checks and worktrees are retired
+
+- **The change.** These rules are removed, and what is useful in them stands where the work is done:
+  `bot-identity-on-third-party-systems`, `check-singleton-per-window`, `compute-dont-hope`,
+  `confident-seats-proceed-and-report`, `continuity-surface-commits-as-orphans`,
+  `coordination-branch-rotation`, `dont-break-build-without-fix-plan`,
+  `exit-codes-in-band-never-piped`, `hook-policy-substring-discipline`, `lint-after-edit`,
+  `local-broken-code-never-leaves`, `never-commit-to-main`, `never-disable-checks`,
+  `never-use-git-to-remove-work`, `no-parallel-long-lived-branches`, `no-unbounded-host-load`,
+  `no-verify-requires-fresh-authorisation`, `no-warning-toleration`,
+  `pr-comments-resolve-and-recheck`, `pre-merge-divergence-analysis`,
+  `record-generalisation-moves`, `register-active-areas-at-session-open`,
+  `respect-active-agent-claims`, `stage-by-explicit-pathspec`,
+  `subagent-practice-core-protection`, `validate-full-target-estate`,
+  `validators-must-recompute-not-just-record`, `verify-dont-trust`, `worktree-hygiene`,
+  `worktree-residency`.
+- **Where it stands now.** Committing, pushing, what a check refuses and how a check is changed: the new
+  skill `commit-and-push`, which takes the place of `commit` and `gates`. Lanes and worktrees:
+  `set-up-worktree-lane`. The coordination branch: `coordination-fold`. What proves a claim: `reason`.
+  Claims: `start-right`. Reviews and the bot: `pr-lifecycle` and the page on the bot.
+- **Changed in the same step.** A commit is never undone with a reset, on any branch, and an agent never
+  dismisses a review that asks for changes. Claims and other coordination state may be committed with
+  field notes, never with code.
+- **Why.** The human engineer decided on 2026-12-26 that every rule goes, and that what is useful in it
+  moves to skills, taken apart, joined and made better, and not copied.
+- **What a receiving repo does.** It removes each rule only once its own texts hold what that rule
+  protects.
+
 ## [open-curriculum-ecosystem] 2026-12-26 — forty-one rules on code, tests, plans and lasting texts are retired
 
 - **The change.** These rules are removed, and what is useful in them stands where the work is done:

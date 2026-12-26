@@ -57,7 +57,7 @@ the classes found so far.
 
 1. **What the owner has caught that agents missed.**
    - Corpus, in this order: the rules that carry the owner's dated words (51 of 124 by
-     `grep -l -iE "owner[^.]{0,40}verbatim|verbatim[^.]{0,20}owner|\(owner, 20[0-9]{2}-" .agent/rules/*.md`;
+     `grep -l -iE "owner[^.]{0,40}verbatim|verbatim[^.]{0,20}owner|\(owner, 20[0-9]{2}-" .agent/rules/*.md` at commit 6a160f6f9, before the rules were removed;
      a wider pattern finds more, and any rule quoting the owner counts);
      `.agent/memory/executive/owner-signal-interpretation.md`; the nine `why-…` retrospectives
      under `.agent/reports/agentic-engineering/`, then the other retrospectives there; the

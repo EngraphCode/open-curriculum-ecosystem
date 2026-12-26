@@ -1,6 +1,6 @@
 ---
 name: oak-pr-lifecycle
-description: "Take a pull request from before opening to merged: description, review harvest, triage, settled rounds, the merge door. Use when opening, shepherding, reviewing or merging one. Not for the commit itself (commit)."
+description: "Take a pull request from before opening to merged: description, review harvest, triage, settled rounds, the merge door. Use when opening, shepherding, reviewing or merging one. Not for committing or pushing (commit-and-push)."
 ---
 
 <!-- Generated from `.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -22,6 +22,7 @@ Every pull request, from before it is opened until it is merged and read once mo
 - **Every comment is a claim to verify,** and an open finding comes before new work. After each push the whole reading is out of date: read it all again before you report anything.
 - **Whatever you post says in itself that an agent wrote it, and which one,** since the service shows the account and never who used it. The form is in [`merge-bot`](../../../.agent/reference/merge-bot.md), "Agent actions run as the bot".
 - **The record outlives the merge.** Check each reply before you post it: a false one misleads for good.
+- **Before each write to an outside service, ask whose name it will show.** Where a bot stands for us there, it goes out as the bot; if the bot cannot do it, stop and report it. How, and the few exceptions: [agent actions run as the bot](../../../.agent/reference/merge-bot.md#agent-actions-run-as-the-bot--attribution-by-identity).
 - **A human colleague's attention is the owner's to ask for.** Never request a review from one, assign, mention or question one without the owner's express word. An exception holds for that one time.
 - **The owner is told when it merges,** at that moment. If you arrive later and he has not been told, tell him.
 - **A text that stays is read for six qualities, one at a time:** correct, complete, relevant, proportionate, cogent and cohesive.
@@ -31,9 +32,9 @@ Every pull request, from before it is opened until it is merged and read once mo
 
 ## Drafts and branches
 
-- **A remote branch with no pull request is not safe.** The owner: "a remote branch without a PR is NOT considered safe, the work will rot or be orphaned". Closing one never preserves its work.
+- **A remote branch with no pull request is not safe:** each has at least a draft, a coordination branch, a probe and a spike too. Three stand without one: the default branch, a mirror of an upstream's, and that of a closed-out pull request until it may be deleted. The owner: "a remote branch without a PR is NOT considered safe, the work will rot or be orphaned". Closing one never preserves its work.
 - **A draft lasts only while a session is working on it.** When the lane pauses or ends, or the session closes, each of its pull requests is merged or closed out; "frozen", "parked" and "kept for pickup" are neither. A lane that another running session has taken on has not ended.
-- **To close one out,** first put anything worth keeping on the default branch, unfinished work as a record of what was found and what is left. Then close it with a comment that gives the reason and the head commit. Its branch follows [`worktree-hygiene`](../../../.agent/rules/worktree-hygiene.md) §6.
+- **To close one out,** first put anything worth keeping on the default branch, unfinished work as a record of what was found and what is left. Then close it with a comment that gives the reason and the head commit. Its branch follows [leaving a worktree](../../../.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md).
 
 ## Where the rest is
 
@@ -42,7 +43,7 @@ Read the page for the point you are at, whole, before you act at that point.
 | Read | When |
 | --- | --- |
 | [`work-in-progress.md`](../../../.agent/skills/change-custody/pr-lifecycle/references/work-in-progress.md) | Before new work starts: whether it may, by the count of open pull requests |
-| [phase 1](../../../.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md) | Before a pull request is opened, and before a push |
+| [phase 1](../../../.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md) | Before a pull request is opened, and for a push of Markdown alone |
 | [phase 2](../../../.agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md) | When opening one, and whenever its title or description changes |
 | [`a-text-that-stays.md`](../../../.agent/skills/change-custody/pr-lifecycle/references/a-text-that-stays.md) | When the diff holds a text that others will read later, before you commit it, and when you credit a source |
 | [`asking-for-a-review.md`](../../../.agent/skills/change-custody/pr-lifecycle/references/asking-for-a-review.md) | Before a review is asked for or posted, and when you review one |

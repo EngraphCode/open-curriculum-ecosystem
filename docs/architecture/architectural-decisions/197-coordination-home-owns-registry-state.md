@@ -11,7 +11,7 @@ polarity is unchanged here);
 [ADR-177](177-asymmetric-cure-enforcement-in-staging.md) — asymmetric-cure enforcement for
 staging; the per-commit bundle-boundary discipline that this ADR extends to the branch level
 (a feature branch, like a staged bundle, carries exactly its authored content);
-the [commit-skill canonical](../../../.agent/skills/change-custody/commit/SKILL-CANONICAL.md) — in June 2026 its four
+the commit skill, now [commit-and-push](../../../.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md) — in June 2026 its four
 operational moves wrote the shared registries on every commit, and the "collaboration-state
 commit residue exception" it formerly carried is the single-checkout precursor of this decision;
 [PDR-064](../../../.agent/practice-core/decision-records/PDR-064-coordinator-handoff-two-moments.md)
@@ -23,7 +23,7 @@ strategy that resolves its conflict semantics;
 validation evidence:
 [`graph-team-first-worktree-run-analysis-2026-06-10.md`](../../../.agent/reports/graph-team-first-worktree-run-analysis-2026-06-10.md)
 §1 and §6.
-Operationalised by staging by explicit path, by the safety sweep of the `checkpoint` skill, by state that others
+Operationalised by the `commit-and-push` skill, which stages by explicit path, by the safety sweep of the `checkpoint` skill, by state that others
 can read (`start-right`, team cadence), and by the
 machine-local-path enforcement surface (principles.md §No machine-local paths;
 the `validate-no-machine-local-paths` repo-validator and write hook).
@@ -73,7 +73,7 @@ the registry wins, never the branch's.**
   ([ADR-199](199-comms-event-rotation-phenotype.md)'s instance tier).
 - Tracked records, such as those under `.agent/memory/` and the decision threads in
   `.agent/state/collaboration/conversations/`, are not written in the home. They are committed on the branch of the work they belong to, or on a coordination branch in a worktree of
-  its own (the rule `coordination-branch-rotation`).
+  its own (the `coordination-fold` skill).
 - Collaboration tooling must resolve shared-state operations to the coordination home by default,
   regardless of which linked worktree invokes it. A deliberate alternate home remains an
   explicit caller choice through `--repo-root` or the declared

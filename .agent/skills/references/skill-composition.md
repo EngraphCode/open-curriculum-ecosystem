@@ -16,8 +16,8 @@ onto this estate's skill roster.
 - **Workflows** — bounded compositions with one purpose and (usually) one
   sitting: `concept-exploration`, `free-play`, `retrospective`,
   the session handoff and the knowledge safety sweep (both references of
-  `checkpoint`), `graduate`, `plan`, `commit`, `pr-lifecycle`, `semantic-merge`,
-  `complex-merge`, `gates`, and kin. A workflow
+  `checkpoint`), `graduate`, `plan`, `commit-and-push`, `pr-lifecycle`, `semantic-merge`,
+  `complex-merge`, and kin. A workflow
   summons modes at its judgement moments and may summon sibling workflows
   for sub-purposes.
 - **Programmes** — compositions that loop workflows toward a declared

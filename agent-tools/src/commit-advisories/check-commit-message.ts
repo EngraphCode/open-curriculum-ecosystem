@@ -30,7 +30,7 @@
  * `footer-leading-blank`; the second fires when a wrapped body line begins `word: `, the
  * preset rates it a warning, and messages carrying it were committed and pushed
  * while this tool and the hook both answered 0 (2026-09-19, twice in an hour,
- * with the trap already documented in the commit skill).
+ * with the trap already documented in the skill `commit-and-push`).
  *
  * The TypeScript port of the former `scripts/check-commit-message.sh`,
  * promoted to `src/` under ADR-168 §3 (workspace scripts are TypeScript) and

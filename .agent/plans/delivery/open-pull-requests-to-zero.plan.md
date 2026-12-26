@@ -129,12 +129,12 @@ command removes the one step that had no tool.
 - The analyser plan's units: `quality-analyser-security-reliability-to-zero`, which starts after
   todo 6.
 - Closing a pull request as a preservation move: a close is a worth verdict, and the branch goes
-  with it (`worktree-hygiene`).
+  with it (`set-up-worktree-lane`).
 
 ## First-principles check
 
 - **Shape.** Every step is a rule already written (`pr-lifecycle` Phases 1 to 7, the triage
-  ruling, the work-in-progress limit, `worktree-hygiene`); this node is the record that runs them
+  ruling, the work-in-progress limit, `set-up-worktree-lane`); this node is the record that runs them
   to zero, not a new procedure.
 - **Instrument.** One seat, one pull request at a time, the built tools (`pr state`, `merge-bot
   push`, `merge-bot merge`), a reviewer fleet nowhere: the owner asked for minimal.

@@ -6,7 +6,7 @@
  * A projection that is absent is missing, one whose bytes differ is drifted, and a file on a
  * projection surface that no declaration renders is stale. The comparison is byte-exact on
  * purpose: the surfaces are outputs, and any difference means a hand edit or a stale
- * generation, never a second source of truth (`validators-must-recompute-not-just-record`).
+ * generation, never a second source of truth.
  *
  * @packageDocumentation
  */
