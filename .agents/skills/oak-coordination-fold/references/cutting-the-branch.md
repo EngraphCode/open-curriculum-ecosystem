@@ -62,7 +62,7 @@ file by one plain command from any checkout of the clone:
 set -euo pipefail
 # A single-branch clone has no remote-tracking ref for the default branch
 # yet: read the name from the remote and fetch it to an explicit tracking
-# ref first (the downstream-checkout rule's recipe), then set-head.
+# ref first, then set-head.
 NAME="$(git ls-remote --symref origin HEAD | sed -n 's#^ref: refs/heads/\(.*\)\tHEAD$#\1#p')"
 git fetch origin "${NAME}:refs/remotes/origin/${NAME}"
 git remote set-head origin --auto
