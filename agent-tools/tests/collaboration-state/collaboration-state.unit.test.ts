@@ -620,6 +620,28 @@ describe('archiveStaleClaims', () => {
       },
     ]);
   });
+
+  it.each([
+    ['keeps a claim with a fresh heartbeat', { heartbeat_at: '2026-04-28T09:00:00Z' }, 'active'],
+    [
+      'keeps a claim that is exactly at its limit',
+      { claimed_at: '2026-04-28T05:37:11Z' },
+      'active',
+    ],
+    ['archives a claim one second past it', { claimed_at: '2026-04-28T05:37:10Z' }, 'closed'],
+  ] as const)('%s', (_what, times, registry) => {
+    const archived = archiveStaleClaims({
+      active: {
+        schema_version: '1.4.0',
+        claims: [claim({ claimed_at: '2026-04-27T08:00:00Z', freshness_seconds: 14400, ...times })],
+      },
+      closed: { schema_version: '1.3.0', claims: [] },
+      nowIso,
+      closedBy: woodland,
+    });
+
+    expect(archived[registry].claims).toHaveLength(1);
+  });
 });
 
 function options(

@@ -76,15 +76,11 @@ state support, and deliberately drops what is absent.
   `needs you: ? · Kestrel` that others may wait too: see
   [Where the `needs you:` line comes from](#where-the-needs-you-line-comes-from).
 - **Identity row** — the session's derived agent name and join-key
-  prefix, e.g. `Panther rides Midnight (7efb00)`, with coordination
-  glyphs:
-  - 🧭 — this session holds the Director seat (renders while the
-    session's director-role claim is fresh in the collaboration
-    registry);
-  - 👪 / 🤝 / 🧍 — team shape: directed team / peers / confident solo;
-  - 👀 — others are active and this session is not registered
-    (be collision-aware);
-  - 🪶 — a live ArcAngel rapid-comms channel involves this session.
+  prefix, e.g. `Panther rides Midnight (7efb00)`, and 🪶
+  beside it while a live ArcAngel rapid-comms channel involves this
+  session. One icon always shows, and says whether you are taken to be at this
+  computer: 💻 for here, 🚶 for away, and ❔ for no answer this time. See
+  [Where here or away comes from](#where-here-or-away-comes-from).
 
   Two marks may follow the name: `Lead` on the
   [Lead Coordinator's](../../.agent/sub-agents/roles.md) own session, and
@@ -110,15 +106,38 @@ state support, and deliberately drops what is absent.
   worktree row in the three-row layout.
   Location facts fail LOUD: an unexpected git error renders a visible
   token, never a silent fallback.
-- **Owner-jobs segment** — a yellow `🔔` bell followed by the count of
-  open owner-attention items, read from the owner-jobs register when
-  present; rendered only when the count is non-zero (silence is the
-  honest default), and linked only when the register carries a
-  `link:` header.
+- **The bell** — on the identity row, and only if you switch it on with
+  `PRACTICE_STATUSLINE_ENABLE_BELL`. It says how many things wait for you:
+  `🔔3` in bold yellow, or nothing at all when none does. `🔔3 (2h)`, dim, is the
+  last number known and its age, when nothing has checked for more than an hour.
+  `🔔?` means that it cannot be told how many wait. The bell links to the list.
+  See [Where the bell comes from](#where-the-bell-comes-from).
 - **The logo column** — absent unless you ask for it in your own settings: one
   organisation's logo, and a Christmas tree from 1 December to 6 January (see
   the controls below). A logo with several frames moves one frame at each
-  redraw.
+  redraw. The text comes first: where the window is too narrow for the logo and
+  the whole of every row beside it, the logo and the rule under it are left out
+  for that redraw. Where the width of the window is not known, the logo shows.
+
+#### Where here or away comes from
+
+Each redraw asks the same rules as `pnpm agent-tools:presence`, which sessions
+use before they put a question to you. That command also prints the reason.
+
+- 🚶 shows when you said that you are away, when the screen is locked, when a
+  session's question has stood for over ten minutes with nothing answered, or
+  when no key or mouse was used here for over 15 minutes. It also shows when the
+  Mac answers a reading with a failure.
+- 💻 shows when none of these holds.
+- ❔ means no answer this time: a program that reads the Mac, or looks up which
+  sessions still run, took longer than 200 milliseconds or could not be started,
+  something else went wrong in the asking, or this computer is not a Mac. The command waits longer for a slow reading, so it may still answer.
+
+It is a best guess, and can be wrong. 💻 stays for up to 15 minutes after you
+walk away from an unlocked screen. 🚶 shows while you read without touching a key
+or the mouse, and while you work from another device by remote control. If you
+said that you are away, 🚶 stays until you say that you are back:
+`pnpm agent-tools:presence back`.
 
 #### Where the `needs you:` line comes from
 
@@ -176,6 +195,33 @@ the Lead is, and never decides it. Apart from spaces at either end, a line of an
 other form shows nothing, and so does one with a control character in it, or one
 that changes the direction of writing or breaks the line.
 
+#### Where the bell comes from
+
+A program that is not part of the statusline counts what waits for you, and
+writes `.agent/state/collaboration/owner-jobs.md` in the primary checkout of the
+repository that the session was started in. Git ignores the file, so it belongs
+to one computer:
+
+```text
+<!-- Written by a program. Do not edit: the next run writes it again. -->
+
+link: https://example.com/list
+checked: 2026-03-04T11:59:00Z
+tried: 2026-03-04T11:59:00Z
+waiting: 3
+```
+
+`checked` is the time of the last check that worked, and `tried` the time of the
+last one made. Where no check has ever worked, the file has `link` and `tried`
+alone. The bell shows `?` when:
+
+- the last check that worked is more than an hour old, or there was none, though
+  something has tried within the hour;
+- no check has ever worked, however old the last try is;
+- a time in the file is still to come;
+- the file is missing or in any other form, or the primary checkout cannot be
+  found. Only then is the `?` no link.
+
 #### Why a segment may be absent
 
 The adapter drops absent fields rather than rendering stale
@@ -185,12 +231,12 @@ placeholders (a genuine `0` is a value and renders as `0%`):
   carries `rate_limits` — Claude Code includes it only for Claude.ai
   subscriber auth, only after the first model response in the session.
   Console API-key billing never populates it.
-- The **Director demark and team glyphs** need the collaboration
-  registry to be readable from the primary checkout, and the demark
-  needs the session's own director-role claim to be fresh.
+- The **🪶** needs the rapid-comms folder to be readable from the primary
+  checkout, and a channel there that names this session's agent and was
+  written in the last 30 minutes.
 - The **`Lead` and `finished:` marks** need `lead.txt`. Where the file is
   missing or cannot be read, no mark and no warning is shown.
-- **Cosmetic details** (dirty mark, worktree name, glyphs) degrade to
+- **Cosmetic details** (dirty mark, worktree name, 🪶) degrade to
   absent on read failures; only the location facts fail loud.
 
 #### Environment controls
@@ -207,6 +253,9 @@ the Oak National Academy logo, and holiday logos in their season:
 }
 ```
 
+- `PRACTICE_STATUSLINE_ENABLE_BELL` — `true`, in lower case, switches on
+  [the bell](#where-the-bell-comes-from). With any other value, or none, its file
+  is not read and nothing of it shows.
 - `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`
   (Oak National Academy), `jcdotnet`, `engraph` or `practice` (the Practice).
   Unset or blank, there is no logo. A name that matches none shows no logo

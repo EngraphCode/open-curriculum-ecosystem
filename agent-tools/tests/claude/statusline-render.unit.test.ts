@@ -10,8 +10,7 @@ const base: StatuslineParts = {
   identity: undefined,
   identityPrefix: undefined,
   sessionMarks: undefined,
-  ownerJobsOpen: undefined,
-  ownerJobsLink: undefined,
+  ownerAttention: undefined,
   dir: 'repo',
   branch: undefined,
   dirty: false,
@@ -23,6 +22,7 @@ const base: StatuslineParts = {
   sevenDayResetSeconds: undefined,
   model: undefined,
   sessionShape: undefined,
+  presence: undefined,
   coordinationBranch: undefined,
   coordinationPlace: undefined,
   error: undefined,
@@ -412,6 +412,18 @@ describe('renderStatusline — logo column mechanism', () => {
     );
   });
 
+  it('gives way whole, with its rule, to any row beside it that needs the room', () => {
+    // The logo and its gap take 6 columns, the model's name 12, and the window's margin 4.
+    const parts = { ...base, model: 'A long model' };
+    expect(renderStatusline(parts, { logo: STILL, columns: '22' })).toContain('dddd');
+    expect(renderStatusline(parts, { logo: STILL, columns: '21' })).toBe(renderStatusline(parts));
+  });
+
+  it('stays where only a row below it is too long to stand beside it', () => {
+    const parts = { ...base, dir: 'a-checkout-with-a-long-name' };
+    expect(renderStatusline(parts, { logo: CYCLING, columns: '20' })).toContain('first-');
+  });
+
   it('shows the frame the redraw count selects, starting at the first and wrapping round', () => {
     expect(firstRowAtFrame(undefined)).toContain('first');
     expect(firstRowAtFrame(1)).toContain('second');
@@ -446,7 +458,7 @@ describe('owner-attention bell', () => {
       ...base,
       identity: 'Forge rides Brimstone',
       identityPrefix: '398e24',
-      ownerJobsOpen: 5,
+      ownerAttention: { kind: 'number', waiting: 5, link: 'https://example.com/jobs' },
     });
     const summaryRow = out.split('\n').find((row) => row.includes('Forge rides Brimstone'));
     expect(summaryRow).toBeDefined();
@@ -455,7 +467,12 @@ describe('owner-attention bell', () => {
 
   it('renders the bell beside the identity summary in the logo layout', () => {
     const out = renderStatusline(
-      { ...base, identity: 'Forge rides Brimstone', identityPrefix: '398e24', ownerJobsOpen: 2 },
+      {
+        ...base,
+        identity: 'Forge rides Brimstone',
+        identityPrefix: '398e24',
+        ownerAttention: { kind: 'number', waiting: 2, link: 'https://example.com/jobs' },
+      },
       { logo: STILL },
     );
     const summaryRow = out.split('\n').find((row) => row.includes('Forge rides Brimstone'));

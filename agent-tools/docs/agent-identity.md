@@ -218,22 +218,25 @@ see step 3). The wiring is:
    `context_window`, `effort`, `rate_limits`), derives the PDR-027
    display name (by calling the function behind the `agent-identity` CLI with
    `--seed <session_id> --format display`, in its own process), gathers git state (branch, dirty,
-   linked-worktree name), and resolves the session-coordination shape — own
-   role, team shape (solo / peer / directed), and ArcAngel liveness — from two
-   cheap reads of the primary checkout (the active-claims registry's optional
-   `role` field and the experiments-directory listing; never the comms corpus).
+   linked-worktree name), and resolves whether an ArcAngel channel is live
+   for the session, from one cheap listing of the rapid channels in the primary
+   checkout (never the comms corpus).
    It also reads `lead.txt`, from the primary checkout of `CLAUDE_PROJECT_DIR`,
    for the marks of the Lead and of a finished job.
    It also reads Claude Code's own session files, for the sessions that wait for
    the human engineer. What is in those files is undocumented; the documented
    way to the same facts is `claude agents --json`.
+   It also asks the rules behind `pnpm agent-tools:presence` whether the person
+   is taken to be here or away. On a Mac they take at most two runs of
+   `ioreg`. Where a session waits for a person, or its file cannot be told, one run
+   of `ps` looks up the processes, for this and for the `needs you:` line. Each run
+   is stopped if it passes 200 milliseconds.
 4. `renderStatusline` composes the multi-row glance surface — the
    `needs you:` line when a session waits for the human engineer, the identity
-   row (with a Director demark when the session's fresh claim carries
-   `role: director`, the `Lead` and `finished:` marks, and the team-shape /
-   ArcAngel indicators), the model and
+   row (with the `Lead` and `finished:` marks, the ArcAngel wing and the
+   here-or-away icon), the model and
    usage-gauge row, the git location rows, the owner-jobs segment, and the
-   logo column — which Claude Code renders in the statusline. Each segment
+   logo column where the window has room for it — which Claude Code renders in the statusline. Each segment
    and each row drop cleanly when absent; the full current-behaviour
    description lives in
    [Developer Experience](../../docs/engineering/developer-experience.md).

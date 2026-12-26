@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { type RepositoryProbe } from '../hook-policy/repository-probe.js';
 import { posixPath } from '../hook-policy/test-helpers/posix-path.js';
 import { type Logo } from './logo.js';
+import { type OwnerAttention } from './statusline-owner-jobs.js';
 import { gatherSessionMarks } from './statusline-session-marks-io.js';
 import {
   renderStatusline,
@@ -23,8 +24,7 @@ const LEAD_FILE = `${LEAD}finished: d4e5f6 the new names of the roles\n`;
 
 const PARTS: Omit<StatuslineParts, 'identityPrefix' | 'sessionMarks'> = {
   identity: 'Forge rides Brimstone',
-  ownerJobsOpen: undefined,
-  ownerJobsLink: undefined,
+  ownerAttention: undefined,
   dir: 'repo',
   branch: undefined,
   dirty: false,
@@ -36,6 +36,7 @@ const PARTS: Omit<StatuslineParts, 'identityPrefix' | 'sessionMarks'> = {
   sevenDayResetSeconds: undefined,
   model: undefined,
   sessionShape: undefined,
+  presence: undefined,
   coordinationBranch: undefined,
   coordinationPlace: undefined,
   error: undefined,
@@ -91,15 +92,24 @@ const statuslineOf = (
     sessionMarks: gatherSessionMarks(projectDir, sessionPrefix, probe),
   }).replaceAll(COLOUR, '');
 
+const FIVE_WAIT: OwnerAttention = {
+  kind: 'number',
+  waiting: 5,
+  link: 'https://example.com/jobs',
+};
+
 /** The rendered top row of a session in a window of so many columns. */
-const topRow = (file: string, options: StatuslineRenderOptions, ownerJobsLink?: string): string => {
+const topRow = (
+  file: string,
+  options: StatuslineRenderOptions,
+  ownerAttention: OwnerAttention = FIVE_WAIT,
+): string => {
   const sessionMarks = gatherSessionMarks(LANE, 'a1b2c3', computerWith(file));
   const parts = {
     ...PARTS,
     identityPrefix: 'a1b2c3',
     sessionMarks,
-    ownerJobsOpen: 5,
-    ownerJobsLink,
+    ownerAttention,
   };
   const [row = ''] = renderStatusline(parts, options).split('\n');
   return stripVTControlCharacters(row);
@@ -162,16 +172,24 @@ describe('the marks for the Lead and for a finished job', () => {
       );
     });
 
-    it('is cut no shorter where the bell is a link', () => {
-      expect(topRow(JOB, { columns: '60' }, 'https://example.com/jobs')).toBe(
-        'Forge rides Brimstone (a1b2c3) · finished: the ne… · \u{1F514}5',
+    it('is cut no shorter where the bell is a link than where it is not', () => {
+      expect(topRow(JOB, { columns: '60' }, { kind: 'unknown', link: undefined })).toBe(
+        'Forge rides Brimstone (a1b2c3) · finished: the ne… · \u{1F514}?',
       );
     });
 
-    it('leaves room for a logo', () => {
-      expect(topRow(JOB, { columns: '66', logo: LOGO })).toBe(
-        'aaaa  Forge rides Brimstone (a1b2c3) · finished: the ne… · \u{1F514}5',
+    it('is whole beside a logo at the last width where both fit', () => {
+      expect(topRow(JOB, { columns: '85', logo: LOGO })).toBe(
+        'aaaa  Forge rides Brimstone (a1b2c3) · finished: the new names of the roles · \u{1F514}5',
       );
+    });
+
+    // One column less than both need, and then a window where the row alone is too long.
+    it.each([
+      ['84', 'Forge rides Brimstone (a1b2c3) · finished: the new names of the roles · \u{1F514}5'],
+      ['66', 'Forge rides Brimstone (a1b2c3) · finished: the new name… · \u{1F514}5'],
+    ])('takes the place of the logo at %s columns', (columns, row) => {
+      expect(topRow(JOB, { columns, logo: LOGO })).toBe(row);
     });
 
     it('is whole where the width of the window is not known', () => {

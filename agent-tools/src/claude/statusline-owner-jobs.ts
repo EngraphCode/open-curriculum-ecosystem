@@ -1,105 +1,167 @@
 /**
- * Owner-attention indicator for the Claude Code statusline.
+ * The bell of the Claude Code statusline: how many things wait for the human engineer.
  *
  * @remarks
- * The owner-jobs register (`.agent/state/collaboration/owner-jobs.md`,
- * untracked-by-design) is the estate's visible queue of items awaiting the
- * owner — created after the 2026-07-21 owner ruling that an attention item
- * recorded only in files the owner never reads is NOT surfaced ("'card'
- * means card UI, not some abstract invisible box of intent"). This module
- * is the glanceable half of that cure: the statusline renders a bell and
- * the open-job count whenever the register carries open items. Pure —
- * the adapter reads the file and passes the content in.
+ * A program outside the statusline counts them and writes `owner-jobs.md`, which
+ * git ignores, whole, in one of two forms: the first line, a blank line, `link`,
+ * `checked`, `tried` and `waiting`; or, where no check has ever worked, `link` and
+ * `tried` alone. The values here are made up:
  *
- * THE REGISTER RENDER CONTRACT (canonical, tracked here because the
- * register itself is untracked and procedure-rendered): the register is a
- * PROJECTION of Linear — issues labelled `owner-ask`, assignee = the
- * authenticated Linear MCP viewer. Whichever agent interacts with the
- * owner updates Linear, then re-renders the file with: (1) a title
- * carrying the VIEWER's display name (never hardcoded — each developer's
- * checkout renders their own queue); (2) a generated-header HTML comment
- * carrying a `link:` line — the viewer's owner-ask issue-list URL, https
- * only, URL-safe characters only (this module rejects anything else
- * before it reaches the OSC 8 escape); (3) one `## <ID> <title>` section
- * per open issue with `- state:` lines this module counts. A register
- * rendered without the `link:` line degrades to the plain bell — valid,
- * just linkless. Dispositions belong on the Linear issue, never in the
- * file.
+ * ```text
+ * <!-- Written by a program. Do not edit: the next run writes it again. -->
+ *
+ * link: https://example.com/list
+ * checked: 2026-03-04T11:59:00Z
+ * tried: 2026-03-04T11:59:00Z
+ * waiting: 3
+ * ```
+ *
+ * `checked` is the last check that worked, and `tried` the last one made. Pure: the
+ * adapter reads the file and the clock.
  *
  * @packageDocumentation
  */
 
-import { BOLD, RESET, YELLOW } from './statusline-ansi.js';
+import { BOLD, DIM, RESET, YELLOW } from './statusline-ansi.js';
+import { formatCountdown } from './statusline-countdown.js';
 
 /** The attention bell (U+1F514); ASCII fallback `[!]` if a font regresses. */
 const ATTENTION_BELL = '\u{1F514}';
 
-/** A job entry's state line, e.g. `- state: open` (trailing annotation allowed). */
-const OPEN_STATE_LINE = /^\s*-\s*state:\s*open\b/;
+/** A time older than this is old. */
+const OLD_AFTER_SECONDS = 3600;
+
+const FIRST_LINE = '<!-- Written by a program. Do not edit: the next run writes it again. -->';
 
 /**
- * The generated header's link line, matched against one already-trimmed
- * line at a time (linear-time by construction: no multiline scan, and every
- * adjacent pattern pair is disjoint, so the engine never backtracks). https
- * only, and the value is confined to URL-safe characters (RFC 3986
- * unreserved + reserved + percent) — it lands inside a terminal OSC 8
- * escape, so ESC/BEL/C0/C1 controls (or anything else outside the
- * allowlist) reject the line rather than reaching the terminal.
+ * The link line, matched against one line at a time (linear-time by
+ * construction: no multiline scan, and every adjacent pattern pair is disjoint,
+ * so the engine never backtracks). https only, and the value is confined to
+ * URL-safe characters (RFC 3986 unreserved + reserved + percent) — it lands
+ * inside a terminal OSC 8 escape, so ESC/BEL/C0/C1 controls (or anything else
+ * outside the allowlist) reject the line rather than reaching the terminal.
  */
 const LINK_LINE = /^link:\s*(https:\/\/[A-Za-z0-9\-._~:/?#[\]@!$&'()*+,;=%]+)$/;
 
 /** OSC 8 hyperlink delimiters (open carries the URL; close is empty). */
 const OSC8_CLOSE = '\x1b]8;;\x1b\\';
 
-/**
- * Count the open jobs in the owner-jobs register content.
- *
- * @param fileContent - The register's raw markdown; undefined when the file
- *   is absent or unreadable (renders as zero — no register, no bell).
- * @returns The number of `- state: open` entries.
- */
-export function countOpenOwnerJobs(fileContent: string | undefined): number {
-  if (fileContent === undefined) {
-    return 0;
-  }
-  return fileContent.split('\n').filter((line) => OPEN_STATE_LINE.test(line)).length;
-}
-
-/**
- * Format the owner-attention segment: the bell and the open count, loud
- * (bold yellow), or undefined when nothing awaits the owner — silence is
- * the honest default, the bell only ever means "the register has open
- * items for you".
- */
-export function formatOwnerAttention(
-  openCount: number | undefined,
-  linkUrl?: string,
-): string | undefined {
-  if (openCount === undefined || openCount === 0) {
-    return undefined;
-  }
-  const styled = `${YELLOW}${BOLD}${ATTENTION_BELL}${String(openCount)}${RESET}`;
-  if (linkUrl === undefined) {
-    return styled;
-  }
-  return `\x1b]8;;${linkUrl}\x1b\\${styled}${OSC8_CLOSE}`;
-}
-
-/**
- * Read the register header's `link:` line — the per-user issue-list URL the
- * bell opens, derived at render time from the same Linear viewer identity as
- * the queue owner's name. https only: the value is embedded in a terminal
- * OSC 8 escape, so any other scheme is rejected rather than emitted.
- */
-export function parseOwnerJobsLink(fileContent: string | undefined): string | undefined {
-  if (fileContent === undefined) {
-    return undefined;
-  }
-  for (const line of fileContent.split('\n')) {
-    const match = LINK_LINE.exec(line.trim());
-    if (match) {
-      return match[1];
+/** What the bell shows. Where nothing waits, there is none of these. */
+export type OwnerAttention =
+  /** How many things wait, checked within the hour. */
+  | { readonly kind: 'number'; readonly waiting: number; readonly link: string }
+  /** The last number known, and how old it is: nothing has tried to check it for an hour. */
+  | {
+      readonly kind: 'last-number';
+      readonly waiting: number;
+      readonly ageSeconds: number;
+      readonly link: string;
     }
+  /** It cannot be told how many wait. There is a link where the file is in its form. */
+  | { readonly kind: 'unknown'; readonly link: string | undefined };
+
+/** The mark of a file that is not there, or not in its form. */
+export const UNKNOWN_WITHOUT_LINK: OwnerAttention = { kind: 'unknown', link: undefined };
+
+/** What the file says, its times in seconds since the epoch. */
+interface OwnerJobsFile {
+  readonly link: string;
+  readonly tried: number;
+  /** What the last check that worked gave; undefined where none ever has. */
+  readonly seen: { readonly checked: number; readonly waiting: number } | undefined;
+}
+
+/**
+ * What the bell shows for the file's text at a time.
+ *
+ * @param text - The file's whole text; undefined where it could not be read.
+ * @param now - The time to judge the file's own times by, to the second.
+ * @returns What to show; undefined where nothing waits.
+ */
+export function readOwnerAttention(
+  text: string | undefined,
+  now: Date,
+): OwnerAttention | undefined {
+  const file = text === undefined ? undefined : parseOwnerJobsFile(text);
+  return file === undefined
+    ? UNKNOWN_WITHOUT_LINK
+    : attentionOf(file, Math.floor(now.getTime() / 1000));
+}
+
+function attentionOf(
+  { link, tried, seen }: OwnerJobsFile,
+  now: number,
+): OwnerAttention | undefined {
+  const isToCome = tried > now || (seen !== undefined && seen.checked > now);
+  if (seen === undefined || isToCome) {
+    return { kind: 'unknown', link };
   }
-  return undefined;
+  const { waiting } = seen;
+  const ageSeconds = now - seen.checked;
+  if (ageSeconds <= OLD_AFTER_SECONDS) {
+    return waiting === 0 ? undefined : { kind: 'number', waiting, link };
+  }
+  return now - tried <= OLD_AFTER_SECONDS
+    ? { kind: 'unknown', link }
+    : { kind: 'last-number', waiting, ageSeconds, link };
+}
+
+/** Paint the bell: loud for a number, dim for an old one, and `?` where it cannot be told. */
+export function formatOwnerAttention(attention: OwnerAttention | undefined): string | undefined {
+  if (attention === undefined) {
+    return undefined;
+  }
+  const painted = paint(attention);
+  return attention.link === undefined
+    ? painted
+    : `\x1b]8;;${attention.link}\x1b\\${painted}${OSC8_CLOSE}`;
+}
+
+function paint(attention: OwnerAttention): string {
+  if (attention.kind === 'unknown') {
+    return `${YELLOW}${ATTENTION_BELL}?${RESET}`;
+  }
+  const number = `${ATTENTION_BELL}${String(attention.waiting)}`;
+  // Colour before bold: YELLOW's leading `0;` resets what stands before it.
+  return attention.kind === 'number'
+    ? `${YELLOW}${BOLD}${number}${RESET}`
+    : `${DIM}${number} (${formatCountdown(attention.ageSeconds)})${RESET}`;
+}
+
+/** Read the file; undefined where it is not whole and in one of its two forms. */
+function parseOwnerJobsFile(text: string): OwnerJobsFile | undefined {
+  const link = LINK_LINE.exec(text.split('\n')[2] ?? '')?.[1];
+  if (link === undefined || !text.startsWith(`${FIRST_LINE}\n\n`) || !text.endsWith('\n')) {
+    return undefined;
+  }
+  const fields = text.split('\n').slice(3, -1);
+  return fields.length === 1 ? neverChecked(link, fields) : checkedBefore(link, fields);
+}
+
+function neverChecked(link: string, [triedLine]: readonly string[]): OwnerJobsFile | undefined {
+  const tried = timeIn('tried', triedLine);
+  return tried === undefined ? undefined : { link, tried, seen: undefined };
+}
+
+function checkedBefore(link: string, fields: readonly string[]): OwnerJobsFile | undefined {
+  const [checkedLine, triedLine, waitingLine = '', ...more] = fields;
+  const checked = timeIn('checked', checkedLine);
+  const tried = timeIn('tried', triedLine);
+  const waiting = /^waiting: (\d+)$/.exec(waitingLine)?.[1];
+  if (checked === undefined || tried === undefined || waiting === undefined || more.length > 0) {
+    return undefined;
+  }
+  return { link, tried, seen: { checked, waiting: Number(waiting) } };
+}
+
+/** The time in a line `<name>: 2026-03-04T11:59:00Z`, in seconds; undefined for any other line. */
+function timeIn(name: string, line: string | undefined): number | undefined {
+  const prefix = `${name}: `;
+  const written = line?.startsWith(prefix) === true ? line.slice(prefix.length) : '';
+  const milliseconds = Date.parse(written);
+  // Written again, a day that is not in the calendar, or another form of time, is not the same.
+  return !Number.isNaN(milliseconds) &&
+    new Date(milliseconds).toISOString().replace('.000Z', 'Z') === written
+    ? milliseconds / 1000
+    : undefined;
 }

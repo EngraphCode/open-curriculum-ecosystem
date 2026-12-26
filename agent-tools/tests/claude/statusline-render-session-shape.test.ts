@@ -1,11 +1,7 @@
 /**
- * Render coverage for the session-shape indicators: every shape combination
- * (unknown/solo/peer/directed × arc on/off × director/non-director own role),
- * the no-shape tick, the solo-vs-unknown distinction (a confident solo carries
- * its own marker; an unknown shape shows nothing), clean dropping of absent
- * indicator segments, and placement in both layouts — the no-logo two-line
- * layout (indicators on the coordination line) and the logo layout
- * (indicators trailing the identity on row 0).
+ * Render coverage for the ArcAngel wing: beside the identity when a rapid
+ * channel is live, nothing in its place otherwise, and its position in both
+ * layouts, without a logo and with one.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -16,11 +12,6 @@ import { type SessionShape } from '../../src/claude/statusline-session-shape';
 
 const SEP = `${DIM} · ${RESET}`;
 
-const COMPASS = '\u{1F9ED}';
-const FAMILY = '\u{1F46A}';
-const PEER = '\u{1F91D}';
-const SOLO = '\u{1F9CD}';
-const OBSERVING = `${DIM}\u{1F440}${RESET}`;
 const FEATHER = '\u{1FAB6}';
 
 /** A row of the test logo as the renderer paints it. */
@@ -29,8 +20,7 @@ const markRow = (row: string): string => `${GREEN}${row}${RESET}`;
 function parts(sessionShape: SessionShape | undefined): StatuslineParts {
   return {
     identity: 'Monsoon guards Cirrus',
-    ownerJobsOpen: undefined,
-    ownerJobsLink: undefined,
+    ownerAttention: undefined,
     effortLevel: undefined,
     identityPrefix: 'a1b2c3',
     sessionMarks: undefined,
@@ -45,137 +35,76 @@ function parts(sessionShape: SessionShape | undefined): StatuslineParts {
     sevenDayResetSeconds: undefined,
     model: undefined,
     sessionShape,
+    presence: undefined,
     coordinationBranch: undefined,
     coordinationPlace: undefined,
     error: undefined,
   };
 }
 
-function shape(overrides: Partial<SessionShape>): SessionShape {
-  return { ownRole: undefined, teamShape: 'solo', arcActive: false, ...overrides };
-}
+const CHANNEL_LIVE: SessionShape = { arcActive: true };
+const NO_CHANNEL: SessionShape = { arcActive: false };
 
 // Name + session_id_prefix: the identity segment carries the cross-repo join key (WS3).
 const IDENTITY = `${MAGENTA}Monsoon guards Cirrus (a1b2c3)${RESET}`;
 const PLACE = `${CYAN}repo${RESET}`;
 
-describe('renderStatusline — session-shape indicators', () => {
-  it('renders the solo marker for a confident solo session', () => {
-    expect(renderStatusline(parts(shape({})))).toBe(`${IDENTITY}${SEP}${SOLO}\n${PLACE}`);
+describe('renderStatusline — the ArcAngel wing', () => {
+  it('renders the wing beside the identity when a channel is live', () => {
+    expect(renderStatusline(parts(CHANNEL_LIVE))).toBe(`${IDENTITY}${SEP}${FEATHER}\n${PLACE}`);
   });
 
-  it('renders nothing for an unknown shape (unreadable registry)', () => {
-    expect(renderStatusline(parts(shape({ teamShape: 'unknown' })))).toBe(`${IDENTITY}\n${PLACE}`);
+  it('renders the identity alone when no channel is live', () => {
+    expect(renderStatusline(parts(NO_CHANNEL))).toBe(`${IDENTITY}\n${PLACE}`);
   });
 
-  it('renders nothing for an unresolved (undefined) shape', () => {
+  it('renders the identity alone for an unresolved (undefined) shape', () => {
     expect(renderStatusline(parts(undefined))).toBe(`${IDENTITY}\n${PLACE}`);
   });
 
-  it('distinguishes a confident solo from an unknown shape', () => {
-    const solo = renderStatusline(parts(shape({})));
-    const unknown = renderStatusline(parts(shape({ teamShape: 'unknown' })));
-
-    expect(solo).not.toBe(unknown);
-    expect(solo).toContain(SOLO);
-    expect(unknown).not.toContain(SOLO);
-  });
-
-  it('renders the peer icon for a peer window', () => {
-    expect(renderStatusline(parts(shape({ teamShape: 'peer' })))).toBe(
-      `${IDENTITY}${SEP}${PEER}\n${PLACE}`,
-    );
-  });
-
-  it('renders the dimmed eyes glyph for an observing non-member session', () => {
-    expect(renderStatusline(parts(shape({ teamShape: 'observing' })))).toBe(
-      `${IDENTITY}${SEP}${OBSERVING}\n${PLACE}`,
-    );
-  });
-
-  it('renders the family icon for a directed window without my demark', () => {
-    expect(renderStatusline(parts(shape({ teamShape: 'directed' })))).toBe(
-      `${IDENTITY}${SEP}${FAMILY}\n${PLACE}`,
-    );
-  });
-
-  it('suffixes the compass demark to the identity when I am the director', () => {
-    expect(renderStatusline(parts(shape({ teamShape: 'directed', ownRole: 'director' })))).toBe(
-      `${IDENTITY} ${COMPASS}${SEP}${FAMILY}\n${PLACE}`,
-    );
-  });
-
-  it('shows no demark for a non-director own role', () => {
-    expect(renderStatusline(parts(shape({ teamShape: 'peer', ownRole: 'curator' })))).toBe(
-      `${IDENTITY}${SEP}${PEER}\n${PLACE}`,
-    );
-  });
-
-  it('renders the solo marker and wing for a solo session with a live channel', () => {
-    expect(renderStatusline(parts(shape({ arcActive: true })))).toBe(
-      `${IDENTITY}${SEP}${SOLO} ${FEATHER}\n${PLACE}`,
-    );
-  });
-
-  it('renders the wing alone for an unknown shape with a live channel', () => {
-    expect(renderStatusline(parts(shape({ teamShape: 'unknown', arcActive: true })))).toBe(
-      `${IDENTITY}${SEP}${FEATHER}\n${PLACE}`,
-    );
-  });
-
-  it('renders peer icon and wing together', () => {
-    expect(renderStatusline(parts(shape({ teamShape: 'peer', arcActive: true })))).toBe(
-      `${IDENTITY}${SEP}${PEER} ${FEATHER}\n${PLACE}`,
-    );
-  });
-
-  it('renders the dimmed eyes glyph and wing for an observing session with a live channel', () => {
-    expect(renderStatusline(parts(shape({ teamShape: 'observing', arcActive: true })))).toBe(
-      `${IDENTITY}${SEP}${OBSERVING} ${FEATHER}\n${PLACE}`,
-    );
-  });
-
-  it('renders family icon and wing for a directed window I am not directing', () => {
-    expect(renderStatusline(parts(shape({ teamShape: 'directed', arcActive: true })))).toBe(
-      `${IDENTITY}${SEP}${FAMILY} ${FEATHER}\n${PLACE}`,
-    );
-  });
-
-  it('renders the full directed-director-with-wing combination', () => {
-    expect(
-      renderStatusline(
-        parts(shape({ teamShape: 'directed', ownRole: 'director', arcActive: true })),
-      ),
-    ).toBe(`${IDENTITY} ${COMPASS}${SEP}${FAMILY} ${FEATHER}\n${PLACE}`);
-  });
-
-  it('keeps indicators on the summary row, ordered before the model row and the branch', () => {
+  it('keeps the wing on the summary row, ordered before the model row and the branch', () => {
     const rendered = renderStatusline({
-      ...parts(shape({ teamShape: 'peer', arcActive: true })),
+      ...parts(CHANNEL_LIVE),
       model: 'Fable 5',
       usedPercentage: 12,
       branch: 'feat/statusline-enhancements',
     });
 
-    const indicatorsAt = rendered.indexOf(PEER);
+    const wingAt = rendered.indexOf(FEATHER);
     const modelAt = rendered.indexOf('Fable 5');
     const branchAt = rendered.indexOf('feat/statusline-enhancements');
-    expect(indicatorsAt).toBeGreaterThan(-1);
-    expect(indicatorsAt).toBeLessThan(modelAt);
+    expect(wingAt).toBeGreaterThan(-1);
+    expect(wingAt).toBeLessThan(modelAt);
     expect(modelAt).toBeLessThan(branchAt);
   });
 
-  it('shows team indicators even when identity is unavailable', () => {
-    const rendered = renderStatusline({
-      ...parts(shape({ teamShape: 'peer' })),
-      identity: undefined,
-    });
-
-    expect(rendered).toBe(`${PEER}\n${PLACE}`);
+  it('shows the wing even when identity is unavailable', () => {
+    expect(renderStatusline({ ...parts(CHANNEL_LIVE), identity: undefined })).toBe(
+      `${FEATHER}\n${PLACE}`,
+    );
   });
 });
 
-describe('renderStatusline — session-shape indicators in the logo layout', () => {
+describe('renderStatusline — whether the person is here', () => {
+  it.each([
+    ['here', '\u{1F4BB}'],
+    ['away', '\u{1F6B6}'],
+    ['no answer', '\u{2754}'],
+  ] as const)('shows %s as one icon, with a live channel or without', (presence, icon) => {
+    expect(renderStatusline({ ...parts(NO_CHANNEL), presence })).toBe(
+      `${IDENTITY}${SEP}${icon}\n${PLACE}`,
+    );
+    const [row] = renderStatusline({
+      ...parts(CHANNEL_LIVE),
+      presence,
+      ownerAttention: { kind: 'number', waiting: 3, link: 'https://example.com/jobs' },
+    }).split('\n');
+    expect(row).toContain(`${IDENTITY}${SEP}${FEATHER} ${icon}${SEP}`);
+    expect(row).toContain('\u{1F514}3');
+  });
+});
+
+describe('renderStatusline — the ArcAngel wing in the logo layout', () => {
   const MARK = ['aaaa', 'bbbb', 'cccc', 'dddd'] as const;
   const LOGO: Logo = {
     name: 'test',
@@ -183,41 +112,25 @@ describe('renderStatusline — session-shape indicators in the logo layout', () 
   };
   const GAP = '  ';
 
-  it('trails the indicators and demark on the identity row (full combo)', () => {
-    const out = renderStatusline(
-      parts(shape({ teamShape: 'directed', ownRole: 'director', arcActive: true })),
-      { logo: LOGO },
-    );
-    // model and context now share row 1, so the bare-dir πρ location lands on
-    // row 2 (identity, empty model+context row, location) rather than row 3.
+  it('trails the wing on the identity row', () => {
+    const out = renderStatusline(parts(CHANNEL_LIVE), { logo: LOGO });
+    // model and context share row 1, so the bare-dir location lands on row 2
+    // (identity, empty model+context row, location) rather than row 3.
     expect(out.split('\n').slice(0, 4)).toEqual([
-      `${markRow(MARK[0])}${GAP}${IDENTITY} ${COMPASS}${SEP}${FAMILY} ${FEATHER}`,
+      `${markRow(MARK[0])}${GAP}${IDENTITY}${SEP}${FEATHER}`,
       markRow(MARK[1]),
       `${markRow(MARK[2])}${GAP}${PLACE}`,
       markRow(MARK[3]),
     ]);
   });
 
-  it('shows the peer icon on the identity row with no demark for a peer window', () => {
-    const out = renderStatusline(parts(shape({ teamShape: 'peer' })), { logo: LOGO });
-    expect(out.split('\n')[0]).toBe(`${markRow(MARK[0])}${GAP}${IDENTITY}${SEP}${PEER}`);
-  });
-
-  it('shows the solo marker on the identity row for a confident solo session', () => {
-    const out = renderStatusline(parts(shape({})), { logo: LOGO });
-    expect(out.split('\n')[0]).toBe(`${markRow(MARK[0])}${GAP}${IDENTITY}${SEP}${SOLO}`);
-  });
-
-  it('leaves the identity row bare of indicators for an unknown shape', () => {
-    const out = renderStatusline(parts(shape({ teamShape: 'unknown' })), { logo: LOGO });
+  it('leaves the identity alone on its row when no channel is live', () => {
+    const out = renderStatusline(parts(NO_CHANNEL), { logo: LOGO });
     expect(out.split('\n')[0]).toBe(`${markRow(MARK[0])}${GAP}${IDENTITY}`);
   });
 
-  it('renders the team icon alone on the identity row when identity is unavailable', () => {
-    const out = renderStatusline(
-      { ...parts(shape({ teamShape: 'peer' })), identity: undefined },
-      { logo: LOGO },
-    );
-    expect(out.split('\n')[0]).toBe(`${markRow(MARK[0])}${GAP}${PEER}`);
+  it('renders the wing alone on the identity row when identity is unavailable', () => {
+    const out = renderStatusline({ ...parts(CHANNEL_LIVE), identity: undefined }, { logo: LOGO });
+    expect(out.split('\n')[0]).toBe(`${markRow(MARK[0])}${GAP}${FEATHER}`);
   });
 });

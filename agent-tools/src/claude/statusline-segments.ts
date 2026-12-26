@@ -18,7 +18,8 @@ import { stripVTControlCharacters } from 'node:util';
 import { BOLD, DIM, RED, RESET, HORIZONTAL_SEPARATOR } from './statusline-ansi.js';
 import { formatIdentity, formatSessionIndicators } from './statusline-indicators.js';
 import { buildLocationRows } from './statusline-location-rows.js';
-import { formatOwnerAttention } from './statusline-owner-jobs.js';
+import { formatOwnerAttention, type OwnerAttention } from './statusline-owner-jobs.js';
+import { type PresenceShown } from './statusline-presence.js';
 import { formatSessionMarks, type SessionMarks } from './statusline-session-marks.js';
 import { type SessionShape } from './statusline-session-shape.js';
 import { formatContext, rateLimitGauge } from './statusline-usage.js';
@@ -67,11 +68,13 @@ export interface StatuslineParts {
   /** Claude Code model display name. */
   readonly model: string | undefined;
   /**
-   * Resolved session coordination shape (own role, team shape, ArcAngel
-   * liveness); undefined when no shape was resolved for the tick, which renders
-   * identically to a soloist with no live rapid channel — no indicators.
+   * Resolved session coordination shape (ArcAngel liveness); undefined when no
+   * shape was resolved for the tick, which renders identically to a session
+   * with no live rapid channel — no wing.
    */
   readonly sessionShape: SessionShape | undefined;
+  /** Whether the person is taken to be at this computer. The adapter always gives it. */
+  readonly presence: PresenceShown | undefined;
   /**
    * The team's shared coordination branch (the primary checkout's branch),
    * shown as a distinct fact from the working location on its own line when
@@ -92,17 +95,8 @@ export interface StatuslineParts {
    * unexpected git error. Rendered as a glaring leading token, never swallowed.
    */
   readonly error: string | undefined;
-  /**
-   * Open items in the owner-jobs register (the owner's visible queue);
-   * undefined when the register is absent or unreadable, which renders
-   * identically to zero — no bell.
-   */
-  readonly ownerJobsOpen: number | undefined;
-  /**
-   * The register header's per-user issue-list URL; when present the bell is
-   * an OSC 8 terminal hyperlink to it. Undefined renders the plain bell.
-   */
-  readonly ownerJobsLink: string | undefined;
+  /** What the bell shows; undefined where it is not switched on, or nothing waits. */
+  readonly ownerAttention: OwnerAttention | undefined;
   /**
    * The session's live reasoning-effort level (`low`…`max`), shown after the
    * current checkout's name (`repo · e:high`); undefined when the model has no
@@ -117,7 +111,7 @@ export interface Segments {
   /** `Lead` and `finished: <job>`, beside the name; absent on every other session. */
   readonly marks: string | undefined;
   readonly indicators: string | undefined;
-  /** The owner-attention bell and open-job count; absent when nothing awaits the owner. */
+  /** The bell for what waits for the human engineer; absent when it is off, or nothing waits. */
   readonly attention: string | undefined;
   /** The Claude.ai rate-limit gauges (`s:…%(…) · w:…%(…)`); absent off Claude.ai or before the first response. */
   readonly rateLimits: string | undefined;
@@ -149,11 +143,10 @@ export function buildSegments(parts: StatuslineParts, room: number): Segments {
   const identity = formatIdentity(
     parts.identity,
     parts.identityPrefix,
-    parts.sessionShape?.ownRole,
     roomBesideLeastMarks(parts.sessionMarks, room),
   );
-  const indicators = formatSessionIndicators(parts.sessionShape);
-  const attention = formatOwnerAttention(parts.ownerJobsOpen, parts.ownerJobsLink);
+  const indicators = formatSessionIndicators(parts.sessionShape, parts.presence);
+  const attention = formatOwnerAttention(parts.ownerAttention);
   return {
     identity,
     marks: formatSessionMarks(
