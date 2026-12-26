@@ -58,6 +58,10 @@ agent-facing substrate is a product whose users are agents; see
 [PDR-111](../practice-core/decision-records/PDR-111-agent-experience-is-first-class.md)),
 and the highest levels of software engineering excellence.
 
+### The Decision Matrix
+
+The decision matrix is defined as the decision lenses applied through a variety of cognitive skills, the lenses and the skills are two dimensions in a matrix of approaches, and we can add a third dimension of points of view or intent.
+
 ### Concept Exploration — the pre-decision workflow
 
 The lenses resolve formed questions. Invoke the
@@ -149,7 +153,7 @@ found edge, ask first whether a real input reaches it and what the user of
 the output needs; the remedy that follows is still strict (the edge is
 declared, rejected or carried, never ignored). Sizing is the question of the
 [proportionality gate](#proportionality--the-pre-decision-sizing-gate), and
-that gate never bounds strictness.
+that gate never bounds strictness. We do not work around problems, we fix them.
 
 **Enforcement mechanisms ship without bypass surfaces.** When designing a
 gate, guard, hook, or policy check, do not add a hotfix valve, an
