@@ -116,15 +116,18 @@ a survey whose worth nobody had asked about.
      largest result, from what the pilot measured. A limit on the number of calls does not limit what a call returns.
    - Put a ceiling in the script, as a check before each spend, and name who watches the estimate. The harness's own
      `budget` counts output only, and is not that ceiling.
-4. **Have the design of an expensive fleet reviewed** before the human engineer, or whoever holds the work, prices it. A
-   fault in the design is paid for by every agent in the fleet.
-   - Expensive: the fleet costs more than its own design review, and is no repeat of a form that ran without a fault.
-   - Three to six reviewers, always `assumptions-expert` and one who challenges the frame. They start from step 1's
-     block, and only then look at the instrument. They check the plan's facts in the real environment.
-   - Whether an agent can start agents on this harness and version is proved by one call.
+4. **Have the design read before the human engineer, or whoever holds the work, prices it.** A fault in the design is
+   paid for by every agent in the fleet. A repeat of a form that ran without a fault needs no reader.
+   - **Under an estimate of 100 dollars, one reader** from outside the work reads step 1's block and the script.
+   - **From 100 dollars, a step back first, and then two readers:** `assumptions-expert`, and one who challenges the frame.
+     They start from step 1's block, and only then look at the instrument.
+   - More readers only where a risk that you can name asks for them.
+   - The readers check the plan's facts in the real environment. Whether an agent can start agents on this harness and
+     version is proved by one call.
    - Cure or refute each serious finding, and show findings, cures and estimate together. The committed design is then
      the specification.
-   - Where the fleet is an experiment, its design is reviewed and signed before any part runs, a pilot included.
+   - Where the fleet is an experiment, a pilot that only measures the cost may run before the design is signed. Nothing
+     whose result the experiment will count may.
 5. **Before launch, name in each prompt the kinds of command that wait for a yes, such as recursive deletes and network
    writes, and forbid them: nobody can answer the prompt.** One such call held a run of fifteen agents at the last one.
 6. **Launch in separate runs that save their output,** on a named commit, and move results by script. The record of the
