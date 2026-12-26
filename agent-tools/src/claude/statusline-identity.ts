@@ -4,9 +4,10 @@
  *
  * @remarks
  * Reads the JSON object Claude Code passes on stdin and prints the statusline.
- * It renders the agent identity (with the ArcAngel wing), the model, context %
- * and working branch, the working location, and — in a team checkout with linked
- * worktrees — the shared coordination branch on its own row.
+ * It renders the agent identity (with the ArcAngel wing, and whether the
+ * person is taken to be here or away), the model, context % and working branch,
+ * the working location, and — in a team checkout with linked worktrees — the
+ * shared coordination branch on its own row.
  *
  * A logo column stands to the left of these when a setting asks for one:
  * `PRACTICE_STATUSLINE_ORG` names an organisation's logo, and
@@ -43,11 +44,14 @@ import { basename, join, relative } from 'node:path';
 import { agentIdentityCliEnvironmentFromProcessEnv } from '../bin/agent-identity-cli-environment.js';
 import { runAgentIdentityCli } from '../bin/agent-identity-cli.js';
 import { sessionIdPrefix } from '../collaboration-state/identity.js';
+import { readIdleTime, readScreenLocked } from '../presence/registry-io.js';
+import { readSaidAway, resolveSaidAwayFile } from '../presence/said-away.js';
 import {
   createProcessTable,
   createSessionFolder,
   resolveSessionsDir,
 } from './claude-sessions-io.js';
+import { readClaudeSessions } from './claude-sessions.js';
 import { localCalendarDay } from './logo-choice.js';
 import { type Logo } from './logo.js';
 import { BUILT_IN_LOGOS } from './logos/index.js';
@@ -58,6 +62,7 @@ import { createFsFrameStore, LOGO_FRAME_STATE_DIR } from './statusline-frame-sto
 import { gatherGitFacts } from './statusline-git-io.js';
 import { redrawCount } from './statusline-logo-cycle.js';
 import { needsYouLine } from './statusline-needs-you.js';
+import { presenceShown, type PresenceShown } from './statusline-presence.js';
 import { renderStatusline } from './statusline-render.js';
 import { gatherOwnerJobs } from './statusline-owner-jobs-io.js';
 import { gatherSessionMarks } from './statusline-session-marks-io.js';
@@ -66,6 +71,9 @@ import {
   type ExperimentsEntry,
   type SessionShape,
 } from './statusline-session-shape.js';
+
+/** The time limit of each reading of the Mac, about ten times what one takes: a redraw waits for it. */
+const PRESENCE_READING_LIMIT_MS = 200;
 
 let stdinBuffer = '';
 process.stdin.setEncoding('utf8');
@@ -116,6 +124,7 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
       sevenDayResetSeconds: secondsUntil(inputs.sevenDayResetsAt),
       model: inputs.model,
       sessionShape: gatherSessionShape(git.primaryRoot, identity),
+      presence: gatherPresence(),
       ...gatherOwnerJobs(git.primaryRoot),
       effortLevel: inputs.effortLevel,
     },
@@ -141,6 +150,24 @@ function gatherNeedsYouLine(ownSessionId: string | undefined): string | undefine
     ownSessionId,
     now: Date.now(),
     columns: process.env.COLUMNS,
+  });
+}
+
+/** Whether the person is here, from the readings that the `presence` command also takes. */
+function gatherPresence(): PresenceShown {
+  return presenceShown({
+    isMac: process.platform === 'darwin',
+    now: Date.now,
+    saidAway: () => readSaidAway(resolveSaidAwayFile(process.env, homedir())),
+    screenLocked: () => readScreenLocked(PRESENCE_READING_LIMIT_MS),
+    idleTime: () => readIdleTime(PRESENCE_READING_LIMIT_MS),
+    sessions: () =>
+      readClaudeSessions(
+        createSessionFolder(resolveSessionsDir(process.env, homedir())),
+        createProcessTable(),
+        undefined,
+        Date.now(),
+      ),
   });
 }
 

@@ -78,7 +78,9 @@ state support, and deliberately drops what is absent.
 - **Identity row** — the session's derived agent name and join-key
   prefix, e.g. `Panther rides Midnight (7efb00)`, and 🪶
   beside it while a live ArcAngel rapid-comms channel involves this
-  session.
+  session. One icon always shows, and says whether you are taken to be at this
+  computer: 💻 for here, 🚶 for away, and ❔ for no answer this time. See
+  [Where here or away comes from](#where-here-or-away-comes-from).
 
   Two marks may follow the name: `Lead` on the
   [Lead Coordinator's](../../.agent/sub-agents/roles.md) own session, and
@@ -112,7 +114,29 @@ state support, and deliberately drops what is absent.
 - **The logo column** — absent unless you ask for it in your own settings: one
   organisation's logo, and a Christmas tree from 1 December to 6 January (see
   the controls below). A logo with several frames moves one frame at each
-  redraw.
+  redraw. The text comes first: where the window is too narrow for the logo and
+  the whole of every row beside it, the logo and the rule under it are left out
+  for that redraw. Where the width of the window is not known, the logo shows.
+
+#### Where here or away comes from
+
+Each redraw asks the same rules as `pnpm agent-tools:presence`, which sessions
+use before they put a question to you. That command also prints the reason.
+
+- 🚶 shows when you said that you are away, when the screen is locked, when a
+  session's question has stood for over ten minutes with nothing answered, or
+  when no key or mouse was used here for over 15 minutes. It also shows when the
+  Mac answers a reading with a failure.
+- 💻 shows when none of these holds.
+- ❔ means no answer this time: a reading of the Mac took longer than 200
+  milliseconds, something went wrong in the asking, or this computer is not a
+  Mac. The command waits longer for a slow reading, so it may still answer.
+
+It is a best guess, and can be wrong. 💻 stays for up to 15 minutes after you
+walk away from an unlocked screen. 🚶 shows while you read without touching a key
+or the mouse, and while you work from another device by remote control. If you
+said that you are away, 🚶 stays until you say that you are back:
+`pnpm agent-tools:presence back`.
 
 #### Where the `needs you:` line comes from
 

@@ -19,6 +19,7 @@ import { BOLD, DIM, RED, RESET, HORIZONTAL_SEPARATOR } from './statusline-ansi.j
 import { formatIdentity, formatSessionIndicators } from './statusline-indicators.js';
 import { buildLocationRows } from './statusline-location-rows.js';
 import { formatOwnerAttention } from './statusline-owner-jobs.js';
+import { type PresenceShown } from './statusline-presence.js';
 import { formatSessionMarks, type SessionMarks } from './statusline-session-marks.js';
 import { type SessionShape } from './statusline-session-shape.js';
 import { formatContext, rateLimitGauge } from './statusline-usage.js';
@@ -72,6 +73,8 @@ export interface StatuslineParts {
    * with no live rapid channel — no wing.
    */
   readonly sessionShape: SessionShape | undefined;
+  /** Whether the person is taken to be at this computer. The adapter always gives it. */
+  readonly presence: PresenceShown | undefined;
   /**
    * The team's shared coordination branch (the primary checkout's branch),
    * shown as a distinct fact from the working location on its own line when
@@ -151,7 +154,7 @@ export function buildSegments(parts: StatuslineParts, room: number): Segments {
     parts.identityPrefix,
     roomBesideLeastMarks(parts.sessionMarks, room),
   );
-  const indicators = formatSessionIndicators(parts.sessionShape);
+  const indicators = formatSessionIndicators(parts.sessionShape, parts.presence);
   const attention = formatOwnerAttention(parts.ownerJobsOpen, parts.ownerJobsLink);
   return {
     identity,

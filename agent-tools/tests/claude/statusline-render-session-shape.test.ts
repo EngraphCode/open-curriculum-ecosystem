@@ -36,6 +36,7 @@ function parts(sessionShape: SessionShape | undefined): StatuslineParts {
     sevenDayResetSeconds: undefined,
     model: undefined,
     sessionShape,
+    presence: undefined,
     coordinationBranch: undefined,
     coordinationPlace: undefined,
     error: undefined,
@@ -82,6 +83,25 @@ describe('renderStatusline — the ArcAngel wing', () => {
     expect(renderStatusline({ ...parts(CHANNEL_LIVE), identity: undefined })).toBe(
       `${FEATHER}\n${PLACE}`,
     );
+  });
+});
+
+describe('renderStatusline — whether the person is here', () => {
+  it.each([
+    ['here', '\u{1F4BB}'],
+    ['away', '\u{1F6B6}'],
+    ['no answer', '\u{2754}'],
+  ] as const)('shows %s as one icon, with a live channel or without', (presence, icon) => {
+    expect(renderStatusline({ ...parts(NO_CHANNEL), presence })).toBe(
+      `${IDENTITY}${SEP}${icon}\n${PLACE}`,
+    );
+    const [row] = renderStatusline({
+      ...parts(CHANNEL_LIVE),
+      presence,
+      ownerJobsOpen: 3,
+    }).split('\n');
+    expect(row).toContain(`${IDENTITY}${SEP}${FEATHER} ${icon}${SEP}`);
+    expect(row).toContain('\u{1F514}3');
   });
 });
 
