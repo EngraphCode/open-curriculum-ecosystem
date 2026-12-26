@@ -13,7 +13,7 @@ rule:request-wordings a sh:PropertyShape ;
   sh:targetClass plan:Request ;
   sh:path plan:hasWording ; sh:minCount 1 ;
   sh:severity sh:Violation ;
-  sh:message "A request has at least one of `wordings`, each with its `id`, its `text` and the time of the words in `at`." .
+  sh:message "A request has at least one of `wordings`, each with its `id`, its `text` and the time of the words in `at`, or their day alone in `on`." .
 
 rule:request-standing a sh:PropertyShape ;
   dcterms:identifier "01a2b0de-6d9b-72dd-8d5b-952e5614aec9" ;
@@ -51,13 +51,20 @@ rule:wording-text a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "A wording has one `text`: the words as they were said." .
 
-rule:wording-at a sh:PropertyShape ;
+rule:wording-at a sh:NodeShape ;
   dcterms:identifier "01a2b0de-6d9b-7926-81dd-fdb3d7bf39a0" ;
-  rdfs:comment "Counts the times of each wording." ;
+  rdfs:comment "Counts the times of each wording, a day alone among them." ;
   sh:targetClass plan:Wording ;
-  sh:path plan:saidAt ; sh:minCount 1 ; sh:maxCount 1 ;
+  sh:or (
+    [ sh:property
+      [ sh:path plan:saidAt ; sh:minCount 1 ; sh:maxCount 1 ] ,
+      [ sh:path plan:saidOn ; sh:maxCount 0 ] ]
+    [ sh:property
+      [ sh:path plan:saidAt ; sh:maxCount 0 ] ,
+      [ sh:path plan:saidOn ; sh:minCount 1 ; sh:maxCount 1 ] ]
+  ) ;
   sh:severity sh:Violation ;
-  sh:message "A wording has one `at`: the time of the words, with its zone, such as 2001-02-03T04:05:06Z. Words that were said twice are two wordings." .
+  sh:message "A wording has one `at`: the time of the words, with its zone, such as 2001-02-03T04:05:06Z. Where the record gives no time, it has one `on` in its place: the day alone, such as 2001-02-03. Words that were said twice are two wordings." .
 
 rule:wording-no-other a sh:NodeShape ;
   dcterms:identifier "01a2b0de-6d9b-7475-85a9-23a40038f949" ;
@@ -65,7 +72,7 @@ rule:wording-no-other a sh:NodeShape ;
   sh:targetClass plan:Wording ;
   sh:closed true ;
   sh:ignoredProperties (
-    rdf:type plan:text plan:saidAt
+    rdf:type plan:text plan:saidAt plan:saidOn
   ) ;
   sh:severity sh:Violation ;
-  sh:message "This wording has a field that belongs elsewhere. It has `id`, `text`, `at` and no other." .
+  sh:message "This wording has a field that belongs elsewhere. It has `id`, `text`, `at` or `on`, and no other." .
