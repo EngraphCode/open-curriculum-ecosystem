@@ -31,7 +31,7 @@ done. Before a plan is marked complete or archived, move all its documentation t
 3. **Sweep the ephemeral surfaces, and home what is settled** by the [homing
    methodology](../../../../memory/operational/ephemeral-to-permanent-homing.md). Everything goes to a permanent home
    or, if it is not useful, is removed. Never delete in silence without homing.
-   - **Capture surfaces:** `.agent/memory/active/field-notes.md`, `.agent/memory/active/distilled.md`, prompt artefacts.
+   - **Capture surfaces:** `.agent/memory/active/field-notes.md`, prompt artefacts.
    - **Comms events, always:** `.agent/state/collaboration/comms/` and the generated `shared-comms-log.md`. They are not
      in version control (ADR-199, PDR-094), so nothing else holds them. Extract the owner's directions, surprises
      between agents, tooling friction, decision timelines, PDR-066 failure-mode and behaviour-note events, and
@@ -43,8 +43,7 @@ done. Before a plan is marked complete or archived, move all its documentation t
    - **Platform memory, Claude and Codex at least:** `~/.claude/projects/<project>/memory/` (`MEMORY.md` and its
      entries); `~/.codex/memories/`, `~/.codex/history.jsonl`, `~/.codex/archived_sessions/`; another harness's own,
      where present. Name each absent or unreadable surface (`not present`), and never skip it in silence or invent a
-     path. What is of use across platforms goes to the field notes, to `distilled.md`, or straight to its home if
-     stable.
+     path. What is of use across platforms goes to the field notes, or straight to its home if stable.
    - **Entry points:** `CLAUDE.md`, `AGENTS.md`, `skills.md` and their like, swept again after `session-handoff`.
 
 ## Plan supersession discipline

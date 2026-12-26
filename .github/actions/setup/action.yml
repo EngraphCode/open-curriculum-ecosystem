@@ -1,7 +1,7 @@
 name: Setup pnpm + Node
 description: >-
-  Install pnpm, set up Node 26 with pnpm-store caching, and install workspace
-  dependencies. Run this AFTER actions/checkout. The first CI job to run
+  Install pnpm, set up the Node version in .github/ci-node-version with
+  pnpm-store caching, and install workspace dependencies. Run this AFTER actions/checkout. The first CI job to run
   (`install`) populates the pnpm store cache on a cold key; every later job that
   depends on it restores that cache and installs offline, so a changed lockfile
   triggers exactly one network install per run instead of one per job.
@@ -17,7 +17,7 @@ runs:
     - name: Setup Node.js
       uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
-        node-version: '26'
+        node-version-file: .github/ci-node-version
         cache: 'pnpm'
 
     - name: Install dependencies

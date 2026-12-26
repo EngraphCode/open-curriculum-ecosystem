@@ -1,6 +1,6 @@
 ---
 id: 01a2b0f0-7317-7dd3-814e-ab2465004f4b
-version: 01a2b11f-aaa8-7f83-8d1d-8e11b091e9ce
+version: 01a2b279-c1e3-7d0a-8258-64b53a905f5d
 type: WorkPlan
 title: Write how to take the ladder
 state: done

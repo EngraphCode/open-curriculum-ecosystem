@@ -19,7 +19,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The plans are under `.agent/plans/`, and `docs/` holds what else is written down.\n\n- **Hanna** runs the library and decides what it does. What she answered is in `docs/answers/`, a page for each month.\n- **Piet** looks after the mending.\n- **Noor** and three others are at the desk. The board there shows each tool that is away to be mended, since when, and why.\n\nBroken tools wait on the mending shelf, beside the back door.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -72,7 +72,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The plans are under `.agent/plans/`, and `docs/` holds what else is written down.\n\n- **Hanna** runs the library and decides what it does. What she answered is in `docs/answers/`, a page for each month.\n- **Piet** looks after the mending.\n- **Noor** and three others are at the desk. The board there shows each tool that is away to be mended, since when, and why.\n\nBroken tools wait on the mending shelf, beside the back door.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {

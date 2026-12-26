@@ -620,9 +620,10 @@ not remove the fallback:
   `turbo link` config in the checkout). A
   token the cache refuses is turbo's own warning in the gate output; the gates
   judge turbo by its exit code, so it does not fail them.
-- CI: every job that runs turbo (`ci.yml`'s five, and `release.yml`'s build)
-  holds `id-token: write` and runs `vercel/setup-turborepo-remote-cache-action`
-  before its first turbo step. The action exchanges the job's GitHub OIDC token
+- CI: five of `ci.yml`'s jobs that run turbo (`build`, `unit-tests`,
+  `knip-depcruise`, `browser-tests` and `windows-basic`)
+  hold `id-token: write` and run `vercel/setup-turborepo-remote-cache-action`
+  before their first turbo step. The action exchanges the job's GitHub OIDC token
   for a short-lived Vercel token against the team's OIDC policy for this
   repository, sets `TURBO_TOKEN` and `TURBO_TEAM` (the `TURBO_TEAM` variable)
   for the following steps and revokes the token when the job ends. The step
@@ -630,6 +631,32 @@ not remove the fallback:
   Dependabot's pull request, not without the variable) and never fails the
   job; a step that did not succeed leaves a `::notice` annotation naming what
   to configure. The policy and the variable are the owner's to set.
+
+### The Node version is part of every task's hash
+
+`.github/ci-node-version` holds the exact Node version that CI and the release
+workflow run (`node-version-file` in each `setup-node` step), and it is among
+`turbo.json`'s `globalDependencies`, so a changed version changes the hash of
+every task. The agent that runs a
+[dependency pass](#dependency-updates) raises it, by editing that one file to the
+newest release of the same major. Use that version to match CI.
+`.nvmrc` is separate: it names the major that `nvm use` or `fnm use` selects on a
+person's computer.
+
+### `main` and releases build from scratch
+
+A pull request reuses stored results. CI on a push to `main` and the release
+workflow do not:
+
+- `ci.yml` sets `TURBO_FORCE` from the event: `true` on a push to `main`, `false`
+  on every other event. With `true`, turbo
+  [runs every task in full](https://turborepo.dev/docs/reference/run#--force)
+  and reads no stored result. `false` is turbo's default.
+- `release.yml` builds from scratch: it sets `TURBO_FORCE` to `true` for its build
+  and restores no package store.
+
+On `main` each job builds for itself, so a job's `timeout-minutes` in `ci.yml` is
+set for a full run and not for a run with cache hits.
 
 ## Mixing pnpm and turbo
 

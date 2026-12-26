@@ -13,7 +13,8 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import { leftOutFacts } from './left-out.js';
 import { listFacts, type RepositoryList } from './list-facts.js';
-import { markFacts, marksOf, type MarkTerms } from './marks.js';
+import type { MarkTerms } from './mark-terms.js';
+import { markFacts, marksOf } from './marks.js';
 import { noTerm, partFacts, withTerms, type NoTermError } from './run-facts.js';
 import { ON_MAIN } from './vocabulary.js';
 

@@ -46,7 +46,7 @@ self-portraiture.
 The estate learns at **two declared speeds**, and **every graduation at
 either speed carries a prediction**.
 
-1. **The fast lane is unchanged in mechanics** — field notes → distilled →
+1. **The fast lane is unchanged in mechanics** — field notes →
    graduation to rules, skills, and validators, at whatever pace the
    evidence supports — **plus one new obligation**: every graduation
    states, in one sentence, its **expected observable effect and its

@@ -1,7 +1,7 @@
 /** Proves, from source and over a tree in memory, what is in the graph that the rules are run over. */
 
 import type { Quad } from '@oaknational/graph-core/term';
-import { unwrap } from '@oaknational/result';
+import { unwrap, unwrapErr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { buildGraph, readOntology, type RunSet } from './build-graph.js';
@@ -63,6 +63,17 @@ async function graphOf(
     [subject, predicate, object].map(({ value }) => value).join(' '),
   );
 }
+
+describe('the ontology', () => {
+  it('is refused where its context has two words for one address', () => {
+    const { context } = ontologyFiles;
+    const text = context.text.replace('"@context":{', `"@context":{"name":"${PLAN}title",`);
+
+    expect(unwrapErr(readOntology({ ...ontologyFiles, context: { ...context, text } })).name).toBe(
+      'word-twice',
+    );
+  });
+});
 
 const themeListOf = (repository: string): string =>
   `https://example.org/oce/themes/${repository} ${PLAN}themesOf ${repository}`;

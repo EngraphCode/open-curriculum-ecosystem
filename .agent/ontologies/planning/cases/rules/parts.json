@@ -83,11 +83,11 @@
       "refused": [
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
+              "in": "example/planning-vision.md",
               "from": "  id: {repo}\n",
               "to": "  id: {repo}\n  title: The street\n"
             }
@@ -97,7 +97,7 @@
       "twins": [
         [
           {
-            "in": "example/vision.md",
+            "in": "example/planning-vision.md",
             "from": "  id: {repo}\n",
             "to": "  id: {new1}\n"
           }
@@ -480,7 +480,7 @@
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
+              "from": "    at: 2026-01-06T09:00:00Z\n    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0\n",
               "to": "    at: 2026-01-06T09:00:00Z\n"
             }
           ]

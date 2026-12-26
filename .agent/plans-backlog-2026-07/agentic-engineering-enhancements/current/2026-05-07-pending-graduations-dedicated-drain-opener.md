@@ -87,7 +87,7 @@ Walk every `pending` entry (~76) once. For each ask:
    instance OR owner direction".) If yes: move to `due`. If `due`
    and small: execute in same pass.
 2. **Is the trigger vaporware-shaped?** (Per
-   [`distilled.md`][distilled] §Sequenced-Deferral Discipline —
+   `distilled.md` §Sequenced-Deferral Discipline —
    pointing at unmet `future/` plan promotion gates.) If yes:
    close as `not-graduating-here` with rationale, OR re-route
    the substance to land now without the gating.
@@ -172,5 +172,3 @@ allows). Apply the `field-notes` skill at session-open. The boundary
 rule for this session is: **dedicated drain — no scope creep**.
 Land legitimate graduations; archive completed ones; surface
 residual shape as next-audit input or owner-direction request.
-
-[distilled]: ../../../memory/active/distilled.md

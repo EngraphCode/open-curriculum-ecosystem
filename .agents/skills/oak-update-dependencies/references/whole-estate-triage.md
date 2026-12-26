@@ -35,6 +35,11 @@ root from recursive commands — where it is missing, add
   `engines`, `@types/node`, any `.nvmrc`, and CI together — out of scope
   for a currency pass.
 
+- **The exact Node version CI runs**: where the repository pins one (here
+  `.github/ci-node-version`), raise it in the pass to the newest release of
+  the same major. That release changes every task's hash, so the next run of
+  each task is a full one.
+
 - **Embedded-compiler alignment**: for any dependency that vendors its own
   compiler or parser (ts-morph vendors TypeScript inside
   `@ts-morph/common`), check what the latest release vendors before bumping

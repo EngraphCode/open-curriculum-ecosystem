@@ -23,7 +23,8 @@ import type { PlaceFinder } from './find-places.js';
 import { headingsOf } from './headings.js';
 import { listFacts, type RepositoryLists } from './list-facts.js';
 import { mainFacts, type RelationError } from './main-facts.js';
-import { markFacts, marksOf, markTermsOf, type MarkTerms } from './marks.js';
+import { markTermsOf, type MarkTerms } from './mark-terms.js';
+import { markFacts, marksOf } from './marks.js';
 import { refuseUnknownGraphsOfRules } from './named-graphs.js';
 import { placeFacts } from './place-facts.js';
 import { QUERY_ENDING, type OntologyFiles } from './read-ontology.js';
@@ -34,7 +35,7 @@ import { deriveFrom, readRelations, relationFiles } from './relations.js';
 import { markFact, ruleFacts, rulesInShapes } from './rule-facts.js';
 import { classesOfParts, partFacts, runFacts, withTerms, type NoTermError } from './run-facts.js';
 import { ANSWER_BASE, PLAN, PLAN_BASE, RELATION_BASE, RULE_BASE, SHACL } from './vocabulary.js';
-import { wordsOf } from './words.js';
+import { oneWordEach, wordsOf } from './words.js';
 
 /** The ontology, read once for any number of runs. */
 export interface PlanningOntology {
@@ -105,9 +106,15 @@ function readQueries(
   return known.ok ? ok({ ruleQueries, others }) : known;
 }
 
+/** Read the terms, for each of which the context has one word at most. */
+function readTerms({ context, terms }: OntologyFiles): Result<readonly Quad[], CouldNotRunError> {
+  const words = oneWordEach(context.text);
+  return words.ok ? readTurtle(terms) : words;
+}
+
 /** Read the ontology from the text of its files. */
 export function readOntology(files: OntologyFiles): Result<PlanningOntology, CouldNotRunError> {
-  const terms = readTurtle(files.terms);
+  const terms = readTerms(files);
   if (!terms.ok) {
     return terms;
   }
@@ -138,7 +145,7 @@ export function readOntology(files: OntologyFiles): Result<PlanningOntology, Cou
       markFact(files.versioned),
     ],
     classes: classesOfParts(terms.value),
-    markTerms: markTermsOf(terms.value),
+    markTerms: markTermsOf(terms.value, files.context.text),
     headings: headingsOf(terms.value),
     relations: relations.value,
     shapes,

@@ -18,7 +18,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. This is a copy of a part of the repository.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-2907-75a9-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-2907-7664-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -106,7 +106,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. This is a copy of a part of the repository.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-2f7a-7f62-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-2f7a-7307-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -170,7 +170,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. What agents write about their work is under `docs/work/`, and what reviewers write is under `docs/reviews/`. This is a copy of a part of the repository.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-32b4-718a-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-32b4-7eaf-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -237,7 +237,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. What agents write about their work is under `docs/work/`, and what reviewers write is under `docs/reviews/`. This is a copy of a part of the repository.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-35ee-7e05-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-35ee-7a21-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -308,7 +308,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, the list of tools is under `data/`, and the plans are under `.agent/plans/`. `pnpm check` runs before each merge.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-3933-7858-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-3933-7bab-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -375,7 +375,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, what the helpers at the desk read is under `docs/desk/`, and the plans are under `.agent/plans/`.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-3c6b-7ce3-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-3c6b-7493-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -450,7 +450,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, what the helpers at the desk read is under `docs/desk/`, and the plans are under `.agent/plans/`.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-3faa-7a34-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-3faa-7d27-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -530,7 +530,7 @@
           "content": "# Changes\n\n- 2026-11-16: The orders of our lists are now together in `src/lists/orders.ts`. Until then each list had its own. Done for tidiness, under no plan.\n- 2026-06-11: The morning list has a second button, \"By shelf\".\n- 2026-06-04: The program prints a morning list, with the button \"By name\".\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-42f6-79f8-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-42f6-7914-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -590,7 +590,7 @@
           "content": "# Changes\n\n- 2026-11-16: The orders of our lists are now together in `src/lists/orders.ts`. Until then each list had its own. Done for tidiness, under no plan.\n- 2026-06-11: The morning list has a second button, \"By shelf\".\n- 2026-06-04: The program prints a morning list, with the button \"By name\".\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-463e-75a4-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-463e-776c-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -652,7 +652,7 @@
           "content": "# Changes\n\n- 2025-09-02: The letters to members who are late with a tool go out by themselves, every night.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-42f6-79f8-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-42f6-7914-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {

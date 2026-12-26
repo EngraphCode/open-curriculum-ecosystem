@@ -103,7 +103,7 @@ Then repeat until every piece is completed or closed:
    decide on what they teach, and leave their rotation and deletion to the platform. Name a required surface that is
    absent. Settle in the owner's words which surfaces "empty" covers: it means no knowledge without a home, never a file
    count. Then finish extraction over every source in scope ([`finish-extraction.md`](finish-extraction.md)).
-2. **Choose the next item from the bottom up:** sources, field notes, distilled, pending graduations, permanent homes
+2. **Choose the next item from the bottom up:** sources, field notes, pending graduations, permanent homes
    (PDR-046). The upper buffers fill as you climb, so an empty one read too early is unprocessed and not done. Fitness
    severity may order work within this, and never organises it.
 3. **Read before routing.** Never infer a disposition from a filename, an age or a fitness status.

@@ -554,57 +554,6 @@
       "owner_reviewer_route": "consolidation + docs-adr"
     },
     {
-      "id": "memory-active-distilled",
-      "path": ".agent/memory/active/distilled.md",
-      "plane": "memory",
-      "purpose": "Distilled hard-won rules held until they graduate to durable homes.",
-      "authority": [
-        "PDR-050-state-memory-substrate-contracts",
-        "PDR-049-memory-and-state-file-merge-semantics"
-      ],
-      "lifecycle": "live distilled learning",
-      "writer_or_write_api": "Consolidation edits only; ordinary sessions append sparingly when substance has stabilised.",
-      "entry_identity": "section heading plus routed-entry identity",
-      "merge_class": "index-narrative-tables",
-      "schema_or_parser": "Markdown frontmatter plus routed-entry sections",
-      "generated_outputs": [],
-      "validator": "practice fitness plus future substrate doctor",
-      "severity": [
-        {
-          "invariant": "conflict markers",
-          "severity": "blocking"
-        },
-        {
-          "invariant": "invalid frontmatter",
-          "severity": "blocking"
-        },
-        {
-          "invariant": "same-entry semantic drift",
-          "severity": "review-required"
-        },
-        {
-          "invariant": "fitness pressure requiring graduation",
-          "severity": "review-required"
-        }
-      ],
-      "repair_path": [
-        {
-          "action": "archive or pointerise entries after named destination exists",
-          "repair_class": "deterministic"
-        },
-        {
-          "action": "review same-heading semantic collisions",
-          "repair_class": "manual-with-provenance"
-        },
-        {
-          "action": "remove entries without named destination",
-          "repair_class": "forbidden"
-        }
-      ],
-      "portability_tier": "repo-local-contract",
-      "owner_reviewer_route": "consolidation + docs-adr"
-    },
-    {
       "id": "memory-active-patterns",
       "path": ".agent/memory/active/patterns/",
       "plane": "memory",

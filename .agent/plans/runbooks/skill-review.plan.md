@@ -60,7 +60,7 @@ pass across every skill with new lines; this runbook is for one skill read whole
 2. `agent` — **Read the record.** The skill's `logs/use.jsonl` line by line. State every
    count by platform and by period before reading anything from it: lines from an older
    platform or an older text of the skill are a different population. Then search for the
-   skill's name in `.agent/memory/active/field-notes.md`, `.agent/memory/active/distilled.md`,
+   skill's name in `.agent/memory/active/field-notes.md`,
    `.agent/state/collaboration/shared-comms-log.md` with `comms-archive/`, and
    `.agent/memory/operational/threads/`. Read whole every hit that judges the skill's text
    or effect; a hit that only names the skill in passing is counted and left.

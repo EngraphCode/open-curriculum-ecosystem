@@ -232,7 +232,7 @@ with any refinements absorbed from the second instance.
   this PDR as the governing protocol.
 - The closeout consolidation discipline is updated: agents at
   session close read their own session's failure-mode events from
-  the comms substrate and consolidate them into capture / distilled
+  the comms substrate and consolidate them into capture
   entries as appropriate, rather than capturing fresh.
 
 ### Forbidden
