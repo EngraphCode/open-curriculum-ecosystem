@@ -104,10 +104,15 @@ export async function readGround(
   if (!plans.ok) {
     return plans;
   }
+  const ended = await readTree(fileSystem, path.join(folder, 'plans-that-ended'), isPage);
+  if (!ended.ok) {
+    return ended;
+  }
   const records = await readTree(fileSystem, path.join(folder, 'records'), isPage);
   return records.ok
     ? ok({
         plans: toMap(plans.value),
+        ended: toMap(ended.value),
         records: toMap(records.value),
         ontology: ontology.value,
         facts: facts.value,

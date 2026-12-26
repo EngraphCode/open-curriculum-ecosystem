@@ -227,7 +227,7 @@
             { "do": "another repository is read" },
             { "listOf": "example", "readWith": ["example", "another"] },
             { "do": "a repair of its own stands in the other repository" },
-            { "in": "another/work-plans/alone.md", "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}", "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {strat-c}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new" }
+            { "in": "another/work-plans/alone.md", "from": "kind: new work\nserves:\n  - id: b000000a-0000-7000-8000-000000000037\n    plan: {shelf}", "to": "kind: maintenance\nrestores:\n  - id: b000000a-0000-7000-8000-000000000037\n    criterion: {yard-c}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new" }
           ]
         }
       ],

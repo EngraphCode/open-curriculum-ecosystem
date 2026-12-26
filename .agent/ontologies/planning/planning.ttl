@@ -815,10 +815,10 @@ plan:reconsiderWhen a owl:DatatypeProperty ;
 plan:advisory a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-74d5-9f3c-830acf20f080" ;
   rdfs:label "advisory"@en ;
-  skos:definition "The address at which the critical advisory is published."@en ;
+  skos:definition "The critical advisory, by its number or its address on a public list of advisories."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range xsd:string ;
-  skos:example "https://github.com/advisories/GHSA-0000-0000-0000" .
+  skos:example "https://github.com/advisories/GHSA-c2qf-rxjj-qqgw" .
 
 plan:estimateMinutes a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-734b-b245-0369e5b29aa5" ;

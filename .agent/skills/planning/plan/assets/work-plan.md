@@ -54,9 +54,9 @@ restores:
   # The `id` of the thing in use that the link leads to.
   # An entry of `restores` has either one `criterion` or one `thing`, by its `id`.
   thing:
-# The address at which the critical advisory is published.
-# A plan with `restores` and `kind: critical advisory` has exactly one `advisory`, a web address that starts with https://, and any other plan has none.
-# Such as `https://github.com/advisories/GHSA-0000-0000-0000`.
+# The critical advisory, by its number or its address on a public list of advisories.
+# A plan with `restores` and `kind: critical advisory` has exactly one `advisory`, and any other plan has none.
+# Such as `https://github.com/advisories/GHSA-c2qf-rxjj-qqgw`.
 advisory:
 # How long the work is expected to take, from the agent's start until its own proofs pass.
 # `estimate_minutes` is one whole number from 1 to 10, without quotes. Work that takes longer is split along its concepts into at least two work plans.

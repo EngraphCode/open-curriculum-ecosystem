@@ -76,9 +76,14 @@
         {
           "at": ["example/work-plans/alone.md"],
           "changes": [
+            { "in": "example/strategic-plans/first-loans.md", "from": "{{strategic plan agreed}}", "to": "" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": "state: done\n" },
+            { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
+            { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n" },
+            { "keep": "agreement", "of": "example/delivery-plans/shelf.md" },
             { "do": "a second work plan like that of the list" },
-            { "in": "example/work-plans/alone.md", "from": "{{new work for the shelf}}", "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {strat-c}" },
-            { "in": "example/strategic-plans/first-loans.md", "from": "{{strategic plan agreed}}", "to": "" }
+            { "in": "example/work-plans/alone.md", "from": "{{new work for the shelf}}", "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {strat-c}" }
           ]
         },
         {
@@ -132,7 +137,7 @@
         ],
         [
           { "do": "a second work plan like that of the list" },
-          { "in": "example/work-plans/alone.md", "from": "{{new work for the shelf}}", "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://example.org/advisories/1" }
+          { "in": "example/work-plans/alone.md", "from": "{{new work for the shelf}}", "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw" }
         ],
         [
           { "do": "a second work plan like that of the list" },
@@ -144,11 +149,11 @@
         ],
         [
           { "do": "a second work plan like that of the list" },
-          { "in": "example/work-plans/alone.md", "from": "{{new work for the shelf}}", "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {strat-c}" }
+          { "in": "example/work-plans/alone.md", "from": "{{new work for the shelf}}", "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}" }
         ],
         [
           { "do": "a second work plan like that of the list" },
-          { "in": "example/work-plans/alone.md", "from": "{{new work for the shelf}}", "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {strat-c}\nadvisory: https://example.org/advisories/1" }
+          { "in": "example/work-plans/alone.md", "from": "{{new work for the shelf}}", "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw" }
         ]
       ]
     },
@@ -608,7 +613,7 @@
           "changes": [
             { "do": "a second work plan like that of the list" },
             { "do": "that work plan is maintenance that he agreed" },
-            { "in": "example/work-plans/alone.md", "from": "    thing: {thing}", "to": "    criterion: {strat-c}" },
+            { "in": "example/work-plans/alone.md", "from": "    thing: {thing}", "to": "    criterion: {yard-c}" },
             { "in": "example/work-plans/alone.md", "from": "state: open\n", "to": "state: done\n" },
             { "agree": "example/work-plans/alone.md" },
             { "mainHeldThis": true },

@@ -43,6 +43,7 @@ The families of the rules that are queries:
 | `paths`        | The files that a plan names, and where the plan itself is            |
 | `repositories` | Which repositories a run reads together                              |
 | `states`       | The state of a plan beside the one it had, and those around it       |
+| `upkeep`       | What a repair restores, and when it may start                        |
 | `writes`       | What two plans change, and how they are related                      |
 
 A new file in `rules/` makes a new family, and is read with no other change.
@@ -172,6 +173,10 @@ head of that file, under a name in plain words that says what the block does:
 
 - `texts` holds texts. A change names one in its `from`, `to` or `text`, as `{{shelf agreed}}`.
 - `steps` holds rows of changes. A case names one among its changes, as `{ "do": "the book is written out" }`.
+
+A repair restores what was delivered before, and nothing of the base set has been. So `cases/plans-that-ended/` holds a
+strategic plan that is done, with its work. A case that names one of its files or ids, such as `{yard-c}`, its
+criterion, has those plans too, on main as well as today. No other case has them.
 
 A name with one curly bracket on each side, such as `{shelf}`, is that of an id in `cases/ground.json`. A name that the
 file does not have is refused, and so are a block that no case uses and a text that names another. When a block is

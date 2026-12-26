@@ -19,7 +19,7 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 | A batch of maintenance the size of a delivery plan | A delivery plan that `serves` the strategic plan that it keeps, while that is open |
 | Other maintenance of one thing                     | A work plan that `restores`                                                        |
 
-- **`restores` names one thing, by its `id`:** as `criterion`, one of a strategic plan, whether that plan has ended or not; or as `thing`, a thing in use. A thing in use has a file of its own, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`.
+- **`restores` names one thing, by its `id`:** as `criterion`, one of a strategic plan that has been accepted, since the plan is `done` or a delivery plan that is `done` advanced the criterion; or as `thing`, a thing in use. A thing in use has a file of its own, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`.
 - **A job card** for a step of a work plan that `restores` serves that work plan.
 - **A batch of maintenance** counts against the appetite of the strategic plan that it serves, with no recorded advance. It need not name a criterion in `advances`.
 - **Upkeep bigger than one delivery plan** goes to the owner. There is no standing initiative or plan for upkeep.

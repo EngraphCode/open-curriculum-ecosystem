@@ -212,8 +212,8 @@
           "changes": [
             {
               "ontology": "planning.ttl",
-              "from": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The address at which the critical advisory is published.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;\n  rdfs:range xsd:string ;\n  skos:example \"https://github.com/advisories/GHSA-0000-0000-0000\" .",
-              "to": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The address at which the critical advisory is published.\"@en ;\n  rdfs:range xsd:string ;\n  skos:example \"https://github.com/advisories/GHSA-0000-0000-0000\" ."
+              "from": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The critical advisory, by its number or its address on a public list of advisories.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;\n  rdfs:range xsd:string ;\n  skos:example \"https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\" .",
+              "to": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The critical advisory, by its number or its address on a public list of advisories.\"@en ;\n  rdfs:range xsd:string ;\n  skos:example \"https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\" ."
             }
           ],
           "also": [
@@ -229,8 +229,8 @@
           "changes": [
             {
               "ontology": "planning.ttl",
-              "from": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The address at which the critical advisory is published.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;\n  rdfs:range xsd:string ;\n  skos:example \"https://github.com/advisories/GHSA-0000-0000-0000\" .",
-              "to": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The address at which the critical advisory is published.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;\n  rdfs:comment \"None\" ;\n  skos:example \"https://github.com/advisories/GHSA-0000-0000-0000\" ."
+              "from": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The critical advisory, by its number or its address on a public list of advisories.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;\n  rdfs:range xsd:string ;\n  skos:example \"https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\" .",
+              "to": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The critical advisory, by its number or its address on a public list of advisories.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;\n  rdfs:comment \"None\" ;\n  skos:example \"https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\" ."
             }
           ],
           "also": [
