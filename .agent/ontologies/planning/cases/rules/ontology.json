@@ -50,6 +50,13 @@
           ]
         },
         {
+          "at": ["in no plan (https://example.org/oce/planning#advisory)"],
+          "changes": [
+            { "ontology": "planning.ttl", "from": "\"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;", "to": "\"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" , \"01a2ae99-3b9c-74d5-9f3c-830acf20f081\" ;" },
+            { "stampOntology": true }
+          ]
+        },
+        {
           "at": [
             "in no plan (https://example.org/oce/planning#onMain)"
           ],
