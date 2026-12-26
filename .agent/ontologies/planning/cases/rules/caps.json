@@ -1,4 +1,29 @@
 {
+  "steps": {
+    "another repository is read with this one, and each names the other": [
+      {
+        "repository": "another"
+      },
+      {
+        "write": "another/vision.md",
+        "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\n  name: another\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+      },
+      {
+        "listOf": "example",
+        "readWith": [
+          "example",
+          "another"
+        ]
+      },
+      {
+        "listOf": "another",
+        "readWith": [
+          "another",
+          "example"
+        ]
+      }
+    ]
+  },
   "cases": [
     {
       "rule": "cap-delivery-plans",
@@ -1402,6 +1427,13 @@
               "in": "example/delivery-plans/more-3.md",
               "from": "criterion: {strat-c2}",
               "to": "criterion: b0000010-0000-7000-8000-00000000000d"
+            },
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "move": "example/delivery-plans/more-3.md",
+              "to": "another/delivery-plans/more-3.md"
             }
           ],
           "also": [
@@ -1711,6 +1743,13 @@
               "in": "example/strategic-plans/more-9.md",
               "from": "state: active\nplace: 1",
               "to": "state: active\nplace: 9"
+            },
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "move": "example/strategic-plans/more-9.md",
+              "to": "another/strategic-plans/more-9.md"
             }
           ]
         }
@@ -1907,6 +1946,13 @@
               "in": "example/initiatives/more-3.md",
               "from": "state: active\npriority: 1",
               "to": "state: active\npriority: 4"
+            },
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "move": "example/initiatives/more-3.md",
+              "to": "another/initiatives/more-3.md"
             }
           ]
         }
@@ -1983,6 +2029,13 @@
               "in": "example/initiatives/more-3.md",
               "from": "state: active\npriority: 1",
               "to": "state: inactive\npriority: 4"
+            },
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "move": "example/initiatives/more-3.md",
+              "to": "another/initiatives/more-3.md"
             }
           ]
         }
@@ -2324,6 +2377,13 @@
             "in": "example/work-plans/more-1.md",
             "from": "kind: new work",
             "to": "kind: bug fix"
+          },
+          {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
+            "move": "example/delivery-plans/more-1.md",
+            "to": "another/delivery-plans/more-1.md"
           }
         ]
       ]
