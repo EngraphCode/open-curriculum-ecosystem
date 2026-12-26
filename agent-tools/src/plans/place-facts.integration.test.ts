@@ -113,7 +113,11 @@ describe('a wrong path', () => {
     ['no repository', '/lab/one.md', 'does not start with the name of a repository'],
     ['a web address', 'https://example.org/one', 'does not start with the name of a repository'],
     ['a pattern', 'alpha/lab/*.md', 'holds `*`, `?` or a back stroke'],
-    ['a pattern in braces', 'alpha/lab/{one,two}.md', 'holds brackets or braces'],
+    [
+      'a pattern in braces',
+      'alpha/lab/{one,two}.md',
+      'holds braces, and there is nothing of that name',
+    ],
     ['a back stroke', 'alpha/lab\\one.md', 'holds `*`, `?` or a back stroke'],
     ['a percent code', 'alpha/lab/two%20words.md', 'holds a percent code'],
     ['an invisible character', 'alpha/lab/o\u200Bne.md', 'holds the character U+200B'],
@@ -157,7 +161,7 @@ describe('a wrong path', () => {
   );
 
   it('is no pattern where nobody looked whether a file has that name', async () => {
-    const graph = await graphOf(typed('writes', 'beta/app/[slug].ts'));
+    const graph = await graphOf(typed('writes', 'beta/app/{slug}.ts'));
 
     expect(valuesOf(graph, 'placeFault')).toStrictEqual([]);
   });

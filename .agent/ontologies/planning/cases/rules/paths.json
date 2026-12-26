@@ -337,7 +337,12 @@
             {
               "in": "example/work-plans/list.md",
               "from": "{{the page that the list writes}}",
-              "to": "  - \"example/shelf/*.md\"\n"
+              "to": "  - \"example/app/*.test.ts\"\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{what the proof runs}}",
+              "to": "        runs: \"example/app/*.test.ts\"\n"
             }
           ]
         },
@@ -528,12 +533,14 @@
         ],
         [
           {
-            "place": "example/shelf/[name].md"
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - \"example/app/[slug].test.ts\"\n"
           },
           {
             "in": "example/work-plans/list.md",
-            "from": "{{the page that the list writes}}",
-            "to": "  - \"example/shelf/[name].md\"\n"
+            "from": "{{what the proof runs}}",
+            "to": "        runs: \"example/app/[slug].test.ts\"\n"
           }
         ]
       ]
