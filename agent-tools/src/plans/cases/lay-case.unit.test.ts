@@ -52,6 +52,24 @@ describe('a case', () => {
     expect(text).toMatch(AGREED);
   });
 
+  it('has nothing on main unless it says so', () => {
+    expect(lay(TITLE).main).toStrictEqual([]);
+  });
+
+  it('has on main what stood before, stamped as today is, and today what came after', () => {
+    const laid = lay(TITLE, { mainHeldThis: true }, { in: A, from: '# One', to: '# Two' });
+
+    expect(laid.main).toStrictEqual(lay(TITLE).plans);
+    expect(textOf(laid)).toBe(textOf(lay(TITLE, { in: A, from: '# One', to: '# Two' })));
+  });
+
+  it('keeps on main a plan that is taken away after it', () => {
+    const laid = lay({ mainHeldThis: true }, { remove: A });
+
+    expect(laid.main.map(({ path }) => path)).toStrictEqual(['a.md']);
+    expect(laid.plans).toStrictEqual([]);
+  });
+
   it('keeps the version or the agreement where it is told to', () => {
     const version = textOf(lay(TITLE, { keep: 'version', of: A }));
     const agreement = textOf(lay(TITLE, { keep: 'agreement', of: A }));

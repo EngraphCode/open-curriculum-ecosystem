@@ -12,6 +12,7 @@ import {
   TWIN,
 } from '../test-helpers/ontology-tree.js';
 import { treeOf } from '../test-helpers/tree.js';
+import { PLAN } from '../vocabulary.js';
 import { runCasesCommand } from './cases-command.js';
 
 const files = { ...ontologyTree, ...caseFiles };
@@ -43,6 +44,24 @@ describe('the run of the cases', () => {
       output: ['cases: OK (1 rules, 3 sets of plans).', 'themes: OK (1 as on the page).'],
       errors: [],
     });
+  });
+
+  it('lets a rule compare the plans with those that main held', async () => {
+    const asked = `PREFIX plan: <${PLAN}>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+SELECT ?subject (sh:Violation AS ?severity) ("it had another title" AS ?message)
+WHERE { ?subject plan:title ?is . GRAPH plan:onMain { ?subject plan:title ?was } FILTER(?is != ?was) }`;
+    const retitled = { in: 'alpha/work-plan.md', from: 'title: Write', to: 'title: Read' };
+    const { errors } = await run({
+      '/repo/.agent/ontologies/planning/queries/rules/title-changed.rq': asked,
+      ...casesOf(
+        'title-changed',
+        { at: ['alpha/work-plan.md'], changes: [{ mainHeldThis: true }, retitled] },
+        [retitled, { mainHeldThis: true }],
+      ),
+    });
+
+    expect(errors.filter((line) => line.startsWith('title-changed, '))).toStrictEqual([]);
   });
 
   it('names each rule, and each fault of the loader, that has no case', async () => {

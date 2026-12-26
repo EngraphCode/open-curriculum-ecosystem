@@ -11,6 +11,7 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import { answersOf, type Answers } from './answers.js';
 import type { PlanningGraph } from './build-graph.js';
+import { dataOf } from './main-facts.js';
 import type { CouldNotRunError } from './command-result.js';
 import {
   LEFT_BY_MACOS,
@@ -85,10 +86,10 @@ function askEach(
 
 /** Ask every answer query of the plans of one run, and join what they say. */
 export function askAnswers(
-  { quads, origins }: PlanningGraph,
+  graph: PlanningGraph,
   queries: AnswerQueries,
 ): Result<Answers, CouldNotRunError> {
-  const rows = withGraph(quads, (graph) => askEach(graph, queries));
+  const rows = withGraph(dataOf(graph), (open) => askEach(open, queries));
   if (!rows.ok) {
     return rows;
   }
@@ -101,6 +102,6 @@ export function askAnswers(
       idle: rowsOf('idle'),
       map: rowsOf('map'),
     },
-    origins,
+    graph.origins,
   );
 }

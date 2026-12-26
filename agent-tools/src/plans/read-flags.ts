@@ -47,8 +47,9 @@ Options (none is required):
                                    plans name are looked for. That of each root is found by itself.
   --records <repository>=<folder>  A folder that holds decision records or things in use of a
                                    repository. May be given more than once.
-  --against <commit>               The commit that each plan has to have kept its id since.
-                                   Default: ${MAIN}
+  --against <commit>               Main, or a commit of it. The plans are compared with those at the
+                                   commit where the branch left it or, on main itself, at the commit
+                                   before the merge. Default: ${MAIN}
   --map                            Print last what serves what, as a nested list of the plans.
   --stamp                          Write into each plan an id for each \`id: new\`, and a new
                                    \`version\` where the text has changed, and check nothing.

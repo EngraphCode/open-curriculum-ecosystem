@@ -17,6 +17,7 @@ import {
   type PlanningOntology,
   type RelationError,
 } from './build-graph.js';
+import { dataOf } from './main-facts.js';
 import type { PlaceFinder } from './find-places.js';
 import { inWords } from './in-words.js';
 import { fileOf, placesOf, type Place } from './places.js';
@@ -97,7 +98,7 @@ export async function findFaults(
   now?: string,
 ): Promise<Result<readonly PlanFault[], RulesError>> {
   const found = await check({
-    data: graph.quads,
+    data: dataOf(graph),
     shapes,
     ruleQueries,
     values: now === undefined ? {} : { now: literal(now, namedNode(XSD_DATE_TIME)) },

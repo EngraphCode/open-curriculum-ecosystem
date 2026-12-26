@@ -94,6 +94,10 @@ address given as a context is refused.
     `and more` on the next line, is held as "and more";
   - a later line that begins with `#` and a space: `title: Mended in`, with
     `# 12` on the next line, is held as "Mended in".
+- **Files of another time.** With `asFarAsItGoes`, a file need not have today's form: each field,
+  part and section that the form cannot take is left out and named in `leftOut`, and the rest is
+  read. A link to none of the files is no fault then. A file with no front matter, with YAML that
+  cannot be read, with a field typed twice, with no id or with the id of another is refused all the same.
 
 The names of the faults are in
 [`src/front-matter/types.ts`](src/front-matter/types.ts). A fault's `cause`, where

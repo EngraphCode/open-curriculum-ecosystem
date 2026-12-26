@@ -3,6 +3,7 @@
 @prefix plan: <https://example.org/oce/planning#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
@@ -31,6 +32,7 @@ rdfs:label a plan:BorrowedTerm ; rdfs:comment "The name of a term for a reader."
 rdfs:range a plan:BorrowedTerm ; rdfs:comment "What the values of a property are." .
 rdfs:subClassOf a plan:BorrowedTerm ; rdfs:comment "The wider class of a class." .
 rdfs:subPropertyOf a plan:BorrowedTerm ; rdfs:comment "The wider property of a property." .
+sd:Graph a plan:BorrowedTerm ; rdfs:comment "The type of a graph that stands beside the plans of today." .
 sh:NodeShape a plan:BorrowedTerm ; rdfs:comment "A rule on a node." .
 sh:PropertyShape a plan:BorrowedTerm ; rdfs:comment "A rule on the values of a property." .
 sh:Violation a plan:BorrowedTerm ; rdfs:comment "The one severity of a rule: a refusal." .

@@ -59,7 +59,7 @@ async function graphSavedWith(end: string, ...lines: readonly string[]): Promise
   const text = typedText.replaceAll('\n', end);
   const plans = [{ repository: 'alpha', path: 'one.md', text }];
   return unwrap(
-    await buildGraph({ repositories: ['alpha'], plans, records: [] }, ontology, places),
+    await buildGraph({ repositories: ['alpha'], plans, records: [], main: [] }, ontology, places),
   );
 }
 

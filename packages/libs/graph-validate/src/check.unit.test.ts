@@ -126,11 +126,11 @@ describe('check, with shapes', () => {
     );
   });
 
-  it('checks all the graphs of the data as one', async () => {
+  it('judges nothing that stands in a graph of its own', async () => {
     const type = namedNode('http://www.w3.org/1999/02/22-rdf-syntax-ns#type');
     const data = [
-      quad(namedNode(ex('a')), type, namedNode(ex('Plan')), namedNode(ex('graph-1'))),
-      quad(namedNode(ex('a')), namedNode(ex('name')), literal('A'), namedNode(ex('graph-2'))),
+      quad(namedNode(ex('a')), type, namedNode(ex('Plan')), namedNode(ex('past'))),
+      quad(blankNode('b'), namedNode(ex('name')), literal('B'), namedNode(ex('past'))),
       quad(blankNode('b'), type, namedNode(ex('Plan'))),
     ];
     const shapes = turtle(`

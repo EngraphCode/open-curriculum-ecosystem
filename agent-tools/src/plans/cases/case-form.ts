@@ -22,6 +22,8 @@ const change = z.union([
   z.strictObject({ agree: z.string() }),
   /** Say which id the file had on the main branch. */
   z.strictObject({ before: z.string(), id: z.string() }),
+  /** Let main have held the plans as they stand after the changes before this one. Without it, main held none. */
+  z.strictObject({ mainHeldThis: z.literal(true) }),
   /** Say that a place is there, or that none of a repository's files were looked in. */
   z.strictObject({ place: z.string() }),
   z.strictObject({ noPlace: z.string() }),
@@ -34,6 +36,22 @@ const change = z.union([
 ]);
 
 export type Change = z.output<typeof change>;
+
+/** Put the id in the place of each `{name}`. */
+export const putIds = (text: string, ids: Readonly<Record<string, string>>): string =>
+  text.replaceAll(/\{([a-z][a-z0-9-]*)\}/gu, (all, name: string) => ids[name] ?? all);
+
+/** Put the ids in a change. */
+export function withIds(change: Change, ids: Readonly<Record<string, string>>): Change {
+  const put = (text: string): string => putIds(text, ids);
+  if ('from' in change) {
+    return { ...change, from: put(change.from), to: put(change.to) };
+  }
+  if ('write' in change) {
+    return { ...change, text: put(change.text) };
+  }
+  return 'before' in change ? { ...change, id: put(change.id) } : change;
+}
 
 const refusal = z.strictObject({
   /** Where the rule refuses: a file, `all plans`, or the address of a part of the ontology. */

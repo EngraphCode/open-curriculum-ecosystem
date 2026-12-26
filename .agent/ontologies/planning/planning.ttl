@@ -3,6 +3,7 @@
 @prefix plan: <https://example.org/oce/planning#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
@@ -1178,6 +1179,11 @@ plan:findsPlace a owl:DatatypeProperty ;
   skos:definition "A file or a folder that a plan names, as it is named there, and that is in its repository."@en ;
   rdfs:domain owl:Ontology ;
   rdfs:range xsd:string .
+
+plan:onMain a sd:Graph ;
+  dcterms:identifier "01a2afde-949e-7128-86a7-bc80b6e2a073" ;
+  rdfs:label "on main"@en ;
+  skos:definition "What the plans of the main branch held, in a graph of its own. A plan has the same address there as in the plans that are checked. Only a query that says `GRAPH plan:onMain` finds anything of it."@en .
 
 # ---------------- what is said of a rule
 

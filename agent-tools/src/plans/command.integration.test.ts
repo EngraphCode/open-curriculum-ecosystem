@@ -1,6 +1,6 @@
 /** Proves, from source, what the plans command prints and how it ends, over a tree in memory. */
 
-import { err, ok } from '@oaknational/result';
+import { err } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import type { GitRunner } from '../coordination/git.js';
@@ -14,7 +14,6 @@ import {
   deliveryPlanText,
   NOW,
   shapesFile,
-  WORK_PLAN,
   workPlanText,
 } from './test-helpers/samples.js';
 import { treeOf, withSlashes } from './test-helpers/tree.js';
@@ -46,20 +45,6 @@ const noCommit =
       ? err(new Error('unknown revision'))
       : noPlansBefore(files)(args, cwd);
 
-/** Git over a commit that holds the work plan with its id. */
-const workPlanBefore =
-  (files: Tree): GitRunner =>
-  (args, cwd) => {
-    switch (args[0]) {
-      case 'ls-tree':
-        return ok('plans/work-plan.md\n');
-      case 'grep':
-        return ok(`abc:plans/work-plan.md\0${String(2)}\0id: ${WORK_PLAN}\n`);
-      default:
-        return noPlansBefore(files)(args, cwd);
-    }
-  };
-
 const plans = {
   '/plans/delivery-plan.md': deliveryPlanText,
   '/plans/work-plan.md': workPlanText(),
@@ -75,6 +60,16 @@ const withNoRule: Tree = {
   [`${IN}/shapes/.DS_Store`]: '',
   [`${IN}/queries/rules/.DS_Store`]: '',
 };
+
+/** What is said while the vocabulary of the samples has no terms for the marks. */
+const WAITS_FOR_TERMS =
+  'The ontology has no term yet for what was found out as Mark, agreementMark, markOf, textMark, so no rule can ask for it.';
+
+/** What is printed of a repository of which main had no lists yet. */
+const comparedWithMain = (repository: string): readonly string[] => [
+  `${repository}: compared with main as it stood at base`,
+  `${repository}: main has no .agent/plans/repositories.json there, so today's lists say which of its plans are read`,
+];
 
 interface Run extends CommandResult {
   readonly written: Tree;
@@ -117,6 +112,8 @@ describe('the check of plans', () => {
       output: [
         'alpha = /plans',
         'alpha: read with alpha, beta',
+        ...comparedWithMain('alpha'),
+        WAITS_FOR_TERMS,
         '',
         'Errors (1)',
         '- Write the terms (alpha/work-plan.md) at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]',
@@ -134,6 +131,8 @@ describe('the check of plans', () => {
       output: [
         'alpha = /plans',
         'alpha: read with alpha, beta',
+        ...comparedWithMain('alpha'),
+        WAITS_FOR_TERMS,
         '',
         'Errors (0)',
         'none',
@@ -196,7 +195,7 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
 
     const { output } = await runPlans(files, '--root', 'alpha=/plans');
 
-    expect(output.slice(3)).toStrictEqual([
+    expect(output.slice(output.indexOf('') + 1)).toStrictEqual([
       'Errors (2)',
       '- all plans: any-work: a class has a title [title]',
       '- in no plan (elsewhere): elsewhere: it is a text',
@@ -234,33 +233,18 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
 
     const { output } = await runPlans(files, '--root', 'beta=/two', '--root', 'alpha=../one');
 
-    expect(output.slice(0, 8)).toStrictEqual([
+    expect(output.slice(0, 12)).toStrictEqual([
       'alpha = ../one',
       'beta = /two',
       'alpha: read with alpha, beta',
       'beta: read with alpha, beta',
+      ...comparedWithMain('alpha'),
+      ...comparedWithMain('beta'),
       '',
       'Errors (2)',
       expect.stringMatching(/^- alpha\/a\.md: no-front-matter: /u),
       expect.stringMatching(/^- beta\/b\.md: no-front-matter: /u),
     ]);
-  });
-
-  it('gives each plan the id that its file had', async () => {
-    const shapes = shapesFile(
-      'before.ttl',
-      `rule:id-kept a sh:PropertyShape ; sh:targetClass plan:WorkPlan ;
-        sh:path plan:idBefore ; sh:maxCount 0 ; sh:message "it had an id" .`,
-    );
-    const files = { ...ontologyTree, ...plans, [`${IN}/shapes/before.ttl`]: shapes.text };
-    const { output } = await runWith(treeOf({ ...lists, ...files }), workPlanBefore(files), [
-      '--root',
-      'alpha=/plans',
-    ]);
-
-    expect(output.join('\n')).toContain(
-      '- Write the terms (alpha/work-plan.md): id-kept: it had an id',
-    );
   });
 });
 
@@ -299,7 +283,7 @@ describe('the plans of its own repository', () => {
     const { output } = await runPlans(files);
 
     expect(output[0]).toBe('open-curriculum-ecosystem = .agent/plans/tiers');
-    expect(output[4]).toMatch(/^- open-curriculum-ecosystem\/bad\.md: no-front-matter/u);
+    expect(output.join('\n')).toMatch(/^- open-curriculum-ecosystem\/bad\.md: no-front-matter/mu);
   });
 });
 

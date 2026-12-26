@@ -79,7 +79,7 @@ async function errorsOf(...plans: readonly string[]): Promise<readonly string[]>
     runGit: gitOver({ tops: ['/', '/repo/'], files }),
     fileSystem: { ...treeOf(files), writeFile: async () => undefined },
   });
-  return output.slice(3);
+  return output.slice(output.indexOf('') + 1);
 }
 
 describe('the faults that follow from another', () => {

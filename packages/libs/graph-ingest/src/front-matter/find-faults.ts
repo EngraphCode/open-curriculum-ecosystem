@@ -32,7 +32,8 @@ export async function findFaults(
   return [...faults.values()];
 }
 
-async function faultOf(
+/** Try one value alone, and say what is wrong with it. */
+export async function faultOf(
   leaf: FrontMatterLeaf,
   context: PlanContext,
   judge: Judge,

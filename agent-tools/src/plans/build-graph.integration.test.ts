@@ -41,7 +41,12 @@ const files = treeOf({
   '/repo/elsewhere/other-themes.ttl': themesOf('beta'),
 });
 
-const SAMPLES: PlanSet = { repositories: ['alpha', 'empty'], plans: plansOf(), records: [] };
+const SAMPLES: PlanSet = {
+  repositories: ['alpha', 'empty'],
+  plans: plansOf(),
+  records: [],
+  main: [],
+};
 
 /** The statements of the graph of some plans. */
 async function graphOf(
@@ -98,6 +103,7 @@ describe('the graph', () => {
         { repository: 'beta', path, text: workPlan?.text ?? '' },
       ],
       records: [],
+      main: [],
     });
 
     expect(graph).toContain(`${PLAN_BASE}${DELIVERY_PLAN} ${PLAN}readFrom alpha`);

@@ -66,7 +66,7 @@ async function tryRelation(
     if (!graph.ok) {
       return err({ name: 'bad-case', message: `${name} cannot be run: ${graph.error}` });
     }
-    const { stated } = graph.value;
+    const stated = [...graph.value.stated, ...graph.value.onMain];
     if (!isAsSaid(whole, stated, set, ids)) {
       const message = `${name} does not end as it says with the whole relation. Mend that first.`;
       return err({ name: 'bad-case', message });

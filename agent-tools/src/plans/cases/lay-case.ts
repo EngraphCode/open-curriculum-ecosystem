@@ -12,7 +12,7 @@ import type { TextFile } from '../file-system.js';
 import type { PlaceFinder } from '../find-places.js';
 import type { OntologyFiles } from '../read-ontology.js';
 import { stampedVersion } from '../stamp-ontology.js';
-import type { Change, GroundFacts } from './case-form.js';
+import { withIds, type Change, type GroundFacts } from './case-form.js';
 import { agreedAsItStands, copyOf, MINT, replaceOnce, retitled, stamped } from './case-text.js';
 
 /** What every case is laid over. */
@@ -26,6 +26,8 @@ export interface Ground {
 
 export interface LaidCase {
   readonly plans: readonly PlanText[];
+  /** The plans that main held. */
+  readonly main: readonly PlanText[];
   readonly records: readonly PlanText[];
   readonly repositories: readonly string[];
   readonly places: PlaceFinder;
@@ -40,6 +42,7 @@ interface Laying {
   readonly unread: Set<string>;
   readonly repositories: Set<string>;
   readonly kept: Set<string>;
+  main: readonly PlanText[];
   ontology: OntologyFiles;
 }
 
@@ -186,22 +189,6 @@ function makeWhole(laying: Laying, change: Change): Result<undefined, string> {
   return ok(undefined);
 }
 
-/** Put the id in the place of each `{name}`. */
-export const putIds = (text: string, ids: Readonly<Record<string, string>>): string =>
-  text.replaceAll(/\{([a-z][a-z0-9-]*)\}/gu, (all, name: string) => ids[name] ?? all);
-
-/** Put the ids in a change. */
-function withIds(change: Change, ids: Readonly<Record<string, string>>): Change {
-  const put = (text: string): string => putIds(text, ids);
-  if ('from' in change) {
-    return { ...change, from: put(change.from), to: put(change.to) };
-  }
-  if ('write' in change) {
-    return { ...change, text: put(change.text) };
-  }
-  return 'before' in change ? { ...change, id: put(change.id) } : change;
-}
-
 function layingOver({ plans, records, ontology, facts }: Ground): Laying {
   return {
     plans: new Map(plans),
@@ -211,24 +198,35 @@ function layingOver({ plans, records, ontology, facts }: Ground): Laying {
     unread: new Set(),
     repositories: new Set([...plans.keys()].map(repositoryOf)),
     kept: new Set(),
+    main: [],
     ontology,
   };
 }
+
+/** Every plan as it now stands, stamped. */
+const stampedPlans = ({ plans, kept }: Laying, ground: Ground): readonly PlanText[] =>
+  [...plans].map(([file, text]) =>
+    toPlanText(file, stamped(file, text, ground.plans.get(file), kept)),
+  );
 
 /** Lay the changes of a case over the base set, or say which of them cannot be made. */
 export function layCase(ground: Ground, changes: readonly Change[]): Result<LaidCase, string> {
   const laying = layingOver(ground);
   for (const change of changes) {
+    if ('mainHeldThis' in change) {
+      laying.main = stampedPlans(laying, ground);
+      continue;
+    }
     const made = make(laying, withIds(change, ground.facts.ids));
     if (!made.ok) {
       return made;
     }
   }
-  const { plans, records, before, places, unread, repositories, kept, ontology } = laying;
+  const { records, before, places, unread, repositories, main, ontology } = laying;
   return ok({
-    plans: [...plans].map(([file, text]) => {
-      const plan = toPlanText(file, stamped(file, text, ground.plans.get(file), kept));
-      const idBefore = before.get(file);
+    main,
+    plans: stampedPlans(laying, ground).map((plan) => {
+      const idBefore = before.get(`${plan.repository}/${plan.path}`);
       return idBefore === undefined ? plan : { ...plan, idBefore };
     }),
     records: [...records].map(([file, text]) => ({ ...toPlanText(file, text), isRecord: true })),

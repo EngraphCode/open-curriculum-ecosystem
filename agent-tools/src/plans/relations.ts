@@ -109,15 +109,20 @@ export function readRelations(
   return refusal === undefined ? relations : err(refusal);
 }
 
-/** The statements that the relations make of a graph, which may not state one of theirs itself. */
+/**
+ * The statements that the relations make of a graph, which may not state one of theirs itself.
+ *
+ * @param onMain - what main held, which has what the relations made of it in its own graph
+ */
 export function deriveFrom(
   stated: readonly Quad[],
+  onMain: readonly Quad[],
   relations: readonly ReadyRelation[],
 ): Result<readonly DerivedRelation[], GraphError> {
   const made = madeBy(relations);
   const own = stated.find(({ predicate }) => made.has(predicate.value));
   return own === undefined
-    ? derive(stated, relations)
+    ? derive([...stated, ...onMain], relations)
     : err({
         name: 'bad-relation',
         message: `It is stated that "${own.subject.value} ${own.predicate.value} ${own.object.value}", and only a relation makes that property. Take the statement out, and state what the relation reads.`,

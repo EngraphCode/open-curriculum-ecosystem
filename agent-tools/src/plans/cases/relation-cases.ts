@@ -18,8 +18,7 @@ import type { PlanCheck } from '../check-plans.js';
 import { inOrder } from '../in-order.js';
 import { QUERY_ENDING } from '../read-ontology.js';
 import { PLAN, PLAN_BASE } from '../vocabulary.js';
-import type { Change, RelationCases, RelationSet } from './case-form.js';
-import { putIds } from './lay-case.js';
+import { putIds, type Change, type RelationCases, type RelationSet } from './case-form.js';
 
 /** The name of a relation, from that of its file. */
 export const relationName = (file: string): string => posix.basename(file, QUERY_ENDING);
