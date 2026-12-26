@@ -979,7 +979,7 @@ plan:saidOn a owl:DatatypeProperty ;
   dcterms:identifier "01a2b321-db85-7c3b-8144-a90146760626" ;
   rdfs:label "on"@en ;
   skos:definition "The day on which it was said, where the record of the words gives no time."@en ;
-  skos:scopeNote "It takes the place of the time, which is not known. No time is made up for it, and no midnight."@en ;
+  skos:scopeNote "It is the day in UTC, with no zone. It takes the place of the time, which is not known. No time is made up for it, and no midnight."@en ;
   rdfs:domain plan:Wording ;
   rdfs:range xsd:date .
 
