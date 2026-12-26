@@ -12,11 +12,6 @@ rule:appetite-raised a plan:Rule ;
   rdfs:comment "Compares the appetite of each strategic plan with the one that the main branch has for it." ;
   sh:severity sh:Violation .
 
-rule:appetite-reached a plan:Rule ;
-  dcterms:identifier "01a2ae9d-fa6c-77e8-b938-454a408e2b82" ;
-  rdfs:comment "Compares the number of delivery plans started for an active strategic plan with its appetite, where each of them has ended." ;
-  sh:severity sh:Violation .
-
 rule:cap-active-initiatives a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6c-723f-91c4-22f553013936" ;
   rdfs:comment "Counts the active initiatives over every repository read." ;

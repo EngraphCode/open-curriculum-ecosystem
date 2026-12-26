@@ -89,6 +89,7 @@ async function answerLines(
     printed.requests,
     printed.requestsNotLookedUp,
     lists.get('requestList') ?? [],
+    lists.get('events') ?? [],
     printed.inProgress,
     printed.ready,
     printed.notReady,

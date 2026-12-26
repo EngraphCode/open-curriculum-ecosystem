@@ -18,6 +18,8 @@ SELECT ?id ?standing ?at ?words WHERE {
   ?request a plan:Request ; plan:standing/rdfs:label ?standing ;
     plan:hasWording [ plan:text ?words ; plan:saidAt|plan:saidOn ?said ] .
   BIND(STRAFTER(STR(?request), "/planning/") AS ?id) BIND(STR(?said) AS ?at) } ORDER BY ?at ?words`,
+  'events.rq': `${PREFIX}
+SELECT ?plan ?title ?event ?count WHERE { ?plan plan:happened ?event ; plan:title ?title BIND(3 AS ?count) }`,
   'candidates.rq': `${PREFIX}
 SELECT ?plan ?title WHERE { ?plan a plan:WorkPlan ; plan:title ?title }`,
   'blocked.rq': `${PREFIX}

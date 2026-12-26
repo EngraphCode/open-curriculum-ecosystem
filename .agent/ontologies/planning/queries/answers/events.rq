@@ -1,0 +1,48 @@
+# What has happened that is a reason to step back, and is no fault: a strategic plan under way has started as many delivery
+# plans as its appetite allows, and one thing was repaired three times or more. The thing is one in use, or a
+# criterion of a strategic plan. Maintenance keeps a thing in which nothing is broken, so it is no repair.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?plan ?title ?event ?count ?appetite ?criterion
+WHERE {
+  {
+    {
+      SELECT ?plan (COUNT(DISTINCT ?one) AS ?count)
+      WHERE {
+        ?one a plan:DeliveryPlan ;
+          plan:serves/plan:toPlan ?plan ;
+          plan:state/rdf:type/rdfs:subClassOf* plan:StartedState .
+      }
+      GROUP BY ?plan
+    }
+    ?plan a plan:StrategicPlan ;
+      plan:appetite ?appetite ;
+      plan:state ?state .
+    ?state rdf:type/rdfs:subClassOf* plan:StartedState .
+    FILTER NOT EXISTS { ?state rdf:type/rdfs:subClassOf* plan:EndedState }
+    FILTER(?count >= ?appetite)
+    BIND("appetite" AS ?event)
+  } UNION {
+    {
+      SELECT ?thing (COUNT(DISTINCT ?repair) AS ?count)
+      WHERE {
+        ?repair plan:restores/(plan:toThing|plan:toCriterion) ?thing ;
+          plan:workKind ?kind ;
+          plan:state plan:done .
+        FILTER(?kind != plan:maintenance)
+      }
+      GROUP BY ?thing
+    }
+    FILTER(?count >= 3)
+    OPTIONAL {
+      ?holder plan:hasCriterion ?thing .
+      ?thing plan:text ?criterion .
+    }
+    BIND(COALESCE(?holder, ?thing) AS ?plan)
+    BIND("repaired" AS ?event)
+  }
+  ?plan plan:title ?title .
+}
+ORDER BY ?event ?title ?plan ?criterion
