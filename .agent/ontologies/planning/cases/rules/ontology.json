@@ -430,6 +430,66 @@
           "also": [
             "ontology-version at all plans"
           ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;",
+              "to": "rdfs:comment \"\" ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;",
+              "to": "rdfs:comment \" \" ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;",
+              "to": "rdfs:comment rdfs:label ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;",
+              "to": "rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" , \"\" ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [

@@ -11,7 +11,11 @@ WHERE {
     WHERE { ?subject a plan:Rule . OPTIONAL { ?subject rdfs:comment ?words } }
     GROUP BY ?subject
   }
-  FILTER(?said != 1 || NOT EXISTS { ?subject sh:severity sh:Violation })
+  FILTER(
+    ?said != 1
+    || NOT EXISTS { ?subject rdfs:comment ?text . FILTER(isLiteral(?text) && REGEX(STR(?text), "\\S")) }
+    || NOT EXISTS { ?subject sh:severity sh:Violation }
+  )
   BIND(sh:Violation AS ?severity)
-  BIND("Each rule has one `rdfs:comment`, which says what it calculates, and from what, and the severity `sh:Violation`. The ontology is at fault, and no plan." AS ?message)
+  BIND("Each rule has one `rdfs:comment`, which says in words what it calculates, and from what, and the severity `sh:Violation`. The ontology is at fault, and no plan." AS ?message)
 }
