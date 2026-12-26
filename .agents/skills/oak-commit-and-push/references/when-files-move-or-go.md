@@ -1,7 +1,7 @@
 # Commit And Push: when files move or go
 
-Read this when the change renames, deletes or stops tracking a file, or undoes many at once, or when a path that the
-default branch already holds is to be cleared. It is part of [the skill `commit-and-push`](../SKILL.md), whose
+Read this when the change renames, deletes or stops tracking a file, or undoes many at once; when you are about to move or
+delete any file on disk; or when a path that the default branch already holds is to be cleared. It is part of [the skill `commit-and-push`](../SKILL.md), whose
 Invariants hold here too.
 
 ## What you never do here
@@ -25,8 +25,8 @@ Invariants hold here too.
   records and other agents' edits each by itself. For a range, read `git diff --stat` of exactly that range: one with two
   dots mixes in the other side's changes, so use three (`A...B`).
 - **Read a generator or a build script before you run it to find a fault:** it may begin by deleting files.
-- **Files that the operating system leaves,** such as `.DS_Store`, are nobody's work: delete them where you find them, and keep
-  them in the ignore list.
+- **Files that the operating system leaves,** such as `.DS_Store`, are nobody's work, and an exception to the point on
+  files that you did not mean to make: delete them where you find them, and keep them in the ignore list.
 
 When you remove work, write what went and why in the field notes, or the next agent builds it again. In a message, say
 that a text was restored "verbatim" only when every restored line is unchanged.

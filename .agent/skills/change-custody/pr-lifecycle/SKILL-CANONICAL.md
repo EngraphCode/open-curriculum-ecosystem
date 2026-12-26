@@ -20,6 +20,7 @@ Every pull request, from before it is opened until it is merged and read once mo
 - **A gate that nobody can name is invented.** Before you say that something holds a pull request, name the rule, and what speaks against your reading. Where two clauses disagree, the owner's later word governs: mend the text, and do not ask him.
 - **Every comment is a claim to verify,** and an open finding comes before new work. After each push the whole reading is out of date: read it all again before you report anything.
 - **The record outlives the merge.** Check each reply before you post it: a false one misleads for good.
+- **Before each write to an outside service, ask whose name it will show.** Where a bot stands for us there, it goes out as the bot; if the bot cannot do it, stop and report it. How, and the few exceptions: [agent actions run as the bot](../../../reference/merge-bot.md#agent-actions-run-as-the-bot--attribution-by-identity).
 - **A human colleague's attention is the owner's to ask for.** Never request a review from one, assign, mention or question one without the owner's express word. An exception holds for that one time.
 - **The owner is told when it merges,** at that moment. If you arrive later and he has not been told, tell him.
 - **Reviewing one?** Post the first verified finding on it as soon as you have it, and say what follows. The review is what stands on the pull request, and not your notes.

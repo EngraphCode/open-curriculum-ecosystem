@@ -152,7 +152,7 @@ Codex reads skills from `.agents/skills/` per its current docs (with parent-walk
 to repo root); `.codex/skills/` is not used.
 
 Codex skills are invoked with `$skill-name` syntax (e.g. `$oak-plan`,
-`$oak-gates`) or selected through Codex's `/skills` built-in; repo-defined
+`$oak-commit-and-push`) or selected through Codex's `/skills` built-in; repo-defined
 workflows are not custom `/` commands. This follows the official
 [Codex skills](https://developers.openai.com/codex/skills) and
 [Codex CLI slash commands](https://developers.openai.com/codex/cli/slash-commands)

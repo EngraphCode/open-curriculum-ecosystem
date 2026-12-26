@@ -154,7 +154,7 @@ repository: it rewrites the project config whole.
 Codex custom workflows do not appear as project-defined slash commands.
 Codex's `/` popup is the built-in command surface; repo workflows in
 `.agents/skills/` are invoked through `/skills` or by typing a `$skill-name`
-mention such as `$oak-gates`.
+mention such as `$oak-commit-and-push`.
 
 Reviewer subagents are not skills. Skills add reusable task procedures to the
 current agent; project agents create separately configured agent roles.

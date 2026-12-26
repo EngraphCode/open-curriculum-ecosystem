@@ -18,7 +18,9 @@ both. The trailer `Co-Authored-By` names the model.
 - **The bot's address takes the id of the bot's user,** `<bot user id>+<bot login>[bot]@users.noreply.github.com`, read from GitHub's
   API, and not the id of the App: that one makes an address that belongs to no GitHub user.
 - **Remove a `user.*` that is set for one worktree** with `git config --worktree --unset-all user.name`, and the same for `user.email`.
-- **The hooks check the committer and not the author:** where `git var GIT_AUTHOR_IDENT` does not name the person, pass `--author`.
+- **The hooks check the committer and not the author:** where `git var GIT_AUTHOR_IDENT` does not name the person, pass `--author`,
+  with the name and address that `git config user.name` and `git config user.email` print, once you have seen that they are the
+  person's. A wrong name in a pushed commit stays.
 
 This prints the bot's two values:
 

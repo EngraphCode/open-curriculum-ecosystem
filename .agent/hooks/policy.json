@@ -154,7 +154,7 @@
           "match": "invocation",
           "concept": "worktree-destruction",
           "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
-          "reappraisal": "This deletes untracked files irrecoverably, including peers' in-flight work. List them with `git clean -n`, then remove by name, with plain `rm`, only the files you made."
+          "reappraisal": "This deletes untracked files irrecoverably, including peers' in-flight work. List them with `git clean -n`. Remove by name only drafts that you made on purpose in this session; name any other and ask."
         },
         {
           "pattern": "git checkout --",

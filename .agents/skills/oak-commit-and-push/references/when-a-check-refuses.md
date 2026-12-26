@@ -37,9 +37,10 @@ Invariants hold here too.
    but for the message check that it runs last.
 2. **Mend every fault that it names, wherever it is and whoever made it.** Mend the cause.
    - Leave a file that somebody is changing now to them, and tell them. If their uncommitted edits in a
-     checkout that you share fail the push check, never touch that tree: cut a clean detached worktree at your branch's tip
-     (`git worktree add --detach <path> <branch>`), install there, and push your commits from it by the usual push, with
-     `--branch <branch>`. Its hooks run in full.
+     checkout that you share fail the push check, never touch that tree: cut a new branch at your branch's tip, in a worktree of its
+     own (`git worktree add --no-track -b <branch>-clean <path> <branch>`), install and build there, push that branch by the
+     usual push, open its draft pull request, and close the old one with a pointer to it. Its hooks run in full. The bot's
+     push refuses a detached `HEAD`: never answer that with a plain `git push`.
    - Mend a fault in a file that nobody is changing, and tell its owner. In doubt whether it is settled, ask its writer first. If the file also holds their uncommitted edits, mend
      it on disk and do not commit it.
    - A file that you edit you leave clean, whoever made the fault in it.
@@ -112,8 +113,10 @@ For a whole run that neither will make:
 - **It rebuilds the built tools that others run from,** and may delete them first. In the primary checkout every live session is
   a user of them.
 - **Say "green" of the whole only from a run of the hook or of CI over its full scope,** and name that run. Where neither has
-  run, claim no green. A gate that ran on a part speaks for that part, and a check of files that the hook and CI leave out is
-  no gate run.
+  run, claim no green. A gate that ran on a part speaks for that part, and so does its warning
+  count: do not take over the narrower reach of somebody's earlier run.
+- **Ignored, generated and nested files are passed over in silence** by most checks. Before you call them clean, run the check
+  that fits them from inside their folder, and name what it covered. This is no gate run, so it may be made by hand.
 - **Cancelled is no result,** and no result is reported for a head that has been replaced.
 - One file, or the checks of one workspace, is no whole run, and a session alone waits for nobody.
 

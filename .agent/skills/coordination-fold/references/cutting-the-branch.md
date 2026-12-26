@@ -79,9 +79,9 @@ The script prints the branch, its worktree and the time of the cut. Make that wo
 (`set-up-worktree-lane`, step 3). Once that has succeeded, run
 `pnpm agent-tools merge-bot push --branch <branch>` in it, in a call of its own.
 
-The push is the bot's, never a plain `git push`; a checkout with no bot configured pushes on
-its operator's credential
-([`pr-lifecycle` phase 1](../../change-custody/pr-lifecycle/references/phase-1-before-opening.md), item 2).
+The push is the bot's, never a plain `git push`; only where the clone's primary
+checkout has no bot set up does it go out on the operator's credential
+([`commit-and-push`](../../change-custody/commit-and-push/SKILL-CANONICAL.md), its last part).
 
 Resolve the base ONCE and pass the same full sha to both the mint and
 the cut: two separate resolutions of the default branch race a concurrent

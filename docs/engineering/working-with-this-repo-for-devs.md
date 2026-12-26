@@ -176,14 +176,13 @@ Your assurance does not rest on trusting an agent's self-report:
 The full vocabulary lives in [`.agent/skills/`](../../.agent/skills/) (canonical) with
 platform adapters alongside (for example `.claude/skills/`); these are the everyday ones:
 
-| Command               | What it does                                            |
-| --------------------- | ------------------------------------------------------- |
-| `/oak-start-right`    | Ground a session, solo or in a team                     |
-| `/oak-under-the-hood` | Orientation lens — answers, overviews, or a guided tour |
-| `/oak-checkpoint`     | Safe closeout at every session end                      |
-| `/oak-gates`          | Read a failed quality gate and fix what it names        |
-| `/oak-commit`         | Well-formed conventional commit with validation         |
-| `/oak-pr-lifecycle`   | Open a PR and shepherd it to a truly green merge        |
+| Command                | What it does                                            |
+| ---------------------- | ------------------------------------------------------- |
+| `/oak-start-right`     | Ground a session, solo or in a team                     |
+| `/oak-under-the-hood`  | Orientation lens — answers, overviews, or a guided tour |
+| `/oak-checkpoint`      | Safe closeout at every session end                      |
+| `/oak-commit-and-push` | Commit, push, and mend what a check refuses             |
+| `/oak-pr-lifecycle`    | Open a PR and shepherd it to a truly green merge        |
 
 (In Codex the same skills are invoked as `$oak-…`.)
 

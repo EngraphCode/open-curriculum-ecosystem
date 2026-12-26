@@ -64,8 +64,16 @@ commit's id. From then on commit in a worktree of your own.
 
 ## A commit landed on the wrong branch
 
-For the default branch, Invariant 2 of the main page says what to do. For any other, force nothing: no `git branch -f`,
-reset or rebase.
+Force nothing: no `git branch -f`, reset or rebase.
+
+**On the default branch:**
+
+1. Keep the commits: `git fetch origin`, then `git branch <name> main`. Never push them from the default branch.
+2. Land what is wanted from that new branch by a pull request, merged with a merge commit.
+3. Then local `main` fast-forwards: `git merge --ff-only origin/main`. A commit that is not proved to be on the default
+   branch is discarded only at the human engineer's word.
+
+**On any other branch:**
 
 1. Keep both tips: `git branch keep-<date>-<name> <tip>`, once for each.
 2. Compare both ways: `git log <intended>..<tip>` and `git log <tip>..<intended>`.

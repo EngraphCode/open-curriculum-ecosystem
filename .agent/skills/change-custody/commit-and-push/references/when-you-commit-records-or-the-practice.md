@@ -21,6 +21,8 @@ your brief asks for one; say in your hand-back whether your starter's row stands
   go on the branch of the work that they belong to, or on the coordination branch. In the coordination worktree, name
   the files to the seat that runs git there, before your session ends. They need no pull request of their own,
   though a branch of work that has none yet still gets its draft.
+- **Where the checkout that pushes holds the comms stream,** render its page before the push, and post nothing but
+  heartbeats until the push ends: a message is an edit too.
 - **Only the human engineer's word to do no git act leaves them uncommitted.** Then name each file to him and to the next
   agent.
 - **The header** is `chore(continuity): land <YYYY-MM-DD> <agent name> session reflection`. The body names the threads,
@@ -50,7 +52,8 @@ your brief asks for one; say in your hand-back whether your starter's row stands
 
 ## A change that makes the Practice more general
 
-It has a trailer beside `Co-Authored-By`, in the commit that makes the change and never later:
+It has a trailer beside `Co-Authored-By`, in the commit that makes the change and never later from memory: whoever takes the
+Practice to another repository needs the reason, and that is what a later look at the commits cannot give.
 
 ```text
 Practice-Generalisation: <element> — <what became more general, and why>
@@ -60,6 +63,8 @@ Practice-Generalisation: <element> — <what became more general, and why>
   `.agent/skills/`, `.agent/directives/` and the copies made for each platform. A mend to this repository's own product or
   paths has none.
 - **What counts:** the element now works out what it used to list, asks the repository and not the disk, no longer names
-  its host, or states the general form.
+  its host, gives the concept in place of the number of a host's record, or states the general form.
 - **Write `(received)` after the element** if the text came from another repository.
 - **A long value** goes on in indented lines.
+- **Keep no list of these changes beside the commits:** it is read from the trailers. To whom one was offered, or who took
+  it, is no part of the trailer.

@@ -27,16 +27,15 @@ description: Commit finished work, push it, and mend what a check refuses, on Gi
    - To compare, use `git show <commit>:<path>` or a second worktree.
    - Undo only lines that you know you wrote, by editing them out. Never write an old version over a whole file, but by
      the grant on the page about files that move or go.
+   - Delete no file that you did not mean to make, even one that you made: name its path, its size and how it came there,
+     and ask. Of files that are in no commit, only the drafts that you made on purpose in this session are yours to delete.
    - Mend a commit with a new one. Undo one with `git revert`, on your own branch.
    - Only the human engineer's express word for that one act changes this, or he runs it himself. That he wants the
      result is not that word.
    - No word opens an amend, or a forced push to the default branch.
 2. **Make no commit of any kind on the default branch,** a merge and a cherry-pick included.
-   - Keep commits that you find there with `git fetch origin`, then `git branch <name> main`. Land what is wanted from
-     that branch by a pull request, merged with a merge commit. Then local `main` fast-forwards:
-     `git merge --ff-only origin/main`.
-   - Never push them from the default branch, and discard none that is not proved on the default branch without the human
-     engineer's word.
+   - Keep commits that you find there: the page on git giving no answer has the steps. Never push them from the default
+     branch, and discard none that is not proved on the default branch without the human engineer's word.
 3. **Skip no hook, by any means, and never propose it.** Only the human engineer starts that, and his word holds for
    that one commit or push alone. A standing ruling of his, once recorded, holds only in its exact scope, and only by
    the means that it names (`HUSKY=0`, never `--no-verify`). Every check that it names in the hooks' place blocks each
@@ -112,9 +111,8 @@ description: Commit finished work, push it, and mend what a check refuses, on Gi
    - For many files, give both commands a list that you have read, each file yours or a shared record, with
      `--pathspec-from-file`.
 6. **Check whose names it carries.** Where a bot stands for us, the author is the person and the committer the bot. If
-   `git var GIT_AUTHOR_IDENT` does not name the person, pass `--author`, with the name and address that
-   `git config user.name` and `git config user.email` print, once you have seen that they are the person's. A wrong
-   committer: step 2 of `set-up-worktree-lane`. Never make up an identity. A wrong name in a pushed commit stays.
+   `git var GIT_AUTHOR_IDENT` does not name the person, or the committer is wrong,
+   [who commits](../../../.agent/skills/set-up-worktree-lane/references/who-commits.md) has the cure. Never make up an identity.
 7. **Let the hook check.** Never run the gates by hand, before or beside a commit or push, unless a page below orders it
    for your case. Formatting and linting your own files by name as you write them, the tests of your own piece, and the
    message check are not that.
@@ -144,7 +142,7 @@ Read the page whole, before you act.
 | [When others' changes lie here](../../../.agent/skills/change-custody/commit-and-push/references/when-others-changes-lie-here.md) | The status, the difference or the staged list shows a change that you did not make |
 | [Before a merge commit](../../../.agent/skills/change-custody/commit-and-push/references/before-a-merge-commit.md) | Before `git merge` or `git pull`, and before you commit a merge |
 | [When git gives no answer](../../../.agent/skills/change-custody/commit-and-push/references/when-git-gives-no-answer.md) | Git reports a lock; a commit or a push hangs or was cut off; or a commit landed on the wrong branch, or with content or parents that you did not stage |
-| [When files move or go](../../../.agent/skills/change-custody/commit-and-push/references/when-files-move-or-go.md) | The change renames, deletes or stops tracking a file, or undoes many; or you clear a path that the default branch holds |
+| [When files move or go](../../../.agent/skills/change-custody/commit-and-push/references/when-files-move-or-go.md) | You are about to move or delete any file on disk; the change renames or stops tracking a file, or undoes many; or you clear a path that the default branch holds |
 | [When you commit records or the Practice](../../../.agent/skills/change-custody/commit-and-push/references/when-you-commit-records-or-the-practice.md) | The commit holds a file under `.agent/memory/` or `.agent/state/`, or makes a part of the Practice more general |
 | [Changing a check](../../../.agent/skills/change-custody/commit-and-push/references/changing-a-check.md) | You add, change or doubt a check, a hook or a guard, or write a list or a count that could be worked out |
 | [On ChatGPT Work cloud](../../../.agent/skills/change-custody/commit-and-push/references/on-chatgpt-work-cloud.md) | The host is ChatGPT Work cloud |
@@ -165,10 +163,10 @@ Read the page whole, before you act.
   [its own policy](../../../.agent/claude-harness-integrations/cloud-environment.md#git-hook-policy-for-claude-cloud-sessions-husky0).
 - **The message check:** `pnpm agent-tools:check-commit-message -F <file>`. The types are `build`, `chore`, `ci`, `docs`,
   `feat`, `fix`, `perf`, `refactor`, `revert`, `style` and `test`.
-- **The push:** `pnpm agent-tools merge-bot push --branch <name>`, never a plain `git push`. Where the checkout has no
-  bot, it is the person's own sign-in. In a lane without built tools, run the primary checkout's built
-  `agent-tools/dist/src/bin/agent-tools.js` with `node`, from the lane. Where the checkout that pushes holds the comms stream, render its page first, and
-  post nothing but heartbeats until the push ends: a message is an edit too.
+- **The push:** `pnpm agent-tools merge-bot push --branch <name>`, never a plain `git push`. Only where the
+  clone's primary checkout has no `.github/merge-bot.json` (a worktree never has one of its own) does the person's own
+  sign-in push. A bot that is set up there and fails is a stop. In a lane without built tools, run
+  the primary checkout's `agent-tools/dist/src/bin/agent-tools.js` with `node`, from the lane.
 - **Shared records,** under `.agent/memory/` and `.agent/state/`, anybody commits whole, by path, whoever wrote what is
   in them, and apart from code.
 - **When a skill's source has changed,** run `pnpm skills:generate`, and commit the copies with it.

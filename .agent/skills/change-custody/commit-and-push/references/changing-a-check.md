@@ -43,7 +43,7 @@ refused every push from one computer.
 
 ## Compute it, and keep no list by hand
 
-Keep no list, index, table or count by hand whose truth stands elsewhere: compute it. The list is wrong one day, and somebody
+Keep no list, index, table or count by hand whose truth stands elsewhere: compute it where it is used. The list is wrong one day, and somebody
 has to remember that it exists.
 
 - **The test:** could its entries come from what the repository already declares? Only where computing is truly impossible, hold
@@ -51,7 +51,10 @@ has to remember that it exists.
 - **A declaration that is itself the source is no such list:** a manifest, an ignore rule, a decision. Nor are logs, or fields
   that record identity.
 - **Work out the next number of a register** from what is there at the moment of writing, and freshness from the clock each time
-  that it is read.
+  that it is read, in every place that shows it and not only in the one that writes it. A status that somebody stored is no
+  proof that a thing is live.
+- **Take an id from what holds it, in the command that uses it,** and read the reference back once it is written. One typed from
+  memory looks right and names something else.
 
 ## Recompute, and compare
 
@@ -62,10 +65,12 @@ passes for years over an edited file.
 - **Keep run details,** such as the time and the commit, out of what is compared.
 - **If a check reads its own output,** fix the order in the command: generate, gather, check. Generate last, then correct the prose
   that speaks of the output, and read again what you wrote earlier in that round.
-- **Inside one instrument read a fact by one route.** Where two disagree, find which is right and remove the other.
+- **Inside one instrument read a fact by one route.** Where two disagree, find which is right and remove the other, and add no
+  third to reconcile them.
 - **To prove a parser, a converter, a generator or a count,** reach the expected value by another route than its own code. A
   clean round trip, or a copy of its logic, repeats its faults. A stored hash is simply worked out again in the same way.
 - **Count with a tested instrument:** the records of a thing are often not one to one with the thing.
+  Test also what its evidence describes: a figure read before a push speaks of the state before it.
 
 ## See it refuse once
 
