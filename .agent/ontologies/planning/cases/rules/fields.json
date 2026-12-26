@@ -1,0 +1,726 @@
+{
+  "steps": {
+    "all the work under the first loans is done": [
+      {
+        "remove": "example/delivery-plans/book.md"
+      },
+      {
+        "in": "example/work-plans/list.md",
+        "from": "state: open\n",
+        "to": "state: done\n"
+      },
+      {
+        "in": "example/work-plans/sign.md",
+        "from": "state: open\n",
+        "to": "state: done\n"
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "state: live\n",
+        "to": "state: done\n"
+      }
+    ],
+    "a test that names no file proves the first loans": [
+      {
+        "in": "example/strategic-plans/first-loans.md",
+        "from": "        kind: human judgement\n",
+        "to": "        kind: test\n"
+      },
+      {
+        "agree": "example/strategic-plans/first-loans.md"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "rule": "known-level",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "type: JobCard\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "type: JobCard\n",
+              "to": "type: Plan\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "type: JobCard\n",
+              "to": "type: Task\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "type: Initiative\n",
+              "to": "type: [Initiative, Plan]\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "copy": "example/work-plans/label.md",
+            "to": "example/work-plans/other.md",
+            "title": "Label the drawer"
+          },
+          {
+            "remove": "example/work-plans/other.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "page-title",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "# List the tools\n",
+              "to": "# List some tools\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "# List the tools\n\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List each tool\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "# List the tools\n",
+            "to": "# List each tool\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ticked-box",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "Write the page from the list of tools:\n\n- [x] by name\n- [ ] by size"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "It is made from the list of tools.",
+              "to": "It is made from the list of tools.\n\n* [X] The list is there."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "Write the page from the list of tools, by name.\n\n1. [x] by name"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "Write the page from the list of tools, by name.\n\n-  [x] by name"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "Write the page from the list of tools, by name.\n\n> - [x] by name"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "Write the page from the list of tools, by name.\n\n| Order | Chosen |\n| --- | --- |\n| By name | [x] |"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "Write the page from the list of tools, by name. The list is there [x]."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "Write the page from the list of tools, by name.\n\n- ☑ by name"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "Write the page from the list of tools, by name.",
+            "to": "Write the page from the list of tools:\n\n- [ ] by name\n- [ ] by size"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "Write the page from the list of tools, by name.",
+            "to": "Write the page from the list of tools, by name.\n\n```text\n- [x] by name\n```"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "Write the page from the list of tools, by name.",
+            "to": "Write the page from the list of tools, by name. Its first column is `[x]`, as [x](https://example.org/x) says."
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "field-datatype",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    question: In which order do the tools stand?\n",
+              "to": "    question: 7\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "place: 1\n",
+              "to": "place: \"1\"\n"
+            }
+          ],
+          "also": [
+            "strategic-plan-place at example/strategic-plans/first-loans.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: true\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    question: In which order do the tools stand?\n",
+            "to": "    question: \"7\"\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "relationship-range",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: {shelf}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    criterion: {strat-c}\n",
+              "to": "    criterion: {strat-p}\n"
+            }
+          ],
+          "also": [
+            "advances-parent at example/delivery-plans/shelf.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: {shelf}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "title: Put up the sign\n",
+              "to": "title: Put up the sign\nthemes: [gardening]\n"
+            }
+          ],
+          "also": [
+            "theme-not-listed at example/work-plans/sign.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {list-c}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: by-name\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: {record}\n"
+          }
+        ],
+        [
+          {
+            "remove": "example/find-by-name.md"
+          },
+          {
+            "remove": "example/find-by-number.md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "proof-names-run",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": ""
+            }
+          ],
+          "says": {
+            "example/work-plans/list.md": "The criterion \"The page holds every tool.\" has a proof of kind `test` with no `runs`, so nobody can see which check has to be in place before the rest of the work. Give in `runs` the file that is run, and if it is still to be made, name it in `writes` too."
+          }
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        kind: test\n",
+              "to": "        kind: observation\n"
+            }
+          ],
+          "says": {
+            "example/work-plans/list.md": "The criterion \"The page holds every tool.\" has a proof of kind `observation` with `runs`, and somebody makes that proof by looking, so no file is run for it. Take `runs` out, or where a program gives the answer, give the `kind` of that program: `test`, `lint` or `tool`."
+          }
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "        shows: The loans book names more than half of the households.\n",
+              "to": "        shows: The loans book names more than half of the households.\n        runs: example/tests/page.test.ts\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: example/tests/page.test.ts\n  - id: {new1}\n    text: The page has a title.\n    proofs:\n      - id: {new2}\n        kind: test\n        shows: It is so.\n  - id: {new3}\n    text: Each tool has one line.\n    proofs:\n      - id: {new4}\n        kind: test\n        shows: It is so.\n  - id: {new5}\n    text: The lines are by name.\n    proofs:\n      - id: {new6}\n        kind: test\n        shows: It is so.\n  - id: {new7}\n    text: Each line has a shelf.\n    proofs:\n      - id: {new8}\n        kind: test\n        shows: It is so.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        runs: example/scripts/pairs.ts\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "do": "a test that names no file proves the first loans"
+            },
+            {
+              "do": "all the work under the first loans is done"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: done\n"
+            },
+            {
+              "agree": "example/strategic-plans/first-loans.md"
+            }
+          ],
+          "says": {
+            "example/strategic-plans/first-loans.md": "The criterion \"A tool can be borrowed without asking its owner.\" has a proof of kind `test` with no `runs`, and this plan has ended with what it promised, so nobody can see what was run to show it. Give in `runs` the file that was run. Until there is one, leave the `state` as it was."
+          }
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "        kind: test\n",
+            "to": "        kind: observation\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "        runs: example/tests/page.test.ts\n",
+            "to": ""
+          }
+        ],
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "        kind: observation\n",
+            "to": "        kind: tool\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "        runs: example/tests/page.test.ts\n",
+            "to": "        runs: example/tests/page.test.ts\n  - id: {new1}\n    text: The page has a title.\n    proofs:\n      - id: {new2}\n        kind: test\n        shows: It is so.\n        runs: example/tests/page.test.ts\n  - id: {new3}\n    text: Each tool has one line.\n    proofs:\n      - id: {new4}\n        kind: lint\n        shows: It is so.\n        runs: example/tests/page.test.ts\n  - id: {new5}\n    text: The lines are by name.\n    proofs:\n      - id: {new6}\n        kind: tool\n        shows: It is so.\n        runs: example/tests/page.test.ts\n  - id: {new7}\n    text: Each line has a shelf.\n    proofs:\n      - id: {new8}\n        kind: observation\n        shows: It is so.\n"
+          }
+        ],
+        [
+          {
+            "do": "a test that names no file proves the first loans"
+          }
+        ],
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n",
+            "to": "        kind: test\n        shows: Somebody who knows no owner borrows a tool.\n        runs: example/tests/page.test.ts\n"
+          },
+          {
+            "agree": "example/strategic-plans/first-loans.md"
+          },
+          {
+            "do": "all the work under the first loans is done"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: done\n"
+          },
+          {
+            "agree": "example/strategic-plans/first-loans.md"
+          }
+        ],
+        [
+          {
+            "do": "a test that names no file proves the first loans"
+          },
+          {
+            "do": "all the work under the first loans is done"
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: done\n"
+          },
+          {
+            "agree": "example/strategic-plans/first-loans.md"
+          },
+          {
+            "mainHeldThis": true
+          }
+        ],
+        [
+          {
+            "do": "a test that names no file proves the first loans"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "all the work under the first loans is done"
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {strat-n}\n    criterion: {strat-c}\n"
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n",
+            "to": "  - id: {new2}\n    at: 2026-02-08T09:00:00Z\n"
+          },
+          {
+            "agree": "example/strategic-plans/first-loans.md"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "human-proof-below",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        kind: test\n",
+              "to": "        kind: human judgement\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        kind: tool\n",
+              "to": "        kind: human judgement\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        runs: example/scripts/pairs.ts\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "        kind: observation\n",
+            "to": "        kind: human judgement\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "comment-left",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "# The list was begun on Monday.\ntitle: List the tools\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "writes:\n  - example/shelf/list.md\n",
+              "to": "writes:\n  - example/shelf/list.md\n  # The guide is done.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\n",
+              "to": "# Two names are done.\nestimate_minutes: 2\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "Write the page from the list of tools, by name.",
+            "to": "Write the page from the list of tools, by name.\n\n<!-- Ask for the list. -->"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    answer: By name.\n",
+            "to": "    answer: \"By name, as list # 2 has it.\"\n"
+          }
+        ]
+      ]
+    }
+  ]
+}

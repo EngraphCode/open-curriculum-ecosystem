@@ -1,0 +1,16 @@
+# Compares the times of the wordings of a request that was replaced with those of the request that took its place.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:replacedBy ?later ;
+    plan:hasWording/plan:saidAt ?at .
+  ?later a plan:Request .
+  FILTER NOT EXISTS {
+    ?later plan:hasWording/plan:saidAt ?after .
+    FILTER(?after > ?at)
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND("A request is replaced only by one that was made after it, and no wording of the one in `replaced_by` is later than the last of this one. Give the `id` of the later request, mend the `at` of the wording that is wrong or, if this request still holds, take `replaced_by` out." AS ?message)
+}

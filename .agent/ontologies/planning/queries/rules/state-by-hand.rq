@@ -1,0 +1,44 @@
+# Compares the states that each rule, answer and relation names with those that it is said to mean, and looks for the reason.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    ?subject plan:namesTerm ?state .
+    ?state rdf:type/rdfs:subClassOf* plan:State .
+    FILTER NOT EXISTS { ?subject plan:meansState ?state }
+    BIND("names" AS ?does)
+    BIND("Ask for the kind of state that is meant, `plan:StartedState`, `plan:EndedState` or `plan:DroppedState`. Where the rule means this one state and no kind, say so with `plan:meansState`, and say why, for that state alone, with an `owl:Axiom` that has `plan:meansStateBecause`" AS ?mend)
+  } UNION {
+    ?subject plan:meansState ?state .
+    FILTER NOT EXISTS { ?subject plan:namesTerm ?state }
+    BIND("is said to mean" AS ?does)
+    BIND("It does not name it. Take the `plan:meansState` out" AS ?mend)
+  } UNION {
+    ?subject plan:meansState ?state .
+    FILTER NOT EXISTS {
+      ?why owl:annotatedSource ?subject ;
+        owl:annotatedProperty plan:meansState ;
+        owl:annotatedTarget ?state ;
+        plan:meansStateBecause ?reason .
+      FILTER(isLiteral(?reason) && REGEX(STR(?reason), "\\S"))
+      FILTER NOT EXISTS { ?why owl:annotatedSource ?another . FILTER(?another != ?subject) }
+      FILTER NOT EXISTS { ?why owl:annotatedTarget ?second . FILTER(?second != ?state) }
+    }
+    BIND("is said to mean" AS ?does)
+    BIND("No reason stands beside that for this state alone. Say why it means this state and no kind, in words, with an `owl:Axiom` that has `plan:meansStateBecause`" AS ?mend)
+  } UNION {
+    ?why plan:meansStateBecause ?words ;
+      owl:annotatedSource ?subject ;
+      owl:annotatedTarget ?state .
+    FILTER NOT EXISTS { ?subject plan:meansState ?state }
+    BIND("has a reason for" AS ?does)
+    BIND("It is not said to mean it. Say so with `plan:meansState`, or take the reason out" AS ?mend)
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("This rule or query ", ?does, " the state `", REPLACE(STR(?state), "^.*#", ""), "`. ", ?mend, ". The ontology is at fault, and no plan.") AS ?message)
+}

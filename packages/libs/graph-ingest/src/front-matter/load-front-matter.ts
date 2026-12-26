@@ -6,15 +6,20 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
+import type { PlanContext } from './expand.js';
+import { fitPlan } from './fit-plan.js';
+import { addressOfField } from './groups.js';
 import { loadPlan, type LoadedPlan, type ReadPlan } from './load-plan.js';
-import { addressesOf, readPlanIds } from './plan-ids.js';
+import { idsOf, readPlanIds, withoutNamelessParts } from './plan-ids.js';
 import { readContext } from './read-context.js';
-import { readFrontMatter } from './read-front-matter.js';
+import { readAsFarAsItGoes, readFrontMatter, type PlanFileParts } from './read-front-matter.js';
 import { badRepositories } from './repositories.js';
+import { typedValues } from './typed-values.js';
 import type {
   FrontMatterError,
   FrontMatterGraph,
   FrontMatterOptions,
+  LeftOutField,
   PlanFault,
   PlanOrigin,
   PlanText,
@@ -25,9 +30,11 @@ import type {
  *
  * On any fault it returns the faults of every file, and no graph. A link is
  * looked up only when the ids of every file could be read, since a link to a
- * file that could not be read is not known to be broken.
+ * file that could not be read is not known to be broken. Nor is it looked up
+ * where the files are read as far as they go, or are only a part of the set, and nor is one in a
+ * field that `mayLeadOutside` names.
  *
- * @param files - every file of the set, since a link may point to any of them
+ * @param files - every file of the set, since a link may point to any of them, unless `isPartOfSet` is given
  * @param options - the context, the base address and the headings a page may have
  */
 export async function loadFrontMatter(
@@ -42,10 +49,11 @@ export async function loadFrontMatter(
   if (unnameable.length > 0) {
     return err(unnameable);
   }
-  const read = files.map((file) => readPlan(file, options.headings));
+  const read = await readPlans(files, options, context.value);
   const plans = valuesOf(read);
-  const addresses = plans.flatMap(({ ids }) => addressesOf(ids, options.base));
-  const known = plans.length === files.length ? new Set(addresses) : undefined;
+  const addresses = plans.flatMap(({ ids }) => idsOf(ids).map((id) => `${options.base}${id}`));
+  const isWhole = plans.length === files.length && looksUpLinks(options);
+  const known = isWhole ? new Set([...addresses, ...addressesOutside(plans, options)]) : undefined;
   const loaded: Result<LoadedPlan, readonly FrontMatterError[]>[] = [];
   for (const plan of read) {
     loaded.push(
@@ -55,20 +63,70 @@ export async function loadFrontMatter(
     );
   }
   const faults = loaded.flatMap((plan) => (plan.ok ? [] : plan.error));
-  return faults.length > 0 ? err(faults) : ok(joinPlans(valuesOf(loaded)));
+  return faults.length > 0 ? err(faults) : ok(joinPlans(valuesOf(loaded), context.value));
+}
+
+/** Every address that is typed in a field whose link may lead to something that no file gives. */
+const addressesOutside = (
+  plans: readonly ReadPlan[],
+  { base, mayLeadOutside = new Set() }: FrontMatterOptions,
+): readonly string[] =>
+  plans
+    .flatMap(({ frontMatter }) => typedValues(frontMatter))
+    .filter(({ key }) => mayLeadOutside.has(key))
+    .map(({ value }) => `${base}${value}`);
+
+/** True where the files are the whole set, and each is read whole. */
+const looksUpLinks = ({
+  asFarAsItGoes = false,
+  isPartOfSet = false,
+}: FrontMatterOptions): boolean => !asFarAsItGoes && !isPartOfSet;
+
+/** Read every file, and fit one of another time to the context. */
+async function readPlans(
+  files: readonly PlanText[],
+  options: FrontMatterOptions,
+  context: PlanContext,
+): Promise<readonly Result<ReadPlan, readonly FrontMatterError[]>[]> {
+  const read: Result<ReadPlan, readonly FrontMatterError[]>[] = [];
+  for (const file of files) {
+    const plan = readPlan(file, options);
+    read.push(plan.ok && options.asFarAsItGoes ? ok(await fitPlan(plan.value, context)) : plan);
+  }
+  return read;
 }
 
 function readPlan(
-  { repository, path, text }: PlanText,
-  headings: readonly string[],
+  { repository, path, pathInGraph, text, idBefore, isRecord = false }: PlanText,
+  { headings, asFarAsItGoes = false }: FrontMatterOptions,
 ): Result<ReadPlan, readonly FrontMatterError[]> {
   const origin = { repository, path };
-  const parts = readFrontMatter(text, headings);
-  if (!parts.ok) {
-    return inFile(origin, parts);
+  const known = isRecord ? undefined : headings;
+  const read = asFarAsItGoes ? partsAsFar(text, known) : readFrontMatter(text, known);
+  if (!read.ok) {
+    return inFile(origin, read);
   }
-  const ids = readPlanIds(parts.value.frontMatter);
-  return ids.ok ? ok({ ...parts.value, origin, ids: ids.value }) : inFile(origin, ids);
+  const ids = readPlanIds(read.value.frontMatter);
+  return ids.ok
+    ? ok({ leftOut: [], ...read.value, origin, pathInGraph, ids: ids.value, idBefore, isRecord })
+    : inFile(origin, ids);
+}
+
+/** Read what a file has of today's form, or say why it cannot be told what it says. */
+function partsAsFar(
+  text: string,
+  headings: readonly string[] | undefined,
+): Result<PlanFileParts & Pick<ReadPlan, 'leftOut'>, readonly PlanFault[]> {
+  const read = readAsFarAsItGoes(text, headings);
+  if (!read.ok) {
+    return read;
+  }
+  const { parts, faults, unreadable } = read.value;
+  if (unreadable.length > 0) {
+    return err(unreadable);
+  }
+  const named = withoutNamelessParts(parts.frontMatter);
+  return ok({ ...parts, frontMatter: named.frontMatter, leftOut: [...faults, ...named.faults] });
 }
 
 /** Name the file beside each of its faults. */
@@ -83,13 +141,29 @@ function valuesOf<T, E>(results: readonly Result<T, E>[]): readonly T[] {
   return results.flatMap((result) => (result.ok ? [result.value] : []));
 }
 
+/** Say beside a field that is left out which property it is, where the context has one for it. */
+function withProperty(fault: PlanFault, context: unknown): Omit<LeftOutField, keyof PlanOrigin> {
+  const { key, under = [] } = fault;
+  const property = addressOfField(key === undefined ? under : [...under, key], context);
+  return property === undefined ? fault : { ...fault, property };
+}
+
 /** One graph of all the plans, and the file of every subject in it. */
-function joinPlans(plans: readonly LoadedPlan[]): FrontMatterGraph {
+function joinPlans(plans: readonly LoadedPlan[], { context }: PlanContext): FrontMatterGraph {
   const origins = new Map<string, PlanOrigin>();
   for (const { origin, subjects } of plans) {
     for (const subject of subjects) {
       origins.set(subject, origin);
     }
   }
-  return { quads: plans.flatMap(({ quads }) => quads), origins };
+  const pages = new Map(plans.map(({ address, forms }) => [address, forms]));
+  return {
+    quads: plans.flatMap(({ quads }) => quads),
+    origins,
+    pages,
+    typed: plans.map(({ origin, values }) => ({ ...origin, values })),
+    leftOut: plans.flatMap(({ origin, leftOut }) =>
+      leftOut.map((fault) => ({ ...withProperty(fault, context), ...origin })),
+    ),
+  };
 }

@@ -1,0 +1,27 @@
+# Counts, for each pull request of a delivery plan, the checkpoints of that plan that stand before it, and looks for one that stands before the pull request of another.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:DeliveryPlan .
+  {
+    {
+      SELECT ?subject ?change (COUNT(DISTINCT ?checkpoint) AS ?times)
+      WHERE {
+        ?subject plan:hasStage/plan:hasPullRequest ?change .
+        OPTIONAL {
+          ?subject plan:hasCheckpoint ?checkpoint .
+          ?checkpoint plan:comesBefore/plan:toPullRequest ?change .
+        }
+      }
+      GROUP BY ?subject ?change
+    }
+    FILTER(?times != 1)
+  } UNION {
+    ?subject plan:hasCheckpoint/plan:comesBefore/plan:toPullRequest ?change .
+    FILTER NOT EXISTS { ?subject plan:hasStage/plan:hasPullRequest ?change }
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND("Before each pull request of this plan stands one checkpoint, `before pull request`, whose `before` names it." AS ?message)
+}

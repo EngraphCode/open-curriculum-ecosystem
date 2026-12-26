@@ -1,0 +1,68 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Every term of another vocabulary that a query or a shape of this ontology may name, each with what it is there for.
+# A name that is not here is refused, since a wrong one finds nothing and says so to nobody. Look a new term up in its
+# own vocabulary, and then add it here with its reason.
+
+dcterms:identifier a plan:BorrowedTerm ; rdfs:comment "The UUID of each part of the ontology." .
+owl:annotatedProperty a plan:BorrowedTerm ; rdfs:comment "The property of the statement that an annotation is of, such as that a rule means a state." .
+owl:annotatedSource a plan:BorrowedTerm ; rdfs:comment "What the statement that an annotation is of is said of, such as a rule." .
+owl:annotatedTarget a plan:BorrowedTerm ; rdfs:comment "What the statement that an annotation is of says, such as the state that a rule means." .
+owl:Class a plan:BorrowedTerm ; rdfs:comment "The type of a class." .
+owl:DatatypeProperty a plan:BorrowedTerm ; rdfs:comment "The type of a property whose value is a text, a number or a time." .
+owl:ObjectProperty a plan:BorrowedTerm ; rdfs:comment "The type of a property whose value is a node." .
+owl:Ontology a plan:BorrowedTerm ; rdfs:comment "The type of the ontology itself." .
+owl:Thing a plan:BorrowedTerm ; rdfs:comment "The range of a property that leads to anything." .
+owl:allValuesFrom a plan:BorrowedTerm ; rdfs:comment "The class that holds every state of a level." .
+owl:disjointUnionOf a plan:BorrowedTerm ; rdfs:comment "The list of the six levels, of which each plan is one." .
+owl:inverseOf a plan:BorrowedTerm ; rdfs:comment "A second name for a property read backwards, which is refused." .
+owl:onProperty a plan:BorrowedTerm ; rdfs:comment "The property that a restriction on a level is about." .
+owl:unionOf a plan:BorrowedTerm ; rdfs:comment "The classes that a domain or a range joins." .
+owl:versionIRI a plan:BorrowedTerm ; rdfs:comment "The version of the ontology." .
+rdf:first a plan:BorrowedTerm ; rdfs:comment "The member that a cell of a list holds." .
+rdf:nil a plan:BorrowedTerm ; rdfs:comment "The end of a list." .
+rdf:rest a plan:BorrowedTerm ; rdfs:comment "The cell that follows in a list." .
+rdf:type a plan:BorrowedTerm ; rdfs:comment "What a thing is." .
+rdfs:comment a plan:BorrowedTerm ; rdfs:comment "What a rule calculates." .
+rdfs:domain a plan:BorrowedTerm ; rdfs:comment "The classes that have a property." .
+rdfs:label a plan:BorrowedTerm ; rdfs:comment "The name of a term for a reader." .
+rdfs:range a plan:BorrowedTerm ; rdfs:comment "What the values of a property are." .
+rdfs:subClassOf a plan:BorrowedTerm ; rdfs:comment "The wider class of a class." .
+rdfs:subPropertyOf a plan:BorrowedTerm ; rdfs:comment "The wider property of a property." .
+sd:Graph a plan:BorrowedTerm ; rdfs:comment "The type of a graph that stands beside the plans of today." .
+sh:NodeShape a plan:BorrowedTerm ; rdfs:comment "A rule on a node." .
+sh:PropertyShape a plan:BorrowedTerm ; rdfs:comment "A rule on the values of a property." .
+sh:Violation a plan:BorrowedTerm ; rdfs:comment "The one severity of a rule: a refusal." .
+sh:class a plan:BorrowedTerm ; rdfs:comment "The class of each value." .
+sh:closed a plan:BorrowedTerm ; rdfs:comment "Whether a node may have no other property." .
+sh:hasValue a plan:BorrowedTerm ; rdfs:comment "A value that has to be among the others." .
+sh:ignoredProperties a plan:BorrowedTerm ; rdfs:comment "The list of what a closed shape lets stand." .
+sh:in a plan:BorrowedTerm ; rdfs:comment "The values that are allowed." .
+sh:inversePath a plan:BorrowedTerm ; rdfs:comment "A property read backwards." .
+sh:maxCount a plan:BorrowedTerm ; rdfs:comment "The most values." .
+sh:maxInclusive a plan:BorrowedTerm ; rdfs:comment "The largest value." .
+sh:message a plan:BorrowedTerm ; rdfs:comment "What a rule says to the reader." .
+sh:minCount a plan:BorrowedTerm ; rdfs:comment "The fewest values." .
+sh:minInclusive a plan:BorrowedTerm ; rdfs:comment "The smallest value." .
+sh:node a plan:BorrowedTerm ; rdfs:comment "A shape that a node has to meet." .
+sh:not a plan:BorrowedTerm ; rdfs:comment "A shape that a node may not meet." .
+sh:or a plan:BorrowedTerm ; rdfs:comment "Shapes of which one is met." .
+sh:path a plan:BorrowedTerm ; rdfs:comment "The property that a rule reads." .
+sh:pattern a plan:BorrowedTerm ; rdfs:comment "The form of a text." .
+sh:property a plan:BorrowedTerm ; rdfs:comment "A rule on a property of the same node." .
+sh:qualifiedMaxCount a plan:BorrowedTerm ; rdfs:comment "The most values that meet a shape." .
+sh:qualifiedMinCount a plan:BorrowedTerm ; rdfs:comment "The fewest values that meet a shape." .
+sh:qualifiedValueShape a plan:BorrowedTerm ; rdfs:comment "The shape that some of the values meet." .
+sh:severity a plan:BorrowedTerm ; rdfs:comment "How grave a rule is." .
+sh:targetClass a plan:BorrowedTerm ; rdfs:comment "The class whose nodes a rule reads." .
+sh:xone a plan:BorrowedTerm ; rdfs:comment "Shapes of which exactly one is met." .
+skos:Concept a plan:BorrowedTerm ; rdfs:comment "The type of a theme." .
+skos:ConceptScheme a plan:BorrowedTerm ; rdfs:comment "The type of a list of themes." .
+skos:inScheme a plan:BorrowedTerm ; rdfs:comment "The list that a theme is on." .

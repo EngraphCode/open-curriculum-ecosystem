@@ -1,0 +1,622 @@
+{
+  "cases": [
+    {
+      "rule": "plan-title",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List all tools\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "# List the tools\n",
+            "to": "# List all tools\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "plan-version",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "version: 01a2b014-6a93-77f4-8dd4-d6185c6c4206\n",
+              "to": ""
+            },
+            {
+              "keep": "version",
+              "of": "example/work-plans/list.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "version: 01a2b014-6a93-77f4-8dd4-d6185c6c4206\n",
+            "to": ""
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "plan-summary",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "The shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "The shelf is no use unread.",
+            "to": "The shelf is of no use unread."
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "plan-why",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: open\nwhy: Nobody asked for a sign.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\nwhy: Nobody asked for a sign.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "plan-reconsider-when",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy: Nobody asked for a sign.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\nreconsider_when: The street has more tools than the shelf can hold.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "advisory-on-a-list",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: CVE-1"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: CVE-22-25883"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: GHSA-0000-0000-0000"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: CVE-2022-25883 and more"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://example.org/advisories/CVE-2022-25883"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://github.com/advisories"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://nvd.nist.gov/vuln/detail/"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://www.cve.org/CVERecord"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://osv.dev/vulnerability/"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: see https://osv.dev/vulnerability/RUSTSEC-2021-0003"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvisory: https://example.org/news/1\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: CVE-2022-25883"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          }
+        ],
+        [
+          {
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: GHSA-c2qf-rxjj-qqgw"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          }
+        ],
+        [
+          {
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://github.com/npm/node-semver/security/advisories/GHSA-c2qf-rxjj-qqgw"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          }
+        ],
+        [
+          {
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://nvd.nist.gov/vuln/detail/CVE-2022-25883"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          }
+        ],
+        [
+          {
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://www.cve.org/CVERecord?id=CVE-2022-25883"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          }
+        ],
+        [
+          {
+            "copy": "example/work-plans/list.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://osv.dev/vulnerability/RUSTSEC-2021-0003"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/alone.md"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+            "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+          }
+        ]
+      ]
+    }
+  ]
+}

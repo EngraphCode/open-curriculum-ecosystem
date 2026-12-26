@@ -1,0 +1,278 @@
+{
+  "cases": [
+    {
+      "rule": "request-wordings",
+      "refused": [
+        {
+          "at": [
+            "example/find-by-number.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-number.md",
+              "from": "wordings:\n  - id: {request-old-w}\n    at: 2026-01-02T09:00:00Z\n    text: Every tool has a number.\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/find-by-name.md",
+            "from": "  - id: {request-w2}\n    at: 2026-01-05T10:30:00Z\n    text: Under the name, so that a visitor finds it.\n",
+            "to": ""
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "request-standing",
+      "refused": [
+        {
+          "at": [
+            "example/find-by-name.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-name.md",
+              "from": "standing: open\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-name.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-name.md",
+              "from": "standing: open\n",
+              "to": "standing: [open, settled]\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-name.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-name.md",
+              "from": "standing: open\n",
+              "to": "standing: done\n"
+            }
+          ],
+          "also": [
+            "relationship-range at example/find-by-name.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/find-by-name.md",
+            "from": "standing: open\n",
+            "to": "standing: holds for all work\n"
+          }
+        ],
+        [
+          {
+            "in": "example/find-by-name.md",
+            "from": "standing: open\n",
+            "to": "standing: settled\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "request-replaced-by",
+      "refused": [
+        {
+          "at": [
+            "example/find-by-number.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-number.md",
+              "from": "replaced_by: {request}\n",
+              "to": "replaced_by: [{request}, {request-old}]\n"
+            }
+          ],
+          "also": [
+            "request-replaced-later at example/find-by-number.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/find-by-number.md",
+            "from": "replaced_by: {request}\n",
+            "to": ""
+          }
+        ],
+        [
+          {
+            "in": "example/find-by-number.md",
+            "from": "    text: Every tool has a number.\n",
+            "to": "    text: Every tool has a number of its own.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "request-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/find-by-name.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-name.md",
+              "from": "standing: open\n",
+              "to": "standing: open\nserves:\n  - id: {new1}\n    plan: {list}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-name.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-name.md",
+              "from": "standing: open\n",
+              "to": "standing: open\nstate: open\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-name.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-name.md",
+              "from": "standing: open\n",
+              "to": "standing: open\ntitle: Tools stand under their names\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/find-by-name.md",
+            "from": "# Tools stand under their names",
+            "to": "# The names of tools"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "wording-text",
+      "refused": [
+        {
+          "at": [
+            "example/find-by-name.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-name.md",
+              "from": "    text: Under the name, so that a visitor finds it.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-name.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-name.md",
+              "from": "    text: Under the name, so that a visitor finds it.\n",
+              "to": "    text: [Under the name., By the name.]\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/find-by-name.md",
+            "from": "    text: Under the name, so that a visitor finds it.\n",
+            "to": "    text: Under the name.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "wording-at",
+      "refused": [
+        {
+          "at": [
+            "example/find-by-name.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-name.md",
+              "from": "    at: 2026-01-05T10:30:00Z\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/find-by-name.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-name.md",
+              "from": "    at: 2026-01-05T10:30:00Z\n",
+              "to": "    at: [2026-01-05T10:30:00Z, 2026-01-06T10:30:00Z]\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/find-by-name.md",
+            "from": "    at: 2026-01-05T10:30:00Z\n",
+            "to": "    at: 2026-01-06T10:30:00Z\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "wording-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/find-by-name.md"
+          ],
+          "changes": [
+            {
+              "in": "example/find-by-name.md",
+              "from": "    text: Under the name, so that a visitor finds it.\n",
+              "to": "    text: Under the name, so that a visitor finds it.\n    title: The names\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/find-by-name.md",
+            "from": "  - id: {request-w2}\n",
+            "to": "  - id: {new1}\n"
+          }
+        ]
+      ]
+    }
+  ]
+}

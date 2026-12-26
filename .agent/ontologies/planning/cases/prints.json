@@ -1,0 +1,611 @@
+{
+  "prints": [
+    {
+      "says": "one plan is ready and one waits",
+      "changes": [],
+      "sections": {
+        "requests": [
+          "Requests (2)",
+          "- example: no plan takes 1 of the 1 open. Of the others, 0 hold for all work and 1 is settled"
+        ],
+        "inProgress": [
+          "In progress (1)",
+          "- The shelf and its list (example/delivery-plans/shelf.md): 2 open, 1 done, 0 stopped"
+        ],
+        "ready": [
+          "Ready (1)",
+          "- List the tools (example/work-plans/list.md)"
+        ],
+        "notReady": [
+          "Not ready (1)",
+          "- Put up the sign (example/work-plans/sign.md)",
+          "  - waits for List the tools (example/work-plans/list.md)"
+        ],
+        "nobodyActing": [
+          "Stated with nobody acting (0)",
+          "none"
+        ],
+        "map": [
+          "What serves what (9)",
+          "- The vision of the tool library (example/vision.md)",
+          "  - Neighbours borrow before they buy (example/initiatives/borrowing.md): active",
+          "    - The first loans (example/strategic-plans/first-loans.md): active",
+          "      - The shelf and its list (example/delivery-plans/shelf.md): live",
+          "        - Label the shelf (example/work-plans/label.md): done",
+          "        - List the tools (example/work-plans/list.md): open",
+          "          - Find which tools have two names (example/job-cards/which-names.md)",
+          "        - Put up the sign (example/work-plans/sign.md): open",
+          "      - The loans book (example/delivery-plans/book.md): named"
+        ],
+        "withoutAgreement": [
+          "Goes ahead without an agreement (0)",
+          "none"
+        ]
+      }
+    },
+    {
+      "says": "the later of two that conflict is held back",
+      "changes": [
+        {
+          "in": "example/work-plans/sign.md",
+          "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+          "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\n"
+        },
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+          "to": "      - id: {pr2}\n        place: 2\n"
+        },
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "    when: midpoint\n",
+          "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
+        },
+        {
+          "agree": "example/delivery-plans/shelf.md"
+        }
+      ],
+      "sections": {
+        "ready": [
+          "Ready (1)",
+          "- List the tools (example/work-plans/list.md)"
+        ],
+        "notReady": [
+          "Not ready (1)",
+          "- Put up the sign (example/work-plans/sign.md)",
+          "  - cannot run beside List the tools (example/work-plans/list.md)"
+        ]
+      }
+    },
+    {
+      "says": "a critical advisory comes before new work",
+      "changes": [
+        {
+          "copy": "example/work-plans/list.md",
+          "to": "example/work-plans/alone.md",
+          "title": "Mend the list"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+          "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+          "to": "  - example/shelf/alone.md"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+          "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+        }
+      ],
+      "sections": {
+        "ready": [
+          "Ready (2)",
+          "- Mend the list (example/work-plans/alone.md)",
+          "- List the tools (example/work-plans/list.md)"
+        ],
+        "map": [
+          "What serves what (10)",
+          "- The vision of the tool library (example/vision.md)",
+          "  - Mend the list (example/work-plans/alone.md): open",
+          "  - Neighbours borrow before they buy (example/initiatives/borrowing.md): active",
+          "    - The first loans (example/strategic-plans/first-loans.md): active",
+          "      - The shelf and its list (example/delivery-plans/shelf.md): live",
+          "        - Label the shelf (example/work-plans/label.md): done",
+          "        - List the tools (example/work-plans/list.md): open",
+          "          - Find which tools have two names (example/job-cards/which-names.md)",
+          "        - Put up the sign (example/work-plans/sign.md): open",
+          "      - The loans book (example/delivery-plans/book.md): named"
+        ]
+      }
+    },
+    {
+      "says": "every work plan of a live delivery plan has ended",
+      "changes": [
+        {
+          "in": "example/work-plans/list.md",
+          "from": "state: open\n",
+          "to": "state: done\n"
+        },
+        {
+          "in": "example/work-plans/sign.md",
+          "from": "state: open\n",
+          "to": "state: done\n"
+        }
+      ],
+      "sections": {
+        "inProgress": [
+          "In progress (1)",
+          "- The shelf and its list (example/delivery-plans/shelf.md): 0 open, 3 done, 0 stopped"
+        ],
+        "ready": [
+          "Ready (0)",
+          "none"
+        ],
+        "nobodyActing": [
+          "Stated with nobody acting (1)",
+          "- The shelf and its list (example/delivery-plans/shelf.md): its work has all ended, and it is still live"
+        ]
+      }
+    },
+    {
+      "says": "an active strategic plan has no live delivery plan",
+      "changes": [
+        {
+          "mainHeldThis": true
+        },
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "state: live\n",
+          "to": "state: done\n"
+        },
+        {
+          "in": "example/work-plans/list.md",
+          "from": "state: open\n",
+          "to": "state: done\n"
+        },
+        {
+          "in": "example/work-plans/sign.md",
+          "from": "state: open\n",
+          "to": "state: done\n"
+        },
+        {
+          "keep": "agreement",
+          "of": "example/delivery-plans/shelf.md"
+        }
+      ],
+      "sections": {
+        "inProgress": [
+          "In progress (0)",
+          "none"
+        ],
+        "nobodyActing": [
+          "Stated with nobody acting (1)",
+          "- The first loans (example/strategic-plans/first-loans.md): is active and has no live delivery plan"
+        ]
+      }
+    },
+    {
+      "says": "a job of the second stage is not ready while the first is open, with no wait written",
+      "changes": [
+        {
+          "in": "example/work-plans/sign.md",
+          "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+          "to": ""
+        }
+      ],
+      "sections": {
+        "ready": [
+          "Ready (1)",
+          "- List the tools (example/work-plans/list.md)"
+        ],
+        "notReady": [
+          "Not ready (1)",
+          "- Put up the sign (example/work-plans/sign.md)",
+          "  - waits for List the tools (example/work-plans/list.md)"
+        ]
+      }
+    },
+    {
+      "says": "a job waits where its delivery plan waits, and the plan that is waited for is named once",
+      "changes": [
+        {
+          "copy": "example/delivery-plans/book.md",
+          "to": "example/delivery-plans/more-1.md",
+          "title": "More of it 1"
+        },
+        {
+          "copy": "example/work-plans/label.md",
+          "to": "example/work-plans/more-1.md",
+          "title": "The job of more-1"
+        },
+        {
+          "in": "example/delivery-plans/more-1.md",
+          "from": "state: named\nkind: new work\nplace: 2",
+          "to": "state: live\nkind: bug fix"
+        },
+        {
+          "in": "example/delivery-plans/more-1.md",
+          "from": "kind: bug fix\nserves:\n  - id: b0000009-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b0000009-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
+          "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
+        },
+        {
+          "in": "example/delivery-plans/more-1.md",
+          "from": "after two open mornings.\n",
+          "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
+        },
+        {
+          "in": "example/work-plans/more-1.md",
+          "from": "plan: {shelf}",
+          "to": "plan: b0000009-0000-7000-8000-00000000002a"
+        },
+        {
+          "in": "example/work-plans/more-1.md",
+          "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+          "to": "  - example/shelf/more-1.md\n  - example/docs/guide.md"
+        },
+        {
+          "in": "example/work-plans/more-1.md",
+          "from": "state: done",
+          "to": "state: open"
+        },
+        {
+          "in": "example/work-plans/more-1.md",
+          "from": "kind: new work",
+          "to": "kind: bug fix"
+        },
+        {
+          "in": "example/delivery-plans/more-1.md",
+          "from": "title: More of it 1\n",
+          "to": "title: More of it 1\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"
+        }
+      ],
+      "sections": {
+        "notReady": [
+          "Not ready (2)",
+          "- The job of more-1 (example/work-plans/more-1.md)",
+          "  - waits for The shelf and its list (example/delivery-plans/shelf.md)",
+          "- Put up the sign (example/work-plans/sign.md)",
+          "  - waits for List the tools (example/work-plans/list.md)"
+        ]
+      }
+    },
+    {
+      "says": "an agreed plan has a proof that nobody writes yet",
+      "changes": [
+        {
+          "in": "example/strategic-plans/first-loans.md",
+          "from": "        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n",
+          "to": "        kind: test\n        shows: A loan is written down.\n        runs: example/tests/loans.test.ts\n"
+        },
+        {
+          "agree": "example/strategic-plans/first-loans.md"
+        }
+      ],
+      "sections": {
+        "unwrittenProofs": [
+          "Proofs that nobody writes yet (1)",
+          "- The first loans (example/strategic-plans/first-loans.md): it is proved by `example/tests/loans.test.ts`, which is not there"
+        ]
+      }
+    },
+    {
+      "says": "the proof of an agreed plan is written by a job under it",
+      "changes": [
+        {
+          "in": "example/strategic-plans/first-loans.md",
+          "from": "        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n",
+          "to": "        kind: test\n        shows: A loan is written down.\n        runs: example/tests/loans.test.ts\n"
+        },
+        {
+          "agree": "example/strategic-plans/first-loans.md"
+        },
+        {
+          "in": "example/work-plans/list.md",
+          "from": "  - example/shelf/list.md\n",
+          "to": "  - example/shelf/list.md\n  - example/tests/loans.test.ts\n"
+        }
+      ],
+      "sections": {
+        "unwrittenProofs": [
+          "Proofs that nobody writes yet (0)",
+          "none"
+        ]
+      }
+    },
+    {
+      "says": "the proof of an initiative and that of a strategic plan name no file yet",
+      "changes": [
+        {
+          "in": "example/strategic-plans/first-loans.md",
+          "from": "        kind: human judgement\n",
+          "to": "        kind: test\n"
+        },
+        {
+          "agree": "example/strategic-plans/first-loans.md"
+        },
+        {
+          "in": "example/initiatives/borrowing.md",
+          "from": "        kind: observation\n",
+          "to": "        kind: tool\n"
+        },
+        {
+          "agree": "example/initiatives/borrowing.md"
+        }
+      ],
+      "sections": {
+        "unwrittenProofs": [
+          "Proofs that nobody writes yet (2)",
+          "- Neighbours borrow before they buy (example/initiatives/borrowing.md): the `tool` of \"Half of the households have borrowed a tool.\" names no file in `runs` yet",
+          "- The first loans (example/strategic-plans/first-loans.md): the `test` of \"A tool can be borrowed without asking its owner.\" names no file in `runs` yet"
+        ]
+      }
+    },
+    {
+      "says": "a plan takes the one open request",
+      "changes": [
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "title: The loans book\n",
+          "to": "title: The loans book\nrequests:\n  - id: {new1}\n    request: {request}\n"
+        }
+      ],
+      "sections": {
+        "requests": [
+          "Requests (2)",
+          "- example: no plan takes 0 of the 1 open. Of the others, 0 hold for all work and 1 is settled"
+        ]
+      }
+    },
+    {
+      "says": "the plan that took a request was stopped",
+      "changes": [
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "title: The loans book\n",
+          "to": "title: The loans book\nrequests:\n  - id: {new1}\n    request: {request}\n"
+        },
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "state: named\n",
+          "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+        }
+      ],
+      "sections": {
+        "requests": [
+          "Requests (2)",
+          "- example: no plan takes 1 of the 1 open. Of the others, 0 hold for all work and 1 is settled"
+        ]
+      }
+    },
+    {
+      "says": "a plan names a request, and no register was read",
+      "changes": [
+        {
+          "remove": "example/find-by-name.md"
+        },
+        {
+          "remove": "example/find-by-number.md"
+        },
+        {
+          "in": "example/work-plans/list.md",
+          "from": "title: List the tools\n",
+          "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
+        }
+      ],
+      "sections": {
+        "requests": [],
+        "requestsNotLookedUp": [
+          "Requests that could not be looked up, since no register was read (1)",
+          "- List the tools (example/work-plans/list.md): 01a2b000-0000-7000-8000-000000000f02"
+        ]
+      }
+    },
+    {
+      "says": "every request that a plan names is in the register",
+      "changes": [
+        {
+          "in": "example/work-plans/list.md",
+          "from": "title: List the tools\n",
+          "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
+        }
+      ],
+      "sections": {
+        "requestsNotLookedUp": []
+      }
+    },
+    {
+      "says": "a repair that is one job card comes before new work",
+      "changes": [
+        {
+          "write": "example/job-cards/ladder-line.md",
+          "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
+        }
+      ],
+      "sections": {
+        "ready": [
+          "Ready (2)",
+          "- Put back the line on the ladder (example/job-cards/ladder-line.md)",
+          "- List the tools (example/work-plans/list.md)"
+        ]
+      }
+    },
+    {
+      "says": "a plan has yielded, and this repository is read alone",
+      "changes": [
+        {
+          "mainHeldThis": true
+        },
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "state: live\n",
+          "to": "state: yielded\n"
+        },
+        {
+          "keep": "agreement",
+          "of": "example/delivery-plans/shelf.md"
+        }
+      ],
+      "sections": {
+        "inProgress": [
+          "In progress (0)",
+          "none"
+        ],
+        "yielded": [
+          "Yielded (1)",
+          "- The shelf and its list (example/delivery-plans/shelf.md): has yielded its live place, and this run reads one repository alone. The plan of upkeep that took the place may be in another, so only a run that reads all the repositories of the project can refuse this"
+        ]
+      }
+    },
+    {
+      "says": "a plan has yielded, and every repository that its own is read with was read",
+      "changes": [
+        {
+          "repository": "another"
+        },
+        {
+          "write": "another/vision.md",
+          "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+        },
+        {
+          "listOf": "example",
+          "readWith": [
+            "example",
+            "another"
+          ]
+        },
+        {
+          "listOf": "another",
+          "readWith": [
+            "another",
+            "example"
+          ]
+        },
+        {
+          "write": "example/delivery-plans/upkeep.md",
+          "text": "---\nid: d0000007-0000-7000-8000-000000000010\nversion: 01a2b014-6a93-7b9c-82f4-dc75e562ed61\ntype: DeliveryPlan\ntitle: Sharpen the tools\nstate: live\nkind: maintenance\nplace: 3\nserves:\n  - id: d0000007-0000-7000-8000-000000000011\n    plan: {strat}\ncriteria:\n  - id: d0000007-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000007-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000007-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000007-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000007-0000-7000-8000-000000000017\n      plan: d0000007-0000-7000-8000-000000000018\n  - id: d0000007-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000007-0000-7000-8000-00000000001a\n      stopping_criterion: d0000007-0000-7000-8000-000000000015\n  - id: d0000007-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000007-0000-7000-8000-00000000001d\n      pull_request: d0000007-0000-7000-8000-00000000001e\nstages:\n  - id: d0000007-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000007-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000007-0000-7000-8000-000000000023\n            plan: d0000007-0000-7000-8000-000000000018\n---\n\n# Sharpen the tools\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- A household can see what may be borrowed.\n"
+        },
+        {
+          "write": "example/work-plans/upkeep.md",
+          "text": "---\nid: d0000007-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Sharpen the tools, the job\nstate: open\nkind: maintenance\nserves:\n  - id: d0000007-0000-7000-8000-000000000030\n    plan: d0000007-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/upkeep.md\ndecisions:\n  - id: d0000007-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000007-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000007-0000-7000-8000-000000000035\n    path: example/shelf/upkeep.md\ncriteria:\n  - id: d0000007-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000007-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Sharpen the tools, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- A household can read what is on the shelf.\n"
+        },
+        {
+          "mainHeldThis": true
+        },
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "state: live\n",
+          "to": "state: yielded\n"
+        },
+        {
+          "keep": "agreement",
+          "of": "example/delivery-plans/shelf.md"
+        }
+      ],
+      "sections": {
+        "yielded": [
+          "Yielded (1)",
+          "- The shelf and its list (example/delivery-plans/shelf.md): has yielded its live place to upkeep, and takes it back when that has ended. No program judges whether it was the lowest in the order of those that were live"
+        ]
+      }
+    },
+    {
+      "says": "a bug fix, the answer to an advisory and a job card go ahead without an agreement",
+      "changes": [
+        {
+          "copy": "example/work-plans/list.md",
+          "to": "example/work-plans/alone.md",
+          "title": "Mend the list"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+          "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+          "to": "  - example/shelf/alone.md"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+          "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+        },
+        {
+          "write": "example/work-plans/hours.md",
+          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- A household knows before it leaves home whether the library is open.\n"
+        },
+        {
+          "in": "example/work-plans/hours.md",
+          "from": "state: open\n",
+          "to": "state: done\n"
+        },
+        {
+          "write": "example/job-cards/ladder-line.md",
+          "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    thing: {thing}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
+        }
+      ],
+      "sections": {
+        "withoutAgreement": [
+          "Goes ahead without an agreement (3)",
+          "- Mend the list (example/work-plans/alone.md): critical advisory, open. It restores The notice of opening hours (example/opening-hours.md)",
+          "- Put back the hours of Saturday (example/work-plans/hours.md): bug fix, done. It restores The notice of opening hours (example/opening-hours.md)",
+          "- Put back the line on the ladder (example/job-cards/ladder-line.md): bug fix, open. It restores The notice of opening hours (example/opening-hours.md)"
+        ]
+      }
+    },
+    {
+      "says": "a bug fix was agreed to, one is of an accepted criterion, and a delivery plan of maintenance is only named",
+      "changes": [
+        {
+          "write": "example/work-plans/hours.md",
+          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- A household knows before it leaves home whether the library is open.\n"
+        },
+        {
+          "in": "example/work-plans/hours.md",
+          "from": "    thing: {thing}\n",
+          "to": "    thing: {thing}\nagreed:\n  - id: {hours-agreed}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
+        },
+        {
+          "write": "example/job-cards/ladder-line.md",
+          "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
+        },
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+          "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n"
+        }
+      ],
+      "sections": {
+        "withoutAgreement": [
+          "Goes ahead without an agreement (0)",
+          "none"
+        ]
+      }
+    },
+    {
+      "says": "a bug fix that nobody agreed to was stopped",
+      "changes": [
+        {
+          "write": "example/work-plans/hours.md",
+          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- A household knows before it leaves home whether the library is open.\n"
+        },
+        {
+          "in": "example/work-plans/hours.md",
+          "from": "state: open\n",
+          "to": "state: stopped\nwhy: The library is closed on a Saturday now.\nreconsider_when: It opens on a Saturday again.\nunmet:\n  - id: {hours-n}\n    criterion: {hours-c}\n"
+        }
+      ],
+      "sections": {
+        "withoutAgreement": [
+          "Goes ahead without an agreement (0)",
+          "none"
+        ]
+      }
+    }
+  ]
+}

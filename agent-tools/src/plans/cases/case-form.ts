@@ -1,0 +1,164 @@
+/**
+ * The form of the cases: for each rule, changes to a set of plans that it refuses, and near
+ * twins of those changes that no rule refuses.
+ *
+ * @packageDocumentation
+ */
+
+import { z } from 'zod';
+
+/** One change to the set. A file is named `<repository>/<path>`. */
+const change = z.union([
+  /** Put `to` in the place of `from`, which the file has once. */
+  z.strictObject({ in: z.string(), from: z.string(), to: z.string() }),
+  /** Write a copy of a file, with new ids throughout, and with its own title. */
+  z.strictObject({ copy: z.string(), to: z.string(), title: z.string().optional() }),
+  z.strictObject({ move: z.string(), to: z.string() }),
+  z.strictObject({ remove: z.string() }),
+  z.strictObject({ write: z.string(), text: z.string() }),
+  /** Leave the file's `version`, its agreement, or the `id` of a card, as it was before the change. */
+  z.strictObject({ keep: z.enum(['version', 'agreement', 'card id']), of: z.string() }),
+  /** Agree to a file as it stands after the changes before this one, and keep that agreement. */
+  z.strictObject({ agree: z.string() }),
+  /** Say which id the file had on the main branch. */
+  z.strictObject({ before: z.string(), id: z.string() }),
+  /** Let main have held the plans, and the lists of the repositories, as they stand after the changes before this one. Without it, main held none. */
+  z.strictObject({ mainHeldThis: z.literal(true) }),
+  /** Say that a place is there, or that none of a repository's files were looked in. */
+  z.strictObject({ place: z.string() }),
+  z.strictObject({ noPlace: z.string() }),
+  z.strictObject({ unread: z.string() }),
+  z.strictObject({ repository: z.string() }),
+  /** Say with which others the plans of a repository are read, and which folders are left to another check. Without it, they are read by themselves, and none is. */
+  z.strictObject({
+    listOf: z.string(),
+    readWith: z.array(z.string()),
+    leaves: z.array(z.string()).default([]),
+  }),
+  /** Change a file of the ontology itself. */
+  z.strictObject({ ontology: z.string(), from: z.string(), to: z.string() }),
+  /** Give the ontology the version of its files as they stand after the changes before this one. */
+  z.strictObject({ stampOntology: z.literal(true) }),
+]);
+
+export type Change = z.output<typeof change>;
+
+/** Put the id in the place of each `{name}`. */
+export const putIds = (text: string, ids: Readonly<Record<string, string>>): string =>
+  text.replaceAll(/\{([a-z][a-z0-9-]*)\}/gu, (all, name: string) => ids[name] ?? all);
+
+/** Put the ids in a change. */
+export function withIds(change: Change, ids: Readonly<Record<string, string>>): Change {
+  const put = (text: string): string => putIds(text, ids);
+  if ('from' in change) {
+    return { ...change, from: put(change.from), to: put(change.to) };
+  }
+  if ('write' in change) {
+    return { ...change, text: put(change.text) };
+  }
+  return 'before' in change ? { ...change, id: put(change.id) } : change;
+}
+
+/** One step of a case: a change, or the changes that stand once in the file's `steps`, by their name. */
+const step = z.union([change, z.strictObject({ do: z.string() })]);
+
+export type Step = z.output<typeof step>;
+
+const refusal = z.strictObject({
+  /** Where the rule refuses: a file, `all plans`, or the address of a part of the ontology. */
+  at: z.array(z.string()).min(1),
+  changes: z.array(step).min(1),
+  /** What else is refused, as `<rule> at <place>`, since one fault can break two rules. */
+  also: z.array(z.string()).default([]),
+  /** For a place, the message of the rule there, word for word. Without it, the message is not looked at. */
+  says: z.record(z.string(), z.string()).default({}),
+});
+
+export const caseFile = z.strictObject({
+  /** A name for each text that many cases share, for use in a change as `{{name}}`. */
+  texts: z.record(z.string(), z.string()).default({}),
+  /** A name for each row of changes that many cases share, for use in a case as `{ "do": "name" }`. */
+  steps: z.record(z.string(), z.array(change).min(1)).default({}),
+  cases: z.array(
+    z.strictObject({
+      rule: z.string(),
+      refused: z.array(refusal).min(1),
+      twins: z.array(z.array(step)).min(1),
+    }),
+  ),
+});
+
+export type CaseFile = z.output<typeof caseFile>;
+
+/** The cases of a rule, with every block that they share typed out. */
+export interface RuleCases {
+  readonly rule: string;
+  readonly refused: readonly (Omit<z.output<typeof refusal>, 'changes'> & {
+    readonly changes: readonly Change[];
+  })[];
+  readonly twins: readonly (readonly Change[])[];
+}
+
+const statements = z.array(z.string()).default([]);
+
+/** A set of plans, and what a relation makes of it, each statement as `<id> <property> <id>`. */
+const relationSet = z.strictObject({
+  changes: z.array(change).default([]),
+  makes: statements,
+  makesNot: statements,
+});
+
+export type RelationSet = z.output<typeof relationSet>;
+
+/** For each relation, sets of plans with what it has to make of them, and what it may not. */
+export const relationFile = z.strictObject({
+  cases: z.array(
+    z.strictObject({
+      relation: z.string(),
+      sets: z
+        .array(relationSet)
+        .refine((sets) => sets.some(({ makes }) => makes.length > 0), 'no set makes anything')
+        .refine((sets) => sets.some(({ makesNot }) => makesNot.length > 0), 'no set has a twin'),
+    }),
+  ),
+});
+
+export type RelationCases = z.output<typeof relationFile>['cases'][number];
+
+const lines = z.array(z.string()).optional();
+
+/** What the command prints of a set that breaks no rule: each section named, word for word. */
+export const printFile = z.strictObject({
+  prints: z.array(
+    z.strictObject({
+      says: z.string(),
+      changes: z.array(change),
+      sections: z.strictObject({
+        requests: lines,
+        requestsNotLookedUp: lines,
+        inProgress: lines,
+        ready: lines,
+        notReady: lines,
+        nobodyActing: lines,
+        yielded: lines,
+        unwrittenProofs: lines,
+        withoutAgreement: lines,
+        map: lines,
+      }),
+    }),
+  ),
+});
+
+export type PrintCase = z.output<typeof printFile>['prints'][number];
+
+/** What the set stands on beside its plans. */
+export const groundFile = z.strictObject({
+  /** The time of every run. */
+  now: z.iso.datetime(),
+  /** The files and folders that are there, as `<repository>/<path>`. */
+  places: z.array(z.string()),
+  /** A name for each id of the set, for use in a change as `{name}`. */
+  ids: z.record(z.string(), z.string()),
+});
+
+export type GroundFacts = z.output<typeof groundFile>;

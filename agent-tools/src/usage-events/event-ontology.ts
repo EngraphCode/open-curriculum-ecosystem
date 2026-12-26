@@ -12,7 +12,8 @@ import { check, type RuleQuery } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { getJsonValue, isJsonObject, parseJsonTextResult } from '../core/json.js';
-import { readTurtle, toRuleQuery } from '../plans/build-graph.js';
+import { toRuleQuery } from '../plans/build-graph.js';
+import { readTurtle } from '../plans/read-turtle.js';
 import { noRuleIn, type CouldNotRunError } from '../plans/command-result.js';
 import {
   readOne,

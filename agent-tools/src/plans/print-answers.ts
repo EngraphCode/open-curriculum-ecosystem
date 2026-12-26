@@ -4,203 +4,177 @@
  * @packageDocumentation
  */
 
-import type { PlanName } from './answer-rows.js';
-import type { Answers, NobodyActing, NotReady, TakenWork } from './answers.js';
-import type { Blocker } from './blocked-rows.js';
+import type {
+  BlockedRow,
+  LivePlan,
+  PlanName,
+  RequestRow,
+  UnwrittenProof,
+  WithoutAgreement,
+  YieldedPlan,
+} from './answer-rows.js';
+import type { Answers, MapNode, NobodyActing, NotReady, RequestAnswers } from './answers.js';
 import { inOrder } from './in-order.js';
-import type { MapNode } from './plan-map.js';
 import { onOneLine, section } from './print.js';
 
-/** A plan by its title and its place, or by its place alone where it has no title. */
-const planText = ({ place, title }: PlanName): string =>
-  title === undefined ? place : `${title} (${place})`;
+const planText = ({ place, title }: PlanName): string => `${title} (${place})`;
 
-/** An edge with no result breaks a rule, and is still what the work waits for. */
-const withResult = (text: string, result: string | undefined): string =>
-  result === undefined ? text : `${text}: ${result}`;
-
-/** What is said of a blocked work plan, and where that stands among the lines under it. */
-interface BlockerLine {
-  readonly rank: number;
-  readonly text: string;
-  /** The place of the other plan, or the address where it has no place. */
-  readonly other: string;
-  readonly result: string;
-}
-
-const missing = (rank: number, text: string): BlockerLine => ({
-  rank,
-  text,
-  other: '',
-  result: '',
-});
-
-function blockerLine(blocker: Blocker): BlockerLine {
-  switch (blocker.reason) {
-    case 'no-criteria':
-      return missing(1, 'has no criteria with their proofs');
-    case 'no-estimate':
-      return missing(2, 'has no estimate');
-    case 'no-who-gains':
-      return missing(3, 'has no Who gains');
-    case 'not-agreed':
-      return missing(4, 'no agreed plan above it lets it start');
-    default:
-      return edgeLine(blocker);
-  }
-}
-
-/** What is said of an edge to another plan, on either side of the plan's name. */
-const EDGE_WORDS = {
-  ordering: { rank: 5, before: 'waits for', after: '' },
-  stopped: { rank: 5, before: 'waits for', after: ', which was stopped' },
-  conflict: { rank: 7, before: 'conflicts with', after: ', which is taken' },
-} as const;
-
-function edgeLine(
-  blocker: Extract<Blocker, { address: string } | { other: PlanName }>,
-): BlockerLine {
-  if (blocker.reason === 'no-plan-here') {
-    const { address } = blocker;
-    return {
-      rank: 5,
-      text: `waits for ${address}, which is no plan here`,
-      other: address,
-      result: '',
-    };
-  }
-  const { result } = blocker;
-  if (blocker.reason === 'pull-request') {
-    const { address } = blocker;
-    const text = withResult(`waits for pull request ${address}`, result);
-    return { rank: 6, text, other: address, result: result ?? '' };
-  }
-  const { rank, before, after } = EDGE_WORDS[blocker.reason];
-  const text = withResult(`${before} ${planText(blocker.other)}${after}`, result);
-  return { rank, text, other: blocker.other.place, result: result ?? '' };
-}
-
-/** What is said of a plan that nobody acts on. */
-const ACTING_WORDS = {
-  'ready-not-taken': 'has ready work and nothing taken',
-  'nothing-moving': 'has open work, with nothing ready and nothing taken',
-  'all-closed':
-    'its work is all closed, and it is still live: close it, or write the work that is missing',
-  'no-live-plan': 'is active and has no live delivery plan',
-} as const;
-
-/** A plan on a line of its own. */
 const headOf = (plan: PlanName): string => onOneLine(`- ${planText(plan)}`);
 
 const lineOf = (plan: PlanName, text: string): string => onOneLine(`- ${planText(plan)}: ${text}`);
 
-/** What is said twice in the same words, as of a conflict that both plans state, is one line. */
-const eachOnce = (lines: readonly string[]): readonly string[] => [...new Set(lines)];
+const REASON_WORDS = {
+  waits: 'waits for',
+  conflicts: 'cannot run beside',
+} as const;
 
-/** By the sort of thing that blocks the work plan, then by the other plan, then by the result, one level in. */
-function blockerLines(blockers: readonly Blocker[]): readonly string[] {
-  const lines = blockers
-    .map(blockerLine)
-    .toSorted((a, b) => a.rank - b.rank || inOrder(a.other, b.other) || inOrder(a.result, b.result))
-    .map(({ text }) => onOneLine(`  - ${text}`));
-  return eachOnce(lines);
-}
+const ACTING_WORDS = {
+  'nothing-ready': 'has open work, and none of it is ready',
+  'all-ended': 'its work has all ended, and it is still live',
+  'no-live-plan': 'is active and has no live delivery plan',
+} as const;
 
-/** What is not ready, by the work plan's place. Its count is of the work plans, and not of the lines. */
-function notReadySection(rows: readonly NotReady[]): readonly string[] {
-  const lines = rows
-    .toSorted((a, b) => inOrder(a.plan.place, b.plan.place))
-    .flatMap(({ plan, blockers }) => [headOf(plan), ...blockerLines(blockers)]);
-  return section('Not ready', lines, String(rows.length));
-}
+const YIELDED_WORDS =
+  'has yielded its live place to upkeep, and takes it back when that has ended. No program judges whether it was the lowest in the order of those that were live';
 
-/** By the plan's place, then by the line. */
-function linesByPlace(
-  rows: readonly { readonly plan: PlanName; readonly text: string }[],
-): readonly string[] {
-  const lines = rows
-    .map(({ plan, text }) => ({ place: plan.place, line: lineOf(plan, text) }))
-    .toSorted((a, b) => inOrder(a.place, b.place) || inOrder(a.line, b.line))
-    .map(({ line }) => line);
-  return eachOnce(lines);
-}
+const YIELDED_ALONE_WORDS =
+  'has yielded its live place, and this run reads one repository alone. The plan of upkeep that took the place may be in another, so only a run that reads all the repositories of the project can refuse this';
 
-const actingLines = (rows: readonly NobodyActing[]): readonly string[] =>
-  linesByPlace(rows.map(({ plan, why }) => ({ plan, text: ACTING_WORDS[why.reason] })));
+const countOf = (nodes: readonly MapNode[]): number =>
+  nodes.reduce((count, { under }) => count + 1 + countOf(under), 0);
 
-const longAgoLines = (work: readonly TakenWork[]): readonly string[] =>
-  linesByPlace(
-    work.map(({ plan, detail }) => ({ plan, text: `taken by ${detail}, and not closed` })),
-  );
+const progressLine = ({ plan, open, done, stopped }: LivePlan): string =>
+  lineOf(plan, `${String(open)} open, ${String(done)} done, ${String(stopped)} stopped`);
 
-/** By the work plan's place, one level in. */
-function takenLines(work: readonly TakenWork[]): readonly string[] {
-  const lines = work
-    .toSorted((a, b) => inOrder(a.plan.place, b.plan.place) || inOrder(a.detail, b.detail))
-    .map(({ plan, detail }) => `  ${lineOf(plan, 'taken by ' + detail)}`);
-  return eachOnce(lines);
-}
+const blockerLine = ({ reason, other }: BlockedRow): string =>
+  onOneLine(`  - ${REASON_WORDS[reason]} ${planText(other)}`);
 
-/** What is in progress. Its count is of the live delivery plans, and not of the lines. */
-function inProgressSection({ live, apart }: Answers['inProgress']): readonly string[] {
-  const underLive = live
-    .toSorted((a, b) => inOrder(a.plan.place, b.plan.place))
-    .flatMap(({ plan, notTaken, taken, closed, work }) => [
-      lineOf(
-        plan,
-        `${String(notTaken)} not taken, ${String(taken)} taken, ${String(closed)} closed`,
-      ),
-      ...takenLines(work),
-    ]);
-  const underNone =
-    apart.length === 0 ? [] : ['- Under no live delivery plan', ...takenLines(apart)];
-  return section(
-    'In progress',
-    [...underLive, ...underNone],
-    `${String(live.length)} live delivery plan${live.length === 1 ? '' : 's'}`,
-  );
-}
-
-/** A plan and all that is under it, two spaces to a level. */
-function nodeLines({ plan, under }: MapNode, indent: string): readonly string[] {
-  return [indent + headOf(plan), ...under.flatMap((node) => nodeLines(node, `${indent}  `))];
-}
-
-const placesIn = ({ plan, under }: MapNode): readonly string[] => [
-  plan.place,
-  ...under.flatMap(placesIn),
+const notReadyLines = ({ plan, blockers }: NotReady): readonly string[] => [
+  headOf(plan),
+  ...blockers.map(blockerLine),
 ];
 
-/** The map. Its count is of the plans, and not of the lines. */
-function mapSection({ initiatives, restoring }: Answers['map']): readonly string[] {
-  const served = initiatives.flatMap((node) => nodeLines(node, ''));
-  const restored = restoring.flatMap((node) => nodeLines(node, '  '));
-  return section(
-    'What serves what',
-    [...served, ...(restored.length === 0 ? [] : ['- Restores', ...restored])],
-    String(new Set([...initiatives, ...restoring].flatMap(placesIn)).size),
+const actingLine = ({ plan, why }: NobodyActing): string => lineOf(plan, ACTING_WORDS[why]);
+
+const yieldedLine = ({ plan, isReadAlone }: YieldedPlan): string =>
+  lineOf(plan, isReadAlone ? YIELDED_ALONE_WORDS : YIELDED_WORDS);
+
+const unwrittenLine = ({ plan, file, kind, criterion }: UnwrittenProof): string =>
+  lineOf(
+    plan,
+    file === undefined
+      ? `the \`${kind}\` of "${criterion}" names no file in \`runs\` yet`
+      : `it is proved by \`${file}\`, which is not there`,
   );
+
+const withoutAgreementLine = ({ plan, kind, state, thing }: WithoutAgreement): string =>
+  lineOf(plan, `${kind}, ${state}. It restores ${planText(thing)}`);
+
+/** A number of things, with the verb that it takes. */
+const some = (count: number, one: string, more: string): string =>
+  `${String(count)} ${count === 1 ? one : more}`;
+
+/**
+ * The requests of one register in one line: first how many wait for a plan, since a list of them all
+ * would hide every other answer.
+ */
+function requestsLine(repository: string, requests: readonly RequestRow[]): string {
+  const having = (word: string): readonly RequestRow[] =>
+    requests.filter(({ standing }) => standing === word);
+  const open = having('open');
+  const untaken = open.filter(({ isTaken }) => !isTaken).length;
+  const forAll = some(having('holds for all work').length, 'holds', 'hold');
+  const settled = some(having('settled').length, 'is', 'are');
+  return onOneLine(
+    `- ${repository}: no plan takes ${String(untaken)} of the ${String(open.length)} open. Of the others, ${forAll} for all work and ${settled} settled`,
+  );
+}
+
+/** A line for each register. Where none has a request there is no section, since none may have been read. */
+function requestsSection(requests: readonly RequestRow[]): readonly string[] {
+  const repositories = [...new Set(requests.map(({ repository }) => repository))].toSorted(inOrder);
+  const lines = repositories.map((name) =>
+    requestsLine(
+      name,
+      requests.filter(({ repository }) => repository === name),
+    ),
+  );
+  return lines.length === 0 ? [] : section('Requests', lines, String(requests.length));
+}
+
+const NOT_LOOKED_UP = 'Requests that could not be looked up, since no register was read';
+
+/** The sections on the requests, each empty where there is nothing to say. */
+export const printRequests = ({
+  requests,
+  requestsNotLookedUp: unknown,
+}: RequestAnswers): Record<keyof RequestAnswers, readonly string[]> => ({
+  requests: requestsSection(requests),
+  requestsNotLookedUp:
+    unknown.length === 0
+      ? []
+      : section(NOT_LOOKED_UP, unknown.map(({ plan, id }) => lineOf(plan, id)).toSorted(inOrder)),
+});
+
+/** A plan and all that stands under it, two spaces to a level. */
+function nodeLines({ plan, state, under }: MapNode, indent: string): readonly string[] {
+  const line = state === undefined ? headOf(plan) : lineOf(plan, state);
+  return [indent + line, ...under.flatMap((node) => nodeLines(node, `${indent}  `))];
 }
 
 /** The sections of the answers, each with its heading and its count as the first line. */
 export interface AnswerSections {
+  /** Empty where no register has a request. */
+  readonly requests: readonly string[];
+  /** Empty where each could be looked up. */
+  readonly requestsNotLookedUp: readonly string[];
   readonly inProgress: readonly string[];
-  readonly takenLongAgo: readonly string[];
   readonly ready: readonly string[];
   readonly notReady: readonly string[];
   readonly nobodyActing: readonly string[];
+  readonly yielded: readonly string[];
+  readonly unwrittenProofs: readonly string[];
+  /** What the Coordinator and the reviewer look at, since no program can tell a repair from new work. */
+  readonly withoutAgreement: readonly string[];
   readonly map: readonly string[];
 }
 
 /** The answers, each section by itself. */
 export function printAnswers(answers: Answers): AnswerSections {
-  const { inProgress, takenLongAgo, ready, notReady, nobodyActing, map } = answers;
+  const {
+    requests,
+    requestsNotLookedUp,
+    inProgress,
+    ready,
+    notReady,
+    nobodyActing,
+    yielded,
+    unwrittenProofs,
+    withoutAgreement,
+    map,
+  } = answers;
   return {
-    inProgress: inProgressSection(inProgress),
-    takenLongAgo: section('Taken long ago: ask', longAgoLines(takenLongAgo)),
+    ...printRequests({ requests, requestsNotLookedUp }),
+    inProgress: section('In progress', inProgress.map(progressLine).toSorted(inOrder)),
     ready: section('Ready', ready.map(headOf)),
-    notReady: notReadySection(notReady),
-    nobodyActing: section('Stated with nobody acting', actingLines(nobodyActing)),
-    map: mapSection(map),
+    notReady: section('Not ready', notReady.flatMap(notReadyLines), String(notReady.length)),
+    nobodyActing: section(
+      'Stated with nobody acting',
+      nobodyActing.map(actingLine).toSorted(inOrder),
+    ),
+    yielded: section('Yielded', yielded.map(yieldedLine)),
+    unwrittenProofs: section(
+      'Proofs that nobody writes yet',
+      unwrittenProofs.map(unwrittenLine).toSorted(inOrder),
+    ),
+    withoutAgreement: section(
+      'Goes ahead without an agreement',
+      withoutAgreement.map(withoutAgreementLine),
+    ),
+    map: section(
+      'What serves what',
+      map.flatMap((node) => nodeLines(node, '')),
+      String(countOf(map)),
+    ),
   };
 }

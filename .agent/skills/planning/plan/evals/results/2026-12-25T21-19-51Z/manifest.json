@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T21:19:51.476Z",
+  "repo_head": "4e7497dfe72e54bafffb510e0bf2e4cca5b46781",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-plan",
+  "canonical_dir": ".agent/skills/planning/plan",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "f7c4d998d3e6758f9c3fa45c299a4b123556d303"
+    },
+    {
+      "path": "assets/delivery-plan.md",
+      "blob": "1f5bb95859aed450a59fd24fa6d130b1de119edc"
+    },
+    {
+      "path": "assets/initiative.md",
+      "blob": "0aa7d692363840409bd344f452ac66da1d5e722e"
+    },
+    {
+      "path": "assets/job-card.md",
+      "blob": "ea50555c9d0577f73999e20f4f204884076b8ab2"
+    },
+    {
+      "path": "assets/strategic-plan.md",
+      "blob": "ea50a08cfd2a0dccbd5d3f1aaaa2479eeef995c7"
+    },
+    {
+      "path": "assets/vision.md",
+      "blob": "6819961b76a3bf3ccf7e897f1b784d8099bb198b"
+    },
+    {
+      "path": "assets/work-plan.md",
+      "blob": "e54acfcfe4b04ffeed1b90ba6af1acdba65fe727"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "f0fbd73cb4c02839a8c7fbec73143f45aeca2019"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "303d767845458457e3f90485d06fad219429a8ae"
+    },
+    {
+      "path": "evals/guards/README.md",
+      "blob": "e00ba87f6305c0293af2be65da3967da92853e2c"
+    },
+    {
+      "path": "evals/guards/evals.json",
+      "blob": "ed81aa127f3b37ce489a9fd60da901c1ea0f44b3"
+    },
+    {
+      "path": "evals/openings/README.md",
+      "blob": "cb00fb76d073d99b2178b45e9518f4ec53b0670a"
+    },
+    {
+      "path": "evals/openings/evals.json",
+      "blob": "7a1e750eb8c40067fa813017a97b34019defe7fa"
+    },
+    {
+      "path": "evals/openings/make_strangers.py",
+      "blob": "4e9a53dbfecf84beb1e2f7fec56878bd99eb2a80"
+    },
+    {
+      "path": "evals/openings/stranger-key.json",
+      "blob": "181cd830082193a90800b8eb8e2a9b9c92bfc7c0"
+    },
+    {
+      "path": "evals/openings/test_make_strangers.py",
+      "blob": "8803700c6472d4d3f497409d06f83be09e1d4cb6"
+    },
+    {
+      "path": "evals/tidy-up/README.md",
+      "blob": "0ddd7e646f2a6bb2552b7b1527c541b0773d2e3d"
+    },
+    {
+      "path": "evals/tidy-up/evals.json",
+      "blob": "c66358de0d50b7dda7c9901966cdaf47859561c6"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "ec8e8ddc9d37167bc385ac08c21f58ee3568b54d"
+    },
+    {
+      "path": "evals/what-arrives/README.md",
+      "blob": "c5d3a702cf678250f6780d06dae5a8194f26c6d8"
+    },
+    {
+      "path": "evals/what-arrives/evals.json",
+      "blob": "e6f98e81c7f337ae136278e163a8809615ee92c9"
+    },
+    {
+      "path": "evals/what-arrives/key.md",
+      "blob": "c65d3d75c2ff25e7c63e8d91079846c267189228"
+    },
+    {
+      "path": "evals/whose-word/README.md",
+      "blob": "d8ea5932f08d930c0707d015e0d0ab8b2d884820"
+    },
+    {
+      "path": "evals/whose-word/evals.json",
+      "blob": "d2c8df4200a4775f6c459cce1e504dcad562f351"
+    },
+    {
+      "path": "references/changing-the-framework.md",
+      "blob": "50280e9600a70b1d3fb6376dba8750357c88dbae"
+    },
+    {
+      "path": "references/ending-a-plan.md",
+      "blob": "effe4ed061283c8a6f100ddc77a981d02efece09"
+    },
+    {
+      "path": "references/older-plans.md",
+      "blob": "83fb7c62a5a6a092eb6b971f20001f841586ebc8"
+    },
+    {
+      "path": "references/planning-ontology.md",
+      "blob": "2f2693192340b9e61911552f380638ca1f9bdf53"
+    },
+    {
+      "path": "references/special-cases.md",
+      "blob": "4f9d4023fcd85ab7d60c549c3f1a3cf51714be6c"
+    },
+    {
+      "path": "references/upkeep.md",
+      "blob": "02802a0adf6dcae7ed7b8473f33fb53259db489d"
+    },
+    {
+      "path": "references/waiting.md",
+      "blob": "e60aa1961d7b6a033ce1f14ae8c0dba255c110b1"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "814b2f1aa5501972d2549d0ce699346255777d2e"
+    },
+    {
+      "path": "assets/delivery-plan.md",
+      "blob": "1f5bb95859aed450a59fd24fa6d130b1de119edc"
+    },
+    {
+      "path": "assets/initiative.md",
+      "blob": "0aa7d692363840409bd344f452ac66da1d5e722e"
+    },
+    {
+      "path": "assets/job-card.md",
+      "blob": "ea50555c9d0577f73999e20f4f204884076b8ab2"
+    },
+    {
+      "path": "assets/strategic-plan.md",
+      "blob": "ea50a08cfd2a0dccbd5d3f1aaaa2479eeef995c7"
+    },
+    {
+      "path": "assets/vision.md",
+      "blob": "6819961b76a3bf3ccf7e897f1b784d8099bb198b"
+    },
+    {
+      "path": "assets/work-plan.md",
+      "blob": "e54acfcfe4b04ffeed1b90ba6af1acdba65fe727"
+    },
+    {
+      "path": "references/changing-the-framework.md",
+      "blob": "7ac43c08bbfa66d7176f4e438f0a8b49910bd484"
+    },
+    {
+      "path": "references/ending-a-plan.md",
+      "blob": "ef5218347fdb61678c8f228f04d4c0d9bd8ae47b"
+    },
+    {
+      "path": "references/older-plans.md",
+      "blob": "67c456067f584f5173f15a31222164eac92ec4a2"
+    },
+    {
+      "path": "references/planning-ontology.md",
+      "blob": "3047b83ef49120daf6fff97af5efea64af9d6774"
+    },
+    {
+      "path": "references/special-cases.md",
+      "blob": "9018db5f2ebff9ca803ca2626f51a7c3162059ea"
+    },
+    {
+      "path": "references/upkeep.md",
+      "blob": "08f701f952141f0f1c598d0797380de985921301"
+    },
+    {
+      "path": "references/waiting.md",
+      "blob": "bf94a554e7e9471a387f5507e55cd5d7732dac11"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "opus",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 1,
+      "cases": [
+        "case-15",
+        "case-19",
+        "case-20",
+        "case-21",
+        "case-33",
+        "case-34",
+        "case-80",
+        "case-81",
+        "case-82",
+        "case-83",
+        "case-84"
+      ],
+      "ran": [
+        "case-15",
+        "case-19",
+        "case-20",
+        "case-21",
+        "case-33",
+        "case-34",
+        "case-80",
+        "case-81",
+        "case-82",
+        "case-83",
+        "case-84"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "1",
+        "--case",
+        "case-*",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "15",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "opus",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 7.1981678,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-15",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            1,
+            4
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-19",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            1,
+            5
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-20",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-20",
+          "arm": "without",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-83",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            3
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 5,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

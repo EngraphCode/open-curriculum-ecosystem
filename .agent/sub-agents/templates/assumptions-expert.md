@@ -183,7 +183,7 @@ replacement (`replace-dont-bridge`), and any step that turns a gate off, even fo
 (`never-disable-checks`), unless a recorded ruling of the human engineer covers it.
 
 For a plan under `.agent/plans/tiers/`, recommend no heading that its tier does not have
-(`.agent/ontologies/planning/shapes/tiers/`), and no text that takes it past its tier's size
+(`.agent/ontologies/planning/shapes/`), and no text that takes it past its tier's size
 (the table in step 2 of `.agent/skills/planning/plan/SKILL-CANONICAL.md`). A build-vs-buy attestation
 goes under a heading that the tier has.
 

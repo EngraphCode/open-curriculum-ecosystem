@@ -68,6 +68,7 @@
     "@oaknational/graph-core": "workspace:*",
     "@oaknational/result": "workspace:*",
     "jsonld": "^9.0.0",
+    "markdown-it": "^15.0.3",
     "n3": "^2.2.0",
     "yaml": "^2.9.0"
   },

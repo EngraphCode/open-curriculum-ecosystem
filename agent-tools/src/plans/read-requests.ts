@@ -1,0 +1,141 @@
+/**
+ * The register of requests that a repository names in its lists: each request that stands in it, as
+ * a file of its own for the loader, so that an id, a time and a link are held to one form everywhere.
+ *
+ * @packageDocumentation
+ */
+
+import path from 'node:path';
+
+import type { PlanText } from '@oaknational/graph-ingest/front-matter';
+import { err, ok, type Result } from '@oaknational/result';
+import { z } from 'zod';
+
+import type { CouldNotRunError } from './command-result.js';
+import { readOne, type PlanFileSystem } from './file-system.js';
+import { LIST_PATH, type PlanLists } from './plan-lists.js';
+import { readJson } from './read-json.js';
+
+const id = z.uuidv7('give a UUIDv7 in lower case').lowercase('give a UUIDv7 in lower case');
+
+const request = z.object({
+  id,
+  wordings: z
+    .array(
+      z.object({
+        id,
+        at: z.iso.datetime({
+          offset: true,
+          error: 'give the whole time of the words with its zone, such as 2001-02-03T04:05:06Z',
+        }),
+        words: z.string(),
+      }),
+    )
+    .min(1, 'give each request one of `wordings` at least'),
+  state: z.enum(['open', 'settled', 'holds for all work', 'replaced']),
+  replacedBy: id.optional(),
+});
+
+type Request = z.output<typeof request>;
+
+/** What is read of a register. The rest of it is for the check that the register has of its own. */
+const register = z.object({ requirements: z.array(request) });
+
+/** The first id that stands twice in the register. */
+function idHeldTwice(requests: readonly Request[]): string | undefined {
+  const ids = requests.flatMap((one) => [one.id, ...one.wordings.map((wording) => wording.id)]);
+  const seen = new Set<string>();
+  return ids.find((one) => seen.size === seen.add(one).size);
+}
+
+/** What is wrong with what a request says of the one that replaced it. */
+function whyBadReplacement(
+  { id: own, state, replacedBy }: Request,
+  known: ReadonlySet<string>,
+): string | undefined {
+  if ((state === 'replaced') !== (replacedBy !== undefined)) {
+    return `the request ${own} has one of \`replacedBy\` and the \`state\` "replaced" without the other. Give both, or neither.`;
+  }
+  return replacedBy === undefined || known.has(replacedBy)
+    ? undefined
+    : `the request ${own} is replaced by ${replacedBy}, which is not in the register. Mend \`replacedBy\`, or put that request in.`;
+}
+
+/** What is wrong with the requests beside each other. */
+function whyBadTogether(requests: readonly Request[]): string | undefined {
+  const twice = idHeldTwice(requests);
+  if (twice !== undefined) {
+    return `it has the id ${twice} twice. Give one of the two an id of its own.`;
+  }
+  const known = new Set(requests.map((one) => one.id));
+  return requests.map((one) => whyBadReplacement(one, known)).find((why) => why !== undefined);
+}
+
+/** A request in the words of the ontology. A text in quotes of JSON is one of YAML too. */
+const frontMatterOf = ({ id: own, wordings, state, replacedBy }: Request): string =>
+  [
+    '---',
+    `id: ${own}`,
+    'type: Request',
+    'wordings:',
+    ...wordings.flatMap((wording) => [
+      `  - id: ${wording.id}`,
+      `    at: ${wording.at}`,
+      `    text: ${JSON.stringify(wording.words)}`,
+    ]),
+    // Nothing is left to do for a request whose place another took.
+    `standing: ${state === 'replaced' ? 'settled' : state}`,
+    ...(replacedBy === undefined ? [] : [`replaced_by: ${replacedBy}`]),
+    '---',
+    '',
+  ].join('\n');
+
+/** Whose register is read, and where its checkout is. */
+interface WhoseRegister {
+  readonly repository: string;
+  /** The top folder of the checkout. */
+  readonly top: string;
+  readonly lists: Pick<PlanLists, 'register_of_requests'>;
+}
+
+/**
+ * Read each request of the register that a repository names. One that names none has none.
+ *
+ * Each is told by the file of the register with the id of the request, since a register holds many.
+ */
+export async function readRequests(
+  { repository, top, lists: { register_of_requests: file } }: WhoseRegister,
+  fileSystem: PlanFileSystem,
+): Promise<Result<readonly PlanText[], CouldNotRunError>> {
+  if (file === undefined) {
+    return ok([]);
+  }
+  const place = `${repository}/${file}`;
+  const read = await readOne(fileSystem, top, file);
+  if (!read.ok) {
+    return read.error.name === 'missing-file'
+      ? err({
+          name: 'no-register',
+          message: `${place} is not there, and \`register_of_requests\` of ${LIST_PATH} names it (${path.join(top, file)}). Mend the path, or put the register there.`,
+          cause: read.error.cause,
+        })
+      : read;
+  }
+  const held = readJson(place, read.value.text, register);
+  if (!held.ok) {
+    return err({ name: 'bad-register', message: held.error.message });
+  }
+  const { requirements } = held.value;
+  const why = whyBadTogether(requirements);
+  return why === undefined
+    ? ok(
+        requirements.map((one) => ({
+          repository,
+          path: `${file}, request ${one.id}`,
+          pathInGraph: file,
+          text: frontMatterOf(one),
+          isRecord: true,
+        })),
+      )
+    : err({ name: 'bad-register', message: `${place}: ${why}` });
+}

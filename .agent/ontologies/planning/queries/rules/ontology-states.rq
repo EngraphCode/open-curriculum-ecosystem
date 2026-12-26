@@ -1,0 +1,47 @@
+# Reads the states that the ontology gives each level that can have one, which of them count as started and as ended, and the shape that holds a plan of that level to them.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    {
+      SELECT ?subject (COUNT(DISTINCT ?list) AS ?lists)
+      WHERE {
+        plan:state rdfs:domain/(owl:unionOf/rdf:rest*/rdf:first)? ?subject .
+        ?subject rdfs:subClassOf plan:Plan .
+        OPTIONAL { ?subject rdfs:subClassOf [ owl:onProperty plan:state ; owl:allValuesFrom ?list ] }
+      }
+      GROUP BY ?subject
+    }
+    FILTER(?lists != 1)
+    BIND("This level needs one class of its states, as the `owl:allValuesFrom` of an `owl:Restriction` on `plan:state`." AS ?fault)
+  } UNION {
+    ?subject rdfs:subClassOf [ owl:onProperty plan:state ; owl:allValuesFrom ?list ] .
+    FILTER NOT EXISTS { ?shape sh:targetClass ?subject ; sh:path plan:state ; sh:class ?list }
+    BIND("No shape holds the plans of this level to its states. Give the shape of its `state` the same class as `sh:class`." AS ?fault)
+  } UNION {
+    ?subject rdfs:subClassOf [ owl:onProperty plan:state ; owl:allValuesFrom ?list ] .
+    FILTER NOT EXISTS { ?ended a ?list ; rdf:type/rdfs:subClassOf* plan:EndedState }
+    BIND("No state of this level counts as ended. Say which do, with `plan:EndedState`." AS ?fault)
+  } UNION {
+    ?subject rdfs:subClassOf [ owl:onProperty plan:state ; owl:allValuesFrom ?list ] .
+    FILTER NOT EXISTS {
+      ?waiting a ?list .
+      FILTER NOT EXISTS { ?waiting rdf:type/rdfs:subClassOf* plan:StartedState }
+    }
+    BIND("Every state of this level counts as started, or it has no state. A level has a state for a plan that has not started." AS ?fault)
+  } UNION {
+    ?subject rdf:type/rdfs:subClassOf* plan:State .
+    FILTER NOT EXISTS {
+      ?level rdfs:subClassOf [ owl:onProperty plan:state ; owl:allValuesFrom ?list ] .
+      ?subject a ?list .
+    }
+    BIND("This state is of no level. Give it the class of the states of its level, or take it out." AS ?fault)
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT(?fault, " The ontology is at fault, and no plan.") AS ?message)
+}

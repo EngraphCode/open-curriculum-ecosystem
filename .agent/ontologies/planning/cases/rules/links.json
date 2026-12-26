@@ -1,0 +1,450 @@
+{
+  "steps": {
+    "another repository is read, and has its vision": [
+      {
+        "repository": "another"
+      },
+      {
+        "listOf": "example",
+        "readWith": [
+          "example",
+          "another"
+        ]
+      },
+      {
+        "write": "another/vision.md",
+        "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8241-2f9b3a6b762a\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8241-2f9b3a6b762a\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+      }
+    ],
+    "a repair by itself of the notice of opening hours": [
+      {
+        "copy": "example/work-plans/list.md",
+        "to": "example/work-plans/alone.md",
+        "title": "Mend the list"
+      },
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+        "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+      },
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+        "to": "  - example/shelf/alone.md"
+      },
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+        "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "rule": "one-vision",
+      "refused": [
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "copy": "example/vision.md",
+              "to": "example/vision-2.md"
+            }
+          ],
+          "also": [
+            "wrong-place at example/vision-2.md"
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "repository": "another"
+            },
+            {
+              "listOf": "example",
+              "readWith": [
+                "example",
+                "another"
+              ]
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "another repository is read, and has its vision"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "initiative-vision-elsewhere",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "do": "another repository is read, and has its vision"
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "    plan: {vision}\n",
+              "to": "    plan: {new1}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "another repository is read, and has its vision"
+          },
+          {
+            "copy": "example/initiatives/borrowing.md",
+            "to": "another/initiatives/lending.md",
+            "title": "Neighbours lend"
+          },
+          {
+            "in": "another/initiatives/lending.md",
+            "from": "    plan: {vision}\n",
+            "to": "    plan: {new1}\n"
+          },
+          {
+            "in": "another/initiatives/lending.md",
+            "from": "priority: 1\n",
+            "to": "priority: 2\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "theme-not-listed",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nthemes: [growing]\n"
+            }
+          ],
+          "says": {
+            "example/work-plans/list.md": "The theme `growing` is not on the list of themes of `example`. Use a name from that list, add this one to it, or take `themes` out of the plan. The lists are in `.agent/ontologies/planning/themes.ttl`, in the repository that the command is run in."
+          }
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nthemes: [lending]\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "path-to-vision",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "    plan: {vision}\n",
+              "to": "    plan: {strat}\n"
+            }
+          ],
+          "also": [
+            "initiative-serves at example/initiatives/borrowing.md",
+            "path-to-vision at example/strategic-plans/first-loans.md",
+            "path-to-vision at example/delivery-plans/shelf.md",
+            "path-to-vision at example/delivery-plans/book.md",
+            "path-to-vision at example/work-plans/label.md",
+            "path-to-vision at example/work-plans/list.md",
+            "path-to-vision at example/work-plans/sign.md",
+            "path-to-vision at example/job-cards/which-names.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "do": "a repair by itself of the notice of opening hours"
+            },
+            {
+              "repository": "another"
+            },
+            {
+              "listOf": "example",
+              "readWith": [
+                "example",
+                "another"
+              ]
+            },
+            {
+              "move": "example/opening-hours.md",
+              "to": "another/opening-hours.md"
+            },
+            {
+              "in": "another/opening-hours.md",
+              "from": "path: example/docs/guide.md",
+              "to": "path: another/docs/guide.md"
+            },
+            {
+              "place": "another/docs/guide.md"
+            }
+          ],
+          "also": [
+            "one-vision at all plans"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "title: Neighbours borrow before they buy\n",
+            "to": "title: Neighbours borrow before they buy\nthemes: [lending]\n"
+          }
+        ],
+        [
+          {
+            "do": "a repair by itself of the notice of opening hours"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "link-to-itself",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nconflicts_with:\n  - id: {new1}\n    plan: {list}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nshares_interface_with:\n  - id: {new1}\n    plan: {list}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nconflicts_with:\n  - id: {new1}\n    plan: {sign}\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "kind-of-parent",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "kind: new work\n",
+              "to": "kind: bug fix\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "advances-parent",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/second.md",
+              "title": "More loans"
+            },
+            {
+              "in": "example/strategic-plans/second.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: sketch\nplace: 2"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    criterion: {strat-c}\n",
+              "to": "    criterion: b0000009-0000-7000-8000-00000000000b\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    criterion: {strat-c}\n",
+            "to": "    criterion: {strat-c2}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "thing-of-another",
+      "refused": [
+        {
+          "at": [
+            "example/opening-hours.md"
+          ],
+          "changes": [
+            {
+              "do": "another repository is read, and has its vision"
+            },
+            {
+              "in": "example/opening-hours.md",
+              "from": "path: example/docs/guide.md",
+              "to": "path: another/docs/guide.md"
+            },
+            {
+              "place": "another/docs/guide.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/opening-hours.md",
+            "from": "path: example/docs/guide.md",
+            "to": "path: example/shelf/labels.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "request-not-there",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "title: The loans book\n",
+              "to": "title: The loans book\nrequests:\n  - id: {new1}\n    request: {request}\n"
+            },
+            {
+              "in": "example/find-by-number.md",
+              "from": "replaced_by: {request}\n",
+              "to": ""
+            },
+            {
+              "remove": "example/find-by-name.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "title: Put up the sign\n",
+              "to": "title: Put up the sign\nrequests:\n  - id: {new3}\n    request: 99999999-9999-4999-8999-99999999999d\n"
+            }
+          ],
+          "also": [
+            "request-link-request at example/work-plans/sign.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          }
+        ],
+        [
+          {
+            "remove": "example/find-by-name.md"
+          },
+          {
+            "remove": "example/find-by-number.md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
+          }
+        ]
+      ]
+    }
+  ]
+}

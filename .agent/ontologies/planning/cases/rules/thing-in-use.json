@@ -1,0 +1,99 @@
+{
+  "cases": [
+    {
+      "rule": "thing-in-use-title",
+      "refused": [
+        {
+          "at": [
+            "example/opening-hours.md"
+          ],
+          "changes": [
+            {
+              "in": "example/opening-hours.md",
+              "from": "title: The notice of opening hours\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/opening-hours.md",
+            "from": "title: The notice of opening hours",
+            "to": "title: The notice"
+          },
+          {
+            "in": "example/opening-hours.md",
+            "from": "# The notice of opening hours",
+            "to": "# The notice"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "thing-in-use-path",
+      "refused": [
+        {
+          "at": [
+            "example/opening-hours.md"
+          ],
+          "changes": [
+            {
+              "in": "example/opening-hours.md",
+              "from": "path: example/docs/guide.md\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/opening-hours.md"
+          ],
+          "changes": [
+            {
+              "in": "example/opening-hours.md",
+              "from": "path: example/docs/guide.md",
+              "to": "path: [example/docs/guide.md, example/docs/]"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/opening-hours.md",
+            "from": "path: example/docs/guide.md",
+            "to": "path: example/docs/"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "thing-in-use-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/opening-hours.md"
+          ],
+          "changes": [
+            {
+              "in": "example/opening-hours.md",
+              "from": "path: example/docs/guide.md",
+              "to": "path: example/docs/guide.md\nkind: new work"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/opening-hours.md",
+            "from": "It says when",
+            "to": "## When\n\nIt says when"
+          }
+        ]
+      ]
+    }
+  ]
+}

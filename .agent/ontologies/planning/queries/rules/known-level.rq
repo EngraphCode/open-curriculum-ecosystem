@@ -1,0 +1,24 @@
+# Counts the levels of each file, from its `type`, against the six levels of the ontology and the three other kinds of file: a decision record, a thing in use and a request.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:readFrom ?repository .
+  {
+    SELECT ?subject (COUNT(DISTINCT ?level) AS ?levels) (COUNT(DISTINCT ?type) AS ?types)
+    WHERE {
+      ?subject plan:readFrom ?from .
+      OPTIONAL { ?subject a ?type }
+      OPTIONAL {
+        ?subject a ?level .
+        FILTER(?level IN (plan:DecisionRecord, plan:ThingInUse, plan:Request) || EXISTS { ?level rdfs:subClassOf plan:Plan })
+      }
+    }
+    GROUP BY ?subject
+  }
+  FILTER(?levels != 1 || ?types != 1)
+  BIND(sh:Violation AS ?severity)
+  BIND("The `type` of a plan is exactly one of: Vision, Initiative, StrategicPlan, DeliveryPlan, WorkPlan, JobCard. That of a decision record is DecisionRecord, that of a thing in use is ThingInUse, and that of a request is Request." AS ?message)
+}

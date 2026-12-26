@@ -1,2 +1,0 @@
-Ready (1)
-- Take out the reader that nothing calls (beta/work-plans/work-plan-12.md)

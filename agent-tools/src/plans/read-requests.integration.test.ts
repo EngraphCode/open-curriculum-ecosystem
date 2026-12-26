@@ -1,0 +1,221 @@
+/** Proves, from source and over a tree in memory, how a register of requests is read, and what is told of it. */
+
+import { describe, expect, it } from 'vitest';
+
+import type { CommandResult } from './command-result.js';
+import { runPlansCommand } from './command.js';
+import { gitOver } from './test-helpers/git.js';
+import { ontologyTree } from './test-helpers/ontology-tree.js';
+import { deliveryPlanText, NOW, WORK_PLAN, workPlanText } from './test-helpers/samples.js';
+import { treeOf, withSlashes } from './test-helpers/tree.js';
+import { PLAN } from './vocabulary.js';
+
+type Tree = Readonly<Record<string, string>>;
+
+const REGISTER = 'asked/requests.json';
+const NO_REGISTER = { read_with: ['alpha'], left_to_another_check: [], not_real: [] };
+const LISTS = { ...NO_REGISTER, register_of_requests: REGISTER };
+const id = (end: number): string => `01900000-0000-7000-8000-0000000001${String(end)}`;
+const wording = (end: number, words: string): object => ({
+  id: id(end),
+  message: 'a message',
+  at: '2026-01-01T09:00:00Z',
+  words,
+});
+
+const byName = { id: id(10), wordings: [wording(11, 'By name.')], state: 'open' };
+const byNumber = {
+  id: id(20),
+  wordings: [wording(21, 'By number.'), wording(22, 'By a "number"\n---\n# of its own.')],
+  state: 'replaced',
+  replacedBy: id(10),
+};
+const always = { id: id(30), wordings: [wording(31, 'Be kind.')], state: 'holds for all work' };
+const met = {
+  id: id(40),
+  wordings: [wording(41, 'A sign.')],
+  state: 'settled',
+  shownBy: 'It is up',
+};
+
+/** A rule that refuses each wording, to show what a rule can see. */
+const WORDS_ASKED = `
+PREFIX plan: <${PLAN}>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+SELECT ?subject (sh:Violation AS ?severity) ?message
+WHERE {
+  ?subject a plan:Request ; plan:standing ?standing ; plan:readFrom ?from ;
+    plan:hasWording ?wording .
+  ?wording plan:text ?text ; plan:saidAt ?at .
+  ?standing rdfs:label ?label .
+  OPTIONAL { ?subject plan:replacedBy/plan:hasWording/plan:text ?later }
+  BIND(CONCAT(?from, ", ", STR(?label), ", ", STR(?at), ", ", ?text, " ", COALESCE(?later, "")) AS ?message)
+}
+`;
+
+/** A rule that refuses each register that was read. */
+const REGISTERS_ASKED = `
+PREFIX plan: <${PLAN}>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+SELECT ?subject (sh:Violation AS ?severity) ?message
+WHERE { ?subject plan:readsRequestsOf ?message }
+`;
+
+/** Run over `alpha`, whose register has this text, or is not there. */
+async function runWith(
+  register: string | undefined,
+  { lists = LISTS, more = {} }: { lists?: object; more?: Tree } = {},
+): Promise<CommandResult> {
+  const files = {
+    ...ontologyTree,
+    '/alpha/.agent/plans/tiers/delivery-plan.md': deliveryPlanText,
+    '/alpha/.agent/plans/tiers/work-plan.md': workPlanText(),
+    '/alpha/.agent/plans/repositories.json': JSON.stringify(lists),
+    ...(register !== undefined && { [`/alpha/${REGISTER}`]: register }),
+    ...more,
+  };
+  const result = await runPlansCommand({
+    argv: ['--root', 'alpha=/alpha/.agent/plans/tiers'],
+    cwd: '/repo',
+    mint: { now: Date.parse(NOW), digits: (count) => '0'.repeat(count) },
+    fileSystem: { ...treeOf(files), writeFile: async () => undefined },
+    runGit: gitOver({ tops: ['/alpha/'], files }),
+  });
+  return { ...result, errors: result.errors.map(withSlashes) };
+}
+
+const registerOf = (...requirements: readonly object[]): string =>
+  JSON.stringify({ stretches: [], requirements, nothingToCarry: [] });
+
+const askedAt = (end: number): string =>
+  `- alpha/${REGISTER}, request ${id(end)}: words-asked: alpha`;
+
+describe('the register of requests', () => {
+  it('reaches the rules, with each wording, its time, its standing and what replaced it', async () => {
+    const { output } = await runWith(registerOf(byName, byNumber, always, met), {
+      more: { '/repo/.agent/ontologies/planning/queries/rules/words-asked.rq': WORDS_ASKED },
+    });
+    expect(output.filter((line) => line.includes('words-asked'))).toStrictEqual([
+      `${askedAt(10)}, open, 2026-01-01T09:00:00Z, By name. `,
+      String.raw`${askedAt(20)}, settled, 2026-01-01T09:00:00Z, By a "number"\n---\n# of its own. By name.`,
+      `${askedAt(20)}, settled, 2026-01-01T09:00:00Z, By number. By name.`,
+      `${askedAt(30)}, holds for all work, 2026-01-01T09:00:00Z, Be kind. `,
+      `${askedAt(40)}, settled, 2026-01-01T09:00:00Z, A sign. `,
+    ]);
+  });
+
+  it.each([
+    ['named, also where no request stands in it', LISTS, ['- all plans: registers-asked: alpha']],
+    ['not named', NO_REGISTER, []],
+  ])('is said to have been read where it is %s', async (_, lists, said) => {
+    const { output } = await runWith(registerOf(), {
+      lists,
+      more: {
+        '/repo/.agent/ontologies/planning/queries/rules/registers-asked.rq': REGISTERS_ASKED,
+      },
+    });
+
+    expect(output.filter((line) => line.includes('registers-asked'))).toStrictEqual(said);
+  });
+
+  it('is told by its file, and by how many of the open requests no plan takes', async () => {
+    const { exitCode, output } = await runWith(registerOf(byName, byNumber, always, met));
+
+    expect(exitCode).toBe(0);
+    expect(output).toContain(`alpha: the requests are read from ${REGISTER}`);
+    expect(output.join('\n')).toContain(
+      [
+        'Requests (4)',
+        '- alpha: no plan takes 1 of the 1 open. Of the others, 1 holds for all work and 2 are settled',
+        '',
+        'In progress',
+      ].join('\n'),
+    );
+  });
+
+  it('is counted also where a plan breaks a rule', async () => {
+    const { exitCode, output } = await runWith(registerOf(byName), {
+      more: { '/alpha/.agent/plans/tiers/work-plan.md': workPlanText({ proofKind: 'reading' }) },
+    });
+
+    expect(exitCode).toBe(1);
+    expect(output.slice(output.indexOf('Errors (1)') + 2)).toStrictEqual([
+      '',
+      'Requests (1)',
+      '- alpha: no plan takes 1 of the 1 open. Of the others, 0 hold for all work and 0 are settled',
+    ]);
+  });
+
+  it('is not spoken of where the lists name none', async () => {
+    const { exitCode, output } = await runWith(undefined, { lists: NO_REGISTER });
+
+    expect(exitCode).toBe(0);
+    expect(output.join('\n')).not.toMatch(/request/iu);
+  });
+
+  it.each<[string, string | undefined, RegExp]>([
+    ['is not there', undefined, /^no-register: alpha\/asked\/requests\.json is not there.*Mend/u],
+    ['is no JSON', '{', /^bad-register: alpha\/asked\/requests\.json/u],
+    ['has no list of requests', '{}', /requirements/u],
+    ['has an id of another form', registerOf({ ...byName, id: '12' }), /a UUIDv7/u],
+    [
+      'has an id in capitals',
+      registerOf({ ...byName, id: '01900000-0000-7000-8000-00000000AB10' }),
+      /a UUIDv7/u,
+    ],
+    [
+      'has a wording with an id of another form',
+      registerOf({ ...byName, wordings: [{ ...wording(11, 'By name.'), id: 'w1' }] }),
+      /a UUIDv7/u,
+    ],
+    ['has a request with no wording', registerOf({ ...byName, wordings: [] }), /wordings/u],
+    [
+      'has the day of the words and no time',
+      registerOf({ ...byName, wordings: [{ ...wording(11, 'By name.'), at: '2026-01-01' }] }),
+      /the whole time of the words/u,
+    ],
+    ['has a state that is not known', registerOf({ ...byName, state: 'met' }), /state/u],
+    ['has one id twice', registerOf(byName, byName), new RegExp(`${id(10)} twice`, 'u')],
+    [
+      'has a request that nothing is said to have replaced',
+      registerOf(byName, { ...byNumber, replacedBy: undefined }),
+      new RegExp(`${id(20)}.*replacedBy`, 'u'),
+    ],
+    [
+      'has an open request that was replaced',
+      registerOf(byName, { ...byNumber, state: 'open' }),
+      new RegExp(`${id(20)}.*replacedBy`, 'u'),
+    ],
+    [
+      'names a later request that is not there',
+      registerOf(byNumber),
+      new RegExp(`${id(20)}.*${id(10)}.*not in the register`, 'u'),
+    ],
+  ])('is refused where it %s', async (_, register, said) => {
+    const { exitCode, output, errors } = await runWith(register);
+
+    expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
+    expect(errors.join('\n')).toMatch(/^(?:no|bad)-register: alpha\/asked\/requests\.json/u);
+    expect(errors.join('\n')).toMatch(said);
+  });
+
+  it('may not have the id of a plan', async () => {
+    const { exitCode, output } = await runWith(registerOf({ ...byName, id: WORK_PLAN }));
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain('duplicate-id');
+  });
+
+  it.each(['/asked/requests.json', '../asked/requests.json', 'asked/', ''])(
+    'has a path from the top of the repository, and not %j',
+    async (register_of_requests) => {
+      const { exitCode, errors } = await runWith(registerOf(byName), {
+        lists: { ...LISTS, register_of_requests },
+      });
+
+      expect(exitCode).toBe(2);
+      expect(errors.join('\n')).toMatch(/^bad-lists: .*register_of_requests/su);
+    },
+  );
+});

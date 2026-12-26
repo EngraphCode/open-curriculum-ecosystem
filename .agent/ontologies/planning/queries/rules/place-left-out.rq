@@ -1,0 +1,21 @@
+# Compares the place of each stage, pull request and step with the number of them.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    SELECT ?subject ?holder ?has (COUNT(DISTINCT ?part) AS ?count) (MAX(?place) AS ?last)
+    WHERE {
+      VALUES ?has { plan:hasStage plan:hasPullRequest plan:hasStep }
+      ?subject plan:readFrom ?repository ;
+        plan:hasStage? ?holder .
+      ?holder ?has ?part .
+      ?part plan:place ?place .
+    }
+    GROUP BY ?subject ?holder ?has
+  }
+  FILTER(?last > ?count)
+  BIND(sh:Violation AS ?severity)
+  BIND("The `place` of stages, of pull requests and of steps runs from 1 with none left out." AS ?message)
+}
