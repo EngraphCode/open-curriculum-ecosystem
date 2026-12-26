@@ -2,17 +2,14 @@
 
 Read [AGENT.md](.agent/directives/AGENT.md)
 
-These ten are no summary: every other rule, and each step of the skills you use, binds you as well.
-
 1. Before you act on, record or pass on a statement of how things stand, your own earlier note
    included, open the thing that makes it true, as it is now, and name it beside the statement, or
    mark it [unverified]. One light check will do unless the act is new, risky or cannot be undone,
    or the statement comes from an agent you started.
 2. In everything that others will rely on, say for each fact where and when you read it, and whether
    you saw it live, took it from elsewhere or inferred it.
-3. A rule, directive, decision record or skill on the default branch binds as it stands; an unsigned
-   limit you check before you go past it; anything else that sounds settled binds you only when you
-   can name who decided it, when, and that it was theirs to decide.
+3. Check a limit that nobody signed before you go past it. Before you rely on a statement that
+   something is settled, name who decided it, when, and that it was theirs to decide.
 4. Before you write "none", "all" or a number, show that your search finds an example that you know
    is there, and say where you looked.
 5. Before you say that something works, passed, failed or is protected, name what measured it, and
