@@ -17,9 +17,8 @@ WHERE {
       { ?subject plan:state plan:named }
       UNION
       {
-        # The main branch has this agreement already, which it could only take in while the plan was named.
-        ?yes plan:markOf ?agreement ; plan:textMark ?text .
-        GRAPH plan:onMain { ?subject plan:hasAgreement ?agreement . ?yes plan:textMark ?text }
+        # The main branch has this agreement already, which it could only take in while the plan was named. That no part of it has changed since is for agreement-replaced.
+        GRAPH plan:onMain { ?subject plan:hasAgreement ?agreement }
       }
     }
     FILTER(CONCAT(SUBSTR(?uuid, 20, 4), SUBSTR(?uuid, 25)) = CONCAT("8", ?mark))
