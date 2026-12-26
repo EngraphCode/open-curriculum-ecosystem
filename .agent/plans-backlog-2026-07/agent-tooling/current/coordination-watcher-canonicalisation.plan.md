@@ -247,7 +247,7 @@ acceptance lives in the frontmatter todos; the headlines:
 
 ## Plan-Body First-Principles Check
 
-Per [`plan-body-first-principles-check`](../../../rules/plan-body-first-principles-check.md):
+Per [`plan-body-first-principles-check`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md):
 
 - **Shape**: WS0 grounds the F-82/F-81 root causes against current source before
   any code (the generator is the source of truth; do not design against the

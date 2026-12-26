@@ -97,7 +97,7 @@ for.
 **Mechanism**: the directives accreted because prose has no shape-discipline —
 any sentence can sit beside any other regardless of whether it is a decision,
 a tripwire, or a procedure. Routing each unit through the
-[`new-rule-vs-pdr-clause`](../../../rules/new-rule-vs-pdr-clause.md)
+[`new-rule-vs-pdr-clause`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/new-rule-vs-pdr-clause.md)
 classifier forces the shape question per unit and assigns exactly one home.
 Once every unit has a home, the directive has no residual job and can be
 deleted — and there is no prose surface left to drift, because the canonical
@@ -128,7 +128,7 @@ invention)**:
   (or reduce to thin pointers) and update every referrer: `RULES_INDEX.md`,
   the `start-right-quick` reading order, the `orientation.md` layer table,
   and all cross-references. Clean break, no tombstones
-  ([`no-tombstones-for-removed-ideas`](../../../rules/no-tombstones-for-removed-ideas.md)).
+  ([`no-tombstones-for-removed-ideas`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/no-tombstones-for-removed-ideas.md)).
 - **M4 — Verify.** Prove the invariant holds (below).
 
 ## Domain Boundaries and Non-Goals
@@ -160,7 +160,7 @@ invention)**:
 | Dependency | Classification | Note |
 | --- | --- | --- |
 | Keystone M2 (survival / re-polarisation ratified) | **beneficial** | M2's keep/fold/delete verdicts tell us which units to rehome vs ignore. Shippable without it by classifying independently and rehoming only units not at risk of deletion; final rehoming reconciles against M2. The layer-hygiene correction (operating-context-mode → PDR+rule) feeds *into* keystone M2. |
-| [`new-rule-vs-pdr-clause`](../../../rules/new-rule-vs-pdr-clause.md) | **blocking** | The routing mechanism. M1 is undefined without it. Present and stable. |
+| [`new-rule-vs-pdr-clause`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/new-rule-vs-pdr-clause.md) | **blocking** | The routing mechanism. M1 is undefined without it. Present and stable. |
 | `coordination-watcher-canonicalisation` content-migration pattern | **beneficial** | Worked precedent for rehoming doctrine off a wrong-shaped surface; this brief reuses its shape. Independent file scope (directives vs watcher doc). |
 | 101-PDR corpus, the rules corpus, `orientation.md` layer table | **beneficial** | The existing-home set M1 classifies against. |
 

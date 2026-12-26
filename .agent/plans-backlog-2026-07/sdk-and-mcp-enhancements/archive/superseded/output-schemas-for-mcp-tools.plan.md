@@ -797,7 +797,7 @@ against the real code before acting; relay a synthesised verified verdict.
 
 ### Plan-body first-principles check
 
-> See [`plan-body-first-principles-check.md`](../../../../rules/plan-body-first-principles-check.md)
+> See [`plan-body-first-principles-check.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md)
 
 - **Shape clause**: required-vs-optional and object-root-vs-union decided at
   plan-author time against the installed SDK + the `inputSchema` precedent — not

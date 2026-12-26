@@ -502,7 +502,7 @@ Budding Forest deep-dive consolidation entries from
 - *`git:index/head` claim syntax and commit-window workflow*
   → [commit/SKILL-CANONICAL.md](../../../skills/commit/SKILL-CANONICAL.md)
   § Four operational moves and
-  [respect-active-agent-claims.md](../../../rules/respect-active-agent-claims.md)
+  [respect-active-agent-claims.md](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/respect-active-agent-claims.md)
   § Fresh `git:index/head` Claim.
 - *CLI flag-shape drift and shell quoting hazards*
   → [agent-tools README](../../../../agent-tools/README.md) § CLI Norms.

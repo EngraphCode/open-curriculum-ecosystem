@@ -99,7 +99,7 @@ from calcifying — a structural cure, not another fence.
   or delete.
 - **M3 — Replace-vs-migrate discipline.** Produce the decision rule for replace
   vs migrate and the mechanism that forces a scaffold's sunset to completion
-  (composing with the [`replace-dont-bridge`](../../../rules/replace-dont-bridge.md)
+  (composing with the [`replace-dont-bridge`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/replace-dont-bridge.md)
   rule), so the bridging anti-pattern stops recurring.
 - **M4 — Supersession list.** Resolve the routing plan's parked question — *one
   new plan vs refactor the cluster* — with a concrete per-layer/per-plan verdict:
@@ -227,7 +227,7 @@ verdicts** — M4 weighs them against the minimal-coordination model.
   enforce-or-remove verdict (wire the fields into the authoring path, or delete
   the dead affordances) is exactly an M4 keep/fold/delete decision for a substrate
   layer and the doctrine facet is already carried by
-  [`closed-shape-design-optionality`](../../../rules/closed-shape-design-optionality.md)
+  [`closed-shape-design-optionality`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/closed-shape-design-optionality.md)
   (amend/cite, do not mint). **First-hand routing correction:** the WS6 §5 table
   also named `comms-event-write-integrity` as a consumer; on reading that plan it
   is **complete and scope-frozen** ("no schema migration, no event-semantics

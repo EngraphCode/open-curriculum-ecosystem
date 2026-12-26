@@ -158,7 +158,7 @@ do not copy this local execution route into a cloud profile.
 ### Keep the canonical monitor; add a notification adapter
 
 The canonical `comms watch` process remains the all-channels monitor. Start it using the
-[watcher rule](../../rules/comms-all-channels-watcher.md), with its identity-derived cursor,
+[watcher rule](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/comms-all-channels-watcher.md), with its identity-derived cursor,
 verified session supervisor PID, bounded drains and timeout backstop. Assert fresh liveness;
 do not confuse its heartbeat with peer receipt or reasoning wake. Read its buffered output
 using its existing tool shell handle; do not start a duplicate after compaction.

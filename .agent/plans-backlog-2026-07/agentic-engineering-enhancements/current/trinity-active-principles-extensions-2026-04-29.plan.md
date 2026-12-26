@@ -332,5 +332,5 @@ trinity claim is later re-examined.
 
 [napkin-skill]: ../../../skills/knowledge/field-notes/SKILL-CANONICAL.md#knowledge-preservation-is-absolute--fitness-is-never-a-constraint
 [consolidate-docs-pres]: ../../../skills/knowledge/graduate/SKILL-CANONICAL.md#approach
-[respect-shared-state-rule]: ../../../rules/respect-active-agent-claims.md#shared-state-files-are-always-writable-and-always-commit-includable
+[respect-shared-state-rule]: https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/respect-active-agent-claims.md#shared-state-files-are-always-writable-and-always-commit-includable
 [testing-strategy]: ../../../directives/testing-strategy.md

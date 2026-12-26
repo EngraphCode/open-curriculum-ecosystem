@@ -32,8 +32,8 @@ when isolation, invariant, lifecycle or assurance makes that the coherent respon
 claim to **generality** remains provisional until unlike use or a meaningful counter-instance
 tests it. This placement judgement governs Kit capabilities; estate-wide code and documentation
 consolidation keep their own triggers in their own governing surfaces, such as
-[consolidate-at-second-consumer](../../../rules/consolidate-at-second-consumer.md) and
-[closed-shape-design-optionality](../../../rules/closed-shape-design-optionality.md).
+[consolidate-at-second-consumer](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/consolidate-at-second-consumer.md) and
+[closed-shape-design-optionality](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/closed-shape-design-optionality.md).
 
 Mechanism placement is a separate axis: semantic contract, adapter, provider binding and host may
 sit at different contextual levels.

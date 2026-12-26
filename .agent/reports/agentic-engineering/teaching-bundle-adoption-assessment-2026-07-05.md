@@ -20,7 +20,7 @@ Verdict vocabulary: **transplant** (adopt with an oak phenotype),
 The principle — recorded state is a cache; every claim binds to a
 recomputation procedure; the gate goes red in **both** divergence directions —
 is already oak doctrine at rule level
-([`validators-must-recompute-not-just-record`](../../rules/validators-must-recompute-not-just-record.md)),
+([`validators-must-recompute-not-just-record`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/validators-must-recompute-not-just-record.md)),
 and oak plans already carry hand-checked Proof Contract tables. What oak
 lacks is exactly what §1 supplies: the **closed six-kind typed-proof shape**
 (`artifact` / `gate` / `probe` / `git-fact` / `ratified` / `attested`) and
@@ -80,9 +80,9 @@ four, and it composes with — rather than colliding with — existing oak
 doctrine:
 [PDR-122](../../practice-core/decision-records/PDR-122-agentic-judgment-pipelines.md)
 (atomic judgment, deterministic aggregation),
-[`agentic-judgment-conserve-by-default`](../../rules/agentic-judgment-conserve-by-default.md)
+[`agentic-judgment-conserve-by-default`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/agentic-judgment-conserve-by-default.md)
 (workers are the conserve-by-default cheap route made *safe*), and
-[`verify-dont-trust`](../../rules/verify-dont-trust.md) (the four-step
+[`verify-dont-trust`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/verify-dont-trust.md) (the four-step
 reply verification — format conformance, count parity, sampled
 byte-fidelity, absence re-derivation — is that rule applied to delegated
 work; "a worker's *not found* is a claim about its search, never about the
