@@ -31,7 +31,8 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 ## Before You Start
 
 - **Is anybody being harmed now?** Ending that comes before any plan. Whoever must approve a change to the live thing still does.
-- **New to the framework, or about to run the work under a plan?** Read [the planning ontology's page](../../../.agent/skills/planning/plan/references/planning-ontology.md): its first part for the one, its limits for the other.
+- **New to the framework?** Read the first part of [the planning ontology](../../../.agent/skills/planning/plan/references/planning-ontology.md).
+- **About to run a plan?** Read [the page on running one](../../../.agent/skills/planning/plan/references/running-a-plan.md).
 - **In another repository,** read its own rules first, in its `AGENTS.md` or `CLAUDE.md`: they decide whether you may write there, and how.
 - **Changing a term, a field, a limit, a check, a message or a template of the planning framework itself?** Plan that work like any other, and make the change by [its own page](../../../.agent/skills/planning/plan/references/changing-the-framework.md). What the owner set or agreed changes only on the owner's word.
 
