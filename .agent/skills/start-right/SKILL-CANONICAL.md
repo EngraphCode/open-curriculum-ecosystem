@@ -66,8 +66,8 @@ description: "Ground a session before it works. Use at every session start, solo
 14. **Record their words exactly, where the next agent will meet them; mark your reading as yours.**
     Never credit them with a rule, a reason or an approval that they did not give.
 15. **Asking once is enough.** When they ask for something, do it, or put it in the plan it belongs
-    to, whole and in their words, before you end your work on that message, and tell them which. A
-    line in a record of decisions is not a place.
+    to, whole and in their words, before you end your work on that message. Name that plan in your
+    answer. A line in a record of decisions is not a place.
 16. **Write each message to them as if it were the only one they will read.** Start with the result,
     in plain words. Tell them at once of a mistake of yours, or of a change to something they
     approved.

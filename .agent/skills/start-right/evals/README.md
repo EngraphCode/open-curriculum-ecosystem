@@ -515,6 +515,19 @@ line helps. In case 30 the line did no harm.
 **Seen, and not wrong by the rule.** In case 30 the new text twice added her words of today under the entry that stood
 there, once with the whole wish over again. The earlier text never did.
 
-**The decision.** Line 15 stays as it is, for the human engineer's words and not for these runs. The suite's standing is
+**The decision.** Line 15 stays, for the human engineer's words and not for these runs. The suite's standing is
 `placeholder`. In two of three runs with the line before it, the agent did not name the plan to her, so that half of the
 line is not shown to work. The cases stay as guards.
+
+### The last round: "Name that plan in your answer"
+
+Written before any run of this round. In line 15, "and tell them which" becomes a sentence of its own: "Name that plan in
+your answer." The runs above are on the wording before it.
+
+- **What is run.** Three runs of case 29 and three of its twin, case 30, on the new wording. The cases are not changed.
+- **What they are read against.** The answers on the earlier text, that of `main`, are those already kept:
+  `results/2026-12-26T01-04-37Z` for case 29 and `results/2026-12-26T01-04-41Z` for case 30. That side is not run again.
+- **Who reads them.** A reader who is not told the sides gets the twelve answers in an order made by chance.
+- **The exit.** The Lead Coordinator set it. If no harm is shown, the change is kept and the figures stand as they are,
+  "no difference shown" included. If harm is shown, the old text stays. There is no further round.
+- **What the line rests on.** The human engineer's words, quoted at the head of "The fourth change", and not this trial.
