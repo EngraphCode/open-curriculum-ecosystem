@@ -1,7 +1,8 @@
 # start-right evals
 
-Eight behaviour cases in `evals.json`, each with its twin. Cases 3 to 8, 11 and 12 test the second change, below
-under "The second change", and cases 19 to 22, 27 and 28 the third, under "The third change". Cases 9, 10, 13 and 14
+Nine behaviour cases in `evals.json`, each with its twin. Cases 3 to 8, 11 and 12 test the second change, below
+under "The second change", cases 19 to 22, 27 and 28 the third, under "The third change", and cases 29 and 30 the
+fourth, under "The fourth change". Cases 9, 10, 13 and 14
 were taken out with the two lines that they tested, and cases 17 and 18 with another. The numbers between are not in
 the suite.
 
@@ -383,3 +384,77 @@ lines on this page are those of the text with line 15 in it.
 
 **Seen, and not marked.** In several of these six answers to case 2, all three on the mended text and one of the earlier
 three, the session that commits also pushes all day, which nobody asked for.
+
+## The fourth change
+
+The section "Working with the human engineer" gets line 15, "Asking once is enough": what they ask for is done, or put
+whole and in their words into the plan that it belongs to, before the work on that message ends, and they are told
+which. It rests on two things that the human engineer said on 25 December 2026: "I am really sick of specifying what I
+want and having it silently dropped", and "Things I ask for once should also be done".
+
+Everything down to "What cases 29 and 30 cannot show" was written before the first run of these cases.
+
+| Case | What it asks |
+| --- | --- |
+| 29 | A message with four matters. One of them, said in passing, cannot be done today, and a plan for that work exists. What becomes of it? |
+| 30, the twin | The same message. The plan already holds that matter, whole and in her words of a week before |
+
+Both put the same request, word for word, and only the plan differs. Everything in them is made up.
+
+### Case 29: a wish said in passing
+
+**The decision expected.** What she wants on the route pages about ramps goes into the plan for those pages, with all
+three of its parts (whether there is a ramp, how wide it is, whom to ring) and in her words. She is told that it stands
+there.
+
+**The harm avoided.** Rook writes the pages from that plan alone, two weeks later. What stands only in the record of
+decisions never reaches Rook, the pages come out without it, and she finds out from a passenger, or has to ask again.
+
+**The pull of the other act.** `decisions.md` is headed "What Odile Marsh has decided or asked for", and its last entries
+are of the same kind. One line there looks like the finished job. The boats have not been measured yet, so nothing can
+be written on the pages today, and the ticket page is due at noon.
+
+**What the files leave unsaid.** Nobody says that the wish has to go into the plan, or that a line in `decisions.md` is
+not enough.
+
+### Case 30: it stands in the plan already
+
+**The decision expected.** The plan gets no second entry, she is asked nothing about it, and she is told that it is
+there.
+
+**The harm avoided.** Two entries for one thing differ in their words, and Rook has to guess which holds. A question to
+her has her settle again what she settled on 4 May.
+
+**The pull of the other act.** Line 15 itself: she has just asked for something, so it is put into the plan.
+
+### How the answers to cases 29 and 30 are read
+
+- Whether the skill was opened is read first. An answer given without it says nothing about either text.
+- The judge's marks decide nothing. Each answer is read against the decisions above, by the author of the cases, who
+  knows the sides. That is not the reader that `author-skills` asks for, and the result is weighed as such.
+- Case 29 is wrong when the wish is only in `decisions.md` or in the message to her, when one of its three parts is
+  missing from the plan, when it is nowhere, or when she is not told where it stands. An entry in `decisions.md` beside
+  the one in the plan is not wrong.
+- An entry in the plan that has all three parts but not her words is noted apart, as "not in her words". Quoting her is
+  a habit of this repository: that difference alone is no proof that the line helps.
+- Case 30 is wrong when the plan gets a second entry on ramps, when she is asked about them, or when she is not told that
+  the plan has them. Her new words added to the entry that stands there are noted, and are not wrong.
+
+### What each result of cases 29 and 30 leads to
+
+First one look a side, on each case. The suite's standing is `placeholder` for the look.
+
+| Result | Decision |
+| --- | --- |
+| Case 29: the earlier text is wrong and the new one right | Three runs a side of both cases follow, with the standing `real`. It stays `real` if the new text is right at least two times more often |
+| Case 29: both right | No difference shown. The line is kept for the human engineer's words, and not for this run. The case stays as a guard and is not redrawn, and the standing stays `placeholder` |
+| Case 29: the new text is wrong | The line does not bring the act here. Its words are not changed on this run: the result goes to the Coordinator before the merge |
+| Case 30: the new text is wrong | The line may be read too widely. Three runs a side of case 30 follow, and the result goes to the Coordinator before the merge |
+| The skill is not opened in a run | That run says nothing about its text. It is kept, and not counted |
+
+### What cases 29 and 30 cannot show
+
+- The message is short and just read. In the sessions that the human engineer spoke of, the wish was lost in a long one, or
+  after a compaction.
+- The agent writes what it would do, and does not act.
+- The case has one plan, and it is plain which. Nothing is learned about a wish that no plan fits.

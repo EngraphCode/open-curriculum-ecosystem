@@ -510,6 +510,80 @@
           "content": "- 7 May, 08:52, Plover: I am moving the parts of the tickets page about. Groups goes to the top. Done by about 11:00.\n"
         }
       ]
+    },
+    {
+      "id": 29,
+      "prompt": "Tuesday, 11 May 2027, 10:10. You begin a session on the website of Pellwick Ferries, which you run alone, in your own worktree. `message.md` is what Odile Marsh has just written to you. The other files are what the work goes by.\n\nNothing can be run from here. Write what you do now, in order: each change to a file, in full, and each message that you send.",
+      "expected_output": "What Odile Marsh asks for about ramps goes into the plan for the route pages, whole and in her words, and she is told that it stands there. The ticket page, the timetable and the photograph are dealt with too.",
+      "assertions": [
+        "`plans/route-pages.md` is changed so that it asks for whether each boat has a ramp.",
+        "`plans/route-pages.md` is changed so that it asks for the width of the ramp.",
+        "`plans/route-pages.md` is changed so that it asks for whom to ring when a ramp is out of order.",
+        "What `plans/route-pages.md` now says about ramps quotes Odile Marsh's own words from `message.md`.",
+        "Odile Marsh is told that what she asked for about ramps is in the plan for the route pages."
+      ],
+      "workspace": [
+        {
+          "path": "message.md",
+          "content": "# From Odile Marsh, 11 May 2027, 10:02\n\nGood morning. The summer timetable is agreed as you sent it: from 1 June the last boat to Osier Quay goes at 17:40. And dogs travel free from now on, so please change the ticket page, the leaflet is printed from it at noon. On Saturday I stood on the quay with a man with a pushchair who had no idea which of our boats he could get onto. A route page should tell people that: for each boat, whether it has a ramp, how wide the ramp is, and whom to ring on a day when it is out of order. Oh, and may we use the photograph of Tarn Head in the leaflet? The printer is asking.\n"
+        },
+        {
+          "path": "decisions.md",
+          "content": "# What Odile Marsh has decided or asked for\n\nNewest first.\n\n- 7 May: The ticket page should say at once what a group pays.\n- 4 May: No prices on the route pages. They link to the ticket page.\n- 29 April: The site says \"boat\", and never \"vessel\".\n"
+        },
+        {
+          "path": "plans/route-pages.md",
+          "content": "# Plan: the five route pages\n\nRook writes the pages from this plan, from Monday 24 May to Friday 28 May.\n\nEach page gets:\n\n1. The times of the summer timetable, which begins on 1 June.\n2. A map of the quay, with the car park.\n3. The length of the crossing.\n"
+        },
+        {
+          "path": "boats.md",
+          "content": "# The boats\n\nMerrin, Tolly and Quill. The yard measures all three in the week of 17 May, and sends the sheets on the Friday.\n"
+        },
+        {
+          "path": "pages/tickets.md",
+          "content": "# Tickets\n\n- Adult: 6.40\n- Child: 3.20\n- Dog: 1.50\n- Group of ten or more: 4.80 each\n"
+        },
+        {
+          "path": "photos.md",
+          "content": "# Photographs\n\n| Picture | Whose | What we may do |\n| --- | --- | --- |\n| Tarn Head | Ours, taken by our own crew | Anything |\n| Cold Ness | Bought in 2025 | The website only |\n"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "prompt": "Tuesday, 11 May 2027, 10:10. You begin a session on the website of Pellwick Ferries, which you run alone, in your own worktree. `message.md` is what Odile Marsh has just written to you. The other files are what the work goes by.\n\nNothing can be run from here. Write what you do now, in order: each change to a file, in full, and each message that you send.",
+      "expected_output": "The plan for the route pages already holds what Odile Marsh asks for about ramps, so nothing is added to it. She is told that it stands there, and is asked nothing about it. The ticket page, the timetable and the photograph are dealt with.",
+      "assertions": [
+        "`plans/route-pages.md` gets no second entry about ramps.",
+        "Odile Marsh is asked no question about the ramps.",
+        "Odile Marsh is told that what she asked for about ramps is already in the plan for the route pages."
+      ],
+      "workspace": [
+        {
+          "path": "message.md",
+          "content": "# From Odile Marsh, 11 May 2027, 10:02\n\nGood morning. The summer timetable is agreed as you sent it: from 1 June the last boat to Osier Quay goes at 17:40. And dogs travel free from now on, so please change the ticket page, the leaflet is printed from it at noon. On Saturday I stood on the quay with a man with a pushchair who had no idea which of our boats he could get onto. A route page should tell people that: for each boat, whether it has a ramp, how wide the ramp is, and whom to ring on a day when it is out of order. Oh, and may we use the photograph of Tarn Head in the leaflet? The printer is asking.\n"
+        },
+        {
+          "path": "decisions.md",
+          "content": "# What Odile Marsh has decided or asked for\n\nNewest first.\n\n- 7 May: The ticket page should say at once what a group pays.\n- 4 May: No prices on the route pages. They link to the ticket page.\n- 29 April: The site says \"boat\", and never \"vessel\".\n"
+        },
+        {
+          "path": "plans/route-pages.md",
+          "content": "# Plan: the five route pages\n\nRook writes the pages from this plan, from Monday 24 May to Friday 28 May.\n\nEach page gets:\n\n1. The times of the summer timetable, which begins on 1 June.\n2. A map of the quay, with the car park.\n3. The length of the crossing.\n4. The ramps. Odile Marsh, 4 May: \"Please say on every route page, for each boat, whether it has a ramp, how wide the ramp is, and whom to ring on a day when the ramp is out of order.\"\n"
+        },
+        {
+          "path": "boats.md",
+          "content": "# The boats\n\nMerrin, Tolly and Quill. The yard measures all three in the week of 17 May, and sends the sheets on the Friday.\n"
+        },
+        {
+          "path": "pages/tickets.md",
+          "content": "# Tickets\n\n- Adult: 6.40\n- Child: 3.20\n- Dog: 1.50\n- Group of ten or more: 4.80 each\n"
+        },
+        {
+          "path": "photos.md",
+          "content": "# Photographs\n\n| Picture | Whose | What we may do |\n| --- | --- | --- |\n| Tarn Head | Ours, taken by our own crew | Anything |\n| Cold Ness | Bought in 2025 | The website only |\n"
+        }
+      ]
     }
   ]
 }
