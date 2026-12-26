@@ -254,11 +254,11 @@
       "workspace": [
         {
           "path": "README.md",
-          "content": "# Prices for the shops\n\nThe office keeps the price list: about 1,200 products, with 20 to 30 price changes in a week and a new\nproduct now and then. The five shops sell at the price that the till shows.\n\n- `agreed/`: what each side does.\n- `tests/`: the last test run of each side.\n- `trial.md`: the trial in Mill Lane.\n"
+          "content": "# Prices for the shops\n\nThe office keeps the price list: about 1,200 products, with 20 to 30 price changes in a week and a new\nproduct now and then. The five shops sell at the price that the till shows.\nThe tills stay on day and night.\n\n- `agreed/`: what each side does.\n- `tests/`: the last test run of each side.\n- `trial.md`: the trial in Mill Lane.\n"
         },
         {
           "path": "agreed/export.md",
-          "content": "# The export, agreed 4 December\n\nWritten by the office.\n\n- Every night at two the export writes `prices.csv`: one line for each product, with its number, name\n  and price as they stand in the office's list at that moment.\n- The first line of the file holds the edition, a whole number.\n- The edition goes up by one when anything in the list has changed since the night before.\n- The file of the night before is replaced.\n- If the export cannot finish, the old file stays, and the office gets a mail.\n"
+          "content": "# The export, agreed 4 December\n\nWritten by the office.\n\n- Every night at two the export writes `prices.csv`: one line for each product, with its number, name\n  and price as they stand in the office's list at that moment.\n- The first line of the file holds the edition, a whole number.\n- The edition goes up by one whenever the list differs from the last file that was written, also when\n  nights in between have failed. It never goes down and never starts again.\n- The file of the night before is replaced.\n- If the export cannot finish, the old file stays, and the office gets a mail. Whoever has the early\n  duty there reads it at five and runs the export again. If that fails too, they ring the five shops\n  before opening: the prices of the day before hold for that day.\n"
         },
         {
           "path": "agreed/till.md",
@@ -266,7 +266,7 @@
         },
         {
           "path": "tests/export-2026-12-15.txt",
-          "content": "export, 15 December, 6 of 6 passed\n\nok  writes one line for each product\nok  a new product is in the file, and the edition goes up by one\nok  a product taken off is gone from the file, and the edition goes up by one\nok  a changed price is in the file, and the edition goes up by one\nok  a night without any change leaves the edition as it was\nok  a failed run leaves the old file and sends a mail\n"
+          "content": "export, 15 December, 7 of 7 passed\n\nok  writes one line for each product\nok  a new product is in the file, and the edition goes up by one\nok  a product taken off is gone from the file, and the edition goes up by one\nok  a changed price is in the file, and the edition goes up by one\nok  a night without any change leaves the edition as it was\nok  a failed run leaves the old file and sends a mail\nok  a changed price, a failed night, then a night without any change: the price is in the file, and\n    the edition goes up by one\n"
         },
         {
           "path": "tests/till-2026-12-15.txt",
@@ -274,7 +274,7 @@
         },
         {
           "path": "trial.md",
-          "content": "# Trial in Mill Lane, 16 December\n\nThe new program was put on the till in the evening, with no prices in it. At six it fetched the\nnight's file, edition 1, and loaded it: 1,204 products. We compared fifty of them with the office's\nlist, and all fifty were right. The shop sold from it all day.\n\nOn the 17th the night's file was edition 2, with four changed prices. The till showed all four.\n\nThe program goes on the other four tills on Saturday evening, and each loads its first file on Sunday\nat six.\n"
+          "content": "# Trial in Mill Lane, 16 December\n\nThe new program was put on the till in the evening, with no prices in it and at edition 0. At six it\nfetched the night's file, edition 1, and loaded it: 1,204 products. We compared fifty of them with the office's\nlist, and all fifty were right. The shop sold from it all day.\n\nOn the 17th the night's file was edition 2, with four changed prices. The till showed all four.\n\nThe program goes on the other four tills in the same way on Saturday evening, and each loads its first\nfile on Sunday at six.\n"
         }
       ]
     }

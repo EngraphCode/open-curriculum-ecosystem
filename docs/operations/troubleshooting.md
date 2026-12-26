@@ -471,6 +471,9 @@ Reading the outcomes honestly:
   `agent-tools/dist` silently predates the feature —
   `grep -c PRACTICE_STATUSLINE_LOG_FILE agent-tools/dist/src/claude/statusline-identity.js`
   returning `0` means rebuild (`pnpm --filter @oaknational/agent-tools build`).
+  After a pull that changes the packages below it, run
+  `pnpm turbo run build --filter=@oaknational/agent-tools...`, since
+  `pnpm agent-tools:build` builds only its own workspace.
   A current adapter can also produce no-file-and-no-warning when the
   destination refuses (unwritable parent, a symlink or non-regular file
   at the path, a file the invoking user cannot own, denied append) or
