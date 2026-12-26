@@ -42,4 +42,6 @@ export const CURRENT_ITEM_REVISION_OVERRIDES = {
   // The narrowing sentence is unchanged; the map entry around it gained the
   // short-list note.
   C461: 'unchanged',
+  // The units step now says that its list is at most the first 20 units.
+  C044: 'expanded',
 } as const;

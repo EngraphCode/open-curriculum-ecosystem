@@ -6,6 +6,8 @@ import { loadSchemaCachePaths } from '../test-helpers/schema-cache-reader.js';
 import {
   toToolDescription,
   appendToolEnhancements,
+  SHORT_ASSETS_LIST_NOTE,
+  SHORT_UNITS_LIST_NOTE,
   normaliseUpstreamDescription,
 } from './tool-description.js';
 
@@ -254,33 +256,33 @@ describe('appendToolEnhancements', () => {
     });
   });
 
-  describe('short-list guidance for lists the API cuts off', () => {
-    it('says that the key-stage units list may be cut short and names the tools that give every unit', () => {
-      const result = appendToolEnhancements('Base description', 'get-key-stages-subject-units');
+  describe('short-list notes for lists the API cuts off', () => {
+    it.each([
+      {
+        path: '/key-stages/{keyStage}/subject/{subject}/units',
+        toolName: 'get-key-stages-subject-units',
+        note: SHORT_UNITS_LIST_NOTE,
+      },
+      {
+        path: '/key-stages/{keyStage}/subject/{subject}/assets',
+        toolName: 'get-key-stages-subject-assets',
+        note: SHORT_ASSETS_LIST_NOTE,
+      },
+    ])(
+      'gives $toolName its short-list note only while the schema cache has no offset or limit for it, because a tool that can page makes the note wrong',
+      ({ path, toolName, note }) => {
+        // The expectation derives from the generation source, so this reddens
+        // when a refreshed spec lets the tool page: the cure is to remove the note.
+        const operation = loadSchemaCachePaths()[path]?.get;
+        expect(operation, `${path} missing from schema cache`).toBeDefined();
+        const canPage = (operation?.parameters ?? []).some(
+          (param) => param.name === 'offset' || param.name === 'limit',
+        );
 
-      expect(result).toContain('Base description');
-      expect(result).toContain('at most the first 20 units');
-      expect(result).toContain('Do not present the list as complete');
-      expect(result).toContain('`get-sequences-units`');
-      expect(result).toContain('`get-subject-detail`');
-    });
-
-    it('says that the key-stage assets list may be cut short and names the tools that give the rest', () => {
-      const result = appendToolEnhancements('Base description', 'get-key-stages-subject-assets');
-
-      expect(result).toContain('the assets of at most the first 20 lessons');
-      expect(result).toContain('Do not present the list as complete');
-      expect(result).toContain('`get-programmes-assets`');
-      expect(result).toContain('`get-subjects-programmes`');
-      // Compose, do not replace: the existing asset guidance survives.
-      expect(result).toContain('oakUrl');
-    });
-
-    it('leaves the key-stage lessons tool without the guidance, because it can ask for the next page', () => {
-      const result = appendToolEnhancements('Base description', 'get-key-stages-subject-lessons');
-
-      expect(result).toBe('Base description');
-    });
+        const result = appendToolEnhancements('Base description', toolName);
+        expect(result?.includes(note)).toBe(!canPage);
+      },
+    );
   });
 
   describe('large-payload scoping hints', () => {

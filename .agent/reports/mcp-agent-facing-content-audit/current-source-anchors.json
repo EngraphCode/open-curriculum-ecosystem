@@ -783,14 +783,14 @@
     {
       "auditId": "C044",
       "evidence": {
-        "revision": "unchanged",
+        "revision": "expanded",
         "targets": [
           {
             "file": "packages/sdks/oak-curriculum-sdk/src/mcp/tool-guidance-workflows.ts",
             "anchors": [
               {
-                "tokenCount": 228,
-                "tokenSha256": "433464b407620602396baeca702f3bc93db4d54c981196747fa16de5b8318b37",
+                "tokenCount": 244,
+                "tokenSha256": "01248e51eb35e7a3c8cf1df94ac866e03b033d899a58e10df0c5186e7b1d4a36",
                 "indexToken": "browseSubject",
                 "indexOffset": 0
               }
@@ -8366,8 +8366,8 @@
               {
                 "tokenCount": 44,
                 "tokenSha256": "02d3bcff7556375678f52e388e05e2181d2ed9ef3f3ab8e5ee665ca3d3a08e17",
-                "indexToken": "may",
-                "indexOffset": 26
+                "indexToken": "exceed",
+                "indexOffset": 27
               }
             ]
           }
