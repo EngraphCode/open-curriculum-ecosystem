@@ -165,7 +165,7 @@ to the card and never replaces it.
 
 Where a Lead runs, card and notification are the Lead's: send the Lead what is left, in that form
 (if the Lead stops answering, see `roles.md` §Routing). When the owner is away
-(`.agent/rules/owner-attention-at-action-moments.md`), no card is raised: the question goes on the
+(`.agent/skills/start-right/references/putting-a-question.md`), no card is raised: the question goes on the
 lane's record, with the notification, and to him at his first message, and you go on with other
 work.
 

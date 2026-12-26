@@ -18,8 +18,6 @@ ownership change and overlapping source work would follow. It proceeds only on
 a task-scoped lane assigned to it alone, solo under the Work profile, and its
 first message declares that it holds no canonical visibility; a coordinator who
 hears such a seat treats it as one without canonical visibility and routes
-nothing to it
-([`agent-state-observable`](../../../../.agent/rules/agent-state-observable.md),
-[`silence-is-never-liveness`](../../../../.agent/rules/silence-is-never-liveness.md)). Every
+nothing to it. Every
 “run” or “execute” in this skill is conditional on the selected profile permitting that
 command. Detector error is a stop, not a fall-through.

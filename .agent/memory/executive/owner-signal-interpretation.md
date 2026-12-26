@@ -79,7 +79,7 @@ worked modes:
   the directed event), and re-true your own fresh prose the moment the
   relayed ruling supersedes it (worked instance 2026-07-08: four rulings
   relayed mid-session, including one that flipped a register row written as
-  pending minutes earlier). This composes with `precedence-is-not-approval`:
+  pending minutes earlier). This composes with `whose-word-it-is` of `start-right`:
   the relay must carry provenance and grant; a vague second-hand "the owner
   said" remains a claim to verify.
 - **A word is read at the scope the owner gave it.** An owner's guide or

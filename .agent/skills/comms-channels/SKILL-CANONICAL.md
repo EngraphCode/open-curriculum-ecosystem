@@ -25,7 +25,8 @@ remains the authority for every other shape: thread records for
 cross-session continuity, decision threads and sidebars for structured
 async decisions and evidence, reviewer dispatch, and owner questions.
 Within the delivery lanes, each earns its place on a latency ×
-durability × audience split no single lane covers; the behaviours
+durability × audience split no single lane covers, and is chosen by that,
+never by habit or by which channel is already open; the behaviours
 below keep the fast lanes from hollowing out the record.
 
 ## Choose the channel

@@ -25,6 +25,13 @@ rule demand. The design register's decision is DDR-011.
   markers, order-affecting CSS) — full-page render afterwards.
 - You are about to tell the owner a visual deliverable is done.
 
+## Show it to the human engineer
+
+Open the rendered page in his browser at each step worth a look, from the skeleton on and never first when it is
+done, and tell him what to look at. A path, a description or a copy that only agents see is not shown. Say what
+changed for a viewer, with no code names, bundle numbers or parts of a ledger. Otherwise the wrong thing is built
+through many rounds among agents, and he sees it last.
+
 ## The instrument
 
 The instrument is the host's. It produces the rendered proof: a route at a

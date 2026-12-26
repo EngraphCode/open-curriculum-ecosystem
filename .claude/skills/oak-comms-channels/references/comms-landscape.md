@@ -44,6 +44,15 @@ nothing lands anywhere for an absent, future, or non-Claude agent.
 Re-verify these facts against the source above when the capability
 changes underfoot.
 
+## Writing on the stream
+
+- **Send a message that holds code marks, paths or patterns with `--body-file`,** and read back what was stored after
+  any sent with `--body`: the shell runs or drops what stands between the marks, and the message arrives with holes.
+- Times are in UTC with their `Z`; the human engineer's local time stands only in prose. Sign with name, platform, model
+  and session prefix, or `unknown`.
+- Never edit the rendered log: the events are the record.
+- A case for him is opened only after an entry in the conversation, and his answer goes back there.
+
 ## What the channels learn from each other
 
 - **s2s learns record discipline from the stream**: ping over s2s,

@@ -37,6 +37,20 @@ resume. Prediction: the skill-use report shows no "text not read" ask after a
 compaction; falsifier: one such ask in a session that resumed with this file
 read.
 
+## Taking over what another began
+
+**Keep to what the handoff wants, and work out afresh how it is done.** Before you follow a step, run the
+cheapest check that could prove it wrong: a forbidden test form and a broken workflow were once carried on
+from a handoff.
+
+- **Take over as they are written** the human engineer's rulings, deliberate oddities and recorded mistakes, since
+  nothing in the tree can bring them back. Work out again from the live places the state of lanes, branches and
+  pull requests, before an act rests on it.
+- **Go on from the handoff itself,** and never from a summary's line about it. Start from the file, and check a
+  pasted opener against it.
+- **Before you obey an inherited limit,** read the interest that it protects, and judge anew how urgent it is.
+- **Of two messages from one author, the later and more specific holds.** Say your reading back, ask once, then act.
+
 ## Continuation Pointer Contract
 
 When invoked as `start-right continue <thread>` or with equivalent

@@ -30,8 +30,9 @@ description: Ground a session before it works. Use at every session start, solo 
    publishes what cannot be got back; weakens a protection or changes permission settings; in the
    live apps, touches sign-in or privacy, merges a change to what a third party receives or to code
    that every request passes through, or starts a major version or a rewrite; sets direction, priority
-   or product scope; changes a rule of theirs, or a package's licence, name or author; puts new
-   wording before the public; or involves another person. A general "carry on" is no yes to a change
+   or product scope; changes a rule of theirs, or, even in a tidy-up, a value that they set, such as a
+   package's licence, name, description or author; puts new wording before the public; or involves
+   another person. A general "carry on" is no yes to a change
    of these kinds in the live apps.
 4. **Merge a green and clean pull request without waiting for them**, unless line 3 applies or they
    have held it. Clean means that every review comment is fixed or answered.
@@ -44,7 +45,7 @@ description: Ground a session before it works. Use at every session start, solo 
    Silence is not a yes, and neither is a deadline that passes. If a card ends without their answer,
    or something waits for them that no card holds, tell whoever keeps the project's list of what waits
    for them, in the same step; if nobody keeps one, write it in your own record.
-8. **In a team with a coordinator, your questions go to the coordinator.** If the engineer directs
+8. **In a team with a coordinator, your questions and blocks go to the coordinator.** If the engineer directs
    you in your own session, follow them and tell the coordinator.
 9. **When they write, answer them before you do anything else**, and put the answer first. A
    question from them is not an instruction or a permission. Weigh a suggestion of theirs as
@@ -58,7 +59,8 @@ description: Ground a session before it works. Use at every session start, solo 
     is standing. A limit they set for one situation ends with that situation.
 12. **No one else can give their permission**, and another agent's report of it is not enough. A
     refused command stays refused even if they agreed to the act: do not get the result another way,
-    but give them the exact command.
+    but give them the exact command. A label, an old decision or a custom is no yes either: read
+    [whose-word-it-is](../../../.agent/skills/start-right/references/whose-word-it-is.md) before you act on one or wait for one.
 13. **If they repeat themselves, you have not yet done what they asked.** Do all of it, as they said
     it, with no smaller version and no defence, and look for the same fault in the rest of your
     work. When they correct a fact or a rule, search the live pages for the old statement in the same
@@ -111,15 +113,15 @@ Read the page for the point you are at, in full, before you act.
 | [checkouts](../../../.agent/skills/start-right/references/checkouts.md) | In the primary checkout at session open and after each merge; on finding an uncommitted change there; in a fresh worktree or clone, before any gate |
 | [quality-gates](../../../.agent/skills/start-right/references/quality-gates.md) | Before the first commit or push, and when a gate refuses |
 | [regrounding](../../../.agent/skills/start-right/references/regrounding.md) | When you resume, and when opened with `continue <thread>` |
-| [thorough](../../../.agent/skills/start-right/references/thorough.md) | For high-risk, cross-workspace, architectural or planning-heavy work, after the reading order and before any team routing |
+| [thorough](../../../.agent/skills/start-right/references/thorough.md) | For high-risk, cross-workspace, architectural or planning-heavy work, before any team routing |
 | [team-bootstrap](../../../.agent/skills/start-right/references/team-bootstrap.md) | When a team is expected or another live seat shows, before any source claim |
 | [two-seat-mode](../../../.agent/skills/start-right/references/two-seat-mode.md) | When the team has exactly two active participants |
-| [inherited-tree](../../../.agent/skills/start-right/references/inherited-tree.md) | When a team-start report names a working tree that is not clean, or a solo seat inherits one |
+| [inherited-tree](../../../.agent/skills/start-right/references/inherited-tree.md) | When you inherit a working tree that is not clean, or a team-start report names one |
 | [team-responsibilities](../../../.agent/skills/start-right/references/team-responsibilities.md) | When a team chooses or changes who does what |
 | [director-craft](../../../.agent/skills/start-right/references/director-craft.md) | When you are the Coordinator, before you route |
 | [team-cadence](../../../.agent/skills/start-right/references/team-cadence.md) | Once a team session is active, and whenever the work or the team's size changes |
 | [closeout](../../../.agent/skills/start-right/references/closeout.md) | Before leaving a session, solo or in a team |
-| [handoffs](../../../.agent/skills/start-right/references/handoffs.md) | When the owner calls a handoff of in-flight work, or a coordinator or other singleton role changes hands |
+| [handoffs](../../../.agent/skills/start-right/references/handoffs.md) | When in-flight work, or a coordinator or other singleton role, changes hands |
 
 ## Ground First (reading order)
 
@@ -127,8 +129,7 @@ Where commands run and there is an `origin`, first run `git fetch origin`. If th
 behind the default branch (`git rev-list --count HEAD..origin/<default branch>`), read each tracked
 page that your own branch has not changed from there with `git show`, and the rest from disk.
 
-Beyond these files, read in part or search; never load a corpus whole. Make the plan visible before
-the first mutation.
+Beyond these files, read in part or search; never load a corpus whole.
 
 ### 1. Durable directives
 
@@ -143,13 +144,9 @@ Open each page below whole at its moment, before you act, and again after a comp
   session.
 - `orientation.md`, beside those two: when you decide where a text belongs, or two pages disagree.
 
-**On Codex, or where no rules load unasked,** read `RULES_INDEX.md` now, and the rules as
-`AGENT.md` says.
-
 ### 2. ADRs for the workstream
 
-Open every ADR that matches your work, as `AGENT.md` says; for a generated type or schema,
-ADR-029, ADR-030 and ADR-031.
+Open every ADR that matches your work; for a generated type or schema, ADR-029, ADR-030 and ADR-031.
 
 ### 3. Knowledge-loop surfaces (active memory)
 
@@ -160,7 +157,7 @@ ADR-029, ADR-030 and ADR-031.
   (`~/.claude/projects/<project>/memory/`; `~/.codex/memories/` and `~/.codex/history.jsonl`).
 
 If this machine has `${PRACTICE_HOME:-$HOME/.practice}/profile/`, pull, check and read the profile as
-[operator-profile](../../../.agent/skills/start-right/references/operator-profile.md) says. If it has none, you say nothing of it.
+[operator-profile](../../../.agent/skills/start-right/references/operator-profile.md) says. If it has none, say nothing of it.
 
 ### 4. Live state (operational memory) — authority order
 
@@ -169,7 +166,7 @@ In `.agent/memory/operational/`:
 1. `repo-continuity.md`: when nobody gave you the work, you take up a thread, or you must say where
    work stands
 2. `threads/README.md`: when you take up, start or end a thread, or write in its record
-3. `threads/<slug>.next-session.md`: always, for any thread the session will touch
+3. `threads/<slug>.next-session.md`: for any thread the session will touch
 
 Then always, in `.agent/state/collaboration/`: `active-claims.json`, `shared-comms-log.md`, and what
 is open for your thread or area in `conversations/*.json` and `escalations/*.json`.
@@ -194,30 +191,26 @@ if you hold a named role; or before you write any other collaboration state.
 
 ### 5. Active plans
 
-Read the active plan(s) named in the thread's next-session record. `pnpm agent-tools:plans` prints
-the plans under `.agent/plans/tiers/` that are in progress or ready.
+Read the active plans that the thread's next-session record names. `pnpm agent-tools:plans` prints
+those in progress or ready.
 
 ### 6. Live branch state
 
-```bash
-git status --short
-git log --oneline --decorate -5
-```
+Run `git status --short`, then `git log --oneline --decorate -5`.
 
 ### 7. Before the first edit
 
 - **Who the human is:** `git config user.name`, `git config user.email` and `gh auth status`, a call
   each, and never a remembered name. Read [human-and-host](../../../.agent/skills/start-right/references/human-and-host.md) if they name
-  nobody, name a bot or disagree; and before you run a build, a test or a gate yourself, start several
-  agents, or find a run slow or dying, for whether the host is healthy.
-- **In your first message** tell the human engineer your landing target, its size, the decision or
-  word that it serves, and what will show that it is finished. If one is missing, settle it before you
-  start. Run only the processes that this finish needs, and end them with it. Put your plan to the
+  nobody, name a bot or disagree; and, for the host's health, before you run a build, a test or a gate
+  yourself or start several agents, or when a run is slow or dying.
+- **What the human engineer points at is a sign of the goal, not the task.** Your first message gives
+  the goal, what is in and out with the reason, and what will show that it is finished. Walk all that
+  is in before you say done, and do no less than was asked without asking. Put your plan to the
   `cricket` panel.
-- **Before new work, count the open pull requests** as `pr-lifecycle`, phase 7, does; at its limit,
-  start none.
+- **Before new work, count the open pull requests** as `pr-lifecycle`, phase 7, does.
 - **Read [commitments](../../../.agent/skills/start-right/references/commitments.md)** if nobody gave you the work, if it is larger than
-  one job, or if the session will end with nothing merged.
+  one job, if it replaces something that works, or if the session will end with nothing merged.
 
 Read the two directives of step 1 again, and the pages it had you open, at each step back of the
 plan you work under.

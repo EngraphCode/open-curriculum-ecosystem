@@ -19,6 +19,21 @@ choice to the human engineer. Lines 1 to 18 of the main page hold here too, and 
 - **If you have no basis for a view on what they want built**, offer two or three approaches, with
   what each costs.
 
+- **Never ask what a file, the data, a schema, a plan or a log can answer.** Read it, say what you found, and
+  ask only about the gap that is left. Look for their ruling first, in the ticket, the decision records, the
+  plan and its gates, and the thread record. Taste, approval, direction and whether a trade-off is
+  acceptable are no such facts: what you read does not answer them for the engineer.
+- **Before a question or a report about a plan, a gate, a record or whether a document exists, fetch,** and read
+  it at the tip of the default branch. Look for a document by its path, not by a search for its name. An alert
+  at the start of a session is a pointer to look again, and no fact.
+- **Before you pass on a peer's proposal, read the text that it would change.** If it goes against a decision
+  that stands, refuse it, name the decision and write nothing new.
+- **That an act cannot be undone is by itself no reason to ask.** Where it is proven that everything is kept, the
+  lenses settle the rest and the matter is not theirs by its kind, do it and tell them. Not proven, or made
+  public: ask first. Evidence from this computer is published only at their explicit yes, and their questions
+  about its worth or its risk are none. A command that is theirs to run stays theirs, whatever was decided. A
+  remote branch, a live app and what a guard refuses keep their own stricter limits.
+
 ## What the card holds
 
 - **An act or a sign-in goes on a card too**, and so does what does not block you. You owe one when
@@ -43,6 +58,22 @@ choice to the human engineer. Lines 1 to 18 of the main page hold here too, and 
 - **A gate of theirs is not opened** by doing the gated work, nor by a brief so detailed that it
   seems to say "go".
 
+## When their order meets their own record
+
+Where an order of theirs collides with something that they ratified, neither do it in silence nor refuse: a
+protection that they ratified could be broken by an order that did not have it in view.
+
+- Read the governing text yourself first. The collision is with their own record, never with taste, nor with
+  something said earlier in talk.
+- Show them the passage in their own words, separate the end from the means that they named, offer a form that
+  serves the end, and close with one question and your advice.
+- A bare appeal to precedent against a live requirement is answered by the agent that meets it, and not sent to
+  them. A true collision with a decision record or a ruling is theirs.
+- Where something that they approved does not run, mend only what stops it, and take each change of its design
+  to them.
+- When they change direction, mend each live text that carries the old one, or tell whoever holds it. Give the
+  facts and the work that stay true a named home, so that sound work is not thrown away.
+
 ## When they want to think something through with you
 
 Talk in prose: the analysis, your leaning, your real doubts. Offer no list, and leave them room to
@@ -54,8 +85,13 @@ frame it differently.
   If it prints `unknown` or cannot run, they are away when they have typed nothing for fifteen minutes
   or write from another device. Whatever it prints, they are away once you have tried to get their
   attention and had no answer for ten minutes.
+- **When they say that they are away or back, record it:** `pnpm agent-tools:presence away` or `back`. `away`
+  outranks whatever is measured.
+- **Send a notification when something truly waits for them and when a long task has ended;** in doubt, send it. One
+  was held back because they seemed to be watching, and the work waited for nobody.
+- **Say beforehand what you are about to do** where it destroys, publishes or reaches somebody else.
 - **Write beside the question** its facts, the answer that you propose, and what may run out
-  meanwhile, such as a claim or the date of a branch. In a public place, say only that a question is
+  meanwhile, such as a claim or the date of a branch, with what you do first if it has. In a public place, say only that a question is
   open.
 - **When they are back, put it on a card if it is still open**, unless they have put it off.
   "Standing by" tells them nothing.

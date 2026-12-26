@@ -71,13 +71,13 @@ fleet; a divergent conscience check needs a one-line note; a status update
 needs the few sentences the reader will act on); use it unless the stakes, a
 legal, destructive or owner-facing gate, genuinely warrant redundancy.
 
-The scope axis has the same owner form (2026-07-25, a dependency-update lane
-that grew into reachability forensics, a deployed-environment card and an
-implied threat posture the product never had): "I asked for an update of
-deps, not an overhaul of settled architecture." A remit licenses its remit;
-security work inherits the PRODUCT's actual threat model, never a generic
-maximal one, and settled architecture, deliberate testing affordances
-included, is not a finding.
+On scope: **read what was asked again before each new step of inquiry, and stop
+when it is met.** That a find is interesting is no order to go on. Security work
+takes the product's own threat model; settled architecture, with what tests leave
+open on purpose, is no finding. Name an alarming find outside the request in one
+sentence and send it to its home: open no lane, probe no deployed environment. If it
+does harm now (a leaked key), tell your Coordinator or the owner at once. Near a
+landing, edit a record only if the next agent would act differently for it.
 
 ### The non-override clause
 

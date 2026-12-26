@@ -24,7 +24,7 @@ import { type CollaborationAgentId, type CommsEvent } from './types.js';
  *
  * The binding is `worktree.branch ⋈ heartbeat.branch → agent`, enriched with
  * the agent's claim intent. The `lastSeen` recency is PDR-078 heartbeat-event
- * recency and is **input-to-verify** (pair with `ping-before-escalate`), NOT a
+ * recency and is **input-to-verify** (look for other signs of life and ask first), NOT a
  * claim's `freshness_status` — that is the F-44 decision-class trap (claim
  * freshness reads `stale` for a live agent because comms heartbeats do not bump
  * `claimed_at`).

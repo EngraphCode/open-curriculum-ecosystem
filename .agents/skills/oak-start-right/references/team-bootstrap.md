@@ -33,7 +33,10 @@ detecting retirement directly), with n=2 owner-visible mode (PDR-082, Adopted)
 the special case. Run both unless that exemption applies. **Skip both while every other live
 seat can be messaged directly** (Claude Code's `SendMessage`): move 7's `claims open` then
 takes `--direct-messaging`, and both are armed when a seat that cannot be messaged joins, such as
-a Codex one.
+a Codex one. Without them, read the stream at each natural stop, and refresh the claim there. Where both
+are needed, the watcher comes first, then the heartbeat, then the start message, which says whether each
+runs; the same on rejoining. A session on standby has neither a claim nor a heartbeat. Alone, read the
+claims and the log, write the tracked record, post nothing, and leave out no check.
 
 1. **Start the all-channels comms monitor** (see
    [`.agent/rules/comms-all-channels-watcher.md`](../../../../.agent/rules/comms-all-channels-watcher.md)

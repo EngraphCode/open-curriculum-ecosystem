@@ -61,9 +61,9 @@ with body naming the session-end state and the disposition of their
 heartbeat cron, which they stop before they emit this event.
 This prevents the 10-minute retirement rule from firing false-positive on
 an agent who closed cleanly but whose heartbeat cron stopped emitting.
-Symmetrically, an observer who reads a 10-minute silence MUST apply
-[`ping-before-escalate`](../../../../.agent/rules/ping-before-escalate.md) (cross-check
-git work-evidence, directed inbox; direct-ping first)
+Symmetrically, an observer who reads a 10-minute silence first follows
+[when-a-session-falls-silent](when-a-session-falls-silent.md) (its worktree, commits and
+messages, then one question to it)
 before broadcasting any retirement-detection event. The final heartbeat
 is paired with the team-member closeout broadcast below and serves as
 the team's signal that the agent has stood down by intent.

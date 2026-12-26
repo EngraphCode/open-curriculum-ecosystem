@@ -246,7 +246,7 @@ declaration set yet. Dated observations already on record:
   **substituting proxy, a named requirement of Claude Code seats' team
   participation**: the ACK-REQUESTED absorption-ack convention plus the
   outstanding-challenge read in
-  [`directed-routing-requires-absorption-ack`](../../rules/directed-routing-requires-absorption-ack.md)
+  [`team-cadence`](../../skills/start-right/references/team-cadence.md), "Answer what was sent to you"
   (MCP-393 owns the durable cure; its slice B adds the mechanical read
   surface). Residual exposure, both halves named: the proxy detects
   absorption-absence at its threshold but cannot wake the seat; and it

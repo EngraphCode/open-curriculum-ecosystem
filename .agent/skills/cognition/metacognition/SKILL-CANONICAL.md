@@ -43,8 +43,8 @@ target is *purpose-by-default*: the surface ask has an obvious
 interpretation, but the deeper impact the user actually needs may
 be wider, sharper, or differently shaped. The routine form of this
 mode is the scope-from-goal artefact (restate the goal, derive the
-full relevant set, name in/out *before* approach) — see
-[`scope-from-goal-before-approach`](../../../rules/scope-from-goal-before-approach.md).
+full relevant set, name in/out *before* approach), as question 5 of
+[`commitments`](../../start-right/references/commitments.md) says.
 
 When uncertain which mode applies, **generative is the safer
 default for non-trivial work**: it costs a brief first-principles
