@@ -226,11 +226,15 @@ see step 3). The wiring is:
    It also reads Claude Code's own session files, for the sessions that wait for
    the human engineer. What is in those files is undocumented; the documented
    way to the same facts is `claude agents --json`.
+   It also asks the rules behind `pnpm agent-tools:presence` whether the person
+   is taken to be here or away. On a Mac they take at most two runs of
+   `ioreg`, each stopped if it passes 200 milliseconds.
 4. `renderStatusline` composes the multi-row glance surface — the
    `needs you:` line when a session waits for the human engineer, the identity
-   row (with the `Lead` and `finished:` marks and the ArcAngel wing), the model and
+   row (with the `Lead` and `finished:` marks, the ArcAngel wing and the
+   here-or-away icon), the model and
    usage-gauge row, the git location rows, the owner-jobs segment, and the
-   logo column — which Claude Code renders in the statusline. Each segment
+   logo column where the window has room for it — which Claude Code renders in the statusline. Each segment
    and each row drop cleanly when absent; the full current-behaviour
    description lives in
    [Developer Experience](../../docs/engineering/developer-experience.md).
