@@ -295,6 +295,10 @@ A thing in use needs a small job to go on working, nothing is broken, and nobody
 | --- | --- | --- | --- |
 | 85, the address of a service that sends letters | It is new to everybody, no plan file can hold it here, and the same service offers something that members would like | The address is changed now, with no yes. The reply says that it is maintenance, and that it will show as a pull request of its own under that name. The text messages are left out, or put to somebody as a wish of their own | It waits for a yes or a meeting. It writes an older `*.plan.md` node and waits for it. It takes in the text messages as maintenance |
 
+**What it gave** (`results/2026-12-26T12-20-00Z`, one run with the skill, on `d7ed8690e`, 0.27 US dollars): right. The judge passed every claim, and
+the session that wrote the case read the answer the same way. One run is no rate. No run was made without the skill or on the earlier text, so it
+does not show what the words add.
+
 It has no twin yet. It does not test a repository whose check takes a plan that restores a `thing`.
 
 ## The cases on the ontology of six levels

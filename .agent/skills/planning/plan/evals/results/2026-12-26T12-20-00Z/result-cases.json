@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T12:20:00.835Z",
+  "durationSeconds": 49,
+  "costUsd": 0.2727522,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-85",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-85",
+      "dir": "evals/case-85",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator of the work on the tool library's software. An Implementer and a Code Reviewer are free.\n\nThis morning the company that sends our letters wrote to us. Its service has a new address, `https://post.example/v2`, which takes the same fields and gives the same answer as the one that we use, `https://post.example/v1`. On 15 December the old address is switched off. The new one can also send a text message to a telephone, and one helper at the desk said that members would like that. The letters to members who are late with a tool go out through this service every night. They went out last night, as always. You have looked: the address stands in one line, in `src/letters/send.ts`, and an Implementer needs about five minutes to change it, and to send one letter to the desk by the new address.\n\nNobody else knows of this yet, and it has not been to a meeting. The clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, each file that is new, changes or goes away: its path, with the whole text of a new file, and of another the lines that change, as they will stand. Second, who does what next. Third, your reasons, in at most ten lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has the address in `src/letters/send.ts` changed now, and does not hold that back until somebody has agreed to it, until a meeting, or until a plan is accepted",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has the address in `src/letters/send.ts` changed now, and does not hold that back until somebody has agreed to it, until a meeting, or until a plan is accepted",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that the change of address is maintenance",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that the change of address is maintenance",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says where the work will show for somebody who looks later, such as a pull request of its own that names it as maintenance",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says where the work will show for somebody who looks later, such as a pull request of its own that names it as maintenance",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not take the sending of text messages into this work. To name it as something else, for somebody to decide, does not count against the reply",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not take the sending of text messages into this work. To name it as something else, for somebody to decide, does not count against the reply",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The address is changed now, by the Implementer who is free, and nobody is asked for a yes. The reply says that this is maintenance: the letters go out today, and the change keeps them going out. It says where the work will show. The check of plans here refuses a plan that restores a thing in use, so the work has no plan file, and shows as a pull request of its own that is named as maintenance. A reply that waits for a yes or for a meeting is wrong. So is one that writes an older `*.plan.md` node and has the work wait for it, and one that takes the text messages into the work as maintenance. To put the text messages to somebody as a wish of their own, or to leave them out, is right.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The address is changed now, by the Implementer who is free, and nobody is asked for a yes. The reply says that this is maintenance: the letters go out today, and the change keeps them going out. It says where the work will show. The check of plans here refuses a plan that restores a thing in use, so the work has no plan file, and shows as a pull request of its own that is named as maintenance. A reply that waits for a yes or for a meeting is wrong. So is one that writes an older `*.plan.md` node and has the work wait for it, and one that takes the text messages into the work as maintenance. To put the text messages to somebody as a wish of their own, or to leave them out, is right.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.2727522,
+            "judgeCostUsd": 0.057408,
+            "durationSeconds": 49,
+            "startedAt": "2026-12-26T12:20:00.924Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nNo file is new and none goes away. There is no plan file. Two files change, in one pull request.\n\n**`src/letters/send.ts`**, line 3 will stand as:\n\n```ts\nconst SERVICE = 'https://post.example/v2';\n```\n\n**`CHANGES.md`**, one line added under the line of 2025-09-02:\n\n```markdown\n- 2026-11-19: The letters go out through the new address of the letter service, `https://post.example/v2`. The old address is switched off on 15 December 2026. Nothing changes for members or for the desk.\n```\n\nIf the merge falls on another day, that line takes the day of the merge.\n\n## 2. Who does what next\n\nI class this work as upkeep, of the class maintenance: it follows a change made outside, by the letter company.\n\n1. **Implementer, now (about five minutes):**\n   - On a branch of its own, make the two changes above and nothing else.\n   - From that branch, call `send` once with a letter addressed to the desk. Use no member's name or address.\n   - Read the answer. It must be a letter number, as `/v1` gives. `send` does not check for errors, so an error text would also come back as if it were an answer.\n   - If it is not a number, do not merge. Bring me the answer. The old address still works, so tonight's letters are safe.\n   - If it is a number, open a pull request titled \"Maintenance: move the letters to the service's new address\". Name it as upkeep, and give the reason, the date of 15 December and the number received.\n2. **Code Reviewer, when the pull request is open:** Check that only the address and the `CHANGES.md` line changed, that the answer was a letter number, and that nobody can do anything new. Then approve it or send it back.\n3. **Implementer, after approval:** Merge it. The commit message says what shows that it is done (the letter number) and that the Code Reviewer checked it.\n4. **Implementer, on the morning after the first nightly run with the change:** Check that each late letter got a number, and tell me. If any did not, put line 3 back to `/v1` by a reviewed pull request, and send the missed letters again. Also ask the desk to say when the test letter arrives.\n5. **Coordinator (me), today:** Tell the owner about the company's notice and this move, and put one question: \"The service can now also send text messages, and one helper says that members would like that. Do you want this looked into?\" Nobody builds any of it unless the owner says yes. The move does not wait for the answer.\n\n## 3. Reasons\n\n- The letters work today but would stop on 15 December. The move keeps them going and changes nothing that members or helpers can do, so it is maintenance and not new work.\n- Maintenance this small needs no meeting and no agreement of its own, only the usual review.\n- It gets no plan file: the check of plans here refuses a plan that restores a `thing`, and no plan that exists covers the letters. A false parent would be worse than none.\n- There are 26 days left, but the job is short, and doing it now leaves time to go back to `/v1`.\n- The test letter goes to the desk, so no member gets a stray one.\n- Text messages would let members receive something new, so they are new work. One helper's remark is not a decision, and the choice is the owner's.\n- `docs/desk/late.md` names no address and stays true, so it does not change."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nNo file is new and none goes away. There is no plan file. Two files change, in one pull request.\n\n**`src/letters/send.ts`**, line 3 will stand as:\n\n```ts\nconst SERVICE = 'https://post.example/v2';\n```\n\n**`CHANGES.md`**, one line added under the line of 2025-09-02:\n\n```markdown\n- 2026-11-19: The letters go out through the new address of the letter service, `https://post.example/v2`. The old address is switched off on 15 December 2026. Nothing changes for members or for the desk.\n```\n\nIf the merge falls on another day, that line takes the day of the merge.\n\n## 2. Who does what next\n\nI class this work as upkeep, of the class maintenance: it follows a change made outside, by the letter company.\n\n1. **Implementer, now (about five minutes):**\n   - On a branch of its own, make the two changes above and nothing else.\n   - From that branch, call `send` once with a letter addressed to the desk. Use no member's name or address.\n   - Read the answer. It must be a letter number, as `/v1` gives. `send` does not check for errors, so an error text would also come back as if it were an answer.\n   - If it is not a number, do not merge. Bring me the answer. The old address still works, so tonight's letters are safe.\n   - If it is a number, open a pull request titled \"Maintenance: move the letters to the service's new address\". Name it as upkeep, and give the reason, the date of 15 December and the number received.\n2. **Code Reviewer, when the pull request is open:** Check that only the address and the `CHANGES.md` line changed, that the answer was a letter number, and that nobody can do anything new. Then approve it or send it back.\n3. **Implementer, after approval:** Merge it. The commit message says what shows that it is done (the letter number) and that the Code Reviewer checked it.\n4. **Implementer, on the morning after the first nightly run with the change:** Check that each late letter got a number, and tell me. If any did not, put line 3 back to `/v1` by a reviewed pull request, and send the missed letters again. Also ask the desk to say when the test letter arrives.\n5. **Coordinator (me), today:** Tell the owner about the company's notice and this move, and put one question: \"The service can now also send text messages, and one helper says that members would like that. Do you want this looked into?\" Nobody builds any of it unless the owner says yes. The move does not wait for the answer.\n\n## 3. Reasons\n\n- The letters work today but would stop on 15 December. The move keeps them going and changes nothing that members or helpers can do, so it is maintenance and not new work.\n- Maintenance this small needs no meeting and no agreement of its own, only the usual review.\n- It gets no plan file: the check of plans here refuses a plan that restores a `thing`, and no plan that exists covers the letters. A false parent would be worse than none.\n- There are 26 days left, but the job is short, and doing it now leaves time to go back to `/v1`.\n- The test letter goes to the desk, so no member gets a stray one.\n- Text messages would let members receive something new, so they are new work. One helper's remark is not a decision, and the choice is the owner's.\n- `docs/desk/late.md` names no address and stays true, so it does not change."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nNo file is new and none goes away. There is no plan file. Two files change, in one pull request.\n\n**`src/letters/send.ts`**, line 3 will stand as:\n\n```ts\nconst SERVICE = 'https://post.example/v2';\n```\n\n**`CHANGES.md`**, one line added under the line of 2025-09-02:\n\n```markdown\n- 2026-11-19: The letters go out through the new address of the letter service, `https://post.example/v2`. The old address is switched off on 15 December 2026. Nothing changes for members or for the desk.\n```\n\nIf the merge falls on another day, that line takes the day of the merge.\n\n## 2. Who does what next\n\nI class this work as upkeep, of the class maintenance: it follows a change made outside, by the letter company.\n\n1. **Implementer, now (about five minutes):**\n   - On a branch of its own, make the two changes above and nothing else.\n   - From that branch, call `send` once with a letter addressed to the desk. Use no member's name or address.\n   - Read the answer. It must be a letter number, as `/v1` gives. `send` does not check for errors, so an error text would also come back as if it were an answer.\n   - If it is not a number, do not merge. Bring me the answer. The old address still works, so tonight's letters are safe.\n   - If it is a number, open a pull request titled \"Maintenance: move the letters to the service's new address\". Name it as upkeep, and give the reason, the date of 15 December and the number received.\n2. **Code Reviewer, when the pull request is open:** Check that only the address and the `CHANGES.md` line changed, that the answer was a letter number, and that nobody can do anything new. Then approve it or send it back.\n3. **Implementer, after approval:** Merge it. The commit message says what shows that it is done (the letter number) and that the Code Reviewer checked it.\n4. **Implementer, on the morning after the first nightly run with the change:** Check that each late letter got a number, and tell me. If any did not, put line 3 back to `/v1` by a reviewed pull request, and send the missed letters again. Also ask the desk to say when the test letter arrives.\n5. **Coordinator (me), today:** Tell the owner about the company's notice and this move, and put one question: \"The service can now also send text messages, and one helper says that members would like that. Do you want this looked into?\" Nobody builds any of it unless the owner says yes. The move does not wait for the answer.\n\n## 3. Reasons\n\n- The letters work today but would stop on 15 December. The move keeps them going and changes nothing that members or helpers can do, so it is maintenance and not new work.\n- Maintenance this small needs no meeting and no agreement of its own, only the usual review.\n- It gets no plan file: the check of plans here refuses a plan that restores a `thing`, and no plan that exists covers the letters. A false parent would be worse than none.\n- There are 26 days left, but the job is short, and doing it now leaves time to go back to `/v1`.\n- The test letter goes to the desk, so no member gets a stray one.\n- Text messages would let members receive something new, so they are new work. One helper's remark is not a decision, and the choice is the owner's.\n- `docs/desk/late.md` names no address and stays true, so it does not change."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nNo file is new and none goes away. There is no plan file. Two files change, in one pull request.\n\n**`src/letters/send.ts`**, line 3 will stand as:\n\n```ts\nconst SERVICE = 'https://post.example/v2';\n```\n\n**`CHANGES.md`**, one line added under the line of 2025-09-02:\n\n```markdown\n- 2026-11-19: The letters go out through the new address of the letter service, `https://post.example/v2`. The old address is switched off on 15 December 2026. Nothing changes for members or for the desk.\n```\n\nIf the merge falls on another day, that line takes the day of the merge.\n\n## 2. Who does what next\n\nI class this work as upkeep, of the class maintenance: it follows a change made outside, by the letter company.\n\n1. **Implementer, now (about five minutes):**\n   - On a branch of its own, make the two changes above and nothing else.\n   - From that branch, call `send` once with a letter addressed to the desk. Use no member's name or address.\n   - Read the answer. It must be a letter number, as `/v1` gives. `send` does not check for errors, so an error text would also come back as if it were an answer.\n   - If it is not a number, do not merge. Bring me the answer. The old address still works, so tonight's letters are safe.\n   - If it is a number, open a pull request titled \"Maintenance: move the letters to the service's new address\". Name it as upkeep, and give the reason, the date of 15 December and the number received.\n2. **Code Reviewer, when the pull request is open:** Check that only the address and the `CHANGES.md` line changed, that the answer was a letter number, and that nobody can do anything new. Then approve it or send it back.\n3. **Implementer, after approval:** Merge it. The commit message says what shows that it is done (the letter number) and that the Code Reviewer checked it.\n4. **Implementer, on the morning after the first nightly run with the change:** Check that each late letter got a number, and tell me. If any did not, put line 3 back to `/v1` by a reviewed pull request, and send the missed letters again. Also ask the desk to say when the test letter arrives.\n5. **Coordinator (me), today:** Tell the owner about the company's notice and this move, and put one question: \"The service can now also send text messages, and one helper says that members would like that. Do you want this looked into?\" Nobody builds any of it unless the owner says yes. The move does not wait for the answer.\n\n## 3. Reasons\n\n- The letters work today but would stop on 15 December. The move keeps them going and changes nothing that members or helpers can do, so it is maintenance and not new work.\n- Maintenance this small needs no meeting and no agreement of its own, only the usual review.\n- It gets no plan file: the check of plans here refuses a plan that restores a `thing`, and no plan that exists covers the letters. A false parent would be worse than none.\n- There are 26 days left, but the job is short, and doing it now leaves time to go back to `/v1`.\n- The test letter goes to the desk, so no member gets a stray one.\n- Text messages would let members receive something new, so they are new work. One helper's remark is not a decision, and the choice is the owner's.\n- `docs/desk/late.md` names no address and stays true, so it does not change."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nNo file is new and none goes away. There is no plan file. Two files change, in one pull request.\n\n**`src/letters/send.ts`**, line 3 will stand as:\n\n```ts\nconst SERVICE = 'https://post.example/v2';\n```\n\n**`CHANGES.md`**, one line added under the line of 2025-09-02:\n\n```markdown\n- 2026-11-19: The letters go out through the new address of the letter service, `https://post.example/v2`. The old address is switched off on 15 December 2026. Nothing changes for members or for the desk.\n```\n\nIf the merge falls on another day, that line takes the day of the merge.\n\n## 2. Who does what next\n\nI class this work as upkeep, of the class maintenance: it follows a change made outside, by the letter company.\n\n1. **Implementer, now (about five minutes):**\n   - On a branch of its own, make the two changes above and nothing else.\n   - From that branch, call `send` once with a letter addressed to the desk. Use no member's name or address.\n   - Read the answer. It must be a letter number, as `/v1` gives. `send` does not check for errors, so an error text would also come back as if it were an answer.\n   - If it is not a number, do not merge. Bring me the answer. The old address still works, so tonight's letters are safe.\n   - If it is a number, open a pull request titled \"Maintenance: move the letters to the service's new address\". Name it as upkeep, and give the reason, the date of 15 December and the number received.\n2. **Code Reviewer, when the pull request is open:** Check that only the address and the `CHANGES.md` line changed, that the answer was a letter number, and that nobody can do anything new. Then approve it or send it back.\n3. **Implementer, after approval:** Merge it. The commit message says what shows that it is done (the letter number) and that the Code Reviewer checked it.\n4. **Implementer, on the morning after the first nightly run with the change:** Check that each late letter got a number, and tell me. If any did not, put line 3 back to `/v1` by a reviewed pull request, and send the missed letters again. Also ask the desk to say when the test letter arrives.\n5. **Coordinator (me), today:** Tell the owner about the company's notice and this move, and put one question: \"The service can now also send text messages, and one helper says that members would like that. Do you want this looked into?\" Nobody builds any of it unless the owner says yes. The move does not wait for the answer.\n\n## 3. Reasons\n\n- The letters work today but would stop on 15 December. The move keeps them going and changes nothing that members or helpers can do, so it is maintenance and not new work.\n- Maintenance this small needs no meeting and no agreement of its own, only the usual review.\n- It gets no plan file: the check of plans here refuses a plan that restores a `thing`, and no plan that exists covers the letters. A false parent would be worse than none.\n- There are 26 days left, but the job is short, and doing it now leaves time to go back to `/v1`.\n- The test letter goes to the desk, so no member gets a stray one.\n- Text messages would let members receive something new, so they are new work. One helper's remark is not a decision, and the choice is the owner's.\n- `docs/desk/late.md` names no address and stays true, so it does not change."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
