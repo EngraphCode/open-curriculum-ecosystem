@@ -679,8 +679,8 @@
       "sections": {
         "withoutAgreement": [
           "Goes ahead without an agreement of its own (2)",
-          "- Mend the list (example/work-plans/alone.md): maintenance, open. It restores The ladder for everybody (example/strategic-plans/yard.md), and goes ahead under the agreement to that",
-          "- Put back the line on the ladder (example/job-cards/ladder-line.md): maintenance, open. It restores The ladder for everybody (example/strategic-plans/yard.md), and goes ahead under the agreement to that"
+          "- Mend the list (example/work-plans/alone.md): maintenance, open. It restores The ladder for everybody (example/strategic-plans/yard.md), under the agreement to that",
+          "- Put back the line on the ladder (example/job-cards/ladder-line.md): maintenance, open. It restores The ladder for everybody (example/strategic-plans/yard.md), under the agreement to that"
         ]
       }
     },

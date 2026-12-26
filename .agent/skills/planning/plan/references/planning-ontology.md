@@ -33,7 +33,7 @@ These bind whoever runs the work, and not whoever writes a plan: the Coordinator
 - **Ten minutes for a work plan** are those of its one Implementer, from its start until its own proofs pass, less the wait for the premise check.
 - **The checks of a work plan come first.** Every `test`, `lint` and `tool` among its proofs is in place, in the file that it names in `runs`, before the rest of the work starts, so that each criterion can be measured from then on. The plan has no list of them: the `kind` of each proof says it. An `observation` has nothing to put in place. The command refuses such a proof with no file, and a file that is not there and that neither this plan nor one before it writes. That they were made first, no program sees.
 - **A step back after every work plan,** beside those that the delivery plan lists in `checkpoints`.
-- **At most two fixes and reruns together** in each work plan, and at most two in the whole delivery plan. Where a third would happen at either level, take a step back and assess the goal. A mend that ends harm to people never waits for the count. This covers that mend and nothing after it: as soon as the harm has ended, the fixes are counted, and where that was a third, the step back comes before any other fix.
+- **At most two fixes and reruns together** in each work plan and in each job card that is upkeep by itself, and at most two in the whole delivery plan. Where a third would happen at either level, take a step back and assess the goal. A mend that ends harm to people never waits for the count. This covers that mend and nothing after it: as soon as the harm has ended, the fixes are counted, and where that was a third, the step back comes before any other fix.
 
 ## A strategic plan, its limits and its split
 

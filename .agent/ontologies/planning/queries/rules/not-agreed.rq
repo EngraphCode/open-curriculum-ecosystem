@@ -1,4 +1,4 @@
-# Follows the path up from each delivery plan that has started or that has a work plan that is done, and from each work plan that stands by itself, ended or not, but for one that was dropped, and looks for an agreement to it or to a delivery plan or strategic plan above it. An agreement to a vision or an initiative does not count. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself. Work that the main branch has as any other is none of these, whatever its kind is now.
+# Follows the path up from each delivery plan that has started or that has a work plan that is done, and from each work plan that stands by itself and each job card that restores a criterion by itself, ended or not, but for one that was dropped, and looks for an agreement to it or to a delivery plan or strategic plan above it. An agreement to a vision or an initiative does not count. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself. Work that the main branch has as any other is none of these, whatever its kind is now.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -16,6 +16,10 @@ WHERE {
   } UNION {
     ?subject a plan:WorkPlan ; plan:state ?now ; plan:restores ?restored .
     BIND("Stop the work and ask them. A work plan by itself cannot wait on the main branch for their agreement, so keep this plan off that branch until they have answered." AS ?next)
+  } UNION {
+    # A job card that restores a thing in use needs no agreement, whatever its kind.
+    ?subject a plan:JobCard ; plan:state ?now ; plan:restores/plan:toCriterion ?kept .
+    BIND("Stop the work and ask them. A job card cannot hold an agreement, so it needs one to the strategic plan that holds the criterion. Keep this card off the main branch until they have answered." AS ?next)
   } UNION {
     # Other work that is now called the answer to an advisory. It is seen when it is called so, and not only when it starts.
     ?subject a plan:DeliveryPlan ; plan:workKind plan:criticalAdvisory ; plan:state ?now .
@@ -45,5 +49,5 @@ WHERE {
     }
   }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("The human engineer has agreed neither to this work nor to a delivery plan or a strategic plan above it. Work needs that before it starts, and work that is done needed it too. An agreement to the vision or to an initiative starts no work. Upkeep of a thing in use goes ahead without one where it is the answer to a critical advisory, or where it is a bug fix or maintenance that is one work plan or one job card by itself. Upkeep the size of a delivery plan needs it. A bug fix restores what worked before. Maintenance keeps a thing working while nothing is broken. Work that changes what a thing is for, or what its users can do, is new work, and no upkeep. Work that the main branch has as another kind, or under another plan, does not go ahead by another `kind`: put back what the main branch has, or ask the human engineer. ", ?next, " When they have agreed, write that in `agreed` of the plan that they agreed to, with `id: new`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`.") AS ?message)
+  BIND(CONCAT("The human engineer has agreed neither to this work nor to a delivery plan or a strategic plan above it. Work needs that before it starts, and work that is done needed it too. An agreement to the vision or to an initiative starts no work. Upkeep of a thing in use goes ahead without one where it is the answer to a critical advisory, of any size, or where it is a bug fix or maintenance that is one work plan or one job card by itself. Any other upkeep of a thing in use that is the size of a delivery plan needs it. Upkeep of a criterion goes ahead under the agreement to the strategic plan that holds it. A bug fix restores what worked before. Maintenance keeps a thing working while nothing is broken. Work that changes what a thing is for, or what its users can do, is new work, and no upkeep. Work that the main branch has as another kind, or under another plan, does not go ahead by another `kind`: put back what the main branch has, or ask the human engineer. ", ?next, " When they have agreed, write that in `agreed` of the plan that they agreed to, with `id: new`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`.") AS ?message)
 }

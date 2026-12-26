@@ -166,6 +166,12 @@
         "from": "{{new work for the shelf}}",
         "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
       }
+    ],
+    "a line of the guide is put back by one job card": [
+      {
+        "write": "example/job-cards/ladder-line.md",
+        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
+      }
     ]
   },
   "cases": [
@@ -553,6 +559,48 @@
               "to": "kind: maintenance\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "{{strategic plan agreed}}",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "criterion: {yard-c}",
+              "to": "criterion: {strat-c}"
+            }
+          ]
         }
       ],
       "twins": [
@@ -783,6 +831,21 @@
             "in": "example/work-plans/alone.md",
             "from": "state: open",
             "to": "state: done"
+          }
+        ],
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          }
+        ],
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "criterion: {yard-c}",
+            "to": "thing: {thing}"
           }
         ]
       ]

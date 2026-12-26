@@ -144,6 +144,10 @@ describe('the register of requests', () => {
       '',
       'Requests (1)',
       '- alpha: no plan takes 1 of the 1 open. Of the others, 0 hold for all work and 0 are settled',
+      '',
+      'Goes ahead without an agreement of its own (0)',
+      'none',
+      'A plan with an error may be missing from this list.',
     ]);
   });
 

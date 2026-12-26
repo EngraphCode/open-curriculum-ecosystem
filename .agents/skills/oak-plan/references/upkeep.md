@@ -9,7 +9,7 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 3. **Did it work before?** For a bug fix, find the earlier commit or day when it did, and show that it now fails. What never worked is new work: go back to step 1 of the skill.
 4. **Did a plan that is still running break it?** Then it is a fix inside that plan, which counts against that plan's cap on fixes, and gets no plan of its own. A break comes from outside only if it also fails on the commit that the plan started from. Where that is doubtful, it is a fix.
 5. **Is it upkeep at all?** Use the test in the next section.
-6. **Place it** by the table. As long as the repository has no `tiers/vision.md` in `.agent/plans/`, nothing in the table passes the check, and a repair that needs a file is [an older node](older-plans.md).
+6. **Place it** by the table. As long as the repository has no `tiers/vision.md` in `.agent/plans/`, nothing in the table passes the check, and a repair that needs a file is [an older node](older-plans.md). Small upkeep of a thing in use needs none: [it goes ahead without one](#when-it-needs-a-yes).
 
 | The work                                           | What it points to                                                                  |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -20,8 +20,8 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 | A batch of maintenance the size of a delivery plan | A delivery plan that `serves` the strategic plan that it keeps, while that is open |
 | Other maintenance of one thing                     | A work plan that `restores`, or a job card that does where its steps are closed    |
 
-- **`restores` names one thing, by its `id`:** as `criterion`, one of a strategic plan that has been accepted, since the plan is `done` or a delivery plan that is `done` advanced the criterion; or as `thing`, a thing in use. A thing in use has a file of its own, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`. In this repository CI gives the command no such folder, and so refuses each plan that restores a `thing`, with `links-nowhere`. As long as that is so, such a repair is an older node too.
-- **A job card** for a step of a work plan that `restores` serves that work plan. A card that is upkeep by itself can hold no `agreed`, and needs none. The reviewer looks whether it hides new work, or is one job cut into several.
+- **`restores` names one thing, by its `id`:** as `criterion`, one of a strategic plan that has been accepted, since the plan is `done` or a delivery plan that is `done` advanced the criterion; or as `thing`, a thing in use. A thing in use has a file of its own, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`. In this repository CI gives the command no such folder, and so refuses each plan that restores a `thing`, with `links-nowhere`. As long as that is so, small upkeep of a thing goes ahead [with no plan file](#when-it-needs-a-yes), and a larger repair is an older node too.
+- **A job card** for a step of a work plan that `restores` serves that work plan. A card that is upkeep by itself can hold no `agreed`. For a thing in use it needs none, and for a criterion it needs that of the strategic plan which holds it. The reviewer looks whether it hides new work, or is one job cut into several.
 - **A batch of maintenance** counts against the appetite of the strategic plan that it serves, with no recorded advance. It need not name a criterion in `advances`.
 - **Upkeep bigger than one delivery plan** goes to the owner. Under `tiers/` there is no standing initiative or plan for upkeep. This repository has one among its older nodes, `.agent/plans/strategic/maintenance.plan.md`, and it holds: to fix what a code analyser finds serves it.
 
@@ -42,19 +42,31 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 | The upkeep | What it needs before it starts |
 | --- | --- |
 | The answer to a critical advisory on a thing in use | Nothing |
-| A bug fix or maintenance of a thing in use that is one work plan, or one job card by itself | Nothing. The Coordinator says first that it is upkeep, and of which class |
+| A bug fix or maintenance of a thing in use that is one work plan, or one job card by itself | Nothing. The Coordinator says first that it is upkeep, and of which class. Whoever must approve a change to the live thing still does |
 | A repair or maintenance of a criterion | The owner's `agreed` on the strategic plan that holds the criterion |
-| Upkeep of a thing in use that is the size of a delivery plan | `agreed` on itself, or on the strategic plan that it serves |
+| Any other upkeep of a thing in use that is the size of a delivery plan | `agreed` on itself, or on the strategic plan that it serves |
 
-Work that `main` has under another plan is no upkeep because its `kind` was changed: it still needs the agreement. Without errors, the command prints under "Goes ahead without an agreement of its own" each piece of upkeep of a thing in use that nobody agreed to, with what it restores. Maintenance of a criterion is there too, with the strategic plan whose agreement covers it, and so is maintenance the size of a work plan that was stopped. Maintenance that serves a delivery plan is that plan's own work, and is not there. The Coordinator and the reviewer read that list, and look for new work in it, and for one job that was cut into several.
+**Where no plan file can hold it:** as long as the repository has no vision under `tiers/`, or its CI refuses a `thing`, upkeep of a thing in use that needs nothing in this table, and that is one job no larger than a work plan, goes ahead with no plan file, as work that is [done now](#something-found-with-no-outside-signal). Its commit says what shows that it is done, and who checked it. It has a pull request of its own, which names it as upkeep and gives its class, such as maintenance.
+
+Work that `main` has under another plan is no upkeep because its `kind` was changed: it still needs the agreement.
+
+**The list.** Under "Goes ahead without an agreement of its own" the command prints upkeep that goes ahead or has ended, with what it restores: bug fixes and maintenance of a thing in use, the answers to critical advisories on one, and maintenance of a criterion, with the strategic plan whose agreement covers it. Small maintenance that was stopped is there too. Under errors the list is printed as well, and a plan in error may be missing from it. It leaves out:
+
+- repairs and answers to advisories that were stopped;
+- delivery plans that were stopped or have not started;
+- repairs of a criterion, and upkeep that has an `agreed` of its own;
+- the work of a live delivery plan;
+- small upkeep that was done with no plan file, which has only its commit and its pull request.
+
+The Coordinator and the reviewer read the list, and look for new work in it, and for one job that was cut into several.
 
 Ending harm waits for none of these.
 
 ## What it takes
 
-- **An item the size of a work plan takes no place in any delivery plan,** so it goes ahead also when every live one is full. It takes a place among the work that its Coordinator has in hand, and has two fixes and reruns of its own. Maintenance that a live plan needs is the exception: it is one of that plan's twelve.
+- **An item the size of a work plan takes no place in any delivery plan,** so it goes ahead also when every live one is full. It takes a place among the work that its Coordinator has in hand, and has two fixes and reruns of its own. A job card that is upkeep by itself has the same. Maintenance that a live plan needs is the exception: it is one of that plan's twelve.
 - **An item the size of a delivery plan takes one of the three live places.**
-- **Where no agent or no live place is free,** the lowest-priority live work yields, at the end of the work plan or job card in hand. A delivery plan that gives up its live place is `yielded`. It still counts against its appetite, and takes the place back when the upkeep has ended. The command refuses it where no live delivery plan of upkeep has the place.
+- **Where no live place is free,** the lowest-priority live work yields, at the end of the work plan or job card in hand. A delivery plan that gives up its live place is `yielded`. It still counts against its appetite, and takes the place back when the upkeep has ended. The command refuses it where no live delivery plan of upkeep has the place.
 - But for the batch of maintenance, upkeep counts against no initiative's limits and no strategic plan's appetite.
 
 ## The order of priority

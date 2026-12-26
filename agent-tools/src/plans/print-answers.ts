@@ -13,7 +13,7 @@ import type {
   WithoutAgreement,
   YieldedPlan,
 } from './answer-rows.js';
-import type { Answers, MapNode, NobodyActing, NotReady, RequestAnswers } from './answers.js';
+import type { Answers, AnswersUnderErrors, MapNode, NobodyActing, NotReady } from './answers.js';
 import { inOrder } from './in-order.js';
 import { onOneLine, section } from './print.js';
 
@@ -70,7 +70,7 @@ const unwrittenLine = ({ plan, file, kind, criterion }: UnwrittenProof): string 
 const withoutAgreementLine = ({ plan, kind, state, thing, isCovered }: WithoutAgreement): string =>
   lineOf(
     plan,
-    `${kind}, ${state}. It restores ${planText(thing)}${isCovered ? ', and goes ahead under the agreement to that' : ''}`,
+    `${kind}, ${state}. It restores ${planText(thing)}${isCovered ? ', under the agreement to that' : ''}`,
   );
 
 /** A number of things, with the verb that it takes. */
@@ -107,8 +107,11 @@ function requestsSection(requests: readonly RequestRow[]): readonly string[] {
 
 const NOT_LOOKED_UP = 'Requests that could not be looked up, since no register was read';
 
+/** What is known of the requests. */
+type RequestAnswers = Omit<AnswersUnderErrors, 'withoutAgreement'>;
+
 /** The sections on the requests, each empty where there is nothing to say. */
-export const printRequests = ({
+const printRequests = ({
   requests,
   requestsNotLookedUp: unknown,
 }: RequestAnswers): Record<keyof RequestAnswers, readonly string[]> => ({
@@ -117,6 +120,20 @@ export const printRequests = ({
     unknown.length === 0
       ? []
       : section(NOT_LOOKED_UP, unknown.map(({ plan, id }) => lineOf(plan, id)).toSorted(inOrder)),
+});
+
+const withoutAgreementSection = (upkeep: readonly WithoutAgreement[]): readonly string[] =>
+  section('Goes ahead without an agreement of its own', upkeep.map(withoutAgreementLine));
+
+const MAY_BE_MISSING = 'A plan with an error may be missing from this list.';
+
+/** The sections that stand under errors. */
+export const printUnderErrors = ({
+  withoutAgreement,
+  ...requests
+}: AnswersUnderErrors): Record<keyof AnswersUnderErrors, readonly string[]> => ({
+  ...printRequests(requests),
+  withoutAgreement: [...withoutAgreementSection(withoutAgreement), MAY_BE_MISSING],
 });
 
 /** A plan and all that stands under it, two spaces to a level. */
@@ -170,10 +187,7 @@ export function printAnswers(answers: Answers): AnswerSections {
       'Proofs that nobody writes yet',
       unwrittenProofs.map(unwrittenLine).toSorted(inOrder),
     ),
-    withoutAgreement: section(
-      'Goes ahead without an agreement of its own',
-      withoutAgreement.map(withoutAgreementLine),
-    ),
+    withoutAgreement: withoutAgreementSection(withoutAgreement),
     map: section(
       'What serves what',
       map.flatMap((node) => nodeLines(node, '')),

@@ -116,10 +116,36 @@ describe('the check of plans', () => {
         '',
         'Errors (1)',
         '- Write the terms (alpha/plans/work-plan.md) at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]',
+        '',
+        'Goes ahead without an agreement of its own (0)',
+        'none',
+        'A plan with an error may be missing from this list.',
       ],
       errors: [],
       written: {},
     });
+  });
+
+  it('names under an error the upkeep that has no agreement of its own', async () => {
+    const { exitCode, output } = await runPlans(
+      {
+        ...ontologyTree,
+        ...plans,
+        '/plans/work-plan.md': workPlanText({ proofKind: 'reading' }),
+        [`${IN}/queries/answers/without-an-agreement.rq`]: `PREFIX plan: <https://example.org/oce/planning#>
+SELECT ?plan ?title ("maintenance" AS ?kind) ("open" AS ?state) (?plan AS ?thing) (?title AS ?thingTitle) (false AS ?covered)
+WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
+      },
+      '--root',
+      'alpha=/plans',
+    );
+
+    expect(exitCode).toBe(1);
+    expect(output.slice(-3)).toStrictEqual([
+      'Goes ahead without an agreement of its own (1)',
+      '- The terms (alpha/plans/delivery-plan.md): maintenance, open. It restores The terms (alpha/plans/delivery-plan.md)',
+      'A plan with an error may be missing from this list.',
+    ]);
   });
 
   it('gives the answers where no rule is broken, with what serves what where it is asked for', async () => {
@@ -206,6 +232,10 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       'Errors (2)',
       '- all plans: any-work: a class has a title [title]',
       '- in no plan (elsewhere): elsewhere: it is a text',
+      '',
+      'Goes ahead without an agreement of its own (0)',
+      'none',
+      'A plan with an error may be missing from this list.',
     ]);
   });
 

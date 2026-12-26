@@ -161,7 +161,7 @@ describe('what goes ahead without an agreement of its own', () => {
       'Goes ahead without an agreement of its own (3)',
       '- The b (alpha/b.md): bug fix, done. It restores The t (alpha/t.md)',
       '- The a (alpha/a.md): critical advisory, open. It restores The t (alpha/t.md)',
-      '- The c (alpha/c.md): maintenance, open. It restores The t (alpha/t.md), and goes ahead under the agreement to that',
+      '- The c (alpha/c.md): maintenance, open. It restores The t (alpha/t.md), under the agreement to that',
     ]);
   });
 });

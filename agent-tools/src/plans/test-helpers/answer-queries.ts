@@ -26,7 +26,8 @@ SELECT ?plan ?title ?alone WHERE { ?plan plan:yieldedPlace ?title BIND(true AS ?
   'unwritten-proofs.rq': `${PREFIX}
 SELECT ?plan ?title ("It is lent." AS ?criterion) ("test" AS ?kind) ("alpha/tests/a.test.ts" AS ?file) WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
   'without-an-agreement.rq': `${PREFIX}
-SELECT ?plan ?title ?kind ?state ?thing ?thingTitle ?covered WHERE { ?plan plan:restores ?thing ; plan:title ?title }`,
+SELECT ?plan ?title ("bug fix" AS ?kind) ("open" AS ?state) ?thing ?thingTitle (false AS ?covered) WHERE {
+  ?plan plan:restores/plan:toThing ?thing ; plan:title ?title . ?thing plan:title ?thingTitle }`,
   'map.rq': `${PREFIX}
 SELECT ?plan ?title ?parent WHERE { ?plan plan:title ?title . OPTIONAL { ?plan plan:serves ?parent } }`,
 };
