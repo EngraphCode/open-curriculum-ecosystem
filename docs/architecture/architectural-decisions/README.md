@@ -534,6 +534,8 @@ New to the repo? Read these five ADRs first for the architectural foundations:
   gate refuses the shape)
 - [ADR-233: Retained framework and configurable instances](233-retained-framework-and-configurable-instances.md) — owner direction, 10 October 2026; detailed design remains proposed.
 - [ADR-234: No Direct Learner Surface Before a Safeguarding Programme](234-no-direct-learner-surface-before-a-safeguarding-programme.md) (Accepted 2026-12-26)
+- [ADR-235: What the Human Engineer's Agreement to a Plan Covers](235-what-an-agreement-to-a-plan-covers.md) (Accepted 2026-12-26)
+- [ADR-236: What a Job Card Must Hold](236-what-a-job-card-must-hold.md) (Accepted 2026-12-26)
 
 ## Key Architectural Decisions
 
