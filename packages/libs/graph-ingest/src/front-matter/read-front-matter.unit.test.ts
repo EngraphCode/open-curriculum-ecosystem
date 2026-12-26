@@ -208,8 +208,6 @@ describe('readFrontMatter', () => {
     'characters',
     'page_heading',
     'page_summary',
-    'content_mark',
-    'substance_mark',
     'front_matter_characters',
     'id_before',
     'read_from',

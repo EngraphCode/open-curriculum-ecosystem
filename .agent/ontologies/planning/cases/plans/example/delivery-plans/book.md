@@ -1,6 +1,6 @@
 ---
 id: 01a2b000-0000-7000-8000-00000000002a
-version: 01a2aec2-81ba-7630-809e-308730474697
+version: 01a2b014-6a93-7bb8-81b0-a2d82ac70720
 type: DeliveryPlan
 title: The loans book
 state: named

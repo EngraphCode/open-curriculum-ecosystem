@@ -55,7 +55,7 @@ const ontology = unwrap(
       text: ontologyFiles.context.text
         .replace('"@context":{', `"@context":{${FIELDS},`)
         .replace(
-          `"version":"${PLAN}version"`,
+          `"version":"${PLAN}hasVersion"`,
           `"version":{"@id":"${PLAN}hasVersion","@type":"@id"}`,
         ),
     },

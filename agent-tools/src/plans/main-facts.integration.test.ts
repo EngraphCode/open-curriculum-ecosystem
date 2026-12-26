@@ -30,7 +30,7 @@ const MORE_TERMS = `
 @prefix plan: <${PLAN}> .
 plan:serves a owl:ObjectProperty .
 plan:carries a owl:ObjectProperty .
-plan:Mark a owl:Class .
+plan:MarkOfPart a owl:Class .
 plan:markOf a owl:ObjectProperty .
 plan:textMark a owl:DatatypeProperty .
 plan:agreementMark a owl:DatatypeProperty .
@@ -154,6 +154,16 @@ describe('what main held', () => {
     expect(await foundBy(body, plansOf(), plansOf())).toStrictEqual([]);
   });
 
+  it('has marks that a rule compares with those of today', async () => {
+    const body =
+      '?marks plan:markOf ?subject ; plan:textMark ?is . GRAPH plan:onMain { ?marks plan:textMark ?was } FILTER(?is != ?was)';
+
+    expect(await foundBy(body, retitled, plansOf())).toStrictEqual([
+      'asked alpha/work/work-plan.md',
+    ]);
+    expect(await foundBy(body, plansOf(), plansOf())).toStrictEqual([]);
+  });
+
   it('is found where today has nothing of it', async () => {
     const body =
       '?known a plan:DeliveryPlan . GRAPH plan:onMain { ?gone plan:title ?was } FILTER NOT EXISTS { ?gone plan:title ?is } BIND(?known AS ?subject)';
@@ -208,14 +218,16 @@ describe('what main held', () => {
     const without = await graphOf(plansOf(), plansOf(), ontologyWith({ terms, versioned }));
 
     expect(without.onMain).toStrictEqual([]);
-    expect(without.withoutTerm).toEqual(expect.arrayContaining(['onMain', 'Mark', 'textMark']));
+    expect(without.withoutTerm).toEqual(
+      expect.arrayContaining(['onMain', 'MarkOfPart', 'textMark']),
+    );
   });
 
   it('names the terms that its marks wait for', async () => {
     const { terms, versioned } = ontologyFiles;
     const graph = await graphOf([], plansOf(), ontologyWith({ terms, versioned }));
 
-    expect(graph.withoutTerm).toEqual(expect.arrayContaining(['Mark', 'markOf', 'textMark']));
+    expect(graph.withoutTerm).toEqual(expect.arrayContaining(['MarkOfPart', 'markOf', 'textMark']));
     expect(graph.onMain.some(({ subject }) => subject.value === PLAN_BASE + WORK_PLAN)).toBe(true);
   });
 });

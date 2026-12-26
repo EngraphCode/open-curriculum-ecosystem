@@ -9,8 +9,6 @@
 
 import {
   loadFrontMatter,
-  marksOfFile,
-  type FileMarks,
   type FrontMatterError,
   type PlanText,
 } from '@oaknational/graph-ingest/front-matter';
@@ -27,6 +25,7 @@ import {
 } from 'yaml';
 
 import { formsOf, type PlanningOntology } from './build-graph.js';
+import { marksOf, type Marks } from './marks.js';
 import { markIn, newId, versionOf, type Mint } from './uuid-v7.js';
 
 /** What an author writes in the place of an id or a version that the program is to give. */
@@ -171,6 +170,8 @@ function ownEdits(head: Head, version: string, isCard: boolean): readonly Edit[]
 const CARD = 'JobCard';
 /** An agreement to a plan of this type is to its state too, which the mark of its whole text covers. */
 const STRATEGIC = 'StrategicPlan';
+/** A plan in this state is no more than its outline, so that is what an agreement to it is to. */
+const NAMED = 'named';
 
 /** The front matter that a version can be put into, or nothing where the plan's own is no single value. */
 function headForVersion(text: string): Head | undefined {
@@ -189,20 +190,22 @@ function headForVersion(text: string): Head | undefined {
 function withVersions(
   text: string,
   head: Head,
-  { content, substance }: FileMarks,
+  { text: ofText, agreement }: Marks,
   mint: Mint,
 ): string {
   const field = (name: string): Pair | undefined => pairOf(head.fields, name);
   const own = textOf(field('version'));
   const type = textOf(field('type'));
   const isCard = type === CARD;
-  const agreed = type === STRATEGIC ? content : substance[0];
-  const isOfThisText = markIn(own) === content && (!isCard || textOf(field('id')) === own);
+  const [ofSubstance, ofOutline] = agreement;
+  const ofPlan = textOf(field('state')) === NAMED ? ofOutline : ofSubstance;
+  const agreed = type === STRATEGIC ? ofText : ofPlan;
+  const isOfThisText = markIn(own) === ofText && (!isCard || textOf(field('id')) === own);
   const agreements = field('agreed')?.value;
   const places = isNode(agreements) ? toBeGiven(agreements, 'version', head) : [];
   return edited(text, [
     ...places.map((place) => ({ ...place, text: versionOf(agreed, mint) })),
-    ...(isOfThisText ? [] : ownEdits(head, versionOf(content, mint), isCard)),
+    ...(isOfThisText ? [] : ownEdits(head, versionOf(ofText, mint), isCard)),
   ]);
 }
 
@@ -237,7 +240,7 @@ export async function stamp(
   if (!read.ok) {
     return read;
   }
-  const marks = marksOfFile(text);
+  const [marks] = marksOf(read.value, ontology.markTerms).values();
   const head = headForVersion(text);
   return marks === undefined || head === undefined
     ? err([noPlaceForVersion(plan)])

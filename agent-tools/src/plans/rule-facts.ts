@@ -71,5 +71,5 @@ export function ontologyMark(files: readonly TextFile[]): string {
 }
 
 export function markFact(files: readonly TextFile[]): Quad {
-  return quad(namedNode(PLANNING), namedNode(`${PLAN}contentMark`), literal(ontologyMark(files)));
+  return quad(namedNode(PLANNING), namedNode(`${PLAN}ontologyMark`), literal(ontologyMark(files)));
 }

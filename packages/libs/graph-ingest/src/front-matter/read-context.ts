@@ -37,7 +37,6 @@ export async function readContext(
   const added = addedByProgram({
     origin: { repository: 'none', path: 'none' },
     page,
-    marks: { content: 'none', substance: ['none', 'none'] },
     frontMatterCharacters: 0,
     idBefore: 'none',
     isRecord: false,

@@ -9,9 +9,9 @@ WHERE {
   ?subject plan:hasAgreement/plan:agreesTo ?agreed .
   BIND(STRAFTER(STR(?agreed), "/planning/version/") AS ?uuid)
   FILTER NOT EXISTS {
-    { ?subject plan:substanceMark ?mark . FILTER NOT EXISTS { ?subject a plan:StrategicPlan } }
+    { ?marks plan:markOf ?subject ; plan:agreementMark ?mark . FILTER NOT EXISTS { ?subject a plan:StrategicPlan } }
     UNION
-    { ?subject a plan:StrategicPlan ; plan:contentMark ?mark }
+    { ?subject a plan:StrategicPlan . ?marks plan:markOf ?subject ; plan:textMark ?mark }
     FILTER(CONCAT(SUBSTR(?uuid, 20, 4), SUBSTR(?uuid, 25)) = CONCAT("8", ?mark))
   }
   FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }

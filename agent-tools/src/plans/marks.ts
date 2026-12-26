@@ -39,8 +39,6 @@ const OF_THE_FILE = ofPlan(
   'lineCount',
   'characterCount',
   'frontMatterCount',
-  'contentMark',
-  'substanceMark',
 );
 /** Which text this is, and who agreed to it. The plan's own id is left out too, as an address. */
 const OF_THE_TEXT = ofPlan('hasVersion', 'hasAgreement');
@@ -230,7 +228,7 @@ export function markFacts(marks: ReadonlyMap<string, Marks>): readonly Quad[] {
     const says = (property: string, mark: string): Quad =>
       quad(beside, namedNode(PLAN + property), literal(mark));
     return [
-      quad(beside, namedNode(RDF_TYPE), namedNode(`${PLAN}Mark`)),
+      quad(beside, namedNode(RDF_TYPE), namedNode(`${PLAN}MarkOfPart`)),
       quad(beside, namedNode(`${PLAN}markOf`), namedNode(address)),
       says('textMark', text),
       ...agreement.map((mark) => says('agreementMark', mark)),

@@ -77,8 +77,6 @@ export const LOADER_WORDS = {
   characters: `${PLAN}characterCount`,
   page_heading: `${PLAN}pageHeading`,
   page_summary: `${PLAN}summary`,
-  content_mark: `${PLAN}contentMark`,
-  substance_mark: `${PLAN}substanceMark`,
   front_matter_characters: `${PLAN}frontMatterCount`,
   id_before: `${PLAN}idBefore`,
   read_from: `${PLAN}readFrom`,
@@ -91,7 +89,7 @@ const CONTEXT = {
   DeliveryPlan: `${PLAN}DeliveryPlan`,
   WorkPlan: `${PLAN}WorkPlan`,
   title: `${PLAN}title`,
-  version: `${PLAN}version`,
+  version: `${PLAN}hasVersion`,
   serves: { '@id': `${PLAN}serves`, '@type': '@id' },
   criteria: {
     '@id': `${PLAN}hasCriterion`,

@@ -10,12 +10,12 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2aec2-81ba-7838-842d-f74fde539ff2\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
               "to": ""
             },
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2aeed-fc62-73cb-8bfc-6b515125b68f\n",
+              "from": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8d69-0302b00dadf5\n",
               "to": ""
             }
           ]
@@ -101,7 +101,7 @@
             },
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2aeed-fc62-73cb-8bfc-6b515125b68f\n",
+              "from": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8d69-0302b00dadf5\n",
               "to": ""
             }
           ]
@@ -111,26 +111,26 @@
         [
           {
             "in": "example/delivery-plans/shelf.md",
-            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2aec2-81ba-7838-842d-f74fde539ff2\n",
+            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
             "to": ""
           }
         ],
         [
           {
             "in": "example/strategic-plans/first-loans.md",
-            "from": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2aeed-fc62-73cb-8bfc-6b515125b68f\n",
+            "from": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8d69-0302b00dadf5\n",
             "to": ""
           }
         ],
         [
           {
             "in": "example/delivery-plans/shelf.md",
-            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2aec2-81ba-7838-842d-f74fde539ff2\n",
+            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
             "to": ""
           },
           {
             "in": "example/strategic-plans/first-loans.md",
-            "from": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2aeed-fc62-73cb-8bfc-6b515125b68f\n",
+            "from": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8d69-0302b00dadf5\n",
             "to": ""
           },
           {
@@ -436,6 +436,22 @@
               "to": "state: active"
             }
           ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "    version: 01a2b014-6a93-71e1-8d69-0302b00dadf5\n",
+              "to": "    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/strategic-plans/first-loans.md"
+            }
+          ]
         }
       ],
       "twins": [
@@ -589,6 +605,26 @@
           },
           {
             "agree": "example/strategic-plans/more.md"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    text: Nobody has used it after two open mornings.\n",
+            "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
+          },
+          {
+            "agree": "example/delivery-plans/book.md"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "state: named\n",
+            "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Somebody asks.\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "One thing that",
+            "to": "Something that"
           }
         ]
       ]

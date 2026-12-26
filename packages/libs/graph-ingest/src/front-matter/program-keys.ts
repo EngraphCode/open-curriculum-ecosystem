@@ -1,11 +1,10 @@
 /**
- * What the program itself adds to a plan's fields: where the file is, a mark of
- * its text, and the facts of its page. No author may type one of its keys.
+ * What the program itself adds to a plan's fields: where the file is, and the
+ * facts of its page. No author may type one of its keys.
  *
  * @packageDocumentation
  */
 
-import type { FileMarks } from './content-mark.js';
 import type { PageFacts } from './page-facts.js';
 import type { PlanOrigin } from './types.js';
 
@@ -15,8 +14,6 @@ const KEYS = [
   'characters',
   'page_heading',
   'page_summary',
-  'content_mark',
-  'substance_mark',
   'front_matter_characters',
   'id_before',
   'read_from',
@@ -28,8 +25,6 @@ const [
   CHARACTERS,
   PAGE_HEADING,
   PAGE_SUMMARY,
-  CONTENT_MARK,
-  SUBSTANCE_MARK,
   FRONT_MATTER_CHARACTERS,
   ID_BEFORE,
   READ_FROM,
@@ -48,8 +43,6 @@ type AddedValue = string | number | string[] | { [key: string]: AddedValue };
 export interface FileFacts {
   readonly origin: PlanOrigin;
   readonly page: Omit<PageFacts, 'forms'>;
-  /** What changes when the text does, and when what it asks for does. */
-  readonly marks: FileMarks;
   readonly frontMatterCharacters: number;
   /** The id that the file had before, where the caller knows of one. */
   readonly idBefore?: string;
@@ -72,7 +65,6 @@ export function addedByProgram(facts: FileFacts): Record<string, AddedValue> {
 
 function aboutPlan({
   page,
-  marks,
   frontMatterCharacters,
   idBefore,
 }: FileFacts): Record<string, AddedValue> {
@@ -81,8 +73,6 @@ function aboutPlan({
     [LINES]: page.lines,
     [CHARACTERS]: page.characters,
     [PAGE_SUMMARY]: page.summary,
-    [CONTENT_MARK]: marks.content,
-    [SUBSTANCE_MARK]: [...marks.substance],
     [FRONT_MATTER_CHARACTERS]: frontMatterCharacters,
     ...(idBefore === undefined ? {} : { [ID_BEFORE]: idBefore }),
   };

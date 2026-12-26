@@ -170,8 +170,8 @@ describe('the parts of a shape', () => {
     [
       'that close a shape',
       `sh:closed true ; sh:ignoredProperties (
-         rdf:type plan:title plan:version plan:serves plan:hasCriterion plan:agreedAt plan:lineCount
-         plan:characterCount plan:pageHeading plan:summary plan:contentMark plan:substanceMark
+         rdf:type plan:title plan:hasVersion plan:serves plan:hasCriterion plan:agreedAt plan:lineCount
+         plan:characterCount plan:pageHeading plan:summary
          plan:frontMatterCount plan:readFrom plan:filePath )`,
       [ONE_MORE_SECTION],
       [],

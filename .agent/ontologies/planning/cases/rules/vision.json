@@ -36,7 +36,7 @@
           "changes": [
             {
               "in": "example/vision.md",
-              "from": "agreed:\n  - id: {vision-agreed}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2aec2-81ba-7319-849c-6291930e6bf7\n",
+              "from": "agreed:\n  - id: {vision-agreed}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n",
               "to": ""
             }
           ]

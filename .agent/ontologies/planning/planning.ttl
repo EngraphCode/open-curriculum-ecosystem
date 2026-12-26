@@ -1047,18 +1047,37 @@ plan:characterCount a owl:DatatypeProperty ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:integer .
 
-plan:contentMark a owl:DatatypeProperty ;
-  dcterms:identifier "01a2ae99-3b9f-7bad-8ad1-f489f0b39e3b" ;
-  rdfs:label "content mark"@en ;
-  skos:definition "Fifteen hexadecimal digits of the SHA-256 of the text of the file, with its own `id`, `version` and `agreed` left out and each run of white space made one space."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Plan owl:Ontology ) ] ;
+plan:ontologyMark a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b00e-29db-78ad-8544-cd429f2bdde8" ;
+  rdfs:label "ontology mark"@en ;
+  skos:definition "Fifteen hexadecimal digits of the SHA-256 of the text of the ontology's files, with the version left out and each run of white space made one space."@en ;
+  rdfs:domain owl:Ontology ;
   rdfs:range xsd:string .
 
-plan:substanceMark a owl:DatatypeProperty ;
-  dcterms:identifier "01a2aec1-fa3a-7609-8558-95fbfbffad1e" ;
-  rdfs:label "substance mark"@en ;
-  skos:definition "A mark that an agreement to the plan can carry. One is made as the content mark is, with `state` left out too. The other leaves out `stages` and `checkpoints` as well, and is that of the outline. An agreement to a strategic plan carries the content mark instead, since it is an agreement to its state too."@en ;
-  rdfs:domain plan:Plan ;
+plan:MarkOfPart a owl:Class ;
+  dcterms:identifier "01a2b00e-29db-7b14-8934-cc7e20a0da18" ;
+  rdfs:label "Mark of a part"@en ;
+  skos:definition "The marks of a plan, of a record or of a part of one, by which a changed one is known. The program works them out from what is stated, so that the layout of the file makes no difference, and does so in one way for today and for the main branch."@en .
+
+plan:markOf a owl:ObjectProperty ;
+  dcterms:identifier "01a2b00e-29db-7768-8c5e-80bfe3073ac6" ;
+  rdfs:label "mark of"@en ;
+  skos:definition "The plan, the record or the part that the marks are of."@en ;
+  rdfs:domain plan:MarkOfPart ;
+  rdfs:range owl:Thing .
+
+plan:textMark a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b00e-29db-7523-8ac3-84dc857255ea" ;
+  rdfs:label "text mark"@en ;
+  skos:definition "Fifteen hexadecimal digits of the SHA-256 of what is stated. For a plan its own `id`, `version` and `agreed` are left out, and its parts are in it. For a part its own `id` is left out, and a part that it holds is there by its id alone."@en ;
+  rdfs:domain plan:MarkOfPart ;
+  rdfs:range xsd:string .
+
+plan:agreementMark a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b00e-29db-765d-8ce1-f0814a1eab00" ;
+  rdfs:label "agreement mark"@en ;
+  skos:definition "A mark that an agreement to a plan can carry. One is the text mark with `state` left out too. The other is of the outline alone, which is all that a plan that is only named has: its title, its parent, its place, its intent and the criteria that it advances. An agreement to a strategic plan carries the text mark instead, since it is an agreement to its state too."@en ;
+  rdfs:domain plan:MarkOfPart ;
   rdfs:range xsd:string .
 
 plan:frontMatterCount a owl:DatatypeProperty ;

@@ -15,7 +15,7 @@ WHERE {
   }
   FILTER(?versions != 1 || NOT EXISTS {
     ?subject owl:versionIRI ?own ;
-      plan:contentMark ?mark .
+      plan:ontologyMark ?mark .
     BIND(STRAFTER(STR(?own), "/planning/version/") AS ?uuid)
     FILTER(CONCAT(SUBSTR(?uuid, 20, 4), SUBSTR(?uuid, 25)) = CONCAT("8", ?mark))
   })

@@ -199,7 +199,7 @@ rule:delivery-plan-no-other a sh:NodeShape ;
     rdf:type plan:title plan:hasVersion
     plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:workKind plan:serves plan:restores plan:advisory plan:place plan:advances plan:hasCriterion plan:hasStoppingCriterion plan:hasCheckpoint plan:hasStage plan:waitsFor plan:sharesInterfaceWith plan:conflictsWith plan:hasAgreement plan:hasDecisionRecord plan:hasDocument
     plan:intent plan:whoGains
-    plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount plan:contentMark plan:substanceMark plan:idBefore plan:readFrom plan:filePath
+    plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount plan:idBefore plan:readFrom plan:filePath
     plan:leftOut plan:leftOutWord
   ) ;
   sh:severity sh:Violation ;

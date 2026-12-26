@@ -32,7 +32,7 @@ const CLOSED = `
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 rule:no-other a sh:NodeShape ; sh:targetClass plan:DeliveryPlan ; sh:closed true ;
   sh:ignoredProperties ( rdf:type plan:title plan:summary plan:pageHeading plan:lineCount plan:characterCount
-    plan:frontMatterCount plan:contentMark plan:substanceMark plan:readFrom plan:filePath plan:intent ) ;
+    plan:frontMatterCount plan:readFrom plan:filePath plan:intent ) ;
   sh:message "it has another field" .`;
 
 const TERMS_FILE = `${IN}/planning.ttl`;

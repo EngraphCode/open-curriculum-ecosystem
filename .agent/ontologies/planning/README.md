@@ -55,6 +55,14 @@ rule that is a query in `rules/<family>.ttl`, and for a shape, an answer or a re
 an `owl:Axiom`, which is how OWL annotates one statement, says why with `plan:meansStateBecause`. Each reason is for one
 rule and one state, so a state that is added needs a reason too. The rule `state-by-hand` refuses any other.
 
+## Comparing two texts of a plan
+
+Each plan, record and part has a `plan:MarkOfPart` beside it, with its `plan:textMark`. It is worked out from what is
+stated and not from how the file is typed, in one way for today and for `plan:onMain`, so a rule finds what changed by
+comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`.
+`--stamp` writes both. The program that runs the cases stamps each plan that a case changes, so a case says only what it
+changes.
+
 ## Naming a term
 
 A query or a shape that names a term which is not there finds nothing, and says so to nobody. So the rule

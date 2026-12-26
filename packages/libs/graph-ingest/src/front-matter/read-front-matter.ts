@@ -6,7 +6,6 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
-import { contentMark, substanceMarks, type FileMarks } from './content-mark.js';
 import { countComments } from './front-matter-comments.js';
 import { readPageAsFar, type PageFacts } from './page-facts.js';
 import { readFields } from './read-fields.js';
@@ -16,7 +15,6 @@ import type { FrontMatterMap, PlanFault } from './types.js';
 export interface PlanFileParts {
   readonly frontMatter: FrontMatterMap;
   readonly page: PageFacts;
-  readonly marks: FileMarks;
   readonly frontMatterCharacters: number;
   /** Apart from the comments of the page, which the page's own facts count. */
   readonly frontMatterComments: number;
@@ -77,12 +75,10 @@ function readParts(
   if (!fields.ok) {
     return err([...fields.error, ...page.faults]);
   }
-  const marks = { content: contentMark(file), substance: substanceMarks(file) };
   const yaml = typed.join('\n');
   const parts = {
     frontMatter: fields.value.fields,
     page: page.facts,
-    marks,
     frontMatterCharacters: Array.from(yaml).length,
     frontMatterComments: countComments(yaml),
   };

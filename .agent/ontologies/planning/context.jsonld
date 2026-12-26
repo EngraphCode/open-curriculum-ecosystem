@@ -306,8 +306,6 @@
     "front_matter_characters": "https://example.org/oce/planning#frontMatterCount",
     "page_heading": "https://example.org/oce/planning#pageHeading",
     "page_summary": "https://example.org/oce/planning#summary",
-    "content_mark": "https://example.org/oce/planning#contentMark",
-    "substance_mark": "https://example.org/oce/planning#substanceMark",
     "id_before": "https://example.org/oce/planning#idBefore",
     "read_from": "https://example.org/oce/planning#readFrom",
     "file_path": "https://example.org/oce/planning#filePath",

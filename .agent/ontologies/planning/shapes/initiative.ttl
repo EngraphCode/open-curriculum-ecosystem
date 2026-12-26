@@ -74,7 +74,7 @@ rule:initiative-no-other a sh:NodeShape ;
     rdf:type plan:title plan:hasVersion
     plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:priority plan:serves plan:hasCriterion plan:hasStoppingCriterion plan:hasAgreement plan:hasDecisionRecord plan:hasDocument
     plan:theChangeWanted plan:forWhom plan:howSeen
-    plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount plan:contentMark plan:substanceMark plan:idBefore plan:readFrom plan:filePath
+    plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount plan:idBefore plan:readFrom plan:filePath
     plan:leftOut plan:leftOutWord
   ) ;
   sh:severity sh:Violation ;

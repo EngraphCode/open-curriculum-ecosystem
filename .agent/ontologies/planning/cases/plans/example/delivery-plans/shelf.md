@@ -1,6 +1,6 @@
 ---
 id: 01a2b000-0000-7000-8000-000000000010
-version: 01a2aec2-81ba-7a2c-8daf-eff492328131
+version: 01a2b014-6a93-7b9c-82f4-dc75e562ed61
 type: DeliveryPlan
 title: The shelf and its list
 state: live
@@ -67,7 +67,7 @@ stages:
 agreed:
   - id: 01a2b000-0000-7000-8000-000000000029
     at: 2026-01-07T09:00:00Z
-    version: 01a2aec2-81ba-7838-842d-f74fde539ff2
+    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b
 ---
 
 # The shelf and its list

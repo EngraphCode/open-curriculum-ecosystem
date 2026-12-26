@@ -5,7 +5,7 @@
 @prefix rule: <https://example.org/oce/planning-shapes#> .
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
-# What the ontology says of a step from one state to another.
+# The rules on what the ontology says of a step from one state to another, and on the marks.
 
 rule:state-step-whole a sh:NodeShape ;
   dcterms:identifier "01a2afb3-6163-7bd8-909f-f6a622312c7f" ;
@@ -29,3 +29,27 @@ rule:state-step-no-other a sh:NodeShape ;
   ) ;
   sh:severity sh:Violation ;
   sh:message "Of a step only its level, its two states and what it asks for are said. The ontology is at fault, and no plan." .
+
+# What the program says of the marks that it makes.
+
+rule:mark-whole a sh:NodeShape ;
+  dcterms:identifier "01a2b00e-29db-7e41-838c-bbb9a53b9d54" ;
+  rdfs:comment "Counts what each set of marks is of, and its text marks, and reads the form of every mark." ;
+  sh:targetClass plan:MarkOfPart ;
+  sh:node [ sh:property
+    [ sh:path plan:markOf ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:textMark ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{15}$" ] ,
+    [ sh:path plan:agreementMark ; sh:pattern "^[0-9a-f]{15}$" ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "Marks are of one plan or part, with one `plan:textMark`, and each mark is fifteen hexadecimal digits. The ontology or the program is at fault, and no plan." .
+
+rule:mark-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2b00e-29db-7ae0-86c9-c941f21837ae" ;
+  rdfs:comment "Compares each thing that is said of the marks with what may be said of them." ;
+  sh:targetClass plan:MarkOfPart ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:markOf plan:textMark plan:agreementMark
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "Of marks only what they are of, the text mark and the agreement marks are said. The ontology or the program is at fault, and no plan." .

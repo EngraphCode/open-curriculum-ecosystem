@@ -47,8 +47,6 @@ const CONTEXT = {
   characters: `${TERM}characters`,
   page_heading: `${TERM}pageHeading`,
   page_summary: `${TERM}summary`,
-  content_mark: `${TERM}contentMark`,
-  substance_mark: `${TERM}substanceMark`,
   front_matter_characters: `${TERM}frontMatterCharacters`,
   id_before: `${TERM}idBefore`,
   read_from: `${TERM}readFrom`,
@@ -86,12 +84,6 @@ async function graphOf(...files: readonly PlanText[]): Promise<{
   const result = await loadFrontMatter(files, OPTIONS);
   expect(result.ok ? [] : result.error).toStrictEqual([]);
   return result.ok ? result.value : { quads: [], origins: new Map() };
-}
-
-/** What a plan with these fields says of its own text. */
-async function markOf(...fields: readonly string[]): Promise<string | undefined> {
-  const { quads } = await graphOf(plan(ONE, ...fields));
-  return statementsOf(quads, `${BASE}${ONE}`).find((line) => line.startsWith('contentMark'));
 }
 
 describe('loadFrontMatter, on files with no fault', () => {
@@ -147,14 +139,6 @@ describe('loadFrontMatter, on files with no fault', () => {
 
     expect(origins.get(`${BASE}${FIRST}`)).toStrictEqual({ repository: 'alpha', path: '1.md' });
     expect(origins.get(`${BASE}${SECOND}`)?.path).toBe('2.md');
-  });
-
-  it('marks a text, and gives another mark to another text alone', async () => {
-    const mark = await markOf('title: One');
-
-    expect(mark).toMatch(/^contentMark [0-9a-f]{15}$/u);
-    expect(await markOf('title:   One')).toBe(mark);
-    expect(await markOf('title: Two')).not.toBe(mark);
   });
 
   it('tells the title of a record, and nothing of its other headings', async () => {
@@ -530,7 +514,7 @@ describe('loadFrontMatter, on files that are read as far as they go', () => {
 
   it.each<[string, readonly string[], string]>([
     ['a field that is not known', ['judged_by: someone'], 'judged_by'],
-    ['a field that the program adds', ['content_mark: abc'], 'content_mark'],
+    ['a field that the program adds', ['file_path: abc'], 'file_path'],
     ['a heading as a field', ['Job: build'], 'Job'],
     ['a field with nothing in it', ['advances: []'], 'advances'],
     ['a word on no list', ['state: "on hold"'], 'state'],

@@ -1,6 +1,6 @@
 ---
 id: 01a2b000-0000-7000-8000-000000000001
-version: 01a2aeb0-8239-7bcd-849c-6291930e6bf7
+version: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c
 type: Vision
 title: The vision of the tool library
 repository:
@@ -9,7 +9,7 @@ repository:
 agreed:
   - id: 01a2b000-0000-7000-8000-000000000003
     at: 2026-01-05T09:00:00Z
-    version: 01a2aec2-81ba-7319-849c-6291930e6bf7
+    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c
 ---
 
 # The vision of the tool library

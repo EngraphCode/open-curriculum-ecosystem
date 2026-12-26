@@ -41,7 +41,7 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "version: 01a2aec2-81ba-742c-896b-cacd854e9a74\n",
+              "from": "version: 01a2b014-6a93-722d-84b1-4f47bddc2b77\n",
               "to": ""
             },
             {
@@ -55,7 +55,7 @@
         [
           {
             "in": "example/work-plans/list.md",
-            "from": "version: 01a2aec2-81ba-742c-896b-cacd854e9a74\n",
+            "from": "version: 01a2b014-6a93-722d-84b1-4f47bddc2b77\n",
             "to": ""
           }
         ]

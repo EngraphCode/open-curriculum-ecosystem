@@ -1,6 +1,6 @@
 ---
 id: 01a2b000-0000-7000-8000-000000000004
-version: 01a2aec2-81ba-7f03-8953-9bf70ea2bdf3
+version: 01a2b014-6a93-735a-8ff2-6078a3a51640
 type: Initiative
 title: Neighbours borrow before they buy
 state: active
@@ -18,7 +18,7 @@ criteria:
 agreed:
   - id: 01a2b000-0000-7000-8000-000000000008
     at: 2026-01-05T09:00:00Z
-    version: 01a2aec2-81ba-7246-82d8-4669cc59edf5
+    version: 01a2b014-6a93-7561-8280-7c3443f9d747
 ---
 
 # Neighbours borrow before they buy

@@ -60,12 +60,14 @@ const lineOf = (text: string, key: string): string | undefined =>
   new RegExp(`^ *${key}: (.*)$`, 'mu').exec(text)?.[1];
 
 /** The version that an agreement to a plan of this type and in this state is given. */
-const agreedAs = async (type: string, state: string): Promise<string | undefined> => {
+const agreedAs = async (type: string, state: string, plan = PLAN): Promise<string | undefined> => {
   const text = await stamp(
-    PLAN.replace('type: WorkPlan', `type: ${type}\nstate: ${state}`).replace(
-      '\n---\n',
-      '\nagreed:\n  - id: new\n    at: 2026-01-01T09:00:00Z\n    version: new\n---\n',
-    ),
+    plan
+      .replace('type: WorkPlan', `type: ${type}\nstate: ${state}`)
+      .replace(
+        '\n---\n',
+        '\nagreed:\n  - id: new\n    at: 2026-01-01T09:00:00Z\n    version: new\n---\n',
+      ),
   );
   return text.split('version: ').at(-1)?.slice(0, 36);
 };
@@ -141,6 +143,21 @@ describe('a stamp', () => {
       await agreedAs('StrategicPlan', 'sketch'),
     );
     expect(await agreedAs('DeliveryPlan', 'live')).toBe(await agreedAs('DeliveryPlan', 'written'));
+  });
+
+  it('makes an agreement to a plan that is only named one to its outline', async () => {
+    const more = PLAN.replace('It is so', 'It is not so');
+    const other = PLAN.replaceAll('One', 'Two');
+
+    expect(await agreedAs('DeliveryPlan', 'named', more)).toBe(
+      await agreedAs('DeliveryPlan', 'named'),
+    );
+    expect(await agreedAs('DeliveryPlan', 'named', other)).not.toBe(
+      await agreedAs('DeliveryPlan', 'named'),
+    );
+    expect(await agreedAs('DeliveryPlan', 'live', more)).not.toBe(
+      await agreedAs('DeliveryPlan', 'live'),
+    );
   });
 
   it('reads a type in quotes as the same type without them', async () => {
