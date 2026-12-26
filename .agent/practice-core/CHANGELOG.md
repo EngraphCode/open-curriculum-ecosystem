@@ -4,6 +4,19 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-26 — the entry files carry a few texts, and a row's name is always written
+
+- **The change.** PDR-009 and PDR-124: an entry file may carry, beside its pointer, the few short
+  texts that every agent needs at every start. PDR-061: the pronoun default stands in the entry files,
+  and no longer needs a rule file. PDR-027 and PDR-029: the additive-identity rule may stand at the
+  steps that write a row, and `agent_name` is always written. `practice-verification.md`, the directive
+  `agent-collaboration` and four rules name the new places.
+- **Why.** Rules give way to skills, checks and a few short texts. What a pointer names is not loaded
+  with it, and most agents never opened the rule files. The human engineer agreed to the notes on
+  2026-12-25.
+- **What a receiving repo does.** Adopt the five notes together with its own entry files, its commit
+  skill and its page on identity. It removes no rule file before the words that replace it stand.
+
 ## [open-curriculum-ecosystem] 2026-12-26 — PDR-018 says which agreement starts work
 
 - **The change.** The entry of 2026-12-24 in PDR-018 is corrected. An agreed vision or initiative

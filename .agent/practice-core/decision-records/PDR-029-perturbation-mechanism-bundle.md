@@ -38,6 +38,12 @@ accumulation signal).
 
 ## Amendment Log
 
+- **2026-12-26 — the first layer of Class A.2 may be a line in a
+  skill.** The identity-registration rule may stand as a line in the
+  skill that commits, at a session's first records commit, which opens
+  the page that gives the preflight command. What its firing leaves
+  behind is the same row. The other two layers are unchanged.
+
 - **2026-12-22 — a step's calculation is a tool's.** The markdown step
   stays the default form in which a tripwire fires. What the step
   counts, dates or compares exactly goes to a tool, by the owner's
