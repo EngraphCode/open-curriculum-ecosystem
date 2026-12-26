@@ -42,7 +42,6 @@ Before understanding how the pieces interact, it helps to know where they are.
 | [`.agent/practice-core/`](../../.agent/practice-core/)                                   | Portable blueprint: the Practice's DNA that travels between repos | Agents + Practice maintainers  |
 | [`.agent/plans/`](../../.agent/plans/)                                                   | Executable work plans with lifecycle management                   | Agents (execution context)     |
 | [`.agent/memory/`](../../.agent/memory/)                                                 | Session learning: field notes, code patterns                      | Agents (institutional memory)  |
-| [`.agent/experience/`](../../.agent/experience/)                                         | Qualitative records of what work was like                         | Both (reflective learning)     |
 | [`.agent/sub-agents/`](../../.agent/sub-agents/)                                         | Specialist reviewer definitions                                   | Agents (review infrastructure) |
 | [`docs/architecture/architectural-decisions/`](../architecture/architectural-decisions/) | ADRs — the architectural source of truth                          | Both (permanent decisions)     |
 | [`docs/governance/`](../governance/)                                                     | Code standards, TypeScript practice, safety policy                | Both (prescriptive standards)  |

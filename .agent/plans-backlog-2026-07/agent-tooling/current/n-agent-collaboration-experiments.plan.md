@@ -202,7 +202,7 @@ At `/jc-consolidate-docs`, after the third session that has produced
 required.
 
 **Subjective-experience reflection** (per
-[`.agent/experience/README.md`](../../../experience/README.md)) is
+`.agent/experience/README.md`) is
 optional per session and **recommended after the third pairing's
 session** — texture changes that emerge over the experiment arc are
 best captured as they accrue. The experience file is for *what the

@@ -1,10 +1,10 @@
 # Graduate: steps 4, 5 and 5a, the experience audit, reusable lessons and the skills read against their use
 
 Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at steps 4, 5 and 5a: when auditing
-`.agent/experience/`, placing a reusable lesson, or reading the skills against their recorded use.
+the experience files, placing a reusable lesson, or reading the skills against their recorded use.
 
-4. **Audit `.agent/experience/`** for three things. It is for what work was like, and not for what was done ([its
-   README](../../../../experience/README.md)).
+4. **Audit the experience files** for three things. They are for what work was like, and not for what was done, and
+   they are kept where [the formation letter](../../../checkpoint/references/formation-letter.md) is.
 
    a. **Drift:** find files that have turned technical.
 

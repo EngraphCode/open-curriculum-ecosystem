@@ -17,7 +17,6 @@ The repository historically used a Greek-nomenclature biological model (Moria/Hi
 3. Enforce architectural boundaries with central ESLint rules.
 4. Implement an identity-check script with a denylist of legacy tokens and a minimal allowlist limited to:
    - `archive/**`
-   - `.agent/experience/**`
    - `.agent/plans/**`
    - `.agent/refactor/**`
    - `.agent/roles/**`

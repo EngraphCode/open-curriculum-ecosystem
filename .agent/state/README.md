@@ -32,7 +32,7 @@ ADR/PDR/skill/role template/check/code, the
 PDR-014 / PDR-080 / PDR-081 pipeline) is a **mandatory, non-optional step** of
 session-handoff and graduate, not best-effort. The same obligation covers
 out-of-repo platform plans (`~/.claude/plans/`). It is knowledge curation only and
-imposes nothing on the voluntary `.agent/experience/` register.
+imposes nothing on the voluntary experience files.
 
 **Rotation: spent events are deleted, the rest archive.** Comms events past
 their class retention window, and covered by a recorded absorption watermark and
