@@ -7,7 +7,7 @@
 
 import { posix } from 'node:path';
 
-import type { FrontMatterGraph, FrontMatterOptions } from '@oaknational/graph-ingest/front-matter';
+import type { FrontMatterOptions } from '@oaknational/graph-ingest/front-matter';
 import { err, map, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
@@ -16,6 +16,7 @@ import { commitOfMain, type Compared } from './main-commit.js';
 import { pastOf, textsThen, type Past } from './main-files.js';
 import { ANOTHER_COMMIT, graphThen, idsIn, noKnownType, type PlansThen } from './main-graph.js';
 import { nothingOnMain, withoutPlans } from './no-plans.js';
+import type { OnMain } from './on-main.js';
 import { foldersNotRead, LIST_PATH, readPlanLists, type PlanLists } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import { onOneLine } from './print.js';
@@ -36,25 +37,6 @@ interface Today {
 export interface Reading extends Omit<Compared, 'top'> {
   readonly words: PlanWords;
   readonly forms: FrontMatterOptions;
-}
-
-/** What main held of one repository. */
-export interface OnMain {
-  readonly repository: string;
-  /** The commit of main that was read, or nothing where main begins with the one that is checked out. */
-  readonly commit: string | undefined;
-  /** Whether main itself is checked out, so that this is what it held before its last merge. */
-  readonly isMainItself: boolean;
-  /** Its lists, or nothing where main had none there, and those of today are used. */
-  readonly lists: PlanLists | undefined;
-  /** How many plans lay there in each folder that is left to another check today, by the folder. */
-  readonly leftToAnother: ReadonlyMap<string, number>;
-  /** The id that a file had there, by its path now from the folder of plans, also where it was moved. */
-  readonly ids: ReadonlyMap<string, string>;
-  /** What its plans say, as far as today's form can hold it. */
-  readonly graph: FrontMatterGraph;
-  /** Why nothing was compared, where no plan is here and no one commit of main could be told. */
-  readonly notCompared?: string;
 }
 
 /** The lists of main, and those by which its plans are found, which are today's where main had none. */

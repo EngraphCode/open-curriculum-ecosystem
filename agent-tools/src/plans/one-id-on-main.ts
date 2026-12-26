@@ -16,7 +16,7 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
 import { ANOTHER_COMMIT } from './main-graph.js';
-import type { OnMain } from './main-plans.js';
+import type { OnMain } from './on-main.js';
 import { fileOf } from './places.js';
 import { onOneLine } from './print.js';
 import { PLAN_BASE } from './vocabulary.js';

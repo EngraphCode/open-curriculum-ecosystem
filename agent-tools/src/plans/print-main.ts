@@ -9,7 +9,7 @@ import type { FileFault } from '@oaknational/graph-ingest/front-matter';
 
 import { inOrder } from './in-order.js';
 import { isReadAsTyped } from './left-out.js';
-import type { OnMain } from './main-plans.js';
+import type { OnMain } from './on-main.js';
 import { fileOf } from './places.js';
 import { LIST_PATH } from './plan-lists.js';
 import { onOneLine } from './print.js';

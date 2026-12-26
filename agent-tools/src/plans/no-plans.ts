@@ -9,7 +9,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import type { CouldNotRunError } from './command-result.js';
 import type { NoCommit } from './main-commit.js';
 import { NOTHING } from './main-graph.js';
-import type { OnMain } from './main-plans.js';
+import type { OnMain } from './on-main.js';
 
 /** What is known of main where no commit of it was read. */
 export const nothingOnMain = (
