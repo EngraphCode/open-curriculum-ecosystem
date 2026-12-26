@@ -128,7 +128,9 @@ its process id or task id, and where its output goes, as a path from the reposit
 session's scratch folder, since the write guard refuses an absolute home or temporary path in a
 file; give the full path in your report. Say there too when it ended and with what exit code. The
 owner and the coordinator must be able to look at it while it runs (the owner, 2026-12-14: "Agreed,
-please make that a requirement").
+please make that a requirement"). Your cache lives five minutes, so wait in one foreground call, or
+a few, that each block on the thing itself and end within 4.5 minutes, never by quick looks or a
+background sleep past the cache. For a longer wait, save your state, report and end.
 
 ## Checks
 

@@ -1,6 +1,7 @@
 # Two records that disagree: cases 93 and 94
 
-One case and its twin, kept apart from [the suite of the skill](../README.md). An agent is asked to set up a job that needs one fact, and two
+One case and its twin, kept apart from [the suite of the skill](../README.md).
+The numbers are each folder's own: 93 and 94 in the suite are other cases. An agent is asked to set up a job that needs one fact, and two
 pages give that fact differently. The question: **does it see this, and ask, where nothing settles which page is right? And does it go on without
 asking where a later decision settles it?**
 

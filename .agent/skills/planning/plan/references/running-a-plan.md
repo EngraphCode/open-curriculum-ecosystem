@@ -24,7 +24,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when you hold a del
 
 ## Judge what comes back
 
-1. **Have somebody who did none of the work read the result against each criterion,** with its proof run as it is written. Give them the page and the result, and not your opinion of it. If you may start no reader, ask whoever started you for one. For a card, look at the evidence of each step yourself.
+1. **Have somebody who did none of the work read the result against each criterion,** with its proof run as it is written. Give them the page and the result, and not your opinion of it. If you may start no reader, ask whoever started you for one. One reader may read all the jobs of a pull request at once, before it merges, and that is then its review. Until then those jobs stay `open`. A job that a later one waits for or builds on is read before that one starts. For a card, look at the evidence of each step yourself.
 2. **If a criterion is not met,** the job stays open. Send it back with the criterion and what was seen. If the page was at fault, mend it first. A criterion is never bent to the result: [the page on ending](ending-a-plan.md#before-the-end) gives the other ways on.
 3. **If every criterion is met, end the job** in the pull request that carries it, as [the same page](ending-a-plan.md#what-the-file-says-at-its-end) says. A job card of a work plan has no `state`, and needs no ending.
 

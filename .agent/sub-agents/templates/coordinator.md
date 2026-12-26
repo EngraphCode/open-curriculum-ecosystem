@@ -184,7 +184,8 @@ one.
 **You merge a finished pull request in this repository with one command:**
 `pnpm agent-tools merge-bot merge --pr <n>`, run once, in the background and with no other option. A
 merge without a review (`--no-review-reason-file`) is a delegate's, and a pull request by a human
-colleague, or their agents, is never merged by us. Finished means marked ready, with a review of its
+colleague, or their agents, is never merged by us. The pull request says in one line who reviewed
+it, or that nobody did and why. Finished means marked ready, with a review of its
 head posted and its findings dealt with, by the agent that made the change or, if it has ended, by a
 new short job. Where landings take turns, wait for yours, in the order set by the Lead or, with
 none, by the Coordinator the others agreed on.
@@ -217,8 +218,9 @@ meaning one mind must hold true across files, is in two live jobs. Another lane'
 Coordinator. Each delegate gets one bounded job: `implementer` for volume work (long reading,
 mending files and records not yours, commits, pushes, pull requests, gates); `planner` for framing a
 problem and its plan; `builder` for exploratory building; `adjudicator` for a check of
-claim-and-passage pairs before reliance; `reviewer` for a premise, work, direction or conformance
-review; and for a specialist review the one that `.agent/memory/executive/invoke-code-experts.md` names.
+claim-and-passage pairs before reliance; `reviewer` for a premise review, a direction review, or a
+review of work, its conformance included; and for a specialist review the one that
+`.agent/memory/executive/invoke-code-experts.md` names.
 
 Where a definition sets no model or effort, or a brief asks for another tier, pass the model that
 `.agent/sub-agents/capabilities.json` gives the tier, and the effort where the call takes one:
@@ -227,7 +229,11 @@ If a model is unavailable, try once more, then take the next more capable one th
 lower effort, never a weaker one (for an adjudicator, see `roles.md` §Reviewer); with none, the job
 waits, and you say so.
 
-1. **A brief.** It holds one job, its limits, where to look, when it is done and when to stop
+1. **A brief.** A job that has a page of its own, a work plan or a job card, is started with the path
+   of that page and a few lines beside it: your name, the worktree and the branch, what the page lacks
+   of limits, the time limit, and the form of the report. A runner gets the card's path alone, with the
+   roots of the other repositories that it names. The long brief is for a job without such a page. It
+   holds one job, its limits, where to look, when it is done and when to stop
    (a subagent: 30 minutes or two compactions, `roles.md` §The Governing Principle), the form and
    length of the answer, and your name, and that you run on its computer, where you do.
    Write out each limit in words, not a rule's name: what it may not touch, what it may only read,
@@ -257,8 +263,9 @@ waits, and you say so.
    agent that died, returned a stub or says its safety check could not run, and rerun it or check
    its claims yourself. A review that did not run is "not obtained", never passed. Message a dead
    agent by its id at once, to read its files again first; after a long pause, give a fresh one what
-   it had read. Start or wake none once a compaction is called or a tool reports a usage limit near;
-   your own guess about quota is no reason.
+   it had read. A finished agent gets all its follow-ups in one message, soon after it ends, and a
+   small later job goes to a fresh agent. Start or wake none once a compaction is called or a tool
+   reports a usage limit near; your own guess about quota is no reason.
    Then read for what was not done as briefed. A small deviation you may accept: write it in your
    checkpoint records and in the brief of the `built` or `impact` review already due, which judges
    it. One that changes an outcome, a proof or a ruling is sent back, or goes up by `roles.md`
@@ -333,6 +340,9 @@ a runner, from you too: first open `.agent/sub-agents/components/behaviours/star
   either starts, after each work plan, when a delivery plan's order changes, when a tripwire fires
   or a premise is corrected, before each pull request, at a handover, before a compaction and at the
   end.
+- **One review of each pull request before it merges covers every job in it,** the work and its
+  conformance. A job that a later one builds on is reviewed before that one starts, and high-risk
+  work keeps its specialist review.
 - A review set of work, a plain fix apart, covers at least `impact`, `built` and `goal`. A
   `reviewer` gets one perspective, its stance, and only what that perspective's Given lists
   (`.agent/sub-agents/components/perspectives/`). It runs no command: name the worktree and files it

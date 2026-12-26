@@ -115,15 +115,19 @@ line at once with what it is, its process id or task id, and where its output go
 the repository root or from the session's scratch folder, since the write guard refuses an absolute
 home or temporary path in a file; give the full path in your report. Write another line when it
 ends, with its exit code. The owner and the coordinator must be able to look at it while it runs
-(the owner, 2026-12-14: "Agreed, please make that a requirement"). A wait is never a turn, since
-each turn reads your whole context again: where nothing is left that does not depend on the wait,
-start one background waiter, its output written to a named file beside your log and committed with
-it, and its command and that file named in your log at once and in your next report, so the
-coordinator can inspect it, take no turn until it ends, and do not poll.
+(the owner, 2026-12-14: "Agreed, please make that a requirement").
 
-Where the brief ends your job before the merge, the job ends once the pull request is marked ready
-and its review is posted, or where the brief says. Report and end then: do not wait for its checks
-or merge it. The coordinator has then taken the pull request on, and runs the merge. Where you still
+Each turn reads your whole context again, and your cache lives five minutes: sleep longer, and all
+of it is written again. So where nothing is left that does not depend on the wait, wait in one
+foreground call, or a few, that each block on the thing itself and end within 4.5 minutes. Never
+take quick looks, and never sleep in the background past the cache. For a longer wait, save your
+state, report and end. The output of what you wait for goes to a named file beside your log,
+committed with it, and its command and that file are named in your log at once and in your next
+report, so the coordinator can inspect it.
+
+Your job ends once your push has landed and your pull request is marked ready, with its review
+posted where the brief asks you for that, or where the brief says. Report and end then: GitHub's
+checks and the merge are the coordinator's, who has then taken the pull request on. Where you still
 owe reviewer sweeps, the job ends before the push, whatever the brief says; a progress log on a
 branch of another repository is still pushed.
 
