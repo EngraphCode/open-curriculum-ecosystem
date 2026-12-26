@@ -10,6 +10,7 @@ import { ok, type Result } from '@oaknational/result';
 
 import {
   LEFT_BY_MACOS,
+  readFolder,
   readOne,
   readTree,
   type PlanFileSystem,
@@ -28,17 +29,21 @@ interface RuleFiles {
   readonly shapes: readonly TextFile[];
   readonly ruleQueries: readonly TextFile[];
   readonly families: readonly TextFile[];
+  readonly relations: readonly TextFile[];
 }
 
 /** The files of the ontology, as text. */
-export interface OntologyFiles extends Omit<RuleFiles, 'families'> {
+export interface OntologyFiles extends Omit<RuleFiles, 'families' | 'relations'> {
   readonly context: TextFile;
   /**
    * The file of terms, that of the version, each family of rules, and the themes. Each is read by
    * itself, as Turtle.
    */
   readonly terms: readonly TextFile[];
-  /** Every file whose text the version of the ontology is of. The themes are each repository's own. */
+  /**
+   * Every file whose text the version of the ontology is of, the queries of {@link RELATIONS} among
+   * them. The themes are each repository's own.
+   */
   readonly versioned: readonly TextFile[];
 }
 
@@ -50,6 +55,9 @@ export const VERSION_FILE = 'version.ttl';
 
 /** The folder of what is said of the rules that are queries. */
 const FAMILIES = 'rules';
+
+/** The folder of the relations that are derived before the rules are run, a query for each. */
+export const RELATIONS = 'queries/relations';
 
 const TURTLE_ENDING = '.ttl';
 
@@ -78,7 +86,24 @@ export async function readRuleFolder(
   );
 }
 
-/** Read every rule of the repository at `cwd`. */
+/** The same files, each by its path from the folder of the ontology. */
+const under = (folder: string, files: readonly TextFile[]): readonly TextFile[] =>
+  files.map(({ path: name, text }) => ({ path: `${folder}/${name}`, text }));
+
+/** Read the relations. An ontology that derives none has no folder for them. */
+async function readRelationFiles(
+  fileSystem: PlanFileSystem,
+  folder: string,
+): Promise<Result<readonly TextFile[], ReadError>> {
+  const there = await readFolder(fileSystem, folder);
+  if (!there.ok) {
+    return there.error.name === 'missing-file' ? ok([]) : there;
+  }
+  const files = await readRuleFolder(fileSystem, folder, QUERY_ENDING);
+  return files.ok ? ok(under(RELATIONS, files.value)) : files;
+}
+
+/** Read every rule of the repository at `cwd`, and the relations that the rules may ask for. */
 async function readAllRules(
   cwd: string,
   fileSystem: PlanFileSystem,
@@ -96,15 +121,17 @@ async function readAllRules(
   if (!queries.ok) {
     return queries;
   }
+  const relations = await readRelationFiles(fileSystem, path.join(folder, RELATIONS));
+  if (!relations.ok) {
+    return relations;
+  }
   const families = await readRuleFolder(fileSystem, path.join(folder, FAMILIES), TURTLE_ENDING);
   return families.ok
     ? ok({
         shapes: shapes.value,
         ruleQueries: queries.value,
-        families: families.value.map(({ path: name, text }) => ({
-          path: `${FAMILIES}/${name}`,
-          text,
-        })),
+        relations: relations.value,
+        families: under(FAMILIES, families.value),
       })
     : families;
 }
@@ -154,11 +181,11 @@ export async function readOntologyFiles(
   if (!rules.ok) {
     return rules;
   }
-  const { shapes, ruleQueries, families } = rules.value;
+  const { shapes, ruleQueries, families, relations } = rules.value;
   return ok({
     context: context.value,
     terms: [...own.value, ...families, ...themes.value],
-    versioned: [context.value, ...own.value, ...families, ...shapes, ...ruleQueries],
+    versioned: [context.value, ...own.value, ...families, ...shapes, ...ruleQueries, ...relations],
     shapes,
     ruleQueries,
   });

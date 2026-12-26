@@ -20,6 +20,7 @@ import {
   type PlanningGraph,
   type PlanningOntology,
 } from './build-graph.js';
+import { causesOf, type Causes } from './causes.js';
 import { checkPlans, type PlanCheck } from './check-plans.js';
 import {
   couldNotRun,
@@ -74,7 +75,7 @@ async function answerLines(
 /** What a check of plans leaves behind: the roots, what is wrong, and the answers where nothing is. */
 async function report(
   checked: PlanCheck,
-  lists: readonly ReadLists[],
+  { lists, causes }: { readonly lists: readonly ReadLists[]; readonly causes: Causes },
   { roots, withMap }: Asked,
   input: PlansCommandInput,
 ): Promise<CommandResult> {
@@ -89,7 +90,7 @@ async function report(
     ...rootLines(roots),
     ...printLists(lists),
     '',
-    ...printCheck(checked),
+    ...printCheck(checked, causes),
     ...answers.value,
   ];
   return { exitCode: isRight ? 0 : 1, output, errors: [] };
@@ -106,9 +107,14 @@ async function checkGathered(
   if (!checked.ok) {
     return couldNotRun(checked.error);
   }
-  return checked.value.rulesRan && !hasRules(ontology)
-    ? couldNotRun(noRuleIn(ONTOLOGY_FOLDER))
-    : report(checked.value, lists, asked, input);
+  const { faults, graph, rulesRan } = checked.value;
+  if (rulesRan && !hasRules(ontology)) {
+    return couldNotRun(noRuleIn(ONTOLOGY_FOLDER));
+  }
+  const causes = graph === undefined ? ok(new Map()) : await causesOf(faults, graph, ontology, now);
+  return causes.ok
+    ? report(checked.value, { lists, causes: causes.value }, asked, input)
+    : couldNotRun(causes.error);
 }
 
 const NO_PLANS = `This repository has no plans in \`${OWN_ROOT.folder}\`, nor anywhere else. For another repository's, give \`--root <repository>=<whole path>\`.`;

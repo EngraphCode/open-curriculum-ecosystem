@@ -13,8 +13,13 @@ import {
   type PlanOrigin,
 } from '@oaknational/graph-ingest/front-matter';
 import { parseTurtle } from '@oaknational/graph-ingest/turtle';
-import type { RuleQuery } from '@oaknational/graph-validate';
-import { err, ok, type Result } from '@oaknational/result';
+import {
+  derive,
+  type GraphError,
+  type ReadyRelation,
+  type RuleQuery,
+} from '@oaknational/graph-validate';
+import { err, mapErr, ok, type Result } from '@oaknational/result';
 
 import type { TextFile } from './file-system.js';
 import type { PlaceFinder } from './find-places.js';
@@ -22,6 +27,7 @@ import { markFacts, marksOf, markTermsOf, type MarkTerms } from './marks.js';
 import { placeFacts } from './place-facts.js';
 import { QUERY_ENDING, type OntologyFiles } from './read-ontology.js';
 import type { PlanSet } from './read-roots.js';
+import { readRelations } from './relations.js';
 import { markFact, ruleFacts, rulesInShapes } from './rule-facts.js';
 import { classesOfParts, heldFacts, partFacts, runFacts } from './run-facts.js';
 import {
@@ -46,6 +52,8 @@ export interface PlanningOntology {
   readonly markTerms: MarkTerms;
   /** Every level-two heading that a page of any level may have. */
   readonly headings: readonly string[];
+  /** What is derived from the plans before the rules are run. */
+  readonly relations: readonly ReadyRelation[];
   readonly shapes: readonly Quad[];
   readonly ruleQueries: readonly RuleQuery[];
 }
@@ -57,9 +65,16 @@ export interface OntologyError {
   readonly message: string;
 }
 
+/** A relation that could not be derived. The fault is in the ontology, or in the engine, and in no plan. */
+export interface RelationError extends Omit<GraphError, 'name'> {
+  readonly name: 'bad-relation';
+}
+
 /** The plans of one run as one graph, with the terms of the ontology in it. */
 export interface PlanningGraph {
   readonly quads: readonly Quad[];
+  /** All of them but the relations that are derived. */
+  readonly stated: readonly Quad[];
   /** The file of every plan and of every part of one, by its value. */
   readonly origins: ReadonlyMap<string, PlanOrigin>;
   /** The address of each file's own plan or record, and of none of its parts. */
@@ -114,7 +129,9 @@ export function toRuleQuery({ path, text }: TextFile, base: string): RuleQuery {
 }
 
 /** Read the ontology from the text of its files. */
-export function readOntology(files: OntologyFiles): Result<PlanningOntology, OntologyError> {
+export function readOntology(
+  files: OntologyFiles,
+): Result<PlanningOntology, OntologyError | GraphError> {
   const terms = readTurtle(files.terms);
   if (!terms.ok) {
     return terms;
@@ -123,6 +140,10 @@ export function readOntology(files: OntologyFiles): Result<PlanningOntology, Ont
   if (!shapes.ok) {
     return shapes;
   }
+  const relations = readRelations(files.versioned, terms.value);
+  if (!relations.ok) {
+    return relations;
+  }
   const ruleQueries = files.ruleQueries.map((file) => toRuleQuery(file, RULE_BASE));
   return ok({
     context: files.context.text,
@@ -130,6 +151,7 @@ export function readOntology(files: OntologyFiles): Result<PlanningOntology, Ont
     classes: classesOfParts(terms.value),
     markTerms: markTermsOf(terms.value),
     headings: headingsOf(terms.value),
+    relations: relations.value,
     shapes: shapes.value,
     ruleQueries,
   });
@@ -154,23 +176,32 @@ export function ruleNames({ shapes, ruleQueries }: PlanningOntology): readonly s
   );
 }
 
+/** A graph with other statements in it, and the relations derived from them again. */
+export function withStated<T extends Omit<PlanningGraph, 'quads' | 'stated'>>(
+  graph: T,
+  stated: readonly Quad[],
+  relations: readonly ReadyRelation[],
+): Result<T & Pick<PlanningGraph, 'quads' | 'stated'>, RelationError> {
+  const derived = derive(stated, relations);
+  return derived.ok
+    ? ok({ ...graph, stated, quads: [...stated, ...derived.value] })
+    : err({ ...derived.error, name: 'bad-relation' });
+}
+
 /**
- * Make one graph of the plans, the decision records, the terms of the ontology, and what the
- * program finds out about the run.
+ * Make one graph of the plans, the decision records, the terms of the ontology, what the
+ * program finds out about the run, and the relations that are derived from all of these.
  *
  * While any file cannot be read there is no graph: the error is every fault of
- * every file.
+ * every file. Nor is there one where a relation cannot be derived.
  */
 export async function buildGraph(
   { plans, records, repositories }: PlanSet,
-  { classes, context, headings, markTerms, terms }: PlanningOntology,
+  { classes, context, headings, markTerms, relations, terms }: PlanningOntology,
   places: PlaceFinder,
-): Promise<Result<PlanningGraph, readonly FrontMatterError[]>> {
-  const loaded = await loadFrontMatter([...plans, ...records], {
-    context,
-    headings,
-    base: PLAN_BASE,
-  });
+): Promise<Result<PlanningGraph, readonly (FrontMatterError | RelationError)[]>> {
+  const files = [...plans, ...records];
+  const loaded = await loadFrontMatter(files, { context, headings, base: PLAN_BASE });
   if (!loaded.ok) {
     return loaded;
   }
@@ -182,8 +213,8 @@ export async function buildGraph(
     ...markFacts(marksOf(loaded.value, markTerms)),
   ];
   const { facts, withoutTerm } = heldFacts(found, terms);
-  return ok({
-    quads: [...terms, ...facts, ...quads, ...partFacts(quads, classes)],
+  const stated = [...terms, ...facts, ...quads, ...partFacts(quads, classes)];
+  const graph = {
     origins,
     wholes: new Set(
       quads
@@ -192,5 +223,6 @@ export async function buildGraph(
     ),
     words,
     withoutTerm,
-  });
+  };
+  return mapErr(withStated(graph, stated, relations), (error) => [error]);
 }

@@ -51,7 +51,7 @@ describe('a plan', () => {
     const { exitCode, output } = await run({ [file]: faulty });
 
     expect(exitCode).toBe(1);
-    expect(output.join('\n')).toContain(`- alpha/${named} at `);
+    expect(output.join('\n')).toContain(`(alpha/${named}) at `);
   });
 
   it('is read once, where it lies in the folder of plans', async () => {

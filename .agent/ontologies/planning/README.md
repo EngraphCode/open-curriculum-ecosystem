@@ -10,6 +10,7 @@ anything here, follow
 | `context.jsonld`   | The word that an author types for each term                                          |
 | `shapes/`          | The rules that are shapes, in SHACL, a file for each level, and what is said of each |
 | `queries/rules/`   | The rules that are queries, in SPARQL, a file for each rule                          |
+| `queries/relations/` | The relations that are derived before the rules run, a `CONSTRUCT` for each. No relation, no folder |
 | `rules/`           | What each rule of `queries/rules/` calculates, a file for each family                |
 | `queries/answers/` | The queries that the command prints the answers of                                   |
 | `themes.ttl`       | The themes of this repository                                                        |
@@ -37,6 +38,14 @@ the reading of a page.
 | `writes`   | What two plans change, and how they are related                      |
 
 A new file in `rules/` makes a new family, and is read with no other change.
+
+## The relations that are derived
+
+Each query in `queries/relations/` is asked of the graph as the plans, the terms and the program make it, and what it
+gives stands beside that when the rules and the answers read it. It makes statements between two variables, of properties
+that `planning.ttl` declares between two nodes. It is refused where it names a term that the ontology does not have, where it gives
+an answer without a node, and where it asks for what a relation makes, itself among them: none sees what another gives,
+so their order changes nothing.
 
 ## Joining two lanes
 

@@ -15,6 +15,16 @@ reads no file and prints nothing.
   The query names a value as an address, `<urn:value:now>`, wherever a term may
   stand. A value that is asked for and not given is refused, and so is one that
   is given and not asked for.
+- **`readyRelations(queries, vocabulary)` and `derive(data, relations)`** give the statements
+  that SPARQL `CONSTRUCT` queries make of a graph, to be put beside it before its rules
+  are run.
+  - A relation makes statements between two variables, and nothing else.
+  - One that names an address that the vocabulary does not have is refused, and so is one that
+    gives an answer with a node missing. Neither ever makes nothing in silence.
+  - Every relation is asked of the graph as it was handed over, so their order changes
+    nothing. One that asks for what a relation makes, itself among them, is refused.
+    Under a variable in the place of a property it finds what was handed over, and
+    nothing that is derived.
 - **A number or a time may come back in another spelling.** The query engine
   holds the value and not how it was written, so `"01"^^xsd:integer` comes back
   as `"1"^^xsd:integer`.

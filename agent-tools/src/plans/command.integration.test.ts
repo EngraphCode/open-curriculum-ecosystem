@@ -119,7 +119,7 @@ describe('the check of plans', () => {
         'alpha: read with alpha, beta',
         '',
         'Errors (1)',
-        '- alpha/work-plan.md at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]',
+        '- Write the terms (alpha/work-plan.md) at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]',
       ],
       errors: [],
       written: {},
@@ -168,7 +168,7 @@ describe('the check of plans', () => {
 
     expect(exitCode).toBe(1);
     expect(output).toContain(
-      '- alpha/work-plan.md: agreed-later: it is agreed at a time that is still to come',
+      '- Write the terms (alpha/work-plan.md): agreed-later: it is agreed at a time that is still to come',
     );
   });
 
@@ -199,7 +199,7 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
     expect(output.slice(3)).toStrictEqual([
       'Errors (2)',
       '- all plans: any-work: a class has a title [title]',
-      '- in no plan (https://example.org/elsewhere): elsewhere: it is a text',
+      '- in no plan (elsewhere): elsewhere: it is a text',
     ]);
   });
 
@@ -258,7 +258,9 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       'alpha=/plans',
     ]);
 
-    expect(output.join('\n')).toContain('- alpha/work-plan.md: id-kept: it had an id');
+    expect(output.join('\n')).toContain(
+      '- Write the terms (alpha/work-plan.md): id-kept: it had an id',
+    );
   });
 });
 
