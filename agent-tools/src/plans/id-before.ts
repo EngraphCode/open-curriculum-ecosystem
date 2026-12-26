@@ -95,3 +95,14 @@ export function idsBefore(
   }
   return listed.value.trim() === '' ? ok(new Map()) : mapErr(idsAt(folder, commit, runGit), cannot);
 }
+
+/** Give the text that a file had in a commit, by its path from the top of a checkout, or nothing where it was not there. */
+export function textBefore(
+  checkout: string,
+  against: string,
+  file: string,
+  runGit: GitRunner,
+): string | undefined {
+  const shown = runGit(['show', `${against}:${file}`], checkout);
+  return shown.ok ? shown.value : undefined;
+}

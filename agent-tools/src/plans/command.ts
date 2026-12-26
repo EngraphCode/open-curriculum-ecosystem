@@ -14,7 +14,12 @@ import { ok, type Result } from '@oaknational/result';
 
 import type { GitRunner } from '../coordination/git.js';
 import { askAnswers, readAnswerQueries } from './answer-queries.js';
-import { hasRules, readOntology, type PlanningGraph } from './build-graph.js';
+import {
+  hasRules,
+  readOntology,
+  type PlanningGraph,
+  type PlanningOntology,
+} from './build-graph.js';
 import { checkPlans, type PlanCheck } from './check-plans.js';
 import {
   couldNotRun,
@@ -27,7 +32,9 @@ import {
 import { readFolder, type PlanWriter } from './file-system.js';
 import { gather, type Gathered } from './gather.js';
 import { inOrder } from './in-order.js';
+import { planWordsOf } from './plan-words.js';
 import { printAnswers } from './print-answers.js';
+import { printLists, type ReadLists } from './print-lists.js';
 import { onOneLine, printCheck } from './print.js';
 import { OWN_ROOT, readFlags, USAGE, type Asked, type AskedRoot } from './read-flags.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
@@ -67,6 +74,7 @@ async function answerLines(
 /** What a check of plans leaves behind: the roots, what is wrong, and the answers where nothing is. */
 async function report(
   checked: PlanCheck,
+  lists: readonly ReadLists[],
   { roots, withMap }: Asked,
   input: PlansCommandInput,
 ): Promise<CommandResult> {
@@ -77,36 +85,47 @@ async function report(
   if (!answers.ok) {
     return couldNotRun(answers.error);
   }
-  const output = [...rootLines(roots), '', ...printCheck(checked), ...answers.value];
+  const output = [
+    ...rootLines(roots),
+    ...printLists(lists),
+    '',
+    ...printCheck(checked),
+    ...answers.value,
+  ];
   return { exitCode: isRight ? 0 : 1, output, errors: [] };
 }
 
 async function checkGathered(
-  { plans, places }: Gathered,
+  { plans, places, lists }: Gathered,
+  ontology: PlanningOntology,
   asked: Asked,
   input: PlansCommandInput,
 ): Promise<CommandResult> {
-  const files = await readOntologyFiles(input.cwd, input.fileSystem);
-  const ontology = files.ok ? readOntology(files.value) : files;
-  if (!ontology.ok) {
-    return couldNotRun(ontology.error);
-  }
   const now = new Date(input.mint.now).toISOString();
-  const checked = await checkPlans(plans, ontology.value, places, now);
+  const checked = await checkPlans(plans, ontology, places, now);
   if (!checked.ok) {
     return couldNotRun(checked.error);
   }
-  return checked.value.rulesRan && !hasRules(ontology.value)
+  return checked.value.rulesRan && !hasRules(ontology)
     ? couldNotRun(noRuleIn(ONTOLOGY_FOLDER))
-    : report(checked.value, asked, input);
+    : report(checked.value, lists, asked, input);
 }
 
 async function runOver(asked: Asked, input: PlansCommandInput): Promise<CommandResult> {
   if (asked.mode === 'stamp') {
     return stampPlans(asked.roots, input.fileSystem, input.mint);
   }
-  const gathered = await gather(asked, input.fileSystem, input.runGit);
-  return gathered.ok ? checkGathered(gathered.value, asked, input) : couldNotRun(gathered.error);
+  const files = await readOntologyFiles(input.cwd, input.fileSystem);
+  const ontology = files.ok ? readOntology(files.value) : files;
+  if (!ontology.ok) {
+    return couldNotRun(ontology.error);
+  }
+  const { fileSystem, runGit } = input;
+  const words = planWordsOf(ontology.value);
+  const gathered = await gather(asked, { fileSystem, runGit, against: asked.against, words });
+  return gathered.ok
+    ? checkGathered(gathered.value, ontology.value, asked, input)
+    : couldNotRun(gathered.error);
 }
 
 const NO_PLANS = `This repository has no plans in \`${OWN_ROOT.folder}\`. For another repository's, give \`--root <repository>=<whole path>\`.`;

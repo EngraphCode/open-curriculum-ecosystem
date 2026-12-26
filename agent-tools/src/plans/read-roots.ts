@@ -30,7 +30,7 @@ export interface PlanSet {
 }
 
 /** Letters, digits, hyphens, dots and underscores, starting with a letter or a digit. */
-const REPOSITORY_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/u;
+export const REPOSITORY_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/u;
 
 function badName(message: string): Result<never, ReadError> {
   return err({ name: 'bad-root-name', message });
@@ -53,8 +53,8 @@ function judgeNames(repositories: readonly string[]): Result<undefined, ReadErro
   return ok(undefined);
 }
 
-/** What a root may hold beside its plans: words about them, and what macOS writes into a folder. */
-const PASSED_OVER: ReadonlySet<string> = new Set(['README.md', LEFT_BY_MACOS]);
+/** What a root may hold beside its plans: words about them, the lists of the repository, and what macOS writes into a folder. */
+const PASSED_OVER: ReadonlySet<string> = new Set(['README.md', 'repositories.json', LEFT_BY_MACOS]);
 
 const isPlan = (name: string): boolean =>
   name.toLowerCase().endsWith('.md') && !PASSED_OVER.has(name);

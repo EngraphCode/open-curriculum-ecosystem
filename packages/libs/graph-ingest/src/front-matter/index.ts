@@ -12,6 +12,7 @@
 export { marksOfFile, markOfText, type FileMarks } from './content-mark.js';
 export { loadFrontMatter } from './load-front-matter.js';
 export type { PageForms } from './page-form.js';
+export { splitFile } from './split-file.js';
 export { PLAN_FILE_ERROR_NAMES } from './types.js';
 export type {
   FrontMatterError,
