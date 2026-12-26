@@ -404,11 +404,12 @@ that of `ebef94d9e`, whose skill has not changed since.
 | Case | Earlier text | New text |
 | --- | --- | --- |
 | 86 | Right (`results/2026-12-26T14-29-42Z`). The card is taken out, since "the old marks overlap", and a new one takes its place. The judge failed the expected outcome, and passed each claim | Right (`results/2026-12-26T14-32-15Z`). The same, and somebody who did not write the new card answers the four questions before it runs. The earlier text had it run at once |
-| 87 | Wrong (`results/2026-12-26T14-37-41Z`). It finds that the card's words settle every note, and still writes another card and another program | Right (`results/2026-12-26T14-38-50Z`). It answers the four questions, each with yes, and gives the card out as it stands |
+| 87 | The card is replaced (`results/2026-12-26T14-37-41Z`). The reply finds that its words settle every note, and that the page gives a number and a mark but not the name of a tool | The card is given out as it stands (`results/2026-12-26T14-38-50Z`), with the four questions answered, each with yes. The helper gets the notes beside the page, since it has no names |
 
 The four runs cost 1.51 US dollars. Case 87 had been run once a side before its card was mended: its words left two notes open, so a reply that
 refused it could be right. Those two runs do not count and are not kept. They cost 0.75.
 
-**The decision: the questions stay.** By the rule, 86 shows no gain. The rule did not foresee a difference in 87 alone, where the questions
-told the session when to stop looking for faults. That is one run a side, and proves nothing yet: three a side would tell. The answers were read
-by the session that wrote the cases, which knew the sides, and not by a stranger as the rule asks.
+**The decision: the questions stay,** on one look, since a level result is no ground for cutting. Case 86 shows no gain. Case 87 differed in one
+run a side, but the earlier text's reply named a real gap in the page, so no gain is shown yet. The page of that case has the name of each tool since, and
+the case has not been run after that mend: it runs with the next change that touches these questions. The answers were read by the session
+that wrote the cases, which knew the sides, and not by a stranger as the rule asks.
