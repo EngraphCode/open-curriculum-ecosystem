@@ -14,8 +14,8 @@ part of [the skill `commit-and-push`](../SKILL.md), whose Invariants bind here t
   (`as`, `any`, `!`) or ignored error.
 - **Never propose to narrow a check to the staged files,** and add no layer that only makes it pass. The worst faults show
   outside the files that changed.
-- **Never amend, reset, stash or restore to get out of a refusal.** The files are still there, and still staged. Only the
-  human engineer's express word for that one act changes this, and no word opens an amend.
+- **Do nothing that can lose work to get out of a refusal:** no stash, reset, restore, clean, rebase, amend or forced push, and no checkout of a path, whatever the purpose, pushed or not, and however safe it looks. The files are still there, and still staged. Only the
+  human engineer's express word for that one act changes this. That he wants the result is not that word, and no word opens an amend, or a forced push to the default branch.
 
 ## The steps
 

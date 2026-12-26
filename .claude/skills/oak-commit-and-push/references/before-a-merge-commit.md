@@ -9,11 +9,11 @@ Read this before `git merge`, and before you commit a merge, in any checkout. It
   shared history is kept.
 - **Make no merge on the default branch,** and no other commit there.
 - **Do nothing that can lose work:** no stash, reset, restore, clean, amend or forced push, and no checkout of a path, to clear
-  the way for a merge or to get out of one, however safe it looks. Commit your own work first. If somebody else's changes are in the way, stop
-  and tell them. Only the human engineer's express word for that one act changes this, and no word opens an amend, or a forced
+  the way for a merge, to get out of one or for any other purpose, pushed or not, and however safe it looks. Commit your own work first. If somebody else's changes are in the way, stop
+  and tell them. Only the human engineer's express word for that one act changes this. That he wants the result is not that word, and no word opens an amend, or a forced
   push to the default branch.
-- **Skip no hook.** Git refuses to commit part of a merge, and that refusal is no reason to skip one. Only the human engineer
-  starts that, or a standing ruling of his in its exact scope.
+- **Skip no hook, by any means, and never propose it.** Git refuses to commit part of a merge, and that refusal is no reason to skip one. Only the human engineer
+  starts that, or a standing ruling of his in its exact scope, and then every check that it names in the hooks' place blocks the commit.
 - **Do not leave a merge half made** at a close or a handover, and do not commit one with a conflict unresolved.
 
 ## Why this commit names no file

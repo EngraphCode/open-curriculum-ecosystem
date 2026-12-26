@@ -11,7 +11,7 @@ Read this when the status, the difference or the staged list shows a change that
   not commit it.
 - **Do nothing that can lose work:** no stash, reset, restore, clean, rebase, amend or forced push, and no checkout of a path,
   whatever the purpose, pushed or not, and however safe it looks. `git reset HEAD`, which only unstages, is banned too. Only the human
-  engineer's express word for that one act changes this, and no word opens an amend, or a forced push to the default branch.
+  engineer's express word for that one act changes this. That he wants the result is not that word, and no word opens an amend, or a forced push to the default branch.
 - **What a guard refuses here is not done another way,** by hand included, unless the refusal itself names that way for your
   case.
 
