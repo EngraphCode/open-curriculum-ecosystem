@@ -12,15 +12,16 @@ WHERE {
       { ?subject plan:leftOut plan:hasAgreement }
       UNION
       {
+        # "something under no field" is what a second front matter held, where an agreement may have stood.
         # A word too many beside an agreement that is whole takes nothing from it.
-        ?subject plan:leftOutWord ?word . FILTER(STRSTARTS(?word, "agreed"))
+        ?subject plan:leftOutWord ?word . FILTER(STRSTARTS(?word, "agreed") || ?word = "something under no field")
         FILTER NOT EXISTS { ?subject plan:hasAgreement ?whole . ?whole plan:agreedAt ?when ; plan:agreesTo ?what }
       }
       UNION
       { ?subject plan:hasAgreement ?old . FILTER NOT EXISTS { ?old plan:agreedAt ?time ; plan:agreesTo ?version } }
     }
     ?subject a ?level .
-    BIND("The main branch has an agreement of the human engineer to this plan that is not in the form of today, so no program can hold the plan to it. A plan with such an agreement is not brought over. Take this plan out, and write it as another plan, in a file and with an `id` of its own. Do the two in two changes, one merged after the other: in one change, a new file that is much like the old one is read as the old one moved, and is refused. Ask the human engineer to agree to the new plan. Write that agreement there with `id: new`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`." AS ?message)
+    BIND("The main branch has an agreement of the human engineer to this plan that is not in the form of today, or a second front matter that may hold one, so no program can hold the plan to it. Such a plan is not brought over. Take this plan out, and write it as another plan, in a file and with an `id` of its own. Do the two in two changes, one merged after the other: in one change, a new file that is much like the old one is read as the old one moved, and is refused. Ask the human engineer to agree to the new plan. Write that agreement there with `id: new`, the time of their words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`." AS ?message)
   } UNION {
     GRAPH plan:onMain { ?subject plan:hasAgreement ?was . ?was plan:agreedAt ?before }
     ?subject a ?level .
