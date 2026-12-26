@@ -21,7 +21,7 @@ The owner: "There is no automatic requirement for a review, GitHub reviews are r
 
 **A submitted review goes under the operator's own sign-in,** in any state and with everything that the same call carries, since a review by the bot leaves the pull request as blocked as before. Every other write there goes out as the bot, but for a request to Copilot where [the bot's page](../../../../.agent/reference/merge-bot.md) records that the bot's own request does not register, and for the ChatGPT Work cloud.
 
-- **The operator lent the name, and not the judgement.** Review first-hand before you approve, and say in the review that an agent wrote it, and which.
+- **The operator lent the name, and not the judgement.** Under that sign-in a review is a comment, never an approval or a request for changes: those are the person's own. Review first-hand, and say in the review that an agent wrote it, and which.
 - **The account that opened a pull request can neither approve it nor ask for changes on it.** Where that is the operator's, the review is a comment. An approval then needs another account: send that case on, and do not work round it.
 - **Every change to code is reviewed first-hand in its pull request before it merges,** however small it is. A local reviewer's counts, and the author's own check does not. `--no-review-reason-file` is for a change that holds no code.
 - **Call a maintainer's account a person's,** and never "a bot", though agents may write through it. Weigh what a review there says on its merits.

@@ -53,7 +53,7 @@ describe('existingClaimedHomePaths', () => {
   ])('corroborates a claimed home in a place that keeps lessons: %s', (home) => {
     const existing = existingClaimedHomePaths(
       { claims: [{ candidateId: 'C01', claimedHomePaths: [home] }], repoRoot: '/repo' },
-      { realpath: (path) => path, isRegularFile: () => true },
+      { realpath: (path) => resolve(path), isRegularFile: () => true },
     );
     expect([...existing]).toEqual([home]);
   });

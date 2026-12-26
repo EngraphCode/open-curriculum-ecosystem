@@ -25,7 +25,7 @@ A **round** is a commit that somebody reviewed. It settles when every review of 
 
    - A push that changes content unbinds a local review: the new head needs a new one, by the same reviewer if they asked for changes. A pure sync does not.
    - Where the merge command does not hold a sub-agent's review to the head (somebody on GitHub has reviewed too, or the merge goes another way), write on the pull request which commit it read and what was pushed since. Anything but mends of its findings, a pure sync or the cure of a red check needs a new review.
-   - **An agent approves or asks for changes under the operator's sign-in only as [asking for a review](asking-for-a-review.md) says.** It never dismisses a review, or resolves a person's thread, under a credential it shares with a person. Sign every reply: an unsigned one reads as the owner's.
+   - **An agent never approves, asks for changes, dismisses a review or resolves a person's thread under a credential it shares with a person.** Sign every reply: an unsigned one reads as the owner's.
 
 4. **Settled.** SETTLE-READY means that checks, threads and reviewers are done. It does not say that the findings in review bodies have their answers, or that the removed lines were read. Those two are yours.
 
