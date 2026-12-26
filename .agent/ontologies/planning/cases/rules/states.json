@@ -151,9 +151,17 @@
           ],
           "changes": [
             {
+              "mainHeldThis": true
+            },
+            {
               "in": "example/initiatives/borrowing.md",
               "from": "state: active\n",
               "to": "state: met\n"
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n",
+              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
             }
           ],
           "also": [
@@ -201,6 +209,9 @@
         ],
         [
           {
+            "mainHeldThis": true
+          },
+          {
             "in": "example/initiatives/borrowing.md",
             "from": "state: active\n",
             "to": "state: inactive\n"
@@ -227,6 +238,19 @@
             "in": "example/work-plans/sign.md",
             "from": "state: open\n",
             "to": "state: done\n"
+          },
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/strategic-plans/first-loans.md"
           }
         ]
       ]
@@ -240,9 +264,16 @@
           ],
           "changes": [
             {
+              "mainHeldThis": true
+            },
+            {
               "in": "example/delivery-plans/shelf.md",
               "from": "state: live\n",
               "to": "state: done\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
             }
           ]
         },
@@ -252,15 +283,25 @@
           ],
           "changes": [
             {
+              "mainHeldThis": true
+            },
+            {
               "in": "example/strategic-plans/first-loans.md",
               "from": "state: active\n",
               "to": "state: done\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/strategic-plans/first-loans.md"
             }
           ]
         }
       ],
       "twins": [
         [
+          {
+            "mainHeldThis": true
+          },
           {
             "in": "example/delivery-plans/shelf.md",
             "from": "state: live\n",
@@ -275,6 +316,10 @@
             "in": "example/work-plans/sign.md",
             "from": "state: open\n",
             "to": "state: done\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
           }
         ]
       ]
@@ -504,6 +549,192 @@
               "to": "state: open\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/initiatives/more.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/initiatives/borrowing.md",
+              "to": "example/initiatives/more.md",
+              "title": "More neighbours"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "priority: 1",
+              "to": "priority: 2"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: met\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/more.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more.md",
+              "title": "More loans"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "place: 1",
+              "to": "place: 2"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: active\n",
+              "to": "state: done\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/more.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more.md",
+              "title": "More loans"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "place: 1",
+              "to": "place: 2"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: active\n",
+              "to": "state: sketch\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: sketch\n",
+              "to": "state: done\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/more-1.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/delivery-plans/book.md",
+              "to": "example/delivery-plans/more-1.md",
+              "title": "More of it 1"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "place: 2",
+              "to": "place: 3"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/more-1.md",
+              "title": "The job of more-1"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "state: named\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "after two open mornings.\n",
+              "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "plan: {shelf}",
+              "to": "plan: b0000009-0000-7000-8000-00000000002a"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/more-1.md"
+            },
+            {
+              "in": "example/work-plans/more-1.md",
+              "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+              "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: written\n"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: done\n",
+              "to": "state: open\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: written\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -606,6 +837,208 @@
             "in": "example/job-cards/ladder-line.md",
             "from": "state: open\n",
             "to": "state: done\n"
+          }
+        ],
+        [
+          {
+            "copy": "example/initiatives/borrowing.md",
+            "to": "example/initiatives/more.md",
+            "title": "More neighbours"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "priority: 1",
+            "to": "priority: 2"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: met\n"
+          }
+        ],
+        [
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more.md",
+            "title": "More loans"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "place: 1",
+            "to": "place: 2"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: active\n",
+            "to": "state: done\n"
+          }
+        ],
+        [
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more.md",
+            "title": "More loans"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "place: 1",
+            "to": "place: 2"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: active\n",
+            "to": "state: sketch\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: sketch\n",
+            "to": "state: active\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: active\n",
+            "to": "state: done\n"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          }
+        ],
+        [
+          {
+            "copy": "example/delivery-plans/book.md",
+            "to": "example/delivery-plans/more-1.md",
+            "title": "More of it 1"
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "place: 2",
+            "to": "place: 3"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "copy": "example/work-plans/label.md",
+            "to": "example/work-plans/more-1.md",
+            "title": "The job of more-1"
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "state: named\n",
+            "to": "state: live\n"
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "after two open mornings.\n",
+            "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
+          },
+          {
+            "in": "example/work-plans/more-1.md",
+            "from": "plan: {shelf}",
+            "to": "plan: b0000009-0000-7000-8000-00000000002a"
+          },
+          {
+            "in": "example/work-plans/more-1.md",
+            "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/more-1.md"
+          },
+          {
+            "in": "example/work-plans/more-1.md",
+            "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+            "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "state: live\n",
+            "to": "state: done\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: written\n"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "state: done\n",
+            "to": "state: open\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: written\n",
+            "to": "state: live\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
           }
         ]
       ]

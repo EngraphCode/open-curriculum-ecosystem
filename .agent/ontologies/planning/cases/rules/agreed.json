@@ -286,6 +286,9 @@
               "to": ""
             },
             {
+              "mainHeldThis": true
+            },
+            {
               "in": "example/delivery-plans/shelf.md",
               "from": "state: live\n",
               "to": "state: done\n"
@@ -685,6 +688,9 @@
               "agree": "example/strategic-plans/more.md"
             },
             {
+              "mainHeldThis": true
+            },
+            {
               "in": "example/strategic-plans/more.md",
               "from": "state: active",
               "to": "state: done"
@@ -965,6 +971,9 @@
           },
           {
             "agree": "example/strategic-plans/more.md"
+          },
+          {
+            "mainHeldThis": true
           },
           {
             "in": "example/strategic-plans/more.md",
@@ -2139,15 +2148,15 @@
           ],
           "changes": [
             {
-              "mainHeldThis": true
-            },
-            {
               "do": "a second initiative, with nothing under it"
             },
             {
               "in": "example/initiatives/more.md",
               "from": "{{another initiative agreed}}",
               "to": ""
+            },
+            {
+              "mainHeldThis": true
             },
             {
               "in": "example/initiatives/more.md",
@@ -2183,10 +2192,15 @@
       "twins": [
         [
           {
+            "do": "a second initiative, with nothing under it"
+          },
+          {
             "mainHeldThis": true
           },
           {
-            "do": "a second initiative, with nothing under it"
+            "in": "example/initiatives/more.md",
+            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
           },
           {
             "agree": "example/initiatives/more.md"
@@ -2580,6 +2594,19 @@
           },
           {
             "agree": "example/initiatives/more.md"
+          }
+        ],
+        [
+          {
+            "do": "a second initiative, with nothing under it"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: retired\n{{why it was dropped}}"
+          },
+          {
+            "mainHeldThis": true
           }
         ]
       ]

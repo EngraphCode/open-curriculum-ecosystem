@@ -710,6 +710,9 @@
             "do": "a test that names no file proves the first loans"
           },
           {
+            "mainHeldThis": true
+          },
+          {
             "do": "all the work under the first loans is done"
           },
           {
@@ -724,6 +727,10 @@
           },
           {
             "agree": "example/strategic-plans/first-loans.md"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
           }
         ]
       ]

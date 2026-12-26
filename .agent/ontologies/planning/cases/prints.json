@@ -155,6 +155,9 @@
       "says": "an active strategic plan has no live delivery plan",
       "changes": [
         {
+          "mainHeldThis": true
+        },
+        {
           "in": "example/delivery-plans/shelf.md",
           "from": "state: live\n",
           "to": "state: done\n"
@@ -168,6 +171,10 @@
           "in": "example/work-plans/sign.md",
           "from": "state: open\n",
           "to": "state: done\n"
+        },
+        {
+          "keep": "agreement",
+          "of": "example/delivery-plans/shelf.md"
         }
       ],
       "sections": {
