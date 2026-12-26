@@ -1,7 +1,7 @@
 ---
 name: set-up-worktree-lane
 classification: active
-description: "Create and verify a lane worktree: branch cut from origin, commit identity checked, dependencies and tools installed, a draft PR. Use for a new lane or a misbehaving worktree. Also for removing a worktree or a branch. Not for switching branches in place."
+description: "Create and verify a lane worktree: branch cut from origin, commit identity checked, dependencies and tools installed, a draft PR. Use for a new lane or a misbehaving worktree. Also to remove a worktree or branch. Not for switching branches in place."
 ---
 
 # Set Up Worktree Lane
