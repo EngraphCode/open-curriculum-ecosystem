@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
+import type { PlanFileSystem } from './file-system.js';
 import { gitOver } from './test-helpers/git.js';
 import { ontologyTree } from './test-helpers/ontology-tree.js';
 import { deliveryPlanText, NOW, workPlanText } from './test-helpers/samples.js';
@@ -20,10 +21,21 @@ const alpha: Tree = {
   [`${PLANS}/delivery-plan.md`]: deliveryPlanText,
 };
 
-/** Run over `alpha` with these files in it too, these links, and these files gone from the disk alone. */
+/** What a run finds beside its files. */
+interface Beside {
+  readonly links?: readonly string[];
+  /** Files that git has and that are gone from the disk. */
+  readonly gone?: Tree;
+  /** Files that are on the disk and that git has not been told of. */
+  readonly untracked?: readonly string[];
+  /** What stands in place of the disk. */
+  readonly disk?: Partial<PlanFileSystem>;
+}
+
+/** Run over `alpha` with these files in it too. */
 async function run(
   more: Tree,
-  { links = [], gone = {} }: { links?: readonly string[]; gone?: Tree } = {},
+  { links = [], gone = {}, untracked = [], disk = {} }: Beside = {},
 ): Promise<CommandResult> {
   const files = { ...alpha, ...more };
   const linked = Object.fromEntries(links.map((link) => [link, '']));
@@ -31,8 +43,8 @@ async function run(
     argv: ['--root', `alpha=${PLANS}`],
     cwd: '/repo',
     mint: { now: Date.parse(NOW), digits: (count) => '0'.repeat(count) },
-    fileSystem: { ...treeOf(files, links), writeFile: async () => undefined },
-    runGit: gitOver({ tops: ['/alpha/'], files: { ...files, ...linked, ...gone } }),
+    fileSystem: { ...treeOf(files, links), writeFile: async () => undefined, ...disk },
+    runGit: gitOver({ tops: ['/alpha/'], files: { ...files, ...linked, ...gone }, untracked }),
   });
   return { ...result, errors: result.errors.map(withSlashes) };
 }
@@ -58,6 +70,45 @@ describe('a plan', () => {
     const { output } = await run({ [`${PLANS}/work-plan.md`]: faulty });
 
     expect(output).toContain('Errors (1)');
+  });
+
+  it('is read before git has been told of its file', async () => {
+    const file = '/alpha/docs/a.md';
+    const { output } = await run({ [file]: faulty }, { untracked: [file] });
+
+    expect(output.join('\n')).toContain('(alpha/docs/a.md) at ');
+  });
+
+  it('is read under the mark that some editors put before the first letter', async () => {
+    const { exitCode, output } = await run({ '/alpha/docs/a.md': `\uFEFF${faulty}` });
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain('alpha/docs/a.md: ');
+  });
+
+  it('may be there and be closed to the check, which then ends and names the file', async () => {
+    const files = { '/alpha/docs/a.md': faulty };
+    const readFile: PlanFileSystem['readFile'] = async (file) =>
+      withSlashes(file) in files
+        ? Promise.reject(Object.assign(new Error('permission denied'), { code: 'EACCES' }))
+        : treeOf(alpha).readFile(file);
+    const { exitCode, output, errors } = await run(files, { disk: { readFile } });
+
+    expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
+    expect(errors.join('\n')).toMatch(/^unreadable: .*\/alpha\/docs\/a\.md/u);
+  });
+
+  it('is read once where the disk and git spell a letter of its name in two ways', async () => {
+    const onDisk = `${PLANS}/caf\u00E9.md`.normalize('NFD');
+    const inGit = onDisk.normalize('NFC');
+    const disk = treeOf({ ...alpha, [onDisk]: faulty });
+    const { output } = await run(
+      { [inGit]: faulty },
+      { disk: { ...disk, readFile: (file) => disk.readFile(file.normalize('NFD')) } },
+    );
+
+    expect(output).toContain('Errors (1)');
+    expect(output.join('\n')).toContain(`(${inGit.slice(1)}) at `);
   });
 
   it('that no longer is on the disk is not looked for', async () => {

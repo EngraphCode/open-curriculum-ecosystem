@@ -13,6 +13,8 @@ export interface GitTree {
   readonly tops: readonly string[];
   /** Every file that is there now, by its whole path, and every link. */
   readonly files: Tree;
+  /** Those of them that git has not been told of. */
+  readonly untracked?: readonly string[];
   /** The files on the main branch, by their paths from the top of their checkout. */
   readonly onMain?: Tree;
   /** Where files of main are now, by their paths there. */
@@ -47,9 +49,9 @@ const idOf = (file: string): string => `held-${file.replaceAll(' ', '-')}`;
 
 /** What git says of the files, where that is what it is asked. */
 function ofFiles(
-  { files, onMain = {}, moved = {} }: GitTree,
+  { files, untracked = [], onMain = {}, moved = {} }: GitTree,
   top: string,
-  [verb = '']: readonly string[],
+  [verb = '', ...flags]: readonly string[],
   input: string,
 ): Result<string, Error> | undefined {
   const verbs: Readonly<Partial<Record<string, () => Result<string, Error>>>> = {
@@ -57,6 +59,7 @@ function ofFiles(
       print(
         typeSafeKeys(files)
           .filter((file) => file.startsWith(top))
+          .filter((file) => flags.includes(untracked.includes(file) ? '--others' : '--cached'))
           .map((file) => file.slice(top.length)),
       ),
     'ls-tree': () =>
@@ -66,7 +69,9 @@ function ofFiles(
         typeSafeEntries(onMain)
           .filter(([file, text]) => files[`${top}${file}`] !== text)
           .map(([file]) => {
-            const now = moved[file];
+            const now = flags.some((one) => one.startsWith('--find-renames'))
+              ? moved[file]
+              : undefined;
             return now === undefined ? `M\0${file}` : `R095\0${file}\0${now}`;
           }),
       ),

@@ -43,6 +43,7 @@ const places = placesIn(
     '/work/alpha/lab/100% done.md': '',
     '/work/alpha/lab/[slug].ts': '',
     '/work/alpha/lab/caf\u00E9.md': '',
+    '/work/alpha/lab/zoe\u0308.md': '',
   }),
 );
 
@@ -102,6 +103,7 @@ describe('a place that is there', () => {
     ['alpha/lab/100% done.md', 'alpha/lab/100% done.md'],
     ['alpha/lab/[slug].ts', 'alpha/lab/[slug].ts'],
     ['alpha/lab/cafe\u0301.md', 'alpha/lab/caf\u00E9.md'],
+    ['alpha/lab/zo\u00EB.md', 'alpha/lab/zoe\u0308.md'],
   ])('is found, with no fault, where it is named %s', async (path, name) => {
     const graph = await graphOf(typed('path', path));
 

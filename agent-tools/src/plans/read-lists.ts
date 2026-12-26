@@ -11,6 +11,7 @@ import type { GitRunner } from '../coordination/git.js';
 import type { CouldNotRunError } from './command-result.js';
 import type { PlanFileSystem, TextFile } from './file-system.js';
 import {
+  asGitSpells,
   filesOf,
   findLate,
   readMarkdown,
@@ -75,6 +76,7 @@ interface Survey {
 
 /** The same, with every file that it was made from. */
 interface Surveyed extends Survey {
+  readonly inFolder: readonly TextFile[];
   readonly texts: readonly TextFile[];
 }
 
@@ -191,7 +193,8 @@ async function surveyOf(
   if (!links.ok) {
     return links;
   }
-  const isRead = new Set(inFolder.map((file) => file.path));
+  const own = asGitSpells(inFolder, files.value);
+  const isRead = new Set(own.map((file) => file.path));
   const texts = await readMarkdown(
     top,
     files.value.filter((file) => !isRead.has(file)),
@@ -200,7 +203,7 @@ async function surveyOf(
   if (!texts.ok) {
     return texts;
   }
-  const found = survey({ inFolder, others: texts.value }, plansFolder, notRead, words);
+  const found = survey({ inFolder: own, others: texts.value }, plansFolder, notRead, words);
   const empty = notRead.find((folder) => (found.passedOver.get(folder) ?? 0) === 0);
   if (empty !== undefined) {
     return err(badLists(repository, whyEmpty(empty, files.value)));
@@ -209,7 +212,7 @@ async function surveyOf(
     return err(lateFrontMatter(repository, found.late));
   }
   return found.untold.length === 0
-    ? ok({ ...found, texts: texts.value })
+    ? ok({ ...found, inFolder: own, texts: texts.value })
     : err(noKnownType(repository, found.untold, words));
 }
 
@@ -234,10 +237,10 @@ export async function readCheckout(
   if (!found.ok) {
     return found;
   }
-  const { passedOver, elsewhere, texts } = found.value;
+  const { passedOver, elsewhere, inFolder: own, texts } = found.value;
   return ok({
     lists: { ...read, passedOver },
-    plans: [...inFolder, ...elsewhere],
-    texts: [...inFolder, ...texts],
+    plans: [...own, ...elsewhere],
+    texts: [...own, ...texts],
   });
 }

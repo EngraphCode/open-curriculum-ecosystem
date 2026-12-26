@@ -164,6 +164,23 @@ export function filesOf(
       }));
 }
 
+/**
+ * Name each file that was read from the disk as git names it. A Mac can hold a name with its accents
+ * apart where git gives it with them joined, and the file would then be read twice, as its own copy.
+ */
+export function asGitSpells(
+  read: readonly TextFile[],
+  files: readonly string[],
+): readonly TextFile[] {
+  const inGit = new Set(files);
+  const spelled = new Map(files.map((file) => [file.normalize('NFC'), file]));
+  return read.map((file) =>
+    inGit.has(file.path)
+      ? file
+      : { ...file, path: spelled.get(file.path.normalize('NFC')) ?? file.path },
+  );
+}
+
 /** Read each Markdown file of these. One that git lists and that is gone is taken out by this change. */
 export async function readMarkdown(
   checkout: string,
