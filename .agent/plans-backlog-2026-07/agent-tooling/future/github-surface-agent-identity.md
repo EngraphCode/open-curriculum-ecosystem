@@ -5,7 +5,7 @@
 **Parents / siblings**:
 [`identify-as-agent-under-shared-credentials.md`](../../../rules/identify-as-agent-under-shared-credentials.md)
 (the rule this note proposes to demote);
-[`register-identity-on-thread-join.md`](../../../rules/register-identity-on-thread-join.md);
+[`register-identity-on-thread-join.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/7530909fe644be9a20c347528209d8411f8797bc/.agent/rules/register-identity-on-thread-join.md);
 [`PDR-027`](../../../practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md);
 [`agent-identity.md`](../../../../agent-tools/docs/agent-identity.md);
 [`codex-session-identity-plumbing.plan.md`](codex-session-identity-plumbing.plan.md)

@@ -3,7 +3,7 @@
 **Status**: 📋 STRATEGIC / FUTURE  
 **Domain**: Agentic Engineering Enhancements  
 **Parent**:
-[`register-identity-on-thread-join.md`](../../../rules/register-identity-on-thread-join.md);
+[`register-identity-on-thread-join.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/7530909fe644be9a20c347528209d8411f8797bc/.agent/rules/register-identity-on-thread-join.md);
 [`agent-identity.md`](../../../../agent-tools/docs/agent-identity.md);
 [`collaboration-state-write-safety.plan.md`](../current/collaboration-state-write-safety.plan.md)
 

@@ -6,6 +6,10 @@ pdr_kind: governance
 
 **Status**: Accepted
 **Date**: 2026-04-21
+**Amended**: 2026-12-26 — the originating repo has retired the rule that
+the next field names, and no longer bridges one through its practice-index.
+Its `field-notes` skill says when the tag is required. The decision is
+unchanged.
 **Operationalising rule** (host-local): the `active → executive`
 path named in this PDR is operationalised in the originating repo by
 an `executive-memory-drift-capture` rule (host-local file; bridged
