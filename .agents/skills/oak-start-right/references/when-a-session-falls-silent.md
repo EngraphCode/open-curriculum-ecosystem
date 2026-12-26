@@ -2,7 +2,7 @@
 
 Part of [the `start-right` skill](../SKILL.md). Read this before you say, act as if or tell anybody that another session is gone. A false report frees claims that are in use, two sessions then work on one tree, and the next true report is not believed.
 
-1. **Look first:** at its worktree if it is on this computer, then at its recent commits, pull requests and unanswered messages. Any sign of life means a question to it, and no report.
+1. **Look first:** at its worktree if it is on this computer, then at its recent commits, pull requests and unanswered messages. Look for commits of the last fifteen minutes by its name or session prefix in the messages, never with `--author`: the author is the person. Any sign of life means a question to it, and no report.
 2. **Rule out a silence that was announced:** a handover between coordinators, a run of commits, a wait for reviewers, a pause by the human engineer.
 3. **When every session falls silent at once, suspect the computer first:** its sleep, a restart, the clock or the message store. On a Mac, `sysctl kern.sleeptime kern.waketime kern.boottime` shows the first two. Announce nobody's end. Under heavy load, silence is reported too often.
 4. **Ask it once.** Ten minutes of silence allow the question and settle nothing. Wait four minutes at most for the answer. Only then announce that it is gone.
@@ -12,7 +12,7 @@ Part of [the `start-right` skill](../SKILL.md). Read this before you say, act as
 
 ## Its claims and its work
 
-- Take up a claim that has a handover record, once you have read the record and nobody else is named in it. One without goes to the coordinator. One kept for a named successor waits for it.
+- Take up a claim that has a handover record, once you have read the record and nobody else is named in it. One without goes to the coordinator. One kept for a named successor waits for it, or until the time that it is kept for ends.
 - Where a session has gone silent past its own rhythm, declare a time, what will be done then, and that the work stays that session's. Then do it, without touching its worktree, branch or claim.
 
 ## Where the silent one is the one that routes

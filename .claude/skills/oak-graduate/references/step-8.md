@@ -61,7 +61,8 @@ a PDR is proposed or applied, and before a directive or a rule is edited.
       the Core is carried to other repositories, where the link would lead nowhere. Checks refuse a part of this.
       - **Not in it:** paths into this repository (`docs/`, `src/`, `packages/`, `apps/`, `agent-tools/`), links into the
         host's folders beside the Core, numbers or links of this repository's decision records, commit ids or subjects,
-        and sections for this repository alone, in a heading too.
+        and sections for this repository alone, in a heading too. Name no repository that the Core has lived in, this
+        one included: only the changelog's headings may. The check reads headings alone, so look through the text.
       - **Allowed:** one link out, to `.agent/practice-index.md`; links between files of the Core; the names of the
         Practice's own folders under `.agent/`; and lasting outside sources, such as an RFC or a vendor's specification.
       - **The cure:** name the idea that the record holds, and put the pairing into the index. Move a note on this

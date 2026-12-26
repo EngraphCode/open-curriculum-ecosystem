@@ -21,6 +21,8 @@ Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this before you s
 - Run its command once in the foreground first. See it report once before you trust its silence, and try each of its conditions on a real case: an ordinary event, an error, an exit and a timeout.
 - It streams, passes errors on with their text, and says why it ended.
 - Each sign proves only its own path: a heartbeat its own process, a moved read position that something was read, a delivered message not that it wakes you. Prove waking with a message sent to you that starts a turn with no poll and no prompt. Alone, record that it could not be tried.
+- Before it compares two readings, a watch takes out times and ages and reduces runs of spaces to one, or every reading
+  looks like a change. A time that is itself what you watch stays in.
 - An empty read may be a lost connection or sign-in: stop and say so. An error in the watch is no news of a change.
 - List every place that can bring you direction, and not only whether your watcher is green.
 
@@ -29,7 +31,8 @@ Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this before you s
 **End a watch after three periods in a row that brought nothing you acted on, a loop after five rounds that did nothing, and all that runs on a timer after an hour with no active work.** A session with nothing to do once armed its watcher again for ten hours, about twenty turns, and heard nothing.
 
 - A period is one arming, from its start to its expiry; its own start and expiry lines do not count. Whatever brings something to act on sets the count back to nothing. A monitor that you arm again at each expiry has the three periods.
-- Say once that it stopped, why, what it achieved, and how you can be reached; ask nothing. Arm it again when work that needs it resumes, when another session is known to have joined, or when the human engineer asks. An expiry is no such cue.
+- This ends the message watcher too that is kept for a session that cannot be messaged directly.
+- Say once, on the message stream where there is a team, that it stopped, why, what it achieved, and how you can be reached; ask nothing. Arm it again when work that needs it resumes, when another session is known to have joined, or when the human engineer asks. An expiry is no such cue.
 - Each loop, timer and repeating prompt names an end that can be reached before it first fires, and a template for one has a field for it. Only the human engineer raises a number, or allows one with no automatic stop, with an end that they then signal.
 - It is no loop when it is a single task, a monitor that wakes you only on matching output, or prompts that the human engineer writes.
 - Keep the rounds out of tracked files: a committed one reads as a change, and the end is never reached.

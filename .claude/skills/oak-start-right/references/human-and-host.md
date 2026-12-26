@@ -2,6 +2,9 @@
 
 Part of [the `start-right` skill](../SKILL.md). Read this in the cases that step 7 of the reading order names.
 
+Before you start several agents for one question, go through "Start a Fleet" in `.agent/sub-agents/roles-and-agents.md`
+too.
+
 ## 6a. Collaborating human (resolve, don't assume)
 
 Nothing in a session may assume who the human collaborator is — the

@@ -17,7 +17,8 @@ Author and curate the ticket graph deliberately — scoping, relationships, mile
 
 The Engraph fork (`origin` under `EngraphCode`) never uses Linear: no ticket is minted, moved or
 pointed at there: the human engineer has ruled so. A connector that is present, or a habit from Oak's
-line, is no reason to write one. Oak's tracker is closed to us, for reading as for writing. Only once the human engineer
+line, is no reason to write one. That one is not signed in is not raised with the human engineer unless work that was
+asked for needs it. Oak's tracker is closed to us, for reading as for writing. Only once the human engineer
 opens it to us again, read [`references/oak-line-tickets.md`](references/oak-line-tickets.md) before you write there.
 What a skill sends to a ticket goes here instead:
 

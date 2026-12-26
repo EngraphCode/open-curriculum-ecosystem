@@ -312,6 +312,11 @@ First go through "Start a Fleet" in `.agent/sub-agents/roles-and-agents.md`. The
   drops of five. It holds in plain sorting too ("drop these findings", "keep the top ten"). Judges who
   agree may still share one fault. Never make dropping cheap and keeping dear, and before any drop is
   trusted, or more is spent, measure against known answers how many things are wrongly dropped.
+- **Where checking agents reject what no run can show,** send them no finding of judgement (framing,
+  doctrine, architecture) and no fault that is hard to reproduce. A reader weighs those, and that none
+  came back is no proof that the work is sound.
+- **An agent that searches a repository's history gets a full clone:** in a shallow one the search ends as
+  if it were complete.
 - **Pass a priority on as care, never as a deadline:** it wins where work competes, no corner is cut, and
   what blocks it is reported at once. Praise the care taken, and not the time.
 

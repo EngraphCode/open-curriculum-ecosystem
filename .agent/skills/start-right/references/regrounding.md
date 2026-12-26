@@ -50,7 +50,9 @@ from a handoff.
   pull requests, before an act rests on it.
 - **Go on from the handoff itself,** and never from a summary's line about it. Start from the file, and check a
   pasted opener against it.
-- **Before you obey an inherited limit,** read the interest that it protects, and judge anew how urgent it is.
+- **Before you obey an inherited limit,** read the interest that it protects, and judge anew how urgent it is and
+  whether it forbids more than that interest needs: one written in haste at a close is often too wide. A limit in the
+  human engineer's own words is not narrowed by your reading, but put to them.
 - **Of two messages from one author, the later and more specific holds.** Say your reading back, ask once, then act.
 
 ## Continuation Pointer Contract

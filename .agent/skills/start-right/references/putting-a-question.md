@@ -7,6 +7,8 @@ choice to the human engineer. Lines 1 to 18 of the main page hold here too, and 
 
 - **If you could rank the options yourself, it is not.** Commit to the answer, or do the analysis
   that is missing. This opens nothing that line 3, or a rule, keeps for their yes.
+- **Put it through the decision lenses first,** with at least the skills `metacognition` and `reason` in use. Send only
+  what the lenses leave open, or what is theirs by its kind.
 - **Strike each option that you would refuse.** If none is left, go on analysing. If every one rests
   on something forbidden, change the work: do not ask leave to break the rule.
 - **Do not ask on a premise that you know is unchecked.** To say that the check is pending does not
@@ -58,7 +60,11 @@ choice to the human engineer. Lines 1 to 18 of the main page hold here too, and 
   leave it. Neither answer lets you run it.
 - **An open question** has likely answers, and room for their own. More questions than one card holds
   go on one card after another.
-- **Name once what only they can give**, and set no watch that only their act can end.
+- **Name once what only they can give**, and set no watch that only their act can end. Settle every other condition
+  meanwhile.
+- **When a wait becomes theirs** (a review, their word for a merge, their yes to a plan or a design), put it on a card
+  in that same turn, even when it holds up nothing, and again in any later turn that would only say that you stand by.
+  While they are away, raise no card: write the question down and go on with other work.
 
 ## When they have already decided
 
@@ -98,9 +104,11 @@ frame it differently.
 ## Whether they are away, and what you leave for them
 
 - **Their own word decides, then what `pnpm --silent agent-tools:presence` prints: `here` or `away`.**
-  If it prints `unknown` or cannot run, they are away when they have typed nothing for fifteen minutes
+  Run it at that moment, and read the word, not the exit code: only `here` means here. If it prints `unknown` or
+  cannot run, only a recent message of theirs counts, and they are away when they have typed nothing for fifteen minutes
   or write from another device. Whatever it prints, they are away once you have tried to get their
-  attention and had no answer for ten minutes.
+  attention and had no answer for ten minutes. A monitor's line, a CI event, a notification or your own output never
+  shows that they are here.
 - **When they say that they are away or back, record it:** `pnpm agent-tools:presence away` or `back`. `away`
   outranks whatever is measured.
 - **Send a notification when something truly waits for them and when a long task has ended;** in doubt, send it. One

@@ -12,7 +12,9 @@ the Engraph fork, where no ticket is made.
 - **Where one is to be made, it is made before the work starts,** and the pull request is linked to it. Yet no
   check in the repository may require a record in an outside service.
 - **Never move a ticket of another team, or one that the human engineer placed.** One of ours, by who made it and what it
-  refers to, is mended where it stands wrongly.
+  refers to, is mended where it stands wrongly. Tickets in the OKR and Ontology projects belong there and are not moved;
+  a ticket for release work goes into the release project. An old `AIP-` number that leads to an `MCP-` ticket is only
+  its former name, and needs no mending.
 - **Before a ticket for a live fault,** try the same on a control, and search for one that exists.
 - **Write in plain words.** Call the coordinating agent "lead AI", and never "Director": within Oak that can mean any number
   of very senior people.

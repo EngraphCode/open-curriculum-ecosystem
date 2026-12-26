@@ -3,7 +3,7 @@
 Read this before you install, copy or update one. An install is one command and looks like reading, and yet a stranger's code
 can then run in every session.
 
-**A skill comes in by two ways only:** written here, or put in by the installer (`pnpx skills add`). Anything copied in
+**A skill comes in by two ways only:** written here, or put in by the installer (`skills add`, run by `pnpx`, `pnpm` or `npx`). Anything copied in
 otherwise is removed, or installed properly: a copy goes its own way and gets no updates.
 
 - Where the vendor publishes it as an official plugin or connector, each contributor installs that. No copy is tracked, and the

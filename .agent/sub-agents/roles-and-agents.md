@@ -102,12 +102,17 @@ a survey whose worth nobody had asked about.
    queue or a mechanism as for a fleet. What the engineer intends is looked up in the records or asked, and never
    found out by a fleet: many agents guess alike, and their agreement decides nothing.
 2. **Read three to five units yourself** before you build an instrument for all of them. If a fleet is still warranted,
-   name the model and the effort of each agent, as "When You Start Several Agents" in `templates/coordinator.md` says.
+   prefer a few agents with sharp questions to many with broad ones, and put cheap checks together as a list for one
+   agent; the several judges that a drop for good needs stay. Name the model and the effort of each, as "When You Start Several Agents" in `templates/coordinator.md` says.
 3. **Write the script, then run one agent for each phase and measure it.** This pilot comes before a fleet of any size,
    on any platform. Multiply by the number of agents in the phase, and price what each agent reads.
    - Give input, cache writes, cache reads and output each by itself, summed over every turn, with the number of turns,
      from the run's record. The figure shown when an agent stops is only its last context.
    - A resumed run and an added phase are priced afresh, and each brief carries its own estimate.
+   - Size each share in tokens (bytes divided by four), at about 8,000 each, and count each tool result once for every
+     turn that follows it, since all of it is sent again.
+   - Where agents search for each item, name in the brief the search command, the most to read for each item and the
+     largest result, from what the pilot measured. A limit on the number of calls does not limit what a call returns.
    - Put a ceiling in the script, as a check before each spend, and name who watches the estimate. The harness's own
      `budget` counts output only, and is not that ceiling.
 4. **Have the design of an expensive fleet reviewed** before the human engineer, or whoever holds the work, prices it. A

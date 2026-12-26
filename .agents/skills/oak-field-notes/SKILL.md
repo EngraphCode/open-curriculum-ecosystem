@@ -176,7 +176,7 @@ next session:
   [`session-handoff`](../../../.agent/skills/checkpoint/references/session-handoff.md).
 
 **Nothing that must last stands only in a message, a pull request's text, a
-plan or a ticket:** all pass. Write it into its permanent page when it
+plan, a ticket or a temporary file:** all pass. Write it into its permanent page when it
 arises, and how the system is built now into the architecture pages or a
 decision record. The session that held the talk writes the note. What
 arrives while a gate holds the tree is written, linted and committed on the

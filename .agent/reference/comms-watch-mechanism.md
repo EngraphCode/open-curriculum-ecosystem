@@ -31,7 +31,9 @@ work. When neither is needed is in [the team bootstrap](../skills/start-right/re
 
 ### The canonical command
 
-Build `agent-tools` first. On Claude Code, run this under `Monitor` with `timeout_ms: 1800000`, and arm it again at
+Build `agent-tools` first. A command in the background starts in the shell's last folder, and from any but the
+repository's root the watcher runs and sees nothing: so each command opens with the `cd`. A session that starts in the
+primary checkout starts its watcher before it enters a worktree. On Claude Code, run this under `Monitor` with `timeout_ms: 1800000`, and arm it again at
 each expiry while its work goes on.
 
 ```bash
@@ -71,7 +73,11 @@ exec "$@"
   you or to your group always shows, whatever is left out.
 - **Leave out heartbeats (`--exclude-tag heartbeat`) only together with [the poll for silent
   peers](#the-poll-for-silent-peers),** since nothing else then tells you that a peer has gone.
-- **Never rebuild the watcher in shell.** A second watcher, on a channel file, never takes its place.
+- **Never rebuild the watcher in shell.** A second watcher, on channel files, never takes its place. It watches the
+  whole channel folder and wakes on the number of entries that peers wrote, never on a file's size: that changes with
+  your own writing, and misses a new channel.
+- **On standby, or in a quiet pause from which a Coordinator must still be able to wake you,** run it with
+  `--exclude-tag heartbeat` and the poll for silent peers beside it. Paused by the human engineer, run none.
 - **Arm it again on the host's notice that it ended,** not on its own `WATCHER EXIT` line. `reason=supervisor-gone`
   while you are alive is a wrong probe to look into.
 - **Where it dies at a step's deadline under load,** start it again and run the sweep below. Keep
