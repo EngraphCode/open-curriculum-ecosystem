@@ -83,6 +83,9 @@
               "from": "            plan: {list}\n",
               "to": "            plan: {list}\n          - id: {new1}\n            plan: {sign}\n"
             }
+          ],
+          "also": [
+            "wait-cycle at example/work-plans/sign.md"
           ]
         }
       ],
@@ -204,6 +207,53 @@
               "in": "example/delivery-plans/shelf.md",
               "from": "      id: {k1a}\n      plan: {label}",
               "to": "      id: {k1a}\n      plan: {sign}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: By name.\n    measured_by:\n      id: {new8}\n      plan: {list}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+              "to": "      - id: {pr2}\n        place: 2\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    when: midpoint\n",
+              "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      id: {k1a}\n      plan: {label}",
+              "to": "      id: {k1a}\n      plan: {sign}"
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
             }
           ]
         }

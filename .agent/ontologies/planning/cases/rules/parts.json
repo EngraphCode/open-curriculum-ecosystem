@@ -198,9 +198,6 @@
               "from": "    answer: By name.\n",
               "to": "    answer: By name.\n    measured_by:\n      - id: {new1}\n        plan: {list}\n      - id: {new2}\n        plan: {label}\n"
             }
-          ],
-          "also": [
-            "decision-measured-first at example/work-plans/sign.md"
           ]
         }
       ],
@@ -210,6 +207,32 @@
             "in": "example/work-plans/sign.md",
             "from": "    answer: By name.\n",
             "to": "    answer: By name.\n    measured_by:\n      - id: {new1}\n        plan: {list}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "decision-measured-by-work-plan",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: By name.\n    measured_by:\n      id: {new1}\n      plan: {book}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "    answer: By name.\n",
+            "to": "    answer: By name.\n    measured_by:\n      id: {new1}\n      plan: {list}\n"
           }
         ]
       ]
@@ -1075,8 +1098,7 @@
           ],
           "also": [
             "wait-cycle at example/work-plans/list.md",
-            "wait-cycle at example/work-plans/sign.md",
-            "waits-against-order at example/work-plans/list.md"
+            "wait-cycle at example/work-plans/sign.md"
           ]
         }
       ],

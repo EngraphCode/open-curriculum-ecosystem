@@ -1,5 +1,6 @@
 # Compares the id of each plan with the id that the same file, or the one that it was moved from, had on the main branch, and with the id of each plan of the same level that main has, that is gone, and whose title or a part of which, but for the link to the parent, this plan has.
 PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
@@ -15,6 +16,7 @@ WHERE {
     FILTER(
       ?now = ?title
       || EXISTS {
+        ?held rdfs:subPropertyOf plan:holds .
         ?subject ?held ?part .
         FILTER(?held != plan:serves)
         ?mark plan:markOf ?part .

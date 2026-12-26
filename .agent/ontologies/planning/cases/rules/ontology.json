@@ -423,7 +423,7 @@
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;\n  sh:severity sh:Violation .",
+              "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;\n  sh:severity sh:Violation .",
               "to": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  sh:severity sh:Violation ."
             }
           ],
@@ -438,8 +438,8 @@
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;\n  sh:severity sh:Violation .",
-              "to": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;\n  sh:severity sh:Warning ."
+              "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;\n  sh:severity sh:Violation .",
+              "to": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;\n  sh:severity sh:Warning ."
             }
           ],
           "also": [
@@ -453,7 +453,7 @@
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;",
+              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;",
               "to": "rdfs:comment \"\" ;"
             },
             {
@@ -468,7 +468,7 @@
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;",
+              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;",
               "to": "rdfs:comment \" \" ;"
             },
             {
@@ -483,7 +483,7 @@
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;",
+              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;",
               "to": "rdfs:comment rdfs:label ;"
             },
             {
@@ -498,8 +498,8 @@
           "changes": [
             {
               "ontology": "rules/order.ttl",
-              "from": "rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;",
-              "to": "rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" , \"\" ;"
+              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;",
+              "to": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" , \"\" ;"
             },
             {
               "stampOntology": true
@@ -511,7 +511,7 @@
         [
           {
             "ontology": "rules/order.ttl",
-            "from": "Follows, from each plan, what it waits for",
+            "from": "Follows what must end before each plan",
             "to": "Reads, from each plan on, what it waits for"
           },
           {

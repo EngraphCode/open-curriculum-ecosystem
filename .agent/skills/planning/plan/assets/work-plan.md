@@ -76,7 +76,7 @@ decisions:
     # What is decided. Where a measurement settles it, what is decided for each result of the measurement.
     # A decision has one `answer`: what is decided or, where a measurement settles it, what is decided for each result.
     answer:
-    # The work plan whose measurement settles the decision, where one does. This work plan waits for it.
+    # The work plan whose measurement settles the decision, where one does. This work plan waits for it, with no `waits_for` written.
     # A decision has one `measured_by` at most: the work plan whose measurement settles it.
     # Such as `- plan: ...`.
     measured_by:

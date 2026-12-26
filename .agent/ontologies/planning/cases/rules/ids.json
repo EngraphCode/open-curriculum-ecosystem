@@ -410,6 +410,48 @@
             "from": "Somebody has to look at each pair.",
             "to": "Somebody looks at each pair."
           }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/work-plans/list.md"
+          },
+          {
+            "write": "example/work-plans/names.md",
+            "text": "{{a work plan with the id of the list}}"
+          },
+          {
+            "in": "example/work-plans/names.md",
+            "from": "id: {list}\n",
+            "to": "id: {new7}\n"
+          },
+          {
+            "in": "example/work-plans/names.md",
+            "from": "{list-serves}",
+            "to": "{new8}"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "plan: {list}",
+            "to": "plan: {new7}"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "plan: {list}",
+            "to": "plan: {new7}"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "plan: {list}",
+            "to": "plan: {new7}"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: 01a2b000-0000-7000-8000-000000000029\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+          }
         ]
       ]
     },

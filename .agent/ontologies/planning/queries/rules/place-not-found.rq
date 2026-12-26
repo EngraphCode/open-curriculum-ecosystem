@@ -1,4 +1,4 @@
-# Looks for each place that a plan names, but for what a work plan reads first, in the files of its repository, and in what this plan, the plans under it and the plans that it waits for change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more.
+# Looks for each place that a plan names, but for what a work plan reads first, in the files of its repository, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -17,7 +17,7 @@ WHERE {
   FILTER NOT EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }
   FILTER NOT EXISTS {
     {
-      ?subject (plan:serves/plan:toPlan/plan:waitsFor/plan:toPlan)?/((plan:waitsFor/plan:toPlan)|(^plan:toPlan/^plan:serves))* ?maker .
+      ?subject (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
     } UNION {
       ?subject a plan:JobCard ; plan:serves/plan:toPlan ?maker .
     }

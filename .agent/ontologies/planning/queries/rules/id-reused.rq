@@ -1,5 +1,6 @@
 # Compares each plan with the one that has its id on the main branch: they are two plans where the levels differ, or where the title and the file do and no part but the link to the parent has the id and the words that it had.
 PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
@@ -12,6 +13,7 @@ WHERE {
       ?title != ?was
       && ?path != ?file
       && NOT EXISTS {
+        ?held rdfs:subPropertyOf plan:holds .
         ?subject ?held ?part .
         FILTER(?held != plan:serves)
         ?mark plan:markOf ?part ; plan:textMark ?text .

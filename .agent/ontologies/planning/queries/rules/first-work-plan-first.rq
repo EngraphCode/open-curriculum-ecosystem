@@ -16,7 +16,7 @@ WHERE {
       ?change plan:place 1 ;
         plan:carries/plan:toPlan ?job .
     }
-    || EXISTS { ?job plan:waitsFor/plan:toPlan/plan:serves/plan:toPlan ?subject }
+    || EXISTS { ?before plan:mustEndBefore+ ?job ; plan:serves/plan:toPlan ?subject }
   )
   BIND(sh:Violation AS ?severity)
   BIND("The `after` of `after first work plan` is a work plan of the first pull request of the first stage, and one that waits for no other work plan of this plan." AS ?message)

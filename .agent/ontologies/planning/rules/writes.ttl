@@ -24,7 +24,7 @@ rule:one-relation-each a plan:Rule ;
 
 rule:reads-first-what-is-there a plan:Rule ;
   dcterms:identifier "01a2b070-e7d5-7388-8e47-b73d4b9cc6cd" ;
-  rdfs:comment "Looks for each place that a work plan reads first in the files of its repository and in what the plans that it waits for and that have not ended change, and compares it with the file of the work plan itself." ;
+  rdfs:comment "Looks for each place that a work plan reads first in the files of its repository and in what the plans that must end before it and that have not ended change, and compares it with the file of the work plan itself." ;
   sh:severity sh:Violation .
 
 rule:update-after-within a plan:Rule ;

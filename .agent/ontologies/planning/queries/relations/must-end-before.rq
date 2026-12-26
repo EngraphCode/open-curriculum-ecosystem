@@ -1,0 +1,25 @@
+# What must end before what can start, one step at a time. The first half reads the waits, a measurement among them, and the second the stages.
+#
+# - What waits for a delivery plan waits for each of its work plans, and a wait of a plan holds for each plan under it.
+# - Each job of a stage waits for every job of the stages before it.
+# - A plan that was dropped never starts, so nothing has to end before it.
+# - A job card has no state, and ends with its work plan, so it is on the later side alone.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT { ?earlier plan:mustEndBefore ?later }
+WHERE {
+  {
+    ?waiting (plan:waitsFor|(plan:hasDecision/plan:measuredBy))/plan:toPlan ?awaited .
+    ?awaited (^plan:toPlan/^plan:serves)? ?earlier .
+    FILTER NOT EXISTS { ?earlier a plan:JobCard }
+    ?waiting (^plan:toPlan/^plan:serves)* ?later .
+  } UNION {
+    ?delivery plan:hasStage ?before , ?after .
+    ?before plan:place ?first ; plan:hasPullRequest/plan:carries/plan:toPlan ?earlier .
+    ?after plan:place ?second ; plan:hasPullRequest/plan:carries/plan:toPlan/(^plan:toPlan/^plan:serves)? ?later .
+    FILTER(?first < ?second)
+  }
+  FILTER NOT EXISTS { ?later plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
+}

@@ -5,11 +5,24 @@
     "how long the card takes": "estimate_minutes: 2\n"
   },
   "steps": {
-    "the sign does not wait for the list": [
+    "the sign does not wait for the list, and stands in the same stage": [
       {
         "in": "example/work-plans/sign.md",
         "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
         "to": ""
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+        "to": "      - id: {pr2}\n        place: 2\n"
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "    when: midpoint\n",
+        "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
+      },
+      {
+        "agree": "example/delivery-plans/shelf.md"
       }
     ],
     "a second live delivery plan, with a job of its own": [
@@ -99,6 +112,28 @@
               "to": "title: Put up the sign\nconflicts_with:\n  - id: {new1}\n    plan: {label}\nshares_interface_with:\n  - id: {new2}\n    plan: {label}\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: By name.\n    measured_by:\n      id: {new8}\n      plan: {label}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "title: Put up the sign\n",
+              "to": "title: Put up the sign\nconflicts_with:\n  - id: {new1}\n    plan: {label}\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -120,7 +155,7 @@
           ],
           "changes": [
             {
-              "do": "the sign does not wait for the list"
+              "do": "the sign does not wait for the list, and stands in the same stage"
             }
           ]
         },
@@ -130,7 +165,7 @@
           ],
           "changes": [
             {
-              "do": "the sign does not wait for the list"
+              "do": "the sign does not wait for the list, and stands in the same stage"
             },
             {
               "in": "example/work-plans/list.md",
@@ -145,7 +180,7 @@
           ],
           "changes": [
             {
-              "do": "the sign does not wait for the list"
+              "do": "the sign does not wait for the list, and stands in the same stage"
             },
             {
               "in": "example/work-plans/sign.md",
@@ -244,7 +279,7 @@
               "to": "state: open\n"
             },
             {
-              "do": "the sign does not wait for the list"
+              "do": "the sign does not wait for the list, and stands in the same stage"
             }
           ]
         },
@@ -254,7 +289,7 @@
           ],
           "changes": [
             {
-              "do": "the sign does not wait for the list"
+              "do": "the sign does not wait for the list, and stands in the same stage"
             },
             {
               "in": "example/work-plans/sign.md",
@@ -269,7 +304,7 @@
           ],
           "changes": [
             {
-              "do": "the sign does not wait for the list"
+              "do": "the sign does not wait for the list, and stands in the same stage"
             },
             {
               "in": "example/work-plans/list.md",
@@ -284,7 +319,7 @@
           ],
           "changes": [
             {
-              "do": "the sign does not wait for the list"
+              "do": "the sign does not wait for the list, and stands in the same stage"
             },
             {
               "in": "example/work-plans/sign.md",
@@ -300,6 +335,19 @@
             "in": "example/work-plans/sign.md",
             "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
             "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+            "to": "      - id: {pr2}\n        place: 2\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    when: midpoint\n",
+            "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
           }
         ],
         [
@@ -317,11 +365,24 @@
             "in": "example/work-plans/sign.md",
             "from": "{sign-u}\n    path: example/docs/guide.md",
             "to": "{sign-u}\n    path: example/docs/sign.md"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+            "to": "      - id: {pr2}\n        place: 2\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    when: midpoint\n",
+            "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
           }
         ],
         [
           {
-            "do": "the sign does not wait for the list"
+            "do": "the sign does not wait for the list, and stands in the same stage"
           },
           {
             "in": "example/work-plans/list.md",
@@ -384,7 +445,7 @@
         ],
         [
           {
-            "do": "the sign does not wait for the list"
+            "do": "the sign does not wait for the list, and stands in the same stage"
           },
           {
             "in": "example/work-plans/list.md",
@@ -444,6 +505,13 @@
             "in": "example/work-plans/sign.md",
             "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
             "to": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n  - id: {new1}\n    plan: {label}\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
           }
         ]
       ]
@@ -724,23 +792,6 @@
         },
         {
           "at": [
-            "example/work-plans/sign.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/sign.md",
-              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-              "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\n"
-            },
-            {
-              "in": "example/work-plans/sign.md",
-              "from": "{sign-f}\n    path: example/docs/guide.md",
-              "to": "{sign-f}\n    path: example/shelf/list.md"
-            }
-          ]
-        },
-        {
-          "at": [
             "example/work-plans/list.md"
           ],
           "changes": [
@@ -844,6 +895,58 @@
               "to": "{sign-f}\n    path: example/newer/page.md"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+              "to": "      - id: {pr2}\n        place: 2\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    when: midpoint\n",
+              "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{sign-f}\n    path: example/docs/guide.md",
+              "to": "{sign-f}\n    path: example/shelf/list.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{sign-f}\n    path: example/docs/guide.md",
+              "to": "{sign-f}\n    path: example/shelf/list.md"
+            }
+          ]
         }
       ],
       "twins": [
@@ -911,6 +1014,18 @@
             "in": "example/work-plans/list.md",
             "from": "{list-f}\n    path: example/docs/guide.md",
             "to": "{list-f}\n    path: example/docs/old.md"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "{sign-f}\n    path: example/docs/guide.md",
+            "to": "{sign-f}\n    path: example/shelf/list.md"
           }
         ]
       ]

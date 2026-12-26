@@ -42,6 +42,19 @@
           "in": "example/work-plans/sign.md",
           "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
           "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\n"
+        },
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+          "to": "      - id: {pr2}\n        place: 2\n"
+        },
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "    when: midpoint\n",
+          "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
+        },
+        {
+          "agree": "example/delivery-plans/shelf.md"
         }
       ],
       "sections": {
@@ -157,6 +170,91 @@
         "nobodyActing": [
           "Stated with nobody acting (1)",
           "- The first loans (example/strategic-plans/first-loans.md): is active and has no live delivery plan"
+        ]
+      }
+    },
+    {
+      "says": "a job of the second stage is not ready while the first is open, with no wait written",
+      "changes": [
+        {
+          "in": "example/work-plans/sign.md",
+          "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+          "to": ""
+        }
+      ],
+      "sections": {
+        "ready": [
+          "Ready (1)",
+          "- List the tools (example/work-plans/list.md)"
+        ],
+        "notReady": [
+          "Not ready (1)",
+          "- Put up the sign (example/work-plans/sign.md)",
+          "  - waits for List the tools (example/work-plans/list.md)"
+        ]
+      }
+    },
+    {
+      "says": "a job waits where its delivery plan waits, and the plan that is waited for is named once",
+      "changes": [
+        {
+          "copy": "example/delivery-plans/book.md",
+          "to": "example/delivery-plans/more-1.md",
+          "title": "More of it 1"
+        },
+        {
+          "copy": "example/work-plans/label.md",
+          "to": "example/work-plans/more-1.md",
+          "title": "The job of more-1"
+        },
+        {
+          "in": "example/delivery-plans/more-1.md",
+          "from": "state: named\nkind: new work\nplace: 2",
+          "to": "state: live\nkind: bug fix"
+        },
+        {
+          "in": "example/delivery-plans/more-1.md",
+          "from": "kind: bug fix\nserves:\n  - id: b0000009-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b0000009-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
+          "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-00000000002b\n    criterion: {strat-c}\n"
+        },
+        {
+          "in": "example/delivery-plans/more-1.md",
+          "from": "after two open mornings.\n",
+          "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
+        },
+        {
+          "in": "example/work-plans/more-1.md",
+          "from": "plan: {shelf}",
+          "to": "plan: b0000009-0000-7000-8000-00000000002a"
+        },
+        {
+          "in": "example/work-plans/more-1.md",
+          "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+          "to": "  - example/shelf/more-1.md\n  - example/docs/guide.md"
+        },
+        {
+          "in": "example/work-plans/more-1.md",
+          "from": "state: done",
+          "to": "state: open"
+        },
+        {
+          "in": "example/work-plans/more-1.md",
+          "from": "kind: new work",
+          "to": "kind: bug fix"
+        },
+        {
+          "in": "example/delivery-plans/more-1.md",
+          "from": "title: More of it 1\n",
+          "to": "title: More of it 1\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"
+        }
+      ],
+      "sections": {
+        "notReady": [
+          "Not ready (2)",
+          "- The job of more-1 (example/work-plans/more-1.md)",
+          "  - waits for The shelf and its list (example/delivery-plans/shelf.md)",
+          "- Put up the sign (example/work-plans/sign.md)",
+          "  - waits for List the tools (example/work-plans/list.md)"
         ]
       }
     }
