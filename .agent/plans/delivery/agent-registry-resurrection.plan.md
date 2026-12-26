@@ -47,9 +47,10 @@ Archaeology first, then resurrection shaped by what is found — the
 registry existed deliberately once and its design decisions should be
 recovered, not re-invented (retention is knowledge: the deleted plan
 `.agent/plans/agent-tooling/current/team-state-register-and-session-shape-icons.plan.md`
-is the strongest recovered lead; `register-identity-on-thread-join` and
-`register-active-areas-at-session-open` are the surviving behavioural
-descendants, both now pointing at the claims surface).
+is the strongest recovered lead; the `start-right` page
+`claims-and-identity.md` and the rule `register-active-areas-at-session-open`
+are the surviving behavioural descendants, both now pointing at the claims
+surface).
 
 ## Acceptance criteria (each with a proof)
 

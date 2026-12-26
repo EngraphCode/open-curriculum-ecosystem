@@ -5,8 +5,9 @@
  * `<local_ref> <local_sha> <remote_ref> <remote_sha>`. A deletion carries an
  * all-zero `local_sha` (and `(delete)` as its local ref). The `pre-push` gates
  * check the commits a push sends, so a push that only deletes refs has nothing
- * for them to check, and a push that does both is refused by the rule
- * `deletions-never-ride-a-push`.
+ * for them to check, and a push that does both is refused: one verdict covers
+ * the whole push, so either the deletion would wait on checks that do not
+ * concern it, or the commits would go unchecked.
  *
  * It is a pure function (string input, no IO) so the classification is
  * unit-tested directly; `push-shape.ts` is the thin CLI the hook calls.

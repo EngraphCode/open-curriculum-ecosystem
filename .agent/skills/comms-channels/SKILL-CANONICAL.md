@@ -105,6 +105,8 @@ is its citable copy. A peer's bare name from the session listing may not resolve
 `SendMessage`; reply with the socket path carried in the incoming message's sender attribute,
 which always does (2026-10-02).
 
+When two live seats share a first name, everybody writes the full display name of each in every message, commit and record.
+
 ## The behaviours
 
 1. **Sanctioned s2s uses** — unblocking pings, short questions and
@@ -143,7 +145,7 @@ which always does (2026-10-02).
    reachability is confirmed only by an answered ping, never by a
    listing.
 6. **Pin repo state exactly.** An s2s or ARC message referencing repo
-   state carries the `SHA:` prefix discipline — the channel may be
+   state writes a commit by its first nine characters — the channel may be
    ephemeral but its claims get acted on.
 
 The test for a peer message is usefulness to the receiver: it changes what they

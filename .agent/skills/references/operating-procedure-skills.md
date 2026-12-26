@@ -82,7 +82,7 @@ went on that reading.
 | `gates` | directive `validation-strategy`; rule `lint-after-edit` |
 | `inter-practice-collaboration` | rule `cross-repo-sessions-run-the-join-ceremony` |
 | `metacognition` | a practice, not a procedure; directive `principles`; workflow `start-right`, `checkpoint` |
-| `field-notes` | rule `capability-landing-decision-procedure`, `capture-practice-tool-feedback` and 1 more |
+| `field-notes` | rule `capability-landing-decision-procedure`, `capture-practice-tool-feedback`; the entry files `CLAUDE.md` and `AGENTS.md` |
 | `pr-lifecycle` | rule `worktree-hygiene`, `design-work-for-small-prs`, `one-pr-per-leaf-issue` and 4 more; workflow `start-right`, `checkpoint` |
 | `proportionality` | directive `principles`; rule `design-work-for-small-prs` |
 | `reason` | directive `principles`; skill `metacognition`; workflow `start-right`, `checkpoint` |

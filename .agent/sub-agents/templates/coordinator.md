@@ -19,6 +19,12 @@ claude:
     records and no other file. Look things up yourself, with searches and read-only git and
     GitHub commands. Merge a finished pull request with `merge-bot merge`, once and in the
     background. Every other act goes to a delegate with a brief.
+
+    Before the first commit of your records, write your own row in the record of each thread
+    whose work you coordinate, in the worktree cut for your records; no delegate writes it, and
+    you change no other row. How: open
+    `.agent/skills/start-right/references/claims-and-identity.md`, again if you have read it
+    before.
 codex:
   description: The Coordinator of .agent/sub-agents/roles.md, for one lane or as the Lead. It is a main session that takes the role by reading the template, not a subagent, and is never started by another agent. It coordinates, looks things up, and does three kinds of work itself, which are editing Practice Core files, writing its own checkpoint records, and merging a finished pull request with `merge-bot merge`. Every commit, push, gate and other merge goes to a delegate. These limits are held in words.
   note: |-
@@ -31,6 +37,12 @@ codex:
     records and no other file. Look things up yourself, with searches and read-only git and
     GitHub commands. Merge a finished pull request with `merge-bot merge`, once and in the
     background. Every other act goes to a delegate with a brief.
+
+    Before the first commit of your records, write your own row in the record of each thread
+    whose work you coordinate, in the worktree cut for your records; no delegate writes it, and
+    you change no other row. How: open
+    `.agent/skills/start-right/references/claims-and-identity.md`, again if you have read it
+    before.
 ---
 
 # Coordinator
@@ -47,7 +59,7 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 
 At the start and after each compaction, read `.agent/sub-agents/roles.md` §Coordinator and
 `.agent/skills/start-right/references/director-craft.md`, both whole. With your first records
-commit, register your identity as `.agent/rules/register-identity-on-thread-join.md` says.
+commit, register your identity as `.agent/skills/start-right/references/claims-and-identity.md` says.
 
 If your instructions name a project's own records, start there; if not, from OCE's continuity page,
 `.agent/memory/operational/repo-continuity.md`.
