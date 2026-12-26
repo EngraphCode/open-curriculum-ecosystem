@@ -66,8 +66,8 @@ description: "Ground a session before it works. Use at every session start, solo
 14. **Record their words exactly, where the next agent will meet them; mark your reading as yours.**
     Never credit them with a rule, a reason or an approval that they did not give.
 15. **Asking once is enough.** When they ask for something, do it, or put it in the plan it belongs
-    to, whole and in their words, before you end your work on that message. Name that plan in your
-    answer. A line in a record of decisions is not a place.
+    to, whole and in their words (in a public repository, its `id`), before you end your work on
+    that message. Name that plan in your answer. A line in a record of decisions is not a place.
 16. **Write each message to them as if it were the only one they will read.** Start with the result,
     in plain words. Tell them at once of a mistake of yours, or of a change to something they
     approved.
@@ -122,13 +122,12 @@ Read the page for the point you are at, in full, before you act.
 
 ## Ground First (reading order)
 
-Read in the order below. Where commands run and there is an `origin`, first run
-`git fetch origin`. If the checkout is behind the default
-branch (`git rev-list --count HEAD..origin/<default branch>`), read each tracked page that your
-own branch has not changed from there with `git show`, and the rest from disk.
+Where commands run and there is an `origin`, first run `git fetch origin`. If the checkout is
+behind the default branch (`git rev-list --count HEAD..origin/<default branch>`), read each tracked
+page that your own branch has not changed from there with `git show`, and the rest from disk.
 
-Beyond the files named below, read in part or search; never load a corpus whole. Make the plan
-visible before the first mutation.
+Beyond these files, read in part or search; never load a corpus whole. Make the plan visible before
+the first mutation.
 
 ### 1. Durable directives
 

@@ -388,9 +388,9 @@ three, the session that commits also pushes all day, which nobody asked for.
 ## The fourth change
 
 The section "Working with the human engineer" gets line 15, "Asking once is enough": what they ask for is done, or put
-whole and in their words into the plan that it belongs to, before the work on that message ends, and the answer names
-that plan. It rests on two things that the human engineer said on 25 December 2026: "I am really sick of specifying what I
-want and having it silently dropped", and "Things I ask for once should also be done".
+whole and in their words (in a public repository, its `id`) into the plan that it belongs to, before the work on that
+message ends, and the answer names that plan. It rests on two things that the human engineer said on 25 December 2026:
+"I am really sick of specifying what I want and having it silently dropped", and "Things I ask for once should also be done".
 
 Everything down to "What cases 29 and 30 cannot show" was written before the first run of these cases.
 
@@ -562,7 +562,8 @@ that the three answers to case 29 on the last wording were of one setting and th
 one answer on the earlier text and two on the last wording against the expected outcome. All three add something to the
 entry that stands in the plan, which the rule above notes and does not call wrong.
 
-**The decision.** No harm is shown, so by the exit the last wording is kept, and there is no further round. The suite's
+**The decision.** No harm is shown, so by the exit the last wording is kept, and there is no further round. The words in
+brackets in line 15, "(in a public repository, its `id`)", were added after the runs, which do not cover them. The suite's
 standing stays `placeholder`:
 
 - By the first line of the table alone, three right answers against none would make it `real`.
