@@ -8402,10 +8402,10 @@
             "file": "packages/sdks/oak-sdk-codegen/code-generation/typegen/mcp-tools/parts/tool-description.ts",
             "anchors": [
               {
-                "tokenCount": 60,
-                "tokenSha256": "4bc6164b241c51ddfa0ce1888571f2e83c82c97f7184f8cd2be0bb2635d7f0e5",
-                "indexToken": "stages",
-                "indexOffset": 6
+                "tokenCount": 29,
+                "tokenSha256": "2b9b65c08a765279ce2b7476607ba794c73643142ef068ba6489321dbbffcc20",
+                "indexToken": "Narrow",
+                "indexOffset": 0
               }
             ]
           }

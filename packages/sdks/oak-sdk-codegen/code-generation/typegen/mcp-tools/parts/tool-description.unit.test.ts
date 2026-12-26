@@ -254,6 +254,35 @@ describe('appendToolEnhancements', () => {
     });
   });
 
+  describe('short-list guidance for lists the API cuts off', () => {
+    it('says that the key-stage units list may be cut short and names the tools that give every unit', () => {
+      const result = appendToolEnhancements('Base description', 'get-key-stages-subject-units');
+
+      expect(result).toContain('Base description');
+      expect(result).toContain('at most the first 20 units');
+      expect(result).toContain('Do not present the list as complete');
+      expect(result).toContain('`get-sequences-units`');
+      expect(result).toContain('`get-subject-detail`');
+    });
+
+    it('says that the key-stage assets list may be cut short and names the tools that give the rest', () => {
+      const result = appendToolEnhancements('Base description', 'get-key-stages-subject-assets');
+
+      expect(result).toContain('the assets of at most the first 20 lessons');
+      expect(result).toContain('Do not present the list as complete');
+      expect(result).toContain('`get-programmes-assets`');
+      expect(result).toContain('`get-subjects-programmes`');
+      // Compose, do not replace: the existing asset guidance survives.
+      expect(result).toContain('oakUrl');
+    });
+
+    it('leaves the key-stage lessons tool without the guidance, because it can ask for the next page', () => {
+      const result = appendToolEnhancements('Base description', 'get-key-stages-subject-lessons');
+
+      expect(result).toBe('Base description');
+    });
+  });
+
   describe('large-payload scoping hints', () => {
     it('composes a large-payload narrowing hint onto the asset note for get-sequences-assets', () => {
       const result = appendToolEnhancements('Base description', 'get-sequences-assets');

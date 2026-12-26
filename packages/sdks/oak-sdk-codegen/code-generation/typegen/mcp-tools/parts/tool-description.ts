@@ -103,6 +103,23 @@ const largePayloadNote = (narrowing: string): string => `
 NOTE: This tool can return a large payload at broad scope and may exceed a host's per-result token limit. ${narrowing}`;
 
 /**
+ * Guidance appended to tools whose list the live API cuts off at its first page.
+ *
+ * The API serves these lists 20 at a time by default, while the cached spec
+ * (0.7.x) gives the operations no `offset` or `limit`. So the generated tools
+ * can neither ask for the next page nor carry the `pagination` field, and an
+ * agent would take a short list as the whole one. The number is written by
+ * hand because the cached spec does not hold it. Once a refreshed spec gives
+ * these operations `offset` and `limit`, the tools can page: replace this note.
+ *
+ * @param returned - What comes back at most, e.g. `the first 20 units`.
+ * @param next - Sentence naming the tools, and their real params, to call next.
+ */
+const shortListNote = (returned: string, next: string): string => `
+
+NOTE: This tool returns ${returned}, and the result does not say when there are more. Do not present the list as complete. ${next}`;
+
+/**
  * Clarification appended to the programmes tools whose upstream descriptions use
  * a loose `y7` shorthand as the slug example. The slug the API actually returns
  * (and that `get-programmes/{programme}` consumes) is the full form, so an agent
@@ -133,10 +150,22 @@ export const TOOL_DESCRIPTION_ADDITIONS: ReadonlyMap<string, string> = new Map([
   ['get-keywords', `${GET_KEYWORDS_DISAMBIGUATION_NOTE}${GET_KEYWORDS_PAGINATION_NOTE}`],
   // Bounded: one lesson's assets. Asset-download guidance only.
   ['get-lessons-assets', ASSET_DOWNLOAD_NOTE],
-  // Whole key-stage + subject: compose the large-payload hint onto the asset note.
+  // Key-stage units: cut off at the first page; the sequence route gives every unit.
+  [
+    'get-key-stages-subject-units',
+    shortListNote(
+      'at most the first 20 units',
+      'To get every unit, call `get-sequences-units` once for each year of the key stage, with `year` and the `sequence` slug (from `get-subject-detail`).',
+    ),
+  ],
+  // Whole key-stage + subject: cut off at the first page, so compose the short-list
+  // note and the large-payload hint with the asset note.
   [
     'get-key-stages-subject-assets',
-    `${ASSET_DOWNLOAD_NOTE}${largePayloadNote(
+    `${shortListNote(
+      'the assets of at most the first 20 lessons',
+      'To get the rest, call `get-programmes-assets` for each programme (year group) of the key stage, with the `programme` slug (from `get-subjects-programmes`), and follow the `pagination` field of each result until `hasMore` is false.',
+    )}${ASSET_DOWNLOAD_NOTE}${largePayloadNote(
       'Narrow with `unit` and/or `type` (asset type), or use `get-lessons-assets` for one lesson.',
     )}`,
   ],

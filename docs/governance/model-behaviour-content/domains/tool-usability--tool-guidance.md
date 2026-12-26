@@ -1001,12 +1001,7 @@ NOTE: Programme slugs are the full form — `<subject>-<phase>-year-<year>` plus
 **What it says now:**
 
 ```text
-[
-    'get-key-stages-subject-assets',
-    `${ASSET_DOWNLOAD_NOTE}${largePayloadNote(
-      'Narrow with `unit` and/or `type` (asset type), or use `get-lessons-assets` for one lesson.',
-    )}`,
-  ],
+Narrow with `unit` and/or `type` (asset type), or use `get-lessons-assets` for one lesson.
 ```
 
 **What it is for:** Name the real narrowing for the key-stage+subject assets tool so the agent scopes with unit/type or falls back to one lesson.

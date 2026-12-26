@@ -61,6 +61,13 @@ export const CURRENT_ITEM_ANCHOR_OVERRIDES: AnchorOverrides = {
   ...CURRENT_SPEC_REFRESH_ITEM_ANCHOR_OVERRIDES,
   // MCP-353: C413 (the under-the-hood public-allowlist row) retired with the
   // deleted resource — no current anchor; the retirement rides the lineage.
+  // The narrowing sentence re-anchors on its own words, because the map entry
+  // that holds it now also composes the short-list note; its text is unchanged.
+  C461: {
+    'packages/sdks/oak-sdk-codegen/code-generation/typegen/mcp-tools/parts/tool-description.ts': [
+      'Narrow with `unit` and/or `type` (asset type), or use `get-lessons-assets` for one lesson.',
+    ],
+  },
   // MCP-489: the widget address is one fixed published value, the same on
   // every build.
   C479: {

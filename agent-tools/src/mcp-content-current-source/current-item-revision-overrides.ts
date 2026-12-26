@@ -39,4 +39,7 @@ export const CURRENT_ITEM_REVISION_OVERRIDES = {
   // 2026-11-02: the heading map re-anchors on the module-level KIND_HEADINGS and
   // pluraliseKind it was hoisted to; the labels the doc renders are unchanged.
   C484: 'unchanged',
+  // The narrowing sentence is unchanged; the map entry around it gained the
+  // short-list note.
+  C461: 'unchanged',
 } as const;
