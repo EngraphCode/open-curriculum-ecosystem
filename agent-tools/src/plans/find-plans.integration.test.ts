@@ -141,6 +141,8 @@ describe('a plan whose front matter comes late', () => {
     ['a front matter of its own', under('---\nowner: us\n---\n\n')],
     ['a comment that is opened and holds it', `${under('<!--\n')}-->\n`],
     ['an example in a code fence', under('```yaml\n---\ntype: Vision\n---\n```\n\n')],
+    ['a code fence that is never closed', under('# How\n\n```sh\npnpm check\n\n')],
+    ['a fence in a list that is never closed', '1. Run:\n\n   ~~~\n   ---\n   type: WorkPlan\n   '],
   ])('is refused by its file and its line, under %s', async (_, text) => {
     for (const file of [`${PLANS}/README.md`, `${PLANS}/a.md`, '/alpha/docs/a.md']) {
       const { exitCode, errors } = await run({ [file]: text });
@@ -176,6 +178,14 @@ describe('a plan whose front matter comes late', () => {
     [
       'in a code fence under a line across the page',
       '# How\n\n---\n\n```yaml\nid: one\ntype: WorkPlan\n```\n',
+    ],
+    [
+      'in a code fence that the last line closes',
+      '# How\n\n~~~~\n---\ntype: WorkPlan\n---\n~~~\n~~~~',
+    ],
+    [
+      'in no front matter, under a code fence that is never closed',
+      '# How\n\n```sh\nls\n\n---\n\nThe level is WorkPlan.\n\n---\n\nMore.\n',
     ],
     ['by four spaces', '# How\n\n    ---\n    type: WorkPlan\n    ---\n'],
     ['with lines across the page', '# How\n\n---\n\nThe `type` is WorkPlan.\n\n---\n\nMore.\n'],

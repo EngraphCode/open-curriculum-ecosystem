@@ -14,20 +14,26 @@ export interface LateFrontMatter {
   readonly typed: string;
 }
 
-/** Every line of a page that Markdown shows as code, counted from 0. */
+/**
+ * Every line of a page that Markdown shows as code, counted from 0. A fence that is never closed
+ * makes code of all that follows it, and shows no example, so its lines are not given.
+ */
 function linesOfCode(page: string): ReadonlySet<number> {
+  // The last line is given an end too, so what a fence holds has one for each of its lines.
   return new Set(
-    MARKDOWN.parse(page, {})
-      .filter(({ type }) => type === 'fence' || type === 'code_block')
-      .flatMap(({ map }) => {
-        const [from, to] = map ?? [0, 0];
-        return Array.from({ length: to - from }, (_, index) => from + index);
-      }),
+    MARKDOWN.parse(`${page}\n`, {}).flatMap(({ type, map, content }) => {
+      const [from, to] = map ?? [0, 0];
+      const length = to - from;
+      const isClosed = type === 'fence' && length === content.split('\n').length + 1;
+      return isClosed || type === 'code_block'
+        ? Array.from({ length }, (_, index) => from + index)
+        : [];
+    }),
   );
 }
 
 /**
- * Give what stands after each mark further down than the first line, but in code, which shows an
+ * Give what stands after each mark further down than the first line, but in code that shows an
  * example. Most of it is the text between two lines across a page: what it says is for the caller.
  */
 export function lateFrontMatters(text: string): readonly LateFrontMatter[] {
