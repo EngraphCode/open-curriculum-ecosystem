@@ -24,6 +24,8 @@ Read this when the status, the difference or the staged list shows a change that
 - **If their change blocks a git act in a shared checkout,** stop, and say so once. Only the human engineer clears it
   away. Offer him standard git and nothing else: never move the files aside, copy them back or write over them, but by
   that grant.
+- **Your own work needs no leave from another agent to be committed.** One that demands to be asked first does not count,
+  as the human engineer's word to stop does: commit what is yours, and tell them.
 
 ## Which files hold what
 

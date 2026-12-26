@@ -14,6 +14,8 @@ Invariants bind here too.
   with the hook's output, make no commit or push, and go on only with work that needs neither.
 - **What a check or a guard refuses is not done another way,** by hand included, unless the refusal itself names that way for
   your case. A route that loses nothing, such as a merge in place of a rebase, is no way round.
+- **Before an act that rewrites history or reaches outside this repository,** read what is refused, in
+  `.agent/hooks/policy.json` and under `deny` in `.claude/settings.json`, and not only after the refusal.
 - **No check is loosened or switched off to get through:** no `eslint-disable`, `@ts-ignore`, skipped test, type assertion
   (`as`, `any`, `!`) or ignored error.
 - **Never propose to narrow a check to the staged files,** and add no layer that only makes it pass. The worst faults show

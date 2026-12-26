@@ -62,9 +62,8 @@ parent.
 
 - **A merge with no conflict can still break the build:** an import of a file that the other side deleted, a call by an
   old signature, a missing new parameter. The commit hook runs only the light checks. The push hook's full check is the
-  verdict on the merge, so push before you build on it, unless your role or brief holds the push. Only where no push is
-  coming yet and something rests on the merge, run `pnpm type-check` by hand, as an exception to step 7 of the main
-  page.
+  verdict on the merge, so push before you build on it, unless your role or brief holds the push. Run no check by hand
+  for it: where no push is coming yet, say in your hand-back that nothing has checked the merge as a whole.
 - **Two records or plans with the same number** merge in silence. Look for them.
 - **Sentences that the other side made false** show no conflict either, whatever the size of the merge. If a fact
   changed (a shape, a field, a version, a count, a command), take the search words from what the change claims and from
