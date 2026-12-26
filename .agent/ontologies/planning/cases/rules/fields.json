@@ -551,6 +551,9 @@
             {
               "agree": "example/strategic-plans/first-loans.md"
             }
+          ],
+          "also": [
+            "step-not-declared at example/strategic-plans/first-loans.md"
           ]
         },
         {

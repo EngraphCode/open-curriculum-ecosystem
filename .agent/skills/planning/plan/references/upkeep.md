@@ -35,7 +35,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 
 **New work** changes what a thing is for, or what its users can do, agents and maintainers included. A feature is new work, and so is correcting a misalignment of intent that is already built.
 
-**The test:** does the work change what the thing is for, or what its users can do? If not, it is upkeep. The Coordinator who runs the item says which it is, and of which class, and not the agent that does it. Where the answer depends on wording, it goes to the owner before the work starts.
+**The test:** does the work change what the thing is for, or what its users can do? If not, it is upkeep. The Coordinator who runs the item says which it is, and of which class, and not the agent that does it. Where the answer depends on wording, it goes to the owner before the work starts. A plan that has started keeps its `kind`, the plan that it serves and what it restores. If one of them was a mistake, it is stopped, and a new plan of the right kind is written.
 
 ## When it needs a yes
 

@@ -132,6 +132,9 @@
             {
               "do": "the sign was stopped and is done"
             }
+          ],
+          "also": [
+            "step-not-declared at example/work-plans/sign.md"
           ]
         },
         {
@@ -629,6 +632,9 @@
             {
               "do": "the sign was stopped and is done"
             }
+          ],
+          "also": [
+            "step-not-declared at example/work-plans/sign.md"
           ]
         },
         {
@@ -645,6 +651,9 @@
             {
               "do": "the first loans were stopped and are done"
             }
+          ],
+          "also": [
+            "step-not-declared at example/strategic-plans/first-loans.md"
           ]
         },
         {
@@ -661,6 +670,9 @@
             {
               "do": "the shelf was stopped and is done"
             }
+          ],
+          "also": [
+            "step-not-declared at example/delivery-plans/shelf.md"
           ]
         },
         {
@@ -674,6 +686,9 @@
             {
               "do": "the second initiative was retired and is met"
             }
+          ],
+          "also": [
+            "step-not-declared at example/initiatives/more.md"
           ]
         },
         {
@@ -1021,10 +1036,20 @@
             "place": "example/tests/loans.test.ts"
           },
           {
-            "do": "the sign is stopped, and a test that is not there proves it"
+            "in": "example/work-plans/sign.md",
+            "from": "{{what the proof runs}}",
+            "to": "{{what a test that is not there runs}}"
           },
           {
-            "do": "the sign was stopped and is done"
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "place": "example/shelf/sign.md"
           }
         ],
         [
@@ -1038,7 +1063,15 @@
             "do": "the shelf and its open work are stopped"
           },
           {
-            "do": "the first loans were stopped and are done"
+            "remove": "example/delivery-plans/book.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: done\n"
           }
         ],
         [
@@ -1049,10 +1082,20 @@
             "do": "a test that is not there proves the shelf"
           },
           {
-            "do": "the shelf and its open work are stopped"
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "{{stopped, with the reason}}"
           },
           {
-            "do": "the shelf was stopped and is done"
+            "do": "the sign is stopped"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: done\n"
           }
         ],
         [
@@ -1063,7 +1106,20 @@
             "do": "a test that is not there proves a second initiative"
           },
           {
-            "do": "the second initiative was retired and is met"
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: met\n"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-03-09T09:00:00Z\n"
+          },
+          {
+            "agree": "example/initiatives/more.md"
           }
         ],
         [

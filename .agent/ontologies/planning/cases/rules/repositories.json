@@ -87,6 +87,15 @@
           "example"
         ]
       }
+    ],
+    "a fourth repository is read": [
+      {
+        "repository": "fourth"
+      },
+      {
+        "write": "fourth/vision.md",
+        "text": "---\nid: e0000001-0000-7000-8000-000000000001\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: e0000001-0000-7000-8000-000000000002\nagreed:\n  - id: e0000001-0000-7000-8000-000000000003\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+      }
     ]
   },
   "cases": [
@@ -148,6 +157,36 @@
               "do": "a third repository is read"
             }
           ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "do": "another repository is read"
+            },
+            {
+              "do": "a third repository is read"
+            },
+            {
+              "do": "a fourth repository is read"
+            },
+            {
+              "listOf": "example",
+              "readWith": [
+                "example",
+                "another"
+              ]
+            },
+            {
+              "listOf": "third",
+              "readWith": [
+                "third",
+                "fourth"
+              ]
+            }
+          ]
         }
       ],
       "twins": [
@@ -188,6 +227,65 @@
             "listOf": "example",
             "readWith": [
               "example"
+            ]
+          }
+        ],
+        [
+          {
+            "do": "another repository is read"
+          },
+          {
+            "do": "a third repository is read"
+          },
+          {
+            "listOf": "example",
+            "readWith": [
+              "example",
+              "another"
+            ]
+          },
+          {
+            "listOf": "third",
+            "readWith": [
+              "third",
+              "another"
+            ]
+          }
+        ],
+        [
+          {
+            "do": "another repository is read"
+          },
+          {
+            "do": "a third repository is read"
+          },
+          {
+            "listOf": "example",
+            "readWith": [
+              "example",
+              "another"
+            ]
+          },
+          {
+            "listOf": "another",
+            "readWith": [
+              "another",
+              "third"
+            ]
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "listOf": "example",
+            "readWith": [
+              "example"
+            ]
+          },
+          {
+            "listOf": "another",
+            "readWith": [
+              "another"
             ]
           }
         ]

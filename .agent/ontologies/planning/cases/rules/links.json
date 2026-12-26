@@ -191,6 +191,13 @@
               "repository": "another"
             },
             {
+              "listOf": "example",
+              "readWith": [
+                "example",
+                "another"
+              ]
+            },
+            {
               "move": "example/opening-hours.md",
               "to": "another/opening-hours.md"
             },

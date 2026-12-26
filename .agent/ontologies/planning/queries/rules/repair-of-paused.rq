@@ -22,6 +22,7 @@ WHERE {
     ?then rdf:type/rdfs:subClassOf* plan:StartedState .
   }
   FILTER NOT EXISTS {
+    ?now rdf:type/rdfs:subClassOf* plan:EndedState .
     GRAPH plan:onMain { ?subject plan:state ?was }
     ?was rdf:type/rdfs:subClassOf* plan:EndedState .
   }

@@ -8,7 +8,8 @@ SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   GRAPH plan:onMain { ?subject plan:state ?was ; plan:title ?title ; plan:readFrom ?repository ; plan:filePath ?file }
   ?was rdf:type/rdfs:subClassOf* plan:StartedState .
-  FILTER NOT EXISTS { ?subject a ?still }
+  # Its id may stand on a part of another plan.
+  FILTER NOT EXISTS { ?subject a/rdfs:subClassOf* plan:Plan }
   FILTER NOT EXISTS {
     ?was rdf:type/rdfs:subClassOf* plan:EndedState .
     FILTER NOT EXISTS {

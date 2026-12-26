@@ -1,4 +1,4 @@
-# Looks, for each criterion of a strategic plan that something restores, whether that plan is done, or whether a delivery plan that is done advanced the criterion. A repair that was dropped, or that had ended on the main branch already, is passed over.
+# Looks, for each criterion of a strategic plan that something restores, whether that plan is done, or whether a delivery plan that is done advanced the criterion. A repair that was dropped, or that has ended and had ended on the main branch already, is passed over. What a delivery plan that had ended there adds to its advances afterwards does not count.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -13,13 +13,21 @@ WHERE {
   FILTER NOT EXISTS {
     { ?holder plan:state ?ended }
     UNION
-    { ?delivery plan:advances/plan:toCriterion ?criterion ; plan:state ?ended }
+    {
+      ?delivery plan:advances/plan:toCriterion ?criterion ; plan:state ?ended .
+      FILTER NOT EXISTS {
+        GRAPH plan:onMain { ?delivery plan:state ?then }
+        ?then rdf:type/rdfs:subClassOf* plan:EndedState .
+        FILTER NOT EXISTS { GRAPH plan:onMain { ?delivery plan:advances/plan:toCriterion ?criterion } }
+      }
+    }
     ?ended rdf:type/rdfs:subClassOf* plan:EndedState .
     FILTER NOT EXISTS { ?ended rdf:type/rdfs:subClassOf* plan:DroppedState }
   }
   FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
   # What it restored may have been opened again since.
   FILTER NOT EXISTS {
+    ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState .
     GRAPH plan:onMain { ?subject plan:state ?was }
     ?was rdf:type/rdfs:subClassOf* plan:EndedState .
   }
