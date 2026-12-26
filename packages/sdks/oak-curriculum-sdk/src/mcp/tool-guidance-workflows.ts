@@ -141,7 +141,8 @@ export const toolGuidanceWorkflows = {
         action: 'Get units for a specific subject and key stage',
         tool: 'get-key-stages-subject-units',
         example: 'get-key-stages-subject-units({ keyStage: "ks2", subject: "maths" })',
-        returns: 'Units organised by year',
+        returns:
+          'Units organised by year, at most the first 20; the tool description names the route to the rest',
       },
       {
         step: 3,
