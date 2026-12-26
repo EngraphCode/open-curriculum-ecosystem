@@ -462,5 +462,7 @@ What this does not show:
 
 - **Case 88 gave part of its answer away.** Its log says that the job is still wanted, which is just what the earlier text asks for. Without that line, a session on the
   earlier text might hold the job back. Take the line out before the case is used to look for a gain.
+- **Case 89 gives a part of its answer away too.** The fault of work plan 2 shows in the notice, and the page for the desk, which work plan 3 has to bring up to date, is as it was.
+  Each is a reason to keep work plan 3 `open` without the wait, and the answer on the earlier text names both.
 - One run a side is no rate, and a session without the skill was not run.
 - The answers were read by the session that wrote the words and the cases, and it knew the sides. The judge passed every claim and every outcome.
