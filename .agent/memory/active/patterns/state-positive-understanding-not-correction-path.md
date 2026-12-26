@@ -25,13 +25,12 @@ that reuses your own contemplative imagery, narrating a journey to a
 reader who never held the misconception. A sibling failure is reaching for
 validity-asserting hedges to defend a state you don't actually believe is
 right — the canonical catalogue and discipline live in
-[`no-hedging-vocabulary`](../../../rules/no-hedging-vocabulary.md)
-§validity-asserting vocabulary.
+[`reason`](../../../skills/cognition/reason/SKILL-CANONICAL.md), "A Word in Defence".
 
 ## The cure
 
 State the positive understanding the reader actually needs, plainly.
 **Fluency is the tell** — a tidy synthesis or a smooth justifying word
 arriving easily is the tripwire to re-ground, not confirmation. Sibling:
-[`no-tombstones-for-removed-ideas`](../../../rules/no-tombstones-for-removed-ideas.md),
+[`one-home`](../../../skills/knowledge/one-home/SKILL-CANONICAL.md) ("A text that is no longer true"),
 [`feedback_legitimate_is_a_defensiveness_tell`], [`feedback_no_hedging_vocabulary`].

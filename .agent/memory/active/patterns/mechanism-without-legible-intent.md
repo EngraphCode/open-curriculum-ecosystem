@@ -59,9 +59,7 @@ convey" — the instance/substrate inversion at the level of doctrine itself.
 
 - **Personality-model construction** — the founding instance above; the tell is any
   "owner is like X" observation, which is a homing question about whether X is
-  Practice intent (see
-  [`design-from-impact-not-the-cowpath.md`](../../../rules/design-from-impact-not-the-cowpath.md)
-  §Attribute System Properties to the System).
+  Practice intent.
 - **Letter-compliance** — the mechanism is satisfied while the intent is missed; work
   passes every gate and still lands the wrong shape.
 - **Rule-corpus inflation** — without the generator legible, every new expression of
@@ -108,7 +106,7 @@ system-level intent statements they always were — each a proto idea-node
    substrate.
 6. **Principles admit no half-measure compromises; hedged framings are refused, not
    negotiated.** Realised in principles §Architectural Excellence / §Strict and
-   Complete, `no-hedging-vocabulary`, and the 2026-04-29 doctrine sharpenings.
+   Complete, the ban on hedging, and the 2026-04-29 doctrine sharpenings.
 7. **Destructive incidents are cured through structure — rule, hook, schema, gate —
    never through promised carefulness; capability is preserved by better boundaries,
    not by removing capability.** Realised in PDR-029, metacognition §Cure Shape, and
@@ -132,6 +130,4 @@ reconstructing them from corrections.
 - ADR-200 (`200-intent-as-a-living-idea-graph.md`, a file OCE holds)
   — the structural home for system-level intent (ideas as first-class nodes;
   documents and mechanisms as realisations).
-- [`design-from-impact-not-the-cowpath.md`](../../../rules/design-from-impact-not-the-cowpath.md)
-  §Attribute System Properties to the System — the always-on firing surface for the
-  personality-model phenotype.
+- [`write-code`, design](../../../skills/domain-craft/write-code/references/design.md), "Design from the need" — where the design starts from the effect that is wanted.

@@ -8,7 +8,7 @@ import { strict } from '../configs/strict.js';
  * Lints a fixture through the REAL strict config with a later
  * `no-restricted-imports` override layered on, proving a dedicated fence
  * survives flat-config replacement semantics. Homed once for the
- * vendor-fence family (consolidate-at-second-consumer; extracted when the
+ * vendor-fence family (one owner; extracted when the
  * `@vercel/functions` fence became the family's second member).
  */
 

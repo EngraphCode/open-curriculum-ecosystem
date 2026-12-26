@@ -26,13 +26,13 @@ When a gate sitting or decision packet reaches the owner:
    first.
 2. **Record what they decisively resolve** as resolved, with the lens or
    ruling cited — these are presented as verdicts, not questions
-   (`present-verdicts-not-menus`).
+   (`start-right`, its page on putting a question).
 3. **Surface only the survivors** — questions the lenses genuinely cannot
    close — as `AskUserQuestion` items, each with a recommended verdict and
    its reasoning attached.
 
 The owner's sitting then spends its minutes on real forks. The matrix filter
-is the packet-scale application of `present-verdicts-not-menus`; it composes
+is the packet-scale application of putting verdicts and no menus; it composes
 with PDR-074's owner-attention economics.
 
 Graduated at n=1 (PDR-100/README single-instance licence) on a recorded

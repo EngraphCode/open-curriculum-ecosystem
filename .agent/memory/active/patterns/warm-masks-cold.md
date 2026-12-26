@@ -70,5 +70,5 @@ checklist.
 
 - `principles.md` §Any User, Any Machine — the review lens this pattern
   gives teeth at the package/build layer.
-- [`lockfile-rebuild-survivability`](../../../rules/lockfile-rebuild-survivability.md)
+- [The rebuild from nothing](../../../skills/update-dependencies/references/verification-tail.md#the-rebuild-from-nothing)
   — the same cold-vs-warm discipline at the dependency layer.

@@ -18,7 +18,7 @@ import { z } from 'zod';
  * fact, never silence), unique pair ids (the disposition register
  * keys findings on them), and unknown-key rejection at the map and
  * exempt-entry levels — a misspelled field fails loudly instead of
- * silently stripping (strict-validation-at-boundary; the per-pair
+ * silently stripping (the per-pair
  * strictness is each app schema's own obligation). App-specific map
  * invariants chain `.refine`
  * on the result — zod's refine clones, so chained schemas stay

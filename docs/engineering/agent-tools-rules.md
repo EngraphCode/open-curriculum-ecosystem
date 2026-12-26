@@ -312,6 +312,6 @@ The result of a command, the failure, the start of a child program, the call of 
 into lines, the test for an error code of the system, the lock and the writer of state each have one
 definition, in `core`. A second tool that needs any other thing moves it there.
 
-- **Why:** a private copy has broken valid records.
+- **Why:** two copies part, and a private copy has broken valid records.
 - **Check:** import rules: only `core` imports `node:child_process` and `cross-spawn`, and only `core`
   names the program `gh`. A new copy of a type is not caught by any check, so a reviewer looks for it.

@@ -32,8 +32,8 @@ export async function expectBrandInEffect(
 /** Narrow a resolution result, failing the test loudly on a missing
  *  value. Both absent shapes die here — `.not.toBeNull()` alone lets
  *  `undefined` through — and the asserts signature carries the fact to
- *  the type level, so callers keep zero runtime branches (the
- *  no-conditional-tests contract: no branch may decide which assertions
+ *  the type level, so callers keep zero runtime branches (no
+ *  branch may decide which assertions
  *  run on a passing test). */
 export function assertResolved<T>(value: T, message: string): asserts value is NonNullable<T> {
   expect(value, message).not.toBeNull();

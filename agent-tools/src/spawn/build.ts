@@ -12,8 +12,8 @@ import { realPnpmRunner } from './build-runner.js';
  *
  * @remarks
  * Aliased to the shared `core/` seam shape, which was hoisted once the gh runner
- * became the third independent consumer (git + pnpm + gh), per
- * consolidate-at-second-consumer.
+ * became the third independent consumer (git + pnpm + gh), so
+ * that the shape has one owner.
  */
 export type PnpmRunner = CommandRunner<void>;
 

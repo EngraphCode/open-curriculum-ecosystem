@@ -47,10 +47,18 @@ narrow.
 `.claude/settings.json`. The guard fails closed and reloads the moment the
 settings file changes, so in the other order every Bash, Edit and Write
 call is refused until the policy file exists. New hooks are written in
-TypeScript, with no hand-authored shim (`source-is-typescript-esm-only`; the
+TypeScript, with no hand-authored shim (the
 `PreCompact` observer above, run from the built `dist`, is the worked instance;
 the owner's word of 2026-09-16: a shim is a last resort), and the surviving hand-authored
 `.mjs` shims are deletion candidates, not templates.
+
+**The tracked settings hold no `ask`**: each command is allowed or refused. An
+`ask` stops a session that nobody attends, and a targeted refusal is passed by a
+shortened option. Every session must be able to
+push without the human engineer. Sort a command that leaves the list by its forms: those that
+keep work are allowed, those that discard it are refused. Where safety hangs on
+the arguments, refuse the whole command until a guard reads arguments, since the
+settings match only its beginning.
 
 The Codex identity hook does **not** activate the canonical `sessionStart`
 grounding reminder in `policy.json`, and it does not enforce the canonical

@@ -37,7 +37,7 @@ const subjectsSchema = z.record(factKeyComponent, z.array(factKeyComponent));
 /**
  * The strict v1 envelope of the committed gazetteer file — the file-read boundary.
  * Module-private: consumers go through {@link parseGazetteerFile}; export the schema the
- * moment a second consumer needs it directly (`consolidate-at-second-consumer`).
+ * moment a second consumer needs it directly, and never copy it.
  */
 const gazetteerFileSchema = z.strictObject({
   // Pinned literal: a typo'd or future version must fail loudly, not ride through.

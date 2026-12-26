@@ -23,7 +23,7 @@ export type TranscriptPathResult =
  *
  * @remarks
  * The session id is concatenated into a filesystem path, so it is validated at
- * this boundary (strict-validation-at-boundary, fail-fast). The allowlist
+ * this boundary, and a bad one fails fast. The allowlist
  * rejects `.` (so `..` cannot appear), `/`, and `\`, which prevents a crafted
  * session id from traversing outside the intended transcript directory. Real
  * session ids (Claude UUIDs / hex prefixes) match this pattern.

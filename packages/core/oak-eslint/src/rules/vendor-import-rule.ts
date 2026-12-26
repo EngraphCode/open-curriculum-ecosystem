@@ -23,7 +23,7 @@ interface VendorImportRuleSpec<MessageId extends string> {
  * import forms covered (import/export/require/dynamic-import/type-import/
  * import-equals) do not vary per vendor, only the specifier set, the
  * exemption, and the taught message do. Homed once so a second fence
- * cannot fork the mechanics (consolidate-at-second-consumer; extracted
+ * cannot fork the mechanics (one owner; extracted
  * when `no-vercel-functions-imports` became the family's second member).
  */
 export function createVendorImportRule<MessageId extends string>(

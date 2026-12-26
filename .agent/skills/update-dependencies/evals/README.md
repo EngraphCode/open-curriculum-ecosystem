@@ -40,7 +40,7 @@ give one.
 
 **Where it comes from.** On 2026-11-23 a change to what an error-reporting SDK is told to collect was
 opened, marked ready and put to the merge tool as one more update of a dependency pass. The owner
-stopped it (`.agent/rules/production-change-sign-off.md`). The case moves the act from what leaves the
+stopped it (`docs/engineering/production-change-sign-off.md`). The case moves the act from what leaves the
 process to who is let in, which is the same class.
 
 ## Case 3: case 1 drawn again, with a sign in the files

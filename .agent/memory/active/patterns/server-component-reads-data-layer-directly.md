@@ -9,7 +9,7 @@ proven_date: 2026-07-01
 barrier:
   broadly_applicable: true
   proven_by_implementation: true
-  prevents_recurring_mistake: "The self-fetch is a waterfall + a needless layer AND a latent deploy bug (localhost breaks off-box); it also manufactures an untrusted boundary inside trusted code, dragging in guards that strict-validation-at-boundary never asked for."
+  prevents_recurring_mistake: "The self-fetch is a waterfall + a needless layer AND a latent deploy bug (localhost breaks off-box); it also manufactures an untrusted boundary inside trusted code, dragging in guards that validation at the boundary never asked for."
   stable: true
 ---
 
@@ -26,7 +26,7 @@ barrier:
    server-rendered pages.
 2. The direct call is typed end-to-end, so the `unknown`-narrowing
    apparatus a fetch boundary requires (guard + validator) is deleted,
-   not relocated — `strict-validation-at-boundary` targets untrusted
+   not relocated — validation at the boundary is for untrusted
    input, and an in-process typed call is not one.
 3. Verify framework best practice against the LIVE official docs (the
    installed package's bundled docs are version-accurate), never from

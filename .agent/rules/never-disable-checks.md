@@ -74,7 +74,7 @@ state.
   inside a test body. Either the test proves something and runs
   deterministically, or it does not exist. See
   [`testing-strategy.md`](../directives/testing-strategy.md) and
-  [`no-conditional-tests.md`](no-conditional-tests.md).
+  `no-conditional-tests.md`.
 - **Using `--no-verify`** without fresh per-invocation owner
   authorisation. See
   [`no-verify-requires-fresh-authorisation.md`](no-verify-requires-fresh-authorisation.md).

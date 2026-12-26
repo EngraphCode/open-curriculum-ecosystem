@@ -2,8 +2,8 @@
  * Pure path-resolution guards for the demo apps' static export servers — a
  * leaf module (no IO, no module-init side effects) so the traversal and
  * decode guards' behaviour tests import exactly what they describe. These
- * are security-critical path/IO guards: per consolidate-at-second-consumer
- * they live here, once, and every app server imports them. Each app keeps
+ * are security-critical path/IO guards: were there two copies, one could stay open.
+ * They live here, once, and every app server imports them. Each app keeps
  * its own server (single-root or overlay) on top of these decisions.
  */
 import path from 'node:path';

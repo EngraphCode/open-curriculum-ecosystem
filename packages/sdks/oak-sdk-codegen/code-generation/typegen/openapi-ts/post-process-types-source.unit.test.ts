@@ -2,7 +2,7 @@
  * Characterisation of `postProcessTypesSource` over every JSDoc shape it
  * rewrites in openapi-typescript's output. Written green against the
  * original regexes so their linear-time replacements are provably
- * behaviour-preserving (`tdd-for-refactoring`).
+ * behaviour-preserving.
  */
 import { describe, expect, it } from 'vitest';
 

@@ -7,8 +7,8 @@
  * Result channel — it is not a legitimate failure mode of the boundary; it
  * is a defect demanding attention.
  *
- * `core/` is the shared home for every consuming boundary
- * (`consolidate-at-second-consumer`). `site` names the boundary in the
+ * `core/` is the shared home for every consuming boundary.
+ * `site` names the boundary in the
  * crash message so the exception locates its origin.
  */
 export function failureAsError(failure: unknown, site: string): Error {

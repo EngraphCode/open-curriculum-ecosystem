@@ -30,14 +30,14 @@ export const MAX_PROJECTION_LINES = 16;
 
 /** Filesystem seam used by generation and drift checking. */
 export interface TeamAlertBootstrapFileIo {
-  readonly readCanonicalRule: (repoRoot: string) => Promise<Result<string, Error>>;
+  readonly readCanonicalSource: (repoRoot: string) => Promise<Result<string, Error>>;
   readonly readAgents: (repoRoot: string) => Promise<Result<string, Error>>;
   readonly writeAgents: (repoRoot: string, content: string) => Promise<void>;
 }
 
 /** Production filesystem implementation. */
 export const NODE_FILE_IO: TeamAlertBootstrapFileIo = {
-  readCanonicalRule: (repoRoot) => readNodeText(join(repoRoot, CANONICAL_SOURCE_PATH)),
+  readCanonicalSource: (repoRoot) => readNodeText(join(repoRoot, CANONICAL_SOURCE_PATH)),
   readAgents: (repoRoot) => readNodeText(join(repoRoot, AGENTS_PATH)),
   writeAgents: (repoRoot, content) => writeFile(join(repoRoot, AGENTS_PATH), content, 'utf8'),
 };
@@ -152,7 +152,7 @@ async function renderFromRepo(
   io: TeamAlertBootstrapFileIo,
 ): Promise<Result<RenderedTeamAlertBootstrap, Error>> {
   const canonical = await readRequiredText(
-    () => io.readCanonicalRule(repoRoot),
+    () => io.readCanonicalSource(repoRoot),
     `canonical source ${CANONICAL_SOURCE_PATH}`,
   );
   if (isErr(canonical)) {

@@ -19,14 +19,14 @@ import type { Linter } from 'eslint';
  * the repo root toolchain.
  *
  * The `no-restricted-syntax` and `no-restricted-properties` entries below
- * enforce the lint-checkable items of the test-immediate-fails checklist
- * (`.agent/rules/test-immediate-fails.md`) when ESLint runs: process.env and
+ * enforce the lint-checkable part of what no test may do
+ * (`.agent/directives/testing-strategy.md`) when ESLint runs: process.env and
  * process.cwd access, and vi.mock-family cache mutation, all at `error`.
  *
- * @see `.agent/rules/no-global-state-in-tests.md` for the dependency-injection
- *   rationale behind the vi.mock ban
+ * @see `docs/engineering/testing-patterns.md` for the dependency injection
+ *   that takes the place of vi.mock
  * @see principles.md "No type shortcuts" — applies to test code equally
- * @see `.agent/rules/test-immediate-fails.md` — the authoritative checklist
+ * @see `.agent/directives/testing-strategy.md` — what no test may do, in full
  */
 export const testRules = {
   'max-lines': ['error', 700],
@@ -58,16 +58,16 @@ export const testRules = {
     {
       selector: "MemberExpression[object.name='process'][property.name='env']",
       message:
-        'Tests must not read or write process.env. Pass literal inputs via dependency injection. See .agent/rules/test-immediate-fails.md.',
+        'Tests must not read or write process.env. Pass the values as literals. If the code reads the environment itself, make it take them as a parameter.',
     },
     {
       selector: "CallExpression[callee.object.name='process'][callee.property.name='cwd']",
       message:
-        'Tests must not consume process.cwd(). Anchor paths at import.meta.dirname. See .agent/rules/test-immediate-fails.md.',
+        'Tests must not consume process.cwd(). Pass the path that the code needs as a literal, or inject a path resolver.',
     },
   ],
   // Module-cache / global-state manipulation: prohibited by
-  // .agent/rules/no-global-state-in-tests.md, at `error` in the test files of
+  // .agent/directives/testing-strategy.md, at `error` in the test files of
   // every workspace whose ESLint config applies these rules.
   'no-restricted-properties': [
     'error',
@@ -75,19 +75,19 @@ export const testRules = {
       object: 'vi',
       property: 'mock',
       message:
-        'vi.mock mutates the module cache, which tests must never do. Use dependency injection instead. See .agent/rules/test-immediate-fails.md.',
+        'vi.mock mutates the module cache, which tests must never do. Pass a simple fake into the code under test instead. If it takes none, give it a parameter for it.',
     },
     {
       object: 'vi',
       property: 'doMock',
       message:
-        'vi.doMock mutates the module cache, which tests must never do. Use dependency injection instead. See .agent/rules/test-immediate-fails.md.',
+        'vi.doMock mutates the module cache, which tests must never do. Pass a simple fake into the code under test instead. If it takes none, give it a parameter for it.',
     },
     {
       object: 'vi',
       property: 'stubGlobal',
       message:
-        'vi.stubGlobal mutates global state. Use dependency injection or explicit parameter passing. See .agent/rules/test-immediate-fails.md.',
+        'vi.stubGlobal mutates global state. Pass the value or a simple fake into the code under test instead.',
     },
   ],
   // Host-local: this block names this estate's production factories and lives
@@ -112,7 +112,7 @@ export const testRules = {
           group: ['**/observability/http-observability', '**/observability/http-observability.js'],
           allowTypeImports: true,
           message:
-            'Tests must not import createHttpObservability / createHttpObservabilityOrThrow — those factories route through real Sentry initialisation and register process listeners. Inject createFakeHttpObservability from test-helpers/observability-fakes instead. Type-only imports (`import type { HttpObservability }`) are permitted. See .agent/rules/test-immediate-fails.md.',
+            'Tests must not import createHttpObservability / createHttpObservabilityOrThrow — those factories route through real Sentry initialisation and register process listeners. Inject createFakeHttpObservability from test-helpers/observability-fakes instead. Type-only imports (`import type { HttpObservability }`) are permitted.',
         },
       ],
     },

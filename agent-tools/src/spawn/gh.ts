@@ -7,7 +7,7 @@ import { type CommandRunner } from '../core/command-runner.js';
 /**
  * The real gh runner: runs `gh` from `cwd` and returns its stdout (e.g. the draft
  * PR's URL), translating a non-zero exit into an `err` Result at this single
- * library boundary (ADR-088 / use-result-pattern) rather than letting
+ * library boundary (ADR-088) rather than letting
  * `execFileSync`'s throw escape.
  *
  * @remarks

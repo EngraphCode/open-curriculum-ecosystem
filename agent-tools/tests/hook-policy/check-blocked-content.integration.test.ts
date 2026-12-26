@@ -260,7 +260,7 @@ describe('canonical policy: acceptance-euphemism group (graduated 2026-08-12)', 
       expect.arrayContaining(['.agent/memory/operational/', '.agent/reports/']),
     );
     // The cataloguing home may name the phrases it forbids.
-    expect(acceptance?.exclude_paths).toEqual(expect.arrayContaining(['no-hedging-vocabulary.md']));
+    expect(acceptance?.exclude_paths).toEqual(expect.arrayContaining(['principles.md']));
     expect(acceptance?.citation).toBeTruthy();
     expect(acceptance?.reappraisal).toBeTruthy();
   });

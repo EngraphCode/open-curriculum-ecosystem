@@ -258,7 +258,7 @@ permissions investigation.
 - **The merge tool reads a change's sign-off class, and does not judge it.**
   Before anything else, `merge-bot merge` reads the class from the pull
   request's description
-  ([`production-change-sign-off`](../rules/production-change-sign-off.md)). It
+  ([Production Change Sign-Off](../../docs/engineering/production-change-sign-off.md)). It
   refuses a description that states none, or an unclear one,
   whoever or whatever opened the pull request. It refuses class C (a trust,
   privacy or request-path boundary) and class D with no go-ahead of the owner
@@ -429,6 +429,10 @@ exceptions in the rule
    **never add the app to the bypass actors of any ruleset that can stop a
    merge into the default branch, except a separate one that holds only the
    code-owner review gate** — a bypass-capable bot is the disease this design cures.
+   This holds for a personal bot as for a shared one: it merges what the checks
+   refuse. Propose no ruleset that would make the human engineer's approval
+   needed for every ordinary push, since it stops all sessions while they
+   sleep, and every session must be able to push without them.
 7. Prove it: `pnpm agent-tools merge-bot mint-token --scope pull-request-work` exits 0 and prints a
    token; a merge attempt against a PR with a red required check must be
    REFUSED — that refusal is the feature.

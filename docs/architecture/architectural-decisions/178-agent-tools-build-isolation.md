@@ -128,5 +128,5 @@ This ADR is the host-repo operational application of PDR-055 (CLI
 Affordance-Set Discipline). The substance of build-isolation discipline
 is portable; the host-specific choice (drop the `pnpm -s build`
 prefix from invocation scripts; require explicit build) is the
-operational form. The `use-built-agent-tools-cli` rule is its
-behavioural form.
+operational form. Its behavioural form is in
+`agent-tools/README.md`.

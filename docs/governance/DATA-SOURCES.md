@@ -85,6 +85,19 @@ distinct source.
 | **Licence / attribution**  | **Attribution REQUIRED.** When citing EEF data, include: _"Data derived from the EEF Teaching and Learning Toolkit, Education Endowment Foundation (<https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit>). All impact estimates, cost ratings, and evidence strength ratings are sourced from EEF publications. Users should consult the original EEF strand pages for full detail and the most current figures."_ |
 | **Credits**                | Original research: Higgins, S., Katsipataki, M., Kokotsaki, D., Coleman, R., Major, L.E., & Coe, R. EEF MCP server prototype: John Roberts (Oak National Academy).                                                                                                                                                                                                                                                                                       |
 
+**When you write or change a claim about the EEF data,** which is `EEF_TOOLKIT_DATA` in the file above, in a document, a comment, a plan or code:
+
+- **Name its path in the data, or mark it as your own reasoning.** Leave out a claim that can do neither. Fields,
+  values, vocabularies, mappings, relations and cardinalities are all such claims. That a key stage belongs to a phase,
+  for example, is reasoning: the data holds the two as separate fields. A made-up structure reaches teachers as evidence.
+- **Take the snapshot named above as the one truth,** and make types and lists from it.
+- **Go over the changed claims once after an edit.** Carry nothing over from a deleted or replaced text without grounding
+  it again. State the present design, and name no removed shape in order to reject it.
+
+**When another source overlaps this one,** both stay whole, each the authority for what it is. Do not present one as the
+replacement of the other. Which sources a product draws on is the human engineer's decision, so put a true replacement to
+them as a question. Search a draft for "replacement", "supersede" and "relieve X of carrying" before you show it.
+
 ---
 
 ## Consumers

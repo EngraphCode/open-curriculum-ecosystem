@@ -5,7 +5,7 @@ category: process
 layer: general
 status: provisional
 discovered: 2026-05-21
-proven_in: "Single owner-flagged instance 2026-05-21 during a dispatch-shape verdict: *preferred*, *forbidden*, *required*, *established* used as load-bearing structure carriers when the underlying substance had not been re-derived. The owner's correction was that such words speak as dogma and no longer as reason, which is a fault of its own. Adjacent to but distinct from the no-hedging-vocabulary rule (which targets weak vocabulary that softens claims); this anti-pattern targets strong vocabulary that closes inquiry. A clear answer from the decision lenses, or owner direction, moves the cure to where it is open when it matters (likely an extension making no-hedging bidirectional); it waits for no second instance."
+proven_in: "Single owner-flagged instance 2026-05-21 during a dispatch-shape verdict: *preferred*, *forbidden*, *required*, *established* used as load-bearing structure carriers when the underlying substance had not been re-derived. The owner's correction was that such words speak as dogma and no longer as reason, which is a fault of its own. Adjacent to but distinct from the ban on hedging vocabulary (which targets weak vocabulary that softens claims); this anti-pattern targets strong vocabulary that closes inquiry. A clear answer from the decision lenses, or owner direction, moves the cure to where it is open when it matters (likely the skill reason, beside the ban on hedging, so that it works both ways); it waits for no second instance."
 ---
 
 > **POLARITY: ANTI-PATTERN.** Strong vocabulary that silently performs authority work the agent has not actually done.
@@ -49,7 +49,7 @@ because the vocabulary smuggled the closure past the audit.
 
 ## Sibling: No-Hedging Vocabulary
 
-`.agent/rules/no-hedging-vocabulary.md` targets the **other end**
+The skill `reason`, "A Word in Defence" targets the **other end**
 of the same axis — vocabulary that softens claims past their
 actual confidence. This pattern targets vocabulary that **hardens
 claims past their actual closure**. The two anti-patterns are
@@ -73,7 +73,7 @@ authority vocabulary:
 
 ## Cross-References
 
-- `.agent/rules/no-hedging-vocabulary.md` — sibling discipline at
+- The skill `reason`, "A Word in Defence" — sibling discipline at
   the opposite end of the same axis.
 - [`patterns/citation-as-reasoning-at-moment-of-verdict.md`](citation-as-reasoning-at-moment-of-verdict.md) —
   closely related: dogma-vocabulary often arrives in the same
@@ -81,7 +81,7 @@ authority vocabulary:
   active reasoning step from different angles.
 - This pattern now carries the live trigger: a clear answer from the decision
   lenses, or owner direction, moves the cure to where it is open when it matters
-  (likely an extension of the no-hedging-vocabulary rule to make it
-  bidirectional). It waits for no second instance. The
+  (likely the skill `reason`, beside "A Word in Defence", so that it works
+  both ways). It waits for no second instance. The
   duplicate pending-register body was drained on 2026-05-24 after this home
   was verified.

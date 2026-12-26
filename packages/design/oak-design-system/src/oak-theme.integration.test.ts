@@ -4,7 +4,7 @@
  * behaviour shape — the system under test runs inside the test process
  * against injected fakes, testing-strategy.md §Test Types), so the artefact
  * browsers actually load is what is proven, and no test touches a real
- * global (no-global-state-in-tests / ADR-078). The fakes model the
+ * global (ADR-078). The fakes model the
  * runtime's real collaborators: documentElement attributes, localStorage
  * (including the throwing private-mode shape), and matchMedia's
  * prefers-contrast query.

@@ -25,9 +25,9 @@ barrier:
 > **POLARITY: ANTI-PATTERN.** The failure shape is artefact-only
 > grounding for a deployed surface. The cures are the paired positive
 > moves below. Vendor-docs sibling:
-> `.agent/rules/verify-vendor-call-shapes-at-plan-author-time.md`
-> (that rule verifies the VENDOR's surface; this pattern verifies OUR
-> live surface — the MCP-67 miss held with the vendor rule satisfied).
+> the skill `plan`, its page `special-cases`, "Checked at the source"
+> (that text verifies the VENDOR's surface; this pattern verifies OUR
+> live surface — the MCP-67 miss held with the vendor check satisfied).
 
 ## Failure shape
 

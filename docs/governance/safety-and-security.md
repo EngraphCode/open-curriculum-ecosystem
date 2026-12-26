@@ -333,7 +333,8 @@ can actually be counted (see
 Oak curriculum **content and assets** (lesson images, charts, datasets,
 downloadable files) must be obtained through the **Oak Open Curriculum API /
 generated SDK**, never fetched directly from the raw CDN
-(`cloudinary-res.thenational.academy` or any image origin). The API applies
+(`cloudinary-res.thenational.academy` or any image origin) without the human
+engineer's fresh yes. The API applies
 **Third-Party-Content (TPC) filtering** — it is the surface that guarantees
 content is safe and rights-cleared. The raw CDN is **unfiltered**, so a direct
 fetch bypasses the safety boundary **even when the API itself returned the CDN
@@ -345,10 +346,7 @@ To obtain a curriculum image or asset, use the API/SDK asset path (e.g.
 `get-lessons-assets` then `download-asset`, or the documented asset endpoints).
 If only a raw CDN URL is available and no API path exists, **stop and ask the
 owner** before fetching it. This is the safety rationale behind the standing
-data-sourcing invariant — TPC filtering, not merely provenance. The agent-time
-form is the always-applied
-[`source-curriculum-content-via-api-not-cdn`](../../.agent/rules/source-curriculum-content-via-api-not-cdn.md)
-rule.
+data-sourcing invariant — TPC filtering, not merely provenance.
 
 ### Amplification Vectors
 
