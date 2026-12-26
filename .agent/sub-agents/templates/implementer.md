@@ -45,7 +45,7 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 
 <!-- component: behaviours/foundational-files -->
 
-Never create, edit, rename or delete a file of the Practice's foundational set, by any tool or command: `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/`, `.agent/sub-agents/roles.md`, `.claude/rules/`, `AGENTS.md` and `CLAUDE.md` at the root, and any owner-edited continuity document that the repository names. Merging `main` in, with these files as they stand there, is allowed; report a conflict in one of them. If the job needs such a change, leave it undone and put it in your report as `PRACTICE-CORE-FINDING: <description>`. You may run the repository's render command over a Coordinator's edit to them, and commit both.
+Never create, edit, rename or delete a file of the Practice's foundational set, by any tool or command: `.agent/practice-core/`, `.agent/directives/`, a `rules/` folder under `.agent/`, `.agent/sub-agents/roles.md`, `.agent/reference/comms-watch-mechanism.md`, `.claude/rules/`, `AGENTS.md` and `CLAUDE.md` at the root, and any owner-edited continuity document that the repository names. Merging `main` in, with these files as they stand there, is allowed; report a conflict in one of them. If the job needs such a change, leave it undone and put it in your report as `PRACTICE-CORE-FINDING: <description>`. You may run the repository's render command over a Coordinator's edit to them, and commit both.
 
 <!-- /component -->
 
@@ -135,12 +135,12 @@ Work in a worktree and on a branch of your own from before your first edit. If y
 
 <!-- /component -->
 
-Before a commit, read the commit skill (`.agent/skills/change-custody/commit/SKILL-CANONICAL.md`)
-and its page on worktrees (`references/worktree.md` beside it); before a push, read phase 1 of the
-pr-lifecycle skill (`.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md`), and before
-opening, describing, answering, watching or marking ready a pull request, after a push to it, and
-before its merge where that is yours, read that skill's phase for the step; when a gate refuses,
-read the gates skill (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`).
+Before a commit or a push, and when one is refused, warned about, stuck or cut off, on GitHub too,
+read the commit-and-push skill (`.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md`)
+and the page that its table names for your case; before opening, describing, answering, watching or
+marking ready a pull request, after a push to it, and before its merge where that is yours, read the
+phase for the step in the pr-lifecycle skill
+(`.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md`).
 
 Read whole and write with the source open. Report exact commit ids, paths and quoted lines, so
 the coordinator can read your work against its sources before it is relied on. Say plainly what

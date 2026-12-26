@@ -4,7 +4,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this when you op
 
 ## Phase 2 — Open with a reviewer-facing description
 
-- **Open it** with `pnpm agent-tools merge-bot pull-request open` where the checkout has a bot. Check that the new pull request carries the label that `docs/engineering/pr-label-ledger.md` defines for your bot; if the checkout's configuration gave none, add it by hand. Label at sight one of ours that lacks it.
+- **Open it** with `pnpm agent-tools merge-bot pull-request open` where the clone's primary checkout has a bot set up (a worktree never has one of its own). Check that the new pull request carries the label that `docs/engineering/pr-label-ledger.md` defines for your bot; if the checkout's configuration gave none, add it by hand. Label at sight one of ours that lacks it.
 - **Derive the title and the description from the diff,** in a separate look, before you open and again after a push that reshapes it. Rereading your own summary checks nothing.
   - The title names the most severe thing in the diff. A major version step belongs in it. A pinned commit is checked against its upstream tag, not the comment beside it.
   - Name what the diff touches or removes that the title does not lead a reader to expect.

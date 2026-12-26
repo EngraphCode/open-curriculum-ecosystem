@@ -5,7 +5,7 @@
  * trigger (`situational`), optionally scoped to file globs — and one sentence of what it is
  * for. The declaration is the one source for every projection of the rule: the row in
  * `RULES_INDEX.md` and the Claude and `.agents` adapters. `render-rule-projections.ts` derives them, `pnpm portability:fix` writes them and
- * `pnpm portability:check` recomputes them; none is ever edited by hand (`compute-dont-hope`).
+ * `pnpm portability:check` recomputes them; none is ever edited by hand.
  *
  * The shape is closed: a core rule has no trigger and no globs (it is always loaded, so a
  * scope would be meaningless), and a situational rule always names its trigger.

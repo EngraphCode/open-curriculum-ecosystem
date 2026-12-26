@@ -52,7 +52,7 @@ substance to stale homes.
 ### Step 1 — Open the pass
 
 Open a normal active claim on the substrate-care lane
-(`register-active-areas-at-session-open`) before substantive work begins —
+before substantive work begins —
 that claim is the observable claim on the lane.
 
 ### Step 2 — Survey

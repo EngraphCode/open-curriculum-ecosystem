@@ -1,7 +1,6 @@
 /**
  * Deterministic layer-1 join: group gazetteer-resolved finder instances by fact-key and
- * compute CONFLICT / LATENT. All counting happens here, in code — never in an agent
- * (`.agent/rules/validators-must-recompute-not-just-record.md`).
+ * compute CONFLICT / LATENT. All counting happens here, in code — never in an agent.
  *
  * @remarks
  * Only exact-key joining lives here: instances with `subjectFromGazetteer: true` are

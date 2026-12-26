@@ -12,11 +12,28 @@ description: Fold the coordination branch to main, or cut one by its minted name
 
 ## Applicability
 
-Fold the live coordination branch to main — the full ceremony: ownership-aware dirty-file sweep, merge main in with a stale-capture probe, bot fold PR carrying the product-gravity line and the fold entry, full-condition merge, retirement of the folded branch, word to every other live seat, and a checkpoint-not-closeout loss scan. No successor is cut at the fold: the next branch is cut, in a worktree, when a session has records and no branch of work to put them on (the owner, 2026-12-23). Invoked when the rotation rule's 72-hour trigger is reached and folding now makes sense (the trigger sets no deadline: the owner's word of 2026-12-01), at owner word ("fold", "converge the coordination branch"), or before any boundary that needs the coordination record durable on main.
+Fold the live coordination branch to main — the full ceremony: ownership-aware dirty-file sweep, merge main in with a stale-capture probe, bot fold PR carrying the product-gravity line and the fold entry, full-condition merge, retirement of the folded branch, word to every other live seat, and a checkpoint-not-closeout loss scan. No successor is cut at the fold: the next branch is cut, in a worktree, when a session has records and no branch of work to put them on (the owner, 2026-12-23). Invoked when the 72-hour trigger is reached and folding now makes sense, at owner word ("fold", "converge the coordination branch"), or before any boundary that needs the coordination record durable on main.
 
-Executes the fold whose doctrine lives in
-[`coordination-branch-rotation`](../../../.agent/rules/coordination-branch-rotation.md)
-— the rule owns WHAT and WHEN; this skill owns the ceremony's HOW. The
+**When to fold.** Seventy-two hours after the cut, decide whether to fold now, and say on the message stream which. It is a trigger and no
+deadline (the owner, 2026-12-01: "that is just a trigger, it can rotate earlier if that makes sense, later if that would enable more
+important work to be prioritised").
+
+- **Earlier,** where the branch carries much work or its records are needed on the default branch. **Later,** where more important work
+  comes first, which you name. Not on the clock alone, where it carries nothing beyond the last fold's own records.
+- **Read the date in its name** when a session opens while one is live, and a Coordinator also at each check-in. Past the 72 hours the
+  decision comes before any new work goes on that branch: the Coordinator's, or yours where you work alone. Where the hour matters,
+  take it from the message that announced the branch, and never from its first commit.
+- **Keep one coordination branch at a time.** Merge or replace a second on the day that it is seen: two sets of records grow apart. No
+  other branch may live long.
+- **Keep it easy to fold.** Commit its shared records from time to time, by path, not too often and never letting them build up, and
+  bring the default branch in at quiet times. Read whole each memory or state file that both sides changed, before that merge is
+  committed, and keep what both sides added: a line merge drops entries without a mark.
+
+**The line on what moved.** The fold's pull request and the block that seats the Coordinator each carry one line, `moved for <the
+product's people>: … / moved for the Practice: …`, in the product word of the host (here `teachers`). It names what the fold's window
+delivered on each strand, with no quota and no judgement in it, so that a drift towards work on the Practice itself can be seen at a glance.
+
+The
 Lead Coordinator or, where there is none, the one Coordinator that the others
 have agreed on ("the Lead" below) gives the fold to a lane, whose seat works in the
 coordination worktree, which holds the coordination branch. The primary
@@ -37,15 +54,21 @@ precondition 2 of [`references/fold-start.md`](../../../.agent/skills/coordinati
 Immediately before each push from the coordination worktree, check by name each tracked file
 dirty at that moment, as [precondition 2](../../../.agent/skills/coordination-fold/references/fold-start.md) says.
 
+**Code never goes straight onto this branch,** however small it is and however sure you are. It enters only on another branch, by a pull
+request in which somebody else reviews it before the merge. Code is source, workflows, hooks, settings kept as code, and anything that
+runs or affects the checks. The test is "is this code?", and never "am I confident?". The owner, 2026-07-25, after changed versions of
+dependencies were committed there on the author's own check: "Do not allow code into this repo without a first hand review, not ever".
+Code found there already is taken out at once by `git revert`, and comes back by a pull request of its own.
+
 **The branch carries shared coordination-home state only** — fleet state, doctrine and
 memory surfaces. At the trigger check, read the commits since the cut: a work product with its
 own review contract (a report, a source change, a plan under active edit) belongs on a
 branch of its own, in the lane whose work it is; where no lane has it, the Lead gives it to one at
-claim time. One found already on the
+claim time. One other than code found already on the
 branch is never re-cut out of history; the fold PR names it in §Scope and declares the class
 PDR-140 §Decision gives it: a served document or a plan under active edit is prose-class
 and carries the intake (a served document: records-class, verification point merge); a
-source change is code-class and stays on the review-round state machine, no intake. It
+source change that the fold still carries is code-class and stays on the review-round state machine, no intake. It
 expects the rounds it brings. Worked instance, 2026-09-12: a 470-line exploration report
 committed to the coordination branch drew thirty of the fold's thirty-eight findings, and the fold
 took a day. Second instance, 2026-09-16 to 2026-09-19: a dedicated consolidation's doctrine

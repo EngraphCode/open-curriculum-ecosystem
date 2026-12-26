@@ -217,7 +217,7 @@ export interface CaptureRun {
 /** Capture both sides, then report. The spawned server is reaped on
  *  EVERY path — a thrown Playwright/Node error, a failed reachability
  *  check, or a failed capture must never leave the detached dev process
- *  alive (no-unbounded-host-load; the dev-server module's ownership
+ *  alive (a leaked one loads the host; the dev-server module's ownership
  *  contract: stop() runs here because the handle was received here);
  *  the finally block is the single teardown. */
 export async function captureAndReport(

@@ -3,7 +3,7 @@ fitness_line_target: 140
 fitness_line_limit: 200
 fitness_char_limit: 9000
 fitness_line_length: 100
-split_strategy: 'Keep this surface concise. Per-server detail belongs in the linked rule files (.agent/rules/) or vendor docs. Add a server only when it is part of the sanctioned working set; remove when retired.'
+split_strategy: 'Keep this surface concise. Per-server detail belongs in the linked reference pages or vendor docs. Add a server only when it is part of the sanctioned working set; remove when retired.'
 ---
 
 # MCP Servers for Contributors
@@ -81,4 +81,4 @@ first action is to re-authenticate that server, not to bypass it.
 Add a server when it becomes part of the sanctioned working set. Remove a
 server when it is retired or replaced. Per-server _operational_ detail
 (token rotation, troubleshooting, advanced flags) belongs in the relevant
-rule file, vendor docs, or a dedicated runbook — not here.
+reference page, vendor docs, or a dedicated runbook — not here.

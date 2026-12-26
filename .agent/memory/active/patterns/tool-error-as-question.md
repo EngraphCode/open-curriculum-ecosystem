@@ -125,4 +125,4 @@ pause and name the pattern rather than bypass it a third time.
 - PDR-018 §"Tool error as question" amendment — the meta-pattern's home in Practice doctrine.
 
 [napkin-skill]: ../../../skills/knowledge/field-notes/SKILL-CANONICAL.md#knowledge-preservation-is-absolute--fitness-is-never-a-constraint
-[claims-rule]: ../../../rules/respect-active-agent-claims.md
+[claims-rule]: https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/respect-active-agent-claims.md

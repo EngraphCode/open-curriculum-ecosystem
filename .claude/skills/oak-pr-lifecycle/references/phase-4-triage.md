@@ -28,7 +28,7 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when you decide what 
 
 **On prose and records,** first write one line: which reader, what they would do, what harm. PDR-140 decides when a mend lands; a false observation gets no home, and a true one below the bar is rejected with its reason or put in a home that already exists. A below-bar call on your own record needs one confirming line from another live seat before you sign it. A person's comments are not held back for a batch.
 
-**Analyser findings (Sonar, CodeQL) are cured at source.** The owner: "we don't dismiss issues, we fix them". Never dismissed, suppressed, downgraded or gated around, but for the two exceptions that the Sonar disposition policy records.
+**Analyser findings (Sonar, CodeQL) are cured at source.** The owner: "we don't dismiss issues, we fix them". Never dismissed, suppressed by a comment or otherwise, downgraded or gated around: a dismissed finding is never read again. There are two exceptions and no third, with their bounds in the [Sonar disposition policy](../../../../docs/governance/sonar-disposition-policy.md): the CodeQL query `js/missing-rate-limiting`, excluded in the tracked configuration; and Sonar's S4036, where a tool that the repository needs is called by name and no outside input reaches a shell, marked at the site with the policy's own reason, or under `agent-tools/` held by the one project setting. A finding that ever has no other way out goes to the owner.
 
 **When you mend:**
 

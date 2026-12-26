@@ -85,7 +85,7 @@ function writeEvidence(evidence: readonly string[], streams: MergeStreams): void
  */
 const AFTER_MERGE_LINES = [
   'next: read the pull request once more for reviews and comments that arrived late; cure a real finding on a new branch.',
-  'next: tell the owner it has merged; if the lane is yours, remove its worktree by .agent/rules/worktree-hygiene.md (ignored files first), then run merge-bot retire --branch <name>.',
+  'next: tell the owner it has merged; if the lane is yours, remove its worktree, by .agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md (name what becomes of its ignored files first), then run merge-bot retire --branch <name>.',
 ] as const;
 
 function writeMerged(

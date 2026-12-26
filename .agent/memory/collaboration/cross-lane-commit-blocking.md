@@ -83,7 +83,7 @@ coordinate rather than trying to trim the patch into shape.
 
 - [`parallel-track-pre-commit-gate-coupling.md`](parallel-track-pre-commit-gate-coupling.md)
   names the broader full-tree gate coupling pattern.
-- [`stage-by-explicit-pathspec.md`](../../rules/stage-by-explicit-pathspec.md)
+- [`stage-by-explicit-pathspec.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/stage-by-explicit-pathspec.md)
   forbids broad staging and reinforces the explicit ownership boundary.
-- [`commit/SKILL-CANONICAL.md`](../../skills/change-custody/commit/SKILL-CANONICAL.md)
+- [`commit/SKILL-CANONICAL.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/skills/change-custody/commit/SKILL-CANONICAL.md)
   owns when to commit, in which worktree, staging by path, and the commit message.

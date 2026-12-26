@@ -1,14 +1,14 @@
 # ADR-007: Accept Current Technical Debt as Architectural Markers
 
 > **Superseded**, 25 December 2026. This record no longer holds: relative import
-> violations may not be kept as warnings. The rule
-> [No Warning Toleration](../../../.agent/rules/no-warning-toleration.md), which allows no
+> violations may not be kept as warnings. The page
+> [When a check refuses](../../../.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md#a-warning), which allows no
 > warning in any gate, took its place. Outside the foundations, a relative import inside
 > one package is no violation now ([ADR-041](041-workspace-structure-option-a.md)).
 
 ## Status
 
-Superseded by [No Warning Toleration](../../../.agent/rules/no-warning-toleration.md)
+Superseded by [When a check refuses, "A warning"](../../../.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md#a-warning)
 
 ## Context
 

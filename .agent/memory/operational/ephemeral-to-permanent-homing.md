@@ -163,5 +163,5 @@ phrasings — *"budget consumed"*, *"out of scope"*, *"for later"*,
 - [PDR-014 Consolidation and Knowledge Flow Discipline](../../practice-core/decision-records/PDR-014-consolidation-and-knowledge-flow-discipline.md)
   — the discipline this methodology serves.
 - [the page on a text that stays](../../skills/change-custody/pr-lifecycle/references/a-text-that-stays.md)
-  — the always-applied rule tier counterpart (TSDoc presence, attribution
+  — its counterpart for the text itself (TSDoc presence, attribution
   on adoption, misleading-docs detection).

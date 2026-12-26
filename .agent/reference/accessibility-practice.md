@@ -123,7 +123,7 @@ production build, and `pnpm test:widget:a11y`, the MCP App's widget
 against its Vite dev server in light, dark and forced-colours projects.
 Rendered proof is the visual-verification skill's
 (`.agent/skills/domain-craft/ui-design/visual-verification/`). The gate
-list is the gates skill (`.agent/skills/change-custody/gates/`).
+list is the `check` script of the root `package.json`.
 
 ## References
 

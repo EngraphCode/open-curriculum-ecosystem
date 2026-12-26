@@ -214,11 +214,11 @@ fields:
 - [`collaboration-state-lifecycle.md`][lifecycle] — detailed lifecycle
   recipes for claims, conversations, sidebars, joint decisions, and
   escalations.
-- [`register-active-areas-at-session-open.md`][register-rule] —
+- [`claims-and-identity.md`][register-rule] —
   session-open tripwire rule.
 - [How a team works together][team-cadence] — when a session writes to the shared
   communication log.
-- [`respect-active-agent-claims.md`][respect-rule] — scope-discipline
+- [`claims-and-identity.md`][respect-rule] — scope-discipline
   rule.
 - [`conversation.schema.json`][conversation-schema] and
   [`conversations/`][conversations-dir] — decision-thread contract and
@@ -245,9 +245,9 @@ fields:
 [conversations-dir]: ../../state/collaboration/conversations/
 [escalation-schema]: ../../../agent-tools/src/collaboration-state/schemas/escalation.schema.json
 [escalations-dir]: ../../state/collaboration/escalations/
-[register-rule]: ../../rules/register-active-areas-at-session-open.md
+[register-rule]: ../../skills/start-right/references/claims-and-identity.md
 [team-cadence]: ../../skills/start-right/references/team-cadence.md
-[respect-rule]: ../../rules/respect-active-agent-claims.md
+[respect-rule]: ../../skills/start-right/references/claims-and-identity.md
 [consolidate-7e]: ../../skills/knowledge/graduate/references/steps-7c-7d.md#stale-claim-audit
 [founding-pattern]: ../collaboration/parallel-track-pre-commit-gate-coupling.md
 [p]: ../../plans-backlog-2026-07/agent-tooling/current/multi-agent-collaboration-protocol.plan.md

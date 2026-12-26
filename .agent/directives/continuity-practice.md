@@ -137,7 +137,7 @@ embedded here in the doctrine it enacts):
    stated in another entry agrees) run at the seams between pieces; the split method and its
    checks are step 7 of the dedicated pass (`graduate`, `references/until-done.md`).
 2. **Route by disposition.** Finished and insight-homed → the entry joins the range to
-   archive, but *verify the home holds it first* (the `verify-dont-trust` rule; "it's
+   archive, but *verify the home holds it first* ("it's
    all homed" is a convenient claim to check, not trust). Finished and un-homed → route
    the insight to its permanent home, *then* add it to the range. Live → keep,
    compacted (a compact pointer, not the landing narrative). Compact bloated index-table cells to

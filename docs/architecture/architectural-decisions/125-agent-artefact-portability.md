@@ -152,7 +152,7 @@ Codex reads skills from `.agents/skills/` per its current docs (with parent-walk
 to repo root); `.codex/skills/` is not used.
 
 Codex skills are invoked with `$skill-name` syntax (e.g. `$oak-plan`,
-`$oak-gates`) or selected through Codex's `/skills` built-in; repo-defined
+`$oak-commit-and-push`) or selected through Codex's `/skills` built-in; repo-defined
 workflows are not custom `/` commands. This follows the official
 [Codex skills](https://developers.openai.com/codex/skills) and
 [Codex CLI slash commands](https://developers.openai.com/codex/cli/slash-commands)
@@ -351,7 +351,7 @@ portable thin-wrapper rule surface for platforms that scan `.agents/` directly.
 | `apply-architectural-principles` | All architectural principles via `.agent/rules/apply-architectural-principles.md`                                                                                   |
 | `field-notes-always-active`      | `.agent/rules/field-notes-always-active.md`, a canonical rule that points onward to `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`                        |
 | start-right at session open      | `AGENT.md`'s sentence ("All work MUST start with" a start-right skill), which each platform's entry file sends every session to; the former rule retired 2026-10-04 |
-| `lint-after-edit`                | Lint checking                                                                                                                                                       |
+| `lint-after-edit`                | Lint checking; retired, see `.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md`                                                       |
 
 #### Trigger Content Contract
 

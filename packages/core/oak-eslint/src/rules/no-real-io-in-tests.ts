@@ -223,7 +223,7 @@ const noRealIoInTestsRule: RuleWithReappraisingMessages<MessageId, [NoRealIoInTe
       }),
       processChdirCall: createMessage({
         prohibition:
-          'Tests must not call process.chdir() — mutating the working directory is shared by everything that runs beside the test.',
+          'Tests must not call process.chdir(): the working directory is shared by everything that runs beside the test.',
         reappraisal: 'Inject a path resolver or pass explicit paths instead.',
       }),
       fetchNonLocalhost: createMessage({

@@ -2,7 +2,7 @@
 
 Part of [the `checkpoint` skill](../SKILL.md). Read this before you change the skill's text, or when you cite its origin. No close reads it.
 
-**Governance.** A programme in the [skill-composition hierarchy](../../../../.agent/skills/references/skill-composition.md). Imported and adapted on 2026-07-20 through the inter-practice exchange (PDR-125). The session handoff realises PDR-011; the scan of the scan follows the pattern `bounded-metaloss-recursion`. Conservation is governed by the skill `field-notes`, `never-use-git-to-remove-work` and PDR-046.
+**Governance.** A programme in the [skill-composition hierarchy](../../../../.agent/skills/references/skill-composition.md). Imported and adapted on 2026-07-20 through the inter-practice exchange (PDR-125). The session handoff realises PDR-011; the scan of the scan follows the pattern `bounded-metaloss-recursion`. Conservation is governed by the skill `field-notes`, Invariant 1 of `commit-and-push` and PDR-046.
 
 **It conserves the owner's standing request:** "a full and deep session handoff… a deep scan of the context for what would be lost if the context ceased to exist, followed by a second, deeper, recursive exploration of the metaloss".
 
@@ -50,4 +50,4 @@ Part of [the `checkpoint` skill](../SKILL.md). Read this before you change the s
 | 2026-10-09 | A fold begun before a compaction was cut off in mid-ceremony | Compaction |
 | 2026-12-22 | A handover page would have sent work to closed repositories; its author's scan had missed it | Handoff 11b |
 
-**Why entry points have named additions.** Codex and Linear do not follow `AGENT.md`'s pointer to the rules index, so `AGENTS.md` and `skills.md` name it. The `## Code review` section is what the Codex connector reads.
+**Why entry points have named additions.** The `## Code review` section is what the Codex connector reads.

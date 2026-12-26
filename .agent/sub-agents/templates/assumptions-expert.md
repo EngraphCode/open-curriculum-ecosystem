@@ -172,7 +172,7 @@ Categorise assumptions by type:
 ### Step 3: Hold the plan to the limits
 
 **Limits.** Does the plan need something that this repository forbids? Search `.agent/directives/` and
-`.agent/rules/` for its subject. Two are always a Critical finding against the plan: a layer that keeps
+`.agent/skills/` for its subject. Two are always a Critical finding against the plan: a layer that keeps
 an old contract alive beside its replacement, and any step that turns a gate off, even for a time,
 unless a recorded ruling of the human engineer covers it.
 

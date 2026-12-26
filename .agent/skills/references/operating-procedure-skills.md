@@ -10,7 +10,7 @@ differ.
 A skill is operating procedure when a directive, a line that every session
 loads, or a workflow that opens or closes a session names it. The session did not pick it from the
 skill listing. `AGENT.md` sends every session to `start-right` and
-every commit to `commit`; `checkpoint` offers `retrospective`.
+every commit to `commit-and-push`; `checkpoint` offers `retrospective`.
 
 Two consequences follow.
 
@@ -66,14 +66,13 @@ count.
 
 | Skill | Reached from, or at |
 | --- | --- |
-| `commit` | directive `AGENT`; every commit; reference `cloud-environment-routing` |
+| `commit-and-push` | directive `AGENT`, `agent-collaboration`, `validation-strategy`; every commit and push, and a check that refuses; reference `cloud-environment-routing` |
 | `comms-channels` | a message to another live seat; workflow `graduate`, `start-right` |
 | `complex-merge` | a merge of two branches that have moved far apart |
 | `concept-exploration` | directive `principles` |
 | `graduate` | directive `agent-collaboration`, `continuity-practice`, `operationalisation-contract`; workflow `start-right`, `checkpoint` |
 | `coordination-fold` | a coordination branch 72 hours after its cut |
 | `cricket` | directive `AGENT`; workflow `start-right` |
-| `gates` | directive `validation-strategy`; a gate that refuses |
 | `inter-practice-collaboration` | a session whose worktree and coordination home are in different repositories |
 | `metacognition` | a practice, not a procedure; directive `principles`; workflow `start-right`, `checkpoint` |
 | `field-notes` | the entry files `CLAUDE.md` and `AGENTS.md` |

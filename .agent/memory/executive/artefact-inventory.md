@@ -16,7 +16,6 @@ and the [cross-platform matrix](./cross-platform-agent-surface-matrix.md).
 | Location                                  | Purpose                                                           |
 | ----------------------------------------- | ----------------------------------------------------------------- |
 | `.agent/skills/<name>/SKILL-CANONICAL.md` | Canonical skills (sole user-and-model-invokable workflow surface) |
-| `.agent/rules/*.md`                       | Canonical rules — reinforcements of policy                        |
 | `.agent/directives/*.md`                  | Policy documents (AGENT.md, principles.md, etc.)                  |
 | `.agent/sub-agents/templates/*.md` | Canonical sub-agent prompts (PDR-009), each carrying its declaration in frontmatter: the one source of the adapter surfaces, which are generated outputs and never hand-authored |
 | `.agent/memory/active/patterns/`          | Reusable solutions ([README](../active/patterns/README.md))       |

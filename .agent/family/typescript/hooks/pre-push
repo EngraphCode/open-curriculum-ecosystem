@@ -5,7 +5,7 @@
 # push): the secret scan of the pushed commits, the review cost gate, then the
 # read-only aggregate gate (`pnpm check`, whose end-to-end leg runs every
 # workspace's suite through turbo). The aggregate runs under a host gate slot
-# (no-unbounded-host-load item 6): at most two full gates on the host at once,
+# (the human engineer's ruling of 7 September 2026): at most two full gates on the host at once,
 # and one at a time in a working tree; a blocked push waits and names the
 # gates it waits for (`pnpm agent-tools:gate-slot status` lists them), and a
 # step that holds a slot past thirty minutes is stopped. The agent-tools

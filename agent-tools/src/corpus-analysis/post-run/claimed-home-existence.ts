@@ -12,8 +12,8 @@ import type { CorroborationClaim } from '../real-world-signal.js';
  * repo root.
  *
  * @remarks
- * The meta stage claims home paths under the two corroboration roots, repo-relative
- * (e.g. `.agent/rules/x.md`) or in the absolute form it emits. Checking
+ * The meta stage claims home paths under the corroboration roots, repo-relative
+ * (e.g. `.agent/reference/x.md`) or in the absolute form it emits. Checking
  * them with a bare `existsSync` resolves against the process working directory — the
  * agent-tools workspace under the documented driver usage — so every real home reads
  * as missing. This helper anchors each claim at the supplied repo root instead, via
@@ -71,7 +71,7 @@ function claimedHomeExists(
   input: { readonly home: string; readonly repoRoot: string },
   options: ClaimedHomeOptions,
 ): boolean {
-  // A claim outside the two roots the prompt names (`.git/HEAD`, a directory, an unrelated
+  // A claim outside the roots the prompt names (`.git/HEAD`, a directory, an unrelated
   // file) is never corroboration, existing or not. The root is matched on the claim's
   // repo-relative form (a parent segment resolved first, an absolute claim relativised). The
   // root must itself stay within the repo root, and the claim within the root, so neither a

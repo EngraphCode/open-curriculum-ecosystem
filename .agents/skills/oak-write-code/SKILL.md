@@ -1,6 +1,6 @@
 ---
 name: oak-write-code
-description: Write or change code and tests so that input is checked, failures are typed, each behaviour has one owner and tests hold everywhere. Use when you write, edit or review code, a script, a hook or a test. Not for a red gate (gates).
+description: Write or change code and tests so that input is checked, failures are typed, each behaviour has one owner and tests hold everywhere. Use when you write, edit or review code, a script, a hook or a test. Not for a red gate (commit-and-push).
 ---
 
 <!-- Generated from `.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -10,7 +10,7 @@ description: Write or change code and tests so that input is checked, failures a
 ## Applicability
 
 - **Use when**: you are about to write, change or review code of any size: a module, a script, a hook, a schema or a test.
-- **Not for**: curing what a gate refused (`gates`); proving how a page looks (`visual-verification`).
+- **Not for**: curing what a gate refused (`commit-and-push`); proving how a page looks (`visual-verification`).
 - **Right looks like**: input parsed once where it enters, a failure that its caller can name, and a test that would fail
   on any computer if the behaviour broke.
 - **Wrong looks like**: a cast that quiets the compiler, a second copy with a note, a small script in JavaScript, a test

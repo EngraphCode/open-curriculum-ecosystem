@@ -124,7 +124,7 @@ This directory is governed by:
 
 - [`.agent/directives/agent-collaboration.md`](../directives/agent-collaboration.md)
   — agent-to-agent working model.
-- [`.agent/rules/respect-active-agent-claims.md`](../rules/respect-active-agent-claims.md)
+- [`.agent/skills/start-right/references/claims-and-identity.md`](../skills/start-right/references/claims-and-identity.md)
   — area-consultation tripwire.
 - [`.agent/skills/comms-channels/SKILL-CANONICAL.md`](../skills/comms-channels/SKILL-CANONICAL.md)
   — shared-communication-log usage discipline.

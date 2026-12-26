@@ -17,12 +17,12 @@ push. When a foreign index lock appears in the coordination worktree, read
    worktree: `git switch --detach origin/<default>`, run in it. Every other live seat is told
    first, and the detach is made once each has answered that it is not mid-commit there.
    Silence is no answer, nor is a deadline that has passed; for a session that has closed,
-   whoever `worktree-hygiene` §5 names answers, and for one that is open and silent, the
+   whoever was handed its lane answers, and for one that is open and silent, the
    owner, asked through your Coordinator; until then the worktree stays as it is. The detach carries
    uncommitted files across, and refuses rather than overwrite one. Then run
    `pnpm agent-tools merge-bot retire --branch <folded branch>` in it: it deletes
    the remote branch as the bot, reads it back absent, and then deletes the local one
-   ([`worktree-hygiene`](../../../../.agent/rules/worktree-hygiene.md) §6).
+   ([leaving a worktree](../../../../.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md)).
    Where the remote branch is already gone, it deletes the local names alone.
    On a refusal (exit 3) nothing is deleted: read its reason. Where a tip is not
    merged, `git switch <folded branch>` takes the worktree back; otherwise mend the
@@ -30,7 +30,7 @@ push. When a foreign index lock appears in the coordination worktree, read
    each name, mend the cause and run it again.
    A tip that reads unmerged holds commits made after the merge, or the fold was
    merged by a squash: surface it, and never delete it on that reading. A
-   squash-merged fold is retired by `worktree-hygiene` §6, with the worktree left
+   squash-merged fold is retired as [leaving a worktree](../../../../.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md) says, with the worktree left
    detached, on a recorded comparison of its content with the default branch, since
    `merge-bot retire` refuses it.
    Commits made after the merge go by a lane pull request, from a branch
@@ -45,10 +45,9 @@ push. When a foreign index lock appears in the coordination worktree, read
    only add to what the proof must carry. Nothing is committed in
    the detached worktree: a commit there is on no branch. A file still uncommitted
    there goes, by its writer, to the branch of that writer's work, or to the next
-   coordination branch. The worktree is then retired by `worktree-hygiene` §6.
+   coordination branch. The worktree is then retired as [leaving a worktree](../../../../.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md) says.
    GitHub's auto-delete of a merged head is
-   not relied on: both folded heads of 2026-09-27 survived their merges
-   (`worktree-hygiene` §3). After the fold merges, and again if the default branch
+   not relied on: both folded heads of 2026-09-27 survived their merges. After the fold merges, and again if the default branch
    moves during or just after the ceremony, bring the primary checkout up to date
    (`git merge --ff-only origin/<default>`, run there) and rebuild it promptly: until
    then, the primary's dist and its generated read models run the

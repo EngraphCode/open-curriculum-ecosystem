@@ -86,7 +86,7 @@ runbook ([`continuity-practice.md`](../../.agent/directives/continuity-practice.
 the quality-gate coverage matrix
 ([ADR-121](../architecture/architectural-decisions/121-quality-gate-surfaces.md)).
 
-**Delivered as skills (invocable runbooks):** `oak-gates`, `oak-commit`,
+**Delivered as skills (invocable runbooks):** `oak-commit-and-push`,
 `oak-semantic-merge`, the `oak-start-right` family,
 `oak-update-dependencies` (the dependency-update sweep: advisory cures,
 outdated waves, override floors) — the skill is the runbook's

@@ -412,7 +412,7 @@ artefacts. Every cycle defers to them:
 | Surface | Authority |
 | --- | --- |
 | [`docs/governance/sonar-disposition-policy.md`](../../../../docs/governance/sonar-disposition-policy.md) | Per-rule SAFE/FIXED/FALSE_POSITIVE decision criteria for documented classes; the policy is the source of class-level rationale. Two-Outcome Rule: every finding resolves to FIXED or (FALSE_POSITIVE for issues / SAFE for hotspots). ACCEPTED/ACKNOWLEDGED dispositions are owner-gated and not used in this plan. |
-| [`.agent/rules/never-disable-checks.md`](../../../../.agent/rules/never-disable-checks.md) | No gate is disabled, downgraded, or path-excluded by this plan. Any expansion of the Sonar mechanical encoding (`sonar.issue.ignore.multicriteria`) goes through the policy's Expansion Discipline (policy amendment first, then owner authorisation, then config). |
+| [`.agent/rules/never-disable-checks.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/never-disable-checks.md) | No gate is disabled, downgraded, or path-excluded by this plan. Any expansion of the Sonar mechanical encoding (`sonar.issue.ignore.multicriteria`) goes through the policy's Expansion Discipline (policy amendment first, then owner authorisation, then config). |
 | [`.agent/rules/sonarqube-mcp-instructions.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/sonarqube-mcp-instructions.md) | The Sonar MCP usage guidelines: per-issue dismissals are acceptable when each disposition is grounded in a specific architectural tension at the site, not a labelled category; rule-level disables are an anti-pattern. |
 | [`.agent/rules/consolidate-at-third-consumer.md`](../../../../.agent/rules/consolidate-at-third-consumer.md) | The ESLint config duplication has now reached the third consumer (graph-core / graph-ingest / graph-project, plus oak-design-ink); cycle 9 makes the consolidation move. |
 | [`principles.md` §Code Quality](../../../../.agent/directives/principles.md#code-quality) | "NEVER disable checks" — the durable principle that the policy and the rule operationalise. |
@@ -1185,7 +1185,7 @@ Run before dispatch:
 - CodeQL alert #90: [code-scanning/alerts/90](https://github.com/oaknational/oak-open-curriculum-ecosystem/security/code-scanning/90)
 - SonarCloud PR dashboard: [PR 108](https://sonarcloud.io/dashboard?id=oaknational_oak-open-curriculum-ecosystem&pullRequest=108)
 - Policy: [`docs/governance/sonar-disposition-policy.md`](../../../../docs/governance/sonar-disposition-policy.md)
-- Rule: [`.agent/rules/never-disable-checks.md`](../../../../.agent/rules/never-disable-checks.md)
+- Rule: [`.agent/rules/never-disable-checks.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/never-disable-checks.md)
 - MCP guidelines: [`.agent/rules/sonarqube-mcp-instructions.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/sonarqube-mcp-instructions.md)
 - Consolidate-at-third-consumer: [`.agent/rules/consolidate-at-third-consumer.md`](../../../../.agent/rules/consolidate-at-third-consumer.md)
 - Disposition Ledger discipline: [`/jc-plan` SKILL §Disposition Ledger](../../../../.agent/skills/plan/SKILL-CANONICAL.md)

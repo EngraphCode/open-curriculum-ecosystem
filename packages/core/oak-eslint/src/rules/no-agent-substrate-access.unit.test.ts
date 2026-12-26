@@ -15,7 +15,7 @@ ruleTester.run('no-agent-substrate-access', noAgentSubstrateAccessRule, {
     // A `.agent/` string asserted as data, not read — not flagged.
     {
       filename: APP_TEST_FILE,
-      code: `expect(citation).toBe('.agent/rules/never-disable-checks.md');`,
+      code: `expect(citation).toBe('.agent/rules/example-rule.md');`,
     },
     // An fs read of a non-substrate path — the rule discriminates on the path,
     // not on "any fs read".

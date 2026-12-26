@@ -32,7 +32,7 @@ const gitCannotStart = (): CheckRefFormatRun => ({
 /**
  * The `merge-bot push` front door over injected seams (mint, config, git,
  * token store): the exit map (0=pushed, 1=operational, 2=usage, 3=typed
- * refusal), the never-commit-to-main refusal as behaviour, and the credential
+ * refusal), the refusal of a default branch, and the credential
  * discipline — the token lives in a 0600 file inside a private directory for
  * exactly the push's duration, the child environment carries only that file's
  * PATH (`GH_PUSH_TOKEN_FILE`) for the static credential helper to read, and

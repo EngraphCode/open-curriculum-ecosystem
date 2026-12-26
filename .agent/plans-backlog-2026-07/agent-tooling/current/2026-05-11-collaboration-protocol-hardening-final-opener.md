@@ -179,7 +179,7 @@ assert second derivation returns cached first-derivation name.
 ### R4b — Commit-skill mandates pathspec
 
 Single atomic doc + any helper script change. Update
-[`.agent/skills/change-custody/commit/SKILL-CANONICAL.md`](../../../skills/change-custody/commit/SKILL-CANONICAL.md)
+[`.agent/skills/change-custody/commit/SKILL-CANONICAL.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/skills/change-custody/commit/SKILL-CANONICAL.md)
 to require pathspec input and always issue `git commit -- <pathspec>`.
 Refuse bare `git commit` invocations within the skill flow. Reviewer:
 docs-adr-expert.
