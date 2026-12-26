@@ -84,7 +84,7 @@ graph TB
 
 The principles and learning mechanisms. The First Question ("could it be
 simpler?"), metacognition (the `metacognition` skill), experience
-records (`.agent/experience/`), and the knowledge loop. **Architectural
+records (kept privately), and the knowledge loop. **Architectural
 enforcement** is a core philosophical commitment: preferring physical
 constraints (lint rules, boundary tooling) over human vigilance. **Strict and
 complete, everywhere, all the time** is the operational expression of that
@@ -316,7 +316,8 @@ then choose the home.
   universal patterns recorded as PDRs with `pdr_kind: pattern`; travel with the Core
 - **Rules** — `.agent/directives/principles.md` (authoritative policies) + platform trigger
   adapters (e.g. `.claude/rules/*.md`, `.agents/rules/*.md`)
-- **Experience** — `.agent/experience/` — qualitative records of shifts in understanding
+- **Experience** — the project's private records, never a public repository — qualitative
+  records of shifts in understanding
 - **Explorations** — host exploration tier (see the practice-index bridge) — durable design-space
   documents; cited by ADRs and plans
 
@@ -408,7 +409,6 @@ graph LR
 | `.agent/plans/`                                                            | Plans, of the kinds that the host's planning skill gives, and their templates                                                                                   |
 | `.agent/memory/`                                                           | Institutional memory in three modes (see the host repo's `memory/` README via the practice-index): `active/` — knowledge loop (field notes, patterns); written during sessions; searched when needed. `operational/` — continuity (repo-continuity, threads, tracks); refreshed per session; read at session resume. `executive/` — organisational contract (artefact inventory, reviewer catalogue, platform-surface matrix); refreshed only when artefact architecture evolves; ad-hoc lookup when taking a governed action. |
 | `.agent/state/`                                                            | Live host-local state for operational coordination; collaboration state records shared log entries, active claims, closed claim history, decision threads, sidebars, joint decisions, and escalations. |
-| `.agent/experience/`                                                       | Experiential records across sessions                                                                                                                            |
 | `.agent/skills/`                                                           | Canonical skills — session workflows and passive capabilities (platform-agnostic)                                                                               |
 | `.agent/sub-agents/`                                                       | The roles (`roles.md`, a member of the Core package, always present) and the agent definitions that instantiate them: components and templates (optional until installed) |
 | `.agent/research/`                                                         | Research documents and analysis. May contain a transient `notes/` holding bay (see the host repo's `research/` README via the practice-index)                   |

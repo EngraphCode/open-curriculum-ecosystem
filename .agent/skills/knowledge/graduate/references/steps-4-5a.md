@@ -10,6 +10,9 @@ the experience files, placing a reusable lesson, or reading the skills against t
 
    b. **Stranded insight:** move the technical content to its proper home, and leave a short reflective stub.
 
+   The files are private: state afresh a lesson taken from one, and take nothing private to a person or a project with it
+   into a public repository.
+
    c. **What only several show together:** read the recent files as one set, also when (a) and (b) find nothing. Take
    what emerges to step 5, or to step 7a as an ADR or PDR candidate. This is the most valuable of the three, and the
    easiest to skip.
