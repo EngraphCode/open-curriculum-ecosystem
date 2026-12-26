@@ -1,20 +1,26 @@
 /**
- * The `plans` command: read plans, check them, and print what is wrong, what is
- * in progress, which work is ready, and what blocks the rest.
+ * The `plans` command: read plans, check them, and print what is wrong or, with nothing
+ * wrong, what is in progress, which work is ready, and what the rest waits for.
  *
- * It is given the time and the file system, so nothing here reads a clock or a
- * disk by itself.
+ * It is given the time, the file system, git and a source of chance, so nothing here reads a
+ * clock or a disk by itself.
  *
  * @packageDocumentation
  */
 
 import path from 'node:path';
 
-import { err, ok, type Result } from '@oaknational/result';
+import { ok, type Result } from '@oaknational/result';
 
-import { parseFlags } from '../core/parse-flags.js';
-import { askAnswers, readAnswerQueries } from './answer-queries.js';
-import { hasRules, readOntology, type PlanningGraph } from './build-graph.js';
+import type { GitRunner } from '../coordination/git.js';
+import { askAnswers, askUnderErrors, readAnswerQueries } from './answer-queries.js';
+import {
+  formsOf,
+  hasRules,
+  readOntology,
+  type PlanningGraph,
+  type PlanningOntology,
+} from './build-graph.js';
 import { checkPlans, type PlanCheck } from './check-plans.js';
 import {
   couldNotRun,
@@ -24,99 +30,26 @@ import {
   type CommandResult,
   type CouldNotRunError,
 } from './command-result.js';
-import { readFolder } from './file-system.js';
+import { gather, mayHaveNone, type Gathered } from './gather.js';
 import { inOrder } from './in-order.js';
-import { printAnswers } from './print-answers.js';
-import { onOneLine, printCheck } from './print.js';
+import { repositoryLists } from './list-facts.js';
+import { planWordsOf } from './plan-words.js';
+import { printAnswers, printUnderErrors } from './print-answers.js';
+import { printAlone, printLists } from './print-lists.js';
+import { printMain } from './print-main.js';
+import { onOneLine, printCheck, printDerived } from './print.js';
+import { OWN_ROOT, readFlags, USAGE, type Asked, type AskedRoot } from './read-flags.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
-import { readRoots, type PlanSet, type Root } from './read-roots.js';
+import { stampOntology, stampPlans } from './stamp-command.js';
+import { newId, type Mint } from './uuid-v7.js';
+import type { PlanWriter } from './write-file.js';
 
 /** What the command is run with. */
 export interface PlansCommandInput extends CommandInput {
-  /** The time that the rules are given, as an `xsd:dateTime` with its zone. */
-  readonly now: string;
-}
-
-const OWN_ROOT = { repository: 'open-curriculum-ecosystem', folder: '.agent/plans/tiers' };
-
-const USAGE = `Usage: pnpm agent-tools:plans [--root <repository>=<folder>]... [--map]
-
-Prints which folder each repository's plans are read from. Then it checks the plan files against the
-rules of the planning ontology, and prints what is wrong; what is in progress, and who has taken it;
-what was taken long ago, more than 24 hours or at a time still to come, so that somebody asks; which
-work plans are ready, in the order in which to take them up; what blocks each of the others; and
-what is stated with nobody acting on it. It changes no plan.
-The Coordinator who runs a delivery plan, or a repair that is in none, gives its work out. Work is
-taken when the agent that takes it writes \`taken_by\` and \`taken_at\` in its file, in its first
-commit. Until that commit reaches a checkout, the command there still counts the work as not taken.
-While a file cannot be read, no rule is run and no answer is given.
-A root is a folder of plans. A plan is a file in it, at any depth, whose name ends in .md. A
-README.md and a .DS_Store are passed over. Any other file in a root is refused, and so is a
-symbolic link.
-The rules, the themes and the queries for the answers are read from ${ONTOLOGY_FOLDER}
-in the repository that the command is run in.
-Only the list of themes of that repository is known, so a plan of another repository leaves
-\`themes\` out.
-
-Options (none is required):
-  --root <repository>=<folder>  A repository's name, and the folder that holds its plans: a whole
-                                path, or one from the root of the checkout that the command is run
-                                in. May be given more than once, each time with another name.
-                                Default: ${OWN_ROOT.repository}=${OWN_ROOT.folder}
-  --map                         Print last what serves what, as a nested list of the plans.
-  --help                        Print this.
-
-Exit codes: 0 with no error in a plan, 1 with one, 2 when the check could not be made.
-
-Examples:
-  pnpm agent-tools:plans --root ${OWN_ROOT.repository}=${OWN_ROOT.folder}
-  pnpm agent-tools:plans --root example-plans=/work/example-plans/plans`;
-
-/** A root, and its folder as it was given. */
-interface AskedRoot extends Root {
-  readonly given: string;
-}
-
-function toRoot(text: string, cwd: string): Result<AskedRoot, string> {
-  const at = text.indexOf('=');
-  const folder = text.slice(at + 1);
-  return at < 1 || folder === ''
-    ? err(`Invalid flags: --root is given "${text}". It takes <repository>=<folder>.`)
-    : ok({ repository: text.slice(0, at), folder: path.resolve(cwd, folder), given: folder });
-}
-
-/** What the command is asked to do. */
-interface Asked {
-  /** None when none is given. */
-  readonly roots: readonly AskedRoot[];
-  readonly withMap: boolean;
-}
-
-/** What is asked; `help`; or what is wrong with the flags. */
-function readFlags(argv: readonly string[], cwd: string): Result<Asked | 'help', string> {
-  const flags = parseFlags({
-    args: [...argv],
-    options: {
-      root: { type: 'string', multiple: true },
-      map: { type: 'boolean' },
-      help: { type: 'boolean' },
-    },
-  });
-  if (!flags.ok) {
-    return err(flags.error.message);
-  }
-  if (flags.value.help === true) {
-    return ok('help');
-  }
-  const roots: AskedRoot[] = [];
-  for (const text of flags.value.root ?? []) {
-    const root = toRoot(text, cwd);
-    if (!root.ok) {
-      return root;
-    }
-    roots.push(root.value);
-  }
-  return ok({ roots, withMap: flags.value.map === true });
+  readonly fileSystem: PlanWriter;
+  readonly runGit: GitRunner;
+  /** The time, for the rules that ask for it and for new ids, and chance, for new ids. */
+  readonly mint: Mint;
 }
 
 /** Which folder the plans of each repository are read from, by the repository's name. */
@@ -125,82 +58,154 @@ const rootLines = (roots: readonly AskedRoot[]): readonly string[] =>
     .toSorted((a, b) => inOrder(a.repository, b.repository))
     .map(({ repository, given }) => onOneLine(`${repository} = ${given}`));
 
+/** The lines of each section that has any, with an empty one before it. */
+const apart = (sections: readonly (readonly string[])[]): readonly string[] =>
+  sections.flatMap((lines) => (lines.length === 0 ? [] : ['', ...lines]));
+
 /** The lines of the answers, with an empty one before each section. */
 async function answerLines(
   graph: PlanningGraph,
   withMap: boolean,
-  { cwd, fileSystem, now }: PlansCommandInput,
+  { cwd, fileSystem }: PlansCommandInput,
 ): Promise<Result<readonly string[], CouldNotRunError>> {
   const queries = await readAnswerQueries(cwd, fileSystem);
-  const answers = queries.ok ? askAnswers(graph, queries.value, now) : queries;
+  const answers = queries.ok ? askAnswers(graph, queries.value) : queries;
   if (!answers.ok) {
     return answers;
   }
-  const { map, ...always } = printAnswers(answers.value);
-  const { inProgress, takenLongAgo, ready, notReady, nobodyActing } = always;
-  const sections = [inProgress, takenLongAgo, ready, notReady, nobodyActing];
-  return ok([...sections, ...(withMap ? [map] : [])].flatMap((lines) => ['', ...lines]));
+  const printed = printAnswers(answers.value);
+  const sections = [
+    printed.requests,
+    printed.requestsNotLookedUp,
+    printed.inProgress,
+    printed.ready,
+    printed.notReady,
+    printed.nobodyActing,
+    printed.yielded,
+    printed.unwrittenProofs,
+    printed.withoutAgreement,
+    ...(withMap ? [printed.map] : []),
+  ];
+  return ok(apart(sections));
 }
 
-/** What a check of plans leaves behind: the roots, what is wrong, and the answers where the rules ran. */
+/** The lines of what is known also where a plan breaks a rule. */
+async function linesUnderErrors(
+  graph: PlanningGraph,
+  { cwd, fileSystem }: PlansCommandInput,
+): Promise<Result<readonly string[], CouldNotRunError>> {
+  const queries = await readAnswerQueries(cwd, fileSystem);
+  const known = queries.ok ? askUnderErrors(graph, queries.value) : queries;
+  if (!known.ok) {
+    return known;
+  }
+  const printed = printUnderErrors(known.value);
+  return ok(apart([printed.requests, printed.requestsNotLookedUp, printed.withoutAgreement]));
+}
+
+/** What stands under the errors. With no graph nothing is known, and with an error the requests and the upkeep with no agreement of its own. */
+async function linesUnder(
+  graph: PlanningGraph | undefined,
+  isRight: boolean,
+  withMap: boolean,
+  input: PlansCommandInput,
+): Promise<Result<readonly string[], CouldNotRunError>> {
+  if (graph === undefined) {
+    return ok([]);
+  }
+  return isRight ? answerLines(graph, withMap, input) : linesUnderErrors(graph, input);
+}
+
+/** What a check of plans leaves behind: the roots, what is wrong, and the answers where nothing is. */
 async function report(
   checked: PlanCheck,
+  { lists, main }: Pick<Gathered, 'lists' | 'main'>,
   { roots, withMap }: Asked,
   input: PlansCommandInput,
 ): Promise<CommandResult> {
   const { faults, graph } = checked;
-  const answers = graph === undefined ? ok([]) : await answerLines(graph, withMap, input);
+  const isRight = faults.length === 0;
+  const answers = await linesUnder(graph, isRight, withMap, input);
   if (!answers.ok) {
     return couldNotRun(answers.error);
   }
-  const hasError = faults.some(({ severity }) => severity === 'error');
-  const output = [...rootLines(roots), '', ...printCheck(checked), ...answers.value];
-  return { exitCode: hasError ? 1 : 0, output, errors: [] };
+  const output = [
+    ...rootLines(roots),
+    ...printLists(lists),
+    ...printAlone(lists),
+    ...printMain(main),
+    ...(graph === undefined ? [] : printDerived(graph.derived)),
+    '',
+    ...printCheck(checked),
+    ...answers.value,
+  ];
+  return { exitCode: isRight ? 0 : 1, output, errors: [] };
 }
 
-async function checkPlanSet(
-  plans: PlanSet,
+async function checkGathered(
+  { plans, places, lists, main }: Gathered,
+  ontology: PlanningOntology,
   asked: Asked,
   input: PlansCommandInput,
 ): Promise<CommandResult> {
-  const { cwd, fileSystem, now } = input;
-  const files = await readOntologyFiles(cwd, fileSystem);
+  const now = new Date(input.mint.now).toISOString();
+  const run = { ...plans, lists: repositoryLists({ lists, main }) };
+  const checked = await checkPlans(run, ontology, places, now);
+  if (!checked.ok) {
+    return couldNotRun(checked.error);
+  }
+  return checked.value.rulesRan && !hasRules(ontology)
+    ? couldNotRun(noRuleIn(ONTOLOGY_FOLDER))
+    : report(checked.value, { lists, main }, asked, input);
+}
+
+const NO_PLANS = `This repository has no plans in \`${OWN_ROOT.folder}\`, nor anywhere else. For another repository's, give \`--root <repository>=<whole path>\`.`;
+
+async function runOver(asked: Asked, input: PlansCommandInput): Promise<CommandResult> {
+  const files = await readOntologyFiles(input.cwd, input.fileSystem);
   const ontology = files.ok ? readOntology(files.value) : files;
   if (!ontology.ok) {
     return couldNotRun(ontology.error);
   }
-  const checked = await checkPlans(plans, ontology.value, now);
-  if (!checked.ok) {
-    return couldNotRun(checked.error);
+  const { fileSystem, runGit } = input;
+  const { against } = asked;
+  const words = planWordsOf(ontology.value);
+  if (asked.mode === 'stamp') {
+    const { mint } = input;
+    return stampPlans(asked.roots, { fileSystem, runGit, words, mint, ontology: ontology.value });
   }
-  return checked.value.rulesRan && !hasRules(ontology.value)
-    ? couldNotRun(noRuleIn(ONTOLOGY_FOLDER))
-    : report(checked.value, asked, input);
+  const forms = formsOf(ontology.value);
+  const gathered = await gather(asked, { fileSystem, runGit, against, words, forms });
+  if (!gathered.ok) {
+    return couldNotRun(gathered.error);
+  }
+  const { plans, lists, main } = gathered.value;
+  // Plans that main had and that are all gone are held to the rules, as one that is gone is.
+  const isNoneOnMain = main.every(({ graph }) => graph.pages.size + graph.leftOut.length === 0);
+  return mayHaveNone(asked.roots) && plans.plans.length === 0 && isNoneOnMain
+    ? {
+        exitCode: 0,
+        output: [NO_PLANS, ...printLists(lists), ...printAlone(lists), ...printMain(main)],
+        errors: [],
+      }
+    : checkGathered(gathered.value, ontology.value, asked, input);
 }
 
-async function checkRoots(asked: Asked, input: PlansCommandInput): Promise<CommandResult> {
-  const plans = await readRoots(asked.roots, input.fileSystem);
-  return plans.ok ? checkPlanSet(plans.value, asked, input) : couldNotRun(plans.error);
-}
-
-const NO_PLANS = `This repository has no plans in \`${OWN_ROOT.folder}\`. For another repository's, give \`--root <repository>=<whole path>\`.`;
-
-/** Check the plans of the repository itself, which may have none yet, nor the folder for them. */
-async function checkOwnRoot(asked: Asked, input: PlansCommandInput): Promise<CommandResult> {
-  const folder = path.join(input.cwd, OWN_ROOT.folder);
-  const none: CommandResult = { exitCode: 0, output: [NO_PLANS], errors: [] };
-  const there = await readFolder(input.fileSystem, folder);
-  if (!there.ok && there.error.name === 'missing-file') {
-    return none;
+/** Run over the roots that are asked for, or over the plans of the repository itself. */
+async function runAsked(asked: Asked, input: PlansCommandInput): Promise<CommandResult> {
+  if (asked.mode === 'stamp-ontology') {
+    return stampOntology(input.cwd, input.fileSystem, input.mint);
   }
-  const roots = [{ ...OWN_ROOT, folder, given: OWN_ROOT.folder }];
-  const plans = await readRoots(roots, input.fileSystem);
-  if (!plans.ok) {
-    return couldNotRun(plans.error);
+  if (asked.roots.length > 0) {
+    return runOver(asked, input);
   }
-  return plans.value.plans.length === 0
-    ? none
-    : checkPlanSet(plans.value, { ...asked, roots }, input);
+  const own = {
+    ...OWN_ROOT,
+    folder: path.join(input.cwd, OWN_ROOT.folder),
+    given: OWN_ROOT.folder,
+    inCheckout: { top: input.cwd, plansFolder: `${OWN_ROOT.folder}/` },
+  };
+  return runOver({ ...asked, roots: [own] }, input);
 }
 
 /** Run the command. */
@@ -212,7 +217,9 @@ export async function runPlansCommand(input: PlansCommandInput): Promise<Command
   if (asked.value === 'help') {
     return { exitCode: 0, output: [USAGE], errors: [] };
   }
-  return asked.value.roots.length === 0
-    ? checkOwnRoot(asked.value, input)
-    : checkRoots(asked.value, input);
+  if ('ids' in asked.value) {
+    const output = Array.from({ length: asked.value.ids }, () => newId(input.mint));
+    return { exitCode: 0, output, errors: [] };
+  }
+  return runAsked(asked.value, input);
 }

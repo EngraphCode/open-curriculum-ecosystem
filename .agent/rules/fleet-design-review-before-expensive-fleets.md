@@ -62,9 +62,11 @@ exactly where independent eyes are cheapest.
    replaced with no note.
 3. **Present with the verdicts attached**: the pricing decision (the
    owner's where the spend reaches the project's own limit for asking, or
-   where no limit is written; otherwise that of whoever signs for the
-   work) sees the review's findings, the cures, and the reviewed cost
-   estimate together.
+   where no limit is written; otherwise that of the Coordinator who holds
+   the work) sees the review's findings, the cures, and the reviewed cost
+   estimate together. Where the fleet is an experiment, its design is
+   reviewed and signed as step 4 of the skill `experiment` says before any
+   leg runs, a pilot leg included.
 
 Cheap fleets (a handful of legs, well-trodden shape) do not need this
 ceremony — the rule binds where the spend makes a design defect

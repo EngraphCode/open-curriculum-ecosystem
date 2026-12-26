@@ -1,3 +1,0 @@
-@prefix plan: <https://example.org/oce/planning#> .
-
-plan:Vision plan:folder "visions" .

@@ -153,8 +153,8 @@ artefact:
 - bounded non-trivial work records a simple plan in chat or the touched
   thread record, naming goal, scope, validation, and lifecycle touch
   points;
-- anything larger than one job, or that needs a new yes, uses a plan under
-  `.agent/plans/tiers/`, written with the `plan` skill, which says when work may start.
+- anything larger than one job, or that needs a new yes, uses the `plan` skill, which
+  says where the plan goes and when work may start.
 
 Do not force a repo plan file for every small edit. The requirement is
 that the work shape and validation path are visible before mutation.

@@ -1,0 +1,11 @@
+# Reads the last part of the address of each version, of a text and of an agreement.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject (plan:hasVersion|(plan:hasAgreement/plan:agreesTo)) ?version .
+  FILTER(!REGEX(STR(?version), "^https://example[.]org/oce/planning/version/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"))
+  BIND(sh:Violation AS ?severity)
+  BIND("Each `version` is a UUIDv7 in lower case." AS ?message)
+}

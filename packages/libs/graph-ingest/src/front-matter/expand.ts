@@ -59,7 +59,6 @@ const OPTIONS = { documentLoader: noRemoteDocumentLoader, safe: true };
 
 /** Expand the fields of one plan, with what the program adds, if anything. */
 export async function expandPlan(
-  id: string,
   fields: FrontMatterMap,
   { context, base }: PlanContext,
   added: Readonly<JsonMap> = {},
@@ -67,7 +66,7 @@ export async function expandPlan(
   const plan = {
     ...toJson(fields),
     ...added,
-    '@context': [context, { '@base': `${base}${id}` }],
+    '@context': [context, { '@base': base }],
   };
   try {
     const document = await jsonLdRuntime.expand(plan, OPTIONS);

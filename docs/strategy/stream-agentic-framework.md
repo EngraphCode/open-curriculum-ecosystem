@@ -3,15 +3,13 @@ title: 'Strategy — Stream: the agentic framework (ecosystem, and our own trans
 type: strategy
 status: active
 last_updated: 2026-12-02
-derives_from:
-  - VISION.md
 governed_by:
   - docs/strategy/README.md
 ---
 
 # Stream — the agentic framework (ecosystem, and our own transformation)
 
-_Part of the [Strategy corpus](README.md); derives from the [vision](../../VISION.md).
+_Part of the [Strategy corpus](README.md).
 Serves Oak's **ecosystem** goal — and, inward, our own delivery capability._
 
 The framework has two faces. **Outward:** an openly documented, freely available framework
@@ -92,3 +90,6 @@ See the [measures checkpoint](measures.md).
 > ecosystem streams), and the outward framework serves the ecosystem goal in its own right. No
 > separate rationale is needed; the vision already carries it — the transformation is "how we
 > deliver the mission work" and "worth sharing in its own right".
+>
+> _Dated amendment (2026-12-26): the human engineer ordered the vision page removed. The reason
+> stands in the words quoted here._

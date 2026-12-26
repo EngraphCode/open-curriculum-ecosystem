@@ -1,4 +1,0 @@
-@prefix plan: <https://example.org/oce/planning#> .
-@prefix theme: <https://example.org/oce/theme/> .
-
-theme:lending plan:state plan:active .

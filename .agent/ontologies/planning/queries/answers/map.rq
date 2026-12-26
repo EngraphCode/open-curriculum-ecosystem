@@ -1,0 +1,23 @@
+# What serves what, from each vision down: each plan with the one that it stands under. What restores a
+# criterion stands under the strategic plan that has the criterion, and what restores a thing in use stands
+# under the vision of the repository that holds the thing.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?plan ?title ?parent ?place ?state
+WHERE {
+  ?plan a/rdfs:subClassOf plan:Plan ;
+    plan:title ?title .
+  OPTIONAL {
+    {
+      ?plan ((plan:serves/plan:toPlan)|(plan:restores/plan:toCriterion/^plan:hasCriterion)) ?parent .
+    } UNION {
+      ?plan plan:restores/plan:toThing/plan:readFrom ?repository .
+      ?parent a plan:Vision ;
+        plan:readFrom ?repository .
+    }
+  }
+  OPTIONAL { ?plan (plan:priority|plan:place) ?place }
+  OPTIONAL { ?plan plan:state/rdfs:label ?state }
+}
+ORDER BY ?place ?plan

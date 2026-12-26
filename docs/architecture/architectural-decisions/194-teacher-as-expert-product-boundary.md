@@ -1,6 +1,8 @@
 # ADR-194: Teacher-as-Expert Product Boundary
 
-**Status**: Accepted
+**Status**: Accepted. Amended 2026-12-26: the links to the vision page are taken out, because the
+human engineer ordered that page removed; and the learner-facing boundary, under "Explicitly out of
+scope", points to its own record, ADR-234. No decision changes.
 **Date**: 2026-06-09 (ratified by owner 2026-06-09)
 **Related**:
 [ADR-191](191-deterministic-data-surface-agent-reasons.md)
@@ -18,8 +20,8 @@ that EEF surfaces present options and trade-offs, never recommendations);
 [ADR-058](058-context-grounding-for-ai-agents.md)
 (context grounding — the interpretation-resource scaffold that lets the agent
 reason well over deterministic facts);
-[Vision](../../../VISION.md)
-(Non-Goals — the learner-facing and "not a replacement for Oak's teacher-facing
+the Non-Goals of the repository's vision page as it stood on 2026-06-09
+(the learner-facing and "not a replacement for Oak's teacher-facing
 product" boundaries this principle sits alongside);
 the EEF evidence integration strategy's **R7 — Professional Judgement Framing**
 in `evidence-integration-strategy.md`
@@ -37,7 +39,7 @@ The answer is settled in practice but had no durable home. It lives scattered:
 - as **R7 (Professional Judgement Framing)** in the EEF integration strategy —
   "evidence-informed teaching means teachers use evidence to inform decisions, not
   that algorithms make decisions for them";
-- as a [VISION](../../../VISION.md) Non-Goal — the system is not a
+- as a Non-Goal of the repository's vision page as it then stood — the system is not a
   learner-facing surface and not a replacement for Oak's teacher-facing product;
 - and, for the server only, as
   [ADR-191](191-deterministic-data-surface-agent-reasons.md) (the agent is the
@@ -138,9 +140,9 @@ and offer options; none makes the teacher's decision or instructs them.
 - **The consuming agent's own runtime reasoning** (ranking, weighing, composing
   options for the teacher in conversation) is governed by ADR-191 and is allowed —
   the agent reasons transparently over deterministic facts and the teacher decides.
-- **The learner-facing safeguarding boundary** (VISION Non-Goals — the system is
+- **The learner-facing safeguarding boundary** (a Non-Goal of the vision page when this record was ratified — the system is
   not a surface children interact with directly) is a separate, unchanged
-  decision.
+  decision, recorded in [ADR-234](234-no-direct-learner-surface-before-a-safeguarding-programme.md).
 - **A durable, authored data crosswalk** (e.g. EEF-strand↔curriculum-content
   modelled as graph data) is _data_, not request-time instruction, and is not
   forbidden — exactly as ADR-191 scopes it out.

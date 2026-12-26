@@ -1,55 +1,33 @@
-# The tripwire on an active strategic plan: as many of its delivery plans have ended as its `appetite`, or
-# more, and one of its criteria is still not accepted. It is a warning alone, and closing the strategic plan
-# is the answer to it. This is a query because it compares a count with a field, which no shape here can do.
-#
-# An `appetite` that is no whole number from 1 is the fault of strategic-plan-appetite, and is not counted
-# against. Of two, the larger is read. A plan with a second `state` is the fault of strategic-plan-state.
+# Compares the number of delivery plans started for an active strategic plan with its appetite, where each of them has ended.
 PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-SELECT ?subject ?severity ?message
+SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  {
-    SELECT ?subject (MAX(?stated) AS ?appetite)
-    WHERE {
-      ?subject a plan:StrategicPlan ;
-        plan:appetite ?stated .
-      FILTER(DATATYPE(?stated) = xsd:integer && ?stated >= 1)
-    }
-    GROUP BY ?subject
+  ?subject a plan:StrategicPlan ;
+    plan:state ?active ;
+    plan:appetite ?appetite .
+  ?active rdf:type/rdfs:subClassOf* plan:StartedState .
+  FILTER NOT EXISTS { ?active rdf:type/rdfs:subClassOf* plan:EndedState }
+  FILTER NOT EXISTS {
+    ?underWay a plan:DeliveryPlan ;
+      plan:serves/plan:toPlan ?subject ;
+      plan:state ?now .
+    ?now rdf:type/rdfs:subClassOf* plan:StartedState .
+    FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState }
   }
   {
-    SELECT ?subject (COUNT(?plan) AS ?count) (GROUP_CONCAT(?name; separator="; ") AS ?names)
+    SELECT ?subject (COUNT(DISTINCT ?one) AS ?count)
     WHERE {
-      SELECT ?subject ?plan (MIN(?label) AS ?name)
-      WHERE {
-        ?plan a plan:DeliveryPlan ;
-          plan:serves ?subject ;
-          plan:state ?ended .
-        FILTER(?ended IN (plan:done, plan:stopped))
-        OPTIONAL {
-          ?plan plan:title ?title .
-          FILTER(!isBlank(?title))
-        }
-        BIND(COALESCE(STR(?title), STR(?plan)) AS ?label)
-      }
-      GROUP BY ?subject ?plan
-      ORDER BY ?name ?plan
+      ?one plan:serves/plan:toPlan ?subject ;
+        a plan:DeliveryPlan ;
+        plan:state/rdf:type/rdfs:subClassOf* plan:StartedState .
     }
     GROUP BY ?subject
   }
   FILTER(?count >= ?appetite)
-  ?subject plan:state plan:active .
-  FILTER NOT EXISTS {
-    ?subject plan:state ?other .
-    FILTER(!sameTerm(?other, plan:active))
-  }
-  FILTER EXISTS { ?subject plan:hasCriterion/plan:accepted false }
-  BIND(sh:Warning AS ?severity)
-  BIND(CONCAT(
-    "The appetite of this strategic plan, ", STR(?appetite), ", is reached: ", STR(?count),
-    " of its delivery plans are done or stopped (", ?names,
-    "), and at least one of its `criteria` still has `accepted: false`. First say what the whole plan is for, what it has taken, and whether it is still worth it. Then close it, and put only what is still wanted in new ones."
-  ) AS ?message)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("All ", STR(?appetite), " delivery plans that the `appetite` allows have ended, and this strategic plan is still `active`. End it as `done` or `stopped`, or split it.") AS ?message)
 }

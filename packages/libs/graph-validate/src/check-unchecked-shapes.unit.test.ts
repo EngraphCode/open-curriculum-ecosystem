@@ -190,7 +190,8 @@ describe('the shapes that the engine would accept and not check', () => {
   });
 
   it('accepts what is said beside the rules in other words than those of SHACL', async () => {
-    const shapes = turtle(`${NODE_RULE} ; rdfs:label "a plan" ; rdfs:comment "c" .
+    const shapes = turtle(`${NODE_RULE} ; rdfs:label "a plan" ; rdfs:comment "c" ;
+        <http://purl.org/dc/terms/identifier> "019b56a0-0000-7000-8000-000000000000" .
       ex:Plan a rdfs:Class ; rdfs:subClassOf ex:Thing ; ex:note "n" .`);
 
     expect(await checkShapes({ data: plan, shapes })).toStrictEqual(ok([]));

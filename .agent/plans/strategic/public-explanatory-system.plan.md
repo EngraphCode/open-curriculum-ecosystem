@@ -44,7 +44,8 @@ the README at all is unverified.
   policy and an honest account of what is published.
 - **Developers**: a start that works from a fresh clone.
 - **Connected assistants**: the orientation skill routes them to the README and the vision, so
-  those pages are an input to the product.
+  those pages are an input to the product. (Dated amendment, 2026-12-26: the human engineer ordered
+  the vision page removed, and the skill routes them to the README and the strategy.)
 
 ## The bet
 

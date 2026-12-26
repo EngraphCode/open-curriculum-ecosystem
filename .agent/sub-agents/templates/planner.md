@@ -42,8 +42,7 @@ to copy, the search to make first and the command that checks the plan.
 
 Before you choose a plan's tier, read the `plan` skill
 (`.agent/skills/planning/plan/SKILL-CANONICAL.md`) whole and, where the planning framework is new to
-you, the first part of `references/planning-ontology.md` beside it. The framework is agreed as a
-first sketch and is still a draft. A `*.plan.md` node must pass the plan-node schema
+you, the first part of `references/planning-ontology.md` beside it. A `*.plan.md` node must pass the plan-node schema
 (`.agent/plans/plan-node-schema.md`), and a plan under `.agent/plans/tiers/` the shapes and rule
 queries in `.agent/ontologies/planning/`; where the framework and the schema conflict, say so in
 the plan and in your report, and never rename one thing as another.
@@ -116,7 +115,7 @@ coordinator for in your report.
 
 <!-- component: behaviours/starting-a-runner -->
 
-A runner with no definition has its card as its whole brief: the card leaves it nothing to decide, and says it starts no agent.
+Near deterministic work that a job card describes goes to a runner: `runner-haiku-medium`, `runner-sonnet-low` or `runner-sonnet-medium`, one template on three pinned models and efforts. Its whole prompt is the full path of the card, and the root of each other repository that the card names: add no hint. Pass no model and no effort, unless the design of a comparison says so: either replaces the pinned one. Say in your report which one you started. When it comes back, look at its evidence yourself before you rely on it, each thing it recognised included. Where it stopped, or had to interpret, mend the card, and run it again from the start. Where your platform has none of the three, start a plain agent with `.agent/sub-agents/templates/runner.md` as its instructions.
 
 <!-- /component -->
 

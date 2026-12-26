@@ -166,8 +166,8 @@ this repository.
 - [Data Variances](./DATA-VARIANCES.md) — detailed technical reference for
   subject/key stage differences, transcript availability, and structural
   patterns
-- [Vision](../../VISION.md) — why this repository exists and how we measure
-  impact
+- [Strategy](../strategy/README.md) — what this repository is for, and the
+  [measures](../strategy/measures.md) proposed for its impact
 - [Ontology Data](../../packages/sdks/oak-curriculum-sdk/src/mcp/ontology-data.ts)
   — the domain model in TypeScript (for developers)
 - [Open Curriculum API docs](https://open-api.thenational.academy/) — upstream

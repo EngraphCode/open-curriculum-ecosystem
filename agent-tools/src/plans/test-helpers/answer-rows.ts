@@ -27,12 +27,24 @@ export const originsOf = (
 ): ReadonlyMap<string, { repository: string; path: string }> =>
   new Map(plans.map((plan) => [at(plan), { repository: 'alpha', path: `${plan}.md` }]));
 
-/** A row of `serves.rq`. */
-export function servesRow(plan: string, columns: Readonly<Record<string, string>> = {}): Row {
+/** A row of `candidates.rq`, of `idle.rq` or of `map.rq`. */
+export function planRow(plan: string, columns: Readonly<Record<string, string>> = {}): Row {
   return rowOf({ plan: at(plan), title: `The ${plan}`, ...columns });
 }
 
 /** Rows of every query, none but those given. */
 export function rowsOf(rows: Partial<AnswerRows>): AnswerRows {
-  return { candidates: [], blocked: [], livePlans: [], taken: [], acting: [], serves: [], ...rows };
+  return {
+    requests: [],
+    requestsNotLookedUp: [],
+    candidates: [],
+    blocked: [],
+    livePlans: [],
+    idle: [],
+    yielded: [],
+    unwrittenProofs: [],
+    withoutAgreement: [],
+    map: [],
+    ...rows,
+  };
 }

@@ -36,8 +36,7 @@ usage:UsageEvent a owl:Class ;
     "Its life: it is complete once it is written, and is never changed after. It is written when the session or the agent has finished. Work that follows is in no event."@en ,
     "Who writes it: a program, from the platform's own record of the session. Nobody writes one by hand."@en ,
     "Who reads it: whoever estimates the next piece of work, whoever asks what a plan took, and the checks that judge the times of work on a plan."@en ,
-    "Its relations: it serves at most one plan, it was started by at most one other session, and it continues at most one other session. It holds its own use alone. What a session and all of its agents used is added up by who started whom, and is kept nowhere."@en ;
-  plan:isHomeOf plan:useOfSession .
+    "Its relations: it serves at most one plan, it was started by at most one other session, and it continues at most one other session. It holds its own use alone. What a session and all of its agents used is added up by who started whom, and is kept nowhere."@en .
 
 # ---------------------------------------------------------------- the parts of an event
 

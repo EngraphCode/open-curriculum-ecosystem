@@ -4,26 +4,30 @@
  */
 
 const PREFIX = 'PREFIX plan: <https://example.org/oce/planning#>';
-const NOTHING_BLOCKED = `${PREFIX}
-SELECT ?plan ?reason WHERE { ?plan plan:blockedBy ?reason }`;
 
 export const answerQueries: Readonly<Record<string, string>> = {
+  'requests.rq': `${PREFIX}
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?repository ?standing (false AS ?isTaken) WHERE {
+  ?request a plan:Request ; plan:readFrom ?repository ; plan:standing/rdfs:label ?standing }`,
+  'requests-not-looked-up.rq': `${PREFIX}
+SELECT ?plan ?title ?id WHERE { ?plan plan:title ?title ; plan:asksFor ?id }`,
   'candidates.rq': `${PREFIX}
 SELECT ?plan ?title WHERE { ?plan a plan:WorkPlan ; plan:title ?title }`,
-  'blocked-missing.rq': NOTHING_BLOCKED,
-  'blocked-ordering.rq': NOTHING_BLOCKED,
-  'blocked-pull-request.rq': NOTHING_BLOCKED,
-  'blocked-conflict.rq': NOTHING_BLOCKED,
+  'blocked.rq': `${PREFIX}
+SELECT ?plan ?title ?reason ?other ?otherTitle WHERE { ?plan plan:blockedBy ?reason }`,
   'live-plans.rq': `${PREFIX}
-SELECT ?plan ?title (1 AS ?open) (0 AS ?taken) (0 AS ?closed) WHERE {
+SELECT ?plan ?title (1 AS ?open) (0 AS ?done) (0 AS ?stopped) WHERE {
   ?plan a plan:DeliveryPlan ; plan:title ?title }`,
-  'taken.rq': `${PREFIX}
-SELECT ?plan ?title (CONCAT("Ash since ", STR(?at)) AS ?detail) (?at < <urn:value:now> AS ?longAgo) ?under
-WHERE { ?plan plan:takenAt ?at ; plan:title ?title ; plan:serves ?under }`,
-  'acting.rq': `${PREFIX}
+  'idle.rq': `${PREFIX}
 SELECT ?plan ?title WHERE { ?plan a plan:StrategicPlan ; plan:title ?title }`,
-  'serves.rq': `${PREFIX}
-SELECT ?plan ?title ?top ?parent ?order WHERE {
-  ?plan plan:title ?title . OPTIONAL { ?plan plan:serves ?parent }
-  OPTIONAL { ?plan a plan:DeliveryPlan . BIND("restores" AS ?top) } }`,
+  'yielded.rq': `${PREFIX}
+SELECT ?plan ?title ?alone WHERE { ?plan plan:yieldedPlace ?title BIND(true AS ?alone) }`,
+  'unwritten-proofs.rq': `${PREFIX}
+SELECT ?plan ?title ("It is lent." AS ?criterion) ("test" AS ?kind) ("alpha/tests/a.test.ts" AS ?file) WHERE { ?plan a plan:DeliveryPlan ; plan:title ?title }`,
+  'without-an-agreement.rq': `${PREFIX}
+SELECT ?plan ?title ("bug fix" AS ?kind) ("open" AS ?state) ?thing ?thingTitle (false AS ?covered) WHERE {
+  ?plan plan:restores/plan:toThing ?thing ; plan:title ?title . ?thing plan:title ?thingTitle }`,
+  'map.rq': `${PREFIX}
+SELECT ?plan ?title ?parent WHERE { ?plan plan:title ?title . OPTIONAL { ?plan plan:serves ?parent } }`,
 };

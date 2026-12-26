@@ -1,0 +1,2889 @@
+{
+  "cases": [
+    {
+      "rule": "ontology-ids",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#thing-in-use-title)"
+          ],
+          "changes": [
+            {
+              "ontology": "thing-in-use.ttl",
+              "from": "  dcterms:identifier \"01a2aeb8-0b0c-7b44-8e99-10ebd17704ff\" ;\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": " dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ;",
+              "to": ""
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#advisory)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#advisory)",
+            "in no plan (https://example.org/oce/planning#appetite)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "01a2ae99-3b9c-74d5-9f3c-830acf20f080",
+              "to": "01a2ae99-3b9c-7339-ad5c-27acb400e852"
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#advisory)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "01a2ae99-3b9c-74d5-9f3c-830acf20f080",
+              "to": "10d08b81-8299-43fe-b03a-3dbfab1374af"
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#advisory)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "\"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;",
+              "to": "\"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" , \"01a2ae99-3b9c-74d5-9f3c-830acf20f081\" ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#onMain)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "  dcterms:identifier \"01a2afde-949e-7128-86a7-bc80b6e2a073\" ;\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "  dcterms:identifier \"01a2ae99-3b92-737a-8a63-cd4629087909\" ;\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "  dcterms:identifier \"01a2ae99-3b92-73ae-bc42-738a4df0857c\" ;\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#serves)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "  dcterms:identifier \"01a2ae99-3b98-702b-8973-f9f5ed0fee49\" ;\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#stopped)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "  dcterms:identifier \"01a2ae99-3b95-796e-a874-1ffba1ee1e5a\" ;\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#ontology-ids)"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/ontology.ttl",
+              "from": "  dcterms:identifier \"01a2ae9d-fa71-7aab-9adf-97a096b6e192\" ;\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/theme/lending)"
+          ],
+          "changes": [
+            {
+              "ontology": ".agent/ontologies/planning/cases/themes.ttl",
+              "from": "  dcterms:identifier \"01a2b000-0000-7000-8000-00000000e002\" ;\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/themes/example)"
+          ],
+          "changes": [
+            {
+              "ontology": ".agent/ontologies/planning/cases/themes.ttl",
+              "from": "  dcterms:identifier \"01a2b000-0000-7000-8000-00000000e001\" ;\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "01a2ae99-3b9c-74d5-9f3c-830acf20f080",
+            "to": "01a2ae99-3b9c-74d5-9f3c-830acf20f081"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "01a2afde-949e-7128-86a7-bc80b6e2a073",
+            "to": "01a2afde-949e-7128-86a7-bc80b6e2a070"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ontology-properties",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#advisory)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The critical advisory, by its number or its address on a public list of advisories.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;\n  rdfs:range xsd:string ;\n  skos:example \"https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\" .",
+              "to": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The critical advisory, by its number or its address on a public list of advisories.\"@en ;\n  rdfs:range xsd:string ;\n  skos:example \"https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\" ."
+            }
+          ],
+          "also": [
+            "ontology-version at all plans",
+            "closed-lists-match at in no plan (https://example.org/oce/planning-shapes#delivery-plan-no-other)",
+            "closed-lists-match at in no plan (https://example.org/oce/planning-shapes#work-plan-no-other)",
+            "closed-lists-match at in no plan (https://example.org/oce/planning-shapes#job-card-no-other)"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#advisory)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The critical advisory, by its number or its address on a public list of advisories.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;\n  rdfs:range xsd:string ;\n  skos:example \"https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\" .",
+              "to": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The critical advisory, by its number or its address on a public list of advisories.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;\n  rdfs:comment \"None\" ;\n  skos:example \"https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\" ."
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#serves)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:serves a owl:ObjectProperty ;\n",
+              "to": "plan:serves a owl:ObjectProperty ;\n  owl:inverseOf plan:isServedBy ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#serves)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:serves a owl:ObjectProperty ;\n",
+              "to": "plan:isServedBy owl:inverseOf plan:serves .\n\nplan:serves a owl:ObjectProperty ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "# ---------------- the sections of a page\n",
+            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
+          },
+          {
+            "ontology": "vision.ttl",
+            "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
+            "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:colour"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ontology-version",
+      "refused": [
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "How early the work",
+              "to": "How soon the work"
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/order.ttl",
+              "from": "# What comes before what",
+              "to": "# What stands before what"
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "version.ttl",
+              "from": "and nobody edits it by hand",
+              "to": "and no person edits it by hand"
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "version.ttl",
+              "from": "<https://example.org/oce/planning> owl:versionIRI",
+              "to": "# <https://example.org/oce/planning> owl:versionIRI"
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "version.ttl",
+              "from": "<https://example.org/oce/planning> owl:versionIRI",
+              "to": "<https://example.org/oce/planning> owl:versionIRI <https://example.org/oce/planning/version/01a2b000-0000-7000-8000-000000000000> .\n<https://example.org/oce/planning> owl:versionIRI"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "How early the work",
+            "to": "How soon the work"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ontology-levels",
+      "refused": [
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "  plan:maxLines 40 ;\n  plan:maxCharacters 2000 ;\n",
+              "to": "  plan:maxCharacters 2000 ;\n"
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "  plan:maxLines 40 ;\n  plan:maxCharacters 2000 ;\n",
+              "to": "  plan:maxLines 40 , 50 ;\n  plan:maxCharacters 2000 ;\n"
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "  plan:maxLines 40 ;\n  plan:maxCharacters 2000 ;\n",
+            "to": "  plan:maxLines 50 ;\n  plan:maxCharacters 2000 ;\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ontology-rules",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;\n  sh:severity sh:Violation .",
+              "to": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  sh:severity sh:Violation ."
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;\n  sh:severity sh:Violation .",
+              "to": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;\n  sh:severity sh:Warning ."
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;",
+              "to": "rdfs:comment \"\" ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;",
+              "to": "rdfs:comment \" \" ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;",
+              "to": "rdfs:comment rdfs:label ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" ;",
+              "to": "rdfs:comment \"Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.\" , \"\" ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "rules/order.ttl",
+            "from": "Follows what must end before each plan",
+            "to": "Reads, from each plan on, what it waits for"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "closed-lists-match",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#vision-no-other)"
+          ],
+          "changes": [
+            {
+              "ontology": "vision.ttl",
+              "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
+              "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:priority"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#vision-no-other)"
+          ],
+          "changes": [
+            {
+              "ontology": "vision.ttl",
+              "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
+              "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:colour"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "term-not-declared at in no plan (https://example.org/oce/planning-shapes#vision-no-other)"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#proof-no-other)"
+          ],
+          "changes": [
+            {
+              "ontology": "parts.ttl",
+              "from": "rule:proof-no-other a sh:NodeShape ;\n",
+              "to": "rule:proof-text a sh:PropertyShape ;\n  dcterms:identifier \"01a2af78-21d9-7ae0-82c6-1c7ecf49eefa\" ;\n  rdfs:comment \"Counts the values.\" ;\n  sh:path plan:text ; sh:maxCount 1 ;\n  sh:severity sh:Violation ;\n  sh:message \"Give one.\" .\n\nrule:proof-no-other a sh:NodeShape ;\n"
+            },
+            {
+              "ontology": "parts.ttl",
+              "from": "    rdf:type plan:proofKind plan:shows plan:runs\n  ) ;\n",
+              "to": "    rdf:type plan:proofKind plan:shows plan:runs\n  ) ;\n  sh:property rule:proof-text ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#vision-no-other)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "# ---------------- the sections of a page\n",
+              "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#job-card-no-other)"
+          ],
+          "changes": [
+            {
+              "ontology": "job-card.ttl",
+              "from": "plan:hasTheme plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasStep",
+              "to": "plan:hasTheme plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:hasStep"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#job-card-no-other)"
+          ],
+          "changes": [
+            {
+              "ontology": "job-card.ttl",
+              "from": "plan:hasTheme plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasStep",
+              "to": "plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasStep"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "parts.ttl",
+              "from": "rule:file-link-no-other a sh:NodeShape ;\n",
+              "to": "rule:file-link-one-path a sh:PropertyShape ;\n  dcterms:identifier \"01a2af78-230a-7e1f-88e6-0f467a65eb66\" ;\n  rdfs:comment \"Counts the values.\" ;\n  sh:path plan:path ; sh:minCount 1 ;\n  sh:severity sh:Violation ;\n  sh:message \"Give one.\" .\n\nrule:file-link-no-other a sh:NodeShape ;\n"
+            },
+            {
+              "ontology": "parts.ttl",
+              "from": "  sh:targetClass plan:FileLink ;\n  sh:closed true ;\n",
+              "to": "  sh:targetClass plan:FileLink ;\n  sh:property rule:file-link-one-path ;\n  sh:closed false ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Version a owl:Class ;\n",
+              "to": "plan:Pigment a owl:Class ;\n  dcterms:identifier \"01a2af7d-6a9a-7f82-8858-9e47e6ba83c8\" ;\n  rdfs:label \"Pigment\"@en ;\n  rdfs:subClassOf plan:Part ;\n  skos:definition \"What gives a colour.\"@en .\n\nplan:Version a owl:Class ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Version a owl:Class ;\n",
+              "to": "plan:Pigment a owl:Class ;\n  dcterms:identifier \"01a2af7d-6a9a-7f82-8858-9e47e6ba83c8\" ;\n  rdfs:label \"Pigment\"@en ;\n  skos:definition \"What gives a colour.\"@en .\n\nplan:Version a owl:Class ;\n"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "# ---------------- the sections of a page\n",
+              "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Pigment ;\n  rdfs:range xsd:string .\n\n# ---------------- the sections of a page\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#work-plan-no-other)"
+          ],
+          "changes": [
+            {
+              "ontology": "work-plan.ttl",
+              "from": "    rdf:type plan:title plan:hasVersion\n",
+              "to": "    rdf:type dcterms:identifier plan:title plan:hasVersion\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#state-step-no-other)"
+          ],
+          "changes": [
+            {
+              "ontology": "ontology.ttl",
+              "from": "plan:toState plan:asksFor\n",
+              "to": "plan:toState plan:asksFor plan:title\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "# ---------------- the sections of a page\n",
+            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
+          },
+          {
+            "ontology": "vision.ttl",
+            "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
+            "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:colour"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "parts.ttl",
+            "from": "rule:proof-no-other a sh:NodeShape ;\n",
+            "to": "rule:proof-runs-once a sh:PropertyShape ;\n  dcterms:identifier \"01a2af78-2276-7f88-8781-7c54178e399d\" ;\n  rdfs:comment \"Counts the values.\" ;\n  sh:path plan:runs ; sh:maxCount 1 ;\n  sh:severity sh:Violation ;\n  sh:message \"Give one.\" .\n\nrule:proof-no-other a sh:NodeShape ;\n"
+          },
+          {
+            "ontology": "parts.ttl",
+            "from": "    rdf:type plan:proofKind plan:shows plan:runs\n  ) ;\n",
+            "to": "    rdf:type plan:proofKind plan:shows\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "term-not-declared",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#page-title)"
+          ],
+          "changes": [
+            {
+              "ontology": "page-title.rq",
+              "from": "  FILTER NOT EXISTS { ?subject plan:pageHeading ?title }\n",
+              "to": "  FILTER NOT EXISTS { ?subject plan:pageHeading ?title }\n  OPTIONAL { GRAPH plan:onMain { ?subject plan:titel ?was } }\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "plan:toPlan/plan:state plan:named",
+              "to": "plan:toPlan/plan:stat plan:named"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "plan:toPlan/plan:state plan:named",
+              "to": "plan:toPlan/plan:state plan:name"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "state-by-hand at in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "a plan:WorkPlan ;",
+              "to": "a plan:Workplan ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "plan:toPlan/plan:state plan:named",
+              "to": "plan:toPlan/<https://example.org/oce/planning#stat> plan:named"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "PREFIX plan: <https://example.org/oce/planning#>",
+              "to": "PREFIX plan: <https://example.org/oce/planing#>"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "state-by-hand at in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "PREFIX plan: <https://example.org/oce/planning#>",
+              "to": "BASE <https://example.org/oce/>\nPREFIX plan: <https://example.org/oce/planning#>"
+            },
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "plan:toPlan/plan:state plan:named",
+              "to": "plan:toPlan/<planning/stat> plan:named"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#work-plan-parent)"
+          ],
+          "changes": [
+            {
+              "ontology": "work-plan.ttl",
+              "from": "[ sh:path plan:hasAgreement ; sh:maxCount 0 ]",
+              "to": "[ sh:path plan:hasAgrement ; sh:maxCount 0 ]"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#work-plan-parent)"
+          ],
+          "changes": [
+            {
+              "ontology": "work-plan.ttl",
+              "from": "( plan:criticalAdvisory plan:bugFix plan:maintenance )",
+              "to": "( plan:criticalAdvisary plan:bugFix plan:maintenance )"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "rdfs:subClassOf* plan:DroppedState",
+              "to": "rdfs:subClasOf* plan:DroppedState"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#work-plan-parent)"
+          ],
+          "changes": [
+            {
+              "ontology": "work-plan.ttl",
+              "from": "[ sh:path plan:hasAgreement ; sh:maxCount 0 ]",
+              "to": "[ sh:path dcterms:titel ; sh:maxCount 0 ]"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-answers#blocked)"
+          ],
+          "changes": [
+            {
+              "ontology": "queries/answers/blocked.rq",
+              "from": "plan:title ?title .",
+              "to": "plan:titel ?title ."
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "borrowed-terms.ttl",
+              "from": "owl:Thing a plan:BorrowedTerm",
+              "to": "rdfs:subClasOf a plan:BorrowedTerm .\nowl:Thing a plan:BorrowedTerm"
+            },
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "rdfs:subClassOf* plan:DroppedState",
+              "to": "rdfs:subClasOf* plan:DroppedState"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#named-with-work-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "borrowed-terms.ttl",
+              "from": "owl:Thing a plan:BorrowedTerm",
+              "to": "plan:stat a plan:BorrowedTerm ; rdfs:comment \"None.\" .\nowl:Thing a plan:BorrowedTerm"
+            },
+            {
+              "ontology": "named-with-work-plans.rq",
+              "from": "plan:toPlan/plan:state plan:named",
+              "to": "plan:toPlan/plan:stat plan:named"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "borrowed-terms.ttl",
+              "from": "owl:Thing a plan:BorrowedTerm",
+              "to": "rdfs:seeAlso a plan:BorrowedTerm ; rdfs:comment \"\" .\nowl:Thing a plan:BorrowedTerm"
+            },
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "rdfs:subClassOf* plan:DroppedState",
+              "to": "(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "borrowed-terms.ttl",
+              "from": "owl:Thing a plan:BorrowedTerm",
+              "to": "rdfs:seeAlso a plan:BorrowedTerm ; rdfs:comment \" \" .\nowl:Thing a plan:BorrowedTerm"
+            },
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "rdfs:subClassOf* plan:DroppedState",
+              "to": "(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "borrowed-terms.ttl",
+              "from": "owl:Thing a plan:BorrowedTerm",
+              "to": "rdfs:seeAlso a plan:BorrowedTerm ; rdfs:comment rdfs:label .\nowl:Thing a plan:BorrowedTerm"
+            },
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "rdfs:subClassOf* plan:DroppedState",
+              "to": "(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "page-title.rq",
+            "from": "  FILTER NOT EXISTS { ?subject plan:pageHeading ?title }\n",
+            "to": "  FILTER NOT EXISTS { ?subject plan:pageHeading ?title }\n  OPTIONAL { GRAPH plan:onMain { ?subject plan:title ?was } }\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "named-with-work-plans.rq",
+            "from": "plan:toPlan/plan:state plan:named",
+            "to": "plan:toPlan/<https://example.org/oce/planning#state> plan:named"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "named-with-work-plans.rq",
+            "from": "# Reads the state",
+            "to": "# Reads `plan:stat`, the state"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "# ---------------- the sections of a page\n",
+            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
+          },
+          {
+            "ontology": "vision.ttl",
+            "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
+            "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:colour"
+          },
+          {
+            "ontology": "named-with-work-plans.rq",
+            "from": "a plan:WorkPlan ;",
+            "to": "a plan:WorkPlan ; !plan:colour ?colour ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "parts.ttl",
+            "from": "rule:proof-no-other a sh:NodeShape ;\n",
+            "to": "rule:proof-runs-once a sh:PropertyShape ;\n  dcterms:identifier \"01a2af78-2276-7f88-8781-7c54178e399d\" ;\n  rdfs:comment \"Counts the values.\" ;\n  sh:path plan:runs ; sh:maxCount 1 ;\n  sh:severity sh:Violation ;\n  sh:message \"Give one.\" .\n\nrule:proof-no-other a sh:NodeShape ;\n"
+          },
+          {
+            "ontology": "parts.ttl",
+            "from": "    rdf:type plan:proofKind plan:shows plan:runs\n  ) ;\n",
+            "to": "    rdf:type plan:proofKind plan:shows\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "borrowed-terms.ttl",
+            "from": "owl:Thing a plan:BorrowedTerm",
+            "to": "sh:datatype a plan:BorrowedTerm ; rdfs:comment \"The type of each value.\" .\n<http://www.w3.org/2001/XMLSchema#string> a plan:BorrowedTerm ; rdfs:comment \"The type of a text.\" .\nowl:Thing a plan:BorrowedTerm"
+          },
+          {
+            "ontology": "plan.ttl",
+            "from": "sh:path plan:title ; sh:minCount 1 ;",
+            "to": "sh:path plan:title ; sh:datatype <http://www.w3.org/2001/XMLSchema#string> ; sh:minCount 1 ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "borrowed-terms.ttl",
+            "from": "owl:Thing a plan:BorrowedTerm",
+            "to": "rdfs:seeAlso a plan:BorrowedTerm ; rdfs:comment \"Where a reader finds more.\" .\nowl:Thing a plan:BorrowedTerm"
+          },
+          {
+            "ontology": "waits-for-dropped.rq",
+            "from": "rdfs:subClassOf* plan:DroppedState",
+            "to": "(rdfs:subClassOf|rdfs:seeAlso)* plan:DroppedState"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ontology-states",
+      "refused": [
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:WorkPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:WorkPlanState ] .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanNewToOpen)",
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanNewToDone)",
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanNewToStopped)",
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanOpenToDone)",
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanOpenToStopped)",
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanDoneToReopened)",
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanReopenedToDone)",
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanReopenedToStopped)",
+            "ontology-states at in no plan (https://example.org/oce/planning#reopened)"
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:WorkPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:WorkPlanState ] .\n",
+              "to": "plan:WorkPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:WorkPlanState ] .\nplan:WorkPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:DeliveryPlanState ] .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "ontology-steps at all plans"
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "work-plan.ttl",
+              "from": "sh:class plan:WorkPlanState",
+              "to": "sh:class plan:State"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:met a plan:InitiativeState , plan:EndedState ;",
+              "to": "plan:met a plan:InitiativeState ;"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:retired a plan:InitiativeState , plan:DroppedState ;",
+              "to": "plan:retired a plan:InitiativeState ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:sketch a plan:StrategicPlanState ;",
+              "to": "plan:sketch a plan:StrategicPlanState , plan:StartedState ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#paused)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:open a plan:WorkPlanState , plan:JobCardState ;\n",
+              "to": "plan:paused a plan:State ;\n  dcterms:identifier \"01a2afb0-1f3e-7c55-9a41-6d2b8e07c913\" ;\n  rdfs:label \"paused\"@en ;\n  skos:definition \"Put aside for a while.\"@en .\n\nplan:open a plan:WorkPlanState , plan:JobCardState ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:open a plan:WorkPlanState , plan:JobCardState ;\n",
+            "to": "plan:paused a plan:WorkPlanState , plan:StartedState ;\n  dcterms:identifier \"01a2afb0-1f3e-7c55-9a41-6d2b8e07c913\" ;\n  rdfs:label \"paused\"@en ;\n  skos:definition \"Put aside for a while.\"@en .\n\nplan:open a plan:WorkPlanState , plan:JobCardState ;\n"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+            "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\nplan:workPlanOpenToPaused a plan:AllowedStep ; dcterms:identifier \"01a2afb4-5c21-7d08-b3e6-1f90a7c4d2e5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:paused .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:met a plan:InitiativeState , plan:EndedState ;",
+            "to": "plan:met a plan:InitiativeState ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ontology-steps",
+      "refused": [
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:strategicPlanNewToSketch a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6162-708b-86b5-dce728008150\" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:new ; plan:toState plan:sketch .\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:strategicPlanActiveToSketch a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6162-7a06-8819-f887c9b0801e\" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:active ; plan:toState plan:sketch .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanNewToOpen a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-7796-be20-6c8e4827ffb2\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:new ; plan:toState plan:open .\nplan:workPlanNewToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-7c96-a8f4-01330158f76d\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:new ; plan:toState plan:done .\nplan:workPlanNewToStopped a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-7533-9b28-b196f4e73cdf\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:new ; plan:toState plan:stopped .\nplan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\nplan:workPlanOpenToStopped a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-724e-b711-d8f741495960\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:stopped .\nplan:workPlanDoneToReopened a plan:AllowedStep ; dcterms:identifier \"01a2b179-cb26-7cc9-846a-669b71c45c96\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:done ; plan:toState plan:reopened .\nplan:workPlanReopenedToDone a plan:AllowedStep ; dcterms:identifier \"01a2b179-cb26-7b1a-a35f-4efb95754982\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:reopened ; plan:toState plan:done .\nplan:workPlanReopenedToStopped a plan:AllowedStep ; dcterms:identifier \"01a2b179-cb26-7e6e-bc6a-eb9136d390dc\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:reopened ; plan:toState plan:stopped .\n",
+              "to": ""
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToStopped plan:asksFor plan:renewedAgreement .\nplan:workPlanReopenedToStopped plan:asksFor plan:renewedAgreement .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:live ; plan:toState plan:done .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:met .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanDoneToNew)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\nplan:workPlanDoneToNew a plan:AllowedStep ; dcterms:identifier \"01a2afb4-5c21-7d08-b3e6-1f90a7c4d2e5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:done ; plan:toState plan:new .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:done ; plan:toState plan:done .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)",
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDoneToo)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\nplan:workPlanOpenToDoneToo a plan:AllowedStep ; dcterms:identifier \"01a2afb4-5c21-7d08-b3e6-1f90a7c4d2e5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:strategicPlanActiveToSketch a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6162-7a06-8819-f887c9b0801e\" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:active ; plan:toState plan:sketch .\n",
+            "to": ""
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+            "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\nplan:workPlanStoppedToOpen a plan:AllowedStep ; dcterms:identifier \"01a2afb4-5c21-7d08-b3e6-1f90a7c4d2e5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:stopped ; plan:toState plan:open .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "state-step-whole",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:fromState plan:open ; plan:toState plan:done .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan , plan:DeliveryPlan ; plan:fromState plan:open ; plan:toState plan:done .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:toState plan:done .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open , plan:stopped ; plan:toState plan:done .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done , plan:stopped .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanOpenToDone)",
+            "ontology-steps at in no plan (https://example.org/oce/planning#workPlanOpenToStopped)"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#initiativeActiveToMet)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:initiativeActiveToMet plan:asksFor plan:newAgreement .",
+              "to": "plan:initiativeActiveToMet plan:asksFor plan:newAgreement , plan:renewedAgreement ."
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#initiativeActiveToMet)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:initiativeActiveToMet plan:asksFor plan:newAgreement .",
+              "to": "plan:initiativeActiveToMet plan:asksFor plan:done ."
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:initiativeActiveToMet plan:asksFor plan:newAgreement .",
+            "to": "plan:initiativeActiveToMet plan:asksFor plan:renewedAgreement ."
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "state-step-no-other",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workPlanOpenToDone)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+              "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done ; plan:priority 1 .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\n",
+            "to": "plan:workPlanOpenToDone a plan:AllowedStep ; dcterms:identifier \"01a2afb3-6163-72ae-91a4-cfc632bfa9b5\" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:open ; plan:toState plan:done .\nplan:workPlanOpenToDone plan:asksFor plan:newAgreement .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "state-by-hand",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "plan:state plan:stopped"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rule:waits-for-dropped a plan:Rule ;\n",
+              "to": "rule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#delivery-plan-stages)"
+          ],
+          "changes": [
+            {
+              "ontology": "states-meant.ttl",
+              "from": "rule:delivery-plan-stages plan:meansState ",
+              "to": "[] a owl:Axiom ; owl:annotatedSource rule:delivery-plan-stages ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;\n  plan:meansStateBecause \"It has its live place.\" .\n\nrule:delivery-plan-stages plan:meansState plan:live , "
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-answers#live-plans)"
+          ],
+          "changes": [
+            {
+              "ontology": "states-meant.ttl",
+              "from": "plan:open , plan:reopened , plan:done , plan:stopped .\n",
+              "to": "plan:open , plan:reopened , plan:done .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "plan:state plan:stopped"
+            },
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rule:waits-for-dropped a plan:Rule ;\n",
+              "to": "rule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "plan:state plan:stopped"
+            },
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rule:waits-for-dropped a plan:Rule ;\n",
+              "to": "[] a <http://www.w3.org/2002/07/owl#Axiom> ; <http://www.w3.org/2002/07/owl#annotatedSource> rule:waits-for-dropped ; <http://www.w3.org/2002/07/owl#annotatedProperty> plan:meansState ; <http://www.w3.org/2002/07/owl#annotatedTarget> plan:stopped ;\n  plan:meansStateBecause \"\" .\n\nrule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "plan:state plan:stopped"
+            },
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rule:waits-for-dropped a plan:Rule ;\n",
+              "to": "[] a <http://www.w3.org/2002/07/owl#Axiom> ; <http://www.w3.org/2002/07/owl#annotatedSource> rule:waits-for-dropped ; <http://www.w3.org/2002/07/owl#annotatedProperty> plan:meansState ; <http://www.w3.org/2002/07/owl#annotatedTarget> plan:stopped ;\n  plan:meansStateBecause \" \" .\n\nrule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "plan:state plan:stopped"
+            },
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rule:waits-for-dropped a plan:Rule ;\n",
+              "to": "plan:itsReason a <http://www.w3.org/2002/07/owl#Axiom> ; <http://www.w3.org/2002/07/owl#annotatedSource> rule:waits-for-dropped ; <http://www.w3.org/2002/07/owl#annotatedProperty> plan:meansState ; <http://www.w3.org/2002/07/owl#annotatedTarget> plan:stopped ;\n  plan:meansStateBecause rdfs:label .\n\nrule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "field-datatype at in no plan (https://example.org/oce/planning#itsReason)"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "plan:state plan:stopped , plan:live"
+            },
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rule:waits-for-dropped a plan:Rule ;\n",
+              "to": "[] a <http://www.w3.org/2002/07/owl#Axiom> ; <http://www.w3.org/2002/07/owl#annotatedSource> rule:waits-for-dropped ; <http://www.w3.org/2002/07/owl#annotatedProperty> plan:meansState ; <http://www.w3.org/2002/07/owl#annotatedTarget> plan:stopped ;\n  plan:meansStateBecause \"Only one that was stopped is meant.\" .\n\nrule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped , plan:live ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "plan:state plan:stopped , plan:live"
+            },
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rule:waits-for-dropped a plan:Rule ;\n",
+              "to": "[] a <http://www.w3.org/2002/07/owl#Axiom> ; <http://www.w3.org/2002/07/owl#annotatedSource> rule:waits-for-dropped ; <http://www.w3.org/2002/07/owl#annotatedProperty> plan:meansState ; <http://www.w3.org/2002/07/owl#annotatedTarget> plan:stopped , plan:live ;\n  plan:meansStateBecause \"Only one that was stopped is meant.\" .\n\nrule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped , plan:live ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)",
+            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
+          ],
+          "changes": [
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "plan:state plan:stopped"
+            },
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rule:waits-for-dropped a plan:Rule ;\n",
+              "to": "[] a <http://www.w3.org/2002/07/owl#Axiom> ; <http://www.w3.org/2002/07/owl#annotatedSource> rule:waits-for-dropped , rule:wait-cycle ; <http://www.w3.org/2002/07/owl#annotatedProperty> plan:meansState ; <http://www.w3.org/2002/07/owl#annotatedTarget> plan:stopped ;\n  plan:meansStateBecause \"Only one that was stopped is meant.\" .\n\nrule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "waits-for-dropped.rq",
+              "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+              "to": "plan:state plan:stopped"
+            },
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rule:waits-for-dropped a plan:Rule ;\n",
+              "to": "[] a <http://www.w3.org/2002/07/owl#Axiom> ; <http://www.w3.org/2002/07/owl#annotatedSource> rule:waits-for-dropped ; <http://www.w3.org/2002/07/owl#annotatedProperty> rdfs:label ; <http://www.w3.org/2002/07/owl#annotatedTarget> plan:stopped ;\n  plan:meansStateBecause \"Only one that was stopped is meant.\" .\n\nrule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#waits-for-dropped)"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/order.ttl",
+              "from": "rule:waits-for-dropped a plan:Rule ;\n",
+              "to": "[] a <http://www.w3.org/2002/07/owl#Axiom> ; <http://www.w3.org/2002/07/owl#annotatedSource> rule:waits-for-dropped ; <http://www.w3.org/2002/07/owl#annotatedProperty> plan:meansState ; <http://www.w3.org/2002/07/owl#annotatedTarget> plan:stopped ;\n  plan:meansStateBecause \"Only one that was stopped is meant.\" .\n\nrule:waits-for-dropped a plan:Rule ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "waits-for-dropped.rq",
+            "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+            "to": "plan:state plan:stopped"
+          },
+          {
+            "ontology": "rules/order.ttl",
+            "from": "rule:waits-for-dropped a plan:Rule ;\n",
+            "to": "[] a <http://www.w3.org/2002/07/owl#Axiom> ; <http://www.w3.org/2002/07/owl#annotatedSource> rule:waits-for-dropped ; <http://www.w3.org/2002/07/owl#annotatedProperty> plan:meansState ; <http://www.w3.org/2002/07/owl#annotatedTarget> plan:stopped ;\n  plan:meansStateBecause \"Only one that was stopped is meant.\" .\n\nrule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped ;\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "waits-for-dropped.rq",
+            "from": "plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState",
+            "to": "plan:state plan:stopped , plan:live"
+          },
+          {
+            "ontology": "rules/order.ttl",
+            "from": "rule:waits-for-dropped a plan:Rule ;\n",
+            "to": "[] a <http://www.w3.org/2002/07/owl#Axiom> ; <http://www.w3.org/2002/07/owl#annotatedSource> rule:waits-for-dropped ; <http://www.w3.org/2002/07/owl#annotatedProperty> plan:meansState ; <http://www.w3.org/2002/07/owl#annotatedTarget> plan:stopped ;\n  plan:meansStateBecause \"Only one that was stopped is meant.\" .\n[] a <http://www.w3.org/2002/07/owl#Axiom> ; <http://www.w3.org/2002/07/owl#annotatedSource> rule:waits-for-dropped ; <http://www.w3.org/2002/07/owl#annotatedProperty> plan:meansState ; <http://www.w3.org/2002/07/owl#annotatedTarget> plan:live ;\n  plan:meansStateBecause \"One that has its live place is meant too.\" .\n\nrule:waits-for-dropped a plan:Rule ;\n  plan:meansState plan:stopped , plan:live ;\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "mark-whole",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aMark)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:MarkOfPart a owl:Class ;",
+              "to": "plan:aMark a plan:MarkOfPart ; plan:textMark \"0123456789abcde\" .\n\nplan:MarkOfPart a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aMark)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:MarkOfPart a owl:Class ;",
+              "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan , plan:Vision ; plan:textMark \"0123456789abcde\" .\n\nplan:MarkOfPart a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aMark)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:MarkOfPart a owl:Class ;",
+              "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan .\n\nplan:MarkOfPart a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aMark)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:MarkOfPart a owl:Class ;",
+              "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" , \"0123456789abcdf\" .\n\nplan:MarkOfPart a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aMark)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:MarkOfPart a owl:Class ;",
+              "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789ABCDE\" .\n\nplan:MarkOfPart a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aMark)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:MarkOfPart a owl:Class ;",
+              "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:agreementMark \"0123\" .\n\nplan:MarkOfPart a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aMark)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:MarkOfPart a owl:Class ;",
+              "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:agreementMark \"0123456789abcde\" , \"0123456789abcdf\" .\n\nplan:MarkOfPart a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aMark)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:MarkOfPart a owl:Class ;",
+              "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:outlineMark \"0123456789abcde\" , \"0123456789abcdf\" .\n\nplan:MarkOfPart a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aMark)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:MarkOfPart a owl:Class ;",
+              "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:outlineMark \"0123\" .\n\nplan:MarkOfPart a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:MarkOfPart a owl:Class ;",
+            "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:agreementMark \"0123456789abcde\" ; plan:outlineMark \"0123456789abcdf\" .\n\nplan:MarkOfPart a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "mark-no-other",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aMark)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:MarkOfPart a owl:Class ;",
+              "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:priority 1 .\n\nplan:MarkOfPart a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:MarkOfPart a owl:Class ;",
+            "to": "plan:aMark a plan:MarkOfPart ; plan:markOf plan:Plan ; plan:textMark \"0123456789abcde\" ; plan:agreementMark \"0123456789abcde\" ; plan:outlineMark \"0123456789abcdf\" .\n\nplan:MarkOfPart a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "place-whole",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aPlace)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Place a owl:Class ;",
+              "to": "plan:aPlace a plan:Place ; plan:placeKey \"example/x/\" .\n\nplan:Place a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aPlace)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Place a owl:Class ;",
+              "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" , \"example/y\" ; plan:placeKey \"example/x/\" .\n\nplan:Place a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aPlace)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Place a owl:Class ;",
+              "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" .\n\nplan:Place a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aPlace)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Place a owl:Class ;",
+              "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" ; plan:placeKey \"example/x/\" , \"example/y/\" .\n\nplan:Place a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aPlace)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Place a owl:Class ;",
+              "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" ; plan:placeKey \"example/x/\" ; plan:foundAs \"example/x\" , \"example/x/\" .\n\nplan:Place a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aPlace)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Place a owl:Class ;",
+              "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" ; plan:placeKey \"example/x/\" ; plan:priority 1 .\n\nplan:Place a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Place a owl:Class ;",
+            "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" ; plan:placeKey \"example/x/\" ; plan:foundAs \"example/x\" .\n\nplan:Place a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "place-fault-whole",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aFault)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PlaceFault a owl:Class ;",
+              "to": "plan:aFault a plan:PlaceFault ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aFault)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PlaceFault a owl:Class ;",
+              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan , plan:Vision ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "path-form at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aFault)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PlaceFault a owl:Class ;",
+              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "path-form at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aFault)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PlaceFault a owl:Class ;",
+              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision , plan:Plan ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "path-form at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aFault)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PlaceFault a owl:Class ;",
+              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision .\n\nplan:PlaceFault a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aFault)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PlaceFault a owl:Class ;",
+              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" , \"It is bad.\" .\n\nplan:PlaceFault a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "path-form at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aFault)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PlaceFault a owl:Class ;",
+              "to": "plan:aFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" ; plan:priority 1 .\n\nplan:PlaceFault a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "path-form at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aFault)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:PlaceFault a owl:Class ;",
+              "to": "plan:aFault a plan:PlaceFault .\n\nplan:wholeFault a plan:PlaceFault ; plan:faultOf plan:Plan ; plan:faultIn plan:Vision ; plan:placeFault \"It is wrong.\" .\n\nplan:PlaceFault a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "path-form at all plans"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:Place a owl:Class ;",
+            "to": "plan:aPlace a plan:Place ; plan:placeName \"example/x\" ; plan:placeKey \"example/x/\" .\n\nplan:Place a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "repository-list-whole",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aList)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:RepositoryList a owl:Class ;",
+              "to": "plan:aList a plan:RepositoryList ; plan:readWith \"example\" .\n\nplan:RepositoryList a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aList)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:RepositoryList a owl:Class ;",
+              "to": "plan:aList a plan:RepositoryList ; plan:listOf \"example\" , \"other\" ; plan:readWith \"example\" .\n\nplan:RepositoryList a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aList)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:RepositoryList a owl:Class ;",
+              "to": "plan:aList a plan:RepositoryList ; plan:listOf \"example\" .\n\nplan:RepositoryList a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aList)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:RepositoryList a owl:Class ;",
+              "to": "plan:aList a plan:RepositoryList ; plan:listOf \"example\" ; plan:readWith \"example\" ; plan:priority 1 .\n\nplan:RepositoryList a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:RepositoryList a owl:Class ;",
+            "to": "plan:aList a plan:RepositoryList ; plan:listOf \"example\" ; plan:readWith \"example\" .\n\nplan:RepositoryList a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ontology-stays",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#colour)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "# ---------------- the sections of a page\n",
+              "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\n# ---------------- the sections of a page\n"
+            },
+            {
+              "ontology": "vision.ttl",
+              "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
+              "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:colour"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKind)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#title)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#runs)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:runsStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7487-bcaf-3677f5a1f4a4\" ; plan:ofProperty plan:runs ; plan:staysFrom plan:onceEnded ;\n  plan:fieldName \"`runs` of a proof\" ;\n  plan:staysBecause \"The file was there when the plan was accepted.\" ;\n  plan:whenLate \"The path of a file that has moved or gone since stays too: git shows where it went. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan.\" .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#toRequest)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:toRequestStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7e84-bcd9-400009b3f095\" ; plan:ofProperty plan:toRequest ; plan:staysFrom plan:always ;\n  plan:fieldName \"`request` of an entry of `requests`\" ;\n  plan:staysBecause \"An entry keeps the request that it leads to, so that a request which a plan no longer answers is seen.\" ;\n  plan:whenLate \"If the plan does not answer that request, take the entry out. If it answers another one, write an entry of its own for that, with `id: new`.\" .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#serves)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:servesStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7223-a128-3dce8190d5d0\" ; plan:ofProperty plan:serves ; plan:ofHolder plan:StrategicPlan , plan:DeliveryPlan , plan:WorkPlan , plan:JobCard ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`plan` in `serves`\" ;\n  plan:staysBecause \"The limits count started work under the plan that it serves, and the agreement to that plan covers it.\" ;\n  plan:whenLate \"If the plan above is to be split, move only what has not started to the new one. If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are.\" .\n",
+              "to": "plan:servesStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7223-a128-3dce8190d5d0\" ; plan:ofProperty plan:serves ; plan:ofHolder plan:DeliveryPlan , plan:WorkPlan ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`plan` in `serves`\" ;\n  plan:staysBecause \"The limits count started work under the plan that it serves, and the agreement to that plan covers it.\" ;\n  plan:whenLate \"If the plan above is to be split, move only what has not started to the new one. If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#titleAgain)",
+            "in no plan (https://example.org/oce/planning#titleStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\n",
+              "to": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\nplan:titleAgain a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#servesStays)",
+            "in no plan (https://example.org/oce/planning#servesAboveStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:servesAboveStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-757e-a40f-10b930576baa\" ; plan:ofProperty plan:serves ; plan:ofHolder plan:Initiative ; plan:staysFrom plan:never ;\n  plan:staysBecause \"`initiative-vision-elsewhere` keeps an initiative under the vision of its own repository, which has one.\" .\n",
+              "to": "plan:servesAboveStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-757e-a40f-10b930576baa\" ; plan:ofProperty plan:serves ; plan:ofHolder plan:WorkPlan , plan:Initiative , plan:StrategicPlan ; plan:staysFrom plan:never ;\n  plan:staysBecause \"`initiative-vision-elsewhere` keeps an initiative under the vision of its own repository, which has one.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#text)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:textStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-79de-9193-46bf8d2f8a86\" ; plan:ofProperty plan:text ; plan:ofHolder plan:Criterion ; plan:staysFrom plan:onceEnded ;\n  plan:fieldName \"`text` of a criterion\" ;\n  plan:staysBecause \"The plan was accepted by these words.\" ;\n  plan:whenLate \"A slip of spelling stays as it is. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan.\" .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#titleAgain)",
+            "in no plan (https://example.org/oce/planning#titleStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\n",
+              "to": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\nplan:titleAgain a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:title ; plan:ofHolder plan:WorkPlan ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "# ---------------- the sections of a page\n",
+            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
+          },
+          {
+            "ontology": "vision.ttl",
+            "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
+            "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:colour"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+            "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:ofHolder plan:StrategicPlan , plan:DeliveryPlan , plan:WorkPlan , plan:JobCard ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "staying-whole",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "ontology-stays at in no plan (https://example.org/oce/planning#workKind)"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind , plan:holds ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted , plan:onceEnded ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:done ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" , \"It does.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \" \" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" , \"Ask.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \" \" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" , \"kinds\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#titleStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\n",
+              "to": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" ;\n  plan:whenLate \"Ask.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#titleStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\n",
+              "to": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" ;\n  plan:fieldName \"title\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ; plan:priority 1 ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n",
+            "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceEnded ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -77,7 +77,7 @@ coordinate rather than trying to trim the patch into shape.
   Takeover still needs owner direction, stale-claim evidence, or the relevant
   team protocol.
 - This pattern does not replace the commit skill. Before staging or committing,
-  follow the commit-window and queue discipline in the commit workflow.
+  follow the commit skill.
 
 ## Related Surfaces
 
@@ -86,4 +86,4 @@ coordinate rather than trying to trim the patch into shape.
 - [`stage-by-explicit-pathspec.md`](../../rules/stage-by-explicit-pathspec.md)
   forbids broad staging and reinforces the explicit ownership boundary.
 - [`commit/SKILL-CANONICAL.md`](../../skills/change-custody/commit/SKILL-CANONICAL.md)
-  owns commit-window, queue, staged-bundle, and message discipline.
+  owns when to commit, in which worktree, staging by path, and the commit message.

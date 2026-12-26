@@ -22,9 +22,9 @@ plan type: it is the unit of work one seat holds (`.agent/sub-agents/roles.md`
 §Lanes), and it spans one or more delivery plans and
 tickets — its steps.
 
-Work under a plan in `.agent/plans/tiers/` starts only when the line upwards
-from it reaches something that has `agreed` or, through upkeep,
-ends at a thing in use. **Every `*.plan.md` node is born `sketch`** and
+Work under a plan in `.agent/plans/tiers/` starts only when its delivery plan or
+its strategic plan has `agreed`. [The page on upkeep](../skills/planning/plan/references/upkeep.md#when-it-needs-a-yes)
+says when a repair needs a yes. **Every `*.plan.md` node is born `sketch`** and
 governs no work until it carries a
 complete owner-ratification stamp (`ratified_by` + `ratified_date` +
 `ratified_where`). Executed is not ratified; the stamp is the
@@ -33,7 +33,8 @@ difference, and the estate validator enforces it.
 This corpus is the work surface (owner ruling 2026-09-08, verbatim: "we
 have an entire, sophisticated, in-repo planning system with multiple
 layers of discoverability!"): a lane pointer a seat would leave for a
-successor becomes a plan or a line in one, or is not done, with the reason;
+successor becomes a plan or a line in one, or, if the owner did not ask
+for it, is not done, with the reason;
 and a question for the owner stands once, under what it holds up — never a board in prose, a
 register file, or a queue surface such as repository issues.
 

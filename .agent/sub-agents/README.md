@@ -46,7 +46,7 @@ standard one; a `pointerTail` where the pointer paragraph continues past the tem
 standard template declares its `node`, its `role`, its `description`, its `platforms` and, per platform, only what
 deviates. `platforms` is the set of surfaces the adapters render on: an omitted `platforms`
 renders on both surfaces, a standard template names `claude` and `codex`, and a variant names its
-own set. A fan-out (the cricket templates, and `architecture-expert`, whose four lenses are
+own set. A fan-out (the cricket templates, `runner`, and `architecture-expert`, whose four lenses are
 its variants) declares `variants`, each an adapter in
 its own name with every field, its `title`, its Codex `description` where it differs,
 and every `note`, because the variants differ by design and are never flattened; a variant
@@ -149,6 +149,11 @@ triggers and paths), carry the invocation policy:
   settings (Codex's subagents page, <https://learn.chatgpt.com/docs/agent-configuration/subagents>, read
   2026-12-19): the main session is started workspace-write for `implementer`, `planner` and
   `builder` to write.
+- The job-card runner, the same in every instance: `runner` (the `runner-haiku-medium`,
+  `runner-sonnet-low` and `runner-sonnet-medium` variants, on Claude alone), which any session or
+  agent may start. Its whole prompt is the full path of the card, and the root of each other repository that it names. It carries out the card's steps,
+  writes only what the card names, stops at the first thing that is not as the card says or that the
+  card leaves open, and hands back the evidence.
 - This host's own (OCE): the domain specialists `clerk-expert`, `elasticsearch-expert`,
   `mcp-expert`, `sentry-expert` and `ground-truth-designer`; the four lenses render as the
   `variants` of `architecture-expert.md`'s declaration (`architecture-expert-barney`, `-betty`,
@@ -175,10 +180,10 @@ this host's register of which role each instantiates:
   `sentry-expert`, `subagent-architect`, `test-expert`, `type-expert`); the conscience checks
   `cricket-judgement` and `cricket-procedure`, as direction reviews; and the corpus-analysis
   judges `corpus-voter` and `corpus-meta`.
-- **Runner**, one closed card exactly: the corpus-analysis stages `corpus-mapper` and
-  `corpus-reducer`.
+- **Runner**, one closed card exactly: `runner`, for a job card; and the corpus-analysis stages
+  `corpus-mapper` and `corpus-reducer`.
 
-Six definitions run off their role's tier by design, and are named here so that the tier in
+Seven definitions run off their role's tier by design, and are named here so that the tier in
 `roles.md` is not read as theirs:
 
 - `cricket-judgement` and `cricket-procedure`, direction reviews whose variants each name a
@@ -189,10 +194,14 @@ Six definitions run off their role's tier by design, and are named here so that 
   (`.agent/skills/cognition/cricket/SKILL-CANONICAL.md` §Stable roles and platform panels, whose
   table is the authority for reading any recorded run). A variant's model changes with that
   table, not with the Reviewer's `strong` tier.
+- `runner`, whose variants each name a platform `model` and an effort: `haiku` at medium, `sonnet` at
+  low and `sonnet` at medium. The spread is there so that the quality, the time and the cost of one
+  card can be compared. The effort on `haiku` holds only where that alias means Haiku 5.5 or later.
+  A variant's model changes with that comparison, not with the Runner's tier.
 - The corpus-analysis stages `corpus-mapper`, `corpus-reducer`, `corpus-voter` and `corpus-meta`,
   whose templates name no model: the workflow that dispatches each stage passes its model and
   effort, the run's calibrated regime (`agent-tools/src/corpus-analysis/workflows/`: map and the
-  voters on `sonnet`, reduce and meta on `opus`). The two Runners are not on `light`, and the two
+  voters on `sonnet`, reduce and meta on `opus`). These two Runners are not on `light`, and the two
   Reviewers are on `strong` only where the regime says so. The regime changes at the dispatch
   site, together with the calibration it answers to.
 

@@ -12,16 +12,16 @@ import type { Row } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { fileOf } from './places.js';
-import { PLAN_BASE } from './vocabulary.js';
 
 /** The file of every plan and of every part of one, by its address. */
 export type Origins = ReadonlyMap<string, PlanOrigin>;
 
 /** A plan as an answer names it. */
 export interface PlanName {
-  /** `<repository>/<path>`, or the address of what is in no file. */
+  readonly address: string;
+  /** `<repository>/<path>`. */
   readonly place: string;
-  readonly title: string | undefined;
+  readonly title: string;
 }
 
 /** A row of an answer query does not have what the query has to give. */
@@ -30,74 +30,94 @@ export interface AnswerError {
   readonly message: string;
 }
 
-/** A plan and its name. */
-export interface NamedPlan {
-  readonly address: string;
-  readonly name: PlanName;
+/** How a work plan cannot run beside another. */
+const REASONS = ['waits', 'conflicts'] as const;
+
+export interface BlockedRow {
+  readonly plan: PlanName;
+  readonly reason: (typeof REASONS)[number];
+  readonly other: PlanName;
 }
 
-/** A live delivery plan, with how many of its work plans are open, taken and closed. */
-export interface LivePlan extends NamedPlan {
-  /** Neither taken nor closed. */
+/** A live delivery plan, with the number of its work plans in each state. */
+export interface LivePlan {
+  readonly plan: PlanName;
   readonly open: number;
-  /** Taken, and not closed. */
-  readonly taken: number;
-  readonly closed: number;
+  readonly done: number;
+  readonly stopped: number;
 }
 
-/** A work plan that is taken and not closed, as `taken.rq` gives it. */
-export interface TakenRow extends NamedPlan {
-  /** Who holds it, in what role, and since when. */
-  readonly detail: string;
-  /** Whether somebody has to ask about it: `taken.rq` has the limit. */
-  readonly longAgo: boolean;
-  /** The live delivery plan that it is counted in, where there is one. */
-  readonly under: string | undefined;
+/** A plan with a proof that a program gives, where no file is named yet, or nobody who has still to work writes it. */
+export interface UnwrittenProof {
+  readonly plan: PlanName;
+  /** `<repository>/<path>`, as the plan has it, or nothing where the proof names no file yet. */
+  readonly file: string | undefined;
+  /** The word for how the criterion is proved, such as `test`. */
+  readonly kind: string;
+  /** What the criterion says. */
+  readonly criterion: string;
 }
 
-/** Where a plan can stand at the top of the map. */
-const TOPS = ['initiative', 'restores'] as const;
+/** Upkeep that goes ahead or has ended with no agreement of its own. */
+export interface WithoutAgreement {
+  readonly plan: PlanName;
+  /** The word for the kind of the work, such as `bug fix`. */
+  readonly kind: string;
+  readonly state: string;
+  /** The thing in use that it restores, or the strategic plan that holds the criterion. */
+  readonly thing: PlanName;
+  /** Whether it goes ahead under the agreement to that strategic plan. */
+  readonly isCovered: boolean;
+}
 
-/** A plan and what it serves. */
-export interface ServesRow extends NamedPlan {
-  /** None where it stands under what it serves, and nowhere else. */
-  readonly top: (typeof TOPS)[number] | undefined;
-  /** What it serves; none where it restores something in place of that. */
+/** A request of a register, as far as it is counted. */
+export interface RequestRow {
+  readonly repository: string;
+  /** The word for its standing, such as `open`. */
+  readonly standing: string;
+  /** Whether a plan that was not dropped names it. */
+  readonly isTaken: boolean;
+}
+
+/** A request that a plan names, where no register was read. */
+export interface UnknownRequest {
+  readonly plan: PlanName;
+  readonly id: string;
+}
+
+/** A delivery plan that has yielded its live place. */
+export interface YieldedPlan {
+  readonly plan: PlanName;
+  /** Whether one repository was read alone, so that the rules on yielding were not asked. */
+  readonly isReadAlone: boolean;
+}
+
+export interface MapRow {
+  readonly plan: PlanName;
+  /** What it stands under. A vision stands under nothing. */
   readonly parent: string | undefined;
-  /** None too where the plan has something other than a number there. */
-  readonly order: number | undefined;
+  readonly state: string | undefined;
 }
 
 /** What a row has in one column, where it has anything. */
 export const textOf = (row: Row, column: string): string | undefined => row.get(column)?.value;
 
-/** The error of a row that lacks what its query has to give. */
-export function badRow(query: string, what: string): Result<never, AnswerError> {
+function badRow(query: string, what: string): Result<never, AnswerError> {
   return err({
     name: 'bad-answer',
     message: `A row of ${query} has ${what}. Mend the query, and not the plans.`,
   });
 }
 
-/** An address as it is printed: one under the base without the base, and any other whole. */
-export function shortAddress(address: string): string {
-  return address.startsWith(PLAN_BASE) ? address.slice(PLAN_BASE.length) : address;
-}
-
-/** A plan by the file that gives it, or by its address where no file does. */
-export function nameOf(address: string, title: string | undefined, origins: Origins): PlanName {
-  const origin = origins.get(address);
-  return { place: origin === undefined ? shortAddress(address) : fileOf(origin), title };
-}
-
 /** Read every row, or say what is wrong with the first that cannot be read. */
 export function readRows<T>(
   rows: readonly Row[],
-  read: (row: Row) => Result<T, AnswerError>,
+  origins: Origins,
+  read: (row: Row, origins: Origins) => Result<T, AnswerError>,
 ): Result<readonly T[], AnswerError> {
   const values: T[] = [];
   for (const row of rows) {
-    const value = read(row);
+    const value = read(row, origins);
     if (!value.ok) {
       return value;
     }
@@ -106,64 +126,123 @@ export function readRows<T>(
   return ok(values);
 }
 
-/** Read the plan and the title that a row is about. */
-export function readNamed(
+/** Read a plan and its title from two columns. */
+export function readName(
   row: Row,
-  query: string,
   origins: Origins,
-): Result<NamedPlan, AnswerError> {
-  const address = textOf(row, 'plan');
-  return address === undefined
-    ? badRow(query, 'no ?plan')
-    : ok({ address, name: nameOf(address, textOf(row, 'title'), origins) });
+  query: string,
+  [plan, title]: readonly [string, string] = ['plan', 'title'],
+): Result<PlanName, AnswerError> {
+  const address = textOf(row, plan);
+  const origin = address === undefined ? undefined : origins.get(address);
+  const words = textOf(row, title);
+  return address === undefined || origin === undefined || words === undefined
+    ? badRow(query, `no plan of this run in ?${plan}, or no ?${title}`)
+    : ok({ address, place: fileOf(origin), title: words });
 }
 
-/** Read a row of `live-plans.rq`. */
+export function readBlocked(row: Row, origins: Origins): Result<BlockedRow, AnswerError> {
+  const plan = readName(row, origins, 'blocked.rq');
+  const other = readName(row, origins, 'blocked.rq', ['other', 'otherTitle']);
+  const reason = REASONS.find((known) => known === textOf(row, 'reason'));
+  if (!plan.ok) {
+    return plan;
+  }
+  if (!other.ok) {
+    return other;
+  }
+  return reason === undefined
+    ? badRow('blocked.rq', 'no ?reason that is one of its keys')
+    : ok({ plan: plan.value, other: other.value, reason });
+}
+
 export function readLivePlan(row: Row, origins: Origins): Result<LivePlan, AnswerError> {
-  const named = readNamed(row, 'live-plans.rq', origins);
-  if (!named.ok) {
-    return named;
+  const plan = readName(row, origins, 'live-plans.rq');
+  if (!plan.ok) {
+    return plan;
   }
-  const open = Number(textOf(row, 'open'));
-  const taken = Number(textOf(row, 'taken'));
-  const closed = Number(textOf(row, 'closed'));
-  return Number.isNaN(open + taken + closed)
-    ? badRow('live-plans.rq', 'no count in ?open, in ?taken or in ?closed')
-    : ok({ ...named.value, open, taken, closed });
+  const [open = Number.NaN, done = Number.NaN, stopped = Number.NaN] = [
+    'open',
+    'done',
+    'stopped',
+  ].map((column) => Number(textOf(row, column)));
+  return Number.isNaN(open + done + stopped)
+    ? badRow('live-plans.rq', 'no count in ?open, in ?done or in ?stopped')
+    : ok({ plan: plan.value, open, done, stopped });
 }
 
-/** Read a row of `taken.rq`. */
-export function readTaken(row: Row, origins: Origins): Result<TakenRow, AnswerError> {
-  const named = readNamed(row, 'taken.rq', origins);
-  if (!named.ok) {
-    return named;
+export function readUnwrittenProof(
+  row: Row,
+  origins: Origins,
+): Result<UnwrittenProof, AnswerError> {
+  const plan = readName(row, origins, 'unwritten-proofs.rq');
+  const kind = textOf(row, 'kind');
+  const criterion = textOf(row, 'criterion');
+  if (!plan.ok) {
+    return plan;
   }
-  const detail = textOf(row, 'detail');
-  if (detail === undefined) {
-    return badRow('taken.rq', 'no ?detail');
-  }
-  const longAgo = textOf(row, 'longAgo');
-  return longAgo === 'true' || longAgo === 'false'
-    ? ok({ ...named.value, detail, longAgo: longAgo === 'true', under: textOf(row, 'under') })
-    : badRow('taken.rq', 'neither true nor false in ?longAgo');
+  return kind === undefined || criterion === undefined
+    ? badRow('unwritten-proofs.rq', 'no ?kind or no ?criterion')
+    : ok({ plan: plan.value, file: textOf(row, 'file'), kind, criterion });
 }
 
-/** Read a row of `serves.rq`. */
-export function readServes(row: Row, origins: Origins): Result<ServesRow, AnswerError> {
-  const named = readNamed(row, 'serves.rq', origins);
-  if (!named.ok) {
-    return named;
+export function readWithoutAgreement(
+  row: Row,
+  origins: Origins,
+): Result<WithoutAgreement, AnswerError> {
+  const plan = readName(row, origins, 'without-an-agreement.rq');
+  const thing = readName(row, origins, 'without-an-agreement.rq', ['thing', 'thingTitle']);
+  const kind = textOf(row, 'kind');
+  const state = textOf(row, 'state');
+  const covered = textOf(row, 'covered');
+  if (!plan.ok) {
+    return plan;
   }
-  const given = textOf(row, 'top');
-  const top = TOPS.find((known) => known === given);
-  if (top !== given) {
-    return badRow('serves.rq', `the ?top "${given ?? ''}", which is none of its keys`);
+  if (!thing.ok) {
+    return thing;
   }
-  const order = Number(textOf(row, 'order'));
-  return ok({
-    ...named.value,
-    top,
-    parent: textOf(row, 'parent'),
-    order: Number.isNaN(order) ? undefined : order,
-  });
+  return kind === undefined || state === undefined || covered === undefined
+    ? badRow('without-an-agreement.rq', 'no ?kind, no ?state or no ?covered')
+    : ok({ plan: plan.value, kind, state, thing: thing.value, isCovered: covered === 'true' });
+}
+
+export function readRequest(row: Row): Result<RequestRow, AnswerError> {
+  const repository = textOf(row, 'repository');
+  const standing = textOf(row, 'standing');
+  const isTaken = textOf(row, 'isTaken');
+  return repository === undefined || standing === undefined || isTaken === undefined
+    ? badRow('requests.rq', 'no ?repository, no ?standing or no ?isTaken')
+    : ok({ repository, standing, isTaken: isTaken === 'true' });
+}
+
+export function readUnknownRequest(
+  row: Row,
+  origins: Origins,
+): Result<UnknownRequest, AnswerError> {
+  const plan = readName(row, origins, 'requests-not-looked-up.rq');
+  const id = textOf(row, 'id');
+  if (!plan.ok) {
+    return plan;
+  }
+  return id === undefined
+    ? badRow('requests-not-looked-up.rq', 'no ?id')
+    : ok({ plan: plan.value, id });
+}
+
+export function readYielded(row: Row, origins: Origins): Result<YieldedPlan, AnswerError> {
+  const plan = readName(row, origins, 'yielded.rq');
+  const alone = textOf(row, 'alone');
+  if (!plan.ok) {
+    return plan;
+  }
+  return alone === 'true' || alone === 'false'
+    ? ok({ plan: plan.value, isReadAlone: alone === 'true' })
+    : badRow('yielded.rq', 'no ?alone that is `true` or `false`');
+}
+
+export function readMapRow(row: Row, origins: Origins): Result<MapRow, AnswerError> {
+  const plan = readName(row, origins, 'map.rq');
+  return plan.ok
+    ? ok({ plan: plan.value, parent: textOf(row, 'parent'), state: textOf(row, 'state') })
+    : plan;
 }

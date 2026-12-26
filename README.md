@@ -116,7 +116,7 @@ within. See
 
 ## Documentation
 
-- [Vision](VISION.md) and [strategy](docs/strategy/README.md): what this work is for.
+- [Strategy](docs/strategy/README.md): what this work is for.
 - [Setup guide](docs/engineering/setup.md): prerequisites, Windows and the full command list.
 - [Working with this repo](docs/engineering/working-with-this-repo-for-devs.md): how to direct
   the agents, including how to start a session.

@@ -46,7 +46,8 @@ description: "Ground a session before it works. Use at every session start, solo
 8. **In a team with a coordinator, your questions go to the coordinator.** If the engineer directs
    you in your own session, follow them and tell the coordinator.
 9. **When they write, answer them before you do anything else**, and put the answer first. A
-   question from them is not an instruction or a permission.
+   question from them is not an instruction or a permission. Weigh a suggestion of theirs as
+   critically as your own, and say what is wrong with it or what would be better.
 10. **When they say stop, pause or hold, stop at once**: finish, commit, push and post nothing
     first, and end every watcher, loop and agent that you started. Then say in one message what is
     unfinished or only on this computer, unless they asked for a cold pause or for silence. If they named one thing, stop that and go on with the
@@ -64,12 +65,15 @@ description: "Ground a session before it works. Use at every session start, solo
     tell whoever keeps the others. Open no other subject.
 14. **Record their words exactly, where the next agent will meet them; mark your reading as yours.**
     Never credit them with a rule, a reason or an approval that they did not give.
-15. **Write each message to them as if it were the only one they will read.** Start with the result,
+15. **Asking once is enough.** When they ask for something, do it, or put it in the plan it belongs
+    to, whole and in their words (in a public repository, its `id`), before you end your work on
+    that message. Name that plan in your answer. A line in a record of decisions is not a place.
+16. **Write each message to them as if it were the only one they will read.** Start with the result,
     in plain words. Tell them at once of a mistake of yours, or of a change to something they
     approved.
-16. **Before you tell the engineer a count or a state of the work, open or test the thing in that
+17. **Before you tell the engineer a count or a state of the work, open or test the thing in that
     turn.** A hand-back is not the thing. Where you cannot check, say that you did not.
-17. **While they are editing a document, it is theirs.** Propose any edit that they did not ask for,
+18. **While they are editing a document, it is theirs.** Propose any edit that they did not ask for,
     commit it only when they say so, and after an edit of yours tell them to reload before they go
     on.
 
@@ -99,8 +103,7 @@ coordination, and read [work-host](references/work-host.md). If the classificati
 
 ## Where the rest is
 
-The table names the file for each case; the steps below name their own. Read the one for the point
-you are at, in full, before you act.
+Read the page for the point you are at, in full, before you act.
 
 | Read | When |
 | --- | --- |
@@ -119,15 +122,12 @@ you are at, in full, before you act.
 
 ## Ground First (reading order)
 
-Read in the order below; each step leads to the surfaces the next step assumes. Where commands
-run and there is an `origin`, first run `git fetch origin`. If the checkout is behind the default
-branch (`git rev-list --count HEAD..origin/<default branch>`), read each tracked page that your
-own branch has not changed from there with `git show`, and the rest from disk.
+Where commands run and there is an `origin`, first run `git fetch origin`. If the checkout is
+behind the default branch (`git rev-list --count HEAD..origin/<default branch>`), read each tracked
+page that your own branch has not changed from there with `git show`, and the rest from disk.
 
-Beyond the files named below, find and read with the proper instruments: a bounded read, a
-content search, or a read-only explorer that returns a conclusion; never a corpus dumped into
-context. Make the plan visible before the first mutation. Edit files with the platform's native
-per-file editing operation or one plain command per shell call, never a compound heredoc.
+Beyond these files, read in part or search; never load a corpus whole. Make the plan visible before
+the first mutation.
 
 ### 1. Durable directives
 

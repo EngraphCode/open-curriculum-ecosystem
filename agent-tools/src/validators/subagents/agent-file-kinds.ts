@@ -23,7 +23,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import { parse as parseYaml } from 'yaml';
 import { z } from 'zod';
 
-import { readTurtle } from '../../plans/build-graph.js';
+import { readTurtle } from '../../plans/read-turtle.js';
 import type { TextFile } from '../../plans/file-system.js';
 import { RDFS_LABEL } from '../../plans/vocabulary.js';
 import { FRONTMATTER_FENCE_LINE } from '../../rule-declarations/frontmatter-lines.js';

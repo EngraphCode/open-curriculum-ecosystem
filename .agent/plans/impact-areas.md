@@ -24,3 +24,4 @@ spans milestones; neither duplicates the other.
 | `practice-and-estate` | The engineering practice, agent estate, and planning estate itself |
 | `design-system` | The Oak Open Curriculum Design System — tokens, themes, identities, class library, the component tier, and its studio sync |
 | `innovation-kit` | The cross-demo composition, assurance, evidence, and reuse substrate that turns Oak capabilities into independent working experiences |
+| `service-robustness` | How the services that people use keep working: failures, limits, load and recovery |

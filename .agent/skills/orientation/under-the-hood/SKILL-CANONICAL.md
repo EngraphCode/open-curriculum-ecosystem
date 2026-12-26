@@ -196,8 +196,8 @@ Both must hold in every mode:
   how Oak does AI.** Lead with its actual distinctive role: putting Oak's
   curriculum *into* the third-party AI assistants teachers already use (Oak's page,
   `https://www.thenational.academy/ai-plugin`, says which are available), plus open tools for the wider ecosystem and the agent-first
-  build practice. The README's opening paragraph and `VISION.md` carry the precise framing —
-  follow them, and never inflate the repo to "this is how Oak does AI". Oak builds
+  build practice. The README's opening paragraph says precisely what the repository holds —
+  follow it, and never inflate the repo to "this is how Oak does AI". Oak builds
   other user-facing AI products; this is complementary to them.
 - **No compliance claims.** Make no claims about Oak's compliance, assurance, or
   regulatory posture — that is held in Oak's official surfaces, not invented here.

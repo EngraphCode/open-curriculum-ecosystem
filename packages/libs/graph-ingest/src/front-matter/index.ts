@@ -9,12 +9,21 @@
  * @packageDocumentation
  */
 
+export { markOfExactText, markOfText } from './content-mark.js';
+export { lateFrontMatters } from './late-front-matter.js';
+export type { LateFrontMatter } from './late-front-matter.js';
 export { loadFrontMatter } from './load-front-matter.js';
+export type { PageForms } from './page-form.js';
+export { splitFile } from './split-file.js';
+export { PLAN_FILE_ERROR_NAMES } from './types.js';
 export type {
+  FileFault,
   FrontMatterError,
   FrontMatterGraph,
   FrontMatterOptions,
+  LeftOutField,
   PlanFileErrorName,
   PlanOrigin,
   PlanText,
+  TypedFile,
 } from './types.js';

@@ -9,18 +9,26 @@
     "DeliveryPlan": "https://example.org/oce/planning#DeliveryPlan",
     "WorkPlan": "https://example.org/oce/planning#WorkPlan",
     "JobCard": "https://example.org/oce/planning#JobCard",
+    "DecisionRecord": "https://example.org/oce/planning#DecisionRecord",
+    "ThingInUse": "https://example.org/oce/planning#ThingInUse",
+    "Request": "https://example.org/oce/planning#Request",
+    "version": {
+      "@id": "https://example.org/oce/planning#hasVersion",
+      "@type": "@id",
+      "@context": {
+        "@base": "https://example.org/oce/planning/version/"
+      }
+    },
     "title": "https://example.org/oce/planning#title",
-    "number": "https://example.org/oce/planning#number",
     "themes": {
       "@id": "https://example.org/oce/planning#hasTheme",
       "@type": "@id",
-      "@container": "@list",
-      "@context": { "@base": "https://example.org/oce/theme/" }
+      "@context": {
+        "@base": "https://example.org/oce/theme/"
+      }
     },
     "repository": {
-      "@id": "https://example.org/oce/planning#repository",
-      "@type": "@id",
-      "@context": { "@base": "https://example.org/oce/repository/" }
+      "@id": "https://example.org/oce/planning#visionOf"
     },
     "state": {
       "@id": "https://example.org/oce/planning#state",
@@ -31,10 +39,12 @@
         "met": "https://example.org/oce/planning#met",
         "retired": "https://example.org/oce/planning#retired",
         "sketch": "https://example.org/oce/planning#sketch",
-        "closed": "https://example.org/oce/planning#closedState",
         "named": "https://example.org/oce/planning#named",
         "written": "https://example.org/oce/planning#written",
         "live": "https://example.org/oce/planning#live",
+        "yielded": "https://example.org/oce/planning#yielded",
+        "open": "https://example.org/oce/planning#open",
+        "reopened": "https://example.org/oce/planning#reopened",
         "done": "https://example.org/oce/planning#done",
         "stopped": "https://example.org/oce/planning#stopped"
       }
@@ -44,8 +54,28 @@
     "priority": "https://example.org/oce/planning#priority",
     "place": "https://example.org/oce/planning#place",
     "appetite": "https://example.org/oce/planning#appetite",
-    "serves": { "@id": "https://example.org/oce/planning#serves", "@type": "@id" },
-    "restores": { "@id": "https://example.org/oce/planning#restores", "@type": "@id" },
+    "serves": {
+      "@id": "https://example.org/oce/planning#serves",
+      "@context": {
+        "plan": {
+          "@id": "https://example.org/oce/planning#toPlan",
+          "@type": "@id"
+        }
+      }
+    },
+    "restores": {
+      "@id": "https://example.org/oce/planning#restores",
+      "@context": {
+        "criterion": {
+          "@id": "https://example.org/oce/planning#toCriterion",
+          "@type": "@id"
+        },
+        "thing": {
+          "@id": "https://example.org/oce/planning#toThing",
+          "@type": "@id"
+        }
+      }
+    },
     "kind": {
       "@id": "https://example.org/oce/planning#workKind",
       "@type": "@vocab",
@@ -56,20 +86,29 @@
         "maintenance": "https://example.org/oce/planning#maintenance"
       }
     },
-    "upkeep": {
-      "@id": "https://example.org/oce/planning#upkeepReason",
+    "advisory": "https://example.org/oce/planning#advisory",
+    "unmet": {
+      "@id": "https://example.org/oce/planning#leavesUnmet",
       "@context": {
-        "source": "https://example.org/oce/planning#advisorySource",
-        "rating": "https://example.org/oce/planning#advisoryRating",
-        "changed_outside": "https://example.org/oce/planning#changedOutside",
-        "unused": "https://example.org/oce/planning#unused"
+        "criterion": {
+          "@id": "https://example.org/oce/planning#toCriterion",
+          "@type": "@id"
+        }
+      }
+    },
+    "advances": {
+      "@id": "https://example.org/oce/planning#advances",
+      "@context": {
+        "criterion": {
+          "@id": "https://example.org/oce/planning#toCriterion",
+          "@type": "@id"
+        }
       }
     },
     "criteria": {
       "@id": "https://example.org/oce/planning#hasCriterion",
       "@context": {
         "text": "https://example.org/oce/planning#text",
-        "accepted": "https://example.org/oce/planning#accepted",
         "proofs": {
           "@id": "https://example.org/oce/planning#hasProof",
           "@context": {
@@ -78,194 +117,238 @@
               "@type": "@vocab",
               "@context": {
                 "test": "https://example.org/oce/planning#test",
-                "measurement": "https://example.org/oce/planning#measurement",
-                "reading": "https://example.org/oce/planning#reading",
-                "owner": "https://example.org/oce/planning#ownerProof"
+                "lint": "https://example.org/oce/planning#lint",
+                "tool": "https://example.org/oce/planning#tool",
+                "observation": "https://example.org/oce/planning#observation",
+                "human judgement": "https://example.org/oce/planning#humanJudgement"
               }
             },
             "shows": "https://example.org/oce/planning#shows",
-            "reader": "https://example.org/oce/planning#reader"
+            "runs": "https://example.org/oce/planning#runs"
           }
         }
       }
     },
-    "advances": { "@id": "https://example.org/oce/planning#advances", "@type": "@id" },
-    "reviews": {
-      "@id": "https://example.org/oce/planning#hasReview",
+    "stopping_criteria": {
+      "@id": "https://example.org/oce/planning#hasStoppingCriterion",
       "@context": {
-        "perspective": "https://example.org/oce/planning#perspective",
-        "reviewer": "https://example.org/oce/planning#reviewer",
-        "moment": "https://example.org/oce/planning#moment",
-        "pull_request": { "@id": "https://example.org/oce/planning#pullRequest", "@type": "@id" }
+        "text": "https://example.org/oce/planning#text"
       }
     },
-    "work_plan_reviews": {
-      "@id": "https://example.org/oce/planning#hasWorkPlanReview",
+    "wordings": {
+      "@id": "https://example.org/oce/planning#hasWording",
       "@context": {
-        "perspective": "https://example.org/oce/planning#perspective",
-        "reviewer": "https://example.org/oce/planning#reviewer",
-        "moment": "https://example.org/oce/planning#moment",
-        "pull_request": { "@id": "https://example.org/oce/planning#pullRequest", "@type": "@id" }
+        "text": "https://example.org/oce/planning#text",
+        "at": {
+          "@id": "https://example.org/oce/planning#saidAt",
+          "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+        }
       }
+    },
+    "standing": {
+      "@id": "https://example.org/oce/planning#standing",
+      "@type": "@vocab",
+      "@context": {
+        "open": "https://example.org/oce/planning#requestOpen",
+        "settled": "https://example.org/oce/planning#requestSettled",
+        "holds for all work": "https://example.org/oce/planning#requestForAllWork"
+      }
+    },
+    "replaced_by": {
+      "@id": "https://example.org/oce/planning#replacedBy",
+      "@type": "@id"
     },
     "agreed": {
-      "@id": "https://example.org/oce/planning#agreed",
+      "@id": "https://example.org/oce/planning#hasAgreement",
       "@context": {
         "at": {
           "@id": "https://example.org/oce/planning#agreedAt",
           "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
         },
-        "where": "https://example.org/oce/planning#agreedWhere"
-      }
-    },
-    "briefed_by": "https://example.org/oce/planning#briefedBy",
-    "checkpoints": {
-      "@id": "https://example.org/oce/planning#hasCheckpoint",
-      "@type": "@vocab",
-      "@context": {
-        "first work plan": "https://example.org/oce/planning#afterFirstWorkPlan",
-        "tripwire": "https://example.org/oce/planning#atTripwire",
-        "midpoint": "https://example.org/oce/planning#atMidpoint",
-        "pull request": "https://example.org/oce/planning#beforePullRequest"
-      }
-    },
-    "stages": {
-      "@id": "https://example.org/oce/planning#stages",
-      "@type": "@id",
-      "@container": "@list"
-    },
-    "midpoint": { "@id": "https://example.org/oce/planning#midpoint", "@type": "@id" },
-    "pull_requests": {
-      "@id": "https://example.org/oce/planning#pullRequests",
-      "@container": "@list",
-      "@context": {
-        "risk": {
-          "@id": "https://example.org/oce/planning#risk",
-          "@type": "@vocab",
+        "version": {
+          "@id": "https://example.org/oce/planning#agreesTo",
+          "@type": "@id",
           "@context": {
-            "plain": "https://example.org/oce/planning#plain",
-            "ordinary": "https://example.org/oce/planning#ordinary",
-            "high": "https://example.org/oce/planning#high"
+            "@base": "https://example.org/oce/planning/version/"
           }
-        },
-        "work_plans": {
-          "@id": "https://example.org/oce/planning#containsWorkPlan",
+        }
+      }
+    },
+    "decision_records": {
+      "@id": "https://example.org/oce/planning#hasDecisionRecord",
+      "@context": {
+        "record": {
+          "@id": "https://example.org/oce/planning#toRecord",
           "@type": "@id"
         }
       }
     },
-    "edges": {
-      "@id": "https://example.org/oce/planning#hasEdge",
-      "@container": "@list",
+    "requests": {
+      "@id": "https://example.org/oce/planning#answersRequest",
       "@context": {
-        "kind": {
-          "@id": "https://example.org/oce/planning#edgeKind",
+        "request": {
+          "@id": "https://example.org/oce/planning#toRequest",
+          "@type": "@id"
+        }
+      }
+    },
+    "documents": {
+      "@id": "https://example.org/oce/planning#hasDocument",
+      "@context": {
+        "path": "https://example.org/oce/planning#path"
+      }
+    },
+    "path": "https://example.org/oce/planning#path",
+    "find_first": {
+      "@id": "https://example.org/oce/planning#findsFirst",
+      "@context": {
+        "path": "https://example.org/oce/planning#path"
+      }
+    },
+    "update_after": {
+      "@id": "https://example.org/oce/planning#updatesAfter",
+      "@context": {
+        "path": "https://example.org/oce/planning#path"
+      }
+    },
+    "checkpoints": {
+      "@id": "https://example.org/oce/planning#hasCheckpoint",
+      "@context": {
+        "when": {
+          "@id": "https://example.org/oce/planning#checkpointKind",
           "@type": "@vocab",
           "@context": {
-            "ordering": "https://example.org/oce/planning#ordering",
-            "interface": "https://example.org/oce/planning#interface",
-            "conflict": "https://example.org/oce/planning#conflict"
+            "after first work plan": "https://example.org/oce/planning#afterFirstWorkPlan",
+            "tripwire": "https://example.org/oce/planning#tripwire",
+            "midpoint": "https://example.org/oce/planning#midpoint",
+            "before pull request": "https://example.org/oce/planning#beforePullRequest"
           }
         },
-        "plan": { "@id": "https://example.org/oce/planning#edgePlan", "@type": "@id" },
-        "pull_request": { "@id": "https://example.org/oce/planning#pullRequest", "@type": "@id" },
-        "result": "https://example.org/oce/planning#edgeResult"
+        "after": {
+          "@id": "https://example.org/oce/planning#comesAfter",
+          "@context": {
+            "plan": {
+              "@id": "https://example.org/oce/planning#toPlan",
+              "@type": "@id"
+            }
+          }
+        },
+        "limit": {
+          "@id": "https://example.org/oce/planning#limitedBy",
+          "@context": {
+            "stopping_criterion": {
+              "@id": "https://example.org/oce/planning#toStoppingCriterion",
+              "@type": "@id"
+            }
+          }
+        },
+        "before": {
+          "@id": "https://example.org/oce/planning#comesBefore",
+          "@context": {
+            "pull_request": {
+              "@id": "https://example.org/oce/planning#toPullRequest",
+              "@type": "@id"
+            }
+          }
+        }
       }
     },
-    "issues": {
-      "@id": "https://example.org/oce/planning#hasIssue",
+    "stages": {
+      "@id": "https://example.org/oce/planning#hasStage",
       "@context": {
-        "seen": "https://example.org/oce/planning#issueSeen",
-        "evidence": "https://example.org/oce/planning#issueEvidence",
-        "reader": "https://example.org/oce/planning#issueReader"
+        "place": "https://example.org/oce/planning#place",
+        "pull_requests": {
+          "@id": "https://example.org/oce/planning#hasPullRequest",
+          "@context": {
+            "place": "https://example.org/oce/planning#place",
+            "work_plans": {
+              "@id": "https://example.org/oce/planning#carries",
+              "@context": {
+                "plan": {
+                  "@id": "https://example.org/oce/planning#toPlan",
+                  "@type": "@id"
+                }
+              }
+            }
+          }
+        }
       }
     },
-    "writes": {
-      "@id": "https://example.org/oce/planning#writes",
+    "waits_for": {
+      "@id": "https://example.org/oce/planning#waitsFor",
       "@context": {
-        "path": "https://example.org/oce/planning#path",
-        "search": "https://example.org/oce/planning#search"
+        "plan": {
+          "@id": "https://example.org/oce/planning#toPlan",
+          "@type": "@id"
+        }
       }
     },
-    "reads_only": "https://example.org/oce/planning#readsOnly",
+    "shares_interface_with": {
+      "@id": "https://example.org/oce/planning#sharesInterfaceWith",
+      "@context": {
+        "plan": {
+          "@id": "https://example.org/oce/planning#toPlan",
+          "@type": "@id"
+        }
+      }
+    },
+    "conflicts_with": {
+      "@id": "https://example.org/oce/planning#conflictsWith",
+      "@context": {
+        "plan": {
+          "@id": "https://example.org/oce/planning#toPlan",
+          "@type": "@id"
+        }
+      }
+    },
+    "decisions": {
+      "@id": "https://example.org/oce/planning#hasDecision",
+      "@context": {
+        "question": "https://example.org/oce/planning#question",
+        "answer": "https://example.org/oce/planning#answer",
+        "measured_by": {
+          "@id": "https://example.org/oce/planning#measuredBy",
+          "@context": {
+            "plan": {
+              "@id": "https://example.org/oce/planning#toPlan",
+              "@type": "@id"
+            }
+          }
+        }
+      }
+    },
     "estimate_minutes": "https://example.org/oce/planning#estimateMinutes",
-    "taken_by": {
-      "@id": "https://example.org/oce/planning#takenBy",
-      "@context": {
-        "role": "https://example.org/oce/planning#role",
-        "agent": "https://example.org/oce/planning#agent"
-      }
-    },
-    "taken_at": {
-      "@id": "https://example.org/oce/planning#takenAt",
-      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
-    },
-    "closed": {
-      "@id": "https://example.org/oce/planning#closing",
-      "@context": {
-        "at": {
-          "@id": "https://example.org/oce/planning#closedAt",
-          "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
-        },
-        "as": {
-          "@id": "https://example.org/oce/planning#closedAs",
-          "@type": "@vocab",
-          "@context": {
-            "done": "https://example.org/oce/planning#done",
-            "stopped": "https://example.org/oce/planning#stopped"
-          }
-        },
-        "judged_by": "https://example.org/oce/planning#judgedBy",
-        "judgement": "https://example.org/oce/planning#judgement"
-      }
-    },
-    "called_by": "https://example.org/oce/planning#calledBy",
-    "tier": "https://example.org/oce/planning#capabilityTier",
+    "writes": "https://example.org/oce/planning#writes",
     "steps": {
-      "@id": "https://example.org/oce/planning#steps",
-      "@container": "@list",
+      "@id": "https://example.org/oce/planning#hasStep",
       "@context": {
+        "place": "https://example.org/oce/planning#place",
         "precondition": "https://example.org/oce/planning#precondition",
         "action": "https://example.org/oce/planning#action",
+        "recognises": "https://example.org/oce/planning#recognises",
+        "script": "https://example.org/oce/planning#script",
         "expected": "https://example.org/oce/planning#expected",
         "evidence": "https://example.org/oce/planning#evidence"
       }
     },
-    "scripted_part": {
-      "@id": "https://example.org/oce/planning#scriptedPart",
-      "@context": {
-        "script": "https://example.org/oce/planning#script",
-        "match": "https://example.org/oce/planning#match",
-        "place": "https://example.org/oce/planning#matchPlace"
-      }
-    },
-    "replaces": { "@id": "https://example.org/oce/planning#replaces", "@type": "@id" },
     "page": "@nest",
     "lines": "https://example.org/oce/planning#lineCount",
     "characters": "https://example.org/oce/planning#characterCount",
+    "front_matter_characters": "https://example.org/oce/planning#frontMatterCount",
+    "front_matter_comments": "https://example.org/oce/planning#frontMatterCommentCount",
+    "ticked_boxes": "https://example.org/oce/planning#tickedBoxCount",
     "page_heading": "https://example.org/oce/planning#pageHeading",
-    "page_summary": "https://example.org/oce/planning#pageHasSummary",
-    "held_in": {
-      "@id": "https://example.org/oce/planning#heldIn",
-      "@type": "@id",
-      "@context": { "@base": "https://example.org/oce/repository/" }
-    },
-    "empty": "https://example.org/oce/planning#empty",
-    "digest": "https://example.org/oce/planning#digest",
+    "page_summary": "https://example.org/oce/planning#summary",
+    "id_before": "https://example.org/oce/planning#idBefore",
+    "read_from": "https://example.org/oce/planning#readFrom",
+    "file_path": "https://example.org/oce/planning#filePath",
     "The vision": "https://example.org/oce/planning#theVision",
-    "The change wanted": "https://example.org/oce/planning#changeWanted",
+    "The change wanted": "https://example.org/oce/planning#theChangeWanted",
     "For whom": "https://example.org/oce/planning#forWhom",
     "How it would be seen": "https://example.org/oce/planning#howSeen",
     "Outcome": "https://example.org/oce/planning#outcome",
-    "Not done": "https://example.org/oce/planning#notDone",
     "Who gains": "https://example.org/oce/planning#whoGains",
-    "When it stops": "https://example.org/oce/planning#whenItStops",
     "Intent": "https://example.org/oce/planning#intent",
-    "Riskiest assumption": "https://example.org/oce/planning#riskiestAssumption",
-    "Job": "https://example.org/oce/planning#job",
-    "Inputs": "https://example.org/oce/planning#inputs",
-    "Proof first": "https://example.org/oce/planning#proofFirst",
-    "Why it is not a script": "https://example.org/oce/planning#whyNotScript",
-    "Settled here": "https://example.org/oce/planning#settledHere"
+    "Job": "https://example.org/oce/planning#job"
   }
 }

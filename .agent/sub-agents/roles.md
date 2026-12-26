@@ -43,15 +43,29 @@ role is done well, beyond its contract, lives in the craft its entry names.
   it wants itself; a seat's brief says whether a Coordinator runs on its computer. A workflow, a
   scripted fleet whose stages are agents, starts its stages as runners and reviewers, so a
   Coordinator, or a session with no Coordinator on its computer, runs it, even when every stage is
-  a runner. A runner with no definition is started with its card as its whole brief, which says it
-  starts no agent.
+  a runner. A runner with no definition is started with its host's runner template as its
+  instructions, which say that it starts no agent, and with its card as its whole prompt.
 
 ## The Governing Principle
 
-All work is well defined and bounded, and every session is short. A session that cannot be short,
-a Coordinator's, keeps its context low. A seat that goes through several compactions, or holds
-several threads of work, drifts and loses focus (the owner, 2026-12-19); the roles are cut so that
-none has to, and work that is too much for one Coordinator is divided into lanes (§Lanes).
+All work is well defined and bounded, each job but a lane keeps to one area, and every session is
+short but a Coordinator's, which keeps its context low. A seat with several compactions or threads
+of work drifts and loses focus (the owner, 2026-12-19); the roles are cut to avoid it, and work too
+much for one Coordinator is divided into lanes (§Lanes).
+
+**How long a subagent runs.** The owner, 2026-12-25: "let's set general guidance that subagents
+should not run for more than 30m or two compactions, whichever comes first". Our additions: the time
+counts from its start and includes waiting; its starter cuts the job to fit and watches the clock;
+its brief states the limit; at the limit it saves what it may write, says what is unfinished and
+ends, and the work passes on by its role's **Handoff**. A main session goes on (PDR-063).
+
+**How narrow a Coordinator's focus is.** The owner, 2026-12-26: "disparate areas of work should not
+be handled" at once "by a Coordinator. With exceptions for high risk issues"; "two related
+conceptual areas at once is fine, three is probably pushing it". Subagents help, but the Coordinator
+still checks and integrates their work. Our additions: any unrelated open job is an area; a Lead's
+one area is coordinating the lanes. High risk is a harm that grows while it waits: to people,
+security, privacy or a live service. The Coordinator says so, has it made safe, then hands it on
+(§Routing).
 
 ## The Role Ontology
 
@@ -102,20 +116,24 @@ Every role is written with the fields below, in this order, so that roles compar
   delivery plans, with their work plans and the edges between them, their briefs, every step back
   and the pull requests, each plan revised only within the planner's outcome; the check of its
   output against the owner's goals.
-- **Does not**: carry out work (the owner, 2026-12-19): commits, pushes, other record and memory
-  edits, gate runs and reviews go to delegates; it writes only routing artefacts, the
-  foundational documents (PDR-003) and its own checkpoint, handoff and session records, looks
-  things up itself with searches and read-only commands (the owner, 2026-12-22), and runs the
-  host's own merge command, where it waits for the checks and refuses when one
-  fails, once for a finished pull request (the owner, 2026-12-23).
-  It is no gate: reviewers, hooks, gate runners and the marshal keep their own final authority.
-- **Started by**: the owner, or its predecessor's handover (§Handoff); always a session.
+- **Does not**: hold disparate areas (§The Governing Principle), or carry out work (the owner,
+  2026-12-19): commits, pushes, other record and memory edits, gate runs and reviews go to
+  delegates; it writes only routing artefacts, the foundational documents (PDR-003) and its own
+  checkpoint, handoff and session records, looks things up itself with searches and read-only
+  commands (the owner, 2026-12-22), and runs the host's own merge command, where it waits for the
+  checks and refuses when one fails, once for a finished pull request (the owner, 2026-12-23). It is
+  no gate: reviewers, hooks, gate runners and the marshal keep their own final authority.
+- **Started by**: the owner, or its predecessor's handover (§Handoff); always a session, and always
+  with the words "You are a Coordinator, you organise and delegate, you do not implement" (the
+  owner, 2026-12-26).
 - **Starts**: every other working role, for its own lane only, each for one briefed job (§Briefs),
   under the guard (§Routing).
 - **Checks**: the reviews below, each run for it by a seat that did none of the work, whose
-  verdicts it reads; its step backs are its own, one after each work plan. A job outside a delivery
-  plan has two: the premise review of its Implementer's say-back, and one review of its pull request
-  before the merge. A delivery plan has:
+  verdicts it reads; its step backs are its own, one after each work plan. At each boundary of a
+  delivery plan, and each change of its order, it steps back and runs a Cricket suite; at every
+  handover, and before every compaction, a safety sweep (the owner agreed, 2026-12-26). A job
+  outside a delivery plan has two: the premise review of its Implementer's say-back, and one review
+  of its pull request before the merge. A delivery plan has:
   - a premise review (verify) before each work plan starts, which is the review of its
     Implementer's say-back;
   - a work review (verify) after each work plan;
@@ -154,7 +172,7 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
 ### Planner
 
 - **For**: writing a plan well, apart from steering it.
-- **Owns**: a strategic plan, and the first cut of a delivery plan.
+- **Owns**: one strategic plan, or one delivery plan's first cut with its first work plan.
 - **Does not**: run the work it plans.
 - **Started by**: a Coordinator; with none on its computer, any session (§Terms).
 - **Starts**: Cricket suites and runners for job cards; run as a session with no Coordinator on
@@ -234,7 +252,7 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
 - **Owns**: recording each item word for word, and routing it as one of three kinds: a ruling on
   work under way, to that work's Coordinator at its next step back, never mid work plan; a
   correction of a premise, at once to that work's Coordinator, since it can stop work; new work,
-  given a place in the order of work or a stated reason it is not done.
+  given a place in the order of work, whole; only the owner decides that it is not done.
 - **Does not**: act on the content.
 - **Started by**: a Coordinator.
 - **Starts**: Cricket suites and runners for job cards (§Terms, Who starts an agent).

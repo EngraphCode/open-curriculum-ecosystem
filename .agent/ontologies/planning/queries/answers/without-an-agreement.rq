@@ -1,0 +1,38 @@
+# Each plan and each job card that restores a thing in use, and that goes ahead or has ended with no agreement to it,
+# with the kind of the work, its state and the thing. Maintenance of a criterion is there too, with the strategic plan
+# that holds the criterion, and with whether that plan has the agreement under which the work goes ahead. Work of one
+# thing stands together, since several small ones may be one large one.
+#
+# What was dropped may never have started, so it is left out, but for maintenance that is a work plan or a job card by
+# itself, which could start from when it was written. A delivery plan that has not started is left out, since it may still
+# get its agreement.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?plan ?title ?kind ?state ?thing ?thingTitle ?covered
+WHERE {
+  ?plan plan:title ?title ;
+    plan:workKind ?work ;
+    plan:state ?now .
+  {
+    ?plan plan:restores/plan:toThing ?thing .
+  } UNION {
+    ?plan plan:workKind plan:maintenance ;
+      plan:restores/plan:toCriterion/^plan:hasCriterion ?thing .
+  }
+  ?thing plan:title ?thingTitle .
+  ?work rdfs:label ?kind .
+  ?now rdfs:label ?state .
+  BIND(EXISTS { ?thing plan:hasAgreement/plan:agreedAt ?given } AS ?covered)
+  FILTER NOT EXISTS { ?plan plan:hasAgreement/plan:agreedAt ?at }
+  FILTER(
+    NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:DroppedState }
+    || (?work = plan:maintenance && NOT EXISTS { ?plan a plan:DeliveryPlan })
+  )
+  FILTER NOT EXISTS {
+    ?plan a plan:DeliveryPlan .
+    FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:StartedState }
+  }
+}
+ORDER BY ?thingTitle ?thing ?title ?plan

@@ -1,22 +1,24 @@
 /**
  * An invented delivery plan and work plan, a small ontology of the terms that
- * they use, two rules as shapes, and one rule as a query that asks for the
+ * they use, one rule as a shape, and one rule as a query that asks for the
  * time. All of it is text: no test reads a file.
  */
 
 import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 
+import type { PlaceFinder } from '../find-places.js';
 import type { OntologyFiles } from '../read-ontology.js';
+import { PLAN, PLANNING, RULE_BASE } from '../vocabulary.js';
 
-const DELIVERY_PLAN = '11111111-1111-4111-8111-111111111111';
-const WORK_PLAN = '22222222-2222-4222-8222-222222222222';
-const PLAN = 'https://example.org/oce/planning#';
+export const DELIVERY_PLAN = '01900000-0000-7000-8000-000000000001';
+export const WORK_PLAN = '01900000-0000-7000-8000-000000000002';
+export const CRITERION = '01900000-0000-7000-8000-000000000003';
+const PROOF = '01900000-0000-7000-8000-000000000004';
 
 /** The fields that a test changes. Each has a value that breaks no rule. */
 interface WorkPlanFields {
-  readonly edgeKind?: string;
   readonly proofKind?: string;
-  readonly takenAt?: string;
+  readonly agreedAt?: string;
 }
 
 export const deliveryPlanText = `---
@@ -25,15 +27,18 @@ type: DeliveryPlan
 title: The terms
 ---
 
-## Intent
+# The terms
 
 One list of terms that every plan uses.
+
+## Intent
+
+They agree.
 `;
 
 export function workPlanText({
-  edgeKind = 'ordering',
   proofKind = 'test',
-  takenAt = '2026-01-01T09:00:00Z',
+  agreedAt = '2026-01-01T09:00:00Z',
 }: WorkPlanFields = {}): string {
   return `---
 id: ${WORK_PLAN}
@@ -41,20 +46,17 @@ type: WorkPlan
 title: Write the terms
 serves: ${DELIVERY_PLAN}
 criteria:
-  - id: "#c1"
+  - id: ${CRITERION}
     text: The terms load
     proofs:
-      - kind: ${proofKind}
-        shows: They load
-edges:
-  - kind: ${edgeKind}
-    plan: ${DELIVERY_PLAN}
-taken_at: ${takenAt}
+      - id: ${PROOF}
+        kind: ${proofKind}
+agreed_at: ${agreedAt}
 ---
 
-## Job
+# Write the terms
 
-Write them.
+They are written down.
 `;
 }
 
@@ -66,13 +68,31 @@ export function plansOf(fields?: WorkPlanFields): readonly PlanText[] {
   ];
 }
 
-const CONTEXT = {
-  '@version': 1.1,
+/** The words for what the loader itself adds to a plan. */
+export const LOADER_WORDS = {
   id: '@id',
   type: '@type',
+  page: '@nest',
+  lines: `${PLAN}lineCount`,
+  characters: `${PLAN}characterCount`,
+  page_heading: `${PLAN}pageHeading`,
+  page_summary: `${PLAN}summary`,
+  front_matter_characters: `${PLAN}frontMatterCount`,
+  front_matter_comments: `${PLAN}frontMatterCommentCount`,
+  ticked_boxes: `${PLAN}tickedBoxCount`,
+  id_before: `${PLAN}idBefore`,
+  read_from: `${PLAN}readFrom`,
+  file_path: `${PLAN}filePath`,
+};
+
+const CONTEXT = {
+  '@version': 1.1,
+  ...LOADER_WORDS,
   DeliveryPlan: `${PLAN}DeliveryPlan`,
   WorkPlan: `${PLAN}WorkPlan`,
+  Request: `${PLAN}Request`,
   title: `${PLAN}title`,
+  version: `${PLAN}hasVersion`,
   serves: { '@id': `${PLAN}serves`, '@type': '@id' },
   criteria: {
     '@id': `${PLAN}hasCriterion`,
@@ -86,46 +106,38 @@ const CONTEXT = {
             '@type': '@vocab',
             '@context': { test: `${PLAN}test`, reading: `${PLAN}reading` },
           },
-          shows: `${PLAN}shows`,
         },
       },
     },
   },
-  edges: {
-    '@id': `${PLAN}hasEdge`,
-    '@container': '@list',
+  wordings: {
+    '@id': `${PLAN}hasWording`,
     '@context': {
-      kind: {
-        '@id': `${PLAN}edgeKind`,
-        '@type': '@vocab',
-        '@context': { ordering: `${PLAN}ordering`, conflict: `${PLAN}conflict` },
-      },
-      plan: { '@id': `${PLAN}edgePlan`, '@type': '@id' },
+      at: { '@id': `${PLAN}saidAt`, '@type': 'http://www.w3.org/2001/XMLSchema#dateTime' },
+      text: `${PLAN}text`,
     },
   },
-  taken_at: { '@id': `${PLAN}takenAt`, '@type': 'http://www.w3.org/2001/XMLSchema#dateTime' },
-  page: '@nest',
-  lines: `${PLAN}lineCount`,
-  characters: `${PLAN}characterCount`,
-  page_heading: `${PLAN}pageHeading`,
-  page_summary: `${PLAN}pageHasSummary`,
-  held_in: {
-    '@id': `${PLAN}heldIn`,
-    '@type': '@id',
-    '@context': { '@base': 'https://example.org/oce/repository/' },
+  standing: {
+    '@id': `${PLAN}standing`,
+    '@type': '@vocab',
+    '@context': {
+      open: `${PLAN}requestOpen`,
+      settled: `${PLAN}requestSettled`,
+      'holds for all work': `${PLAN}requestForAllWork`,
+    },
   },
-  empty: `${PLAN}empty`,
-  digest: `${PLAN}digest`,
+  replaced_by: { '@id': `${PLAN}replacedBy`, '@type': '@id' },
+  agreed_at: { '@id': `${PLAN}agreedAt`, '@type': 'http://www.w3.org/2001/XMLSchema#dateTime' },
   Intent: `${PLAN}intent`,
-  Job: `${PLAN}job`,
 };
 
 const PREFIXES = `
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix plan: <${PLAN}> .
-@prefix ps: <https://example.org/oce/planning-shapes#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <${RULE_BASE}> .
+@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 `;
 
@@ -135,41 +147,90 @@ export function shapesFile(path: string, shapes: string): { path: string; text: 
 }
 
 const TERMS = `${PREFIXES}
-plan:WorkPlan a owl:Class .
-plan:intent rdfs:label "Intent"@en ; rdfs:range plan:Section .
-plan:job rdfs:label "Job"@en ; rdfs:range plan:Section .
+<${PLANNING}> a owl:Ontology .
+plan:DeliveryPlan a owl:Class ; rdfs:subClassOf plan:Plan .
+plan:WorkPlan a owl:Class ; rdfs:subClassOf plan:Plan .
+plan:Request a owl:Class .
+plan:requestOpen rdfs:label "open" .
+plan:requestSettled rdfs:label "settled" .
+plan:requestForAllWork rdfs:label "holds for all work" .
+plan:readsRepository a owl:DatatypeProperty .
+plan:readsFilesOf a owl:DatatypeProperty .
+plan:readsRequestsOf a owl:DatatypeProperty .
+plan:RepositoryList a owl:Class .
+plan:listOf a owl:DatatypeProperty .
+plan:readWith a owl:DatatypeProperty .
+plan:leavesFolder a owl:DatatypeProperty .
+plan:Place a owl:Class .
+plan:placeName a owl:DatatypeProperty .
+plan:placeKey a owl:DatatypeProperty .
+plan:foundAs a owl:DatatypeProperty .
+plan:PlaceFault a owl:Class .
+plan:faultOf a owl:ObjectProperty .
+plan:faultIn a owl:ObjectProperty .
+plan:placeFault a owl:DatatypeProperty .
+plan:MarkOfPart a owl:Class .
+plan:markOf a owl:ObjectProperty .
+plan:textMark a owl:DatatypeProperty .
+plan:agreementMark a owl:DatatypeProperty .
+plan:outlineMark a owl:DatatypeProperty .
+plan:leftOut a owl:ObjectProperty .
+plan:leftOutWord a owl:DatatypeProperty .
+plan:onMain a sd:Graph .
+plan:intent rdfs:label "Intent"@en ; rdfs:subPropertyOf plan:section .
+plan:hasCriterion plan:onlyInPlans true ; rdfs:subPropertyOf plan:holds ; rdfs:range plan:Criterion .
 `;
 
-const EDGE_KIND = `
-ps:edge-kind a sh:PropertyShape ;
-  sh:targetSubjectsOf plan:hasEdge ;
-  sh:path ( plan:hasEdge [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
-  sh:node [ sh:property [
-    sh:path plan:edgeKind ; sh:minCount 1 ; sh:in ( plan:ordering plan:conflict ) ] ] ;
-  sh:message "the kind of an edge is ordering or conflict" .
+const VERSION = `${PREFIXES}
+<${PLANNING}> owl:versionIRI <${PLANNING}/version/none> .
+`;
+
+/** What is said of the rule that is a query. */
+const FAMILY = `${PREFIXES}
+rule:agreed-later rdfs:comment "Compares the time of each agreement with the present." .
 `;
 
 const PROOF_KIND = `
-ps:proof-kind a sh:PropertyShape ;
+rule:proof-kind a sh:PropertyShape ;
   sh:targetObjectsOf plan:hasProof ;
-  sh:path plan:proofKind ; sh:minCount 1 ; sh:in ( plan:test plan:reading ) ;
-  sh:message "the kind of a proof is test or reading" .
+  sh:path plan:proofKind ; sh:in ( plan:test ) ;
+  sh:message "the kind of a proof is test" .
 `;
 
-const TAKEN_IN_THE_FUTURE = `
+const AGREED_LATER = `
 PREFIX plan: <${PLAN}>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
-SELECT ?subject (sh:Warning AS ?severity) ("it is taken at a time that is still to come" AS ?message)
-WHERE { ?subject plan:takenAt ?at . FILTER(?at > <urn:value:now>) }
+SELECT ?subject (sh:Violation AS ?severity) ("it is agreed at a time that is still to come" AS ?message)
+WHERE { ?subject plan:agreedAt ?at . FILTER(?at > <urn:value:now>) }
 `;
+
+const context = { path: 'context.jsonld', text: JSON.stringify({ '@context': CONTEXT }) };
+const terms = [
+  { path: 'planning.ttl', text: TERMS },
+  { path: 'borrowed-terms.ttl', text: '' },
+  { path: 'states-meant.ttl', text: '' },
+  { path: 'version.ttl', text: VERSION },
+  { path: 'rules/agreed.ttl', text: FAMILY },
+];
+const shapes = [shapesFile('parts/proofs.ttl', PROOF_KIND)];
+const ruleQueries = [{ path: 'agreed-later.rq', text: AGREED_LATER }];
 
 /** The ontology, with a file for each rule. */
 export const ontologyFiles: OntologyFiles = {
-  context: { path: 'context.jsonld', text: JSON.stringify({ '@context': CONTEXT }) },
-  terms: [{ path: 'planning.ttl', text: TERMS }],
-  shapes: [shapesFile('edges.ttl', EDGE_KIND), shapesFile('parts/proofs.ttl', PROOF_KIND)],
-  ruleQueries: [{ path: 'taken-in-the-future.rq', text: TAKEN_IN_THE_FUTURE }],
+  context,
+  terms,
+  themes: [],
+  answerQueries: [],
+  shapes,
+  ruleQueries,
+  versioned: [context, ...terms, ...shapes, ...ruleQueries],
 };
 
-/** A time after the sample work plan was taken. */
+/** A time after the sample work plan was agreed. */
 export const NOW = '2026-01-02T09:00:00Z';
+
+/** A finder for plans that name no place. */
+export const NO_PLACES: PlaceFinder = {
+  repositories: [],
+  isThere: async () => false,
+};

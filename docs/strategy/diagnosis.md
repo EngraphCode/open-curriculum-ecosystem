@@ -3,15 +3,13 @@ title: 'Strategy — Diagnosis'
 type: strategy
 status: active
 last_updated: 2026-08-30
-derives_from:
-  - VISION.md
 governed_by:
   - docs/strategy/README.md
 ---
 
 # Diagnosis — the central challenge
 
-_Part of the [Strategy corpus](README.md); derives from the [vision](../../VISION.md)._
+_Part of the [Strategy corpus](README.md)._
 
 **Deliver Oak's rigour at reach and at pace.**
 

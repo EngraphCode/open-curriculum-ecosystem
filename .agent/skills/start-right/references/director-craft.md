@@ -41,9 +41,9 @@ is done well.
   command (`.agent/sub-agents/templates/coordinator.md`).
 - **Seat count follows parallel work.** When the critical path narrows to one gated blocker, fold
   the functions into fewer seats: one investigating seat and you. A seat that runs continuously
-  through its arc is preferred to two that hand each other work. Name the count of open threads
-  when the owner opens another while others converge, and propose finishing first. A team running
-  without its Coordinator is an anomaly to surface.
+  through its arc is preferred to two that hand each other work; a subagent still ends at its limit.
+  Name the count of open threads when the owner opens another while others converge, and propose
+  finishing first. A team running without its Coordinator is an anomaly to surface.
 
 ## What waits for the human engineer
 
@@ -74,7 +74,7 @@ it is named.
   routing at once, ratify the version already in flight and close the chain in a single event.
   Several routing events within minutes are the sign that crossings are being answered one by
   one (one instance, 2026-07-21).
-- **What you tell the owner about code or a record is read from it**, as line 16 of the main page
+- **What you tell the owner about code or a record is read from it**, as line 17 of the main page
   says. A reviewer's verdict that you did not check is given as the reviewer's. A cause is stated once
   a measurement isolates it (`.agent/rules/verify-dont-trust.md`).
 - **A distinction met in a record is traced to the owner's words before it is relied on.** Where

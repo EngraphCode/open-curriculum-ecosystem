@@ -2,8 +2,7 @@
  * The form in which the SHACL engine reads a graph.
  *
  * `graph-core` terms carry no `equals` method, which the engine calls, so each
- * term becomes an `n3` term. The graph that a quad belongs to is left out, so
- * that rules are checked over all the graphs as one, as queries are.
+ * term becomes an `n3` term. The graph that a quad belongs to is left out.
  */
 
 import type { Quad } from '@oaknational/graph-core/term';

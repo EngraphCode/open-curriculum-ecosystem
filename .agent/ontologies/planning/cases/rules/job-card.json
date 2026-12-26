@@ -1,0 +1,658 @@
+{
+  "steps": {
+    "a line of the guide is put back by one job card": [
+      {
+        "write": "example/job-cards/ladder-line.md",
+        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "rule": "job-card-serves",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    plan: {list}\n",
+              "to": "    plan: {shelf}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    plan: {list}\n",
+              "to": "    plan: {list}\n  - id: {new1}\n    plan: {sign}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    plan: {list}\n",
+            "to": "    plan: {sign}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-parent",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "serves:\n  - id: {card-serves}\n    plan: {list}\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "path-to-vision at example/job-cards/which-names.md"
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "state: open\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "kind: bug fix\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "restores:\n  - id: {mend-r}\n    criterion: {yard-c}\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "path-to-vision at example/job-cards/ladder-line.md"
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "restores:\n  - id: {mend-r}\n    criterion: {yard-c}\n",
+              "to": "restores:\n  - id: {mend-r}\n    criterion: {yard-c}\nserves:\n  - id: {new1}\n    plan: {list}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "serves:\n  - id: {card-serves}\n    plan: {list}\n",
+              "to": "serves:\n  - id: {card-serves}\n    plan: {list}\nstate: open\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "serves:\n  - id: {card-serves}\n    plan: {list}\n",
+              "to": "serves:\n  - id: {card-serves}\n    plan: {list}\nkind: bug fix\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "serves:\n  - id: {card-serves}\n    plan: {list}\n",
+              "to": "serves:\n  - id: {card-serves}\n    plan: {list}\nrestores:\n  - id: {new1}\n    criterion: {yard-c}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          }
+        ],
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-state",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "state: open\n",
+              "to": "state: live\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "state: open\n",
+              "to": "state:\n  - open\n  - done\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-kind",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "kind: bug fix\n",
+              "to": "kind: new work\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "kind: bug fix\n",
+              "to": "kind:\n  - bug fix\n  - maintenance\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "kind: bug fix\n",
+            "to": "kind: maintenance\n"
+          }
+        ],
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          }
+        ],
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "kind: bug fix\n",
+            "to": "kind: critical advisory\nadvisory: CVE-2022-25883\n"
+          }
+        ],
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "    criterion: {yard-c}\n",
+            "to": "    thing: {thing}\n"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "kind: bug fix\n",
+            "to": "kind: maintenance\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-restores",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "    criterion: {yard-c}\n",
+              "to": "    criterion: {init-c}\n"
+            }
+          ],
+          "also": [
+            "not-agreed at example/job-cards/ladder-line.md"
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "    criterion: {yard-c}\n",
+              "to": "    criterion: {yard-c}\n  - id: {new1}\n    thing: {thing}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "    criterion: {yard-c}\n",
+            "to": "    thing: {thing}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-advisory",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "kind: bug fix\n",
+              "to": "kind: critical advisory\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "kind: bug fix\n",
+              "to": "kind: bug fix\nadvisory: CVE-2022-25883\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "serves:\n  - id: {card-serves}\n    plan: {list}\n",
+              "to": "serves:\n  - id: {card-serves}\n    plan: {list}\nadvisory: CVE-2022-25883\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "kind: bug fix\n",
+              "to": "kind: critical advisory\nadvisory:\n  - CVE-2022-25883\n  - GHSA-c2qf-rxjj-qqgw\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "kind: bug fix\n",
+            "to": "kind: critical advisory\nadvisory: CVE-2022-25883\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-estimate-minutes",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\n",
+              "to": "estimate_minutes: 3\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "estimate_minutes: 2\n",
+            "to": "estimate_minutes: 1\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-steps",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "steps:\n  - id: {card-1}\n    place: 1\n    precondition: The list of tools is there.\n    action: Run the program that prints the names in pairs.\n    script: example/scripts/pairs.ts\n    expected: Each pair stands on a line.\n    evidence: The number of lines.\n  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    recognises: Two names for one tool.\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    recognises: Two names for one tool.\n",
+            "to": "    recognises: Two words for one tool.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-criteria",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "criteria:\n  - id: {card-c}\n    text: Each pair is judged.\n    proofs:\n      - id: {card-p}\n        kind: tool\n        shows: The number of judged pairs is the number of pairs.\n        runs: example/scripts/pairs.ts\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    text: Each pair is judged.\n",
+            "to": "    text: Every pair is judged.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-section-who-gains",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "## Who gains\n\n- The one who writes the list holds each tool once.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "## Who gains\n\n- The one who writes the list holds each tool once.\n",
+              "to": "## Who gains\n\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "## Who gains\n\n- The one who writes the list holds each tool once.\n",
+              "to": "## Who gains\n\n<!-- to be written -->\n\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "- The one who writes",
+            "to": "- Whoever writes"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "title: Find which tools have two names\n",
+              "to": "title: Find which tools have two names\nshares_interface_with:\n  - id: {new1}\n    plan: {label}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "## Who gains",
+              "to": "## Job\n\nLook.\n\n## Who gains"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "title: Find which tools have two names\n",
+              "to": "title: Find which tools have two names\nrequests:\n  - id: {new1}\n    request: {request}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "title: Find which tools have two names\n",
+              "to": "title: Find which tools have two names\npriority: 2\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "title: Find which tools have two names\n",
+            "to": "title: Find which tools have two names\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "title: Find which tools have two names\n",
+            "to": "title: Find which tools have two names\nstopping_criteria:\n  - id: {new1}\n    text: There are no tools.\n"
+          }
+        ]
+      ]
+    }
+  ]
+}

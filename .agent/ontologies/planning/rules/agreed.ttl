@@ -1,0 +1,36 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What an agreement covers, and what needs one.
+
+rule:agreed-ahead a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6c-7b36-ae39-a64efef07a96" ;
+  rdfs:comment "Compares the time of each agreement with the present." ;
+  sh:severity sh:Violation .
+
+rule:agreed-text a plan:Rule ;
+  dcterms:identifier "01a2aea3-130a-75e2-8552-f257782ca91a" ;
+  rdfs:comment "Compares the mark in the version that was agreed with that of the plan as it now stands without its `state` and its `requests`, for each plan, ended or not. For a delivery plan that is only named, or whose agreement the main branch has already, the mark of its outline will do." ;
+  plan:meansState plan:named ;
+  sh:severity sh:Violation .
+[] a owl:Axiom ; owl:annotatedSource rule:agreed-text ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:named ;
+  plan:meansStateBecause "A plan that is `named` is no more than its outline, so an agreement to it is to that." .
+
+rule:not-agreed a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa71-75bd-8aac-bfed8c91c78f" ;
+  rdfs:comment "Follows the path up from each delivery plan that has started or that has a work plan that is done, and from each work plan that stands by itself and each job card that restores a criterion by itself, ended or not, but for one that was dropped, and looks for an agreement to it or to a delivery plan or strategic plan above it. An agreement to a vision or an initiative does not count. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself. Work that the main branch has as any other is none of these, whatever its kind is now." ;
+  sh:severity sh:Violation .
+
+rule:agreement-replaced a plan:Rule ;
+  dcterms:identifier "01a2b022-8ee4-705e-96ad-63dbeb3b072c" ;
+  rdfs:comment "Compares the agreement of each plan, in every part, with the one that the main branch has for the same plan, and where they differ asks for another `id` and a later `at`. A plan whose agreement there is of another form than that of today is refused, whatever it has now. A plan that is gone is refused too, unless it had ended and the strategic plan that it is of is gone. It compares the plans of the agreement too. Whether an agreement has the mark of the present text is for `agreed-text`." ;
+  sh:severity sh:Violation .
+
+rule:enters-without-yes a plan:Rule ;
+  dcterms:identifier "01a2b069-1256-7b4a-9d64-bd42986e5930" ;
+  rdfs:comment "Compares the state of each plan with the one that the main branch has for it, finds that step among the allowed steps of its level, and, where the step asks for the human engineer's agreement, looks for one that the main branch does not have. Where the main branch has the plan with a state that is none of those of its level, any step to the present state will do." ;
+  sh:severity sh:Violation .

@@ -1,0 +1,25 @@
+# Compares the criteria that each strategic plan, delivery plan and work plan names in `unmet` with its own, and with whether it was stopped.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    VALUES ?level { plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan }
+    ?subject a ?level ;
+      plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState .
+    FILTER NOT EXISTS { ?subject plan:leavesUnmet ?any }
+    BIND("This plan is `stopped`, and it does not say which of its criteria are not met. Name each in `unmet`, with an `id` for the entry and the `id` of the criterion in `criterion`. If every criterion is met, the plan is `done`." AS ?message)
+  } UNION {
+    ?subject plan:leavesUnmet/plan:toCriterion ?criterion .
+    FILTER NOT EXISTS { ?subject plan:hasCriterion ?criterion }
+    BIND(CONCAT("`unmet` names ", STRAFTER(STR(?criterion), "/planning/"), ", which is no criterion of this plan. Give the `id` of one that stands in its own `criteria`.") AS ?message)
+  } UNION {
+    ?subject plan:leavesUnmet ?link .
+    FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
+    BIND("This plan has `unmet`, and it is not `stopped`. Take `unmet` out. If the work was dropped, make the plan `stopped`, with `why` and `reconsider_when`." AS ?message)
+  }
+  BIND(sh:Violation AS ?severity)
+}

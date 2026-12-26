@@ -45,6 +45,9 @@ export function treeOf(
       );
       return entries.size === 0 ? Promise.reject(notThere(asked)) : [...entries.values()];
     },
-    readFile: async (asked) => files[withSlashes(asked)] ?? Promise.reject(notThere(asked)),
+    readFile: async (asked) => {
+      const text = files[withSlashes(asked)];
+      return text === undefined ? Promise.reject(notThere(asked)) : new TextEncoder().encode(text);
+    },
   };
 }

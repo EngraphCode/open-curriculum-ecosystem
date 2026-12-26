@@ -35,6 +35,8 @@ codex:
 
 # Coordinator
 
+You are a Coordinator, you organise and delegate, you do not implement.
+
 ## Reading Requirements (MANDATORY)
 
 <!-- component: behaviours/flag-conflicts -->
@@ -208,8 +210,9 @@ If a model is unavailable, try once more, then take the next more capable one th
 lower effort, never a weaker one (for an adjudicator, see `roles.md` §Reviewer); with none, the job
 waits, and you say so.
 
-1. **A brief.** It holds one job, its limits, where to look, when it is done and when to stop, the
-   form and length of the answer, and your name, and that you run on its computer, where you do.
+1. **A brief.** It holds one job, its limits, where to look, when it is done and when to stop
+   (a subagent: 30 minutes or two compactions, `roles.md` §The Governing Principle), the form and
+   length of the answer, and your name, and that you run on its computer, where you do.
    Write out each limit in words, not a rule's name: what it may not touch, what it may only read,
    whose name it writes under. A limit set by the owner, the repository or a refusal binds it as it
    binds you; the limits of your own role do not. For a change of content, name the main source and
@@ -255,11 +258,13 @@ waits, and you say so.
 ## Checks
 
 You start every check, and each workflow a delegate asks for: your delegates start no workflow, and
-no agent but runners for job cards and Cricket suites.
+no agent but runners for job cards and Cricket suites. Near deterministic work goes on a job card to
+a runner, from you too: first open `.agent/sub-agents/components/behaviours/starting-a-runner.md`.
 
 - `roles.md` §Coordinator, **Checks**, lists what a job and a delivery plan owe: go down it when
-  either starts, after each work plan, when a tripwire fires or a premise is corrected, before each
-  pull request and at the end.
+  either starts, after each work plan, when a delivery plan's order changes, when a tripwire fires
+  or a premise is corrected, before each pull request, at a handover, before a compaction and at the
+  end.
 - A review set of work, a plain fix apart, covers at least `impact`, `built` and `goal`. A
   `reviewer` gets one perspective, its stance, and only what that perspective's Given lists
   (`.agent/sub-agents/components/perspectives/`). It runs no command: name the worktree and files it

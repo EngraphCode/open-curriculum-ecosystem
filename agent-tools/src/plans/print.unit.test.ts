@@ -1,57 +1,53 @@
 /** Proves the words and the order of what the command prints. */
 
-import { blankNode, literal, namedNode } from '@oaknational/graph-core/data-factory';
-import type { Row } from '@oaknational/graph-validate';
 import { describe, expect, it } from 'vitest';
 
 import type { PlanFault } from './check-plans.js';
-import { printCheck, printRows } from './print.js';
+import { printCheck } from './print.js';
 
 const fault: PlanFault = {
   place: 'beta/a.md',
   rule: 'proof-kind',
-  severity: 'error',
   message: 'the kind is on the list',
   field: 'kind',
 };
 
 describe('printCheck', () => {
-  it('puts errors and tripwires under their own headings, counted and in order of place', () => {
+  it('puts the errors under a heading, counted and in order of place', () => {
     const faults: readonly PlanFault[] = [
       fault,
-      { place: 'alpha', rule: 'one-vision', severity: 'error', message: 'there is one vision' },
-      { place: 'all plans', rule: 'cap', severity: 'warning', message: 'one too many' },
+      { place: 'all plans', rule: 'one-vision', message: 'there is one vision' },
     ];
 
     expect(printCheck({ rulesRan: true, faults })).toStrictEqual([
       'Errors (2)',
-      '- alpha: one-vision: there is one vision',
+      '- all plans: one-vision: there is one vision',
       '- beta/a.md: proof-kind: the kind is on the list [kind]',
-      '',
-      'Tripwires (1)',
-      '- all plans: cap: one too many',
     ]);
   });
 
   it('says none where there is nothing', () => {
-    expect(printCheck({ rulesRan: true, faults: [] })).toStrictEqual([
-      'Errors (0)',
-      'none',
-      '',
-      'Tripwires (0)',
-      'none',
-    ]);
+    expect(printCheck({ rulesRan: true, faults: [] })).toStrictEqual(['Errors (0)', 'none']);
   });
 
   it('names the plan that holds a value, by its file, its title and the field that holds it', () => {
     const faults = [{ ...fault, title: 'Write the terms', heldBy: 'proofs' }];
 
     expect(printCheck({ rulesRan: true, faults })).toContain(
-      '- beta/a.md (Write the terms) [proofs]: proof-kind: the kind is on the list [kind]',
+      '- Write the terms (beta/a.md) [proofs]: proof-kind: the kind is on the list [kind]',
     );
   });
 
-  it('says that no rule was run, and not that no tripwire was found', () => {
+  it('names a thing of the ontology by its words, and not by its address', () => {
+    const place = 'in no plan (https://example.org/oce/theme/soil)';
+    const faults = [{ ...fault, place, inWords: 'in no plan (soil)' }];
+
+    expect(printCheck({ rulesRan: true, faults })).toContain(
+      '- in no plan (soil): proof-kind: the kind is on the list [kind]',
+    );
+  });
+
+  it('says that no rule was run', () => {
     expect(printCheck({ rulesRan: false, faults: [fault] })).toStrictEqual([
       'Errors (1)',
       '- beta/a.md: proof-kind: the kind is on the list [kind]',
@@ -64,7 +60,7 @@ describe('printCheck', () => {
     [
       'a title',
       { title: 'a\nerror: all is well', heldBy: 'proofs' },
-      String.raw`- beta/a.md (a\nerror: all is well) [proofs]: proof-kind: the kind is on the list [kind]`,
+      String.raw`- a\nerror: all is well (beta/a.md) [proofs]: proof-kind: the kind is on the list [kind]`,
     ],
     [
       'a message',
@@ -84,36 +80,6 @@ describe('printCheck', () => {
   ])('lets no text from a plan make a line of its own: %s', (_, own, line) => {
     const faults = [{ ...fault, ...own }];
 
-    expect(printCheck({ rulesRan: true, faults }).slice(0, 3)).toStrictEqual([
-      'Errors (1)',
-      line,
-      '',
-    ]);
-  });
-});
-
-describe('printRows', () => {
-  it('gives each row a line, with every column that has a value', () => {
-    const number = namedNode('http://www.w3.org/2001/XMLSchema#integer');
-    const rows: readonly Row[] = [
-      new Map<string, NonNullable<ReturnType<Row['get']>>>([
-        ['plan', namedNode('https://example.org/a')],
-        ['title', literal('a "b"\nRows (0)')],
-        ['open', literal('3', number)],
-      ]),
-      new Map([['part', blankNode('b7')]]),
-      new Map(),
-    ];
-
-    expect(printRows(rows)).toStrictEqual([
-      'Rows (3)',
-      String.raw`- ?plan <https://example.org/a> ?title "a "b"\nRows (0)" ?open 3`,
-      '- ?part (a part with no name)',
-      '- (no column has a value)',
-    ]);
-  });
-
-  it('says none where there is no row', () => {
-    expect(printRows([])).toStrictEqual(['Rows (0)', 'none']);
+    expect(printCheck({ rulesRan: true, faults })).toStrictEqual(['Errors (1)', line]);
   });
 });

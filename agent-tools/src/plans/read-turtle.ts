@@ -1,0 +1,54 @@
+/**
+ * The files of the ontology that are Turtle, read as statements.
+ *
+ * @packageDocumentation
+ */
+
+import type { Quad } from '@oaknational/graph-core/term';
+import { parseTurtle } from '@oaknational/graph-ingest/turtle';
+import { err, ok, type Result } from '@oaknational/result';
+
+import type { TextFile } from './file-system.js';
+import { strayInThemes } from './theme-statements.js';
+
+/** A file of the ontology that is not Turtle, a file of themes that holds something else, or a name that two rules have. */
+export interface OntologyError {
+  readonly name: 'bad-turtle' | 'bad-themes' | 'name-twice';
+  /** Opens with the file's path, where it is about one file. */
+  readonly message: string;
+}
+
+/** Read each file by itself, as Turtle, and put their statements together. The first that is not Turtle is the error. */
+export function readTurtle(files: readonly TextFile[]): Result<readonly Quad[], OntologyError> {
+  const quads: Quad[] = [];
+  for (const { path, text } of files) {
+    const parsed = parseTurtle(text);
+    if (!parsed.ok) {
+      const { error } = parsed;
+      const why =
+        error.kind === 'turtle-syntax'
+          ? error.message
+          : `a ${error.termType} cannot be the ${error.position} of a statement`;
+      return err({ name: 'bad-turtle', message: `${path}: ${why}` });
+    }
+    quads.push(...parsed.value.dataset);
+  }
+  return ok(quads);
+}
+
+/** Read each file of themes by itself, and refuse the first that holds anything else. */
+export function readThemes(files: readonly TextFile[]): Result<readonly Quad[], OntologyError> {
+  const all: Quad[] = [];
+  for (const file of files) {
+    const quads = readTurtle([file]);
+    if (!quads.ok) {
+      return quads;
+    }
+    const stray = strayInThemes(quads.value);
+    if (stray !== undefined) {
+      return err({ name: 'bad-themes', message: `${file.path}: ${stray}` });
+    }
+    all.push(...quads.value);
+  }
+  return ok(all);
+}

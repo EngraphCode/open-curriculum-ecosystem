@@ -39,6 +39,7 @@ export const CATALOGUE_EXCLUSIONS: ReadonlySet<string> = new Set([
   'implementer',
   'planner',
   'reviewer',
+  'runner',
 ]);
 
 /** One agent definition: a template's name and the names of the variants it declares. */

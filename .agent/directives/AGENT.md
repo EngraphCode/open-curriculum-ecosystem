@@ -230,10 +230,10 @@ Use these links by trigger:
 - Build and operations: [Build System][build-system],
   [Troubleshooting][troubleshooting], [Runbook Index][runbook-index] (operational
   procedures — ES index lifecycle, deploy, release, UAT, ingest; PDR-120)
-- Vision and domain: [Vision][vision], [Curriculum Guidance][curriculum],
+- Strategy and domain: [Strategy][strategy], [Curriculum Guidance][curriculum],
   [Experience Recording](../experience/README.md)
 - Authoring outward copy: [Editorial Tone](./editorial-tone.md) — apply when
-  writing the vision, strategy, or the public-facing parts of the README; never
+  writing the strategy or the public-facing parts of the README; never
   to plans or developer-facing docs
 
 [development]: ../../docs/governance/development-practice.md
@@ -250,7 +250,7 @@ Use these links by trigger:
 [build-system]: ../../docs/engineering/build-system.md
 [troubleshooting]: ../../docs/operations/troubleshooting.md
 [runbook-index]: ../../docs/operations/README.md#runbook-index
-[vision]: ../../VISION.md
+[strategy]: ../../docs/strategy/README.md
 [curriculum]: ../../docs/governance/curriculum-tools-guidance-and-playbooks.md
 
 ## Commands
