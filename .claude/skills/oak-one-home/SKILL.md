@@ -119,8 +119,8 @@ rest.
   the human engineer first, also when you would call it a fix. Who changes a
   record of the Practice Core stands in `graduate`.
 - **A decision record that the work lags behind**: do not delete or soften it.
-  It says how things should be. The human engineer: "making those statements a
-  true reflection of built reality is not the responsibility of the ADR". An
+  It says how things should be. To make
+  what is built agree with it is not the record's task. An
   audit asks instead whether a ticket, or a plan with a place in the order,
   carries each thing that is not yet true, and has one made where there is
   none; it searches the live and the frozen plans before it says so. A dated

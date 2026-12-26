@@ -32,8 +32,8 @@ moves). Fires on analysis / decision / diagnosis / design work — not every tur
 ## Trace the Problem First
 
 Before you take up a finding, a ticket or a queued item, trace the problem to something that the human
-engineer saw, or to a fault that you reproduced in what is ours. The human engineer: "it might just be
-the opinion of a prior agent, redigested repeatedly until it gained authority."
+engineer saw, or to a fault that you reproduced in what is ours. It may be only the opinion of an
+earlier agent, repeated until it gained authority.
 
 - Set aside a problem that exists only because our own check assumes it, until that assumption is
   verified.
@@ -180,8 +180,8 @@ between records faster than the defect, and others then decide by it.
 
 - The words are "legitimately", "warranted", "justified", "acceptable because", and any label that
   makes a known defect sound handled, such as a "standing workaround", when it has neither a cure
-  under way nor a ratified policy. The human engineer: "any time I see the word legitimate I know
-  you don't actually believe what you are saying".
+  under way nor a ratified policy. To the human engineer
+  the word "legitimate" shows that its writer does not believe what they say.
 - A mitigation is written with the ticket or plan that ends it, and what ends it, in the same
   sentence.
 - An agreed name for a kind of thing is not meant.

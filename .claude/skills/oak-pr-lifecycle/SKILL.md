@@ -23,8 +23,8 @@ Every pull request, from before it is opened until it is merged and read once mo
 - **The record outlives the merge.** Check each reply before you post it: a false one misleads for good.
 - **A human colleague's attention is the owner's to ask for.** Never request a review from one, assign, mention or question one without the owner's express word. An exception holds for that one time.
 - **The owner is told when it merges,** at that moment. If you arrive later and he has not been told, tell him.
-- **A text that stays is read for six qualities, one at a time:** "correct, complete, relevant, proportionate, cogent, and cohesive".
-- **No other Practice repository is named in this one,** Castr excepted. The owner: "OCE should not be referring to other Practice repos, at all". A person's e-mail address goes into no text.
+- **A text that stays is read for six qualities, one at a time:** correct, complete, relevant, proportionate, cogent and cohesive.
+- **No other Practice repository is named in this one,** Castr excepted.  A person's e-mail address goes into no text.
 - **A text that stays cites no plan and no ticket,** and holds no value that will change. No swear word stands in `.agent/` or the key documents, the owner's quoted words included.
 - **Reviewing one?** Post the first verified finding on it as soon as you have it, and say what follows. The review is what stands on the pull request, and not your notes.
 

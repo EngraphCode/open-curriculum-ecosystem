@@ -5,8 +5,7 @@ move code into a library, when you replace something, or when you define a vocab
 
 ## Design from the need
 
-Design from the effect that is wanted. That something exists is no reason to keep it, build round it or copy it. The human
-engineer: "Precedent is NOT correctness". Machinery has been built inside a shape that should have gone.
+Design from the effect that is wanted. That something exists is no reason to keep it, build round it or copy it. Precedent is not correctness. Machinery has been built inside a shape that should have gone.
 
 - **Look past the one case to the system that it is an instance of.** Ask whether the boundary itself is the fault, and which
   one smallest change gives the result. Ask again at each detail and constraint.

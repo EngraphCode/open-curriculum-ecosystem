@@ -24,11 +24,11 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this before a pull request
 3. **A worktree's branch has its draft from its first push** that carries a commit. Never base a
    pull request on another's branch (`worktree-hygiene` §1).
 4. **Size it for review,** by [the sizes that a plan is cut to](../../../../.agent/skills/planning/plan/references/special-cases.md#small-by-design):
-   past 10 changed files, split it before opening. Past about 300 added lines or 8 files, look for a second story in it now; records
+   past what is acceptable there, split it before opening. Past about 300 added lines or 8 files, look for a second story in it now; records
    are exempt from this second test (PDR-132). About eight claims settle in two rounds of review. What invites a deep review, such as a design or a rewritten rule,
    has a pull request of its own.
    - **What stands alone goes first,** each piece through every check and under its own claim, unless the owner has
-     asked for one push. His words: "work has delivered ZERO value until it is merged to `main`". Where more are
+     asked for one push. Work has no value until it is merged to `main`. Where more are
      opened than merged, open one and merge it before the next. Record his word where he asked for fewer runs: to
      save runs is no reason of your own to hold a mend back. The mends of one review round still go together, and
      only a fault in something live goes at once.

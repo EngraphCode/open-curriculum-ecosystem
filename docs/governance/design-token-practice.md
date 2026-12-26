@@ -20,8 +20,8 @@ workspace READMEs and reviewer reading requirements link to.
 On a surface that people see, every design value comes from the design
 system: colour, spacing, typography, radius, elevation, motion,
 breakpoint. Use a token, a role class or a CSS custom property, and
-write no value by hand. The human engineer, 29 July 2026: "everywhere we
-use a value it should come from the design system, no hardcoded values."
+write no value by hand. Every value that
+we use comes from the design system, and none is hard-coded.
 Otherwise the surface drifts from the system, one exact copy at a time.
 
 - **Literals inside the design system's own package are the

@@ -128,8 +128,8 @@ guides: [writing the command](running-commands-writing-the-command.md),
 ## The signed-in browser session
 
 - **The browser session on Oak's official claude.ai account is metered: use it last,** after APIs,
-  command-line tools, MCP tools and local reads. The human engineer: "Preserve it for key
-  interactions with Oak related systems". Read a page once and whole for each step, with no
+  command-line tools, MCP tools and local reads. It is kept for key
+  interactions with Oak's systems. Read a page once and whole for each step, with no
   scrolling about. Where filling a gap would cost quota, report the unknown and its price, and
   spend nothing in silence.
 - **It opens no system that is otherwise closed.** What the human engineer has named as closed for

@@ -29,7 +29,7 @@ Put no value that will change into a text that stays: no commit id, deployment i
 - **Name an open set by its kinds,** with dated examples. Let nothing rest on a count, or have it worked out when it is read. A live count has its date beside it.
 - **A claim of scope says what was looked at, how and when.** For work not yet run, say what must hold and what starts it, not the command or its output.
 - **What was seen and what to do stand on two lines:** the first with its time and who saw it, the second with the test to run and what each answer means. Ask of each line whether its reader will act on it or only know it. Where a fact keeps going stale, write the test that finds it; a test can go wrong too, only more slowly.
-- **A text that stays cites no plan, ticket, thread record or other text that will pass.** It says by itself what changed, and the plan cites it. The human engineer: "plans are ephemeral! ADRs are permanent. The ADRs are the source of truth, plans reference THEM". Decision records are among the texts that stay. An index, a log or a schema with a fixed address may be cited, and never an item in it.
+- **A text that stays cites no plan, ticket, thread record or other text that will pass.** It says by itself what changed, and the plan cites it. A plan passes and a decision record stays: the record is the source of truth, and plans refer to it. Decision records are among the texts that stay. An index, a log or a schema with a fixed address may be cited, and never an item in it.
 - **The vision and the strategy pages name the decision record,** written first if there is none. A plan or a ticket that is cited there already is a defect.
 - **A collaboration record cites another by its own id,** and not by a commit.
 - **Before the push, search the lines that you added for the plan's words,** and give a ruling of the human engineer's by its date and not by what carried it.
@@ -44,7 +44,7 @@ When a fact, a name or a direction changes, search for every sentence that carri
 - **Before you move a text,** mend each pointer into it, and its own "above" and "below".
 - **Mend what produces the text too:** the generator, the template, or the step of a skill. A log that had been retired was written for three more months, since a skill still told agents to. Generate what you can, and correct the present copy meanwhile.
 - **A dependency, a vendor's rule or a setting that changes under documents resting on it** gets its follow-up from whoever sees it, at that moment, as a step of a plan.
-- **A direction that the human engineer corrects:** plans, queues, tickets, records and maps carry it too. Keep the facts and the work that stay true, and name the new place of each. The human engineer: "don't preserve wrong directions just because they happened, equally, don't throw away useful work".
+- **A direction that the human engineer corrects:** plans, queues, tickets, records and maps carry it too. Keep the facts and the work that stay true, and name the new place of each.  A wrong direction is not kept because it happened, and useful work is not thrown away with it.
 - **A limit that is lifted:** correct every place that carried it, and tell each session that you saw acting on it. A newer entry under an old one does not take the old one back.
 - **Before the part of a correction that cannot be undone,** say the policy back to whoever gave it. A permission that was read as an order deleted six weeks of archive within the hour.
 
@@ -53,7 +53,7 @@ When a fact, a name or a direction changes, search for every sentence that carri
 Credit whatever is taken from outside at the place that uses it, with a link that works, and say how ours differs.
 
 - **A private source has no link.** Say that no public address exists, and give the name that the human engineer gives it, its path and how it reached us.
-- **What came from another repository of the Practice** is "in a Practice repo": say only how it reached us and how ours differs. A passage about a particular one is made general, or goes. The human engineer: "You can say a given Practice repo, or in a Practice repo, and never, ever, refer to a specific instance". Castr is named, since it will be joined into OCE.
+- **What came from another repository of the Practice** is "in a Practice repo": say only how it reached us and how ours differs. A passage about a particular one is made general, or goes. Never refer to a particular one. Castr is named, since it will be joined into OCE.
 - **Give the citation that each source asks for,** in [`ATTRIBUTION.md`](../../../../ATTRIBUTION.md). Keep no list of single contributors: the work is a group effort.
 - **A person's e-mail address** stands in the `contributors` field of the relevant `package.json`, and nowhere else.
 
@@ -62,8 +62,8 @@ Credit whatever is taken from outside at the place that uses it, with a link tha
 No swear word stands in a tracked file of the Practice (`.agent/`) or of the key documents, such as the root README and CONTRIBUTING, the human engineer's quoted words included: the repository is public, and an exact quotation carries the word into it.
 
 - **A record keeps the sentence with a censored word in its place,** as in The Good Place: fork, shirt, bench. A decision record, and guidance that takes the place of a rule, carries neither, and marks the gap.
-- **Research notes and captured probe data under `.agent/` are among them.** An experience file keeps its words as captured: "exclude the experience files, it would be dishonest to censor those".
-- **Content is never read for this:** the site's content and entity graph, the CV, the LinkedIn drafts, curriculum data, design captures, generated packages. The human engineer: "the swearing check should apply only to the Practice and key documentation, nothing else, and never to content".
+- **Research notes and captured probe data under `.agent/` are among them.** An experience file keeps its words as captured, since to censor it would be dishonest.
+- **Content is never read for this:** the site's content and entity graph, the CV, the LinkedIn drafts, curriculum data, design captures, generated packages.  The check covers the Practice and the key documents, nothing else, and never content.
 - **History is not rewritten for it,** and memory on one computer may keep the exact words.
 
 ## Say what holds now

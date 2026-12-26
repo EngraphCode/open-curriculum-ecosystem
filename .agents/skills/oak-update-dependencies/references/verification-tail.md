@@ -54,8 +54,8 @@ Part of [the `update-dependencies` skill](../SKILL.md). Read this before the pul
 
 ## The rebuild from nothing
 
-The human engineer: "all updates and overrides must be able to survive having
-the lockfile fully deleted and rebuilt." A floor or a hold that only the
+Every update and override must survive having the lockfile fully deleted and
+rebuilt. A floor or a hold that only the
 lockfile holds vanishes in silence at the next rebuild, with every check green.
 So a constraint stands in a declaration (a range in `package.json`, or
 `overrides` in `pnpm-workspace.yaml`), never in the lockfile alone.

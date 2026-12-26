@@ -12,9 +12,8 @@ description: "Produce and read rendered proof (screenshots, focus renders, DOM f
 
 Produce and read rendered proof (screenshots, focus-state renders, DOM-fact echoes) for any verdict on visual work — layout, rendering, theming, or interaction behaviour. Use before claiming a visual surface renders correctly, before and after curing a visual defect, after placement or order changes, and before telling the owner a visual deliverable is done. Runs the design-showcase visual probe.
 
-The human engineer, 13 August 2026: "verdicts on visual design work without
-visual validation or proof are at best insufficient, at worst, utterly and
-avoidably incorrect, without value and actively misleading". With no
+A verdict on visual design work without visual proof is at best
+insufficient, and at worst wrong, without value and misleading. With no
 rendered picture there is no verdict: say what is proven and what is not.
 The decisions are PDR-138 and, in the design register, DDR-011.
 

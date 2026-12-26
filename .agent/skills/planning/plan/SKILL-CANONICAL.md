@@ -85,7 +85,7 @@ Where a request could mean plans at two tiers, say which you take, and why. Neve
 
 ### 4. Write what no check can see
 
-- **[Put these questions to a plan](references/special-cases.md#before-you-write)** before you write or build it.
+- **[Put these questions to a plan](references/special-cases.md#before-you-write)** before you write it.
 - **Leave no choice of mechanism to the builder.** Design comes first, then the plan, then the building. A plan that would have to choose one goes back to the plan above it.
 - **Ask of each criterion what result would fail it.** If none would, it is a record and not a criterion. Read it against `testing-strategy.md` and `validation-strategy.md` too.
 - **Name no later phase, cycle or follow-on that nobody asked for.** One that was asked for cites where. "Later" stands only with a named event that somebody can observe.

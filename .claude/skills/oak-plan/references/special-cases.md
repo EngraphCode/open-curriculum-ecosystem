@@ -1,6 +1,6 @@
 # Plan: before you write, and work that needs one thing more
 
-Part of [the `plan` skill](../SKILL.md). Read the first four parts before you write a plan and before you build what one says, and the rest when the work is one of the kinds that it names.
+Part of [the `plan` skill](../SKILL.md). Read the first four parts before you write a plan, and the rest when the work is one of the kinds that it names.
 
 ## Before you write
 
@@ -31,10 +31,10 @@ Take what a platform or a vendor can do from its own latest pages at the time of
 
 ## Small by design
 
-Cut the work into small pull requests when you shape it, in the plan, the ticket or the brief, before a branch exists. The human engineer: "we need all work in small, safe PRs, 5 files changed normal, 10 acceptable, 20 a problem." A large change draws round after round of review, and splitting it late costs more.
+Cut the work into small pull requests when you shape it, in the plan, the ticket or the brief, before a branch exists. All work goes in small, safe pull requests: five changed files is normal, ten acceptable, twenty a problem. A large change draws round after round of review, and splitting it late costs more.
 
 - **Past 10 files, cut again before you branch.** One small story for each branch, cut from the current default branch and merged or closed within hours, never days. If it outgrows its story, stop and split.
-- **Not too small either:** "there are flat costs that dominate for tiny PRs". Changes that share a story go as one pull request, never one for each line or row. Go over the size only where the proof cannot be divided; that it is convenient is no such proof.
+- **Not too small either:** a very small pull request costs more than it brings, since some costs are the same at every size. Changes that share a story go as one pull request, never one for each line or row. Go over the size only where the proof cannot be divided; that it is convenient is no such proof.
 - **The size excuses no triage and no review round,** and these do not excuse the size. Generated files and moves to an archive do not count. A script that writes files is a story apart from code that only renders.
 - **No part says as true what only a later part will make true.** A new ruling of the owner's goes in a pull request of its own, the day it is given. List what came in as concepts, their rulings first.
 - **Count the authored files** when you take up a branch, after a merge of the default branch, before you widen the work, and before a large commit or a handoff: `pnpm agent-tools:branch-touched-files`. It only counts and stops nothing, and itself warns only at 50, 100 and 150.
