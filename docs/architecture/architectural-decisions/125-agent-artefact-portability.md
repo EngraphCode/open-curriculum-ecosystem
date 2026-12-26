@@ -711,7 +711,7 @@ updated to `Skill(oak-*)` to match the new adapter names.
 Rationale: the owner-personal `jc-` namespace bled into a repo asset
 visible to every contributor. The `oak-` namespace matches the
 workspace prefix (`@oaknational/...`) and the organisation identity.
-Per `.agent/rules/replace-dont-bridge.md` the migration is a hard
+Per `.agent/skills/domain-craft/write-code/references/design.md` the migration is a hard
 cut-over; no transition shim or compatibility alias exists. Discovery
 of new adapter names is via `ls .claude/skills/`.
 
