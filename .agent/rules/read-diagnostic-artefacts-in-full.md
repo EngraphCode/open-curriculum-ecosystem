@@ -43,7 +43,7 @@ time and money" — that night a `git push 2>&1 | tail -1` showed the
 pre-push banner while the transfer itself had died on a dropped SSH
 connection, costing two blind reruns). The scope is EVERY such command,
 not just expensive ones; the exit-code half of the discipline is
-[`exit-codes-in-band-never-piped`](exit-codes-in-band-never-piped.md).
+`exit-codes-in-band-never-piped`.
 
 ## Read the Full Value, Always — Your Own Output Included
 

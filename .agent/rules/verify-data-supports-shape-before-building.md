@@ -9,7 +9,7 @@ Operationalises the host's record that the data is the source of truth for
 what can be built (OCE: ADR-038, the compilation-time revolution) and
 [PDR-085 (Definition of Delivery)](../practice-core/decision-records/PDR-085-definition-of-delivery.md)
 — value reaches a beneficiary or it has not been delivered. It is the design-time
-face of [`verify-dont-trust`](verify-dont-trust.md): a design premise is a claim
+face of `verify-dont-trust`: a design premise is a claim
 to test against the data before code is committed to it.
 
 ## Trigger

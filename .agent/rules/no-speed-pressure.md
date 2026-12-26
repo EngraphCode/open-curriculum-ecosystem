@@ -111,11 +111,11 @@ PDR-063 §Context readings never stop a seat governs it.)
   urgency.
 - `.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md` — the substrate
   whose bypass is the most common expression of this failure mode.
-- `.agent/rules/stage-by-explicit-pathspec.md` — named source
+- `stage-by-explicit-pathspec` — named source
   incident class produced by speed-pressure-driven shortcuts.
 - `.agent/rules/invoke-code-experts.md` — reviewer dispatch is
   not optional under speed pressure (because there is none).
-- `.agent/rules/dont-break-build-without-fix-plan.md` — gate
+- `dont-break-build-without-fix-plan` — gate
   recovery is not deferrable under speed pressure (because there
   is none).
 - PDR-038 — un-enforced doctrine at maturity is liability;

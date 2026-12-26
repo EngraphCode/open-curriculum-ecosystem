@@ -153,6 +153,6 @@ those manifests move in the same change, with the lockfile regenerated.
   — security `overrides` and `peerDependencyRules` belong in
   `pnpm-workspace.yaml`; a CVE floor earns an override, a tool-version pin does
   not.
-- [`validators-must-recompute-not-just-record`](validators-must-recompute-not-just-record.md)
+- `validators-must-recompute-not-just-record`
   — the same principle one layer up: a check that reads recorded state instead
   of recomputing it cannot see the defect.

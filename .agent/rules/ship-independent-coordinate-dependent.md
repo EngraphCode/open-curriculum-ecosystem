@@ -100,10 +100,10 @@ needs refinement.
 
 ## Composition
 
-- [`stage-by-explicit-pathspec.md`](stage-by-explicit-pathspec.md) still governs
+- `stage-by-explicit-pathspec.md` still governs
   the staging boundary for the independent commit.
-- [`check-singleton-per-window.md`](check-singleton-per-window.md) still governs
+- `check-singleton-per-window.md` still governs
   whole-repo gate singleton behaviour. This rule decides bundle shape; it does
   not authorise duplicate gate runs.
-- [`respect-active-agent-claims.md`](respect-active-agent-claims.md) still
+- `respect-active-agent-claims.md` still
   requires visible coordination when another agent owns the touched area.

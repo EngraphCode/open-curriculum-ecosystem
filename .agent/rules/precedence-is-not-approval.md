@@ -111,7 +111,7 @@ patch to the cleaner quorum-floor, and the matrix *retracted* a cost/rigour
 
 ## Composition
 
-- [`verify-dont-trust`](verify-dont-trust.md) — a claim is true only when its
+- `verify-dont-trust` — a claim is true only when its
   proving surface is checked; this rule is its authority dual.
 - [`no-tombstones-for-removed-ideas`](no-tombstones-for-removed-ideas.md) — a
   `graduated` or `duplicate` entry leaves only after its home is confirmed; the

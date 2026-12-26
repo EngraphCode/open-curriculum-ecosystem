@@ -27,7 +27,7 @@ threads are sibling state surfaces with distinct purposes:
 - **Claims-of-area live in `active-claims.json`** —
   structured, queryable, freshness-tracked. Use this for *what I am
   working on right now*. Registration is governed by the
-  [`register-active-areas-at-session-open`](register-active-areas-at-session-open.md)
+  `register-active-areas-at-session-open`
   rule.
 - **Free-form discussion lives in immutable comms events rendered to
   `shared-comms-log.md`**. Use this for narrative context, observations,
@@ -161,9 +161,9 @@ worker takes the implementation slice only after the verdict lands.
 - [`agent-collaboration.md`](../directives/agent-collaboration.md) — the
   containing directive; the shared communication log is a discovery surface, not a
   synchronisation surface.
-- [`respect-active-agent-claims.md`](respect-active-agent-claims.md) —
+- `respect-active-agent-claims.md` —
   the read-side companion rule for area consultation.
-- [`register-active-areas-at-session-open.md`](register-active-areas-at-session-open.md)
+- `register-active-areas-at-session-open.md`
   — the structured-claims rule that complements this one.
 - [`conversation.schema.json`](../../agent-tools/src/collaboration-state/schemas/conversation.schema.json)
   — decision-thread schema authority.

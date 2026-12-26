@@ -92,7 +92,7 @@ already pointing at.
 - [`ticket-management` SKILL](../skills/planning/ticket-management/SKILL-CANONICAL.md)
   — the authoring discipline that cites this rule for team and project
   hygiene.
-- [`bot-identity-on-third-party-systems`](./bot-identity-on-third-party-systems.md)
+- `bot-identity-on-third-party-systems`
   — whose name the ticket write surfaces displays; this rule governs
   where the ticket lives.
 

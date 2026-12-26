@@ -90,7 +90,7 @@ Audience-scoping states *who the rule does not govern* in one line, with zero
 mechanics; it does not teach agents how the excluded actor operates.
 
 Worked instance (2026-07-08, PR #332 arc):
-[`never-commit-to-main`](never-commit-to-main.md) initially grew increasingly
+`never-commit-to-main` initially grew increasingly
 detailed documentation of how release automation legitimately writes to
 `main` (reviewers pushed for even more mechanism detail, and it was added —
 precedent compounding via review pressure). The cure was deleting the

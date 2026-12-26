@@ -120,7 +120,7 @@ boundary.
 
 ## Related Surfaces
 
-- [`bot-identity-on-third-party-systems`](./bot-identity-on-third-party-systems.md)
+- `bot-identity-on-third-party-systems`
   — whose name a permitted write displays.
 - [`ticket-management` SKILL](../skills/planning/ticket-management/SKILL-CANONICAL.md)
   — the authoring discipline for the ticket graph the permitted links

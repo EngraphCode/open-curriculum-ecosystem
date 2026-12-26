@@ -25,7 +25,7 @@ rule (ESLint 9.35.0+, with `requireCatchParameter: true`) is the mechanical
 check for this. The rule catches missing cause,
 cause-mismatch against a different variable, destructured-parameter
 loss, and variable shadowing. No agent switches it off by a comment
-([`never-disable-checks`](never-disable-checks.md)). Write the code so that
+(`never-disable-checks`). Write the code so that
 the cause is kept. Where the check seems wrong for a sound design, first test
 its configuration against the intended architecture; correct it only so that
 it still fires on real violations, as that rule says.

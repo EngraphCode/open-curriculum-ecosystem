@@ -9,7 +9,7 @@ globs:
 # EEF Corpus Grounding: Cite or Tag
 
 Operationalises [ADR-038 (Compilation-Time Revolution)](../../docs/architecture/architectural-decisions/038-compilation-time-revolution.md)
-for the EEF corpus, and applies [`verify-dont-trust`](verify-dont-trust.md) and
+for the EEF corpus, and applies `verify-dont-trust` and
 [`no-tombstones-for-removed-ideas`](no-tombstones-for-removed-ideas.md) at
 EEF-corpus authoring time.
 

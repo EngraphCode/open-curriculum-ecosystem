@@ -84,5 +84,5 @@ If step 3 reveals that the ambiguity is intentional and load-bearing, that is a 
 - Authority: [`testing-strategy.md`](../directives/testing-strategy.md) §Rules — "No conditional tests" bullet.
 - Sibling discipline: [`testing-strategy.md`](../directives/testing-strategy.md) §Rules "No skipped tests" bullet — skip and pending mechanisms.
 - Sibling rule: [`no-global-state-in-tests.md`](no-global-state-in-tests.md) — `process.env` reads/writes, `vi.stubGlobal`, `vi.mock`, `vi.doMock`, `vi.useFakeTimers`, `vi.setSystemTime`.
-- Sibling rule: [`never-disable-checks.md`](never-disable-checks.md) — quality gates are never disabled; conditioning a test is the test-surface instance of the same anti-pattern.
+- Sibling rule: `never-disable-checks.md` — quality gates are never disabled; conditioning a test is the test-surface instance of the same anti-pattern.
 - Operational checklist: [`test-immediate-fails.md`](test-immediate-fails.md) — fast-gate rejection list for test-expert.

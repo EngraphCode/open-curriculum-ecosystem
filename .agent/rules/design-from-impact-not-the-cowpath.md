@@ -70,7 +70,7 @@ failure) as a declared property of a view over one model.
 The tells are semantic, not lexical — "keep" is ubiquitous in
 legitimate prose — so this is an agent self-scan at write and
 consolidation moments, not a hook substring
-([`hook-policy-substring-discipline`](hook-policy-substring-discipline.md)).
+(`hook-policy-substring-discipline`).
 
 ## A Lane Closes on Its Value Statement
 

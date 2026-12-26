@@ -7,7 +7,7 @@ description: Identify as an agent under shared credentials. When an agent author
 
 > **Frame inverted 2026-07-23 by owner ruling.** Shared human credentials are
 > no longer the working norm this rule was written against:
-> [`bot-identity-on-third-party-systems`](./bot-identity-on-third-party-systems.md)
+> `bot-identity-on-third-party-systems`
 > now makes the bot identity mandatory wherever one exists, and
 > owner-credential use is an exception granted (and generally instigated) by
 > the owner. This rule remains in force for what survives: (a) the
@@ -145,7 +145,7 @@ hook checks the marker. On Claude Code seats the Bash guard's
 `owner-credential-write` entry refuses a `gh` write that carries no token, which
 keeps most agent writes off the shared account. Review submissions still go
 under the operator's credential, by the action map of
-[`bot-identity-on-third-party-systems`](./bot-identity-on-third-party-systems.md),
+`bot-identity-on-third-party-systems`,
 and those are where the marker matters most. This is a no-exceptions discipline
 ([`rules-have-no-exceptions`](./rules-have-no-exceptions.md)).
 

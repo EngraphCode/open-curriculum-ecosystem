@@ -134,7 +134,7 @@ answered PRIVATE, 2026-09-05).
   the tree; the mechanism above names no organisation. An estate with no
   fork line holds no twin of that record; the principle binds through this
   rule.
-- [`bot-identity-on-third-party-systems`](bot-identity-on-third-party-systems.md)
+- `bot-identity-on-third-party-systems`
   — the identity every write carries on the checkout's own surfaces.
-- [`never-commit-to-main`](never-commit-to-main.md) — local commits to
+- `never-commit-to-main` — local commits to
   the default branch are separately prohibited.

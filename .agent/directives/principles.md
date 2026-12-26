@@ -546,7 +546,8 @@ this way produces cleaner boundaries and simpler classification.
 - **Never use git to remove work** — We move forward via filesystem
   changes (Edit, Write, `rm`); git is for committed history only.
   Working-tree-overwrite commands silently wipe in-flight edits;
-  reach for Edit, Write, or `rm` instead. The
+  reach for Edit, Write, or `rm` instead (`rm` only within the
+  skill's limit on deleting files). The
   [commit-and-push skill](../skills/change-custody/commit-and-push/SKILL-CANONICAL.md) has the whole
   limit, and a `PreToolUse` hook enforces it.
 

@@ -70,8 +70,8 @@ change.
    force; the estate removes worktrees by `git worktree remove` without
    `--force` (its dirty-refusal is a safety net) and never removes work
    with git or the shell
-   ([`never-use-git-to-remove-work`](never-use-git-to-remove-work.md),
-   [`worktree-hygiene`](worktree-hygiene.md)).
+   (`never-use-git-to-remove-work`,
+   `worktree-hygiene`).
 
 ## The other side of the cure
 
