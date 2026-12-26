@@ -26,6 +26,9 @@ const ACTING_WORDS = {
   'no-live-plan': 'is active and has no live delivery plan',
 } as const;
 
+const YIELDED_WORDS =
+  'has yielded its live place, and this run reads one repository alone. The plan of upkeep that took the place may be in another, so only a run that reads all the repositories of the project can refuse this';
+
 const countOf = (nodes: readonly MapNode[]): number =>
   nodes.reduce((count, { under }) => count + 1 + countOf(under), 0);
 
@@ -54,12 +57,13 @@ export interface AnswerSections {
   readonly ready: readonly string[];
   readonly notReady: readonly string[];
   readonly nobodyActing: readonly string[];
+  readonly yieldedAlone: readonly string[];
   readonly map: readonly string[];
 }
 
 /** The answers, each section by itself. */
 export function printAnswers(answers: Answers): AnswerSections {
-  const { inProgress, ready, notReady, nobodyActing, map } = answers;
+  const { inProgress, ready, notReady, nobodyActing, yieldedAlone, map } = answers;
   return {
     inProgress: section('In progress', inProgress.map(progressLine).toSorted(inOrder)),
     ready: section('Ready', ready.map(headOf)),
@@ -67,6 +71,10 @@ export function printAnswers(answers: Answers): AnswerSections {
     nobodyActing: section(
       'Stated with nobody acting',
       nobodyActing.map(actingLine).toSorted(inOrder),
+    ),
+    yieldedAlone: section(
+      'Yielded, and not checked by this run',
+      yieldedAlone.map((plan) => lineOf(plan, YIELDED_WORDS)),
     ),
     map: section(
       'What serves what',

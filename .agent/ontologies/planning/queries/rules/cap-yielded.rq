@@ -15,7 +15,9 @@ WHERE {
     }
   }
   FILTER(?out > ?upkeep)
+  # The upkeep may be in a repository that this run did not read. The print says so.
+  FILTER EXISTS { ?run plan:readsRepository ?read , ?another . FILTER(?read != ?another) }
   ?subject a plan:DeliveryPlan ; plan:state plan:yielded .
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("Delivery plans that have yielded: ", STR(?out), ". Live delivery plans of upkeep: ", STR(?upkeep), ". A plan yields its live place to upkeep alone, and takes it back when that ends. Make this one `live`, or end it.") AS ?message)
+  BIND(CONCAT("Delivery plans that have yielded: ", STR(?out), ". Live delivery plans of upkeep: ", STR(?upkeep), ". A plan yields its live place to upkeep alone, one plan for each, and takes it back when that upkeep ends. Make this one `live`, or end it.") AS ?message)
 }

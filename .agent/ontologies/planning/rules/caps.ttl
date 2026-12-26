@@ -100,7 +100,27 @@ rule:cap-yielded a plan:Rule ;
 [] a owl:Axiom ; owl:annotatedSource rule:cap-yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
   plan:meansStateBecause "A plan yields to a plan of upkeep that has its live place, so those are what the number is held against." .
 
+rule:new-work-while-yielded a plan:Rule ;
+  dcterms:identifier "01a2b0b5-074b-7afb-9c3b-026cbf02d0ff" ;
+  rdfs:comment "Looks for a delivery plan that has yielded, for each one of new work that is live and was not on the main branch, or that is live in the same strategic plan." ;
+  plan:meansState plan:live , plan:yielded ;
+  sh:severity sh:Violation .
+[] a owl:Axiom ; owl:annotatedSource rule:new-work-while-yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
+  plan:meansStateBecause "Only a plan that is `live` takes a place." .
+[] a owl:Axiom ; owl:annotatedSource rule:new-work-while-yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;
+  plan:meansStateBecause "Only a plan that has `yielded` waits for a place that it had." .
+
 rule:over-size a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa72-708a-874f-fe7146532395" ;
   rdfs:comment "Compares the lines and the characters of the page, and the characters of the front matter, with the limits of its level." ;
   sh:severity sh:Violation .
+
+rule:yielded-with-a-place-free a plan:Rule ;
+  dcterms:identifier "01a2b0b5-074b-7b6c-8979-d90e11e9b3eb" ;
+  rdfs:comment "Counts the live places that are taken over every repository read, and looks whether the one of its own strategic plan is, for each delivery plan that has yielded." ;
+  plan:meansState plan:yielded , plan:live ;
+  sh:severity sh:Violation .
+[] a owl:Axiom ; owl:annotatedSource rule:yielded-with-a-place-free ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;
+  plan:meansStateBecause "Only a plan that has `yielded` gave its live place up." .
+[] a owl:Axiom ; owl:annotatedSource rule:yielded-with-a-place-free ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
+  plan:meansStateBecause "A place is taken by a plan that is `live`, and by no other." .

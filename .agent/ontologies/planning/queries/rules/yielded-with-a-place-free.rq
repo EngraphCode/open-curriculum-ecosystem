@@ -1,0 +1,23 @@
+# Counts the live places that are taken over every repository read, and looks whether the one of its own strategic plan is, for each delivery plan that has yielded.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:DeliveryPlan ;
+    plan:state plan:yielded .
+  {
+    SELECT (COUNT(DISTINCT ?one) AS ?count) WHERE { ?one a plan:DeliveryPlan ; plan:state plan:live . }
+  }
+  FILTER(?count < 3)
+  FILTER NOT EXISTS {
+    ?subject plan:serves/plan:toPlan ?above .
+    ?beside a plan:DeliveryPlan ;
+      plan:state plan:live ;
+      plan:serves/plan:toPlan ?above .
+  }
+  # What took the place may be in a repository that this run did not read. The print says so.
+  FILTER EXISTS { ?run plan:readsRepository ?read , ?another . FILTER(?read != ?another) }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("This delivery plan has yielded its live place, and a live place is free: ", STR(?count), " of the 3 are taken over every repository read, and no other delivery plan of its strategic plan is live. A plan yields only while upkeep needs a place and none is free. Make this one `live`. If its work has not started, make it `written`.") AS ?message)
+}

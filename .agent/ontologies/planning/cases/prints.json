@@ -159,6 +159,26 @@
           "- The first loans (example/strategic-plans/first-loans.md): is active and has no live delivery plan"
         ]
       }
+    },
+    {
+      "says": "a plan has yielded, and this repository is read alone",
+      "changes": [
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "state: live\n",
+          "to": "state: yielded\n"
+        }
+      ],
+      "sections": {
+        "inProgress": [
+          "In progress (0)",
+          "none"
+        ],
+        "yieldedAlone": [
+          "Yielded, and not checked by this run (1)",
+          "- The shelf and its list (example/delivery-plans/shelf.md): has yielded its live place, and this run reads one repository alone. The plan of upkeep that took the place may be in another, so only a run that reads all the repositories of the project can refuse this"
+        ]
+      }
     }
   ]
 }

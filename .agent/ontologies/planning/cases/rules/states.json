@@ -105,9 +105,6 @@
               "from": "state: live\n",
               "to": "state: yielded\n"
             }
-          ],
-          "also": [
-            "cap-yielded at example/delivery-plans/shelf.md"
           ]
         }
       ],

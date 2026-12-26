@@ -112,6 +112,10 @@ itself among them. A repository that names itself alone is read by itself: its l
 print says so. A public repository does this where it may not name a private one. The private one names both, and there
 the limits are counted over the two.
 
+A plan may yield its live place to upkeep in another repository, which a run that reads one repository alone cannot see.
+So `cap-yielded` and `yielded-with-a-place-free` refuse only in a run that reads more than one, and a run that reads one
+names each plan that has yielded, in a section of its own.
+
 Each list is a `plan:RepositoryList`, with a `plan:listOf`, a `plan:readWith` for each name and a `plan:leavesFolder` for
 each folder in `left_to_another_check`, today and in `plan:onMain`. A name leaves a list in a run that still reads that repository, and finds no
 plan under way in it, nor on its main branch: a plan that ends there is merged first. The `--root` for it goes in a later change, once the list on main no longer names it.

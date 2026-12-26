@@ -3,4 +3,4 @@
 # The version of the ontology, of the text of all its files. A program writes it, and nobody edits it by hand:
 # `pnpm agent-tools:plans --stamp-ontology`.
 
-<https://example.org/oce/planning> owl:versionIRI <https://example.org/oce/planning/version/01a2b0b5-264a-7f45-8702-e0a8a9c9dff8> .
+<https://example.org/oce/planning> owl:versionIRI <https://example.org/oce/planning/version/01a2b0b7-f1e0-70f3-8cd7-5e00dda2c131> .
