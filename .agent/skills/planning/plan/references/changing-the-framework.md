@@ -25,6 +25,9 @@ Green checks do not show that pages, messages and other repositories' plans stil
    - The programs in `agent-tools/src/plans/`, and each other repository's standing instructions (its `AGENTS.md`).
    - For a word, search first for the new one, in case it already means something. Then search for each form of the old
      one, and read each hit, since the ordinary word is among them.
+   - A renamed field, listed value or heading ends the owner's agreement to every plan that has it, open or ended. Show
+     them the old and the new words side by side. One yes may cover all those plans. A term that only moves to another
+     address ends none.
    - For a limit, search for the figure, the word, and the number above it. Look also for reasons that the change makes
      untrue.
 4. **Give each rule its cases,** in `cases/rules/`: for each way of breaking it, a change to the base set of plans that

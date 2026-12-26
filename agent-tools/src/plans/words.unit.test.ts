@@ -1,8 +1,9 @@
 /** Proves which word a writer types for a property, from the text of a JSON-LD context. */
 
+import { unwrapErr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { wordsOf } from './words.js';
+import { oneWordEach, wordsOf } from './words.js';
 
 const TERM = 'https://example.test/plans#';
 const context = {
@@ -34,5 +35,22 @@ describe('the words of a context', () => {
 
   it.each(['{', '[]', '{}'])('are none where the text holds no context: %s', (text) => {
     expect(wordsOf(text).size).toBe(0);
+  });
+});
+
+describe('a context', () => {
+  it('is refused where it has two words for one address, at whatever depth', () => {
+    const { name, message } = unwrapErr(oneWordEach(JSON.stringify({ '@context': context })));
+
+    expect(name).toBe('word-twice');
+    expect(message).toContain(`${TERM}title: \`title\` and \`heading\``);
+  });
+
+  it('may have the same word for one address in several places', () => {
+    const inPart = { '@id': `${TERM}holds`, '@context': { title: `${TERM}title` } };
+
+    expect(
+      oneWordEach(JSON.stringify({ '@context': { title: `${TERM}title`, part: inPart } })).ok,
+    ).toBe(true);
   });
 });
