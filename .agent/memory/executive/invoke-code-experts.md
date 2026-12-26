@@ -656,9 +656,9 @@ standing requirement, 2026-06-10):
   instance 2026-06-22: a "loop risk" P1 on an orientation-skill family
   imported control-flow framing onto a knowledge surface that is curated by
   a judging agent, not executed — the facts checked out, the model did not).
-  Knowledge, teaching, and doctrine surfaces are suggestions curated by a
-  judging agent; control-flow risks (loops, cycles, dead-ends,
-  state-machine completeness) apply only to mechanically-executed systems.
+  Control-flow risks (loops, cycles, dead-ends, state-machine completeness)
+  apply only to mechanically-executed systems, and not to a text that an
+  agent reads.
   Valid points can sit next to a misframed one — separate them, keep the
   valid, drop the misframed.
 - **A reviewer's prescribed MECHANISM is a hypothesis to run through the
