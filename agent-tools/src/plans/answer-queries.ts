@@ -36,6 +36,7 @@ const QUERY_NAMES = [
   'idle',
   'yielded',
   'unwritten-proofs',
+  'without-an-agreement',
   'map',
 ] as const;
 
@@ -140,6 +141,7 @@ export function askAnswers(
       idle: rowsOf('idle'),
       yielded: rowsOf('yielded'),
       unwrittenProofs: rowsOf('unwritten-proofs'),
+      withoutAgreement: rowsOf('without-an-agreement'),
       map: rowsOf('map'),
     },
     graph.origins,

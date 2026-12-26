@@ -1057,19 +1057,6 @@
         ],
         [
           {
-            "place": "example/tests/loans.test.ts"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/work-plans/label.md",
-            "from": "{{what the proof runs}}",
-            "to": "{{what a test that is not there runs}}"
-          }
-        ],
-        [
-          {
             "in": "example/job-cards/which-names.md",
             "from": "        runs: example/scripts/pairs.ts\n",
             "to": "{{what a test that is not there runs}}"

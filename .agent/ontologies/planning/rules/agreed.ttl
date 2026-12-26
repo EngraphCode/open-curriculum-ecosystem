@@ -22,7 +22,7 @@ rule:agreed-text a plan:Rule ;
 
 rule:not-agreed a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa71-75bd-8aac-bfed8c91c78f" ;
-  rdfs:comment "Follows the path up from each delivery plan that has started or that has a work plan that is done, and from each work plan that stands by itself, ended or not, but for one that was dropped, and looks for an agreement to it or to a delivery plan or strategic plan above it. An agreement to a vision or an initiative does not count. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan by itself." ;
+  rdfs:comment "Follows the path up from each delivery plan that has started or that has a work plan that is done, and from each work plan that stands by itself, ended or not, but for one that was dropped, and looks for an agreement to it or to a delivery plan or strategic plan above it. An agreement to a vision or an initiative does not count. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan or a job card by itself. Work that the main branch has under another plan is neither of the two, whatever its kind is now." ;
   sh:severity sh:Violation .
 
 rule:agreement-replaced a plan:Rule ;

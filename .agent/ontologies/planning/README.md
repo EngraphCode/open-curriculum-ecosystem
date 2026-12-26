@@ -97,6 +97,7 @@ rule and one state, so a state that is added needs a reason too. The rule `state
 
 Each step from one state to another that a plan may take is a `plan:AllowedStep` in `planning.ttl`, from `plan:new` too.
 The rule `step-not-declared` refuses every other: a step is allowed by a line there, and by no change of a rule.
+No initiative, strategic plan or delivery plan ends in the change that brings it in. A work plan and a job card may.
 
 ## Comparing two texts of a plan
 

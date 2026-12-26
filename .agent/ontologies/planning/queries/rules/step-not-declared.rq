@@ -10,7 +10,7 @@ WHERE {
     FILTER NOT EXISTS { GRAPH plan:onMain { ?subject a ?any } }
     BIND(plan:new AS ?before)
     BIND("The main branch does not have this plan" AS ?found)
-    BIND("Give it the one that is true of it." AS ?mend)
+    BIND("Give it the one that is true of it. A plan is yielded, done or met only after the main branch has had it, so bring it there first, and make that step in a later change." AS ?mend)
   } UNION {
     ?subject a ?level ;
       plan:state ?now .

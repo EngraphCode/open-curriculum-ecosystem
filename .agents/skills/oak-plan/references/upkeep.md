@@ -46,6 +46,8 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 | A repair of a criterion | The owner's `agreed` on the strategic plan that holds the criterion |
 | Any other upkeep of a thing in use: a repair the size of a delivery plan, or maintenance | `agreed` on itself, or on the delivery plan that it serves |
 
+Work that `main` has under another plan is no repair because its `kind` was changed: it still needs the agreement. Without errors, the command prints under "Goes ahead without an agreement" each repair and each answer to an advisory that nobody agreed to, with what it restores. The Coordinator and the reviewer read that list, and look for new work in it, and for one job that was cut into several.
+
 Ending harm waits for none of these.
 
 ## What it takes

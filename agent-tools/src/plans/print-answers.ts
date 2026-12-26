@@ -10,6 +10,7 @@ import type {
   PlanName,
   RequestRow,
   UnwrittenProof,
+  WithoutAgreement,
   YieldedPlan,
 } from './answer-rows.js';
 import type { Answers, MapNode, NobodyActing, NotReady, RequestAnswers } from './answers.js';
@@ -65,6 +66,9 @@ const unwrittenLine = ({ plan, file, kind, criterion }: UnwrittenProof): string 
       ? `the \`${kind}\` of "${criterion}" names no file in \`runs\` yet`
       : `it is proved by \`${file}\`, which is not there`,
   );
+
+const withoutAgreementLine = ({ plan, kind, state, thing }: WithoutAgreement): string =>
+  lineOf(plan, `${kind}, ${state}. It restores ${planText(thing)}`);
 
 /** A number of things, with the verb that it takes. */
 const some = (count: number, one: string, more: string): string =>
@@ -130,6 +134,8 @@ export interface AnswerSections {
   readonly nobodyActing: readonly string[];
   readonly yielded: readonly string[];
   readonly unwrittenProofs: readonly string[];
+  /** What the Coordinator and the reviewer look at, since no program can tell a repair from new work. */
+  readonly withoutAgreement: readonly string[];
   readonly map: readonly string[];
 }
 
@@ -144,6 +150,7 @@ export function printAnswers(answers: Answers): AnswerSections {
     nobodyActing,
     yielded,
     unwrittenProofs,
+    withoutAgreement,
     map,
   } = answers;
   return {
@@ -159,6 +166,10 @@ export function printAnswers(answers: Answers): AnswerSections {
     unwrittenProofs: section(
       'Proofs that nobody writes yet',
       unwrittenProofs.map(unwrittenLine).toSorted(inOrder),
+    ),
+    withoutAgreement: section(
+      'Goes ahead without an agreement',
+      withoutAgreement.map(withoutAgreementLine),
     ),
     map: section(
       'What serves what',

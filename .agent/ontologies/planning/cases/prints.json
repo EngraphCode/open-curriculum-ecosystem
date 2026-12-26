@@ -36,6 +36,10 @@
           "          - Find which tools have two names (example/job-cards/which-names.md)",
           "        - Put up the sign (example/work-plans/sign.md): open",
           "      - The loans book (example/delivery-plans/book.md): named"
+        ],
+        "withoutAgreement": [
+          "Goes ahead without an agreement (0)",
+          "none"
         ]
       }
     },
@@ -151,6 +155,9 @@
       "says": "an active strategic plan has no live delivery plan",
       "changes": [
         {
+          "mainHeldThis": true
+        },
+        {
           "in": "example/delivery-plans/shelf.md",
           "from": "state: live\n",
           "to": "state: done\n"
@@ -164,6 +171,10 @@
           "in": "example/work-plans/sign.md",
           "from": "state: open\n",
           "to": "state: done\n"
+        },
+        {
+          "keep": "agreement",
+          "of": "example/delivery-plans/shelf.md"
         }
       ],
       "sections": {
@@ -498,6 +509,101 @@
         "yielded": [
           "Yielded (1)",
           "- The shelf and its list (example/delivery-plans/shelf.md): has yielded its live place to upkeep, and takes it back when that has ended. No program judges whether it was the lowest in the order of those that were live"
+        ]
+      }
+    },
+    {
+      "says": "a bug fix, the answer to an advisory and a job card go ahead without an agreement",
+      "changes": [
+        {
+          "copy": "example/work-plans/list.md",
+          "to": "example/work-plans/alone.md",
+          "title": "Mend the list"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+          "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+          "to": "  - example/shelf/alone.md"
+        },
+        {
+          "in": "example/work-plans/alone.md",
+          "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+          "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+        },
+        {
+          "write": "example/work-plans/hours.md",
+          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- A household knows before it leaves home whether the library is open.\n"
+        },
+        {
+          "in": "example/work-plans/hours.md",
+          "from": "state: open\n",
+          "to": "state: done\n"
+        },
+        {
+          "write": "example/job-cards/ladder-line.md",
+          "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    thing: {thing}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
+        }
+      ],
+      "sections": {
+        "withoutAgreement": [
+          "Goes ahead without an agreement (3)",
+          "- Mend the list (example/work-plans/alone.md): critical advisory, open. It restores The notice of opening hours (example/opening-hours.md)",
+          "- Put back the hours of Saturday (example/work-plans/hours.md): bug fix, done. It restores The notice of opening hours (example/opening-hours.md)",
+          "- Put back the line on the ladder (example/job-cards/ladder-line.md): bug fix, open. It restores The notice of opening hours (example/opening-hours.md)"
+        ]
+      }
+    },
+    {
+      "says": "a bug fix was agreed to, one is of an accepted criterion, and a delivery plan of maintenance is only named",
+      "changes": [
+        {
+          "write": "example/work-plans/hours.md",
+          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- A household knows before it leaves home whether the library is open.\n"
+        },
+        {
+          "in": "example/work-plans/hours.md",
+          "from": "    thing: {thing}\n",
+          "to": "    thing: {thing}\nagreed:\n  - id: {hours-agreed}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
+        },
+        {
+          "write": "example/job-cards/ladder-line.md",
+          "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
+        },
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+          "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n"
+        }
+      ],
+      "sections": {
+        "withoutAgreement": [
+          "Goes ahead without an agreement (0)",
+          "none"
+        ]
+      }
+    },
+    {
+      "says": "a bug fix that nobody agreed to was stopped",
+      "changes": [
+        {
+          "write": "example/work-plans/hours.md",
+          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- A household knows before it leaves home whether the library is open.\n"
+        },
+        {
+          "in": "example/work-plans/hours.md",
+          "from": "state: open\n",
+          "to": "state: stopped\nwhy: The library is closed on a Saturday now.\nreconsider_when: It opens on a Saturday again.\nunmet:\n  - id: {hours-n}\n    criterion: {hours-c}\n"
+        }
+      ],
+      "sections": {
+        "withoutAgreement": [
+          "Goes ahead without an agreement (0)",
+          "none"
         ]
       }
     }

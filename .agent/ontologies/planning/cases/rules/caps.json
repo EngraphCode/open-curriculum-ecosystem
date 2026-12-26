@@ -483,7 +483,7 @@
           {
             "in": "example/delivery-plans/more-1.md",
             "from": "state: named\nkind: new work\nplace: 2",
-            "to": "state: done\nkind: new work\nplace: 3"
+            "to": "state: live\nkind: new work\nplace: 3"
           },
           {
             "in": "example/delivery-plans/more-1.md",
@@ -504,6 +504,14 @@
             "in": "example/work-plans/more-1.md",
             "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
             "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "state: live\n",
+            "to": "state: done\n"
           }
         ]
       ]
@@ -784,7 +792,7 @@
             {
               "in": "example/delivery-plans/more-1.md",
               "from": "state: named\nkind: new work\nplace: 2",
-              "to": "state: done\nkind: new work\nplace: 3"
+              "to": "state: live\nkind: new work\nplace: 3"
             },
             {
               "in": "example/delivery-plans/more-1.md",
@@ -805,6 +813,14 @@
               "in": "example/work-plans/more-1.md",
               "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
               "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
             }
           ]
         },
@@ -881,7 +897,7 @@
             {
               "in": "example/delivery-plans/more-1.md",
               "from": "state: named\nkind: new work\nplace: 2",
-              "to": "state: done\nkind: new work\nplace: 3"
+              "to": "state: live\nkind: new work\nplace: 3"
             },
             {
               "in": "example/delivery-plans/more-1.md",
@@ -902,6 +918,14 @@
               "in": "example/work-plans/more-1.md",
               "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
               "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/more-1.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
             },
             {
               "copy": "example/delivery-plans/book.md",
@@ -976,7 +1000,7 @@
           {
             "in": "example/delivery-plans/more-1.md",
             "from": "state: named\nkind: new work\nplace: 2",
-            "to": "state: done\nkind: new work\nplace: 3"
+            "to": "state: live\nkind: new work\nplace: 3"
           },
           {
             "in": "example/delivery-plans/more-1.md",
@@ -997,6 +1021,14 @@
             "in": "example/work-plans/more-1.md",
             "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
             "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "state: live\n",
+            "to": "state: done\n"
           }
         ],
         [
@@ -1137,6 +1169,14 @@
           ],
           "changes": [
             {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "appetite: 3\n",
+              "to": "appetite: 1\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
               "in": "example/delivery-plans/shelf.md",
               "from": "state: live\n",
               "to": "state: done\n"
@@ -1152,9 +1192,8 @@
               "to": "state: done\n"
             },
             {
-              "in": "example/strategic-plans/first-loans.md",
-              "from": "appetite: 3\n",
-              "to": "appetite: 1\n"
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
             }
           ]
         }
@@ -1162,34 +1201,13 @@
       "twins": [
         [
           {
-            "in": "example/delivery-plans/shelf.md",
-            "from": "state: live\n",
-            "to": "state: done\n"
-          },
-          {
-            "in": "example/work-plans/list.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "state: open\n",
-            "to": "state: done\n"
-          },
-          {
             "in": "example/strategic-plans/first-loans.md",
             "from": "appetite: 3\n",
             "to": "appetite: 2\n"
-          }
-        ],
-        [
+          },
           {
-            "in": "example/strategic-plans/first-loans.md",
-            "from": "appetite: 3\n",
-            "to": "appetite: 1\n"
-          }
-        ],
-        [
+            "mainHeldThis": true
+          },
           {
             "in": "example/delivery-plans/shelf.md",
             "from": "state: live\n",
@@ -1206,9 +1224,40 @@
             "to": "state: done\n"
           },
           {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          }
+        ],
+        [
+          {
             "in": "example/strategic-plans/first-loans.md",
             "from": "appetite: 3\n",
             "to": "appetite: 1\n"
+          }
+        ],
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "appetite: 3\n",
+            "to": "appetite: 1\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
           },
           {
             "in": "example/strategic-plans/first-loans.md",
@@ -1217,6 +1266,10 @@
           },
           {
             "remove": "example/delivery-plans/book.md"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
           }
         ],
         [
@@ -2196,8 +2249,21 @@
           },
           {
             "in": "example/initiatives/more-3.md",
-            "from": "state: active\npriority: 1",
-            "to": "state: retired\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\npriority: 4"
+            "from": "priority: 1",
+            "to": "priority: 4"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/initiatives/more-3.md",
+            "from": "  - id: b000000b-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/initiatives/more-3.md",
+            "from": "state: active\n",
+            "to": "state: met\n"
           }
         ]
       ]

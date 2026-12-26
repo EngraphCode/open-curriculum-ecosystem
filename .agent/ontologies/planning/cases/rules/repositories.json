@@ -187,6 +187,46 @@
               ]
             }
           ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "do": "another repository is read"
+            },
+            {
+              "do": "a third repository is read"
+            },
+            {
+              "do": "a fourth repository is read"
+            },
+            {
+              "listOf": "example",
+              "readWith": [
+                "example",
+                "another"
+              ]
+            },
+            {
+              "listOf": "third",
+              "readWith": [
+                "third",
+                "fourth"
+              ]
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "listOf": "example",
+              "readWith": [
+                "example",
+                "another"
+              ]
+            }
+          ]
         }
       ],
       "twins": [
@@ -280,6 +320,73 @@
             "listOf": "example",
             "readWith": [
               "example"
+            ]
+          },
+          {
+            "listOf": "another",
+            "readWith": [
+              "another"
+            ]
+          }
+        ],
+        [
+          {
+            "do": "another repository is read"
+          },
+          {
+            "do": "a third repository is read"
+          },
+          {
+            "listOf": "example",
+            "readWith": [
+              "example",
+              "another"
+            ]
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "listOf": "example",
+            "readWith": [
+              "example",
+              "third"
+            ]
+          }
+        ],
+        [
+          {
+            "do": "another repository is read"
+          },
+          {
+            "do": "a third repository is read"
+          },
+          {
+            "do": "a fourth repository is read"
+          },
+          {
+            "listOf": "example",
+            "readWith": [
+              "example",
+              "another"
+            ]
+          },
+          {
+            "listOf": "another",
+            "readWith": [
+              "another",
+              "third"
+            ]
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "listOf": "example",
+            "readWith": [
+              "example",
+              "another",
+              "fourth"
             ]
           },
           {

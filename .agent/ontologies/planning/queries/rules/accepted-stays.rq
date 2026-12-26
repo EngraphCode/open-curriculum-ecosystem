@@ -1,4 +1,4 @@
-# Compares the criteria of each plan that has ended with what it promised with those that the main branch has for the same plan: the text of each, and what each of its proofs is and shows. The path of a proof may be another one. Where the main branch has the plan as ended already, a path that is changed or taken out is looked for among the files that are there.
+# Compares the criteria of each plan that has ended with what it promised with those that the main branch has for the same plan: the text of each, and what each of its proofs is and shows. Where the main branch has the plan as ended already, it compares the path of each proof too.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -36,7 +36,7 @@ WHERE {
     }
     BIND("this is here, and the main branch does not have it so" AS ?found)
   } UNION {
-    # Before the plan has ended, `place-not-found` and `proof-names-run` ask for the file.
+    # A path may change until the plan ends, and `place-not-found` and `proof-names-run` then ask for the file.
     GRAPH plan:onMain {
       ?subject plan:state ?ended ;
         plan:hasCriterion ?criterion .
@@ -46,13 +46,11 @@ WHERE {
     ?proof plan:shows ?shows .
     ?ended rdf:type/rdfs:subClassOf* plan:EndedState .
     FILTER NOT EXISTS { ?proof plan:runs ?ran }
-    FILTER NOT EXISTS { ?proof plan:runs/^plan:placeName/plan:foundAs ?there }
-    FILTER NOT EXISTS { ?fault plan:faultOf ?proof }
-    BIND(CONCAT("the main branch has `", ?ran, "` in `runs` of this, and here it runs no file that was found") AS ?found)
+    BIND(CONCAT("the main branch has `", ?ran, "` in `runs` of this, and here it is another path or none") AS ?found)
   }
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT(
     IF(?accepted, "On the main branch this plan has ended with what it promised, and it stays as it was accepted. ", "This plan ends here, and it ends with the criteria and the proofs that the main branch has for it. "),
     "But ", ?found, ": the criterion \"", ?text, "\", with the proof \"", ?shows, "\". Put the criterion and its proofs back, word for word. ",
-    IF(?accepted, "Only a path in `runs` may change, to where the file is now; for a file in a repository that was not read, add `--files`. If the work has to change, open the plan again where its `state` allows that, or write a new plan.", "If one of them has to change, merge that first, with the plan as it was, and end the plan in a later change.")) AS ?message)
+    IF(?accepted, "A slip of spelling stays as it is, and so does the path of a file that has moved or gone since: git shows where it went. If the work has to change, open the plan again where its `state` allows that, or write a new plan.", "If one of them has to change, merge that first, with the plan as it was, and end the plan in a later change.")) AS ?message)
 }

@@ -14,7 +14,7 @@ A plan does not end while one that serves it is open: the command refuses it. An
 
 ## What the file says at its end
 
-- **Every criterion is met:** `state: done`, and for an initiative `met`. An initiative, a strategic plan or a delivery plan also has at least one plan under it that is `done`: a delivery plan whose jobs were all stopped is `stopped`.
+- **Every criterion is met:** `state: done`, and for an initiative `met`. An initiative, a strategic plan or a delivery plan also has at least one plan under it that is `done`: a delivery plan whose jobs were all stopped is `stopped`. An initiative whose finished plans have all left main ends by the owner's agreement alone.
 - **The work is dropped:** `state: stopped`, and for an initiative `retired`, with `why` and `reconsider_when`. A plan that is `stopped` also names in `unmet` each of its criteria that is not met.
 - **`why`** says why the work was dropped and, for an initiative, which criteria are not met.
 - **`reconsider_when`** names something that a reader could see has happened, such as "The supplier offers it at no charge.", and not "if needed".
@@ -23,7 +23,7 @@ The day and the hands stand in git, and not in the plan.
 
 **The file stays where it is.** Main is the memory that every limit counts from, so the command refuses a plan that had started and is gone. An ended plan is taken out only together with its whole strategic plan, once that has ended, and a finished repair only together with what it restored. What has not started, such as a sketch or an open job card, may be taken out.
 
-**What was accepted stays as it was accepted.** The criteria of a plan that main has as `done` or `met`, and their proofs, are not reworded, added to, taken out or moved to another plan. Only the path in `runs` may follow a file that has moved.
+**What was accepted stays as it was accepted.** The criteria of a plan that main has as `done` or `met`, and their proofs, are not reworded, added to, taken out or moved to another plan. The path in `runs` stays too when its file moves or goes: git shows where it went. A slip of spelling stays as it is.
 
 **Work called done that turns out to miss a criterion is opened again:** a work plan is `open`, and a delivery plan `live`.
 

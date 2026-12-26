@@ -64,6 +64,26 @@
       {
         "agree": "example/initiatives/more.md"
       }
+    ],
+    "a stopped strategic plan serves the second initiative": [
+      {
+        "copy": "example/strategic-plans/first-loans.md",
+        "to": "example/strategic-plans/more.md",
+        "title": "More loans"
+      },
+      {
+        "in": "example/strategic-plans/more.md",
+        "from": "plan: {init}",
+        "to": "plan: b0000009-0000-7000-8000-000000000004"
+      },
+      {
+        "in": "example/strategic-plans/more.md",
+        "from": "state: active\n",
+        "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {strat-n}\n    criterion: b000000a-0000-7000-8000-00000000000b\n"
+      },
+      {
+        "agree": "example/strategic-plans/more.md"
+      }
     ]
   },
   "cases": [
@@ -85,7 +105,7 @@
             }
           ],
           "says": {
-            "example/work-plans/label.md": "On the main branch this plan has ended with what it promised, and it stays as it was accepted. But this is here, and the main branch does not have it so: the criterion \"Each tool has a label.\", with the proof \"Somebody reads the labels.\". Put the criterion and its proofs back, word for word. Only a path in `runs` may change, to where the file is now; for a file in a repository that was not read, add `--files`. If the work has to change, open the plan again where its `state` allows that, or write a new plan."
+            "example/work-plans/label.md": "On the main branch this plan has ended with what it promised, and it stays as it was accepted. But this is here, and the main branch does not have it so: the criterion \"Each tool has a label.\", with the proof \"Somebody reads the labels.\". Put the criterion and its proofs back, word for word. A slip of spelling stays as it is, and so does the path of a file that has moved or gone since: git shows where it went. If the work has to change, open the plan again where its `state` allows that, or write a new plan."
           }
         },
         {
@@ -108,7 +128,7 @@
             }
           ],
           "says": {
-            "example/work-plans/label.md": "On the main branch this plan has ended with what it promised, and it stays as it was accepted. But the main branch has this, and here it is gone or changed: the criterion \"Each tool has a label.\", with the proof \"Somebody reads the labels.\". Put the criterion and its proofs back, word for word. Only a path in `runs` may change, to where the file is now; for a file in a repository that was not read, add `--files`. If the work has to change, open the plan again where its `state` allows that, or write a new plan."
+            "example/work-plans/label.md": "On the main branch this plan has ended with what it promised, and it stays as it was accepted. But the main branch has this, and here it is gone or changed: the criterion \"Each tool has a label.\", with the proof \"Somebody reads the labels.\". Put the criterion and its proofs back, word for word. A slip of spelling stays as it is, and so does the path of a file that has moved or gone since: git shows where it went. If the work has to change, open the plan again where its `state` allows that, or write a new plan."
           }
         },
         {
@@ -258,11 +278,11 @@
             {
               "in": "example/work-plans/label.md",
               "from": "        runs: example/tests/page.test.ts\n",
-              "to": "        runs: example/tests/loans.test.ts\n"
+              "to": "        runs: example/scripts/pairs.ts\n"
             }
           ],
           "says": {
-            "example/work-plans/label.md": "On the main branch this plan has ended with what it promised, and it stays as it was accepted. But the main branch has `example/tests/page.test.ts` in `runs` of this, and here it runs no file that was found: the criterion \"The page holds every tool.\", with the proof \"The test of the page passes.\". Put the criterion and its proofs back, word for word. Only a path in `runs` may change, to where the file is now; for a file in a repository that was not read, add `--files`. If the work has to change, open the plan again where its `state` allows that, or write a new plan."
+            "example/work-plans/label.md": "On the main branch this plan has ended with what it promised, and it stays as it was accepted. But the main branch has `example/tests/page.test.ts` in `runs` of this, and here it is another path or none: the criterion \"The page holds every tool.\", with the proof \"The test of the page passes.\". Put the criterion and its proofs back, word for word. A slip of spelling stays as it is, and so does the path of a file that has moved or gone since: git shows where it went. If the work has to change, open the plan again where its `state` allows that, or write a new plan."
           }
         },
         {
@@ -333,29 +353,6 @@
             {
               "agree": "example/strategic-plans/first-loans.md"
             }
-          ]
-        },
-        {
-          "at": [
-            "example/work-plans/rail.md"
-          ],
-          "changes": [
-            {
-              "mainHeldThis": true
-            },
-            {
-              "in": "example/work-plans/label.md",
-              "from": "        runs: example/tests/page.test.ts\n",
-              "to": "        runs: example/tests/*.test.ts\n"
-            },
-            {
-              "in": "example/work-plans/rail.md",
-              "from": "text: The guide says how to take the ladder and hang it back.",
-              "to": "text: The guide says how to take the ladder."
-            }
-          ],
-          "also": [
-            "path-form at example/work-plans/label.md"
           ]
         },
         {
@@ -470,11 +467,6 @@
           },
           {
             "place": "example/tests/pages/tools.test.ts"
-          },
-          {
-            "in": "example/work-plans/label.md",
-            "from": "        runs: example/tests/page.test.ts\n",
-            "to": "        runs: example/tests/pages/tools.test.ts\n"
           },
           {
             "in": "example/work-plans/list.md",
@@ -795,7 +787,51 @@
               "do": "a second initiative"
             },
             {
+              "do": "a stopped strategic plan serves the second initiative"
+            },
+            {
               "mainHeldThis": true
+            },
+            {
+              "do": "the second initiative is met"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/more.md"
+          ],
+          "changes": [
+            {
+              "do": "a second initiative"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "a stopped strategic plan serves the second initiative"
+            },
+            {
+              "do": "the second initiative is met"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/more.md"
+          ],
+          "changes": [
+            {
+              "do": "a second initiative"
+            },
+            {
+              "do": "a stopped strategic plan serves the second initiative"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/strategic-plans/more.md"
             },
             {
               "do": "the second initiative is met"
@@ -920,6 +956,54 @@
           },
           {
             "agree": "example/delivery-plans/shelf.md"
+          }
+        ],
+        [
+          {
+            "do": "a second initiative"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "the second initiative is met"
+          }
+        ],
+        [
+          {
+            "do": "a second initiative"
+          },
+          {
+            "do": "the ladder serves the second initiative"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/strategic-plans/yard.md"
+          },
+          {
+            "remove": "example/delivery-plans/ladder.md"
+          },
+          {
+            "remove": "example/work-plans/rail.md"
+          },
+          {
+            "do": "the second initiative is met"
+          }
+        ],
+        [
+          {
+            "do": "a second initiative"
+          },
+          {
+            "do": "a stopped strategic plan serves the second initiative"
+          },
+          {
+            "do": "the second initiative is met"
+          },
+          {
+            "mainHeldThis": true
           }
         ]
       ]
