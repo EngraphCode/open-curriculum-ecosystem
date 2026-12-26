@@ -2376,20 +2376,20 @@
             "do": "a second initiative, with nothing under it"
           },
           {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/initiatives/more.md",
-            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
-            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
-          },
-          {
             "do": "the ladder serves the second initiative"
           },
           {
             "in": "example/strategic-plans/yard.md",
             "from": "  - id: {yard-agreed}\n    at: 2026-01-05T10:00:00Z\n",
             "to": "  - id: {new5}\n    at: 2026-02-05T10:00:00Z\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
           },
           {
             "agree": "example/initiatives/more.md"
