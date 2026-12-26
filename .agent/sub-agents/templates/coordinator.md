@@ -195,7 +195,7 @@ none, by the Coordinator the others agreed on.
    or a reviewed rewrite. Anything else undoes landed work: do not merge. This is the one diff you
    read whole.
 3. Read every review body whole, and see that each finding has been dealt with.
-4. See for yourself that the stated class is right (`.agent/rules/production-change-sign-off.md`). A
+4. See for yourself that the stated class is right (`docs/engineering/production-change-sign-off.md`). A
    class C change needs its specialist review, and a class C or D change the owner's go-ahead for
    this pull request, in the linked record or as his approval of the present head. The command
    refuses one with neither, but does not judge the class or the record. A missing go-ahead is a

@@ -19,19 +19,9 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
   `resolution: {integrity` lines; one body sentence explains the noise).
   A comparison of the set of versions before and after misses a consumer that
   moves between two versions both already present.
-- **Rebuild survivability**
-  ([`lockfile-rebuild-survivability`](../../../rules/lockfile-rebuild-survivability.md)
-  rule — run ALL FOUR of its assertions, by result): run the rule's own
-  block, which resolves the declarations cold in an empty directory. A
-  rebuild beside the checkout's `node_modules` proves nothing: pnpm seeds
-  it from the last install and writes the old lockfile back. Then assert
-  (1) every floor re-resolves at or above its value, (2) every documented
-  hold still binds, (3) the audit outcome is unchanged, (4) in the
-  checkout, `CI=true pnpm install --frozen-lockfile` succeeds — the check
-  that shows a lockfile left stale by a changed override before CI does.
-  An override and the manifests it binds move in the same change (the
-  rule's override-alignment corollary). The regenerated
-  lockfile is EVIDENCE, never committed.
+- **The rebuild from nothing**, for every change of a dependency, whatever
+  its size: run [the rebuild](#the-rebuild-from-nothing) below and read its
+  four results. Never reason about it.
 - **The sign-off class is stated in the PR body**, per
   [Production Change Sign-Off](../../../../docs/engineering/production-change-sign-off.md):
   A (no production effect), B (production code path, proof named), C (trust,
@@ -61,6 +51,44 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
   a time. Where the next one then needs the default
   branch, merge it in, never rebase:
   its tip moves, so settle and count it again before it merges.
+
+## The rebuild from nothing
+
+The human engineer: "all updates and overrides must be able to survive having
+the lockfile fully deleted and rebuilt." A floor or a hold that only the
+lockfile holds vanishes in silence at the next rebuild, with every check green.
+So a constraint stands in a declaration (a range in `package.json`, or
+`overrides` in `pnpm-workspace.yaml`), never in the lockfile alone.
+
+Resolve the declarations in an empty folder, never beside `node_modules`: there
+pnpm writes the old lockfile back, and `--lockfile-only` does not prevent it.
+Stage a new workspace's `package.json` first, since only tracked files are
+copied. Put this in a script file and run it from the repository's root:
+
+```bash
+set -euo pipefail
+scratch="$(mktemp -d)"
+echo "scratch: $scratch"
+git ls-files -z -- package.json '*/package.json' pnpm-workspace.yaml .npmrc \
+  | xargs -0 tar -cf - | tar -xf - -C "$scratch"
+pnpm --dir "$scratch" install --lockfile-only --ignore-scripts
+```
+
+Read each result, and not the exit code alone. Write the printed path where
+`$scratch` stands:
+
+1. **Floors**: in `$scratch/pnpm-lock.yaml`, each package with an advisory is at
+   or above its fix.
+2. **Holds**: each documented hold still holds there.
+3. **Audit**: `pnpm --dir "$scratch" audit` shows only what was left on purpose.
+4. **Frozen install**: `CI=true pnpm install --frozen-lockfile` passes in the
+   checkout, on the lockfile that you commit. It shows a lockfile left stale by
+   a changed override before CI does.
+
+If a floor or a hold is lost, mend the declaration, never the lockfile by hand.
+Newer versions within a range are no fault; an identical result is the
+strongest pass. Copy the cold lockfile into the checkout only where its state is
+the one to commit, and before the fourth result.
 
 ## Related
 

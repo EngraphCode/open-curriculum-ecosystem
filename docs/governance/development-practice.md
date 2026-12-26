@@ -369,7 +369,7 @@ the current understanding.
   list. Cure by rewording or rewrapping the source line yourself;
   never blind-run the autofix over prose that trips these rules.
 - `+` is never a prose connector ("model + fixture") — write "and",
-  or "&" in tight labels. Bullets are pinned to `-` by MD004, but the
+  or "&" in tight labels, and never `&amp;`. Bullets are pinned to `-` by MD004, but the
   gate misdiagnoses a prose `+` at line-start as a mis-styled bullet
   (previous bullet), and a mid-line `+` is invisible until a rewrap
   moves it — so rewording connectors is a self-check before declaring

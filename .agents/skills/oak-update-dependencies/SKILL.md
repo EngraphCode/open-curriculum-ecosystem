@@ -38,15 +38,17 @@ skill STOPS at them and surfaces).
 
 ## Where the rest is
 
-The sign-off of every pull request follows
-[`production-change-sign-off`](../../../.agent/rules/production-change-sign-off.md). A
+Sort each update into its sign-off class before you make it
+([the four classes](../../../docs/engineering/production-change-sign-off.md)). A
 dependency on an authentication, privacy or request-path boundary is class C
 whatever its size: a specialist reviews it first, and then it waits for the
 owner's go-ahead on its own pull request.
 A major on a production path is class D: raise it on a ticket (on the Engraph
 fork, a plan node, as
 [`ticket-management`](../../../.agent/skills/planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
-says) with the evidence and do not start it.
+says) with the evidence (what breaks, which call sites, what would prove it).
+Do not start it, in a working tree either, until the human engineer has decided
+what it needs; that they asked to be rid of a fault is not that decision.
 
 **Classify by actual call sites, never by reputation.** Before assigning a
 dependency to the low-risk tier, grep its imports and ask: does this touch

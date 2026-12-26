@@ -66,7 +66,7 @@ because the phrases they checked are gone.
 
 ## Related
 
-- [`no-tombstones-for-removed-ideas`](../../../rules/no-tombstones-for-removed-ideas.md)
+- The skill [`one-home`](../../../skills/knowledge/one-home/SKILL-CANONICAL.md), "A text that is no longer true"
   — the extract-and-archive corollary; the live doc states only the present design.
 - [`passive-guidance-loses-to-artefact-gravity.md`](passive-guidance-loses-to-artefact-gravity.md)
   — a live wrong doc has gravity a banner cannot fix.

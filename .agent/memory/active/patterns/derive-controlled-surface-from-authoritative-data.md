@@ -32,7 +32,7 @@ misapplied where schema-first derivation is correct — and it institutionalises
 self-inflicted mismatch as a permanent drift source: the data adds a value and the
 crosswalk silently fails to expose it; you add an enum value and it maps to
 nothing. This is the generalisation that
-[`replace-dont-bridge`](../../../rules/replace-dont-bridge.md) (disproven shapes)
+the ban on bridges to disproven shapes
 and schema-first execution each state more narrowly.
 
 Only if no authoritative vocabulary exists do you define one — and then your
@@ -93,7 +93,7 @@ registry and consume it whole.
 
 ## Forward References
 
-- [`replace-dont-bridge`](../../../rules/replace-dont-bridge.md) — the rule this
+- The page [`design`](../../../skills/domain-craft/write-code/references/design.md) of `write-code`, "You replace something" — what this
   pattern generalises beyond disproven-shape bridges.
 - [`crosswalk-before-reconciling-drifted-docs.md`](crosswalk-before-reconciling-drifted-docs.md)
   — the sibling where "crosswalk" is an analysis move over two *documents*; this

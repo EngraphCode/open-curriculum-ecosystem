@@ -149,7 +149,7 @@ overrides:
   # >=1.53.1.
   es-toolkit: '>=1.53.1 <2'
   # Floor kept aligned with the manifests' esbuild ranges (^0.28.2 as of
-  # 2026-08-11, per lockfile-rebuild-survivability §override-alignment).
+  # 2026-08-11, since an override silently replaces the range it binds).
   # Bounded to the 0.28 line: esbuild is 0.x (minors are breaking lines)
   # and the override REWRITES the direct dependents' recorded ranges, so
   # an open floor would discard the manifests' caret bound and admit
@@ -217,7 +217,7 @@ overrides:
   # app bypasses (Clerk OAuth proxy), and volumetric control sits at the
   # edge (ADR-219). express-rate-limit declares ip-address
   # ^10.2.0. The range admits the patch, but the lockfile is derived
-  # (lockfile-rebuild-survivability): a good version recorded there is not a
+  # and can be rebuilt from nothing: a good version recorded there is not a
   # constraint, so the CVE floor earns the override. Bounded below 11
   # pre-emptively (no 11.x published at 2026-08-11) — an open floor
   # admits the next major the day it ships. Drop the floor when
@@ -267,7 +267,7 @@ overrides:
   # Bounded below 9 pre-emptively (no 9.x published at 2026-08-11) — an
   # open floor admits the next major the day it ships. Raised 2026-08-11 to 8.5.26 to
   # keep the override aligned with the three direct manifests' ^8.5.26
-  # (lockfile-rebuild-survivability §override-alignment) — no new postcss
+  # (an override silently replaces the range it binds) — no new postcss
   # advisory at this raise. Remove when next's nested postcss floor and the
   # direct manifests all clear the newest patched line.
   postcss: '>=8.5.26 <9'

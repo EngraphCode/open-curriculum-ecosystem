@@ -20,7 +20,7 @@ const VALID_POLICY_TEXT = JSON.stringify({
           concept: 'tombstone comment',
           patterns: ['removed for brevity'],
           include_paths: ['docs/'],
-          citation: 'no-tombstones-for-removed-ideas',
+          citation: 'one-home',
         },
       ],
     },
@@ -69,7 +69,7 @@ describe('loadPolicySnapshot', () => {
         concept: 'tombstone comment',
         patterns: ['removed for brevity'],
         include_paths: ['docs/'],
-        citation: 'no-tombstones-for-removed-ideas',
+        citation: 'one-home',
       },
     ]);
   });

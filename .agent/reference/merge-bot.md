@@ -258,7 +258,7 @@ permissions investigation.
 - **The merge tool reads a change's sign-off class, and does not judge it.**
   Before anything else, `merge-bot merge` reads the class from the pull
   request's description
-  ([`production-change-sign-off`](../rules/production-change-sign-off.md)). It
+  ([Production Change Sign-Off](../../docs/engineering/production-change-sign-off.md)). It
   refuses a description that states none, or an unclear one,
   whoever or whatever opened the pull request. It refuses class C (a trust,
   privacy or request-path boundary) and class D with no go-ahead of the owner

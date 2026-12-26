@@ -46,6 +46,14 @@ the pre-lane floors converge to that shape through the routed
 bounds-and-comments sweep, so read the commented floors as the
 pattern, not every entry as already compliant.
 
+It also names the manifests that the override rewrites. The override and
+those manifests move in one change, with the lockfile made again. A manifest
+raised under a standing override changes nothing, and nothing says so: the
+old version stays installed with every check green. The other way round, an
+override changed without a new lockfile, CI's frozen install refuses.
+
+A security floor earns an override; pinning a tool's version does not.
+
 ## The binding proof
 
 The proof needs the resolution read before the floor is added or raised, and again after it.

@@ -125,6 +125,18 @@ guides: [writing the command](running-commands-writing-the-command.md),
   scratch ref — the push event runs the file at that ref immediately.
   Scaffold → evidence → delete-ref, proven on the Slack alert test.
 
+## The signed-in browser session
+
+- **The browser session on Oak's official claude.ai account is metered: use it last,** after APIs,
+  command-line tools, MCP tools and local reads. The human engineer: "Preserve it for key
+  interactions with Oak related systems". Read a page once and whole for each step, with no
+  scrolling about. Where filling a gap would cost quota, report the unknown and its price, and
+  spend nothing in silence.
+- **It opens no system that is otherwise closed.** What the human engineer has named as closed for
+  confidentiality is only read there: to fetch or change it is their own act, which they offer and
+  no agent begins.
+- Browsing that does not use that session is not meant.
+
 ## GitHub credential
 
 - **gh-token invalidation masquerades as rate-limiting** (3+ instances,
@@ -1133,6 +1145,10 @@ Director's landing record of 2026-09-06, event f05a54da).
   every skill any case expects is carried with `--also` (2026-12-09).
 - **`claude plugin install --scope project` run in a worktree writes that worktree's tracked
   settings file** and records the worktree's path as the project (2026-12-09).
+- **After a vendor's plugin, or the program that hosts it, was installed, switched or updated,
+  read `git status` before the next commit.** Put back what it took out of tracked settings, and
+  never let that rewrite ride in another change: four hook and settings files lost their own
+  content without a word.
 - **Eval traces are ignored files and stay in the checkout that ran the eval.** A lane that ran
   an eval copies its traces out before its worktree is removed; a worktree with copies still in
   it is cured by moving them out, never by forced removal, which the hook refuses

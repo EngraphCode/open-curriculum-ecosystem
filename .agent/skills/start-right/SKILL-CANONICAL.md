@@ -60,9 +60,9 @@ description: "Ground a session before it works. Use at every session start, solo
     but give them the exact command.
 13. **If they repeat themselves, you have not yet done what they asked.** Do all of it, as they said
     it, with no smaller version and no defence, and look for the same fault in the rest of your
-    work. When they correct a fact or a rule, search the live pages for the old statement in the same
-    work, first what every session is given at its start. Mend each that is yours to change, and
-    tell whoever keeps the others. Open no other subject.
+    work. When they correct a fact, a rule or a direction, search the live pages for the old statement
+    in the same work, first what every session is given at its start. Mend your own, tell whoever
+    keeps the others, and keep the facts and work that stay true. Open no other subject.
 14. **Record their words exactly, where the next agent will meet them; mark your reading as yours.**
     Never credit them with a rule, a reason or an approval that they did not give.
 15. **Asking once is enough.** When they ask for something, do it, or put it in the plan it belongs

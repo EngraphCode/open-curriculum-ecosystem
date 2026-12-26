@@ -159,8 +159,7 @@ directory) is declared with lifecycle `runtime-created`, so a reader knows
 its absence is a state and not a defect. A surface that doctrine has
 superseded gets no manifest entry at all: absence-by-supersession lives in
 the superseding record (the ADR or PDR that retired it), never as a
-manifest row of the form "must never exist" (`no-tombstones-for-removed-ideas`
-§Rule; the retired comms tree above once carried such a row, cured
+manifest row of the form "must never exist" (the retired comms tree above once carried such a row, cured
 2026-09-30).
 
 [pdr-049]: ../../practice-core/decision-records/PDR-049-memory-and-state-file-merge-semantics.md

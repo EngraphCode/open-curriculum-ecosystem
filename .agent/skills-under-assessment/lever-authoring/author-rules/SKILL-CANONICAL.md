@@ -83,8 +83,7 @@ as they bind a skill. The first two bullets below are theirs, in brief.
   discovery, applicability (a use-when and a do-not-use-when), and what right and wrong
   look like.
 - **Positive statement.** Say what the seat does. A rule that names a removed idea in
-  order to forbid it keeps the idea alive
-  (`.agent/rules/no-tombstones-for-removed-ideas.md`).
+  order to forbid it keeps the idea alive.
 - **Forbidden strings are described, never quoted**, outside the rule that owns them
   (`.agent/rules/hook-policy-substring-discipline.md`): the hook policy matches
   substrings, and a quoted pattern in a rule body can refuse the edit that writes it.

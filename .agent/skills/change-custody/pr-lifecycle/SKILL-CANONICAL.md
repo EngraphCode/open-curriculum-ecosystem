@@ -22,6 +22,8 @@ Every pull request, from before it is opened until it is merged and read once mo
 - **The record outlives the merge.** Check each reply before you post it: a false one misleads for good.
 - **A human colleague's attention is the owner's to ask for.** Never request a review from one, assign, mention or question one without the owner's express word. An exception holds for that one time.
 - **The owner is told when it merges,** at that moment. If you arrive later and he has not been told, tell him.
+- **A text that stays is read for six qualities, one at a time:** "correct, complete, relevant, proportionate, cogent, and cohesive".
+- **No other Practice repository is named in this one,** Castr excepted. The owner: "OCE should not be referring to other Practice repos, at all". A person's e-mail address goes into no text.
 - **Reviewing one?** Post the first verified finding on it as soon as you have it, and say what follows. The review is what stands on the pull request, and not your notes.
 
 ## Drafts and branches
@@ -39,6 +41,7 @@ Read the page for the point you are at, whole, before you act at that point.
 | [`work-in-progress.md`](references/work-in-progress.md) | Before new work starts: whether it may, by the count of open pull requests |
 | [phase 1](references/phase-1-before-opening.md) | Before a pull request is opened, and before a push |
 | [phase 2](references/phase-2-description.md) | When opening one, and whenever its title or description changes |
+| [`a-text-that-stays.md`](references/a-text-that-stays.md) | When the diff holds a text that others will read later, before you commit it, and when you credit a source |
 | [`asking-for-a-review.md`](references/asking-for-a-review.md) | Before a review is asked for or posted, and when you review one |
 | [phase 3](references/phase-3-harvest.md) | Each time feedback is read: after opening, after every push, and before you call it ready |
 | [phase 4](references/phase-4-triage.md) | When you decide what to do with a finding, mend it, or answer it |

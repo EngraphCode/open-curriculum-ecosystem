@@ -1,7 +1,7 @@
-# Design: one owner, and definitions as data
+# Design: one owner, no bridge, and definitions as data
 
 Part of [the `write-code` skill](../SKILL-CANONICAL.md). Read this when a second place needs what one place has, when you
-move code into a library, or when you define a vocabulary, entities or the shape of a record.
+move code into a library, when you replace something, or when you define a vocabulary, entities or the shape of a record.
 
 ## A second user has come
 
@@ -19,6 +19,19 @@ It takes on a library's duties, though no line of it changed. Plan these cures w
 - its inputs are now untrusted, and a security scan treats them so;
 - its lint is stricter, for example on reading the process's own state;
 - every caller has a contract with it.
+
+## You replace something
+
+1. **Define the new form, move the real logic there, move every caller, and delete the old path,** all in one change.
+2. **If that cannot land together, stop and cut a smaller right piece.** Leave no wrapper, second path, reader that accepts
+   both forms, `-old` or `-v2` file, or note to remove it later. One thing has one name everywhere. A bridge has become the
+   architecture before, with new code resting on it.
+3. **Before you would keep both, answer:** who alone owns this behaviour, which callers still use the old form, and why are
+   they not moved now? Time, doubt, "too many calls" and "safer for now" are reasons to do less, not to bridge. If the design
+   truly needs both, have it reviewed before you write code.
+
+A part whose real work is to join two live systems is no such bridge. After you bring something in from elsewhere, keep one
+convention: this repository's, as its live manifests have it. Say which you chose.
 
 ## A definition is data
 

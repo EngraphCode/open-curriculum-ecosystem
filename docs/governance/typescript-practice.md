@@ -245,9 +245,7 @@ binding or type path. Always bind the assertion result.
 Read `tsdoc.json`, the Document Everywhere section of
 [`principles.md`](../../.agent/directives/principles.md), and the TSDoc
 Compliance section of the [tooling reference](../engineering/tooling.md)
-before changing documentation. The
-[`documentation-hygiene`](../../.agent/rules/documentation-hygiene.md) rule
-holds the presence expectation. Read
+before changing documentation. Read
 [`testing-strategy.md`](../../.agent/directives/testing-strategy.md) as well
 when the behaviour documented is test-facing.
 

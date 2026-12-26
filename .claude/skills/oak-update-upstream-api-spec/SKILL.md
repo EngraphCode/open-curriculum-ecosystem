@@ -88,5 +88,3 @@ alignment (MCP-462, PR #735).
   — the non-negotiable generator contract this skill operates under.
 - [`update-bulk-download-schema`](../../../.agent/skills/update-bulk-download-schema/SKILL-CANONICAL.md)
   — the sibling skill for the bulk-download surface (ADR-222 governs).
-- [`generator-first-mindset`](../../../.agent/rules/generator-first-mindset.md)
-  — fires on the same surfaces; behaviour changes go in templates.

@@ -17,7 +17,8 @@ description: Cut a file that steers agents (rules, rulings, notes, memory, copie
   (`graduate`, and the rule on conserving by default); the learning
   loop's own surfaces (field notes, patterns), which
   have a home and a procedure; a rule already in its one home, which is
-  edited there.
+  edited there. Whatever text you correct, "A text that is no longer true"
+  holds.
 - **Right looks like**: a verdict by kind, shown to the owner before
   anything changes; the file deleted whole; a few plain lines moved; a
   lesson not yet learned noted once in the field notes; the files that
@@ -90,6 +91,51 @@ holds the history.
 6. **Hold this skill to its own test.** A line added here is a rule in
    its one home; a line that restates another rule is deleted.
 
+## A text that is no longer true
+
+**Say what is so and stop.** A text on the present design names no idea that
+is gone, not even to reject it: the sentence that rejects it invites the next
+author to weigh it again. Read it as somebody who never saw the old design. If
+they could rebuild it from your words, it is still there. The signs are
+"rejected", "X was wrong", "A rather than B" where A is enough, and a list of
+dead shapes; look for them in your own new words too. An inventory lists what
+is present and when it comes into being. What is gone has no row; a superseded
+record that is kept stays listed, marked so.
+
+What stays: a prohibition without which a reader today would go wrong, the
+options that a decision record weighed and why they lost, and why a plan was
+stopped and what would change that. An order to remove something is ordinary
+work, and goes when the work is done.
+
+**What you do depends on its kind.** Change only what is yours, and report the
+rest.
+
+- **Living guidance**: correct it in place, with no banner and no second
+  version under the first. While the human engineer is still deciding, two
+  drafts may stand if they are labelled so.
+- **A decision record, changed in part**: rewrite the clause to what is true
+  now, and put what changed, why and on whose word in a dated entry. In an
+  architecture decision record, a sentence that decides something new goes to
+  the human engineer first, also when you would call it a fix. Who changes a
+  record of the Practice Core stands in `graduate`.
+- **A decision record, wholly replaced**: keep the file and its number, mark
+  it, and let the old and the new name each other. A name that others resolve,
+  such as a decision's number, keeps resolving, to the successor.
+- **A plan**: replace it, narrow it or close it.
+- **A dated record or quoted evidence**: leave its words. If it is wrong and
+  somebody may act on it, put a dated note beside the place. If a new check
+  refuses its form, correct what the check reads.
+- **An archive**: leave it, and correct the live text that points to it. A page
+  that explains the past and is still cited moves to the history folder, with
+  one line on what holds now.
+- **Private, secret or forbidden content** is the one kind that is removed
+  everywhere, archives included. Report a secret at once and before you remove
+  it, since git still holds the old text.
+- **Asked to take something out of the record**: search every place that it may
+  have reached (memory files, field notes, messages, commits, pull requests,
+  and each page that a lesson was copied to), and confirm that it is gone from
+  each before you say "done".
+
 ## Done When
 
 - The owner has decided on the verdict, and
@@ -106,8 +152,6 @@ missed.
 
 ## Related
 
-- `.agent/rules/no-tombstones-for-removed-ideas.md`: how the files that
-  pointed to a removed file are left.
 - `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`: where an
   observation is written.
 - `.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`: how an
