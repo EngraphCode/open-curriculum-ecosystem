@@ -18,7 +18,7 @@ import { attempt } from '../core/attempt.js';
 import { nonBlankString } from '../core/json-narrowing.js';
 import { type ProcessTable, type SessionFolder } from './claude-sessions.js';
 
-/** The time limit of `ps` unless its caller gives another: long enough for a busy computer. */
+/** Long enough for a busy computer, and short enough not to hold up a redraw for long. */
 const PS_TIMEOUT_MS = 1000;
 
 /**
@@ -77,23 +77,21 @@ export interface ProcessCalls {
   readonly ps: (args: readonly string[]) => PsRun;
 }
 
-/** The questions as Node puts them. A `ps` that does not end within `limit` milliseconds is stopped. */
-export function nodeProcessCalls(limit = PS_TIMEOUT_MS): ProcessCalls {
-  return {
-    probe: (pid) => {
-      process.kill(pid, 0);
-    },
-    ps: (args) =>
-      spawnSync('/bin/ps', args, {
-        encoding: 'utf8',
-        env: { LC_ALL: 'C', TZ: 'UTC' },
-        timeout: limit,
-      }),
-  };
-}
+const NODE_PROCESS_CALLS: ProcessCalls = {
+  probe: (pid) => {
+    process.kill(pid, 0);
+  },
+  ps: (args) =>
+    spawnSync('/bin/ps', args, {
+      encoding: 'utf8',
+      env: { LC_ALL: 'C', TZ: 'UTC' },
+      timeout: PS_TIMEOUT_MS,
+      killSignal: 'SIGKILL',
+    }),
+};
 
 /** The processes of this computer. */
-export function createProcessTable(calls: ProcessCalls = nodeProcessCalls()): ProcessTable {
+export function createProcessTable(calls: ProcessCalls = NODE_PROCESS_CALLS): ProcessTable {
   return {
     isRunning: (pid) => {
       const probe = attempt(() => {

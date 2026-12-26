@@ -229,8 +229,9 @@ see step 3). The wiring is:
    It also asks the rules behind `pnpm agent-tools:presence` whether the person
    is taken to be here or away. On a Mac they take at most two runs of
    `ioreg`. Where a session waits for a person, or its file cannot be told, one run
-   of `ps` looks up the processes, for this and for the `needs you:` line. Each run
-   is stopped if it passes 200 milliseconds.
+   of `ps` looks up the processes, for this and for the `needs you:` line. A run of
+   `ioreg` is stopped if it passes 200 milliseconds, and a run of `ps` if it passes
+   1000, so at the very worst these hold up a redraw for 1.4 seconds.
 4. `renderStatusline` composes the multi-row glance surface — the
    `needs you:` line when a session waits for the human engineer, the identity
    row (with the `Lead` and `finished:` marks, the ArcAngel wing and the

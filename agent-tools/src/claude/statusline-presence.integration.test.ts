@@ -1,6 +1,7 @@
 import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
+import { failureOf } from '../presence/run-briefly.js';
 import { type ProcessTable, type SessionFolder } from './claude-sessions.js';
 import { presenceShown, readTimedSessions, type TimedReadings } from './statusline-presence.js';
 
@@ -22,6 +23,11 @@ const IN_USE: TimedReadings = {
 /** What a reading gives when its program was stopped at the limit. */
 const tooSlow = () => err(new Error('ETIMEDOUT'));
 const notStarted = () => err(new Error('EAGAIN'));
+/** The same, where the error in starting the program carries no code. */
+const notStartedNoCode = () => {
+  const run = { error: new Error('no code'), status: null, signal: null };
+  return err(new Error(failureOf(run)));
+};
 const failed = () => err(new Error('ended with 1'));
 const broken = (): never => {
   throw new Error('a fault');
@@ -39,6 +45,11 @@ describe('what the statusline shows of whether the person is here', () => {
     ['the reading of the idle time passes its limit', { idleTime: tooSlow }, 'no answer'],
     ['the reading of the lock cannot be started', { screenLocked: notStarted }, 'no answer'],
     ['the reading of the idle time cannot be started', { idleTime: notStarted }, 'no answer'],
+    [
+      'a reading cannot be started, for no known cause',
+      { idleTime: notStartedNoCode },
+      'no answer',
+    ],
     ['the computer is no Mac', { isMac: false }, 'no answer'],
     [
       'they said that they are away, on a computer that is no Mac',

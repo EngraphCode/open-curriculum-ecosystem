@@ -11,7 +11,6 @@ import { readSaidAway, resolveSaidAwayFile } from '../presence/said-away.js';
 import {
   createProcessTable,
   createSessionFolder,
-  nodeProcessCalls,
   resolveSessionsDir,
 } from './claude-sessions-io.js';
 import {
@@ -21,22 +20,20 @@ import {
   type TimedSessions,
 } from './statusline-presence.js';
 
-/**
- * The time limit of each program that reads the computer or its sessions, about ten times what one
- * takes: a redraw waits for it.
- */
+/** The time limit of each reading of the Mac, about ten times what one takes: a redraw waits for it. */
 const READING_LIMIT_MS = 200;
 
 /**
  * The sessions on this computer, read once when first asked for: the `needs you:` line and the
- * here-or-away icon both use them, and a reading may have to start a program.
+ * here-or-away icon both use them, and a reading may have to run `ps`. That keeps its own, longer
+ * limit, so that a busy computer does not cost the line the name of a session that waits.
  */
 export function sessionsReader(ownSessionId: string | undefined): () => TimedSessions {
   let sessions: TimedSessions | undefined;
   return () =>
     (sessions ??= readTimedSessions(
       createSessionFolder(resolveSessionsDir(process.env, homedir())),
-      createProcessTable(nodeProcessCalls(READING_LIMIT_MS)),
+      createProcessTable(),
       ownSessionId,
       Date.now(),
     ));
