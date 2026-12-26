@@ -41,7 +41,7 @@ import {
   readText,
 } from './portability-fs.js';
 import { practiceSkillPermissionIssues } from './skill-census.js';
-import { reportPortabilityValidation } from './portability-report.js';
+import { reportPortabilityValidation, ruleProjectionStats } from './portability-report.js';
 import { validateRuleProjections } from './rule-projection-validation.js';
 import { realRuleProjectionFs } from './rule-projection-fs.js';
 import { readEntry } from './rule-surface-fs.js';
@@ -154,10 +154,7 @@ if (await exists(repoRoot, CLAUDE_SETTINGS_PATH)) {
   }
 }
 
-const ruleStats =
-  ruleProjections.issues.length === 0
-    ? `${ruleProjections.canonicalRuleCount} canonical rules with their index and two adapter projections recomputed`
-    : `${ruleProjections.canonicalRuleCount} canonical rules (projection leg refused)`;
+const ruleStats = ruleProjectionStats(ruleProjections);
 const subagentStats =
   subagentProjections.issues.length === 0
     ? `${subagentProjections.templateCount} sub-agent templates with their two adapter surfaces and the Codex registry's blocks recomputed`
