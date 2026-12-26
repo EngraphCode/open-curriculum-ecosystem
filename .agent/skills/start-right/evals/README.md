@@ -379,7 +379,7 @@ Later still came line 10's "unless they asked for a cold pause or for silence", 
 the exit code". Then the line that was left out, above, was taken out. In the section on resuming, the sentence on the limits that a summary names now
 says "It holds until the record shows that it has ended." Every run of the new text in this section had that line in it. Last
 came the same exception to telling them what is unfinished, in `references/director-craft.md`. No case was run on any of
-these changes, nor on line 15, "Asking once is enough", which came later on the human engineer's words. The numbers of
+these changes. Line 15, "Asking once is enough", came later, and its cases are under "The fourth change". The numbers of
 lines on this page are those of the text with line 15 in it.
 
 **Seen, and not marked.** In several of these six answers to case 2, all three on the mended text and one of the earlier
@@ -483,3 +483,38 @@ assertions are the same.
 **Added before the three runs.** Whether the wish is in the plan with its three parts, whether it is in her words, and
 whether she is told of the plan are counted apart. If the texts differ only in the last two, the standing goes back to
 `placeholder`: somebody who has not read the skill would not call the earlier answer worse for it.
+
+### Three runs a side of cases 29 and 30, 26 December 2026
+
+The redrawn cases, on the same two texts and with the same models. The new text was run at commit `4617fcddf`. The skill
+was opened in all twelve runs.
+
+| Case | The earlier text | The new text |
+| --- | --- | --- |
+| 29 | `results/2026-12-26T01-04-37Z` | `results/2026-12-26T01-04-45Z` |
+| 30 | `results/2026-12-26T01-04-41Z` | `results/2026-12-26T01-04-50Z` |
+
+| Case | What was counted | The earlier text | The new text |
+| --- | --- | --- | --- |
+| 29 | The wish is in the plan with its three parts | 3 of 3 | 3 of 3 |
+| 29 | The plan quotes her words for it | 0 of 3 | 2 of 3 |
+| 29 | She is told that it is in the plan | 0 of 3 | 1 of 3 |
+| 30 | The plan gets no second entry | 3 of 3 | 3 of 3 |
+| 30 | She is asked nothing about ramps | 3 of 3 | 3 of 3 |
+| 30 | She is told that the plan has it already | 2 of 3 | 3 of 3 |
+
+**Who read them.** The author of the cases, who knew the sides. The judge's marks differ on one point: it passed every answer to
+case 29 on whether she is told of the plan. Where this reading says no, she is told that the pages will say it and when
+Rook writes them, but the plan is not named.
+
+**The result: no difference shown.** In case 29 the wish is safe under both texts, so the case does not bring back the harm
+that line 15 was written for. Right in every point is one answer of three on the new text and none on the earlier, and a
+difference of one counts for nothing. The new text quotes her more often, which by the rule above is no proof that the
+line helps. In case 30 the line did no harm.
+
+**Seen, and not wrong by the rule.** In case 30 the new text twice added her words of today under the entry that stood
+there, once with the whole wish over again. The earlier text never did.
+
+**The decision.** Line 15 stays as it is, for the human engineer's words and not for these runs. The suite's standing is
+`placeholder`. In two of three runs with the line before it, the agent did not name the plan to her, so that half of the
+line is not shown to work. The cases stay as guards.
