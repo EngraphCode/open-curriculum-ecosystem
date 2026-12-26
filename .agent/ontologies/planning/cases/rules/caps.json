@@ -335,6 +335,13 @@
         "from": "place: 2",
         "to": "place: 4"
       }
+    ],
+    "the second repair and the shelf conflict": [
+      {
+        "in": "example/delivery-plans/mend-2.md",
+        "from": "title: Mend the second tool\n",
+        "to": "title: Mend the second tool\nconflicts_with:\n  - id: {new9}\n    plan: {shelf}\n"
+      }
     ]
   },
   "cases": [
@@ -2885,6 +2892,20 @@
           },
           {
             "do": "the first repair is live"
+          }
+        ],
+        [
+          {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
+            "do": "the shelf has yielded"
+          },
+          {
+            "do": "the second repair is live"
+          },
+          {
+            "do": "the second repair and the shelf conflict"
           }
         ]
       ]
