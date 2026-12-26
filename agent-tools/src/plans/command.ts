@@ -29,7 +29,7 @@ import {
   type CommandResult,
   type CouldNotRunError,
 } from './command-result.js';
-import { readFolder, type PlanWriter } from './file-system.js';
+import type { PlanWriter } from './file-system.js';
 import { gather, type Gathered } from './gather.js';
 import { inOrder } from './in-order.js';
 import { planWordsOf } from './plan-words.js';
@@ -111,6 +111,8 @@ async function checkGathered(
     : report(checked.value, lists, asked, input);
 }
 
+const NO_PLANS = `This repository has no plans in \`${OWN_ROOT.folder}\`, nor anywhere else. For another repository's, give \`--root <repository>=<whole path>\`.`;
+
 async function runOver(asked: Asked, input: PlansCommandInput): Promise<CommandResult> {
   if (asked.mode === 'stamp') {
     return stampPlans(asked.roots, input.fileSystem, input.mint);
@@ -123,19 +125,14 @@ async function runOver(asked: Asked, input: PlansCommandInput): Promise<CommandR
   const { fileSystem, runGit } = input;
   const words = planWordsOf(ontology.value);
   const gathered = await gather(asked, { fileSystem, runGit, against: asked.against, words });
-  return gathered.ok
-    ? checkGathered(gathered.value, ontology.value, asked, input)
-    : couldNotRun(gathered.error);
-}
-
-const NO_PLANS = `This repository has no plans in \`${OWN_ROOT.folder}\`. For another repository's, give \`--root <repository>=<whole path>\`.`;
-
-/** Whether the repository itself has a plan: it may have none yet, nor the folder for them. */
-async function hasOwnPlans({ cwd, fileSystem }: PlansCommandInput): Promise<boolean> {
-  const there = await readFolder(fileSystem, path.join(cwd, OWN_ROOT.folder));
-  return there.ok
-    ? there.value.some(({ name }) => name !== 'README.md')
-    : there.error.name !== 'missing-file';
+  if (!gathered.ok) {
+    return couldNotRun(gathered.error);
+  }
+  const { plans, lists } = gathered.value;
+  const mayHaveNone = asked.roots.every(({ inCheckout }) => inCheckout !== undefined);
+  return mayHaveNone && plans.plans.length === 0
+    ? { exitCode: 0, output: [NO_PLANS, ...printLists(lists)], errors: [] }
+    : checkGathered(gathered.value, ontology.value, asked, input);
 }
 
 /** Run over the roots that are asked for, or over the plans of the repository itself. */
@@ -146,11 +143,13 @@ async function runAsked(asked: Asked, input: PlansCommandInput): Promise<Command
   if (asked.roots.length > 0) {
     return runOver(asked, input);
   }
-  if (!(await hasOwnPlans(input))) {
-    return { exitCode: 0, output: [NO_PLANS], errors: [] };
-  }
-  const folder = path.join(input.cwd, OWN_ROOT.folder);
-  return runOver({ ...asked, roots: [{ ...OWN_ROOT, folder, given: OWN_ROOT.folder }] }, input);
+  const own = {
+    ...OWN_ROOT,
+    folder: path.join(input.cwd, OWN_ROOT.folder),
+    given: OWN_ROOT.folder,
+    inCheckout: { top: input.cwd, plansFolder: `${OWN_ROOT.folder}/` },
+  };
+  return runOver({ ...asked, roots: [own] }, input);
 }
 
 /** Run the command. */

@@ -16,10 +16,20 @@ import {
   type ReadError,
 } from './file-system.js';
 
+/** Where a folder of plans is in the checkout that holds it. */
+export interface Checkout {
+  /** The top folder. */
+  readonly top: string;
+  /** The folder of plans, from the top, ended by `/`. */
+  readonly plansFolder: string;
+}
+
 /** A repository's name, and the folder that holds its plans. */
 export interface Root {
   readonly repository: string;
   readonly folder: string;
+  /** Given for a repository that may have no folder of plans yet, and whose other files are read all the same. */
+  readonly inCheckout?: Checkout;
 }
 
 /** Plans and decision records, and the name of every repository read, one that holds no plan among them. */
@@ -78,10 +88,13 @@ function asRootError(repository: string, error: ReadError): ReadError {
 }
 
 async function readRoot(
-  { repository, folder }: Root,
+  { repository, folder, inCheckout }: Root,
   fileSystem: PlanFileSystem,
 ): Promise<Result<readonly PlanText[], ReadError>> {
   const there = await readFolder(fileSystem, folder);
+  if (!there.ok && there.error.name === 'missing-file' && inCheckout !== undefined) {
+    return ok([]);
+  }
   if (!there.ok) {
     return err(asRootError(repository, there.error));
   }
@@ -91,8 +104,9 @@ async function readRoot(
 
 /**
  * Read every plan under each root: each file, at any depth, whose name ends in
- * `.md` in any capitals, but a `README.md`. A `.DS_Store` is passed over too, and
- * anything else is refused, since it may be a plan saved under another ending.
+ * `.md` in any capitals, but a `README.md`, which is found with the plans that lie
+ * elsewhere where it is one. A `.DS_Store` is passed over, and anything else is
+ * refused, since it may be a plan saved under another ending.
  *
  * The names of the roots are judged before anything is read. The first root or
  * file that cannot be read ends the reading, since a part of the plans would be

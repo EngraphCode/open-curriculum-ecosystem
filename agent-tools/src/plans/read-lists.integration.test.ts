@@ -72,15 +72,21 @@ describe('the lists of a repository', () => {
   });
 
   it('tell every entry as new where the lists on main cannot be read', async () => {
-    const { output } = await runWith(JSON.stringify({ ...NO_ENTRY, not_real: [drawn] }), {
-      onMain: '{}',
-    });
+    const { output } = await runWith(
+      JSON.stringify({ ...NO_ENTRY, left_to_another_check: [older], not_real: [drawn] }),
+      {
+        onMain: '{}',
+      },
+    );
 
     expect(output.join('\n')).toContain('(main does not have this entry)');
   });
 
   it('name a folder with its slash or without it', async () => {
-    const { exitCode } = await withLists({ not_real: [{ ...drawn, folder: 'docs/drawn' }] });
+    const { exitCode } = await withLists({
+      left_to_another_check: [older],
+      not_real: [{ ...drawn, folder: 'docs/drawn' }],
+    });
 
     expect(exitCode).toBe(0);
   });
@@ -92,9 +98,12 @@ describe('the lists of a repository', () => {
     ['an empty line before it', '\n---\ntype: WorkPlan\n---\n'],
     ['bad YAML after it', '---\ntype: WorkPlan\ntitle: [\n---\n'],
   ])('count a plan that has %s', async (_, text) => {
-    const { output } = await runWith(JSON.stringify({ ...NO_ENTRY, not_real: [drawn] }), {
-      more: { '/alpha/docs/drawn/odd.md': text },
-    });
+    const { output } = await runWith(
+      JSON.stringify({ ...NO_ENTRY, left_to_another_check: [older], not_real: [drawn] }),
+      {
+        more: { '/alpha/docs/drawn/odd.md': text },
+      },
+    );
 
     expect(output.join('\n')).toContain('passed over, 2 in docs/drawn/');
   });

@@ -52,9 +52,9 @@ const workPlanBefore =
   (args, cwd) => {
     switch (args[0]) {
       case 'ls-tree':
-        return ok('work-plan.md\n');
+        return ok('plans/work-plan.md\n');
       case 'grep':
-        return ok(`abc:work-plan.md\0${String(2)}\0id: ${WORK_PLAN}\n`);
+        return ok(`abc:plans/work-plan.md\0${String(2)}\0id: ${WORK_PLAN}\n`);
       default:
         return noPlansBefore(files)(args, cwd);
     }
@@ -267,7 +267,7 @@ describe('the plans of its own repository', () => {
     ['no folder for them', {}],
     ['only a page about them', { '/repo/.agent/plans/tiers/README.md': '# Plans' }],
   ])('are none, and it says how to read those of another, where there is %s', async (_, files) => {
-    const { exitCode, output } = await runPlans(files);
+    const { exitCode, output } = await runPlans({ ...ontologyTree, ...files });
 
     expect(exitCode).toBe(0);
     expect(output.join('\n')).toMatch(

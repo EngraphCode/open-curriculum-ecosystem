@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
@@ -1073,6 +1074,39 @@ plan:filePath a owl:DatatypeProperty ;
   rdfs:range xsd:string .
 
 # ---------------- what is said of a level, of a list of themes, and of a run
+
+plan:onlyInPlans a owl:DatatypeProperty ;
+  dcterms:identifier "01a2afb6-08df-781f-88c2-9ccbd72399e6" ;
+  rdfs:label "only in plans"@en ;
+  skos:definition "Whether a front matter that has this field at its top is that of a plan. It is said of no field that pages of other kinds have too."@en ;
+  rdfs:domain rdf:Property ;
+  rdfs:range xsd:boolean .
+
+plan:hasCriterion plan:onlyInPlans true .
+plan:hasStoppingCriterion plan:onlyInPlans true .
+plan:hasAgreement plan:onlyInPlans true .
+plan:hasDecisionRecord plan:onlyInPlans true .
+plan:hasDocument plan:onlyInPlans true .
+plan:findsFirst plan:onlyInPlans true .
+plan:updatesAfter plan:onlyInPlans true .
+plan:hasCheckpoint plan:onlyInPlans true .
+plan:hasStage plan:onlyInPlans true .
+plan:hasStep plan:onlyInPlans true .
+plan:restores plan:onlyInPlans true .
+plan:advances plan:onlyInPlans true .
+plan:waitsFor plan:onlyInPlans true .
+plan:sharesInterfaceWith plan:onlyInPlans true .
+plan:conflictsWith plan:onlyInPlans true .
+plan:putsInPlaceFirst plan:onlyInPlans true .
+plan:hasTheme plan:onlyInPlans true .
+plan:state plan:onlyInPlans true .
+plan:place plan:onlyInPlans true .
+plan:appetite plan:onlyInPlans true .
+plan:why plan:onlyInPlans true .
+plan:reconsiderWhen plan:onlyInPlans true .
+plan:advisory plan:onlyInPlans true .
+plan:estimateMinutes plan:onlyInPlans true .
+plan:writes plan:onlyInPlans true .
 
 plan:maxLines a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3ba0-7b51-a5a2-ac230d34c83d" ;

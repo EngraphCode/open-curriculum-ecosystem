@@ -135,7 +135,7 @@ plan:readsRepository a owl:DatatypeProperty .
 plan:readsFilesOf a owl:DatatypeProperty .
 plan:findsPlace a owl:DatatypeProperty .
 plan:intent rdfs:label "Intent"@en ; rdfs:subPropertyOf plan:section .
-plan:hasCriterion rdfs:subPropertyOf plan:holds ; rdfs:range plan:Criterion .
+plan:hasCriterion plan:onlyInPlans true ; rdfs:subPropertyOf plan:holds ; rdfs:range plan:Criterion .
 `;
 
 const VERSION = `${PREFIXES}
