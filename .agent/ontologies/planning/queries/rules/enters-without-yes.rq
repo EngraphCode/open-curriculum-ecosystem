@@ -14,6 +14,8 @@ WHERE {
     GRAPH plan:onMain { ?subject plan:state ?from }
   } UNION {
     ?step plan:fromState plan:new .
+    # Said again, since a FILTER sees only what its own branch binds.
+    ?subject a ?level .
     FILTER NOT EXISTS { GRAPH plan:onMain { ?subject a ?any } }
   } UNION {
     # The main branch has the plan with a state that is none of those of its level.

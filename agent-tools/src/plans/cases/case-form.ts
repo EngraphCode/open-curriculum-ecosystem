@@ -29,8 +29,12 @@ const change = z.union([
   z.strictObject({ noPlace: z.string() }),
   z.strictObject({ unread: z.string() }),
   z.strictObject({ repository: z.string() }),
-  /** Say with which others the plans of a repository are read. Without it, they are read by themselves. */
-  z.strictObject({ listOf: z.string(), readWith: z.array(z.string()) }),
+  /** Say with which others the plans of a repository are read, and which folders are left to another check. Without it, they are read by themselves, and none is. */
+  z.strictObject({
+    listOf: z.string(),
+    readWith: z.array(z.string()),
+    leaves: z.array(z.string()).default([]),
+  }),
   /** Change a file of the ontology itself. */
   z.strictObject({ ontology: z.string(), from: z.string(), to: z.string() }),
   /** Give the ontology the version of its files as they stand after the changes before this one. */
@@ -136,6 +140,7 @@ export const printFile = z.strictObject({
         ready: lines,
         notReady: lines,
         nobodyActing: lines,
+        yielded: lines,
         unwrittenProofs: lines,
         map: lines,
       }),

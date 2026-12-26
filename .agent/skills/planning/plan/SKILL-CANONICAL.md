@@ -70,7 +70,7 @@ A **bet** is an outcome pursued because it is expected to serve the initiative. 
 
 A delivery plan takes the name of its strategic plan, with the next number that none has had. A work plan takes the name of its delivery plan, with the next number unused there, in two digits. Every other plan, and one that `restores` something, is named by a few words. None is named `README.md`. A file keeps its name for good. "Most" is the page's lines and characters. The front matter has its own limit.
 
-A job card asks for something to be recognised, and never for a choice. It is never edited: a better card is a new file, and the old one is taken out. No two cards of one work plan write the same file.
+A job card asks for something to be recognised, and never for a choice. It is never edited, but for the `state` of a card that is a repair by itself: a better card is a new file, and the old one is taken out. No two cards of one work plan write the same file.
 
 Where a request could mean plans at two tiers, say which you take, and why. Never take the higher one by default.
 

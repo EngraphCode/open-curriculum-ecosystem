@@ -31,6 +31,16 @@ export const toPlanText = (file: string, text: string): PlanText => ({
   text,
 });
 
+/** Each plan with the id that its file had before, where the case gives one. */
+export const withIdsBefore = (
+  plans: readonly PlanText[],
+  before: ReadonlyMap<string, string>,
+): readonly PlanText[] =>
+  plans.map((plan) => {
+    const idBefore = before.get(`${plan.repository}/${plan.path}`);
+    return idBefore === undefined ? plan : { ...plan, idBefore };
+  });
+
 /** Every plan as it now stands, each that the case changed stamped by the ontology as it now stands. */
 export async function stampedPlans(
   { plans, kept, ontology: files }: Stamped,

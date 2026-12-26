@@ -86,7 +86,7 @@ plan:WorkPlan a owl:Class ;
 plan:JobCard a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7186-880b-cba9e776808b" ;
   rdfs:label "Job card"@en ;
-  skos:definition "A closed list of steps for near-deterministic work: something to recognise, and nothing to choose, so that a model of the Haiku class can run it. It is never changed, only replaced by another card."@en ;
+  skos:definition "A closed list of steps for near-deterministic work: something to recognise, and nothing to choose, so that a model of the Haiku class can run it. It is decision complete and action complete: whoever runs it needs only the card and what it names, chooses nothing and starts nobody. Nothing in it is ever changed but its `state`, and it is replaced by another card."@en ;
   rdfs:subClassOf plan:Plan ;
   plan:filePattern "^job-cards/[^/]+[.]md$" ;
   plan:maxLines 60 ;
@@ -278,12 +278,19 @@ plan:WorkPlanState a owl:Class ;
   skos:definition "A state that a work plan can have."@en ;
   rdfs:subClassOf plan:State .
 
+plan:JobCardState a owl:Class ;
+  dcterms:identifier "01a2b0fd-b000-71dd-8c47-def745b03902" ;
+  rdfs:label "State of a job card"@en ;
+  skos:definition "A state that a job card can have. Only a card that is upkeep by itself has one."@en ;
+  rdfs:subClassOf plan:State .
+
 # The states of each level.
 
 plan:Initiative rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:InitiativeState ] .
 plan:StrategicPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:StrategicPlanState ] .
 plan:DeliveryPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:DeliveryPlanState ] .
 plan:WorkPlan rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:WorkPlanState ] .
+plan:JobCard rdfs:subClassOf [ a owl:Restriction ; owl:onProperty plan:state ; owl:allValuesFrom plan:JobCardState ] .
 
 # Which states count as started, and which of those as ended.
 
@@ -389,12 +396,12 @@ plan:live a plan:DeliveryPlanState , plan:StartedState ;
   rdfs:label "live"@en ;
   skos:definition "Open for its work."@en .
 
-plan:open a plan:WorkPlanState ;
+plan:open a plan:WorkPlanState , plan:JobCardState ;
   dcterms:identifier "01a2ae99-3b95-7dec-bf23-c0c69e22144f" ;
   rdfs:label "open"@en ;
   skos:definition "To be carried out."@en .
 
-plan:done a plan:StrategicPlanState , plan:DeliveryPlanState , plan:WorkPlanState , plan:EndedState ;
+plan:done a plan:StrategicPlanState , plan:DeliveryPlanState , plan:WorkPlanState , plan:JobCardState , plan:EndedState ;
   dcterms:identifier "01a2ae99-3b95-7805-b148-6b735af1d698" ;
   rdfs:label "done"@en ;
   skos:definition "Ended with every criterion met."@en .
@@ -530,7 +537,7 @@ plan:hasWording a owl:ObjectProperty ;
 plan:hasAgreement a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-7da2-ace1-f8e4cb98adb2" ;
   rdfs:label "agreed"@en ;
-  skos:definition "The human engineer's agreement to this plan: when he gave it, and to which text."@en ;
+  skos:definition "The human engineer's agreement to this plan: when he gave it, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan by itself."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:Agreement ;
   rdfs:subPropertyOf plan:holds .
@@ -658,7 +665,7 @@ plan:restores a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b98-7beb-afef-bf4fd0283022" ;
   rdfs:label "restores"@en ;
   skos:definition "What upkeep puts right or keeps, in place of `serves`: a criterion of a strategic plan, or a thing in use."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range plan:RestoredLink ;
   rdfs:subPropertyOf plan:holds .
 
@@ -798,14 +805,14 @@ plan:state a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b9a-70f5-a338-b5d7c9896b5e" ;
   rdfs:label "state"@en ;
   skos:definition "What is now intended of the plan."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range plan:State .
 
 plan:workKind a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b9b-76f3-997a-246c5d8b070c" ;
   rdfs:label "kind of work"@en ;
   skos:definition "Whether the work is new or is upkeep."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range plan:WorkKind .
 
 plan:proofKind a owl:ObjectProperty ;
@@ -871,10 +878,10 @@ plan:reconsiderWhen a owl:DatatypeProperty ;
 plan:advisory a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-74d5-9f3c-830acf20f080" ;
   rdfs:label "advisory"@en ;
-  skos:definition "The address at which the critical advisory is published."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;
+  skos:definition "The critical advisory, by its number or its address on a public list of advisories."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range xsd:string ;
-  skos:example "https://github.com/advisories/GHSA-0000-0000-0000" .
+  skos:example "https://github.com/advisories/GHSA-c2qf-rxjj-qqgw" .
 
 plan:estimateMinutes a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-734b-b245-0369e5b29aa5" ;
@@ -1270,7 +1277,7 @@ plan:readsRequestsOf a owl:DatatypeProperty ;
 plan:RepositoryList a owl:Class ;
   dcterms:identifier "01a2b081-a9b9-741a-8c1a-749c46603ace" ;
   rdfs:label "Repository list"@en ;
-  skos:definition "With which repositories the plans of one repository are read, as its `.agent/plans/repositories.json` says. The program says it, of today and of the main branch."@en .
+  skos:definition "With which repositories the plans of one repository are read, and which of its folders are left to another check, as its `.agent/plans/repositories.json` says. The program says it, of today and of the main branch."@en .
 
 plan:listOf a owl:DatatypeProperty ;
   dcterms:identifier "01a2b081-a9b9-7139-8697-f430c8bfbf5c" ;
@@ -1283,6 +1290,13 @@ plan:readWith a owl:DatatypeProperty ;
   dcterms:identifier "01a2b081-a9b9-7db4-8698-e5aa6dc97c94" ;
   rdfs:label "read with"@en ;
   skos:definition "The name of a repository with whose plans those of this one are read, itself among them. A repository that names itself alone is read by itself."@en ;
+  rdfs:domain plan:RepositoryList ;
+  rdfs:range xsd:string .
+
+plan:leavesFolder a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b0a6-6381-7d85-8c09-0a9f26b84597" ;
+  rdfs:label "leaves folder"@en ;
+  skos:definition "A folder of the repository whose plans are left to another check, as its path from the top. It ends in a slash."@en ;
   rdfs:domain plan:RepositoryList ;
   rdfs:range xsd:string .
 
@@ -1504,7 +1518,6 @@ plan:strategicPlanDoneToActive plan:asksFor plan:hisYes .
 plan:deliveryPlanNewToNamed a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7d09-9bd6-ea933e24c181" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:named .
 plan:deliveryPlanNewToWritten a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-708c-9c4d-6709892dc1e4" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:written .
 plan:deliveryPlanNewToLive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7d31-affc-cf45f8628461" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:live .
-plan:deliveryPlanNewToYielded a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7e06-913e-2dcdc611e405" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:yielded .
 plan:deliveryPlanNewToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7a3e-a271-be65e51f9a68" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:done .
 plan:deliveryPlanNewToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-77c2-920d-4851a9a933c1" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:stopped .
 plan:deliveryPlanNamedToWritten a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7d52-93c1-a2a35c654cfa" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:named ; plan:toState plan:written .
@@ -1539,3 +1552,9 @@ plan:workPlanOpenToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-616
 plan:workPlanDoneToOpen a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-79a6-9d14-e6cfe8493e3f" ; plan:ofLevel plan:WorkPlan ; plan:fromState plan:done ; plan:toState plan:open .
 
 plan:workPlanOpenToStopped plan:asksFor plan:hisYesAgain .
+
+# The steps of a job card that is upkeep by itself. One that was done and fell short is not opened again: another card takes its place.
+
+plan:jobCardNewToOpen a plan:AllowedStep ; dcterms:identifier "01a2b0fd-b000-7cd1-895b-617697dbe237" ; plan:ofLevel plan:JobCard ; plan:fromState plan:new ; plan:toState plan:open .
+plan:jobCardNewToDone a plan:AllowedStep ; dcterms:identifier "01a2b0fd-b000-7a4c-8e40-f84a61e07204" ; plan:ofLevel plan:JobCard ; plan:fromState plan:new ; plan:toState plan:done .
+plan:jobCardOpenToDone a plan:AllowedStep ; dcterms:identifier "01a2b0fd-b000-7d54-8312-1d4928ebb56d" ; plan:ofLevel plan:JobCard ; plan:fromState plan:open ; plan:toState plan:done .

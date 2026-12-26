@@ -20,5 +20,5 @@ WHERE {
   }
   FILTER(?count > ?most)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("The file has ", STR(?count), " ", ?unit, ", and the most for its level is ", STR(?most), ". Cut what is said twice, or split the plan along its concepts.") AS ?message)
+  BIND(CONCAT("The file has ", STR(?count), " ", ?unit, ", and the most for its level is ", STR(?most), ". Look at the plan as a whole first, and ask whether it holds more than one thing. Then cut what is said twice, or split the plan along its concepts. Where it cannot fit, the human engineer decides.") AS ?message)
 }

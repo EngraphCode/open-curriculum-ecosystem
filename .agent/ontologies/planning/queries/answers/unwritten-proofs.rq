@@ -27,7 +27,7 @@ WHERE {
   FILTER NOT EXISTS {
     ?plan (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
     ?maker plan:writes ?made .
-    # A job card has no state, and is over when its work plan is.
+    # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
     FILTER NOT EXISTS { ?maker (plan:serves/plan:toPlan)?/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
     FILTER(STRSTARTS(CONCAT(?file, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
   }

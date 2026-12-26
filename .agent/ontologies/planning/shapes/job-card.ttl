@@ -12,10 +12,79 @@ rule:job-card-serves a sh:NodeShape ;
   rdfs:comment "Counts what the plan serves, and reads the level of it." ;
   sh:targetClass plan:JobCard ;
   sh:node [ sh:property
-    [ sh:path plan:serves ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:serves ; sh:maxCount 1 ] ,
     [ sh:path ( plan:serves plan:toPlan ) ; sh:class plan:WorkPlan ] ] ;
   sh:severity sh:Violation ;
-  sh:message "`serves` has one entry, whose `plan` is the `id` of one work plan." .
+  sh:message "`serves` has one entry at most, whose `plan` is the `id` of one work plan." .
+
+rule:job-card-parent a sh:NodeShape ;
+  dcterms:identifier "01a2b0fd-b000-7beb-85e7-580954a0fe08" ;
+  rdfs:comment "Compares whether the card serves or restores with whether it has a state and a kind of work." ;
+  sh:targetClass plan:JobCard ;
+  sh:or (
+    [ sh:property
+      [ sh:path plan:serves ; sh:minCount 1 ] ,
+      [ sh:path plan:restores ; sh:maxCount 0 ] ,
+      [ sh:path plan:state ; sh:maxCount 0 ] ,
+      [ sh:path plan:workKind ; sh:maxCount 0 ] ]
+    [ sh:property
+      [ sh:path plan:serves ; sh:maxCount 0 ] ,
+      [ sh:path plan:restores ; sh:minCount 1 ] ,
+      [ sh:path plan:state ; sh:minCount 1 ] ,
+      [ sh:path plan:workKind ; sh:minCount 1 ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A job card has either `serves`, the work plan that it is a step of, and then no `state` and no `kind`; or `restores`, for upkeep that is one card by itself, with its `state` and its `kind`." .
+
+rule:job-card-state a sh:PropertyShape ;
+  dcterms:identifier "01a2b0fd-b000-7db1-8f84-1f70f913a293" ;
+  rdfs:comment "Compares the state of the card with the closed list of its level." ;
+  sh:targetClass plan:JobCard ;
+  sh:path plan:state ; sh:maxCount 1 ; sh:class plan:JobCardState ;
+  sh:severity sh:Violation ;
+  sh:message "The `state` is one of: `open`, `done`. A card that is not wanted any more is taken out." .
+
+rule:job-card-kind a sh:PropertyShape ;
+  dcterms:identifier "01a2b0fd-b000-7233-8739-823c3b085cdf" ;
+  rdfs:comment "Compares the kind of the work with the kinds of upkeep." ;
+  sh:targetClass plan:JobCard ;
+  sh:path plan:workKind ; sh:maxCount 1 ; sh:in ( plan:criticalAdvisory plan:bugFix plan:maintenance ) ;
+  sh:severity sh:Violation ;
+  sh:message "The `kind` of a job card is one of: `critical advisory`, `bug fix`, `maintenance`. New work is a work plan that `serves` a delivery plan." .
+
+rule:job-card-restores a sh:NodeShape ;
+  dcterms:identifier "01a2b0fd-b000-76c6-854f-a27e13e07fb8" ;
+  rdfs:comment "Counts what the card restores, and reads the level of the plan that holds a criterion." ;
+  sh:targetClass plan:JobCard ;
+  sh:node [ sh:property
+    [ sh:path plan:restores ; sh:maxCount 1 ] ,
+    [ sh:path ( plan:restores plan:toCriterion [ sh:inversePath plan:hasCriterion ] ) ; sh:class plan:StrategicPlan ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "`restores` has one entry at most: the `criterion` of a strategic plan, or a `thing` in use, by its `id`." .
+
+rule:job-card-maintenance a sh:NodeShape ;
+  dcterms:identifier "01a2b0fd-b000-7b35-8c92-98bdf177ef5a" ;
+  rdfs:comment "Compares the kind of the work with whether the card restores a thing in use." ;
+  sh:targetClass plan:JobCard ;
+  sh:or (
+    [ sh:path ( plan:restores plan:toThing ) ; sh:maxCount 0 ]
+    [ sh:not [ sh:path plan:workKind ; sh:hasValue plan:maintenance ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "Maintenance of a thing in use needs an agreement of the human engineer, which a job card cannot hold. Write it as a work plan with `restores` and `agreed`." .
+
+rule:job-card-advisory a sh:NodeShape ;
+  dcterms:identifier "01a2b0fd-b000-7acb-86f0-8360783f4430" ;
+  rdfs:comment "Compares the kind of the work with whether an advisory is given." ;
+  sh:targetClass plan:JobCard ;
+  sh:or (
+    [ sh:property
+      [ sh:path plan:workKind ; sh:hasValue plan:criticalAdvisory ] ,
+      [ sh:path plan:advisory ; sh:minCount 1 ; sh:maxCount 1 ] ]
+    [ sh:not [ sh:path plan:workKind ; sh:hasValue plan:criticalAdvisory ] ; sh:property [ sh:path plan:advisory ; sh:maxCount 0 ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A job card with `kind: critical advisory` has exactly one `advisory`, and any other has none." .
 
 rule:job-card-estimate-minutes a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5d-7a13-8df1-e12a19cc5e7a" ;
@@ -58,7 +127,7 @@ rule:job-card-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:title plan:hasVersion
-    plan:hasTheme plan:serves plan:estimateMinutes plan:writes plan:hasStep plan:hasCriterion plan:hasStoppingCriterion plan:hasDecisionRecord plan:hasDocument
+    plan:hasTheme plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasStep plan:hasCriterion plan:hasStoppingCriterion plan:hasDecisionRecord plan:hasDocument
     plan:whoGains
     plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
     plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath

@@ -1,0 +1,16 @@
+# Compares the repository of each plan, record and thing that a plan links to with the names in the list of the plan's own repository.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:readFrom ?from ;
+    (plan:serves|plan:restores|plan:waitsFor|plan:sharesInterfaceWith|plan:conflictsWith|plan:hasDecisionRecord|(plan:hasStage/plan:hasPullRequest/plan:carries)) ?link .
+  ?link (plan:toPlan|plan:toThing|plan:toRecord|(plan:toCriterion/^plan:hasCriterion)) ?other .
+  ?other plan:readFrom ?to ;
+    plan:title ?title ;
+    plan:filePath ?file .
+  FILTER NOT EXISTS { ?list plan:listOf ?from ; plan:readWith ?to }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("This plan has a link to \"", ?title, "\" (", ?to, "/", ?file, "), and `", ?from, "/.agent/plans/repositories.json` does not name `", ?to, "` in `read_with`. Who checks `", ?from, "` by itself finds nothing at the end of the link. If `", ?from, "` is public and `", ?to, "` is not, take the link out, or move this plan to `", ?to, "`. If both may name each other, add `", ?to, "` to `read_with`.") AS ?message)
+}

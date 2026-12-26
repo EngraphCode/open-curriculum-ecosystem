@@ -41,6 +41,7 @@ export function rowsOf(rows: Partial<AnswerRows>): AnswerRows {
     blocked: [],
     livePlans: [],
     idle: [],
+    yielded: [],
     unwrittenProofs: [],
     map: [],
     ...rows,

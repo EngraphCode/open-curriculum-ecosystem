@@ -13,6 +13,7 @@ import { findEveryPlan, type PlansOfRepository } from './every-plan.js';
 import { placesIn, type PlaceFinder } from './find-places.js';
 import { readMain, type OnMain, type Reading } from './main-plans.js';
 import { eachIdOnce } from './one-id-on-main.js';
+import { foldersNotRead } from './plan-lists.js';
 import type { ReadLists } from './print-lists.js';
 import type { Asked } from './read-flags.js';
 import type { Sources as TodaysSources } from './read-lists.js';
@@ -58,20 +59,16 @@ async function withMain(
   if (!requests.ok) {
     return requests;
   }
-  const { folders, ids } = main.value;
+  const { ids } = main.value;
+  const then = main.value.lists;
+  const folders = new Set(then === undefined ? [] : foldersNotRead(then));
   const plans = found.plans.map((file) => {
     const plan = planIn(repository, checkout, file);
     const idBefore = ids.get(plan.path);
     return idBefore === undefined ? plan : { ...plan, idBefore };
   });
-  return ok({
-    repository,
-    top,
-    lists: { ...lists, onMain: folders },
-    plans,
-    requests: requests.value,
-    main: main.value,
-  });
+  const read = { ...lists, onMain: folders, leftOnMain: main.value.leftToAnother };
+  return ok({ repository, top, lists: read, plans, requests: requests.value, main: main.value });
 }
 
 /** Read all that is asked for. Nothing is judged while any of it is missing. */

@@ -76,11 +76,11 @@ rule:delivery-plan-advisory a sh:NodeShape ;
     [ sh:property
       [ sh:path plan:restores ; sh:minCount 1 ] ,
       [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory ) ] ,
-      [ sh:path plan:advisory ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^https://[^\\s]+$" ] ]
+      [ sh:path plan:advisory ; sh:minCount 1 ; sh:maxCount 1 ] ]
     [ sh:not [ sh:property [ sh:path plan:restores ; sh:minCount 1 ] , [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory ) ] ] ; sh:property [ sh:path plan:advisory ; sh:maxCount 0 ] ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "A plan with `restores` and `kind: critical advisory` has exactly one `advisory`, a web address that starts with https://, and any other plan has none." .
+  sh:message "A plan with `restores` and `kind: critical advisory` has exactly one `advisory`, and any other plan has none." .
 
 rule:delivery-plan-place a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa58-70d5-b13f-40a88f55bb16" ;

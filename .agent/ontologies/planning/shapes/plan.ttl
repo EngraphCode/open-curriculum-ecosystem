@@ -56,3 +56,11 @@ rule:plan-reconsider-when a sh:NodeShape ;
   ) ;
   sh:severity sh:Violation ;
   sh:message "A plan with `state: stopped` or `state: retired` has exactly one `reconsider_when`, and any other plan has none." .
+
+rule:advisory-on-a-list a sh:PropertyShape ;
+  dcterms:identifier "01a2b0f1-8755-7c4e-88b9-a34be5105a78" ;
+  rdfs:comment "Compares each advisory with the forms of an address, or of a number, on a public list of advisories." ;
+  sh:targetClass plan:Plan ;
+  sh:path plan:advisory ; sh:pattern "^(CVE-[0-9]{4}-[0-9]{4,}|GHSA(-[2-9cfghjmpqrvwx]{4}){3}|https://github\\.com/([^/\\s]+/[^/\\s]+/security/)?advisories/GHSA(-[2-9cfghjmpqrvwx]{4}){3}|https://nvd\\.nist\\.gov/vuln/detail/CVE-[0-9]{4}-[0-9]{4,}|https://www\\.cve\\.org/CVERecord\\?id=CVE-[0-9]{4}-[0-9]{4,}|https://osv\\.dev/vulnerability/[A-Za-z]+-[A-Za-z0-9:.-]+)$" ;
+  sh:severity sh:Violation ;
+  sh:message "The `advisory` is a number of the list of GitHub or of CVE, such as `CVE-2022-25883`, or its address on `github.com/advisories`, `nvd.nist.gov`, `www.cve.org` or `osv.dev`, as the browser shows it. A page that only tells of the advisory names one of these: write that one." .

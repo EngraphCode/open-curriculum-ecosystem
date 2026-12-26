@@ -1,4 +1,4 @@
-# Compares the repository of each place that a plan names with the repositories whose files were read. It passes over a plan that was dropped, and over a place with which the main branch has a plan as ended with what it promised. A job card has ended as its work plan has.
+# Compares the repository of each place that a plan names with the repositories whose files were read. It passes over a plan that was dropped, and over a place with which the main branch has a plan as ended with what it promised. A job card that is a step of a work plan has ended as that work plan has.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -9,7 +9,7 @@ WHERE {
   ?subject plan:readFrom ?from ;
     (plan:hasDocument|plan:findsFirst|plan:updatesAfter|(plan:hasCriterion/plan:hasProof)|plan:hasStep)? ?holder .
   ?holder (plan:path|plan:runs|plan:script|plan:writes) ?where .
-  # A job card has no state, and has ended as its work plan has.
+  # A job card that is a step of a work plan has ended as that work plan has. One by itself has a state of its own.
   OPTIONAL { ?subject a plan:JobCard ; plan:serves/plan:toPlan ?job }
   BIND(COALESCE(?job, ?subject) AS ?whose)
   FILTER NOT EXISTS { ?whose plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }

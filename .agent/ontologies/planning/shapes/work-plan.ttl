@@ -29,7 +29,7 @@ rule:work-plan-agreed a sh:PropertyShape ;
   sh:targetClass plan:WorkPlan ;
   sh:path plan:hasAgreement ; sh:maxCount 1 ;
   sh:severity sh:Violation ;
-  sh:message "A work plan has one `agreed` at most, and only where it is upkeep that stands alone, with `restores`. One that serves a delivery plan goes on under the agreement to that." .
+  sh:message "A work plan has one `agreed` at most, and only where it is upkeep that stands alone, with `restores`. One that serves a delivery plan goes on under the agreement to that. A bug fix of a thing in use needs none, and maintenance of one does." .
 
 rule:work-plan-parent a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5a-7caf-a315-9e2399bcc54e" ;
@@ -76,11 +76,11 @@ rule:work-plan-advisory a sh:NodeShape ;
     [ sh:property
       [ sh:path plan:restores ; sh:minCount 1 ] ,
       [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory ) ] ,
-      [ sh:path plan:advisory ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^https://[^\\s]+$" ] ]
+      [ sh:path plan:advisory ; sh:minCount 1 ; sh:maxCount 1 ] ]
     [ sh:not [ sh:property [ sh:path plan:restores ; sh:minCount 1 ] , [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory ) ] ] ; sh:property [ sh:path plan:advisory ; sh:maxCount 0 ] ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "A plan with `restores` and `kind: critical advisory` has exactly one `advisory`, a web address that starts with https://, and any other plan has none." .
+  sh:message "A plan with `restores` and `kind: critical advisory` has exactly one `advisory`, and any other plan has none." .
 
 rule:work-plan-criteria a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5b-79f0-b160-af73d86195d3" ;

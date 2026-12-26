@@ -8,7 +8,7 @@
 import { posix } from 'node:path';
 
 import type { FrontMatterGraph, FrontMatterOptions } from '@oaknational/graph-ingest/front-matter';
-import { err, ok, type Result } from '@oaknational/result';
+import { err, map, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
 import { isMarkdown, tellPlan } from './find-plans.js';
@@ -49,26 +49,28 @@ export interface OnMain {
   readonly commit: string | undefined;
   /** Whether main itself is checked out, so that this is what it held before its last merge. */
   readonly isMainItself: boolean;
-  /** The repositories that its list named, or nothing where main had no lists there, and those of today are used. */
-  readonly readWith: readonly string[] | undefined;
-  /** Every folder that its lists named. */
-  readonly folders: ReadonlySet<string>;
+  /** Its lists, or nothing where main had none there, and those of today are used. */
+  readonly lists: PlanLists | undefined;
+  /** How many plans lay there in each folder that is left to another check today, by the folder. */
+  readonly leftToAnother: ReadonlyMap<string, number>;
   /** The id that a file had there, by its path now from the folder of plans, also where it was moved. */
   readonly ids: ReadonlyMap<string, string>;
   /** What its plans say, as far as today's form can hold it. */
   readonly graph: FrontMatterGraph;
 }
 
+/** The lists of main, and those by which its plans are found, which are today's where main had none. */
+interface ListsThen extends Pick<OnMain, 'lists'> {
+  readonly used: PlanLists;
+}
+
 /**
  * The lists as they stood. Main has none until the change that brings them is merged. Until then no
  * plan there was read by this check, and the lists of that change say which ones are to be.
  */
-function listsThen(
-  past: Past,
-  { repository, lists }: Today,
-): Result<{ readonly lists: PlanLists } & Pick<OnMain, 'folders' | 'readWith'>, CouldNotRunError> {
+function listsThen(past: Past, { repository, lists }: Today): Result<ListsThen, CouldNotRunError> {
   if (!past.files.has(LIST_PATH)) {
-    return ok({ lists, folders: new Set(), readWith: undefined });
+    return ok({ used: lists, lists: undefined });
   }
   const read = textsThen(past, [LIST_PATH]);
   if (!read.ok) {
@@ -76,11 +78,7 @@ function listsThen(
   }
   const then = readPlanLists(`${repository}/${LIST_PATH}`, read.value.get(LIST_PATH) ?? '');
   return then.ok
-    ? ok({
-        lists: then.value,
-        folders: new Set(foldersNotRead(then.value)),
-        readWith: then.value.read_with,
-      })
+    ? ok({ used: then.value, lists: then.value })
     : err({
         name: 'bad-lists-on-main',
         message: `${then.error.message}. That is how it stood on main at ${past.commit}, so it cannot be told which plans main had. ${ANOTHER_COMMIT}`,
@@ -116,6 +114,26 @@ function plansThen(
   return ok({ texts, untold });
 }
 
+/** Count the plans that main had in each folder that is left to another check today. */
+function countLeft(
+  past: Past,
+  { left_to_another_check }: PlanLists,
+  words: PlanWords,
+): Result<OnMain['leftToAnother'], CouldNotRunError> {
+  const folders = left_to_another_check.map(({ folder }) => folder);
+  const files = [...past.files.keys()].filter(
+    (file) => isMarkdown(file) && folders.some((folder) => file.startsWith(folder)),
+  );
+  return map(textsThen(past, files), (texts) => {
+    const plans = [...texts]
+      .filter(([, text]) => tellPlan(text, words) !== undefined)
+      .map(([file]) => file);
+    return new Map(
+      folders.map((folder) => [folder, plans.filter((file) => file.startsWith(folder)).length]),
+    );
+  });
+}
+
 /** Refuse a plan of main that is still there, in a folder that is not read now: no rule would see that it went. */
 function refuseHidden(
   { moved }: Past,
@@ -146,13 +164,17 @@ async function readPast(
   if (!lists.ok) {
     return lists;
   }
-  const plans = plansThen(past, today, foldersNotRead(lists.value.lists), words);
+  const plans = plansThen(past, today, foldersNotRead(lists.value.used), words);
   if (!plans.ok) {
     return plans;
   }
   const hidden = refuseHidden(past, today, plans.value.texts.keys());
   if (!hidden.ok) {
     return hidden;
+  }
+  const left = countLeft(past, today.lists, words);
+  if (!left.ok) {
+    return left;
   }
   const graph = await graphThen(past, today, plans.value, forms);
   if (!graph.ok) {
@@ -163,12 +185,11 @@ async function readPast(
     const id = ids.get(before);
     return id === undefined ? [] : [[now, id] as const];
   });
-  const { folders, readWith } = lists.value;
   return ok({
     repository: today.repository,
     commit: past.commit,
-    readWith,
-    folders,
+    lists: lists.value.lists,
+    leftToAnother: left.value,
     ids: new Map([...ids, ...moves]),
     graph: graph.value,
   });
@@ -190,8 +211,8 @@ export async function readMain(
       repository: today.repository,
       commit,
       isMainItself,
-      readWith: undefined,
-      folders: new Set(),
+      lists: undefined,
+      leftToAnother: new Map(),
       ids: new Map(),
       graph: NOTHING,
     });

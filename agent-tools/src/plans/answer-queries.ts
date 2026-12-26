@@ -34,6 +34,7 @@ const QUERY_NAMES = [
   'blocked',
   'live-plans',
   'idle',
+  'yielded',
   'unwritten-proofs',
   'map',
 ] as const;
@@ -137,6 +138,7 @@ export function askAnswers(
       blocked: rowsOf('blocked'),
       livePlans: rowsOf('live-plans'),
       idle: rowsOf('idle'),
+      yielded: rowsOf('yielded'),
       unwrittenProofs: rowsOf('unwritten-proofs'),
       map: rowsOf('map'),
     },

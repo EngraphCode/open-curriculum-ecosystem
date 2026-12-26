@@ -128,7 +128,7 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "serves:\n  - id: {book-serves}\n    plan: {strat}\n",
-              "to": "serves:\n  - id: {book-serves}\n    plan: {strat}\nrestores:\n  - id: {new1}\n    criterion: {strat-c}\n"
+              "to": "serves:\n  - id: {book-serves}\n    plan: {strat}\nrestores:\n  - id: {new1}\n    criterion: {yard-c}\n"
             }
           ]
         },
@@ -140,7 +140,7 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: new work\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c}\n"
+              "to": "kind: new work\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
             }
           ]
         },
@@ -165,14 +165,14 @@
           {
             "in": "example/delivery-plans/book.md",
             "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-            "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c}\n"
+            "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
           }
         ],
         [
           {
             "in": "example/delivery-plans/book.md",
             "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-            "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c}\n"
+            "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
           }
         ],
         [
@@ -248,7 +248,7 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c}\n  - id: {new1}\n    criterion: {strat-c2}\n"
+              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n  - id: {new1}\n    thing: {thing}\n"
             }
           ]
         }
@@ -258,7 +258,7 @@
           {
             "in": "example/delivery-plans/book.md",
             "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-            "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c}\n"
+            "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
           }
         ],
         [
@@ -281,7 +281,7 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c}\n"
+              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
             }
           ]
         },
@@ -293,19 +293,7 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c}\nadvisory: CVE-1\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
-          "changes": [
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c}\nadvisory: https://example.org/advisories/1\n"
+              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
             }
           ]
         }
@@ -315,7 +303,7 @@
           {
             "in": "example/delivery-plans/book.md",
             "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-            "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c}\nadvisory: https://example.org/advisories/1\n"
+            "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
           }
         ]
       ]
@@ -343,7 +331,7 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c}\nplace: 2\n"
+              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nplace: 2\n"
             }
           ]
         },
@@ -365,7 +353,7 @@
           {
             "in": "example/delivery-plans/book.md",
             "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-            "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c}\n"
+            "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\n"
           }
         ],
         [
@@ -400,7 +388,7 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
-              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n"
+              "to": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    criterion: {yard-c}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n"
             }
           ],
           "also": [

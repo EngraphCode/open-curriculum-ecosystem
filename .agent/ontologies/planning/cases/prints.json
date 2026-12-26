@@ -84,7 +84,7 @@
         {
           "in": "example/work-plans/alone.md",
           "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-          "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://example.org/advisories/1"
+          "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
         },
         {
           "in": "example/work-plans/alone.md",
@@ -404,6 +404,101 @@
       ],
       "sections": {
         "requestsNotLookedUp": []
+      }
+    },
+    {
+      "says": "a repair that is one job card comes before new work",
+      "changes": [
+        {
+          "write": "example/job-cards/ladder-line.md",
+          "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
+        }
+      ],
+      "sections": {
+        "ready": [
+          "Ready (2)",
+          "- Put back the line on the ladder (example/job-cards/ladder-line.md)",
+          "- List the tools (example/work-plans/list.md)"
+        ]
+      }
+    },
+    {
+      "says": "a plan has yielded, and this repository is read alone",
+      "changes": [
+        {
+          "mainHeldThis": true
+        },
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "state: live\n",
+          "to": "state: yielded\n"
+        },
+        {
+          "keep": "agreement",
+          "of": "example/delivery-plans/shelf.md"
+        }
+      ],
+      "sections": {
+        "inProgress": [
+          "In progress (0)",
+          "none"
+        ],
+        "yielded": [
+          "Yielded (1)",
+          "- The shelf and its list (example/delivery-plans/shelf.md): has yielded its live place, and this run reads one repository alone. The plan of upkeep that took the place may be in another, so only a run that reads all the repositories of the project can refuse this"
+        ]
+      }
+    },
+    {
+      "says": "a plan has yielded, and every repository that its own is read with was read",
+      "changes": [
+        {
+          "repository": "another"
+        },
+        {
+          "write": "another/vision.md",
+          "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+        },
+        {
+          "listOf": "example",
+          "readWith": [
+            "example",
+            "another"
+          ]
+        },
+        {
+          "listOf": "another",
+          "readWith": [
+            "another",
+            "example"
+          ]
+        },
+        {
+          "write": "example/delivery-plans/upkeep.md",
+          "text": "---\nid: d0000007-0000-7000-8000-000000000010\nversion: 01a2b014-6a93-7b9c-82f4-dc75e562ed61\ntype: DeliveryPlan\ntitle: Sharpen the tools\nstate: live\nkind: maintenance\nplace: 3\nserves:\n  - id: d0000007-0000-7000-8000-000000000011\n    plan: {strat}\ncriteria:\n  - id: d0000007-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000007-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000007-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000007-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000007-0000-7000-8000-000000000017\n      plan: d0000007-0000-7000-8000-000000000018\n  - id: d0000007-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000007-0000-7000-8000-00000000001a\n      stopping_criterion: d0000007-0000-7000-8000-000000000015\n  - id: d0000007-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000007-0000-7000-8000-00000000001d\n      pull_request: d0000007-0000-7000-8000-00000000001e\nstages:\n  - id: d0000007-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000007-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000007-0000-7000-8000-000000000023\n            plan: d0000007-0000-7000-8000-000000000018\n---\n\n# Sharpen the tools\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- A household can see what may be borrowed.\n"
+        },
+        {
+          "write": "example/work-plans/upkeep.md",
+          "text": "---\nid: d0000007-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Sharpen the tools, the job\nstate: open\nkind: maintenance\nserves:\n  - id: d0000007-0000-7000-8000-000000000030\n    plan: d0000007-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/upkeep.md\ndecisions:\n  - id: d0000007-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000007-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000007-0000-7000-8000-000000000035\n    path: example/shelf/upkeep.md\ncriteria:\n  - id: d0000007-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000007-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Sharpen the tools, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- A household can read what is on the shelf.\n"
+        },
+        {
+          "mainHeldThis": true
+        },
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "state: live\n",
+          "to": "state: yielded\n"
+        },
+        {
+          "keep": "agreement",
+          "of": "example/delivery-plans/shelf.md"
+        }
+      ],
+      "sections": {
+        "yielded": [
+          "Yielded (1)",
+          "- The shelf and its list (example/delivery-plans/shelf.md): has yielded its live place to upkeep, and takes it back when that has ended. No program judges whether it was the lowest in the order of those that were live"
+        ]
       }
     }
   ]

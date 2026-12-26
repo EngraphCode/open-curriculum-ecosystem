@@ -166,6 +166,13 @@
             "repository": "another"
           },
           {
+            "listOf": "example",
+            "readWith": [
+              "example",
+              "another"
+            ]
+          },
+          {
             "write": "another/vision.md",
             "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8241-2f9b3a6b762a\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8241-2f9b3a6b762a\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
           }
@@ -803,7 +810,7 @@
           {
             "in": "example/delivery-plans/more-1.md",
             "from": "kind: bug fix\nserves:\n  - id: b0000009-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b0000009-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
-            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-00000000002b\n    criterion: {strat-c}\n"
+            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-00000000002b\n    criterion: {yard-c}\n"
           },
           {
             "in": "example/delivery-plans/more-1.md",

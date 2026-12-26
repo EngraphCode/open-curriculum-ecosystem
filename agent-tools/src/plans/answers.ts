@@ -19,6 +19,7 @@ import {
   readRows,
   readUnknownRequest,
   readUnwrittenProof,
+  readYielded,
   type AnswerError,
   type BlockedRow,
   type LivePlan,
@@ -28,6 +29,7 @@ import {
   type RequestRow,
   type UnknownRequest,
   type UnwrittenProof,
+  type YieldedPlan,
 } from './answer-rows.js';
 
 /** The rows of the answer queries. */
@@ -38,6 +40,7 @@ export interface AnswerRows {
   readonly blocked: readonly Row[];
   readonly livePlans: readonly Row[];
   readonly idle: readonly Row[];
+  readonly yielded: readonly Row[];
   readonly unwrittenProofs: readonly Row[];
   readonly map: readonly Row[];
 }
@@ -73,6 +76,7 @@ export interface Answers extends RequestAnswers {
   readonly ready: readonly PlanName[];
   readonly notReady: readonly NotReady[];
   readonly nobodyActing: readonly NobodyActing[];
+  readonly yielded: readonly YieldedPlan[];
   readonly unwrittenProofs: readonly UnwrittenProof[];
   readonly map: readonly MapNode[];
 }
@@ -83,6 +87,7 @@ interface ReadAnswers extends RequestAnswers {
   readonly blocked: readonly BlockedRow[];
   readonly livePlans: readonly LivePlan[];
   readonly idle: readonly PlanName[];
+  readonly yielded: readonly YieldedPlan[];
   readonly unwrittenProofs: readonly UnwrittenProof[];
   readonly map: readonly MapRow[];
 }
@@ -98,6 +103,25 @@ export function readRequestAnswers(
   }
   const unknown = readRows(requestsNotLookedUp, origins, readUnknownRequest);
   return unknown.ok ? ok({ requests: read.value, requestsNotLookedUp: unknown.value }) : unknown;
+}
+
+/** Read the rows on what waits for somebody: nobody acting, a place that was yielded, a proof that nobody writes. */
+function readWaiting(
+  rows: AnswerRows,
+  origins: Origins,
+): Result<Pick<ReadAnswers, 'idle' | 'yielded' | 'unwrittenProofs'>, AnswerError> {
+  const idle = readRows(rows.idle, origins, (row) => readName(row, origins, 'idle.rq'));
+  if (!idle.ok) {
+    return idle;
+  }
+  const yielded = readRows(rows.yielded, origins, readYielded);
+  if (!yielded.ok) {
+    return yielded;
+  }
+  const proofs = readRows(rows.unwrittenProofs, origins, readUnwrittenProof);
+  return proofs.ok
+    ? ok({ idle: idle.value, yielded: yielded.value, unwrittenProofs: proofs.value })
+    : proofs;
 }
 
 function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, AnswerError> {
@@ -119,23 +143,18 @@ function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, Answer
   if (!livePlans.ok) {
     return livePlans;
   }
-  const idle = readRows(rows.idle, origins, (row) => readName(row, origins, 'idle.rq'));
-  if (!idle.ok) {
-    return idle;
-  }
-  const unwrittenProofs = readRows(rows.unwrittenProofs, origins, readUnwrittenProof);
-  if (!unwrittenProofs.ok) {
-    return unwrittenProofs;
+  const waiting = readWaiting(rows, origins);
+  if (!waiting.ok) {
+    return waiting;
   }
   const map = readRows(rows.map, origins, readMapRow);
   return map.ok
     ? ok({
         ...requests.value,
+        ...waiting.value,
         candidates: candidates.value,
         blocked: blocked.value,
         livePlans: livePlans.value,
-        idle: idle.value,
-        unwrittenProofs: unwrittenProofs.value,
         map: map.value,
       })
     : map;
@@ -206,6 +225,7 @@ export function answersOf(rows: AnswerRows, origins: Origins): Result<Answers, A
     ready,
     notReady,
     nobodyActing: nobodyActing(read.value, ready),
+    yielded: read.value.yielded,
     unwrittenProofs: read.value.unwrittenProofs,
     map: mapOf(read.value.map),
   });

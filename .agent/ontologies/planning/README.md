@@ -72,11 +72,13 @@ The families of the rules that are queries:
 | `ids`          | Ids and versions                                                     |
 | `links`        | What a plan serves, up to the vision, and what it belongs to         |
 | `ontology`     | The ontology itself                                                  |
+| `main`         | What has to stay on the main branch                                  |
 | `order`        | What comes before what: waits and places in an order                 |
 | `paths`        | The files that a plan names, and where the plan itself is            |
 | `repositories` | Which repositories a run reads together                              |
 | `requests`     | What one request says of another                                     |
-| `states`       | The state of a plan beside those of the plans above and below it     |
+| `states`       | The state of a plan beside the one it had, and those around it       |
+| `upkeep`       | What a repair restores, and when it may start                        |
 | `writes`       | What two plans change, and how they are related                      |
 
 A new file in `rules/` makes a new family, and is read with no other change.
@@ -91,6 +93,9 @@ Where a rule means one state and no kind, as a cap that counts live plans does, 
 rule that is a query in `rules/<family>.ttl`, and for a shape, an answer or a relation in `states-meant.ttl`. Below it
 an `owl:Axiom`, which is how OWL annotates one statement, says why with `plan:meansStateBecause`. Each reason is for one
 rule and one state, so a state that is added needs a reason too. The rule `state-by-hand` refuses any other.
+
+Each step from one state to another that a plan may take is a `plan:AllowedStep` in `planning.ttl`, from `plan:new` too.
+The rule `step-not-declared` refuses every other: a step is allowed by a line there, and by no change of a rule.
 
 ## Comparing two texts of a plan
 
@@ -168,11 +173,23 @@ A fact of the program for which `planning.ttl` has no term stops the run, since 
 `.agent/plans/repositories.json` of a repository names in `read_with` each repository with whose plans its own are read,
 itself among them. A repository that names itself alone is read by itself: its limits are counted in it alone, and the
 print says so. A public repository does this where it may not name a private one. The private one names both, and there
-the limits are counted over the two.
+the limits are counted over the two. A run of more than one repository is refused where no list, today's or that of the
+main branch, ties one of them to another, since every limit would count its plans too.
 
-Each list is a `plan:RepositoryList`, with a `plan:listOf` and a `plan:readWith` for each name, today and in
-`plan:onMain`. A name leaves a list in a run that still reads that repository, and finds no plan under way in it. The
-`--root` for it goes in a later change, once the list on main no longer names it.
+A plan may yield its live place to upkeep in another repository, which a run that reads one repository alone cannot see.
+So `cap-yielded` and `yielded-with-a-place-free` refuse only in a run that reads more than one, and a run that reads one
+says so of each plan that has yielded. The print names each plan that has yielded in a run over several too, since which
+of the live plans should have yielded is judged by a reader.
+
+Each list is a `plan:RepositoryList`, with a `plan:listOf`, a `plan:readWith` for each name and a `plan:leavesFolder` for
+each folder in `left_to_another_check`, today and in `plan:onMain`. A name leaves a list in a run that still reads that repository, and finds no
+plan under way in it, nor on its main branch: a plan that ends there is merged first. An initiative that is inactive there is not under way, so
+the name may go, and the limit on inactive initiatives is then counted without it. The `--root` for it goes in a later change, once the list on main no longer names it.
+
+A plan links only to what is in a repository that its own list names, since who checks that repository by itself finds
+nothing at the end of any other link. The folders that are left to another check only get fewer: a folder may leave the
+list, or be cut down to one inside it, and none is added. The print gives how many plans each holds, and how many it held
+on the main branch, since no rule reads them.
 
 ## Where the requests are read from
 
@@ -231,6 +248,10 @@ head of that file, under a name in plain words that says what the block does:
 
 - `texts` holds texts. A change names one in its `from`, `to` or `text`, as `{{shelf agreed}}`.
 - `steps` holds rows of changes. A case names one among its changes, as `{ "do": "the book is written out" }`.
+
+A repair restores what was delivered before, and nothing of the base set has been. So `cases/plans-that-ended/` holds a
+strategic plan that is done, with its work. A case that names one of its files or ids, such as `{yard-c}`, its
+criterion, has those plans too, on main as well as today. No other case has them.
 
 A name with one curly bracket on each side, such as `{shelf}`, is that of an id in `cases/ground.json`. A name that the
 file does not have is refused, and so are a block that no case uses and a text that names another. When a block is

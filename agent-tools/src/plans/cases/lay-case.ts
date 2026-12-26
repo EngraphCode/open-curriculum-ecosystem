@@ -9,17 +9,19 @@ import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlaceFinder } from '../find-places.js';
-import { NO_LISTS, type RepositoryLists } from '../list-facts.js';
-import { withFile, type OntologyFiles } from '../read-ontology.js';
-import { stampedVersion } from '../stamp-ontology.js';
+import { NO_LISTS, type RepositoryList, type RepositoryLists } from '../list-facts.js';
+import type { OntologyFiles } from '../read-ontology.js';
 import { withIds, type Change, type GroundFacts } from './case-form.js';
 import { listsOf, registersIn } from './case-lists.js';
-import { copyOf, MINT, replaceOnce, retitled } from './case-text.js';
+import { copyOf, replaceOnce, retitled } from './case-text.js';
+import { ontologyStamped, ontologyWith } from './change-ontology.js';
+import { basePlans, endedOnMain } from './ended-plans.js';
 import {
   agreedPlan,
   repositoryOf,
   stampedPlans,
   toPlanText,
+  withIdsBefore,
   type ReadsOntology,
 } from './stamp-case.js';
 
@@ -27,6 +29,11 @@ import {
 export interface Ground {
   /** The text of each plan, by `<repository>/<path>`. */
   readonly plans: ReadonlyMap<string, string>;
+  /**
+   * The text of each plan of work that ended before the case begins. They stand in a case that names
+   * one of their files or ids, today and on main, so that what they delivered can be restored.
+   */
+  readonly ended: ReadonlyMap<string, string>;
   readonly records: ReadonlyMap<string, string>;
   readonly ontology: OntologyFiles;
   readonly facts: GroundFacts;
@@ -47,12 +54,14 @@ export interface LaidCase {
 
 interface Laying {
   readonly plans: Map<string, string>;
+  /** How many of the plans ended before the case. The ids of a copy are the same with them and without. */
+  readonly ended: number;
   readonly records: Map<string, string>;
   readonly before: Map<string, string>;
   readonly places: Set<string>;
   readonly unread: Set<string>;
   readonly repositories: Set<string>;
-  readonly readWith: Map<string, readonly string[]>;
+  readonly lists: Map<string, RepositoryList>;
   readonly kept: Set<string>;
   main: readonly PlanText[];
   listsOnMain: RepositoryLists['onMain'];
@@ -75,26 +84,15 @@ function inFile(
   return ok(undefined);
 }
 
-function inOntology(
+/** Keep the ontology as a change has made it. */
+function withOntology(
   laying: Laying,
-  { ontology: path, from, to }: Extract<Change, { ontology: string }>,
+  changed: Result<OntologyFiles, string>,
 ): Result<undefined, string> {
-  const { answerQueries, themes, versioned } = laying.ontology;
-  const file = [...versioned, ...themes, ...answerQueries].find((one) => one.path === path);
-  const changed = file === undefined ? err('is no file of it') : replaceOnce(file.text, from, to);
   if (!changed.ok) {
-    return err(`the ontology: ${path} ${changed.error}`);
+    return changed;
   }
-  laying.ontology = withFile(laying.ontology, path, changed.value);
-  return ok(undefined);
-}
-
-function stampOntology(laying: Laying): Result<undefined, string> {
-  const version = stampedVersion(laying.ontology.versioned, MINT);
-  if (!version.ok) {
-    return err(`the ontology: ${version.error}`);
-  }
-  laying.ontology = withFile(laying.ontology, version.value.path, version.value.text);
+  laying.ontology = changed.value;
   return ok(undefined);
 }
 
@@ -106,7 +104,7 @@ function copy(
   if (text === undefined) {
     return err(`${file} is no plan of the set`);
   }
-  laying.plans.set(to, retitled(copyOf(text, laying.plans.size), title));
+  laying.plans.set(to, retitled(copyOf(text, laying.plans.size - laying.ended), title));
   return ok(undefined);
 }
 
@@ -132,7 +130,8 @@ function aboutRun(laying: Laying, change: Change): void {
   } else if ('repository' in change) {
     laying.repositories.add(change.repository);
   } else if ('listOf' in change) {
-    laying.readWith.set(change.listOf, change.readWith);
+    const { listOf: repository, readWith, leaves } = change;
+    laying.lists.set(repository, { repository, readWith, leaves });
   } else if ('before' in change) {
     laying.before.set(change.before, change.id);
   } else if ('keep' in change) {
@@ -142,10 +141,10 @@ function aboutRun(laying: Laying, change: Change): void {
 
 function make(laying: Laying, change: Change): Result<undefined, string> {
   if ('ontology' in change) {
-    return inOntology(laying, change);
+    return withOntology(laying, ontologyWith(laying.ontology, change));
   }
   if ('stampOntology' in change) {
-    return stampOntology(laying);
+    return withOntology(laying, ontologyStamped(laying.ontology));
   }
   if ('from' in change) {
     return inFile(laying, change.in, (text) => replaceOnce(text, change.from, change.to));
@@ -174,16 +173,17 @@ function makeWhole(laying: Laying, change: Change): Result<undefined, string> {
   return ok(undefined);
 }
 
-function layingOver({ plans, records, ontology, facts }: Ground): Laying {
+function layingOver({ plans, records, ontology, facts }: Ground, ended: number): Laying {
   return {
     plans: new Map(plans),
+    ended,
     records: new Map(records),
     before: new Map(),
     places: new Set(facts.places),
     unread: new Set(),
     repositories: new Set([...plans.keys()].map(repositoryOf)),
     kept: new Set(),
-    readWith: new Map(),
+    lists: new Map(),
     main: [],
     listsOnMain: NO_LISTS.onMain,
     ontology,
@@ -207,10 +207,12 @@ export async function layCase(
   changes: readonly Change[],
   reads: ReadsOntology,
 ): Promise<Result<LaidCase, string>> {
-  const laying = layingOver(ground);
+  const base = basePlans(ground, changes);
+  const laying = layingOver({ ...ground, plans: base }, base.size - ground.plans.size);
+  laying.main = endedOnMain(ground, base);
   for (const change of changes) {
     if ('mainHeldThis' in change) {
-      const held = await stampedPlans(laying, ground.plans, reads);
+      const held = await stampedPlans(laying, base, reads);
       if (!held.ok) {
         return held;
       }
@@ -226,17 +228,14 @@ export async function layCase(
       return made;
     }
   }
-  const now = await stampedPlans(laying, ground.plans, reads);
+  const now = await stampedPlans(laying, base, reads);
   if (!now.ok) {
     return now;
   }
   const { records, before, places, unread, repositories, main, ontology } = laying;
   return ok({
     main,
-    plans: now.value.map((plan) => {
-      const idBefore = before.get(`${plan.repository}/${plan.path}`);
-      return idBefore === undefined ? plan : { ...plan, idBefore };
-    }),
+    plans: withIdsBefore(now.value, before),
     records: [...records].map(([file, text]) => ({ ...toPlanText(file, text), isRecord: true })),
     repositories: [...repositories],
     registers: registersIn(records),

@@ -8,7 +8,7 @@
 
 rule:card-never-changed a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6e-758c-9aa9-abde940eb4a9" ;
-  rdfs:comment "Compares the version of each job card with the card's own id. Since the version changes with the text, a changed card is another card." ;
+  rdfs:comment "Compares the version of each job card with the card's own id. Since the version changes with the text, but not with the `state`, a changed card is another card." ;
   sh:severity sh:Violation .
 
 rule:id-changed a plan:Rule ;

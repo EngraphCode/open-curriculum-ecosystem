@@ -8,10 +8,20 @@
 
 rule:repository-missing a plan:Rule ;
   dcterms:identifier "01a2b081-a9b9-7d9c-8a63-80062f38b006" ;
-  rdfs:comment "Compares the repositories that each list names with those whose plans were read." ;
+  rdfs:comment "Compares the repositories that the lists name, today's and those of the main branch, with those whose plans were read, both ways." ;
   sh:severity sh:Violation .
 
 rule:read-with-lost a plan:Rule ;
   dcterms:identifier "01a2b081-a9b9-702e-8414-4bd26cde08f1" ;
-  rdfs:comment "Compares each list with the one that the main branch has, and looks, for each name that is gone, whether that repository was read and has no plan under way." ;
+  rdfs:comment "Compares each list with the one that the main branch has, and looks, for each name that is gone, whether that repository was read and has no plan under way, now or on its main branch." ;
+  sh:severity sh:Violation .
+
+rule:folder-left-out a plan:Rule ;
+  dcterms:identifier "01a2b0a6-6381-7633-8355-0d2c261c50f8" ;
+  rdfs:comment "Compares each folder that a list leaves to another check with those that the same list leaves on the main branch." ;
+  sh:severity sh:Violation .
+
+rule:link-past-the-list a plan:Rule ;
+  dcterms:identifier "01a2b0a6-6381-7516-8966-206c302c7d14" ;
+  rdfs:comment "Compares the repository of each plan, record and thing that a plan links to with the names in the list of the plan's own repository." ;
   sh:severity sh:Violation .

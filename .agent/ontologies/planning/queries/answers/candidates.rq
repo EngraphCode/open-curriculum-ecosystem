@@ -1,4 +1,4 @@
-# The work plans that could be taken up, in the order in which to take them up: each one that has not
+# The work plans, and the job cards that are upkeep by themselves, that could be taken up, in the order in which to take them up: each one that has not
 # ended, of a live delivery plan or restoring something by itself. Which of them waits for something is said
 # by blocked.rq.
 #
@@ -14,7 +14,8 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?plan (SAMPLE(?oneTitle) AS ?title)
 WHERE {
-  ?plan a plan:WorkPlan ;
+  VALUES ?level { plan:WorkPlan plan:JobCard }
+  ?plan a ?level ;
     plan:state ?now ;
     plan:workKind ?kind ;
     plan:title ?oneTitle .

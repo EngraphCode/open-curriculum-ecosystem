@@ -55,6 +55,7 @@ export const caseFiles: Tree = inRepo({
   [`${CASES}/themes.ttl`]: '',
   [`${CASES}/plans/alpha/delivery-plan.md`]: deliveryPlanText,
   [`${CASES}/plans/alpha/work-plan.md`]: workPlanText(),
+  [`${CASES}/plans-that-ended/alpha/.DS_Store`]: '',
   [`${CASES}/records/alpha/.DS_Store`]: '',
   [`${CASES}/prints.json`]: JSON.stringify({ prints: [] }),
   [`${CASES}/rules/proofs.json`]: JSON.stringify({

@@ -15,11 +15,15 @@ const ID_LINE = /^ *(?:- )?id: (\S+)$/gmu;
 /** The ids of a copy differ from those of its file in their first eight digits. */
 const COPY_DIGITS = 8;
 
+/** The ids that a plan gives, its own and those of its parts. */
+export const idsOf = (text: string): readonly string[] => [
+  ...new Set([...text.matchAll(ID_LINE)].map(([, id = '']) => id)),
+];
+
 /** A copy of a plan in which each id that the plan gives is another, wherever it stands. */
 export function copyOf(text: string, count: number): string {
-  const own = new Set([...text.matchAll(ID_LINE)].map(([, id = '']) => id));
   const other = (id: string): string => (0xb0000000 + count).toString(16) + id.slice(COPY_DIGITS);
-  return [...own].reduce((copy, id) => copy.replaceAll(id, other(id)), text);
+  return idsOf(text).reduce((copy, id) => copy.replaceAll(id, other(id)), text);
 }
 
 export function retitled(text: string, title: string | undefined): string {

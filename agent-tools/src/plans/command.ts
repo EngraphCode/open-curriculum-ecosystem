@@ -81,6 +81,7 @@ async function answerLines(
     printed.ready,
     printed.notReady,
     printed.nobodyActing,
+    printed.yielded,
     printed.unwrittenProofs,
     ...(withMap ? [printed.map] : []),
   ];

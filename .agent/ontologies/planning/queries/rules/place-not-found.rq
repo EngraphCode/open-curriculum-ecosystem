@@ -1,4 +1,4 @@
-# Looks in the files of its repository for each place that a plan names, but for what a work plan reads first, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more. It passes over the file of a proof that nobody can be asked to write yet: that of an initiative or a strategic plan, and that of a delivery plan whose jobs are not written or of which one was stopped. A plan that has ended with what it promised has the file of each of its proofs, but for a proof with which the main branch has it as ended so already, since a file may move once the work is done. A job card has ended as its work plan has.
+# Looks in the files of its repository for each place that a plan names, but for what a work plan reads first, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more. It passes over the file of a proof that nobody can be asked to write yet: that of an initiative or a strategic plan, and that of a delivery plan whose jobs are not written or of which one was stopped. A plan that has ended with what it promised has the file of each of its proofs, but for a proof with which the main branch has it as ended so already, since a file may move once the work is done. A job card that is a step of a work plan has ended as that work plan has.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -9,7 +9,7 @@ WHERE {
   ?subject plan:readFrom ?from ;
     (plan:hasDocument|plan:updatesAfter|(plan:hasCriterion/plan:hasProof)|plan:hasStep)? ?holder .
   ?holder (plan:path|plan:runs|plan:script) ?where .
-  # A job card has no state, and has ended as its work plan has.
+  # A job card that is a step of a work plan has ended as that work plan has. One by itself has a state of its own.
   OPTIONAL { ?subject a plan:JobCard ; plan:serves/plan:toPlan ?job }
   BIND(COALESCE(?job, ?subject) AS ?whose)
   BIND(EXISTS { ?subject plan:hasCriterion/plan:hasProof ?holder } AS ?isProof)
@@ -50,7 +50,7 @@ WHERE {
       ?subject a plan:JobCard ; plan:serves/plan:toPlan ?maker .
     }
     ?maker plan:writes ?made .
-    # A job card has no state, and is over when its work plan is.
+    # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
     FILTER NOT EXISTS { ?maker (plan:serves/plan:toPlan)?/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
     FILTER(STRSTARTS(CONCAT(?where, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
   })

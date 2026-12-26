@@ -1555,7 +1555,7 @@
             {
               "in": "example/work-plans/alone.md",
               "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {strat-c}\n    thing: {thing}"
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\n    thing: {thing}"
             },
             {
               "in": "example/work-plans/alone.md",
@@ -1633,7 +1633,7 @@
           {
             "in": "example/work-plans/alone.md",
             "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
-            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {strat-c}"
+            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
           },
           {
             "in": "example/work-plans/alone.md",

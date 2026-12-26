@@ -44,6 +44,7 @@ const OF_THE_FILE = ofPlan(
 );
 /** Which text this is, and who agreed to it. The plan's own id is left out too, as an address. */
 const OF_THE_TEXT = ofPlan('hasVersion', 'hasAgreement');
+const STATE = `${PLAN}state`;
 /** What may change in a plan that is agreed: its state, and which requests it answers. */
 const NOT_AGREED = ofPlan('state', 'answersRequest');
 const TITLE = `${PLAN}pageHeading`;
@@ -84,8 +85,8 @@ export function markTermsOf(terms: readonly Quad[]): MarkTerms {
 /** The marks of a plan, or of a part of one. */
 export interface Marks {
   /**
-   * Of the text. That of a plan is of all but its own `id`, `version` and `agreed`, the text of its
-   * parts included. That of a part is of what the part itself says, but for its own `id`: a part
+   * Of the text. That of a plan is of all but its own `id`, `version` and `agreed`, and that of a
+   * job card of all but its `state` too, the text of its parts included. That of a part is of what the part itself says, but for its own `id`: a part
    * that it holds is named there by its id, and has a mark of its own.
    */
   readonly text: string;
@@ -158,6 +159,13 @@ class Marker {
     return [...above.filter(([, form]) => form !== ''), ...known];
   }
 
+  /** Whether a plan is of a level. */
+  isOf(address: string, level: string): boolean {
+    return this.#of(address).some(
+      ({ predicate, object }) => predicate.value === RDF_TYPE && object.value === level,
+    );
+  }
+
   #of(address: string): readonly Quad[] {
     return this.#statements.get(address) ?? [];
   }
@@ -186,10 +194,14 @@ class Marker {
 const isSaid = (property: string): boolean =>
   !OF_THE_FILE.has(property) && !OF_THE_TEXT.has(property);
 
+const JOB_CARD = `${PLAN}JobCard`;
+
 /** Give the marks of one plan or record, by what is left out of each. */
 function marksOfWhole(address: string, marker: Marker): Marks {
+  // A job card is the same card when it is done, and its id is made from the mark of its text.
+  const isCard = marker.isOf(address, JOB_CARD);
   return {
-    text: marker.markOf(address, isSaid),
+    text: marker.markOf(address, (property) => isSaid(property) && !(isCard && property === STATE)),
     agreement: marker.markOf(address, (property) => isSaid(property) && !NOT_AGREED.has(property)),
     outline: marker.markOf(address, (property) => OUTLINE.has(property)),
   };

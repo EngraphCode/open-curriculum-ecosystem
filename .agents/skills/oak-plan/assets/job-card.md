@@ -17,13 +17,35 @@ version:
 # Such as `- practice-and-estate`.
 themes:
   -
+# What is now intended of the plan.
+# The `state` is one of: `open`, `done`. A card that is not wanted any more is taken out.
+# `open`: To be carried out.
+# `done`: Ended with every criterion met.
+state:
+# Whether the work is new or is upkeep.
+# The `kind` of a job card is one of: `critical advisory`, `bug fix`, `maintenance`. New work is a work plan that `serves` a delivery plan.
+kind:
 # The plan one level up, for the sake of which this plan exists.
-# `serves` has one entry, whose `plan` is the `id` of one work plan.
+# `serves` has one entry at most, whose `plan` is the `id` of one work plan.
 serves:
   id: new
   # The `id` of the plan that the link leads to.
   # A link has one `plan`: the `id` of the plan that it leads to.
   plan:
+# What upkeep puts right or keeps, in place of `serves`: a criterion of a strategic plan, or a thing in use.
+# `restores` has one entry at most: the `criterion` of a strategic plan, or a `thing` in use, by its `id`.
+restores:
+  id: new
+  # The `id` of the criterion that the link leads to.
+  # An entry of `restores` has either one `criterion` or one `thing`, by its `id`.
+  criterion:
+  # The `id` of the thing in use that the link leads to.
+  # An entry of `restores` has either one `criterion` or one `thing`, by its `id`.
+  thing:
+# The critical advisory, by its number or its address on a public list of advisories.
+# A job card with `kind: critical advisory` has exactly one `advisory`, and any other has none.
+# Such as `https://github.com/advisories/GHSA-c2qf-rxjj-qqgw`.
+advisory:
 # How long the work is expected to take, from the agent's start until its own proofs pass.
 # `estimate_minutes` is one whole number from 1 to 2, without quotes. A longer job is split into more cards.
 estimate_minutes:

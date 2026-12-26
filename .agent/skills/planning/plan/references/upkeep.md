@@ -5,7 +5,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 ## Where to begin
 
 1. **Is anybody being harmed now?** Then end that first, in the quickest safe way, such as going back to the version that worked. People whom a page misleads are being harmed. Ending it waits for no plan. Whoever has to approve a change to the live thing still does. Plan only what is left after it.
-2. **Has the owner paused the thing?** Then the work waits, and gets no plan. Leave its signal where it is.
+2. **Has the owner paused the thing?** Then the work waits, and gets no plan. Leave its signal where it is. The command refuses the repair of a criterion under an initiative that is `inactive`. A thing in use names no initiative, so there the Coordinator who runs the plans judges it before the repair starts.
 3. **Did it work before?** For a bug fix, find the earlier commit or day when it did, and show that it now fails. What never worked is new work: go back to step 1 of the skill.
 4. **Did a plan that is still running break it?** Then it is a fix inside that plan, which counts against that plan's cap on fixes, and gets no plan of its own. A break comes from outside only if it also fails on the commit that the plan started from. Where that is doubtful, it is a fix.
 5. **Is it upkeep at all?** Use the test in the next section.
@@ -14,13 +14,14 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 | The work                                           | What it points to                                                                  |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | One repair, or the answer to one advisory          | A work plan that `restores`                                                        |
+| A repair of closed steps, of two minutes at most   | A job card that `restores`, with a `state`: `open`, then `done`                    |
 | A repair too large for one work plan               | A delivery plan that `restores`. Its work plans serve it                           |
 | Maintenance that a live plan's own work needs      | An ordinary work plan, which `serves` that delivery plan                           |
 | A batch of maintenance the size of a delivery plan | A delivery plan that `serves` the strategic plan that it keeps, while that is open |
 | Other maintenance of one thing                     | A work plan that `restores`                                                        |
 
-- **`restores` names one thing, by its `id`:** as `criterion`, one of a strategic plan, whether that plan has ended or not; or as `thing`, a thing in use. A thing in use has a file of its own, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`.
-- **A job card** for a step of a work plan that `restores` serves that work plan.
+- **`restores` names one thing, by its `id`:** as `criterion`, one of a strategic plan that has been accepted, since the plan is `done` or a delivery plan that is `done` advanced the criterion; or as `thing`, a thing in use. A thing in use has a file of its own, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`.
+- **A job card** for a step of a work plan that `restores` serves that work plan. A card that is a repair by itself can hold no `agreed`, so it is no maintenance of a thing in use. The reviewer looks whether it hides new work, or is one job cut into several.
 - **A batch of maintenance** counts against the appetite of the strategic plan that it serves, with no recorded advance. It need not name a criterion in `advances`.
 - **Upkeep bigger than one delivery plan** goes to the owner. There is no standing initiative or plan for upkeep.
 
@@ -41,8 +42,9 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 | The upkeep | What it needs before it starts |
 | --- | --- |
 | The answer to a critical advisory on a thing in use | Nothing |
+| A bug fix of a thing in use that is one work plan, or one job card by itself | Nothing. The Coordinator says first that it is a repair |
 | A repair of a criterion | The owner's `agreed` on the strategic plan that holds the criterion |
-| Any other upkeep of a thing in use | `agreed` on itself, or on the delivery plan that it serves |
+| Any other upkeep of a thing in use: a repair the size of a delivery plan, or maintenance | `agreed` on itself, or on the delivery plan that it serves |
 
 Ending harm waits for none of these.
 

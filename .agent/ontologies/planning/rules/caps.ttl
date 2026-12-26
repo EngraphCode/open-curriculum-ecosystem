@@ -7,6 +7,11 @@
 
 # How many there may be, and how long a page may be.
 
+rule:appetite-raised a plan:Rule ;
+  dcterms:identifier "01a2b0b5-074b-767c-9672-508eb0549bb5" ;
+  rdfs:comment "Compares the appetite of each strategic plan with the one that the main branch has for it." ;
+  sh:severity sh:Violation .
+
 rule:appetite-reached a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6c-77e8-b938-454a408e2b82" ;
   rdfs:comment "Compares the number of delivery plans started for an active strategic plan with its appetite, where each of them has ended." ;
@@ -30,12 +35,12 @@ rule:cap-active-strategic-plans a plan:Rule ;
 
 rule:cap-appetite a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6d-7c8d-a64d-e057c02dc145" ;
-  rdfs:comment "Counts the delivery plans started for each strategic plan, and compares the number with its appetite." ;
+  rdfs:comment "Counts the delivery plans started for each strategic plan, now or on the main branch, and compares the number with its appetite." ;
   sh:severity sh:Violation .
 
 rule:cap-delivery-plans a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6d-769f-880b-057f0c07a42c" ;
-  rdfs:comment "Counts the delivery plans that serve each strategic plan, whatever their state." ;
+  rdfs:comment "Counts the delivery plans that serve each strategic plan, whatever their state, with each that had ended there on the main branch." ;
   sh:severity sh:Violation .
 
 rule:cap-idle-sketches a plan:Rule ;
@@ -74,7 +79,7 @@ rule:cap-live-in-strategic-plan a plan:Rule ;
 
 rule:cap-work-plans a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6e-7f3d-b1ce-df4a223f2c5d" ;
-  rdfs:comment "Counts the work plans of each delivery plan, whatever their state." ;
+  rdfs:comment "Counts the work plans of each delivery plan, whatever their state, with each that had ended there on the main branch." ;
   sh:severity sh:Violation .
 
 rule:cap-written-ahead a plan:Rule ;
@@ -95,7 +100,27 @@ rule:cap-yielded a plan:Rule ;
 [] a owl:Axiom ; owl:annotatedSource rule:cap-yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
   plan:meansStateBecause "A plan yields to a plan of upkeep that has its live place, so those are what the number is held against." .
 
+rule:new-work-while-yielded a plan:Rule ;
+  dcterms:identifier "01a2b0b5-074b-7afb-9c3b-026cbf02d0ff" ;
+  rdfs:comment "Looks for a delivery plan that has yielded, for each one of new work that is live in the same strategic plan, or that was not live on the main branch and has a place that the other could take." ;
+  plan:meansState plan:live , plan:yielded ;
+  sh:severity sh:Violation .
+[] a owl:Axiom ; owl:annotatedSource rule:new-work-while-yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
+  plan:meansStateBecause "Only a plan that is `live` takes a place." .
+[] a owl:Axiom ; owl:annotatedSource rule:new-work-while-yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;
+  plan:meansStateBecause "Only a plan that has `yielded` waits for a place that it had." .
+
 rule:over-size a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa72-708a-874f-fe7146532395" ;
   rdfs:comment "Compares the lines and the characters of the page, and the characters of the front matter, with the limits of its level." ;
   sh:severity sh:Violation .
+
+rule:yielded-with-a-place-free a plan:Rule ;
+  dcterms:identifier "01a2b0b5-074b-7b6c-8979-d90e11e9b3eb" ;
+  rdfs:comment "Counts the live places that are taken over every repository read, and looks whether the one of its own strategic plan is, for each delivery plan that has yielded." ;
+  plan:meansState plan:yielded , plan:live ;
+  sh:severity sh:Violation .
+[] a owl:Axiom ; owl:annotatedSource rule:yielded-with-a-place-free ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;
+  plan:meansStateBecause "Only a plan that has `yielded` gave its live place up." .
+[] a owl:Axiom ; owl:annotatedSource rule:yielded-with-a-place-free ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
+  plan:meansStateBecause "A place is taken by a plan that is `live`, and by no other." .

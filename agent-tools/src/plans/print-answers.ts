@@ -4,7 +4,14 @@
  * @packageDocumentation
  */
 
-import type { BlockedRow, LivePlan, PlanName, RequestRow, UnwrittenProof } from './answer-rows.js';
+import type {
+  BlockedRow,
+  LivePlan,
+  PlanName,
+  RequestRow,
+  UnwrittenProof,
+  YieldedPlan,
+} from './answer-rows.js';
 import type { Answers, MapNode, NobodyActing, NotReady, RequestAnswers } from './answers.js';
 import { inOrder } from './in-order.js';
 import { onOneLine, section } from './print.js';
@@ -26,6 +33,12 @@ const ACTING_WORDS = {
   'no-live-plan': 'is active and has no live delivery plan',
 } as const;
 
+const YIELDED_WORDS =
+  'has yielded its live place to upkeep, and takes it back when that has ended. No program judges whether it was the lowest in the order of those that were live';
+
+const YIELDED_ALONE_WORDS =
+  'has yielded its live place, and this run reads one repository alone. The plan of upkeep that took the place may be in another, so only a run that reads all the repositories of the project can refuse this';
+
 const countOf = (nodes: readonly MapNode[]): number =>
   nodes.reduce((count, { under }) => count + 1 + countOf(under), 0);
 
@@ -41,6 +54,9 @@ const notReadyLines = ({ plan, blockers }: NotReady): readonly string[] => [
 ];
 
 const actingLine = ({ plan, why }: NobodyActing): string => lineOf(plan, ACTING_WORDS[why]);
+
+const yieldedLine = ({ plan, isReadAlone }: YieldedPlan): string =>
+  lineOf(plan, isReadAlone ? YIELDED_ALONE_WORDS : YIELDED_WORDS);
 
 const unwrittenLine = ({ plan, file, kind, criterion }: UnwrittenProof): string =>
   lineOf(
@@ -112,6 +128,7 @@ export interface AnswerSections {
   readonly ready: readonly string[];
   readonly notReady: readonly string[];
   readonly nobodyActing: readonly string[];
+  readonly yielded: readonly string[];
   readonly unwrittenProofs: readonly string[];
   readonly map: readonly string[];
 }
@@ -125,6 +142,7 @@ export function printAnswers(answers: Answers): AnswerSections {
     ready,
     notReady,
     nobodyActing,
+    yielded,
     unwrittenProofs,
     map,
   } = answers;
@@ -137,6 +155,7 @@ export function printAnswers(answers: Answers): AnswerSections {
       'Stated with nobody acting',
       nobodyActing.map(actingLine).toSorted(inOrder),
     ),
+    yielded: section('Yielded', yielded.map(yieldedLine)),
     unwrittenProofs: section(
       'Proofs that nobody writes yet',
       unwrittenProofs.map(unwrittenLine).toSorted(inOrder),

@@ -165,7 +165,7 @@ const lateFrontMatter = (repository: string, late: readonly string[]): CouldNotR
 
 /** What the checkout of a repository holds. Each path is from its top. */
 export interface FromCheckout {
-  readonly lists: Omit<ReadLists, 'onMain'>;
+  readonly lists: Omit<ReadLists, 'onMain' | 'leftOnMain'>;
   /** Every plan, those of the folder of plans first. */
   readonly plans: readonly TextFile[];
   /** Every Markdown file, a plan or not. */

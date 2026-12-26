@@ -16,13 +16,23 @@ export interface ReadLists {
   readonly passedOver: ReadonlyMap<string, number>;
   /** Every folder that the lists of the main branch name. */
   readonly onMain: ReadonlySet<string>;
+  /** How many plans main had in each folder that is left to another check, where main was read. */
+  readonly leftOnMain: ReadonlyMap<string, number>;
 }
 
-function linesOf({ repository, lists, passedOver, onMain }: ReadLists): readonly string[] {
+function linesOf({
+  repository,
+  lists,
+  passedOver,
+  onMain,
+  leftOnMain,
+}: ReadLists): readonly string[] {
   const line = (what: string, folder: string, why: string): string => {
+    const before = leftOnMain.get(folder);
+    const then = before === undefined ? '' : ` (${String(before)} on main)`;
     const isNew = onMain.has(folder) ? '' : ' (main does not have this entry)';
     return onOneLine(
-      `${repository}: ${what}, ${String(passedOver.get(folder) ?? 0)} in ${folder}: ${why}${isNew}`,
+      `${repository}: ${what}, ${String(passedOver.get(folder) ?? 0)} in ${folder}${then}: ${why}${isNew}`,
     );
   };
   return [

@@ -73,3 +73,9 @@ theme:innovation-kit a skos:Concept ;
   skos:inScheme <https://example.org/oce/themes/open-curriculum-ecosystem> ;
   rdfs:label "innovation-kit"@en ;
   skos:definition "The cross-demo composition, assurance, evidence, and reuse substrate that turns Oak capabilities into independent working experiences"@en .
+
+theme:service-robustness a skos:Concept ;
+  dcterms:identifier "01a2b0b5-074b-78a2-be95-14da7e12a33e" ;
+  skos:inScheme <https://example.org/oce/themes/open-curriculum-ecosystem> ;
+  rdfs:label "service-robustness"@en ;
+  skos:definition "How the services that people use keep working: failures, limits, load and recovery"@en .

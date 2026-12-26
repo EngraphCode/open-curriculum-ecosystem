@@ -15,5 +15,5 @@ WHERE {
   }
   FILTER(?count > 3)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("There are ", STR(?count), " active initiatives over every repository read, and the most is 3. Make one `inactive`, `met` or `retired`.") AS ?message)
+  BIND(CONCAT("There are ", STR(?count), " active initiatives over every repository read, and the most is 3. Make one `inactive`, `met` or `retired`. Before you mend this, look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides.") AS ?message)
 }

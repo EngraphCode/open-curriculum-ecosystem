@@ -1,23 +1,16 @@
 {
+  "steps": {
+    "a line of the guide is put back by one job card": [
+      {
+        "write": "example/job-cards/ladder-line.md",
+        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
+      }
+    ]
+  },
   "cases": [
     {
       "rule": "job-card-serves",
       "refused": [
-        {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
-          "changes": [
-            {
-              "in": "example/job-cards/which-names.md",
-              "from": "serves:\n  - id: {card-serves}\n    plan: {list}\n",
-              "to": ""
-            }
-          ],
-          "also": [
-            "path-to-vision at example/job-cards/which-names.md"
-          ]
-        },
         {
           "at": [
             "example/job-cards/which-names.md"
@@ -49,6 +42,437 @@
             "in": "example/job-cards/which-names.md",
             "from": "    plan: {list}\n",
             "to": "    plan: {sign}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-parent",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "serves:\n  - id: {card-serves}\n    plan: {list}\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "path-to-vision at example/job-cards/which-names.md"
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "state: open\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "kind: bug fix\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "restores:\n  - id: {mend-r}\n    criterion: {yard-c}\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "path-to-vision at example/job-cards/ladder-line.md"
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "restores:\n  - id: {mend-r}\n    criterion: {yard-c}\n",
+              "to": "restores:\n  - id: {mend-r}\n    criterion: {yard-c}\nserves:\n  - id: {new1}\n    plan: {list}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "serves:\n  - id: {card-serves}\n    plan: {list}\n",
+              "to": "serves:\n  - id: {card-serves}\n    plan: {list}\nstate: open\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "serves:\n  - id: {card-serves}\n    plan: {list}\n",
+              "to": "serves:\n  - id: {card-serves}\n    plan: {list}\nkind: bug fix\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "serves:\n  - id: {card-serves}\n    plan: {list}\n",
+              "to": "serves:\n  - id: {card-serves}\n    plan: {list}\nrestores:\n  - id: {new1}\n    criterion: {yard-c}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          }
+        ],
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-state",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "state: open\n",
+              "to": "state: live\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "state: open\n",
+              "to": "state:\n  - open\n  - done\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-kind",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "kind: bug fix\n",
+              "to": "kind: new work\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "kind: bug fix\n",
+              "to": "kind:\n  - bug fix\n  - maintenance\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "kind: bug fix\n",
+            "to": "kind: maintenance\n"
+          }
+        ],
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          }
+        ],
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "kind: bug fix\n",
+            "to": "kind: critical advisory\nadvisory: CVE-2022-25883\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-restores",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "    criterion: {yard-c}\n",
+              "to": "    criterion: {init-c}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "    criterion: {yard-c}\n",
+              "to": "    criterion: {yard-c}\n  - id: {new1}\n    thing: {thing}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "    criterion: {yard-c}\n",
+            "to": "    thing: {thing}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-maintenance",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "    criterion: {yard-c}\n",
+              "to": "    thing: {thing}\n"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "kind: bug fix\n",
+              "to": "kind: maintenance\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "    criterion: {yard-c}\n",
+            "to": "    thing: {thing}\n"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "kind: bug fix\n",
+            "to": "kind: critical advisory\nadvisory: CVE-2022-25883\n"
+          }
+        ],
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "    criterion: {yard-c}\n",
+            "to": "    thing: {thing}\n"
+          }
+        ],
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "kind: bug fix\n",
+            "to": "kind: maintenance\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-advisory",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "kind: bug fix\n",
+              "to": "kind: critical advisory\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "kind: bug fix\n",
+              "to": "kind: bug fix\nadvisory: CVE-2022-25883\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "serves:\n  - id: {card-serves}\n    plan: {list}\n",
+              "to": "serves:\n  - id: {card-serves}\n    plan: {list}\nadvisory: CVE-2022-25883\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a line of the guide is put back by one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "kind: bug fix\n",
+              "to": "kind: critical advisory\nadvisory:\n  - CVE-2022-25883\n  - GHSA-c2qf-rxjj-qqgw\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "a line of the guide is put back by one job card"
+          },
+          {
+            "in": "example/job-cards/ladder-line.md",
+            "from": "kind: bug fix\n",
+            "to": "kind: critical advisory\nadvisory: CVE-2022-25883\n"
           }
         ]
       ]
@@ -216,30 +640,6 @@
             {
               "in": "example/job-cards/which-names.md",
               "from": "title: Find which tools have two names\n",
-              "to": "title: Find which tools have two names\nstate: open\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
-          "changes": [
-            {
-              "in": "example/job-cards/which-names.md",
-              "from": "title: Find which tools have two names\n",
-              "to": "title: Find which tools have two names\nkind: new work\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
-          "changes": [
-            {
-              "in": "example/job-cards/which-names.md",
-              "from": "title: Find which tools have two names\n",
               "to": "title: Find which tools have two names\nshares_interface_with:\n  - id: {new1}\n    plan: {label}\n"
             }
           ]
@@ -265,6 +665,18 @@
               "in": "example/job-cards/which-names.md",
               "from": "title: Find which tools have two names\n",
               "to": "title: Find which tools have two names\nrequests:\n  - id: {new1}\n    request: {request}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "title: Find which tools have two names\n",
+              "to": "title: Find which tools have two names\npriority: 2\n"
             }
           ]
         }

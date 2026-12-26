@@ -1,0 +1,28 @@
+# Looks, for each criterion of a strategic plan that something restores, whether that plan is done, or whether a delivery plan that is done advanced the criterion. A repair that was dropped, or that had ended on the main branch already, is passed over.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:restores/plan:toCriterion ?criterion .
+  ?holder a plan:StrategicPlan ;
+    plan:hasCriterion ?criterion ;
+    plan:title ?title .
+  FILTER NOT EXISTS {
+    { ?holder plan:state ?ended }
+    UNION
+    { ?delivery plan:advances/plan:toCriterion ?criterion ; plan:state ?ended }
+    ?ended rdf:type/rdfs:subClassOf* plan:EndedState .
+    FILTER NOT EXISTS { ?ended rdf:type/rdfs:subClassOf* plan:DroppedState }
+  }
+  FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
+  # What it restored may have been opened again since.
+  FILTER NOT EXISTS {
+    GRAPH plan:onMain { ?subject plan:state ?was }
+    ?was rdf:type/rdfs:subClassOf* plan:EndedState .
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("This work restores a criterion of the strategic plan \"", ?title, "\" that nobody has accepted yet: that plan is not `done`, and no delivery plan that is `done` has the criterion in its `advances`. A repair puts back what worked before. What has not been delivered yet is new work: write it as a work plan that `serves` the delivery plan which is to bring it. If this repairs something that is in use, name that as the `thing` in `restores`. If the repair is not wanted any more, make it `stopped`.") AS ?message)
+}

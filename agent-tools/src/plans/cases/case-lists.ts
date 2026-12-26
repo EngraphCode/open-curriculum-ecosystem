@@ -1,5 +1,5 @@
 /**
- * With which others the plans of each repository of a case are read, and whose register of requests is.
+ * The lists of each repository of a case, and whose register of requests is read.
  *
  * @packageDocumentation
  */
@@ -10,15 +10,14 @@ import { repositoryOf } from './stamp-case.js';
 /** The list of each repository that is read. One of which a case says nothing is read by itself. */
 export const listsOf = ({
   repositories,
-  readWith,
+  lists,
 }: {
   readonly repositories: ReadonlySet<string>;
-  readonly readWith: ReadonlyMap<string, readonly string[]>;
+  readonly lists: ReadonlyMap<string, RepositoryList>;
 }): readonly RepositoryList[] =>
-  [...repositories].map((repository) => ({
-    repository,
-    readWith: readWith.get(repository) ?? [repository],
-  }));
+  [...repositories].map(
+    (repository) => lists.get(repository) ?? { repository, readWith: [repository], leaves: [] },
+  );
 
 /** The repositories that have a request, and so a register that was read. */
 export const registersIn = (records: ReadonlyMap<string, string>): readonly string[] => [

@@ -3,7 +3,7 @@
 # - What waits for a delivery plan waits for each of its work plans, and a wait of a plan holds for each plan under it.
 # - Each job of a stage waits for every job of the stages before it.
 # - A plan that was dropped never starts, so nothing has to end before it.
-# - A job card has no state, and ends with its work plan, so it is on the later side alone.
+# - A job card that is a step of a work plan has no state, and ends with that plan, so it is on the later side alone. One by itself waits for nothing.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

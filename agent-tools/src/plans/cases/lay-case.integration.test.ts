@@ -18,6 +18,7 @@ const ontologyFiles = {
   },
 };
 const A = 'alpha/a.md';
+const OLD = 'alpha/old.md';
 const plan = `---
 id: 01900000-0000-7000-8000-00000000000a
 version: none
@@ -32,6 +33,7 @@ agreed:
 `;
 const ground = {
   plans: new Map([[A, plan]]),
+  ended: new Map([[OLD, plan.replaceAll('01900000', '01800000')]]),
   records: new Map([['alpha/r.md', 'A record']]),
   ontology: ontologyFiles,
   facts: { now: '2026-01-02T09:00:00Z', places: ['alpha/src/'], ids: { a: 'the-id' } },
@@ -78,6 +80,30 @@ describe('a case', () => {
 
     expect(laid.main.map(({ path }) => path)).toStrictEqual(['a.md']);
     expect(laid.plans).toStrictEqual([]);
+  });
+
+  it.each<[string, Change]>([
+    ['an id', { in: A, from: 'title: One', to: 'title: 01800000-0000-7000-8000-00000000000a' }],
+    ['a file', { copy: OLD, to: 'alpha/b.md' }],
+  ])(
+    'has the work that ended before it, on main too, where it names %s of it',
+    async (_, change) => {
+      const laid = await lay(change);
+
+      expect(laid.main.map(({ path }) => path)).toStrictEqual(['old.md']);
+      expect(textOf(laid, 'old.md')).toBe(laid.main[0]?.text);
+    },
+  );
+
+  it('gives a copy the same ids with that work and without it', async () => {
+    const copied: Change = { copy: A, to: 'alpha/b.md' };
+    const named: Change = { in: OLD, from: 'title: One', to: 'title: Old' };
+
+    expect(textOf(await lay(named, copied), 'b.md')).toBe(textOf(await lay(copied), 'b.md'));
+  });
+
+  it('has none of the work that ended before it where it names none', async () => {
+    expect((await lay(TITLE)).plans.map(({ path }) => path)).toStrictEqual(['a.md']);
   });
 
   it('keeps the version or the agreement where it is told to', async () => {

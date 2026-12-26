@@ -54,9 +54,9 @@ restores:
   # The `id` of the thing in use that the link leads to.
   # An entry of `restores` has either one `criterion` or one `thing`, by its `id`.
   thing:
-# The address at which the critical advisory is published.
-# A plan with `restores` and `kind: critical advisory` has exactly one `advisory`, a web address that starts with https://, and any other plan has none.
-# Such as `https://github.com/advisories/GHSA-0000-0000-0000`.
+# The critical advisory, by its number or its address on a public list of advisories.
+# A plan with `restores` and `kind: critical advisory` has exactly one `advisory`, and any other plan has none.
+# Such as `https://github.com/advisories/GHSA-c2qf-rxjj-qqgw`.
 advisory:
 # How long the work is expected to take, from the agent's start until its own proofs pass.
 # `estimate_minutes` is one whole number from 1 to 10, without quotes. Work that takes longer is split along its concepts into at least two work plans.
@@ -155,8 +155,8 @@ conflicts_with:
     # The `id` of the plan that the link leads to.
     # A link has one `plan`: the `id` of the plan that it leads to.
     plan:
-# The human engineer's agreement to this plan: when he gave it, and to which text.
-# A work plan has one `agreed` at most, and only where it is upkeep that stands alone, with `restores`. One that serves a delivery plan goes on under the agreement to that.
+# The human engineer's agreement to this plan: when he gave it, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan by itself.
+# A work plan has one `agreed` at most, and only where it is upkeep that stands alone, with `restores`. One that serves a delivery plan goes on under the agreement to that. A bug fix of a thing in use needs none, and maintenance of one does.
 agreed:
   id: new
   # The time at which he agreed, read from the record of his words.
