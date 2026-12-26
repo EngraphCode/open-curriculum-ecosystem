@@ -91,13 +91,6 @@ find_first:
     # A file or a folder, as its repository and its path from there, with no pattern in it.
     # A link has one `path`: the repository, `/` and the path from there.
     path:
-# A proof of this same plan that is put in place before the rest of the work.
-# A work plan names in `proof_first` at least one of its proofs, the one that is put in place before the rest of the work.
-proof_first:
-  - id: new
-    # The `id` of the proof that the link leads to.
-    # A link has one `proof`: the `id` of the proof that it leads to.
-    proof:
 # What is brought up to date once the work is done, such as each document that describes what was changed.
 # No file is named in `update_after`. Every work plan, a bug fix and a critical advisory among them, names each file that is brought up to date once the work is done, such as a document that describes what was changed. Give each an `id` and a `path`, and name it in `writes` too.
 update_after:
@@ -112,7 +105,7 @@ criteria:
     # The words of the criterion.
     # A criterion has one `text`: what is true once the plan is complete.
     text:
-    # What shows that the criterion is met. It is put in place before the work.
+    # What shows that the criterion is met. In a work plan and a job card each one that a program gives, a `test`, a `lint` or a `tool`, is in place before the rest of the work starts, in the file that it `runs`.
     # A criterion has at least one of `proofs`, with its `id`, its `kind` and what it `shows`.
     proofs:
       - id: new

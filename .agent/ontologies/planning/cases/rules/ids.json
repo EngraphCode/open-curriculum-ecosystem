@@ -34,7 +34,7 @@
     ]
   },
   "texts": {
-    "a work plan with the id of the list": "---\nid: {list}\nversion: new\ntype: WorkPlan\ntitle: Name the tools\nstate: open\nkind: new work\nserves:\n  - id: {list-serves}\n    plan: {shelf}\nestimate_minutes: 5\nwrites:\n  - example/shelf/names.md\ndecisions:\n  - id: {new1}\n    question: Who gives a tool its name?\n    answer: Its owner.\nfind_first:\n  - id: {new2}\n    path: example/docs/\nproof_first:\n  - id: {new3}\n    proof: {new4}\nupdate_after:\n  - id: {new5}\n    path: example/shelf/names.md\ncriteria:\n  - id: {new6}\n    text: Each tool has one name.\n    proofs:\n      - id: {new4}\n        kind: tool\n        shows: No two names are of one tool.\n        runs: example/scripts/pairs.ts\n---\n\n# Name the tools\n\nA tool with two names is lent twice. One name each is enough.\n\n## Job\n\nWrite the names, one for each tool.\n\n## Who gains\n\n- A household asks for a tool by one name.\n"
+    "a work plan with the id of the list": "---\nid: {list}\nversion: new\ntype: WorkPlan\ntitle: Name the tools\nstate: open\nkind: new work\nserves:\n  - id: {list-serves}\n    plan: {shelf}\nestimate_minutes: 5\nwrites:\n  - example/shelf/names.md\ndecisions:\n  - id: {new1}\n    question: Who gives a tool its name?\n    answer: Its owner.\nfind_first:\n  - id: {new2}\n    path: example/docs/\nupdate_after:\n  - id: {new5}\n    path: example/shelf/names.md\ncriteria:\n  - id: {new6}\n    text: Each tool has one name.\n    proofs:\n      - id: {new4}\n        kind: tool\n        shows: No two names are of one tool.\n        runs: example/scripts/pairs.ts\n---\n\n# Name the tools\n\nA tool with two names is lent twice. One name each is enough.\n\n## Job\n\nWrite the names, one for each tool.\n\n## Who gains\n\n- A household asks for a tool by one name.\n"
   },
   "cases": [
     {
@@ -47,7 +47,7 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "version: 01a2b014-6a93-722d-84b1-4f47bddc2b77\n",
+              "from": "version: 01a2b014-6a93-77f4-8dd4-d6185c6c4206\n",
               "to": "version: draft\n"
             },
             {
@@ -87,7 +87,7 @@
         [
           {
             "in": "example/work-plans/list.md",
-            "from": "version: 01a2b014-6a93-722d-84b1-4f47bddc2b77\n",
+            "from": "version: 01a2b014-6a93-77f4-8dd4-d6185c6c4206\n",
             "to": "version: draft\n"
           }
         ]
@@ -145,8 +145,8 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "version: 01a2b014-6a93-722d-84b1-4f47bddc2b77\n",
-              "to": "version: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\n"
+              "from": "version: 01a2b014-6a93-77f4-8dd4-d6185c6c4206\n",
+              "to": "version: 01a2b014-6a93-724c-83bd-386e2c620104\n"
             },
             {
               "keep": "version",
@@ -162,8 +162,8 @@
         [
           {
             "in": "example/work-plans/list.md",
-            "from": "version: 01a2b014-6a93-722d-84b1-4f47bddc2b77\n",
-            "to": "version: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\n"
+            "from": "version: 01a2b014-6a93-77f4-8dd4-d6185c6c4206\n",
+            "to": "version: 01a2b014-6a93-724c-83bd-386e2c620104\n"
           }
         ]
       ]
@@ -750,11 +750,6 @@
             "in": "example/work-plans/names.md",
             "from": "  - id: {new6}\n    text: Each tool has one name.\n    proofs:\n      - id: {new4}\n        kind: tool\n        shows: No two names are of one tool.\n        runs: example/scripts/pairs.ts\n",
             "to": "  - id: {list-c}\n    text: The page holds every tool.\n    proofs:\n      - id: {list-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n"
-          },
-          {
-            "in": "example/work-plans/names.md",
-            "from": "  - id: {new3}\n    proof: {new4}",
-            "to": "  - id: {list-pf}\n    proof: {list-p}"
           }
         ]
       ]
@@ -794,11 +789,6 @@
               "in": "example/work-plans/list.md",
               "from": "      - id: {list-p}\n",
               "to": "      - id: {new2}\n"
-            },
-            {
-              "in": "example/work-plans/list.md",
-              "from": "    proof: {list-p}\n",
-              "to": "    proof: {new2}\n"
             }
           ]
         },

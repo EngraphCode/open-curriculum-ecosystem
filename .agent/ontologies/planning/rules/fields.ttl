@@ -31,14 +31,9 @@ rule:page-title a plan:Rule ;
   rdfs:comment "Compares the heading at the top of the page with the title." ;
   sh:severity sh:Violation .
 
-rule:proof-first-own a plan:Rule ;
-  dcterms:identifier "01a2ae9d-fa73-7b37-8015-c38d875bd59b" ;
-  rdfs:comment "Compares the proofs that a work plan puts in place first with its own." ;
-  sh:severity sh:Violation .
-
 rule:proof-names-run a plan:Rule ;
   dcterms:identifier "01a2aeb0-bc14-7884-891a-2c43f492197c" ;
-  rdfs:comment "Compares the kind of each proof with whether it names the file that is run." ;
+  rdfs:comment "Compares the kind of each proof with whether it names the file that is run. Each proof of a work plan or a job card that a program gives is in place before the rest of the work, so its file is what says which check comes first." ;
   sh:severity sh:Violation .
 
 rule:relationship-range a plan:Rule ;

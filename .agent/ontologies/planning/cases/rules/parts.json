@@ -1162,58 +1162,6 @@
       ]
     },
     {
-      "rule": "proof-link-proof",
-      "refused": [
-        {
-          "at": [
-            "example/work-plans/list.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "    proof: {list-p}\n",
-              "to": "    proof: {list-p}\n  - id: {new1}\n"
-            }
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "in": "example/work-plans/list.md",
-            "from": "  - id: {list-pf}\n",
-            "to": "  - id: {new1}\n"
-          }
-        ]
-      ]
-    },
-    {
-      "rule": "proof-link-no-other",
-      "refused": [
-        {
-          "at": [
-            "example/work-plans/list.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "    proof: {list-p}\n",
-              "to": "    proof: {list-p}\n    title: The test.\n"
-            }
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "in": "example/work-plans/list.md",
-            "from": "  - id: {list-pf}\n",
-            "to": "  - id: {new1}\n"
-          }
-        ]
-      ]
-    },
-    {
       "rule": "stopping-criterion-link-stopping-criterion",
       "refused": [
         {

@@ -191,12 +191,6 @@ plan:RestoredLink a owl:Class ;
   skos:definition "One link from a plan to a criterion, or to a thing in use."@en ;
   rdfs:subClassOf plan:Part .
 
-plan:ProofLink a owl:Class ;
-  dcterms:identifier "01a2ae9d-66f9-7223-8fb6-85e3685662e3" ;
-  rdfs:label "Link to a proof"@en ;
-  skos:definition "One link from a plan to a proof."@en ;
-  rdfs:subClassOf plan:Part .
-
 plan:RecordLink a owl:Class ;
   dcterms:identifier "01a2aea2-f82a-7ada-ba53-b287adaa6f77" ;
   rdfs:label "Link to a decision record"@en ;
@@ -481,7 +475,7 @@ plan:hasStoppingCriterion a owl:ObjectProperty ;
 plan:hasProof a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-73f3-a137-698e1f77bfe8" ;
   rdfs:label "proofs"@en ;
-  skos:definition "What shows that the criterion is met. It is put in place before the work."@en ;
+  skos:definition "What shows that the criterion is met. In a work plan and a job card each one that a program gives, a `test`, a `lint` or a `tool`, is in place before the rest of the work starts, in the file that it `runs`."@en ;
   rdfs:domain plan:Criterion ;
   rdfs:range plan:Proof ;
   rdfs:subPropertyOf plan:holds .
@@ -662,21 +656,6 @@ plan:comesAfter a owl:ObjectProperty ;
   rdfs:domain plan:Checkpoint ;
   rdfs:range plan:PlanLink ;
   rdfs:subPropertyOf plan:holds .
-
-plan:putsInPlaceFirst a owl:ObjectProperty ;
-  dcterms:identifier "01a2ae9d-66fa-747a-843a-e199d2008fbb" ;
-  rdfs:label "proof first"@en ;
-  skos:definition "A proof of this same plan that is put in place before the rest of the work."@en ;
-  rdfs:domain plan:WorkPlan ;
-  rdfs:range plan:ProofLink ;
-  rdfs:subPropertyOf plan:holds .
-
-plan:toProof a owl:ObjectProperty ;
-  dcterms:identifier "01a2ae9d-66fa-7120-9be8-3e22fb8d5737" ;
-  rdfs:label "proof"@en ;
-  skos:definition "The `id` of the proof that the link leads to."@en ;
-  rdfs:domain plan:ProofLink ;
-  rdfs:range plan:Proof .
 
 plan:toPlan a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b9a-732f-b163-1b4c3b9d0e8a" ;
@@ -1138,7 +1117,6 @@ plan:advances plan:onlyInPlans true .
 plan:waitsFor plan:onlyInPlans true .
 plan:sharesInterfaceWith plan:onlyInPlans true .
 plan:conflictsWith plan:onlyInPlans true .
-plan:putsInPlaceFirst plan:onlyInPlans true .
 plan:hasTheme plan:onlyInPlans true .
 plan:state plan:onlyInPlans true .
 plan:place plan:onlyInPlans true .

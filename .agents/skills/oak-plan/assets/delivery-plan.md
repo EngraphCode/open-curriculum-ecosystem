@@ -79,7 +79,7 @@ criteria:
     # The words of the criterion.
     # A criterion has one `text`: what is true once the plan is complete.
     text:
-    # What shows that the criterion is met. It is put in place before the work.
+    # What shows that the criterion is met. In a work plan and a job card each one that a program gives, a `test`, a `lint` or a `tool`, is in place before the rest of the work starts, in the file that it `runs`.
     # A criterion has at least one of `proofs`, with its `id`, its `kind` and what it `shows`.
     proofs:
       - id: new

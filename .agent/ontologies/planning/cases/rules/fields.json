@@ -295,21 +295,6 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "    proof: {list-p}\n",
-              "to": "    proof: {list-c}\n"
-            }
-          ],
-          "also": [
-            "proof-first-own at example/work-plans/list.md"
-          ]
-        },
-        {
-          "at": [
-            "example/work-plans/list.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
               "from": "title: List the tools\n",
               "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: {shelf}\n"
             }
@@ -329,6 +314,26 @@
           "also": [
             "advances-parent at example/delivery-plans/shelf.md"
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: {shelf}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "title: Put up the sign\n",
+              "to": "title: Put up the sign\nthemes: [gardening]\n"
+            }
+          ],
+          "also": [
+            "theme-not-listed at example/work-plans/sign.md"
+          ]
         }
       ],
       "twins": [
@@ -337,32 +342,6 @@
             "in": "example/work-plans/list.md",
             "from": "title: List the tools\n",
             "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: {record}\n"
-          }
-        ]
-      ]
-    },
-    {
-      "rule": "proof-first-own",
-      "refused": [
-        {
-          "at": [
-            "example/work-plans/list.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "    proof: {list-p}\n",
-              "to": "    proof: {label-p}\n"
-            }
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "in": "example/work-plans/list.md",
-            "from": "    proof: {list-p}\n",
-            "to": "    proof: {list-p}\n  - id: {new1}\n    proof: {list-p}\n"
           }
         ]
       ]
@@ -380,7 +359,10 @@
               "from": "        runs: example/tests/page.test.ts\n",
               "to": ""
             }
-          ]
+          ],
+          "says": {
+            "example/work-plans/list.md": "The criterion \"The page holds every tool.\" has a proof of kind `test` with no `runs`, so nobody can see which check has to be in place before the rest of the work. Give in `runs` the file that is run, and if it is still to be made, name it in `writes` too."
+          }
         },
         {
           "at": [
@@ -392,7 +374,10 @@
               "from": "        kind: test\n",
               "to": "        kind: observation\n"
             }
-          ]
+          ],
+          "says": {
+            "example/work-plans/list.md": "The criterion \"The page holds every tool.\" has a proof of kind `observation` with `runs`, and somebody makes that proof by looking, so no file is run for it. Take `runs` out, or where a program gives the answer, give the `kind` of that program: `test`, `lint` or `tool`."
+          }
         },
         {
           "at": [
@@ -403,6 +388,30 @@
               "in": "example/initiatives/borrowing.md",
               "from": "        shows: The loans book names more than half of the households.\n",
               "to": "        shows: The loans book names more than half of the households.\n        runs: example/tests/page.test.ts\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: example/tests/page.test.ts\n  - id: {new1}\n    text: The page has a title.\n    proofs:\n      - id: {new2}\n        kind: test\n        shows: It is so.\n  - id: {new3}\n    text: Each tool has one line.\n    proofs:\n      - id: {new4}\n        kind: test\n        shows: It is so.\n  - id: {new5}\n    text: The lines are by name.\n    proofs:\n      - id: {new6}\n        kind: test\n        shows: It is so.\n  - id: {new7}\n    text: Each line has a shelf.\n    proofs:\n      - id: {new8}\n        kind: test\n        shows: It is so.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        runs: example/scripts/pairs.ts\n",
+              "to": ""
             }
           ]
         }
@@ -425,6 +434,13 @@
             "in": "example/initiatives/borrowing.md",
             "from": "        kind: observation\n",
             "to": "        kind: tool\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "        runs: example/tests/page.test.ts\n",
+            "to": "        runs: example/tests/page.test.ts\n  - id: {new1}\n    text: The page has a title.\n    proofs:\n      - id: {new2}\n        kind: test\n        shows: It is so.\n        runs: example/tests/page.test.ts\n  - id: {new3}\n    text: Each tool has one line.\n    proofs:\n      - id: {new4}\n        kind: lint\n        shows: It is so.\n        runs: example/tests/page.test.ts\n  - id: {new5}\n    text: The lines are by name.\n    proofs:\n      - id: {new6}\n        kind: tool\n        shows: It is so.\n        runs: example/tests/page.test.ts\n  - id: {new7}\n    text: Each line has a shelf.\n    proofs:\n      - id: {new8}\n        kind: observation\n        shows: It is so.\n"
           }
         ]
       ]

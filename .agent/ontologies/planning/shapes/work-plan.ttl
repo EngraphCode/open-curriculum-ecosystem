@@ -90,14 +90,6 @@ rule:work-plan-criteria a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "It has at least one of `criteria`, with its `id`, its `text` and its `proofs`." .
 
-rule:work-plan-proof-first a sh:PropertyShape ;
-  dcterms:identifier "01a2ae9d-fa5b-7dfb-8428-d721b30530e5" ;
-  rdfs:comment "Counts the proofs that are put in place first." ;
-  sh:targetClass plan:WorkPlan ;
-  sh:path plan:putsInPlaceFirst ; sh:minCount 1 ;
-  sh:severity sh:Violation ;
-  sh:message "A work plan names in `proof_first` at least one of its proofs, the one that is put in place before the rest of the work." .
-
 rule:work-plan-estimate-minutes a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5b-76cc-be82-68d6b0eb50b1" ;
   rdfs:comment "Compares the number in `estimate_minutes` with its limits." ;
@@ -177,7 +169,7 @@ rule:work-plan-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:title plan:hasVersion
-    plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasDecision plan:findsFirst plan:putsInPlaceFirst plan:updatesAfter plan:hasCriterion plan:hasStoppingCriterion plan:waitsFor plan:sharesInterfaceWith plan:conflictsWith plan:hasAgreement plan:hasDecisionRecord plan:hasDocument
+    plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasDecision plan:findsFirst plan:updatesAfter plan:hasCriterion plan:hasStoppingCriterion plan:waitsFor plan:sharesInterfaceWith plan:conflictsWith plan:hasAgreement plan:hasDecisionRecord plan:hasDocument
     plan:job plan:whoGains
     plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
     plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath

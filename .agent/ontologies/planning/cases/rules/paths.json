@@ -466,6 +466,23 @@
               "agree": "example/initiatives/more.md"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{what the proof runs}}",
+              "to": "        runs: example/tests/loans.test.ts\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "writes:\n",
+              "to": "writes:\n  - example/tests/loans.test.ts\n"
+            }
+          ]
         }
       ],
       "twins": [

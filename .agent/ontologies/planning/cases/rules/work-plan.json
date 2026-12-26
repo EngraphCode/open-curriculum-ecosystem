@@ -532,15 +532,7 @@
               "in": "example/work-plans/list.md",
               "from": "criteria:\n  - id: {list-c}\n    text: The page holds every tool.\n    proofs:\n      - id: {list-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n",
               "to": ""
-            },
-            {
-              "in": "example/work-plans/list.md",
-              "from": "proof_first:\n  - id: {list-pf}\n    proof: {list-p}\n",
-              "to": ""
             }
-          ],
-          "also": [
-            "work-plan-proof-first at example/work-plans/list.md"
           ]
         }
       ],
@@ -550,32 +542,6 @@
             "in": "example/work-plans/list.md",
             "from": "    text: The page holds every tool.\n",
             "to": "    text: The page holds each tool.\n"
-          }
-        ]
-      ]
-    },
-    {
-      "rule": "work-plan-proof-first",
-      "refused": [
-        {
-          "at": [
-            "example/work-plans/list.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "proof_first:\n  - id: {list-pf}\n    proof: {list-p}\n",
-              "to": ""
-            }
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "in": "example/work-plans/list.md",
-            "from": "  - id: {list-pf}\n",
-            "to": "  - id: {new1}\n"
           }
         ]
       ]

@@ -1,6 +1,6 @@
 ---
 id: 01a2b000-0000-7000-8000-000000000028
-version: 01a2b014-6a93-7778-83f8-8384fcb3ae17
+version: 01a2b014-6a93-7c24-8bec-45af32542a68
 type: WorkPlan
 title: Put up the sign
 state: open
@@ -19,9 +19,6 @@ decisions:
 find_first:
   - id: 01a2b000-0000-7000-8000-000000000041
     path: example/docs/guide.md
-proof_first:
-  - id: 01a2b000-0000-7000-8000-000000000042
-    proof: 01a2b000-0000-7000-8000-000000000043
 update_after:
   - id: 01a2b000-0000-7000-8000-000000000044
     path: example/docs/guide.md

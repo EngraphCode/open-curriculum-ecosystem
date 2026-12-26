@@ -274,15 +274,6 @@
         }
       }
     },
-    "proof_first": {
-      "@id": "https://example.org/oce/planning#putsInPlaceFirst",
-      "@context": {
-        "proof": {
-          "@id": "https://example.org/oce/planning#toProof",
-          "@type": "@id"
-        }
-      }
-    },
     "estimate_minutes": "https://example.org/oce/planning#estimateMinutes",
     "writes": "https://example.org/oce/planning#writes",
     "steps": {

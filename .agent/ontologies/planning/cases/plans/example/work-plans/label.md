@@ -1,6 +1,6 @@
 ---
 id: 01a2b000-0000-7000-8000-000000000018
-version: 01a2b014-6a93-77dc-8fe7-34fb94132c8e
+version: 01a2b014-6a93-724c-83bd-386e2c620104
 type: WorkPlan
 title: Label the shelf
 state: done
@@ -19,9 +19,6 @@ decisions:
 find_first:
   - id: 01a2b000-0000-7000-8000-000000000032
     path: example/docs/guide.md
-proof_first:
-  - id: 01a2b000-0000-7000-8000-000000000033
-    proof: 01a2b000-0000-7000-8000-000000000034
 update_after:
   - id: 01a2b000-0000-7000-8000-000000000035
     path: example/docs/guide.md
