@@ -103,8 +103,8 @@ participating):
 
 - Light per-session reflection at session-close (the napkin entry).
 - Deeper cross-session reflection at `/jc-consolidate-docs`.
-- Subjective-experience reflection (per
-  `.agent/experience/`)
+- Subjective-experience reflection (an experience file,
+  kept where the formation letter is)
   is optional per-session and recommended after the third
   pairing's session — texture changes that emerge over the
   experiment arc are best captured as they accrue.
