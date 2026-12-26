@@ -54,9 +54,10 @@ changes nothing.
 ## What main held
 
 The plans of the main branch stand in a graph of their own, `plan:onMain`, and nowhere else. A plan has the same address
-there as in the plans that are checked, so a rule compares the two: `GRAPH plan:onMain { ?plan plan:title ?was }`. A shape,
-and a query that does not name that graph, sees nothing of it. Inside `GRAPH` there are the plans of main alone, with the
-marks and the derived relations of them, and not the ontology or the places: what is asked of those stands outside.
+there as in the plans that are checked, so a rule compares the two: `GRAPH plan:onMain { ?plan plan:title ?was }`. A
+shape, and a query that does not name that graph, sees nothing of it. A query that names a graph which `planning.ttl`
+does not declare as an `sd:Graph` is refused. Inside `GRAPH` there are the plans of main alone, with the marks and the
+derived relations of them, and not the ontology or the places: what is asked of those stands outside.
 
 A plan there may have an older form. What of it cannot be read is left out, and is said of the plan:
 `GRAPH plan:onMain { ?plan plan:leftOut plan:hasAgreement }` finds a plan whose agreement was there and could not be read,

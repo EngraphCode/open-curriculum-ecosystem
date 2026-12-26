@@ -20,6 +20,7 @@ import {
   type PlanFileSystem,
   type ReadError,
 } from './file-system.js';
+import { refuseUnknownGraphs } from './named-graphs.js';
 import { ONTOLOGY_FOLDER, QUERY_ENDING } from './read-ontology.js';
 
 /** Where the answer queries are, from the repository's root. */
@@ -89,6 +90,11 @@ export function askAnswers(
   graph: PlanningGraph,
   queries: AnswerQueries,
 ): Result<Answers, CouldNotRunError> {
+  const asked = new Map([...queries].map(([name, text]) => [`${name}.rq`, text]));
+  const known = refuseUnknownGraphs(asked, graph.stated);
+  if (!known.ok) {
+    return known;
+  }
   const rows = withGraph(dataOf(graph), (open) => askEach(open, queries));
   if (!rows.ok) {
     return rows;

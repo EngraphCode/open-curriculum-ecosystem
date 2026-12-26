@@ -22,24 +22,20 @@ import {
 } from '@oaknational/graph-validate';
 import { err, mapErr, ok, type Result } from '@oaknational/result';
 
+import type { CouldNotRunError } from './command-result.js';
 import type { TextFile } from './file-system.js';
 import type { PlaceFinder } from './find-places.js';
+import { headingsOf } from './headings.js';
 import { mainFacts } from './main-facts.js';
 import { markFacts, marksOf, markTermsOf, type MarkTerms } from './marks.js';
+import { refuseUnknownGraphs } from './named-graphs.js';
 import { placeFacts } from './place-facts.js';
 import { QUERY_ENDING, type OntologyFiles } from './read-ontology.js';
 import type { PlanSet } from './read-roots.js';
 import { readRelations } from './relations.js';
 import { markFact, ruleFacts, rulesInShapes } from './rule-facts.js';
 import { classesOfParts, heldFacts, partFacts, runFacts } from './run-facts.js';
-import {
-  PLAN,
-  PLAN_BASE,
-  RDFS_LABEL,
-  RDFS_SUB_PROPERTY_OF,
-  RULE_BASE,
-  SHACL,
-} from './vocabulary.js';
+import { PLAN, PLAN_BASE, RULE_BASE, SHACL } from './vocabulary.js';
 import { wordsOf } from './words.js';
 
 /** The ontology, read once for any number of runs. */
@@ -110,32 +106,13 @@ export function readTurtle(files: readonly TextFile[]): Result<readonly Quad[], 
   return ok(quads);
 }
 
-/** The label of each property that is a section of the page. */
-function headingsOf(terms: readonly Quad[]): readonly string[] {
-  const sections = new Set(
-    terms
-      .filter(
-        ({ predicate, object }) =>
-          predicate.value === RDFS_SUB_PROPERTY_OF && object.value === `${PLAN}section`,
-      )
-      .map(({ subject }) => subject.value),
-  );
-  return terms.flatMap(({ subject, predicate, object }) =>
-    predicate.value === RDFS_LABEL && sections.has(subject.value) && object.termType === 'Literal'
-      ? [object.value]
-      : [],
-  );
-}
-
 /** A rule that is a query has the name of its file, after what the addresses of its rules start with. */
 export function toRuleQuery({ path, text }: TextFile, base: string): RuleQuery {
   return { rule: `${base}${posix.basename(path, QUERY_ENDING)}`, text };
 }
 
 /** Read the ontology from the text of its files. */
-export function readOntology(
-  files: OntologyFiles,
-): Result<PlanningOntology, OntologyError | GraphError> {
+export function readOntology(files: OntologyFiles): Result<PlanningOntology, CouldNotRunError> {
   const terms = readTurtle(files.terms);
   if (!terms.ok) {
     return terms;
@@ -149,6 +126,11 @@ export function readOntology(
     return relations;
   }
   const ruleQueries = files.ruleQueries.map((file) => toRuleQuery(file, RULE_BASE));
+  const asked = new Map(ruleQueries.map(({ rule, text }) => [ruleName(rule), text]));
+  const known = refuseUnknownGraphs(asked, terms.value);
+  if (!known.ok) {
+    return known;
+  }
   return ok({
     context: files.context.text,
     terms: [...terms.value, ...ruleFacts(shapes.value, ruleQueries), markFact(files.versioned)],
