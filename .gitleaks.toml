@@ -53,8 +53,7 @@ regexes = ['''^\s*oak_openapi: [0-9a-f]{40}$''']
 # pre-dates the rule on how a commit id is written there; this allowlist
 # narrowly exempts that single commit from the generic API-key rule so the
 # push completes without a history rewrite. In later commits a commit id is
-# written by its first nine characters
-# (`.agent/rules/sha-prefix-in-collaboration-content.md`).
+# written by its first nine characters, which the scan's refusal asks for.
 [[allowlists]]
 description = "Wide-sweep commit 1ea4e2e15 pre-dates the rule on commit ids in collaboration content"
 targetRules = ["generic-api-key"]

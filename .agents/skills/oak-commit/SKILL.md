@@ -21,6 +21,12 @@ description: Create a conventional commit that meets this repository's commit ch
 [chatgpt-work](../../../.agent/skills/change-custody/commit/references/chatgpt-work.md) before anything below: it says which parts it replaces. The Invariants bind
 there too.
 
+**A session's first commit of records in this repository:** if its work is on a thread, open
+`.agent/skills/start-right/references/claims-and-identity.md` now, again if you have read it before, and put your own
+row, and no other, in the record of that thread, `.agent/memory/operational/threads/<slug>.next-session.md`. A thread
+that you take up later gets your row with your next commit of records. If another agent started you, write no row unless
+your brief asks for one; say in your hand-back whether your starter's row stands in the records that you commit.
+
 ## Goal
 
 Each finished piece is in a commit of its own on your own branch, and the commit holds that piece and nothing else.

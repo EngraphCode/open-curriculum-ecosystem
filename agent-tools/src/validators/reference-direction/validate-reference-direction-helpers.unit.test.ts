@@ -299,7 +299,7 @@ describe('findReferenceDirectionViolations — stable-addressed-state exemption'
   it('allows doctrine citing the threads index README (stable-addressed)', () => {
     const files: ScanFile[] = [
       {
-        path: '.agent/rules/register-identity-on-thread-join.md',
+        path: '.agent/rules/register-active-areas-at-session-open.md',
         content: 'per [threads](../memory/operational/threads/README.md)',
       },
     ];

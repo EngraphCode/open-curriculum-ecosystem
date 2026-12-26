@@ -180,8 +180,7 @@ ceremony to the audience).
 - Companion write-side rule:
   [`use-agent-comms-log.md`](use-agent-comms-log.md).
 - Identity discipline:
-  [`register-identity-on-thread-join.md`](register-identity-on-thread-join.md)
-  (sibling tripwire pattern).
+  [`claims-and-identity.md`](../skills/start-right/references/claims-and-identity.md).
 - Operational guide:
   [`collaboration-state-conventions.md`](../memory/operational/collaboration-state-conventions.md).
 - Decision-thread schema:
