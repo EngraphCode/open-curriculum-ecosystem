@@ -126,7 +126,7 @@ checkpoints:
     # `after first work plan`: When the first work plan has ended.
     # `tripwire`: When a stopping criterion of the plan is met.
     # `midpoint`: Between the two stages or, in a plan of one stage and more than one work plan, after the work plan that it names.
-    # `before pull request`: When a pull request is ready, and before it opens.
+    # `before pull request`: When all the work of a pull request is there, and before it is marked ready.
     when:
     # The work plan after which the work stops: the first one or, in a plan of one stage, the one whose end is the midpoint.
     # A checkpoint has one `after` at most.

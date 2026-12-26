@@ -485,7 +485,7 @@ plan:midpoint a plan:CheckpointKind ;
 plan:beforePullRequest a plan:CheckpointKind ;
   dcterms:identifier "01a2ae99-3b96-7524-bf62-65e654d0057e" ;
   rdfs:label "before pull request"@en ;
-  skos:definition "When a pull request is ready, and before it opens."@en .
+  skos:definition "When all the work of a pull request is there, and before it is marked ready."@en .
 
 # ---------------- relationships: what a plan holds
 

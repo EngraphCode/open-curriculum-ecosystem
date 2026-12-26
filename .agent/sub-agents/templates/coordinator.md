@@ -231,9 +231,9 @@ waits, and you say so.
 
 1. **A brief.** A job that has a page of its own, a work plan or a job card, is started with the path
    of that page and a few lines beside it: your name, the worktree and the branch, what the page lacks
-   of limits, the time limit, and the form of the report. A runner gets the card's path alone, with the
-   roots of the other repositories that it names. The long brief is for a job without such a page. It
-   holds one job, its limits, where to look, when it is done and when to stop
+   of limits, the time limit, the file of the progress log and its branch, and the form of the report.
+   A runner gets the card's path alone, with the roots of the other repositories that it names. The
+   long brief is for a job without such a page. It holds one job, its limits, where to look, when it is done and when to stop
    (a subagent: 30 minutes or two compactions, `roles.md` §The Governing Principle), the form and
    length of the answer, and your name, and that you run on its computer, where you do.
    Write out each limit in words, not a rule's name: what it may not touch, what it may only read,

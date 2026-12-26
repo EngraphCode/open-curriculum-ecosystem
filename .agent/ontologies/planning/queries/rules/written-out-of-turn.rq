@@ -15,5 +15,5 @@ WHERE {
     plan:place ?place .
   FILTER(?place < ?own)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("This delivery plan is `", REPLACE(STR(?now), "^.*#", ""), "`, and one that comes before it in the order of their strategic plan is still `named`: ", STR(?earlier), ". Put the `state` back to what it was, or make a new plan `named`, and take up that one first. Where this one truly has to come first, change the `place` of each: an agreed plan then needs a new yes. Where that one is no longer wanted, end it as `stopped`.") AS ?message)
+  BIND(CONCAT("This delivery plan is `", REPLACE(STR(?now), "^.*#", ""), "`, and one that comes before it in the order of their strategic plan is still `named`: ", STR(?earlier), ". Put the `state` back to what it was, or make a new plan `named`, and take up that one first. Where this one truly has to come first, change the `place` of each: an agreed plan then needs a new yes. Where that one is no longer wanted, take its file out, with the reason in a decision record: as `stopped` it would count against the `appetite`. If the human engineer agreed to it, ask them first, and with their new agreement make it `stopped`.") AS ?message)
 }

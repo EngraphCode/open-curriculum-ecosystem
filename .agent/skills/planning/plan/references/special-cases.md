@@ -90,5 +90,5 @@ The runner runs each `command` as it stands and writes only the files that `writ
 - **Each path that a step or a command speaks of is one that the card names:** in `writes`, in `documents`, as a `script`, or in the `runs` of a
   proof. A folder in `documents` covers what lies in it.
 
-The check sees that the path of a file stands in the command of a proof. It cannot see whether that command reads the file, which question 3 asks, nor what a variable, a
-pattern or a word in quotes stands for, which question 5 asks.
+The check sees that the path of a file stands in the command of a proof. It cannot see whether that command reads the file, which question 3 asks, nor a file named
+with no folder before it in a command, nor what a variable, a pattern or a word in quotes stands for, which question 5 asks.

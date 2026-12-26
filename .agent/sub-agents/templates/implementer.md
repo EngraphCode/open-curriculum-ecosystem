@@ -126,10 +126,12 @@ committed with it, and its command and that file are named in your log at once a
 report, so the coordinator can inspect it.
 
 Your job ends once your push has landed and your pull request is marked ready, with its review
-posted where the brief asks you for that, or where the brief says. Report and end then: GitHub's
-checks and the merge are the coordinator's, who has then taken the pull request on. Where you still
-owe reviewer sweeps, the job ends before the push, whatever the brief says; a progress log on a
-branch of another repository is still pushed.
+posted where the brief asks you for that, or where the brief says. Where your job is a work plan of
+a delivery plan, leave the pull request a draft, unless the brief says otherwise, and end once your
+push has landed: whoever runs the delivery plan has it marked ready when every job in it has ended.
+Report and end then: GitHub's checks and the merge are the coordinator's, who has then taken the
+pull request on. Where you still owe reviewer sweeps, the job ends before the push, whatever the
+brief says; a progress log on a branch of another repository is still pushed.
 
 ## How the Work Is Done
 
