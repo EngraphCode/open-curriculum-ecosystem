@@ -45,6 +45,7 @@ plan:Mark a owl:Class .
 plan:markOf a owl:ObjectProperty .
 plan:textMark a owl:DatatypeProperty .
 plan:agreementMark a owl:DatatypeProperty .
+plan:outlineMark a owl:DatatypeProperty .
 `;
 
 const ontology = unwrap(
@@ -237,7 +238,7 @@ describe('what the marks of a plan leave out', () => {
     const [before, after] = [await markOf(PLAN_TEXT), await markOf(changed(from, to))];
 
     expect(after?.text).not.toBe(before?.text);
-    expect(after?.agreement[0]).not.toBe(before?.agreement[0]);
+    expect(after?.agreement).not.toBe(before?.agreement);
   });
 });
 
@@ -252,7 +253,7 @@ async function areAlike(one: string, other: string): Promise<boolean> {
   const [a, b] = [await markOf(one), await markOf(other)];
   expect(a).toBeDefined();
   expect(b).toBeDefined();
-  expect(a?.text === b?.text).toBe(a?.agreement[0] === b?.agreement[0]);
+  expect(a?.text === b?.text).toBe(a?.agreement === b?.agreement);
   return a?.text === b?.text;
 }
 
@@ -376,9 +377,9 @@ They agree.
     .concat('\n## Who gains\n\n- Each reader.\n');
 
   it('stays when the outline that he agreed to is written out, and nothing in it changes', async () => {
-    const agreed = (await markOf(outline))?.agreement[0];
+    const agreed = (await markOf(outline))?.agreement;
 
-    expect((await markOf(writtenOut))?.agreement).toContain(agreed);
+    expect((await markOf(writtenOut))?.outline).toBe(agreed);
   });
 
   it.each([
@@ -386,16 +387,16 @@ They agree.
     ['its place', 'place: 1', 'place: 2'],
     ['its parent', 'of: a list', 'of: a page'],
   ])('is another when %s changes', async (_what, from, to) => {
-    const agreed = (await markOf(outline))?.agreement[0];
+    const agreed = (await markOf(outline))?.agreement;
 
-    expect((await markOf(changed(from, to, writtenOut)))?.agreement).not.toContain(agreed);
+    expect((await markOf(changed(from, to, writtenOut)))?.outline).not.toBe(agreed);
   });
 
   it('does not let a plan that was agreed in full lose a part', async () => {
-    const agreed = (await markOf(writtenOut))?.agreement[0];
+    const agreed = (await markOf(writtenOut))?.agreement;
 
     expect(
       (await markOf(changed('text: They load', 'text: They are there', writtenOut)))?.agreement,
-    ).not.toContain(agreed);
+    ).not.toBe(agreed);
   });
 });

@@ -168,10 +168,12 @@ function ownEdits(head: Head, version: string, isCard: boolean): readonly Edit[]
 
 /** The type of a job card, which is another card once its text is another, so that its id is its version. */
 const CARD = 'JobCard';
-/** An agreement to a plan of this type is to its state too, which the mark of its whole text covers. */
-const STRATEGIC = 'StrategicPlan';
 /** A plan in this state is no more than its outline, so that is what an agreement to it is to. */
 const NAMED = 'named';
+
+/** The mark of what an agreement covers that is given to a plan as it now stands. */
+const markAgreed = (head: Head, { text, agreement = text, outline = text }: Marks): string =>
+  textOf(pairOf(head.fields, 'state')) === NAMED ? outline : agreement;
 
 /** The front matter that a version can be put into, or nothing where the plan's own is no single value. */
 function headForVersion(text: string): Head | undefined {
@@ -187,25 +189,16 @@ function headForVersion(text: string): Head | undefined {
  * and that of what is agreed, where an agreement asks for it. A version that an agreement already
  * has is his, and is left alone.
  */
-function withVersions(
-  text: string,
-  head: Head,
-  { text: ofText, agreement }: Marks,
-  mint: Mint,
-): string {
+function withVersions(text: string, head: Head, marks: Marks, mint: Mint): string {
   const field = (name: string): Pair | undefined => pairOf(head.fields, name);
   const own = textOf(field('version'));
-  const type = textOf(field('type'));
-  const isCard = type === CARD;
-  const [ofSubstance, ofOutline] = agreement;
-  const ofPlan = textOf(field('state')) === NAMED ? ofOutline : ofSubstance;
-  const agreed = type === STRATEGIC ? ofText : ofPlan;
-  const isOfThisText = markIn(own) === ofText && (!isCard || textOf(field('id')) === own);
+  const isCard = textOf(field('type')) === CARD;
+  const isOfThisText = markIn(own) === marks.text && (!isCard || textOf(field('id')) === own);
   const agreements = field('agreed')?.value;
   const places = isNode(agreements) ? toBeGiven(agreements, 'version', head) : [];
   return edited(text, [
-    ...places.map((place) => ({ ...place, text: versionOf(agreed, mint) })),
-    ...(isOfThisText ? [] : ownEdits(head, versionOf(ofText, mint), isCard)),
+    ...places.map((place) => ({ ...place, text: versionOf(markAgreed(head, marks), mint) })),
+    ...(isOfThisText ? [] : ownEdits(head, versionOf(marks.text, mint), isCard)),
   ]);
 }
 

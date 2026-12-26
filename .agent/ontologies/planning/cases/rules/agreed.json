@@ -15,7 +15,7 @@
             },
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8d69-0302b00dadf5\n",
+              "from": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n",
               "to": ""
             }
           ]
@@ -101,7 +101,7 @@
             },
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8d69-0302b00dadf5\n",
+              "from": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n",
               "to": ""
             }
           ]
@@ -118,7 +118,7 @@
         [
           {
             "in": "example/strategic-plans/first-loans.md",
-            "from": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8d69-0302b00dadf5\n",
+            "from": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n",
             "to": ""
           }
         ],
@@ -130,7 +130,7 @@
           },
           {
             "in": "example/strategic-plans/first-loans.md",
-            "from": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8d69-0302b00dadf5\n",
+            "from": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n",
             "to": ""
           },
           {
@@ -289,6 +289,9 @@
               "agree": "example/delivery-plans/book.md"
             },
             {
+              "mainHeldThis": true
+            },
+            {
               "copy": "example/work-plans/label.md",
               "to": "example/work-plans/more.md",
               "title": "One more job"
@@ -434,6 +437,11 @@
               "in": "example/strategic-plans/more.md",
               "from": "state: sketch",
               "to": "state: active"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "A tool that is lent can be found.",
+              "to": "A tool that is lent is found on most days."
             }
           ]
         },
@@ -444,12 +452,274 @@
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "    version: 01a2b014-6a93-71e1-8d69-0302b00dadf5\n",
-              "to": "    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n"
+              "from": "    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c\n",
+              "to": "    version: 01a2b014-6a93-71e1-8d69-0302b00dadf5\n"
             },
             {
               "keep": "agreement",
               "of": "example/strategic-plans/first-loans.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/more.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more.md",
+              "title": "More loans"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "place: 1",
+              "to": "place: 2"
+            },
+            {
+              "agree": "example/strategic-plans/more.md"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: active",
+              "to": "state: done"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "A tool that is lent can be found.",
+              "to": "A tool that is lent is found on most days."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
+            },
+            {
+              "agree": "example/delivery-plans/book.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: named\n",
+              "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Somebody asks.\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "One thing that",
+              "to": "Something that"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/vision.md",
+              "from": "723b-8da6-dbeae72a9d6c",
+              "to": "723b-8e8a-a07c9d880e34"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/vision.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/vision.md",
+              "from": "723b-8da6-dbeae72a9d6c",
+              "to": "723b-8e8a-a07c9d880e34"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/vision.md"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "7561-8280-7c3443f9d747",
+              "to": "7561-856c-924088b2e623"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/initiatives/borrowing.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "7fb3-8fe9-83630e3f490b",
+              "to": "7fb3-848d-38bbbf6f023d"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
+            },
+            {
+              "agree": "example/delivery-plans/book.md"
+            },
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/more.md",
+              "title": "One more job"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "plan: {shelf}",
+              "to": "plan: {book}"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/more.md"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "b0000009-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-000000000035\n    path: example/shelf/more.md"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "state: done",
+              "to": "state: open"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: named\n",
+              "to": "state: written\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "agreed:\n",
+              "to": "checkpoints:\n  - id: {new1}\n    when: after first work plan\n    after:\n      id: {new2}\n      plan: b0000009-0000-7000-8000-000000000018\n  - id: {new3}\n    when: tripwire\n    limit:\n      id: {new4}\n      stopping_criterion: {book-s}\n  - id: {new5}\n    when: before pull request\n    before:\n      id: {new6}\n      pull_request: {new7}\nstages:\n  - id: {new8}\n    place: 1\n    pull_requests:\n      - id: {new7}\n        place: 1\n        work_plans:\n          - id: 01a2b000-0000-7000-8000-00000000fff1\n            plan: b0000009-0000-7000-8000-000000000018\nagreed:\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
+            },
+            {
+              "agree": "example/delivery-plans/book.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/more.md",
+              "title": "One more job"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "plan: {shelf}",
+              "to": "plan: {book}"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/more.md"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "b0000009-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-000000000035\n    path: example/shelf/more.md"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "state: done",
+              "to": "state: open"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: named\n",
+              "to": "state: written\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "agreed:\n",
+              "to": "checkpoints:\n  - id: {new1}\n    when: after first work plan\n    after:\n      id: {new2}\n      plan: b0000009-0000-7000-8000-000000000018\n  - id: {new3}\n    when: tripwire\n    limit:\n      id: {new4}\n      stopping_criterion: {book-s}\n  - id: {new5}\n    when: before pull request\n    before:\n      id: {new6}\n      pull_request: {new7}\nstages:\n  - id: {new8}\n    place: 1\n    pull_requests:\n      - id: {new7}\n        place: 1\n        work_plans:\n          - id: 01a2b000-0000-7000-8000-00000000fff1\n            plan: b0000009-0000-7000-8000-000000000018\nagreed:\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n",
+              "to": "  - id: b0000009-0000-7000-8000-0000000000aa\n    at: 2026-01-09T09:00:00Z\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n",
+              "to": "judged_by: a reviewer\nagreed:\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "judged_by: a reviewer\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "One thing that",
+              "to": "Something that"
             }
           ]
         }
@@ -463,6 +733,9 @@
           },
           {
             "agree": "example/delivery-plans/book.md"
+          },
+          {
+            "mainHeldThis": true
           },
           {
             "copy": "example/work-plans/label.md",
@@ -567,6 +840,9 @@
             "agree": "example/delivery-plans/book.md"
           },
           {
+            "mainHeldThis": true
+          },
+          {
             "in": "example/delivery-plans/book.md",
             "from": "state: named\n",
             "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Somebody asks.\n"
@@ -609,22 +885,138 @@
         ],
         [
           {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more.md",
+            "title": "More loans"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: active\nplace: 1",
+            "to": "state: sketch\nplace: 2"
+          },
+          {
+            "agree": "example/strategic-plans/more.md"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: sketch",
+            "to": "state: active"
+          }
+        ],
+        [
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more.md",
+            "title": "More loans"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "place: 1",
+            "to": "place: 2"
+          },
+          {
+            "agree": "example/strategic-plans/more.md"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: active",
+            "to": "state: done"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    text: Nobody has used it after two open mornings.\n",
+            "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
+          },
+          {
+            "copy": "example/work-plans/label.md",
+            "to": "example/work-plans/more.md",
+            "title": "One more job"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "plan: {shelf}",
+            "to": "plan: {book}"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/more.md"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "b0000009-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-000000000035\n    path: example/shelf/more.md"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "state: done",
+            "to": "state: open"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "state: named\n",
+            "to": "state: written\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "agreed:\n",
+            "to": "checkpoints:\n  - id: {new1}\n    when: after first work plan\n    after:\n      id: {new2}\n      plan: b0000009-0000-7000-8000-000000000018\n  - id: {new3}\n    when: tripwire\n    limit:\n      id: {new4}\n      stopping_criterion: {book-s}\n  - id: {new5}\n    when: before pull request\n    before:\n      id: {new6}\n      pull_request: {new7}\nstages:\n  - id: {new8}\n    place: 1\n    pull_requests:\n      - id: {new7}\n        place: 1\n        work_plans:\n          - id: 01a2b000-0000-7000-8000-00000000fff1\n            plan: b0000009-0000-7000-8000-000000000018\nagreed:\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "agreed:\n",
+            "to": "judged_by: a reviewer\nagreed:\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "judged_by: a reviewer\n",
+            "to": ""
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "agreed:\n",
+            "to": "judged_by: a reviewer\nagreed:\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "judged_by: a reviewer\n",
+            "to": ""
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "One thing that",
+            "to": "Something that"
+          }
+        ],
+        [
+          {
             "in": "example/delivery-plans/book.md",
             "from": "    text: Nobody has used it after two open mornings.\n",
             "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
           },
           {
             "agree": "example/delivery-plans/book.md"
-          },
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "state: named\n",
-            "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Somebody asks.\n"
-          },
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "One thing that",
-            "to": "Something that"
           }
         ]
       ]

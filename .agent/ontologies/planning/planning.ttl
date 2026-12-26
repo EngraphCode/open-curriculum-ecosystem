@@ -1076,7 +1076,14 @@ plan:textMark a owl:DatatypeProperty ;
 plan:agreementMark a owl:DatatypeProperty ;
   dcterms:identifier "01a2b00e-29db-765d-8ce1-f0814a1eab00" ;
   rdfs:label "agreement mark"@en ;
-  skos:definition "A mark that an agreement to a plan can carry. One is the text mark with `state` left out too. The other is of the outline alone, which is all that a plan that is only named has: its title, its parent, its place, its intent and the criteria that it advances. An agreement to a strategic plan carries the text mark instead, since it is an agreement to its state too."@en ;
+  skos:definition "The mark that an agreement to a plan carries: the text mark with `state` left out too, so that every part of the plan is in it, its stages and its checkpoints among them. A part has none."@en ;
+  rdfs:domain plan:MarkOfPart ;
+  rdfs:range xsd:string .
+
+plan:outlineMark a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b027-9a7b-7bb8-907e-68ab5ed6add3" ;
+  rdfs:label "outline mark"@en ;
+  skos:definition "The mark that an agreement carries to a delivery plan that was only named when he agreed. It is of the outline alone: its title, its parent, its place, its intent and the criteria that it advances. A part has none."@en ;
   rdfs:domain plan:MarkOfPart ;
   rdfs:range xsd:string .
 

@@ -86,11 +86,10 @@ export interface Marks {
    * that it holds is named there by its id, and has a mark of its own.
    */
   readonly text: string;
-  /**
-   * The marks that an agreement to a plan may carry: of its text without its `state`, and of what
-   * its outline holds. A part has none.
-   */
-  readonly agreement: readonly string[];
+  /** That of what an agreement to a plan covers: its text without its `state`. A part has none. */
+  readonly agreement?: string;
+  /** That of what a plan holds that is only named. A part has none. */
+  readonly outline?: string;
 }
 
 const digestOf = (said: unknown): string => markOfExactText(JSON.stringify(said));
@@ -188,10 +187,8 @@ const isSaid = (property: string): boolean =>
 function marksOfWhole(address: string, marker: Marker): Marks {
   return {
     text: marker.markOf(address, isSaid),
-    agreement: [
-      marker.markOf(address, (property) => isSaid(property) && !STATE.has(property)),
-      marker.markOf(address, (property) => OUTLINE.has(property)),
-    ],
+    agreement: marker.markOf(address, (property) => isSaid(property) && !STATE.has(property)),
+    outline: marker.markOf(address, (property) => OUTLINE.has(property)),
   };
 }
 
@@ -212,9 +209,7 @@ export function marksOf(
     .map(({ object }) => object.value);
   return new Map([
     ...[...marker.wholes].map((address) => [address, marksOfWhole(address, marker)] as const),
-    ...parts.map(
-      (address) => [address, { text: marker.markOf(address, () => true), agreement: [] }] as const,
-    ),
+    ...parts.map((address) => [address, { text: marker.markOf(address, () => true) }] as const),
   ]);
 }
 
@@ -223,7 +218,7 @@ export function marksOf(
  * The node is named by the id of what it marks, so it has one name today and on main.
  */
 export function markFacts(marks: ReadonlyMap<string, Marks>): readonly Quad[] {
-  return [...marks].flatMap(([address, { text, agreement }]) => {
+  return [...marks].flatMap(([address, { text, agreement, outline }]) => {
     const beside = namedNode(`${PLANNING}/mark/${address.slice(PLAN_BASE.length)}`);
     const says = (property: string, mark: string): Quad =>
       quad(beside, namedNode(PLAN + property), literal(mark));
@@ -231,7 +226,8 @@ export function markFacts(marks: ReadonlyMap<string, Marks>): readonly Quad[] {
       quad(beside, namedNode(RDF_TYPE), namedNode(`${PLAN}MarkOfPart`)),
       quad(beside, namedNode(`${PLAN}markOf`), namedNode(address)),
       says('textMark', text),
-      ...agreement.map((mark) => says('agreementMark', mark)),
+      ...(agreement === undefined ? [] : [says('agreementMark', agreement)]),
+      ...(outline === undefined ? [] : [says('outlineMark', outline)]),
     ];
   });
 }

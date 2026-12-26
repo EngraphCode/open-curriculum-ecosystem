@@ -1,20 +1,29 @@
-# Compares the mark in the version that was agreed with the marks of the plan as it stands and of its outline, for each plan that has not ended.
+# Compares the mark in the version that was agreed with that of the plan as it stands, and with that of its outline where the agreement is to a delivery plan that was only named.
 PREFIX plan: <https://example.org/oce/planning#>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?subject plan:hasAgreement/plan:agreesTo ?agreed .
+  ?subject plan:hasAgreement ?agreement .
+  ?agreement plan:agreesTo ?agreed .
   BIND(STRAFTER(STR(?agreed), "/planning/version/") AS ?uuid)
   FILTER NOT EXISTS {
-    { ?marks plan:markOf ?subject ; plan:agreementMark ?mark . FILTER NOT EXISTS { ?subject a plan:StrategicPlan } }
+    ?marks plan:markOf ?subject .
+    { ?marks plan:agreementMark ?mark }
     UNION
-    { ?subject a plan:StrategicPlan . ?marks plan:markOf ?subject ; plan:textMark ?mark }
+    {
+      ?subject a plan:DeliveryPlan .
+      ?marks plan:outlineMark ?mark .
+      { ?subject plan:state plan:named }
+      UNION
+      {
+        # The main branch has this agreement already, which it could only take in while the plan was named.
+        ?yes plan:markOf ?agreement ; plan:textMark ?text .
+        GRAPH plan:onMain { ?subject plan:hasAgreement ?agreement . ?yes plan:textMark ?text }
+      }
+    }
     FILTER(CONCAT(SUBSTR(?uuid, 20, 4), SUBSTR(?uuid, 25)) = CONCAT("8", ?mark))
   }
-  FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
   BIND(sh:Violation AS ?severity)
-  BIND("The plan has changed since it was agreed. Ask him to agree to it as it stands, or put back what he agreed." AS ?message)
+  BIND("This plan is not what the human engineer agreed to: the mark in the `version` of `agreed` is not that of the plan as it now stands. His agreement covers everything in a plan but its `state`, and that of a plan that has ended too. Put back what he agreed. If the plan has to change, ask him to agree to it as it now stands. Then write that agreement in place of the old one, with `id: new`, the time of his words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`. An agreement to a delivery plan that was only `named` goes to the main branch before the rest of the plan is written." AS ?message)
 }

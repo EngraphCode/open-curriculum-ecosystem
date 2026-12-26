@@ -59,7 +59,8 @@ rule and one state, so a state that is added needs a reason too. The rule `state
 
 Each plan, record and part has a `plan:MarkOfPart` beside it, with its `plan:textMark`. It is worked out from what is
 stated and not from how the file is typed, in one way for today and for `plan:onMain`, so a rule finds what changed by
-comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`.
+comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`,
+which is of all but the `state`. An agreement to a delivery plan that is only named carries a `plan:outlineMark`.
 `--stamp` writes both. The program that runs the cases stamps each plan that a case changes, so a case says only what it
 changes.
 

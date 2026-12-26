@@ -25,7 +25,7 @@ criteria:
 agreed:
   - id: 01a2b000-0000-7000-8000-00000000000f
     at: 2026-01-06T09:00:00Z
-    version: 01a2b014-6a93-71e1-8d69-0302b00dadf5
+    version: 01a2b014-6a93-71e1-8bc3-a43e434d744c
 ---
 
 # The first loans

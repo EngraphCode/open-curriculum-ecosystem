@@ -34,14 +34,15 @@ rule:state-step-no-other a sh:NodeShape ;
 
 rule:mark-whole a sh:NodeShape ;
   dcterms:identifier "01a2b00e-29db-7e41-838c-bbb9a53b9d54" ;
-  rdfs:comment "Counts what each set of marks is of, and its text marks, and reads the form of every mark." ;
+  rdfs:comment "Counts what each set of marks is of, and its marks of each kind, and reads the form of every mark." ;
   sh:targetClass plan:MarkOfPart ;
   sh:node [ sh:property
     [ sh:path plan:markOf ; sh:minCount 1 ; sh:maxCount 1 ] ,
     [ sh:path plan:textMark ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{15}$" ] ,
-    [ sh:path plan:agreementMark ; sh:pattern "^[0-9a-f]{15}$" ] ] ;
+    [ sh:path plan:agreementMark ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{15}$" ] ,
+    [ sh:path plan:outlineMark ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{15}$" ] ] ;
   sh:severity sh:Violation ;
-  sh:message "Marks are of one plan or part, with one `plan:textMark`, and each mark is fifteen hexadecimal digits. The ontology or the program is at fault, and no plan." .
+  sh:message "Marks are of one plan or part, with one `plan:textMark`, and one `plan:agreementMark` and one `plan:outlineMark` at most. Each mark is fifteen hexadecimal digits. The ontology or the program is at fault, and no plan." .
 
 rule:mark-no-other a sh:NodeShape ;
   dcterms:identifier "01a2b00e-29db-7ae0-86c9-c941f21837ae" ;
@@ -49,7 +50,7 @@ rule:mark-no-other a sh:NodeShape ;
   sh:targetClass plan:MarkOfPart ;
   sh:closed true ;
   sh:ignoredProperties (
-    rdf:type plan:markOf plan:textMark plan:agreementMark
+    rdf:type plan:markOf plan:textMark plan:agreementMark plan:outlineMark
   ) ;
   sh:severity sh:Violation ;
-  sh:message "Of marks only what they are of, the text mark and the agreement marks are said. The ontology or the program is at fault, and no plan." .
+  sh:message "Of marks only what they are of, the text mark, the agreement mark and the outline mark are said. The ontology or the program is at fault, and no plan." .

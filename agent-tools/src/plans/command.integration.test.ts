@@ -63,7 +63,7 @@ const withNoRule: Tree = {
 
 /** What is said while the vocabulary of the samples has no terms for the marks. */
 const WAITS_FOR_TERMS =
-  'The ontology has no term yet for what was found out as MarkOfPart, agreementMark, markOf, textMark, so no rule can ask for it.';
+  'The ontology has no term yet for what was found out as MarkOfPart, agreementMark, markOf, outlineMark, textMark, so no rule can ask for it.';
 
 /** What is printed of a repository of which main had no lists yet. */
 const comparedWithMain = (repository: string): readonly string[] => [
