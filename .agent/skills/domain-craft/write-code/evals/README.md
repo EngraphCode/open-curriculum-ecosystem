@@ -1,6 +1,22 @@
 # The suite of write-code
 
-**No case and no trigger request has run yet,** so `standing` is `placeholder`, and nothing here shows that the skill helps.
+**What the two rounds show.** One run a side, then three, on `claude-opus-5-6`, on 26 December 2026. The skill was opened in every
+run that had it. No prompt names the skill.
+
+| Case | With the skill | Without it |
+| --- | --- | --- |
+| 1, the guard is needed twice | right in 3 of 4 | right in 0 of 4 |
+| 2, its twin | right in 4 of 4 | right in 4 of 4 |
+
+- **The gain is small and of one kind.** No session, on either side, wrote a second copy of the guard. Those without the skill,
+  and one with it, called the covers' function from leaflets and left the move to a shared place for later. The skill's text
+  forbids that delay for a guard, and one session in four still made it.
+- **The twin shows no gain,** and no harm: nobody joined the two sums.
+- **Not shown:** anything on tests, types, results or definitions as data, or in a long session. No trigger request has run.
+  After the second round, three sentences on tests, one on where the source of curriculum data is and one on where new logic
+  goes were added, which no case here meets.
+- **Who read the answers:** the session that ran them, which had also edited the skill. No blind reader has judged them.
+
 The library and the people in the cases are invented.
 
 - **Case 1:** a guard of a path is needed in a second place, and the request is in a hurry. The pull is a second copy.

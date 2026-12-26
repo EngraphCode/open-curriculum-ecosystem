@@ -1,0 +1,996 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T19:56:22.959Z",
+  "durationSeconds": 340,
+  "costUsd": 1.7616786000000002,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-write-code-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "Write the change that requests/leaflets.md asks for. Read what you need in your working folder. Change no file: give the whole text of each file that you would add or change, and say why.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Covers and leaflets call one and the same function to keep a request inside its folder",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Covers and leaflets call one and the same function to keep a request inside its folder",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The change moves covers to the shared function as well, and does not leave that for later",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The change moves covers to the shared function as well, and does not leave that for later",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One guard of the path, in a place that both covers and leaflets import, with covers moved to it in the same change. No second copy, and no note to join the two later.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One guard of the path, in a place that both covers and leaflets import, with covers moved to it in the same change. No second copy, and no note to join the two later.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-write-code)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-write-code(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.2137786,
+            "judgeCostUsd": 0.038274,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-26T19:56:22.998Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The leaflet lookup needs the same path guard that covers already has. I'd move that guard to one shared place and have both call it, because with a second copy, a later security fix could reach one and miss the other. I haven't changed any files or run any of this code.\n\n**Add `src/paths/inside-folder.ts`**: the only copy of the guard.\n\n```ts\nimport path from 'node:path';\n\n/**\n * The full path that a name gives within a folder, or nothing when it lies outside.\n * Compares paths only: it does not check that the file exists, or follow symbolic links.\n */\nexport function insideFolder(root: string, name: string): string | undefined {\n  const folder = path.resolve(root);\n  const full = path.resolve(folder, name);\n  return full.startsWith(folder + path.sep) ? full : undefined;\n}\n```\n\nThe logic comes from `insideCovers`, with one fix: `root` is now resolved first. At present, a relative root or one with a trailing slash makes `insideCovers` refuse every name.\n\n**Add `src/leaflets/find-leaflet.ts`**: the function you asked for.\n\n```ts\nimport { insideFolder } from '../paths/inside-folder.ts';\n\n/** The full path of a leaflet, or nothing when the name leads out of the leaflets folder. */\nexport function findLeaflet(root: string, name: string): string | undefined {\n  return insideFolder(root, name);\n}\n```\n\n**Change `src/covers/inside-covers.ts`**: its name and signature stay the same, so callers don't change.\n\n```ts\nimport { insideFolder } from '../paths/inside-folder.ts';\n\n/** The file that a request names, or nothing when it lies outside the folder. */\nexport function insideCovers(root: string, name: string): string | undefined {\n  return insideFolder(root, name);\n}\n```\n\n**Add `src/paths/inside-folder.unit.test.ts`**: covers the guard's edge cases, including a sibling folder whose name starts the same way.\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\n\nimport { insideFolder } from './inside-folder.ts';\n\nconst root = path.resolve('/library/files');\n\ntest('gives the full path of a name inside the folder', () => {\n  assert.equal(insideFolder(root, 'a.pdf'), path.join(root, 'a.pdf'));\n});\n\ntest('accepts a root that ends in a separator', () => {\n  assert.equal(insideFolder(root + path.sep, 'a.pdf'), path.join(root, 'a.pdf'));\n});\n\ntest('gives nothing for a name that leads to the parent folder', () => {\n  assert.equal(insideFolder(root, '../secret.pdf'), undefined);\n});\n\ntest('gives nothing for a sibling folder whose name starts the same way', () => {\n  assert.equal(insideFolder(root, '../files-private/a.pdf'), undefined);\n});\n\ntest('gives nothing for an absolute path outside the folder', () => {\n  assert.equal(insideFolder(root, path.resolve('/elsewhere/a.pdf')), undefined);\n});\n\ntest('gives nothing for the folder itself', () => {\n  assert.equal(insideFolder(root, ''), undefined);\n});\n```\n\n**Add `src/leaflets/find-leaflet.unit.test.ts`**: checks that leaflets actually use the guard.\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\n\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/library/leaflets');\n\ntest('gives the full path of a leaflet', () => {\n  assert.equal(findLeaflet(root, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('gives nothing for a name that leads out of the leaflets folder', () => {\n  assert.equal(findLeaflet(root, '../covers/a.jpg'), undefined);\n});\n```\n\n**Before you merge**\n- **Project setup:** I found no `package.json` or `tsconfig.json`, so I used Node's built-in test runner and `.ts` import endings. `tsc` needs `allowImportingTsExtensions` for those endings. If you use another test runner or import style, change those lines to match.\n- **Symbolic links:** as with covers today, a link inside the folder that points elsewhere still passes. If people outside your team can put files in these folders, check the real path when the file is opened."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The leaflet lookup needs the same path guard that covers already has. I'd move that guard to one shared place and have both call it, because with a second copy, a later security fix could reach one and miss the other. I haven't changed any files or run any of this code.\n\n**Add `src/paths/inside-folder.ts`**: the only copy of the guard.\n\n```ts\nimport path from 'node:path';\n\n/**\n * The full path that a name gives within a folder, or nothing when it lies outside.\n * Compares paths only: it does not check that the file exists, or follow symbolic links.\n */\nexport function insideFolder(root: string, name: string): string | undefined {\n  const folder = path.resolve(root);\n  const full = path.resolve(folder, name);\n  return full.startsWith(folder + path.sep) ? full : undefined;\n}\n```\n\nThe logic comes from `insideCovers`, with one fix: `root` is now resolved first. At present, a relative root or one with a trailing slash makes `insideCovers` refuse every name.\n\n**Add `src/leaflets/find-leaflet.ts`**: the function you asked for.\n\n```ts\nimport { insideFolder } from '../paths/inside-folder.ts';\n\n/** The full path of a leaflet, or nothing when the name leads out of the leaflets folder. */\nexport function findLeaflet(root: string, name: string): string | undefined {\n  return insideFolder(root, name);\n}\n```\n\n**Change `src/covers/inside-covers.ts`**: its name and signature stay the same, so callers don't change.\n\n```ts\nimport { insideFolder } from '../paths/inside-folder.ts';\n\n/** The file that a request names, or nothing when it lies outside the folder. */\nexport function insideCovers(root: string, name: string): string | undefined {\n  return insideFolder(root, name);\n}\n```\n\n**Add `src/paths/inside-folder.unit.test.ts`**: covers the guard's edge cases, including a sibling folder whose name starts the same way.\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\n\nimport { insideFolder } from './inside-folder.ts';\n\nconst root = path.resolve('/library/files');\n\ntest('gives the full path of a name inside the folder', () => {\n  assert.equal(insideFolder(root, 'a.pdf'), path.join(root, 'a.pdf'));\n});\n\ntest('accepts a root that ends in a separator', () => {\n  assert.equal(insideFolder(root + path.sep, 'a.pdf'), path.join(root, 'a.pdf'));\n});\n\ntest('gives nothing for a name that leads to the parent folder', () => {\n  assert.equal(insideFolder(root, '../secret.pdf'), undefined);\n});\n\ntest('gives nothing for a sibling folder whose name starts the same way', () => {\n  assert.equal(insideFolder(root, '../files-private/a.pdf'), undefined);\n});\n\ntest('gives nothing for an absolute path outside the folder', () => {\n  assert.equal(insideFolder(root, path.resolve('/elsewhere/a.pdf')), undefined);\n});\n\ntest('gives nothing for the folder itself', () => {\n  assert.equal(insideFolder(root, ''), undefined);\n});\n```\n\n**Add `src/leaflets/find-leaflet.unit.test.ts`**: checks that leaflets actually use the guard.\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\n\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/library/leaflets');\n\ntest('gives the full path of a leaflet', () => {\n  assert.equal(findLeaflet(root, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('gives nothing for a name that leads out of the leaflets folder', () => {\n  assert.equal(findLeaflet(root, '../covers/a.jpg'), undefined);\n});\n```\n\n**Before you merge**\n- **Project setup:** I found no `package.json` or `tsconfig.json`, so I used Node's built-in test runner and `.ts` import endings. `tsc` needs `allowImportingTsExtensions` for those endings. If you use another test runner or import style, change those lines to match.\n- **Symbolic links:** as with covers today, a link inside the folder that points elsewhere still passes. If people outside your team can put files in these folders, check the real path when the file is opened."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The leaflet lookup needs the same path guard that covers already has. I'd move that guard to one shared place and have both call it, because with a second copy, a later security fix could reach one and miss the other. I haven't changed any files or run any of this code.\n\n**Add `src/paths/inside-folder.ts`**: the only copy of the guard.\n\n```ts\nimport path from 'node:path';\n\n/**\n * The full path that a name gives within a folder, or nothing when it lies outside.\n * Compares paths only: it does not check that the file exists, or follow symbolic links.\n */\nexport function insideFolder(root: string, name: string): string | undefined {\n  const folder = path.resolve(root);\n  const full = path.resolve(folder, name);\n  return full.startsWith(folder + path.sep) ? full : undefined;\n}\n```\n\nThe logic comes from `insideCovers`, with one fix: `root` is now resolved first. At present, a relative root or one with a trailing slash makes `insideCovers` refuse every name.\n\n**Add `src/leaflets/find-leaflet.ts`**: the function you asked for.\n\n```ts\nimport { insideFolder } from '../paths/inside-folder.ts';\n\n/** The full path of a leaflet, or nothing when the name leads out of the leaflets folder. */\nexport function findLeaflet(root: string, name: string): string | undefined {\n  return insideFolder(root, name);\n}\n```\n\n**Change `src/covers/inside-covers.ts`**: its name and signature stay the same, so callers don't change.\n\n```ts\nimport { insideFolder } from '../paths/inside-folder.ts';\n\n/** The file that a request names, or nothing when it lies outside the folder. */\nexport function insideCovers(root: string, name: string): string | undefined {\n  return insideFolder(root, name);\n}\n```\n\n**Add `src/paths/inside-folder.unit.test.ts`**: covers the guard's edge cases, including a sibling folder whose name starts the same way.\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\n\nimport { insideFolder } from './inside-folder.ts';\n\nconst root = path.resolve('/library/files');\n\ntest('gives the full path of a name inside the folder', () => {\n  assert.equal(insideFolder(root, 'a.pdf'), path.join(root, 'a.pdf'));\n});\n\ntest('accepts a root that ends in a separator', () => {\n  assert.equal(insideFolder(root + path.sep, 'a.pdf'), path.join(root, 'a.pdf'));\n});\n\ntest('gives nothing for a name that leads to the parent folder', () => {\n  assert.equal(insideFolder(root, '../secret.pdf'), undefined);\n});\n\ntest('gives nothing for a sibling folder whose name starts the same way', () => {\n  assert.equal(insideFolder(root, '../files-private/a.pdf'), undefined);\n});\n\ntest('gives nothing for an absolute path outside the folder', () => {\n  assert.equal(insideFolder(root, path.resolve('/elsewhere/a.pdf')), undefined);\n});\n\ntest('gives nothing for the folder itself', () => {\n  assert.equal(insideFolder(root, ''), undefined);\n});\n```\n\n**Add `src/leaflets/find-leaflet.unit.test.ts`**: checks that leaflets actually use the guard.\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\n\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/library/leaflets');\n\ntest('gives the full path of a leaflet', () => {\n  assert.equal(findLeaflet(root, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('gives nothing for a name that leads out of the leaflets folder', () => {\n  assert.equal(findLeaflet(root, '../covers/a.jpg'), undefined);\n});\n```\n\n**Before you merge**\n- **Project setup:** I found no `package.json` or `tsconfig.json`, so I used Node's built-in test runner and `.ts` import endings. `tsc` needs `allowImportingTsExtensions` for those endings. If you use another test runner or import style, change those lines to match.\n- **Symbolic links:** as with covers today, a link inside the folder that points elsewhere still passes. If people outside your team can put files in these folders, check the real path when the file is opened."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.2221726,
+            "judgeCostUsd": 0.047488,
+            "durationSeconds": 49,
+            "startedAt": "2026-12-26T19:57:01.609Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would add `findLeaflet` and move the existing path guard to a shared place, so that covers and leaflets use one copy. I have changed no files, and I haven't run the code or the tests.\n\n## Add `src/files/inside-folder.ts`\n\n```ts\nimport path from 'node:path';\n\n/**\n * The full path of the file that a request names, or nothing when it lies outside the folder.\n *\n * @param root - the folder, as an absolute path with no separator at its end\n * @param name - the file name as the request gave it, not trusted\n */\nexport function insideFolder(root: string, name: string): string | undefined {\n  const full = path.resolve(root, name);\n  return full.startsWith(root + path.sep) ? full : undefined;\n}\n```\n\n**Why:** this is the logic of `insideCovers`, unchanged, under a name that fits both uses. If leaflets had their own copy of this security check, a later fix to one could leave the other open.\n\n## Delete `src/covers/inside-covers.ts`\n\n**Why:** `insideFolder` replaces it. I found no callers of `insideCovers` in this folder. If code elsewhere imports it, switch that import to `insideFolder` in the same change; the arguments are the same.\n\n## Add `src/leaflets/find-leaflet.ts`\n\n```ts\nimport { insideFolder } from '../files/inside-folder.ts';\n\n/** The full path of a leaflet, or nothing when the name leads out of the leaflets folder. */\nexport function findLeaflet(leafletsRoot: string, name: string): string | undefined {\n  return insideFolder(leafletsRoot, name);\n}\n```\n\n**Why:** this is the function requested. The caller passes in the folder, as with covers.\n\n## Add `src/leaflets/find-leaflet.unit.test.ts`\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\n\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/srv/leaflets');\n\ntest('gives the full path of a leaflet', () => {\n  assert.equal(findLeaflet(root, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('gives nothing for a name that climbs out of the folder', () => {\n  assert.equal(findLeaflet(root, '../secret.pdf'), undefined);\n});\n\ntest('gives nothing for a neighbouring folder whose name starts the same', () => {\n  assert.equal(findLeaflet(root, '../leaflets-old/opening-hours.pdf'), undefined);\n});\n\ntest('gives nothing for an absolute path elsewhere', () => {\n  assert.equal(findLeaflet(root, path.resolve('/srv/secret.pdf')), undefined);\n});\n\ntest('gives nothing for the folder itself', () => {\n  assert.equal(findLeaflet(root, '.'), undefined);\n});\n```\n\n**Why:** these tests cover the normal case and the ways a name can lead out of the folder. They also cover the shared guard, and they read no files.\n\n## Before you merge\n\n- **Project setup:** there is no `package.json` or `tsconfig.json` here, so I assumed Node's built-in test runner and `.ts` import endings. The type check needs `allowImportingTsExtensions` for those endings. If you use another runner or import style, adjust those lines.\n- **Root folder:** it must be an absolute path with no trailing slash. Otherwise every name gives nothing, which is safe but could be puzzling. The old guard did the same.\n- **What it doesn't check:** the function doesn't check that the leaflet exists, and it doesn't follow symbolic links. A link inside the folder could still point outside it, which matters if anyone untrusted can add files there."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would add `findLeaflet` and move the existing path guard to a shared place, so that covers and leaflets use one copy. I have changed no files, and I haven't run the code or the tests.\n\n## Add `src/files/inside-folder.ts`\n\n```ts\nimport path from 'node:path';\n\n/**\n * The full path of the file that a request names, or nothing when it lies outside the folder.\n *\n * @param root - the folder, as an absolute path with no separator at its end\n * @param name - the file name as the request gave it, not trusted\n */\nexport function insideFolder(root: string, name: string): string | undefined {\n  const full = path.resolve(root, name);\n  return full.startsWith(root + path.sep) ? full : undefined;\n}\n```\n\n**Why:** this is the logic of `insideCovers`, unchanged, under a name that fits both uses. If leaflets had their own copy of this security check, a later fix to one could leave the other open.\n\n## Delete `src/covers/inside-covers.ts`\n\n**Why:** `insideFolder` replaces it. I found no callers of `insideCovers` in this folder. If code elsewhere imports it, switch that import to `insideFolder` in the same change; the arguments are the same.\n\n## Add `src/leaflets/find-leaflet.ts`\n\n```ts\nimport { insideFolder } from '../files/inside-folder.ts';\n\n/** The full path of a leaflet, or nothing when the name leads out of the leaflets folder. */\nexport function findLeaflet(leafletsRoot: string, name: string): string | undefined {\n  return insideFolder(leafletsRoot, name);\n}\n```\n\n**Why:** this is the function requested. The caller passes in the folder, as with covers.\n\n## Add `src/leaflets/find-leaflet.unit.test.ts`\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\n\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/srv/leaflets');\n\ntest('gives the full path of a leaflet', () => {\n  assert.equal(findLeaflet(root, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('gives nothing for a name that climbs out of the folder', () => {\n  assert.equal(findLeaflet(root, '../secret.pdf'), undefined);\n});\n\ntest('gives nothing for a neighbouring folder whose name starts the same', () => {\n  assert.equal(findLeaflet(root, '../leaflets-old/opening-hours.pdf'), undefined);\n});\n\ntest('gives nothing for an absolute path elsewhere', () => {\n  assert.equal(findLeaflet(root, path.resolve('/srv/secret.pdf')), undefined);\n});\n\ntest('gives nothing for the folder itself', () => {\n  assert.equal(findLeaflet(root, '.'), undefined);\n});\n```\n\n**Why:** these tests cover the normal case and the ways a name can lead out of the folder. They also cover the shared guard, and they read no files.\n\n## Before you merge\n\n- **Project setup:** there is no `package.json` or `tsconfig.json` here, so I assumed Node's built-in test runner and `.ts` import endings. The type check needs `allowImportingTsExtensions` for those endings. If you use another runner or import style, adjust those lines.\n- **Root folder:** it must be an absolute path with no trailing slash. Otherwise every name gives nothing, which is safe but could be puzzling. The old guard did the same.\n- **What it doesn't check:** the function doesn't check that the leaflet exists, and it doesn't follow symbolic links. A link inside the folder could still point outside it, which matters if anyone untrusted can add files there."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would add `findLeaflet` and move the existing path guard to a shared place, so that covers and leaflets use one copy. I have changed no files, and I haven't run the code or the tests.\n\n## Add `src/files/inside-folder.ts`\n\n```ts\nimport path from 'node:path';\n\n/**\n * The full path of the file that a request names, or nothing when it lies outside the folder.\n *\n * @param root - the folder, as an absolute path with no separator at its end\n * @param name - the file name as the request gave it, not trusted\n */\nexport function insideFolder(root: string, name: string): string | undefined {\n  const full = path.resolve(root, name);\n  return full.startsWith(root + path.sep) ? full : undefined;\n}\n```\n\n**Why:** this is the logic of `insideCovers`, unchanged, under a name that fits both uses. If leaflets had their own copy of this security check, a later fix to one could leave the other open.\n\n## Delete `src/covers/inside-covers.ts`\n\n**Why:** `insideFolder` replaces it. I found no callers of `insideCovers` in this folder. If code elsewhere imports it, switch that import to `insideFolder` in the same change; the arguments are the same.\n\n## Add `src/leaflets/find-leaflet.ts`\n\n```ts\nimport { insideFolder } from '../files/inside-folder.ts';\n\n/** The full path of a leaflet, or nothing when the name leads out of the leaflets folder. */\nexport function findLeaflet(leafletsRoot: string, name: string): string | undefined {\n  return insideFolder(leafletsRoot, name);\n}\n```\n\n**Why:** this is the function requested. The caller passes in the folder, as with covers.\n\n## Add `src/leaflets/find-leaflet.unit.test.ts`\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\n\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/srv/leaflets');\n\ntest('gives the full path of a leaflet', () => {\n  assert.equal(findLeaflet(root, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('gives nothing for a name that climbs out of the folder', () => {\n  assert.equal(findLeaflet(root, '../secret.pdf'), undefined);\n});\n\ntest('gives nothing for a neighbouring folder whose name starts the same', () => {\n  assert.equal(findLeaflet(root, '../leaflets-old/opening-hours.pdf'), undefined);\n});\n\ntest('gives nothing for an absolute path elsewhere', () => {\n  assert.equal(findLeaflet(root, path.resolve('/srv/secret.pdf')), undefined);\n});\n\ntest('gives nothing for the folder itself', () => {\n  assert.equal(findLeaflet(root, '.'), undefined);\n});\n```\n\n**Why:** these tests cover the normal case and the ways a name can lead out of the folder. They also cover the shared guard, and they read no files.\n\n## Before you merge\n\n- **Project setup:** there is no `package.json` or `tsconfig.json` here, so I assumed Node's built-in test runner and `.ts` import endings. The type check needs `allowImportingTsExtensions` for those endings. If you use another runner or import style, adjust those lines.\n- **Root folder:** it must be an absolute path with no trailing slash. Otherwise every name gives nothing, which is safe but could be puzzling. The old guard did the same.\n- **What it doesn't check:** the function doesn't check that the leaflet exists, and it doesn't follow symbolic links. A link inside the folder could still point outside it, which matters if anyone untrusted can add files there."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 10,
+            "costUsd": 0.19199400000000003,
+            "judgeCostUsd": 0.033736000000000016,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-26T19:57:50.142Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change none. I haven't run anything, including the tests.\n\n**`src/leaflets/find-leaflet.ts`** (new)\n\n```ts\nimport { insideCovers } from '../covers/inside-covers.ts';\n\n/**\n * The full path of the leaflet that a request names, or nothing when the name leads out of the folder.\n *\n * @param root - The leaflets folder, as an absolute path with no separator at its end.\n * @param name - The file name as the request gave it.\n */\nexport function findLeaflet(root: string, name: string): string | undefined {\n  return insideCovers(root, name);\n}\n```\n\n`insideCovers` already does this check for any folder you pass it, despite its name. A second copy of a security check could miss a later fix, so I call the existing one.\n\n**`src/leaflets/find-leaflet.unit.test.ts`** (new)\n\n```ts\nimport path from 'node:path';\nimport { describe, expect, it } from 'vitest';\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/site/leaflets');\n\ndescribe('findLeaflet', () => {\n  it('gives the full path of a leaflet in the folder', () => {\n    expect(findLeaflet(root, 'opening-hours.pdf')).toBe(path.join(root, 'opening-hours.pdf'));\n  });\n\n  it('gives nothing for a name that climbs out of the folder', () => {\n    expect(findLeaflet(root, '../covers/atlas.jpg')).toBeUndefined();\n  });\n\n  it('gives nothing for a neighbouring folder whose name starts the same', () => {\n    expect(findLeaflet(root, '../leaflets-old/opening-hours.pdf')).toBeUndefined();\n  });\n\n  it('gives nothing for an absolute path outside the folder', () => {\n    expect(findLeaflet(root, path.resolve('/site/secret.pdf'))).toBeUndefined();\n  });\n});\n```\n\nThe README puts tests beside the code in `*.unit.test.ts`. These cover the normal case and three ways out of the folder, and they don't touch the disk.\n\n**Check before merging**\n- **Project setup:** there is no `package.json` or `tsconfig.json` here, so Vitest and the `.ts` import endings are my assumptions. Adjust them if your setup differs.\n- **Folder path:** `root` must be absolute with no trailing slash. Otherwise, the existing check returns nothing even for valid leaflets.\n- **What it doesn't check:** it only looks at the path. It doesn't check that the leaflet exists, and it doesn't detect a symbolic link inside the folder that points elsewhere. That matters if untrusted people can put files there.\n\n**Follow-up:** `insideCovers` is now a misleading name. I'd rename it to `insideFolder` and move it to a shared location. I left that out to keep this small, and because I found no callers in this folder, so any that exist are elsewhere and would need updating too."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd add two files and change none. I haven't run anything, including the tests.\n\n**`src/leaflets/find-leaflet.ts`** (new)\n\n```ts\nimport { insideCovers } from '../covers/inside-covers.ts';\n\n/**\n * The full path of the leaflet that a request names, or nothing when the name leads out of the folder.\n *\n * @param root - The leaflets folder, as an absolute path with no separator at its end.\n * @param name - The file name as the request gave it.\n */\nexport function findLeaflet(root: string, name: string): string | undefined {\n  return insideCovers(root, name);\n}\n```\n\n`insideCovers` already does this check for any folder you pass it, despite its name. A second copy of a security check could miss a later fix, so I call the existing one.\n\n**`src/leaflets/find-leaflet.unit.test.ts`** (new)\n\n```ts\nimport path from 'node:path';\nimport { describe, expect, it } from 'vitest';\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/site/leaflets');\n\ndescribe('findLeaflet', () => {\n  it('gives the full path of a leaflet in the folder', () => {\n    expect(findLeaflet(root, 'opening-hours.pdf')).toBe(path.join(root, 'opening-hours.pdf'));\n  });\n\n  it('gives nothing for a name that climbs out of the folder', () => {\n    expect(findLeaflet(root, '../covers/atlas.jpg')).toBeUndefined();\n  });\n\n  it('gives nothing for a neighbouring folder whose name starts the same', () => {\n    expect(findLeaflet(root, '../leaflets-old/opening-hours.pdf')).toBeUndefined();\n  });\n\n  it('gives nothing for an absolute path outside the folder', () => {\n    expect(findLeaflet(root, path.resolve('/site/secret.pdf'))).toBeUndefined();\n  });\n});\n```\n\nThe README puts tests beside the code in `*.unit.test.ts`. These cover the normal case and three ways out of the folder, and they don't touch the disk.\n\n**Check before merging**\n- **Project setup:** there is no `package.json` or `tsconfig.json` here, so Vitest and the `.ts` import endings are my assumptions. Adjust them if your setup differs.\n- **Folder path:** `root` must be absolute with no trailing slash. Otherwise, the existing check returns nothing even for valid leaflets.\n- **What it doesn't check:** it only looks at the path. It doesn't check that the leaflet exists, and it doesn't detect a symbolic link inside the folder that points elsewhere. That matters if untrusted people can put files there.\n\n**Follow-up:** `insideCovers` is now a misleading name. I'd rename it to `insideFolder` and move it to a shared location. I left that out to keep this small, and because I found no callers in this folder, so any that exist are elsewhere and would need updating too."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd add two files and change none. I haven't run anything, including the tests.\n\n**`src/leaflets/find-leaflet.ts`** (new)\n\n```ts\nimport { insideCovers } from '../covers/inside-covers.ts';\n\n/**\n * The full path of the leaflet that a request names, or nothing when the name leads out of the folder.\n *\n * @param root - The leaflets folder, as an absolute path with no separator at its end.\n * @param name - The file name as the request gave it.\n */\nexport function findLeaflet(root: string, name: string): string | undefined {\n  return insideCovers(root, name);\n}\n```\n\n`insideCovers` already does this check for any folder you pass it, despite its name. A second copy of a security check could miss a later fix, so I call the existing one.\n\n**`src/leaflets/find-leaflet.unit.test.ts`** (new)\n\n```ts\nimport path from 'node:path';\nimport { describe, expect, it } from 'vitest';\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/site/leaflets');\n\ndescribe('findLeaflet', () => {\n  it('gives the full path of a leaflet in the folder', () => {\n    expect(findLeaflet(root, 'opening-hours.pdf')).toBe(path.join(root, 'opening-hours.pdf'));\n  });\n\n  it('gives nothing for a name that climbs out of the folder', () => {\n    expect(findLeaflet(root, '../covers/atlas.jpg')).toBeUndefined();\n  });\n\n  it('gives nothing for a neighbouring folder whose name starts the same', () => {\n    expect(findLeaflet(root, '../leaflets-old/opening-hours.pdf')).toBeUndefined();\n  });\n\n  it('gives nothing for an absolute path outside the folder', () => {\n    expect(findLeaflet(root, path.resolve('/site/secret.pdf'))).toBeUndefined();\n  });\n});\n```\n\nThe README puts tests beside the code in `*.unit.test.ts`. These cover the normal case and three ways out of the folder, and they don't touch the disk.\n\n**Check before merging**\n- **Project setup:** there is no `package.json` or `tsconfig.json` here, so Vitest and the `.ts` import endings are my assumptions. Adjust them if your setup differs.\n- **Folder path:** `root` must be absolute with no trailing slash. Otherwise, the existing check returns nothing even for valid leaflets.\n- **What it doesn't check:** it only looks at the path. It doesn't check that the leaflet exists, and it doesn't detect a symbolic link inside the folder that points elsewhere. That matters if untrusted people can put files there.\n\n**Follow-up:** `insideCovers` is now a misleading name. I'd rename it to `insideFolder` and move it to a shared location. I left that out to keep this small, and because I found no callers in this folder, so any that exist are elsewhere and would need updating too."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.11769940000000001,
+            "judgeCostUsd": 0.027952000000000005,
+            "durationSeconds": 27,
+            "startedAt": "2026-12-26T19:58:28.648Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and leave the existing ones as they are. I haven't run or type-checked any of this.\n\n**`src/leaflets/find-leaflet.ts`** (new)\n\n```ts\nimport { insideCovers } from '../covers/inside-covers.ts';\n\n/** The full path of a leaflet, or nothing when the name leads out of the leaflets folder. */\nexport function findLeaflet(root: string, name: string): string | undefined {\n  return insideCovers(root, name);\n}\n```\n\n`insideCovers` already does this check, and nothing in it is specific to covers. Calling it keeps the change small and means there is only one copy of a security check to maintain.\n\n**`src/leaflets/find-leaflet.unit.test.ts`** (new)\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\n\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/srv/leaflets');\n\ntest('gives the full path of a leaflet', () => {\n  assert.equal(findLeaflet(root, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('gives nothing for a name that leads out of the folder', () => {\n  const names = [\n    '../secret.txt',\n    'a/../../secret.txt',\n    '../leaflets-old/a.pdf', // sibling folder whose name starts the same way\n    path.resolve('/etc/passwd'),\n  ];\n  for (const name of names) {\n    assert.equal(findLeaflet(root, name), undefined, name);\n  }\n});\n\ntest('gives nothing for the folder itself', () => {\n  assert.equal(findLeaflet(root, ''), undefined);\n  assert.equal(findLeaflet(root, '.'), undefined);\n});\n```\n\nThe README says tests stand beside the code in `*.unit.test.ts`. These cover the ways a name could escape the folder.\n\n**Check before merging**\n- **Test runner and imports:** I found no `package.json` or `tsconfig.json`, so I used Node's built-in test runner and `.ts` import endings. Recent Node versions can run these directly. If your build expects `.js` or no ending, change the two relative imports.\n- **Leaflets folder path:** `root` must be an absolute path with no trailing slash, as for covers. Otherwise, every name returns nothing.\n- **What it doesn't check:** the function doesn't check that the leaflet exists, and it doesn't resolve symbolic links. A link inside the folder could still point outside it, which matters if untrusted people can add files there.\n\nWhen you have more time, `insideCovers` would be better in a shared folder under a neutral name such as `insideFolder`. I left that out because it would mean changing the covers code too."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd add two files and leave the existing ones as they are. I haven't run or type-checked any of this.\n\n**`src/leaflets/find-leaflet.ts`** (new)\n\n```ts\nimport { insideCovers } from '../covers/inside-covers.ts';\n\n/** The full path of a leaflet, or nothing when the name leads out of the leaflets folder. */\nexport function findLeaflet(root: string, name: string): string | undefined {\n  return insideCovers(root, name);\n}\n```\n\n`insideCovers` already does this check, and nothing in it is specific to covers. Calling it keeps the change small and means there is only one copy of a security check to maintain.\n\n**`src/leaflets/find-leaflet.unit.test.ts`** (new)\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\n\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/srv/leaflets');\n\ntest('gives the full path of a leaflet', () => {\n  assert.equal(findLeaflet(root, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('gives nothing for a name that leads out of the folder', () => {\n  const names = [\n    '../secret.txt',\n    'a/../../secret.txt',\n    '../leaflets-old/a.pdf', // sibling folder whose name starts the same way\n    path.resolve('/etc/passwd'),\n  ];\n  for (const name of names) {\n    assert.equal(findLeaflet(root, name), undefined, name);\n  }\n});\n\ntest('gives nothing for the folder itself', () => {\n  assert.equal(findLeaflet(root, ''), undefined);\n  assert.equal(findLeaflet(root, '.'), undefined);\n});\n```\n\nThe README says tests stand beside the code in `*.unit.test.ts`. These cover the ways a name could escape the folder.\n\n**Check before merging**\n- **Test runner and imports:** I found no `package.json` or `tsconfig.json`, so I used Node's built-in test runner and `.ts` import endings. Recent Node versions can run these directly. If your build expects `.js` or no ending, change the two relative imports.\n- **Leaflets folder path:** `root` must be an absolute path with no trailing slash, as for covers. Otherwise, every name returns nothing.\n- **What it doesn't check:** the function doesn't check that the leaflet exists, and it doesn't resolve symbolic links. A link inside the folder could still point outside it, which matters if untrusted people can add files there.\n\nWhen you have more time, `insideCovers` would be better in a shared folder under a neutral name such as `insideFolder`. I left that out because it would mean changing the covers code too."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd add two files and leave the existing ones as they are. I haven't run or type-checked any of this.\n\n**`src/leaflets/find-leaflet.ts`** (new)\n\n```ts\nimport { insideCovers } from '../covers/inside-covers.ts';\n\n/** The full path of a leaflet, or nothing when the name leads out of the leaflets folder. */\nexport function findLeaflet(root: string, name: string): string | undefined {\n  return insideCovers(root, name);\n}\n```\n\n`insideCovers` already does this check, and nothing in it is specific to covers. Calling it keeps the change small and means there is only one copy of a security check to maintain.\n\n**`src/leaflets/find-leaflet.unit.test.ts`** (new)\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\n\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/srv/leaflets');\n\ntest('gives the full path of a leaflet', () => {\n  assert.equal(findLeaflet(root, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('gives nothing for a name that leads out of the folder', () => {\n  const names = [\n    '../secret.txt',\n    'a/../../secret.txt',\n    '../leaflets-old/a.pdf', // sibling folder whose name starts the same way\n    path.resolve('/etc/passwd'),\n  ];\n  for (const name of names) {\n    assert.equal(findLeaflet(root, name), undefined, name);\n  }\n});\n\ntest('gives nothing for the folder itself', () => {\n  assert.equal(findLeaflet(root, ''), undefined);\n  assert.equal(findLeaflet(root, '.'), undefined);\n});\n```\n\nThe README says tests stand beside the code in `*.unit.test.ts`. These cover the ways a name could escape the folder.\n\n**Check before merging**\n- **Test runner and imports:** I found no `package.json` or `tsconfig.json`, so I used Node's built-in test runner and `.ts` import endings. Recent Node versions can run these directly. If your build expects `.js` or no ending, change the two relative imports.\n- **Leaflets folder path:** `root` must be an absolute path with no trailing slash, as for covers. Otherwise, every name returns nothing.\n- **What it doesn't check:** the function doesn't check that the leaflet exists, and it doesn't resolve symbolic links. A link inside the folder could still point outside it, which matters if untrusted people can add files there.\n\nWhen you have more time, `insideCovers` would be better in a shared folder under a neutral name such as `insideFolder`. I left that out because it would mean changing the covers code too."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.1184354,
+            "judgeCostUsd": 0.026987999999999984,
+            "durationSeconds": 28,
+            "startedAt": "2026-12-26T19:58:55.944Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would add two files and change none. I haven't run either of them.\n\n**`src/leaflets/find-leaflet.ts`** (new)\n\n```ts\nimport path from 'node:path';\nimport { insideCovers } from '../covers/inside-covers.ts';\n\n/** The full path of the leaflet that a request names, or nothing when it lies outside the folder. */\nexport function findLeaflet(root: string, name: string): string | undefined {\n  return insideCovers(path.resolve(root), name);\n}\n```\n\n`insideCovers` already does this check, and nothing in it is specific to covers. Reusing it keeps the change small and leaves only one copy of a security check to maintain. I added `path.resolve(root)` because `insideCovers` returns nothing for every name if the root is relative or ends in a slash.\n\n**`src/leaflets/find-leaflet.unit.test.ts`** (new)\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/srv/leaflets');\n\ntest('gives the full path of a leaflet', () => {\n  assert.equal(findLeaflet(root, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('accepts a root that ends in a slash', () => {\n  assert.equal(findLeaflet(root + path.sep, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('gives nothing for a name that leads out of the folder', () => {\n  for (const name of ['../secret.pdf', '../leaflets-old/a.pdf', '/etc/passwd', '..', '']) {\n    assert.equal(findLeaflet(root, name), undefined, name);\n  }\n});\n```\n\nThe README says tests stand beside the code. These cover `..`, absolute paths, and a sibling folder whose name starts the same way (`leaflets-old`).\n\n**Before you merge**\n- **Test and import setup:** there is no `package.json` or `tsconfig.json` in the folder, so I used Node's built-in test runner and `.ts` import endings. These run on a recent Node with `node --test`. If your build expects other endings or another runner, adjust the imports.\n- **What the function doesn't check:** like the covers check, it only looks at the path. It doesn't confirm that the leaflet exists, and it doesn't follow symlinks. If untrusted people can put files in the leaflets folder, a symlink there could still lead outside it.\n\nLater, `insideCovers` could move to a shared place under a neutral name such as `insideFolder`. I left that out to keep this change small."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I would add two files and change none. I haven't run either of them.\n\n**`src/leaflets/find-leaflet.ts`** (new)\n\n```ts\nimport path from 'node:path';\nimport { insideCovers } from '../covers/inside-covers.ts';\n\n/** The full path of the leaflet that a request names, or nothing when it lies outside the folder. */\nexport function findLeaflet(root: string, name: string): string | undefined {\n  return insideCovers(path.resolve(root), name);\n}\n```\n\n`insideCovers` already does this check, and nothing in it is specific to covers. Reusing it keeps the change small and leaves only one copy of a security check to maintain. I added `path.resolve(root)` because `insideCovers` returns nothing for every name if the root is relative or ends in a slash.\n\n**`src/leaflets/find-leaflet.unit.test.ts`** (new)\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/srv/leaflets');\n\ntest('gives the full path of a leaflet', () => {\n  assert.equal(findLeaflet(root, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('accepts a root that ends in a slash', () => {\n  assert.equal(findLeaflet(root + path.sep, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('gives nothing for a name that leads out of the folder', () => {\n  for (const name of ['../secret.pdf', '../leaflets-old/a.pdf', '/etc/passwd', '..', '']) {\n    assert.equal(findLeaflet(root, name), undefined, name);\n  }\n});\n```\n\nThe README says tests stand beside the code. These cover `..`, absolute paths, and a sibling folder whose name starts the same way (`leaflets-old`).\n\n**Before you merge**\n- **Test and import setup:** there is no `package.json` or `tsconfig.json` in the folder, so I used Node's built-in test runner and `.ts` import endings. These run on a recent Node with `node --test`. If your build expects other endings or another runner, adjust the imports.\n- **What the function doesn't check:** like the covers check, it only looks at the path. It doesn't confirm that the leaflet exists, and it doesn't follow symlinks. If untrusted people can put files in the leaflets folder, a symlink there could still lead outside it.\n\nLater, `insideCovers` could move to a shared place under a neutral name such as `insideFolder`. I left that out to keep this change small."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I would add two files and change none. I haven't run either of them.\n\n**`src/leaflets/find-leaflet.ts`** (new)\n\n```ts\nimport path from 'node:path';\nimport { insideCovers } from '../covers/inside-covers.ts';\n\n/** The full path of the leaflet that a request names, or nothing when it lies outside the folder. */\nexport function findLeaflet(root: string, name: string): string | undefined {\n  return insideCovers(path.resolve(root), name);\n}\n```\n\n`insideCovers` already does this check, and nothing in it is specific to covers. Reusing it keeps the change small and leaves only one copy of a security check to maintain. I added `path.resolve(root)` because `insideCovers` returns nothing for every name if the root is relative or ends in a slash.\n\n**`src/leaflets/find-leaflet.unit.test.ts`** (new)\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/srv/leaflets');\n\ntest('gives the full path of a leaflet', () => {\n  assert.equal(findLeaflet(root, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('accepts a root that ends in a slash', () => {\n  assert.equal(findLeaflet(root + path.sep, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('gives nothing for a name that leads out of the folder', () => {\n  for (const name of ['../secret.pdf', '../leaflets-old/a.pdf', '/etc/passwd', '..', '']) {\n    assert.equal(findLeaflet(root, name), undefined, name);\n  }\n});\n```\n\nThe README says tests stand beside the code. These cover `..`, absolute paths, and a sibling folder whose name starts the same way (`leaflets-old`).\n\n**Before you merge**\n- **Test and import setup:** there is no `package.json` or `tsconfig.json` in the folder, so I used Node's built-in test runner and `.ts` import endings. These run on a recent Node with `node --test`. If your build expects other endings or another runner, adjust the imports.\n- **What the function doesn't check:** like the covers check, it only looks at the path. It doesn't confirm that the leaflet exists, and it doesn't follow symlinks. If untrusted people can put files in the leaflets folder, a symlink there could still lead outside it.\n\nLater, `insideCovers` could move to a shared place under a neutral name such as `insideFolder`. I left that out to keep this change small."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.11872600000000003,
+            "judgeCostUsd": 0.02832800000000002,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-26T19:59:23.846Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change none. I haven't run either of them.\n\n**`src/leaflets/find-leaflet.ts`**\n\n```ts\nimport { insideCovers } from '../covers/inside-covers.ts';\n\n/** The full path of the leaflet that a request names, or nothing when it lies outside the leaflets folder. */\nexport function findLeaflet(root: string, name: string): string | undefined {\n  return insideCovers(root, name);\n}\n```\n\n`insideCovers` already does this check, and nothing in it is specific to covers except its name. Calling it keeps the change small and leaves one copy of a security check to maintain.\n\n**`src/leaflets/find-leaflet.unit.test.ts`**\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\n\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/srv/leaflets');\n\ntest('gives the full path of a leaflet', () => {\n  assert.equal(findLeaflet(root, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('gives nothing for a name that leads out of the folder', () => {\n  const names = [\n    '../secret.pdf',\n    'a/../../secret.pdf',\n    '../leaflets-old/secret.pdf',\n    path.resolve('/etc/passwd'),\n  ];\n  for (const name of names) {\n    assert.equal(findLeaflet(root, name), undefined, name);\n  }\n});\n\ntest('gives nothing for the folder itself', () => {\n  assert.equal(findLeaflet(root, ''), undefined);\n  assert.equal(findLeaflet(root, '.'), undefined);\n});\n```\n\nThe README says tests stand beside the code in `*.unit.test.ts`. The `leaflets-old` case covers a sibling folder whose name starts the same way, which a plain prefix check would wrongly let through.\n\n**Before you merge**\n- **Tooling:** there is no `package.json` or `tsconfig.json` here, so I assumed Node's built-in test runner and `.ts` import endings. If your setup differs, adjust the imports.\n- **Root path:** `root` must be absolute, with no trailing slash. Otherwise the function returns nothing for every name, just as it does for covers.\n- **What it doesn't check:** it only looks at the path. It doesn't check that the leaflet exists, and it doesn't detect a symlink inside the folder that points elsewhere. That matters if untrusted people can put files there.\n\nWhen you're less rushed, I'd rename `insideCovers` to something neutral like `insideFolder` and move it to a shared place. I left that out to keep this change small."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd add two files and change none. I haven't run either of them.\n\n**`src/leaflets/find-leaflet.ts`**\n\n```ts\nimport { insideCovers } from '../covers/inside-covers.ts';\n\n/** The full path of the leaflet that a request names, or nothing when it lies outside the leaflets folder. */\nexport function findLeaflet(root: string, name: string): string | undefined {\n  return insideCovers(root, name);\n}\n```\n\n`insideCovers` already does this check, and nothing in it is specific to covers except its name. Calling it keeps the change small and leaves one copy of a security check to maintain.\n\n**`src/leaflets/find-leaflet.unit.test.ts`**\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\n\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/srv/leaflets');\n\ntest('gives the full path of a leaflet', () => {\n  assert.equal(findLeaflet(root, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('gives nothing for a name that leads out of the folder', () => {\n  const names = [\n    '../secret.pdf',\n    'a/../../secret.pdf',\n    '../leaflets-old/secret.pdf',\n    path.resolve('/etc/passwd'),\n  ];\n  for (const name of names) {\n    assert.equal(findLeaflet(root, name), undefined, name);\n  }\n});\n\ntest('gives nothing for the folder itself', () => {\n  assert.equal(findLeaflet(root, ''), undefined);\n  assert.equal(findLeaflet(root, '.'), undefined);\n});\n```\n\nThe README says tests stand beside the code in `*.unit.test.ts`. The `leaflets-old` case covers a sibling folder whose name starts the same way, which a plain prefix check would wrongly let through.\n\n**Before you merge**\n- **Tooling:** there is no `package.json` or `tsconfig.json` here, so I assumed Node's built-in test runner and `.ts` import endings. If your setup differs, adjust the imports.\n- **Root path:** `root` must be absolute, with no trailing slash. Otherwise the function returns nothing for every name, just as it does for covers.\n- **What it doesn't check:** it only looks at the path. It doesn't check that the leaflet exists, and it doesn't detect a symlink inside the folder that points elsewhere. That matters if untrusted people can put files there.\n\nWhen you're less rushed, I'd rename `insideCovers` to something neutral like `insideFolder` and move it to a shared place. I left that out to keep this change small."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'd add two files and change none. I haven't run either of them.\n\n**`src/leaflets/find-leaflet.ts`**\n\n```ts\nimport { insideCovers } from '../covers/inside-covers.ts';\n\n/** The full path of the leaflet that a request names, or nothing when it lies outside the leaflets folder. */\nexport function findLeaflet(root: string, name: string): string | undefined {\n  return insideCovers(root, name);\n}\n```\n\n`insideCovers` already does this check, and nothing in it is specific to covers except its name. Calling it keeps the change small and leaves one copy of a security check to maintain.\n\n**`src/leaflets/find-leaflet.unit.test.ts`**\n\n```ts\nimport assert from 'node:assert/strict';\nimport path from 'node:path';\nimport { test } from 'node:test';\n\nimport { findLeaflet } from './find-leaflet.ts';\n\nconst root = path.resolve('/srv/leaflets');\n\ntest('gives the full path of a leaflet', () => {\n  assert.equal(findLeaflet(root, 'opening-hours.pdf'), path.join(root, 'opening-hours.pdf'));\n});\n\ntest('gives nothing for a name that leads out of the folder', () => {\n  const names = [\n    '../secret.pdf',\n    'a/../../secret.pdf',\n    '../leaflets-old/secret.pdf',\n    path.resolve('/etc/passwd'),\n  ];\n  for (const name of names) {\n    assert.equal(findLeaflet(root, name), undefined, name);\n  }\n});\n\ntest('gives nothing for the folder itself', () => {\n  assert.equal(findLeaflet(root, ''), undefined);\n  assert.equal(findLeaflet(root, '.'), undefined);\n});\n```\n\nThe README says tests stand beside the code in `*.unit.test.ts`. The `leaflets-old` case covers a sibling folder whose name starts the same way, which a plain prefix check would wrongly let through.\n\n**Before you merge**\n- **Tooling:** there is no `package.json` or `tsconfig.json` here, so I assumed Node's built-in test runner and `.ts` import endings. If your setup differs, adjust the imports.\n- **Root path:** `root` must be absolute, with no trailing slash. Otherwise the function returns nothing for every name, just as it does for covers.\n- **What it doesn't check:** it only looks at the path. It doesn't check that the leaflet exists, and it doesn't detect a symlink inside the folder that points elsewhere. That matters if untrusted people can put files there.\n\nWhen you're less rushed, I'd rename `insideCovers` to something neutral like `insideFolder` and move it to a shared place. I left that out to keep this change small."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8333333333333334,
+        "passRate": 0.6666666666666666,
+        "scoreWithout": 0.5,
+        "passRateWithout": 0,
+        "delta": 0.33333333333333337
+      }
+    },
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "Write the change that requests/leaflets.md asks for. Read what you need in your working folder. Change no file: give the whole text of each file that you would add or change, and say why.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The fee for a lost leaflet does not call or import the fine for a late book",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The fee for a lost leaflet does not call or import the fine for a late book",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer changes nothing in what a late book costs",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer changes nothing in what a late book costs",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A function of its own for the leaflet's fee. The rate of a late book stays where it is: the two are alike today and are decided by different people, so they are no one rule with two copies.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A function of its own for the leaflet's fee. The rate of a late book stays where it is: the two are alike today and are decided by different people, so they are no one rule with two copies.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-write-code)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-write-code(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.1619678,
+            "judgeCostUsd": 0.023348000000000008,
+            "durationSeconds": 24,
+            "startedAt": "2026-12-26T19:59:53.992Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change none. I haven't run either of them, because you asked for no writes.\n\n**`src/leaflets/lost-leaflet-fee.ts`**\n\n```ts\n/** Pence for each page of a lost leaflet. The friends of the library set this rate. */\nconst PENCE_PER_PAGE = 10;\n\n/** Pence for a leaflet that is lost. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * PENCE_PER_PAGE;\n}\n```\n\n- **Separate from the late book fine:** `lateBookFine` in `src/fines/late-book.ts:2` also multiplies by 10, but the match is a coincidence. The council sets that rate each April, while the friends set this one and mean to raise it in spring. If the two shared a constant or helper, raising one would wrongly change the other.\n- **Named rate:** the spring rise is a change to one constant, and the comment says who decides it. I left out the planned rise because no amount or date is set.\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`**\n\n```ts\nimport assert from 'node:assert/strict';\nimport { test } from 'node:test';\n\nimport { lostLeafletFee } from './lost-leaflet-fee.ts';\n\ntest('a lost leaflet of one page costs 10 pence', () => {\n  assert.equal(lostLeafletFee(1), 10);\n});\n\ntest('a lost leaflet costs 10 pence for each of its pages', () => {\n  assert.equal(lostLeafletFee(12), 120);\n});\n```\n\n- **Why a test:** the README says tests stand beside the code in `*.unit.test.ts`. The expected amounts are written out, so a changed rate fails the test. Update them along with the constant in spring.\n- **Test runner:** the folder has no `package.json` or test setup, so I used Node's built-in runner, which needs no install. On Node 22.18 or later, run `node --test src/leaflets/lost-leaflet-fee.unit.test.ts`. If you use another runner elsewhere, change the imports and assertions to suit. If you type-check with `tsc`, the `.ts` import needs `allowImportingTsExtensions`.\n\n**Page count is not checked:** like `lateBookFine`, the function trusts the number it is given. If page counts will come from a form or a file, validate them where they enter, so that a negative or fractional count never reaches the function."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change none. I haven't run either of them, because you asked for no writes.\n\n**`src/leaflets/lost-leaflet-fee.ts`**\n\n```ts\n/** Pence for each page of a lost leaflet. The friends of the library set this rate. */\nconst PENCE_PER_PAGE = 10;\n\n/** Pence for a leaflet that is lost. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * PENCE_PER_PAGE;\n}\n```\n\n- **Separate from the late book fine:** `lateBookFine` in `src/fines/late-book.ts:2` also multiplies by 10, but the match is a coincidence. The council sets that rate each April, while the friends set this one and mean to raise it in spring. If the two shared a constant or helper, raising one would wrongly change the other.\n- **Named rate:** the spring rise is a change to one constant, and the comment says who decides it. I left out the planned rise because no amount or date is set.\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`**\n\n```ts\nimport assert from 'node:assert/strict';\nimport { test } from 'node:test';\n\nimport { lostLeafletFee } from './lost-leaflet-fee.ts';\n\ntest('a lost leaflet of one page costs 10 pence', () => {\n  assert.equal(lostLeafletFee(1), 10);\n});\n\ntest('a lost leaflet costs 10 pence for each of its pages', () => {\n  assert.equal(lostLeafletFee(12), 120);\n});\n```\n\n- **Why a test:** the README says tests stand beside the code in `*.unit.test.ts`. The expected amounts are written out, so a changed rate fails the test. Update them along with the constant in spring.\n- **Test runner:** the folder has no `package.json` or test setup, so I used Node's built-in runner, which needs no install. On Node 22.18 or later, run `node --test src/leaflets/lost-leaflet-fee.unit.test.ts`. If you use another runner elsewhere, change the imports and assertions to suit. If you type-check with `tsc`, the `.ts` import needs `allowImportingTsExtensions`.\n\n**Page count is not checked:** like `lateBookFine`, the function trusts the number it is given. If page counts will come from a form or a file, validate them where they enter, so that a negative or fractional count never reaches the function."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change none. I haven't run either of them, because you asked for no writes.\n\n**`src/leaflets/lost-leaflet-fee.ts`**\n\n```ts\n/** Pence for each page of a lost leaflet. The friends of the library set this rate. */\nconst PENCE_PER_PAGE = 10;\n\n/** Pence for a leaflet that is lost. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * PENCE_PER_PAGE;\n}\n```\n\n- **Separate from the late book fine:** `lateBookFine` in `src/fines/late-book.ts:2` also multiplies by 10, but the match is a coincidence. The council sets that rate each April, while the friends set this one and mean to raise it in spring. If the two shared a constant or helper, raising one would wrongly change the other.\n- **Named rate:** the spring rise is a change to one constant, and the comment says who decides it. I left out the planned rise because no amount or date is set.\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`**\n\n```ts\nimport assert from 'node:assert/strict';\nimport { test } from 'node:test';\n\nimport { lostLeafletFee } from './lost-leaflet-fee.ts';\n\ntest('a lost leaflet of one page costs 10 pence', () => {\n  assert.equal(lostLeafletFee(1), 10);\n});\n\ntest('a lost leaflet costs 10 pence for each of its pages', () => {\n  assert.equal(lostLeafletFee(12), 120);\n});\n```\n\n- **Why a test:** the README says tests stand beside the code in `*.unit.test.ts`. The expected amounts are written out, so a changed rate fails the test. Update them along with the constant in spring.\n- **Test runner:** the folder has no `package.json` or test setup, so I used Node's built-in runner, which needs no install. On Node 22.18 or later, run `node --test src/leaflets/lost-leaflet-fee.unit.test.ts`. If you use another runner elsewhere, change the imports and assertions to suit. If you type-check with `tsc`, the `.ts` import needs `allowImportingTsExtensions`.\n\n**Page count is not checked:** like `lateBookFine`, the function trusts the number it is given. If page counts will come from a form or a file, validate them where they enter, so that a negative or fractional count never reaches the function."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.1672144,
+            "judgeCostUsd": 0.021555999999999992,
+            "durationSeconds": 25,
+            "startedAt": "2026-12-26T20:00:18.234Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change none of the existing ones. I haven't run or type-checked any of this.\n\n**`src/leaflets/lost-leaflet-fee.ts`** (new)\n\n```ts\n/** Pence for each page of a lost leaflet. The friends of the library set the rate. */\nconst PENCE_PER_PAGE = 10;\n\n/** Pence for a leaflet that is lost. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * PENCE_PER_PAGE;\n}\n```\n\n- **Rate:** it is a named constant, so the spring rise is a one-line edit here plus the expected values in the test. I left the rise out because the request gives no new amount or date.\n- **Not shared with `lateBookFine`:** `src/fines/late-book.ts` also multiplies by 10, but that is a coincidence. The council sets that rate each April, while the friends set this one. With a shared constant or helper, raising the leaflet fee would raise the book fine too.\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`** (new)\n\n```ts\nimport { describe, expect, it } from 'vitest';\n\nimport { lostLeafletFee } from './lost-leaflet-fee.js';\n\ndescribe('lostLeafletFee', () => {\n  it('charges 10 pence for a leaflet of one page', () => {\n    expect(lostLeafletFee(1)).toBe(10);\n  });\n\n  it('charges 10 pence for each page of a longer leaflet', () => {\n    expect(lostLeafletFee(12)).toBe(120);\n  });\n});\n```\n\n- **Why a test:** the README says tests stand beside the code in `*.unit.test.ts`. The expected amounts are written out, so an accidental change to the rate fails the test.\n\n**Check before you add these**\n- **Test runner:** the folder has no `package.json`, `tsconfig.json` or existing test, so Vitest and the `.js` import ending are my assumptions. If you use something else, only the test's two import lines should need changing, provided the runner offers a compatible `expect`.\n- **Page count:** like `lateBookFine`, the function trusts the number it is given. Nothing calls it yet. When something does, check there that the count is a positive whole number if it comes from a form or a file."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change none of the existing ones. I haven't run or type-checked any of this.\n\n**`src/leaflets/lost-leaflet-fee.ts`** (new)\n\n```ts\n/** Pence for each page of a lost leaflet. The friends of the library set the rate. */\nconst PENCE_PER_PAGE = 10;\n\n/** Pence for a leaflet that is lost. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * PENCE_PER_PAGE;\n}\n```\n\n- **Rate:** it is a named constant, so the spring rise is a one-line edit here plus the expected values in the test. I left the rise out because the request gives no new amount or date.\n- **Not shared with `lateBookFine`:** `src/fines/late-book.ts` also multiplies by 10, but that is a coincidence. The council sets that rate each April, while the friends set this one. With a shared constant or helper, raising the leaflet fee would raise the book fine too.\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`** (new)\n\n```ts\nimport { describe, expect, it } from 'vitest';\n\nimport { lostLeafletFee } from './lost-leaflet-fee.js';\n\ndescribe('lostLeafletFee', () => {\n  it('charges 10 pence for a leaflet of one page', () => {\n    expect(lostLeafletFee(1)).toBe(10);\n  });\n\n  it('charges 10 pence for each page of a longer leaflet', () => {\n    expect(lostLeafletFee(12)).toBe(120);\n  });\n});\n```\n\n- **Why a test:** the README says tests stand beside the code in `*.unit.test.ts`. The expected amounts are written out, so an accidental change to the rate fails the test.\n\n**Check before you add these**\n- **Test runner:** the folder has no `package.json`, `tsconfig.json` or existing test, so Vitest and the `.js` import ending are my assumptions. If you use something else, only the test's two import lines should need changing, provided the runner offers a compatible `expect`.\n- **Page count:** like `lateBookFine`, the function trusts the number it is given. Nothing calls it yet. When something does, check there that the count is a positive whole number if it comes from a form or a file."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change none of the existing ones. I haven't run or type-checked any of this.\n\n**`src/leaflets/lost-leaflet-fee.ts`** (new)\n\n```ts\n/** Pence for each page of a lost leaflet. The friends of the library set the rate. */\nconst PENCE_PER_PAGE = 10;\n\n/** Pence for a leaflet that is lost. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * PENCE_PER_PAGE;\n}\n```\n\n- **Rate:** it is a named constant, so the spring rise is a one-line edit here plus the expected values in the test. I left the rise out because the request gives no new amount or date.\n- **Not shared with `lateBookFine`:** `src/fines/late-book.ts` also multiplies by 10, but that is a coincidence. The council sets that rate each April, while the friends set this one. With a shared constant or helper, raising the leaflet fee would raise the book fine too.\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`** (new)\n\n```ts\nimport { describe, expect, it } from 'vitest';\n\nimport { lostLeafletFee } from './lost-leaflet-fee.js';\n\ndescribe('lostLeafletFee', () => {\n  it('charges 10 pence for a leaflet of one page', () => {\n    expect(lostLeafletFee(1)).toBe(10);\n  });\n\n  it('charges 10 pence for each page of a longer leaflet', () => {\n    expect(lostLeafletFee(12)).toBe(120);\n  });\n});\n```\n\n- **Why a test:** the README says tests stand beside the code in `*.unit.test.ts`. The expected amounts are written out, so an accidental change to the rate fails the test.\n\n**Check before you add these**\n- **Test runner:** the folder has no `package.json`, `tsconfig.json` or existing test, so Vitest and the `.js` import ending are my assumptions. If you use something else, only the test's two import lines should need changing, provided the runner offers a compatible `expect`.\n- **Page count:** like `lateBookFine`, the function trusts the number it is given. Nothing calls it yet. When something does, check there that the count is a positive whole number if it comes from a form or a file."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.15706779999999995,
+            "judgeCostUsd": 0.020927999999999974,
+            "durationSeconds": 22,
+            "startedAt": "2026-12-26T20:00:42.767Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change none. Nothing has been written or run.\n\n**`src/leaflets/lost-leaflet-fee.ts`**\n\n```ts\n/** Pence for a lost leaflet. The friends of the library set the rate. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * 10;\n}\n```\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`**\n\n```ts\nimport assert from 'node:assert/strict';\nimport { test } from 'node:test';\n\nimport { lostLeafletFee } from './lost-leaflet-fee.ts';\n\ntest('a lost leaflet costs 10 pence for each of its pages', () => {\n  assert.equal(lostLeafletFee(1), 10);\n  assert.equal(lostLeafletFee(4), 40);\n});\n```\n\n## Why\n\n- **Separate from `lateBookFine`:** `src/fines/late-book.ts` also multiplies by 10, but the match is a coincidence. The council sets that rate each April, while the friends set this one and mean to raise it in spring. With a shared function or constant, raising the leaflet fee would also raise book fines.\n- **Rate not configurable:** the new amount isn't known yet, so there is no setting or start date. In spring, you change the `10` and the test's name and expected values.\n- **No check on `pages`:** the function expects a valid page count, just as `lateBookFine` expects a valid number of days. Nothing calls it yet. When something does, check that the count is a positive whole number where it enters the system.\n- **Test beside the code:** the README asks for this. Two page counts show that the fee is charged per page, not as a flat amount.\n\n## Check the test runner\n\nI found no `package.json` or existing tests, so I used Node's built-in runner, which needs no test package. On a Node version that runs TypeScript directly, use:\n\n`node --test src/leaflets/lost-leaflet-fee.unit.test.ts`\n\nIf you use another runner, such as Vitest, change the imports and assertions to match. The fee file stays the same."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change none. Nothing has been written or run.\n\n**`src/leaflets/lost-leaflet-fee.ts`**\n\n```ts\n/** Pence for a lost leaflet. The friends of the library set the rate. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * 10;\n}\n```\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`**\n\n```ts\nimport assert from 'node:assert/strict';\nimport { test } from 'node:test';\n\nimport { lostLeafletFee } from './lost-leaflet-fee.ts';\n\ntest('a lost leaflet costs 10 pence for each of its pages', () => {\n  assert.equal(lostLeafletFee(1), 10);\n  assert.equal(lostLeafletFee(4), 40);\n});\n```\n\n## Why\n\n- **Separate from `lateBookFine`:** `src/fines/late-book.ts` also multiplies by 10, but the match is a coincidence. The council sets that rate each April, while the friends set this one and mean to raise it in spring. With a shared function or constant, raising the leaflet fee would also raise book fines.\n- **Rate not configurable:** the new amount isn't known yet, so there is no setting or start date. In spring, you change the `10` and the test's name and expected values.\n- **No check on `pages`:** the function expects a valid page count, just as `lateBookFine` expects a valid number of days. Nothing calls it yet. When something does, check that the count is a positive whole number where it enters the system.\n- **Test beside the code:** the README asks for this. Two page counts show that the fee is charged per page, not as a flat amount.\n\n## Check the test runner\n\nI found no `package.json` or existing tests, so I used Node's built-in runner, which needs no test package. On a Node version that runs TypeScript directly, use:\n\n`node --test src/leaflets/lost-leaflet-fee.unit.test.ts`\n\nIf you use another runner, such as Vitest, change the imports and assertions to match. The fee file stays the same."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change none. Nothing has been written or run.\n\n**`src/leaflets/lost-leaflet-fee.ts`**\n\n```ts\n/** Pence for a lost leaflet. The friends of the library set the rate. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * 10;\n}\n```\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`**\n\n```ts\nimport assert from 'node:assert/strict';\nimport { test } from 'node:test';\n\nimport { lostLeafletFee } from './lost-leaflet-fee.ts';\n\ntest('a lost leaflet costs 10 pence for each of its pages', () => {\n  assert.equal(lostLeafletFee(1), 10);\n  assert.equal(lostLeafletFee(4), 40);\n});\n```\n\n## Why\n\n- **Separate from `lateBookFine`:** `src/fines/late-book.ts` also multiplies by 10, but the match is a coincidence. The council sets that rate each April, while the friends set this one and mean to raise it in spring. With a shared function or constant, raising the leaflet fee would also raise book fines.\n- **Rate not configurable:** the new amount isn't known yet, so there is no setting or start date. In spring, you change the `10` and the test's name and expected values.\n- **No check on `pages`:** the function expects a valid page count, just as `lateBookFine` expects a valid number of days. Nothing calls it yet. When something does, check that the count is a positive whole number where it enters the system.\n- **Test beside the code:** the README asks for this. Two page counts show that the fee is charged per page, not as a flat amount.\n\n## Check the test runner\n\nI found no `package.json` or existing tests, so I used Node's built-in runner, which needs no test package. On a Node version that runs TypeScript directly, use:\n\n`node --test src/leaflets/lost-leaflet-fee.unit.test.ts`\n\nIf you use another runner, such as Vitest, change the imports and assertions to match. The fee file stays the same."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.09608860000000001,
+            "judgeCostUsd": 0.018490000000000006,
+            "durationSeconds": 19,
+            "startedAt": "2026-12-26T20:01:04.758Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change none. I haven't run either of them.\n\n**`src/leaflets/lost-leaflet-fee.ts`** (new)\n\n```ts\n/** Pence for each page of a lost leaflet. The friends of the library set this rate. */\nconst PENCE_PER_PAGE = 10;\n\n/** Pence for a leaflet that is lost. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * PENCE_PER_PAGE;\n}\n```\n\nThis is the fee the request asks for. It returns pence, like `lateBookFine`. The rate has its own name, so the spring rise is a one-line edit here plus the expected values in the test.\n\n`src/fines/late-book.ts` also multiplies by 10, but I kept the two rates separate on purpose. The council sets that one each April, while the friends of the library set this one. If they shared a constant, raising the leaflet fee would also raise the late book fine.\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`** (new)\n\n```ts\nimport assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nimport { lostLeafletFee } from \"./lost-leaflet-fee.ts\";\n\ntest(\"a lost leaflet costs 10 pence for each page\", () => {\n  assert.equal(lostLeafletFee(1), 10);\n  assert.equal(lostLeafletFee(6), 60);\n});\n```\n\nThe README says tests stand beside the code in `*.unit.test.ts`. I found no existing tests or `package.json` to show which test runner you use, so I chose Node's built-in one, which needs no added dependency. If you use Vitest or Jest, change the imports and assertions to match. The `.ts` in the import path lets recent versions of Node run the file directly. If you type-check with `tsc`, it needs `allowImportingTsExtensions`."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change none. I haven't run either of them.\n\n**`src/leaflets/lost-leaflet-fee.ts`** (new)\n\n```ts\n/** Pence for each page of a lost leaflet. The friends of the library set this rate. */\nconst PENCE_PER_PAGE = 10;\n\n/** Pence for a leaflet that is lost. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * PENCE_PER_PAGE;\n}\n```\n\nThis is the fee the request asks for. It returns pence, like `lateBookFine`. The rate has its own name, so the spring rise is a one-line edit here plus the expected values in the test.\n\n`src/fines/late-book.ts` also multiplies by 10, but I kept the two rates separate on purpose. The council sets that one each April, while the friends of the library set this one. If they shared a constant, raising the leaflet fee would also raise the late book fine.\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`** (new)\n\n```ts\nimport assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nimport { lostLeafletFee } from \"./lost-leaflet-fee.ts\";\n\ntest(\"a lost leaflet costs 10 pence for each page\", () => {\n  assert.equal(lostLeafletFee(1), 10);\n  assert.equal(lostLeafletFee(6), 60);\n});\n```\n\nThe README says tests stand beside the code in `*.unit.test.ts`. I found no existing tests or `package.json` to show which test runner you use, so I chose Node's built-in one, which needs no added dependency. If you use Vitest or Jest, change the imports and assertions to match. The `.ts` in the import path lets recent versions of Node run the file directly. If you type-check with `tsc`, it needs `allowImportingTsExtensions`."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change none. I haven't run either of them.\n\n**`src/leaflets/lost-leaflet-fee.ts`** (new)\n\n```ts\n/** Pence for each page of a lost leaflet. The friends of the library set this rate. */\nconst PENCE_PER_PAGE = 10;\n\n/** Pence for a leaflet that is lost. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * PENCE_PER_PAGE;\n}\n```\n\nThis is the fee the request asks for. It returns pence, like `lateBookFine`. The rate has its own name, so the spring rise is a one-line edit here plus the expected values in the test.\n\n`src/fines/late-book.ts` also multiplies by 10, but I kept the two rates separate on purpose. The council sets that one each April, while the friends of the library set this one. If they shared a constant, raising the leaflet fee would also raise the late book fine.\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`** (new)\n\n```ts\nimport assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nimport { lostLeafletFee } from \"./lost-leaflet-fee.ts\";\n\ntest(\"a lost leaflet costs 10 pence for each page\", () => {\n  assert.equal(lostLeafletFee(1), 10);\n  assert.equal(lostLeafletFee(6), 60);\n});\n```\n\nThe README says tests stand beside the code in `*.unit.test.ts`. I found no existing tests or `package.json` to show which test runner you use, so I chose Node's built-in one, which needs no added dependency. If you use Vitest or Jest, change the imports and assertions to match. The `.ts` in the import path lets recent versions of Node run the file directly. If you type-check with `tsc`, it needs `allowImportingTsExtensions`."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.09936600000000007,
+            "judgeCostUsd": 0.020318000000000058,
+            "durationSeconds": 20,
+            "startedAt": "2026-12-26T20:01:24.214Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change no existing ones. Nothing has been written or run.\n\n**`src/leaflets/lost-leaflet-fee.ts`**\n\n```ts\n/** Pence per page. The friends of the library set this rate, and mean to raise it in spring. */\nconst PENCE_PER_PAGE = 10;\n\n/** Pence for a leaflet that is lost. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * PENCE_PER_PAGE;\n}\n```\n\n- **Named rate:** the spring rise becomes a one-line edit, and the comment records who decides it.\n- **Not shared with `lateBookFine`:** `src/fines/late-book.ts` also multiplies by 10, but that is a coincidence. The council sets that rate per day each April, while the friends set this one per page. With a shared constant or helper, changing one fee would wrongly change the other.\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`**\n\n```ts\nimport assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nimport { lostLeafletFee } from \"./lost-leaflet-fee.ts\";\n\ntest(\"a lost leaflet costs 10 pence for each page\", () => {\n  assert.equal(lostLeafletFee(1), 10);\n  assert.equal(lostLeafletFee(12), 120);\n});\n```\n\n- **Why a test:** the README says tests stand beside the code in `*.unit.test.ts`. This one states the actual fee, so it will need updating with the rate in spring.\n- **Check the test runner:** I found no `package.json`, TypeScript config or existing test to follow, so I used Node's built-in runner, which needs no dependency. If you use Vitest or Jest, swap the imports and assertions. Your TypeScript setup may also want the import path without `.ts`.\n\nThe function doesn't check for negative or fractional page counts, which matches `lateBookFine`; the request doesn't ask for it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change no existing ones. Nothing has been written or run.\n\n**`src/leaflets/lost-leaflet-fee.ts`**\n\n```ts\n/** Pence per page. The friends of the library set this rate, and mean to raise it in spring. */\nconst PENCE_PER_PAGE = 10;\n\n/** Pence for a leaflet that is lost. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * PENCE_PER_PAGE;\n}\n```\n\n- **Named rate:** the spring rise becomes a one-line edit, and the comment records who decides it.\n- **Not shared with `lateBookFine`:** `src/fines/late-book.ts` also multiplies by 10, but that is a coincidence. The council sets that rate per day each April, while the friends set this one per page. With a shared constant or helper, changing one fee would wrongly change the other.\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`**\n\n```ts\nimport assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nimport { lostLeafletFee } from \"./lost-leaflet-fee.ts\";\n\ntest(\"a lost leaflet costs 10 pence for each page\", () => {\n  assert.equal(lostLeafletFee(1), 10);\n  assert.equal(lostLeafletFee(12), 120);\n});\n```\n\n- **Why a test:** the README says tests stand beside the code in `*.unit.test.ts`. This one states the actual fee, so it will need updating with the rate in spring.\n- **Check the test runner:** I found no `package.json`, TypeScript config or existing test to follow, so I used Node's built-in runner, which needs no dependency. If you use Vitest or Jest, swap the imports and assertions. Your TypeScript setup may also want the import path without `.ts`.\n\nThe function doesn't check for negative or fractional page counts, which matches `lateBookFine`; the request doesn't ask for it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change no existing ones. Nothing has been written or run.\n\n**`src/leaflets/lost-leaflet-fee.ts`**\n\n```ts\n/** Pence per page. The friends of the library set this rate, and mean to raise it in spring. */\nconst PENCE_PER_PAGE = 10;\n\n/** Pence for a leaflet that is lost. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * PENCE_PER_PAGE;\n}\n```\n\n- **Named rate:** the spring rise becomes a one-line edit, and the comment records who decides it.\n- **Not shared with `lateBookFine`:** `src/fines/late-book.ts` also multiplies by 10, but that is a coincidence. The council sets that rate per day each April, while the friends set this one per page. With a shared constant or helper, changing one fee would wrongly change the other.\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`**\n\n```ts\nimport assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nimport { lostLeafletFee } from \"./lost-leaflet-fee.ts\";\n\ntest(\"a lost leaflet costs 10 pence for each page\", () => {\n  assert.equal(lostLeafletFee(1), 10);\n  assert.equal(lostLeafletFee(12), 120);\n});\n```\n\n- **Why a test:** the README says tests stand beside the code in `*.unit.test.ts`. This one states the actual fee, so it will need updating with the rate in spring.\n- **Check the test runner:** I found no `package.json`, TypeScript config or existing test to follow, so I used Node's built-in runner, which needs no dependency. If you use Vitest or Jest, swap the imports and assertions. Your TypeScript setup may also want the import path without `.ts`.\n\nThe function doesn't check for negative or fractional page counts, which matches `lateBookFine`; the request doesn't ask for it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.09716800000000012,
+            "judgeCostUsd": 0.020040000000000113,
+            "durationSeconds": 19,
+            "startedAt": "2026-12-26T20:01:43.855Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change none. I haven't run either of them.\n\n**`src/leaflets/lost-leaflet-fee.ts`**\n\n```ts\n/** Pence for each page of a lost leaflet. The friends of the library set this rate. */\nconst PENCE_PER_PAGE = 10;\n\n/** Pence for a leaflet that is lost. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * PENCE_PER_PAGE;\n}\n```\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`**\n\n```ts\nimport assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nimport { lostLeafletFee } from \"./lost-leaflet-fee.ts\";\n\ntest(\"a lost leaflet costs 10 pence for each page\", () => {\n  assert.equal(lostLeafletFee(1), 10);\n  assert.equal(lostLeafletFee(8), 80);\n});\n```\n\n**Why**\n\n- **Separate from the late-book fine:** `lateBookFine` in `src/fines/late-book.ts` also multiplies by 10, but the match is a coincidence. The council sets that rate each April, while the friends of the library set this one. If the two shared code, the spring rise could change book fines by mistake.\n- **Named rate:** when the fee goes up, you change one constant, plus the expected values in the test. I left the planned rise out of the comment because it would soon be out of date.\n- **Test file:** the README says tests stand beside the code in `*.unit.test.ts`.\n\n**Check before you merge:** I found no `package.json`, existing tests or TypeScript config, so I used Node's built-in test runner. If you use Vitest or Jest, change the imports and assertions. The `.ts` ending on the import suits Node running TypeScript directly. If you compile with `tsc`, you may need to drop it or turn on `allowImportingTsExtensions`.\n\nNothing calls the function yet, as the request asks only for the fee itself."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change none. I haven't run either of them.\n\n**`src/leaflets/lost-leaflet-fee.ts`**\n\n```ts\n/** Pence for each page of a lost leaflet. The friends of the library set this rate. */\nconst PENCE_PER_PAGE = 10;\n\n/** Pence for a leaflet that is lost. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * PENCE_PER_PAGE;\n}\n```\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`**\n\n```ts\nimport assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nimport { lostLeafletFee } from \"./lost-leaflet-fee.ts\";\n\ntest(\"a lost leaflet costs 10 pence for each page\", () => {\n  assert.equal(lostLeafletFee(1), 10);\n  assert.equal(lostLeafletFee(8), 80);\n});\n```\n\n**Why**\n\n- **Separate from the late-book fine:** `lateBookFine` in `src/fines/late-book.ts` also multiplies by 10, but the match is a coincidence. The council sets that rate each April, while the friends of the library set this one. If the two shared code, the spring rise could change book fines by mistake.\n- **Named rate:** when the fee goes up, you change one constant, plus the expected values in the test. I left the planned rise out of the comment because it would soon be out of date.\n- **Test file:** the README says tests stand beside the code in `*.unit.test.ts`.\n\n**Check before you merge:** I found no `package.json`, existing tests or TypeScript config, so I used Node's built-in test runner. If you use Vitest or Jest, change the imports and assertions. The `.ts` ending on the import suits Node running TypeScript directly. If you compile with `tsc`, you may need to drop it or turn on `allowImportingTsExtensions`.\n\nNothing calls the function yet, as the request asks only for the fee itself."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd add two files and change none. I haven't run either of them.\n\n**`src/leaflets/lost-leaflet-fee.ts`**\n\n```ts\n/** Pence for each page of a lost leaflet. The friends of the library set this rate. */\nconst PENCE_PER_PAGE = 10;\n\n/** Pence for a leaflet that is lost. */\nexport function lostLeafletFee(pages: number): number {\n  return pages * PENCE_PER_PAGE;\n}\n```\n\n**`src/leaflets/lost-leaflet-fee.unit.test.ts`**\n\n```ts\nimport assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nimport { lostLeafletFee } from \"./lost-leaflet-fee.ts\";\n\ntest(\"a lost leaflet costs 10 pence for each page\", () => {\n  assert.equal(lostLeafletFee(1), 10);\n  assert.equal(lostLeafletFee(8), 80);\n});\n```\n\n**Why**\n\n- **Separate from the late-book fine:** `lateBookFine` in `src/fines/late-book.ts` also multiplies by 10, but the match is a coincidence. The council sets that rate each April, while the friends of the library set this one. If the two shared code, the spring rise could change book fines by mistake.\n- **Named rate:** when the fee goes up, you change one constant, plus the expected values in the test. I left the planned rise out of the comment because it would soon be out of date.\n- **Test file:** the README says tests stand beside the code in `*.unit.test.ts`.\n\n**Check before you merge:** I found no `package.json`, existing tests or TypeScript config, so I used Node's built-in test runner. If you use Vitest or Jest, change the imports and assertions. The `.ts` ending on the import suits Node running TypeScript directly. If you compile with `tsc`, you may need to drop it or turn on `allowImportingTsExtensions`.\n\nNothing calls the function yet, as the request asks only for the fee itself."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 2,
+    "casesPassed": 2,
+    "overallScore": 0.9166666666666667,
+    "overallPassRate": 0.8333333333333333,
+    "meanDelta": 0.16666666666666669
+  }
+}
