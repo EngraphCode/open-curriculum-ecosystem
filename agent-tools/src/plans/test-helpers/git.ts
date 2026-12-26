@@ -41,11 +41,15 @@ const OF_A_BRANCH = {
 const print = (entries: readonly string[]): Result<string, Error> =>
   ok(entries.map((entry) => `${entry}\0`).join(''));
 
+/** The name of what a file held. */
+const idOf = (file: string): string => `held-${file.replaceAll(' ', '-')}`;
+
 /** What git says of the files, where that is what it is asked. */
 function ofFiles(
   { files, onMain = {}, moved = {} }: GitTree,
   top: string,
-  [verb = '', named = '']: readonly string[],
+  [verb = '']: readonly string[],
+  input: string,
 ): Result<string, Error> | undefined {
   const verbs: Readonly<Partial<Record<string, () => Result<string, Error>>>> = {
     'ls-files': () =>
@@ -54,7 +58,8 @@ function ofFiles(
           .filter((file) => file.startsWith(top))
           .map((file) => file.slice(top.length)),
       ),
-    'ls-tree': () => print(typeSafeKeys(onMain).map((file) => `100644 blob abc\t${file}`)),
+    'ls-tree': () =>
+      print(typeSafeKeys(onMain).map((file) => `100644 blob ${idOf(file)}\t${file}`)),
     diff: () =>
       print(
         typeSafeEntries(onMain)
@@ -64,9 +69,17 @@ function ofFiles(
             return now === undefined ? `M\0${file}` : `R095\0${file}\0${now}`;
           }),
       ),
-    show: () => {
-      const shown = onMain[named.split(':')[1] ?? ''];
-      return shown === undefined ? endedWith(128) : ok(shown);
+    'cat-file': () => {
+      const texts = new Map(typeSafeEntries(onMain).map(([file, text]) => [idOf(file), text]));
+      return print(
+        input
+          .split('\0')
+          .slice(0, -1)
+          .flatMap((id) => {
+            const text = texts.get(id);
+            return text === undefined ? [`${id} missing`] : [`${id} blob ${text.length}`, text];
+          }),
+      );
     },
   };
   return verbs[verb]?.();
@@ -81,7 +94,7 @@ const firstOf = (
 
 /** Git over such a tree. With no file on main, no plan was there before. */
 export function gitOver(tree: GitTree): GitRunner {
-  return (args, cwd) => {
+  return (args, cwd, input = '') => {
     const folder = `${withSlashes(cwd)}/`.replace('//', '/');
     const top = tree.tops
       .toSorted((a, b) => b.length - a.length)
@@ -91,7 +104,7 @@ export function gitOver(tree: GitTree): GitRunner {
     }
     return (
       firstOf(tree.says, args) ??
-      ofFiles(tree, top, args) ??
+      ofFiles(tree, top, args, input) ??
       firstOf(OF_A_BRANCH, args) ??
       ok(`${top.replace(/(?<=.)\/$/u, '')}\n${folder.slice(top.length)}\n`)
     );

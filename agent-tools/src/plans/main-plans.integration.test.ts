@@ -1,6 +1,6 @@
 /** Proves, from source and over a tree in memory, what today's plans are compared with, and that no plan of main goes unread in silence. */
 
-import { ok } from '@oaknational/result';
+import { ok, type Result } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import type { GitRunner } from '../coordination/git.js';
@@ -63,9 +63,9 @@ async function run({
 }: Setting): Promise<CommandResult> {
   const files = { ...ontologyTree, [`${SHAPES}/had-id.ttl`]: TELLS_ID, ...inAlpha(today) };
   const runs = gitOver({ tops: ['/alpha/'], files, onMain, ...git });
-  const runGit: GitRunner = (args, cwd) => {
+  const runGit: GitRunner = (args, cwd, input) => {
     watch(args);
-    return runs(args, cwd);
+    return runs(args, cwd, input);
   };
   const result = await runPlansCommand({
     argv: ['--root', `alpha=/alpha/${TIERS}`],
@@ -225,6 +225,13 @@ describe('the id that a plan had on main', () => {
     expect(output.join('\n')).toContain(hadId(path));
   });
 
+  it('is that of main also where git does not say that the file has changed', async () => {
+    const today = { ...asOnMain, [work]: workPlanText().replace(WORK_PLAN, OTHER_ID) };
+    const { output } = await run({ today, says: { diff: ok('') } });
+
+    expect(output.join('\n')).toContain(hadId('work-plan.md'));
+  });
+
   it('is none for a plan that main did not have', async () => {
     const { exitCode } = await run({ onMain: mainWithout(work) });
 
@@ -299,14 +306,25 @@ describe('a plan on main', () => {
     expect(output.join('\n')).toContain('No rule was run');
   });
 
-  it('is refused where git does not give its text', async () => {
+  it.each<[string, Result<string, Error>]>([
+    ['fails', endedWith(128)],
+    ['has no such content', ok('held-x missing\0')],
+    ['says nothing', ok('')],
+  ])('is refused where git gives no text of it, since it %s', async (_, said) => {
     const { exitCode, errors } = await run({
-      onMain: { ...asOnMain, [work]: 'other' },
-      says: { show: endedWith(128) },
+      says: { 'cat-file': said },
     });
 
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toMatch(/^main-not-read: git does not say what .* held at base/u);
+  });
+
+  it('is read whole beside a page of main that holds a null', async () => {
+    const pages = { 'a.md': 'one\0two\n', 'b.md': '' };
+    const { output, errors } = await run({ onMain: { ...pages, ...asOnMain } });
+
+    expect(errors).toStrictEqual([]);
+    expect(output.join('\n')).toContain(hadId('work-plan.md'));
   });
 
   it('may link to a plan that is in no file there, since that may be in another repository', async () => {
