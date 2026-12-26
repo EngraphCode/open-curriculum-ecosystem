@@ -94,7 +94,7 @@ export async function graphOf(
   if (!laid.ok) {
     return laid;
   }
-  const { plans, records, repositories, places, ontology: files } = laid.value;
+  const { plans, records, repositories, lists, places, ontology: files } = laid.value;
   const ontology = reads(files);
   if (!ontology.ok) {
     return err(ontology.error.message);
@@ -104,7 +104,7 @@ export async function graphOf(
     return main;
   }
   const graph = await buildGraph(
-    { plans, records, repositories, main: main.value },
+    { plans, records, repositories, lists, main: main.value },
     ontology.value,
     places,
   );

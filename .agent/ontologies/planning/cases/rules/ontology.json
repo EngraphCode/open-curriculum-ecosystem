@@ -2309,6 +2309,83 @@
           }
         ]
       ]
+    },
+    {
+      "rule": "repository-list-whole",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aList)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:RepositoryList a owl:Class ;",
+              "to": "plan:aList a plan:RepositoryList ; plan:readWith \"example\" .\n\nplan:RepositoryList a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aList)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:RepositoryList a owl:Class ;",
+              "to": "plan:aList a plan:RepositoryList ; plan:listOf \"example\" , \"other\" ; plan:readWith \"example\" .\n\nplan:RepositoryList a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aList)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:RepositoryList a owl:Class ;",
+              "to": "plan:aList a plan:RepositoryList ; plan:listOf \"example\" .\n\nplan:RepositoryList a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aList)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:RepositoryList a owl:Class ;",
+              "to": "plan:aList a plan:RepositoryList ; plan:listOf \"example\" ; plan:readWith \"example\" ; plan:priority 1 .\n\nplan:RepositoryList a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:RepositoryList a owl:Class ;",
+            "to": "plan:aList a plan:RepositoryList ; plan:listOf \"example\" ; plan:readWith \"example\" .\n\nplan:RepositoryList a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
     }
   ]
 }

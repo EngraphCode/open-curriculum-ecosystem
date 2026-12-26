@@ -4,10 +4,10 @@ import type { Quad } from '@oaknational/graph-core/term';
 import { unwrap } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { buildGraph, readOntology } from './build-graph.js';
+import { buildGraph, readOntology, type RunSet } from './build-graph.js';
 import type { PlaceFinder } from './find-places.js';
+import { NO_LISTS } from './list-facts.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
-import type { PlanSet } from './read-roots.js';
 import {
   CRITERION,
   DELIVERY_PLAN,
@@ -41,23 +41,24 @@ const files = treeOf({
   '/repo/elsewhere/other-themes.ttl': themesOf('beta'),
 });
 
-const SAMPLES: PlanSet = {
+const SAMPLES: RunSet = {
   repositories: ['alpha', 'empty'],
   plans: plansOf(),
   records: [],
   main: [],
+  lists: NO_LISTS,
 };
 
 /** The statements of the graph of some plans. */
 async function graphOf(
-  planSet: PlanSet,
+  runSet: RunSet,
   places: PlaceFinder = NO_PLACES,
   moreThemes?: readonly string[],
 ): Promise<readonly string[]> {
   const ontology = unwrap(
     readOntology(unwrap(await readOntologyFiles('/repo', files, moreThemes))),
   );
-  const { quads } = unwrap(await buildGraph(planSet, ontology, places));
+  const { quads } = unwrap(await buildGraph(runSet, ontology, places));
   return quads.map(({ subject, predicate, object }: Quad) =>
     [subject, predicate, object].map(({ value }) => value).join(' '),
   );
@@ -101,6 +102,7 @@ describe('the graph', () => {
       ],
       records: [],
       main: [],
+      lists: NO_LISTS,
     });
 
     expect(graph).toContain(`${PLAN_BASE}${DELIVERY_PLAN} ${PLAN}readFrom alpha`);

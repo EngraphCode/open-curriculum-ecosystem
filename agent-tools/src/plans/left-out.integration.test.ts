@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 
 import { buildGraph, formsOf, readOntology } from './build-graph.js';
 import { findFaults } from './check-plans.js';
+import { NO_LISTS } from './list-facts.js';
 import { NO_PLACES, NOW, ontologyFiles, plansOf } from './test-helpers/samples.js';
 import { PLAN } from './vocabulary.js';
 
@@ -40,7 +41,7 @@ SELECT ?subject (sh:Violation AS ?severity) ("found" AS ?message) WHERE { ${body
     readOntology({ ...ontologyFiles, context, ruleQueries: [{ path: 'asked.rq', text }] }),
   );
   const held = unwrap(await loadFrontMatter(main, { ...formsOf(ontology), asFarAsItGoes: true }));
-  const set = { repositories: ['alpha'], plans, records: [], main: [held] };
+  const set = { repositories: ['alpha'], plans, records: [], main: [held], lists: NO_LISTS };
   const graph = unwrap(await buildGraph(set, ontology, NO_PLACES));
   return unwrap(await findFaults(graph, ontology, NOW)).map(({ place }) => place);
 }

@@ -1,0 +1,76 @@
+{
+  "steps": {
+    "another repository is read": [
+      { "repository": "another" },
+      { "write": "another/vision.md", "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\n  name: another\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n" }
+    ],
+    "another repository has an active initiative": [
+      { "copy": "example/initiatives/borrowing.md", "to": "another/initiatives/lending.md", "title": "Neighbours lend" },
+      { "in": "another/initiatives/lending.md", "from": "plan: {vision}", "to": "plan: {new1}" },
+      { "in": "another/initiatives/lending.md", "from": "priority: 1", "to": "priority: 2" }
+    ],
+    "main names another repository, and today's list does not": [
+      { "listOf": "example", "readWith": ["example", "another"] },
+      { "mainHeldThis": true },
+      { "listOf": "example", "readWith": ["example"] }
+    ]
+  },
+  "cases": [
+    {
+      "rule": "repository-missing",
+      "refused": [
+        {
+          "at": ["all plans"],
+          "changes": [
+            { "listOf": "example", "readWith": ["example", "another"] }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          { "listOf": "example", "readWith": ["example", "another"] },
+          { "do": "another repository is read" }
+        ]
+      ]
+    },
+    {
+      "rule": "read-with-lost",
+      "refused": [
+        {
+          "at": ["all plans"],
+          "changes": [
+            { "do": "main names another repository, and today's list does not" }
+          ]
+        },
+        {
+          "at": ["all plans"],
+          "changes": [
+            { "do": "another repository is read" },
+            { "do": "another repository has an active initiative" },
+            { "do": "main names another repository, and today's list does not" }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          { "do": "another repository is read" },
+          { "do": "another repository has an active initiative" },
+          { "in": "another/initiatives/lending.md", "from": "state: active\n", "to": "state: inactive\n" },
+          { "do": "main names another repository, and today's list does not" }
+        ],
+        [
+          { "do": "another repository is read" },
+          { "do": "another repository has an active initiative" },
+          { "in": "another/initiatives/lending.md", "from": "state: active\n", "to": "state: met\n" },
+          { "do": "main names another repository, and today's list does not" }
+        ],
+        [
+          { "do": "another repository is read" },
+          { "do": "another repository has an active initiative" },
+          { "listOf": "example", "readWith": ["example", "another"] },
+          { "mainHeldThis": true }
+        ]
+      ]
+    }
+  ]
+}

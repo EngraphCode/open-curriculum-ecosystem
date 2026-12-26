@@ -46,13 +46,13 @@ function leftOutLines(graph: OnMain['graph']): readonly string[] {
   });
 }
 
-function linesOf({ repository, commit, hasLists, graph }: OnMain): readonly string[] {
+function linesOf({ repository, commit, readWith, graph }: OnMain): readonly string[] {
   const lines =
     commit === undefined
       ? ['compared with nothing, since main begins with the commit that is checked out']
       : [
           `compared with main as it stood at ${commit}`,
-          ...(hasLists
+          ...(readWith !== undefined
             ? []
             : [`main has no ${LIST_PATH} there, so today's lists say which of its plans are read`]),
           ...leftOutLines(graph),

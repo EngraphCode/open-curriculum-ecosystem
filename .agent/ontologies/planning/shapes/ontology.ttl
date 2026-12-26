@@ -82,3 +82,17 @@ rule:place-fault-whole a sh:NodeShape ;
     [ sh:path plan:placeFault ; sh:minCount 1 ; sh:maxCount 1 ] ] ;
   sh:severity sh:Violation ;
   sh:message "A fault of a path has one `plan:faultOf`, one `plan:faultIn`, one `plan:placeFault`, and no other field. The ontology or the program is at fault, and no plan." .
+
+# What the program says of the lists of repositories.
+
+rule:repository-list-whole a sh:NodeShape ;
+  dcterms:identifier "01a2b081-a9b9-73c3-8d8e-2267b283ed09" ;
+  rdfs:comment "Counts whose each list is and the names in it, and compares each thing that is said of it with what may be said of one." ;
+  sh:targetClass plan:RepositoryList ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:listOf plan:readWith ) ;
+  sh:node [ sh:property
+    [ sh:path plan:listOf ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:readWith ; sh:minCount 1 ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "A list of repositories has one `plan:listOf`, one `plan:readWith` at least, and no other field. The ontology or the program is at fault, and no plan." .

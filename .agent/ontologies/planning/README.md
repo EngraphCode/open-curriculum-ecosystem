@@ -28,19 +28,20 @@ in the file of another family is refused by name.
 
 The families of the rules that are queries:
 
-| Family     | What its rules speak of                                              |
-| ---------- | -------------------------------------------------------------------- |
-| `agreed`   | What an agreement covers, and what needs one                         |
-| `caps`     | How many there may be, and how long a page may be                    |
-| `delivery` | The stages, the pull requests and the checkpoints of a delivery plan |
-| `fields`   | What one plan says: its level, its values, its proofs and its page   |
-| `ids`      | Ids and versions                                                     |
-| `links`    | What a plan serves, up to the vision, and what it belongs to         |
-| `ontology` | The ontology itself                                                  |
-| `order`    | What comes before what: waits and places in an order                 |
-| `paths`    | The files that a plan names, and where the plan itself is            |
-| `states`   | The state of a plan beside those of the plans above and below it     |
-| `writes`   | What two plans change, and how they are related                      |
+| Family         | What its rules speak of                                              |
+| -------------- | -------------------------------------------------------------------- |
+| `agreed`       | What an agreement covers, and what needs one                         |
+| `caps`         | How many there may be, and how long a page may be                    |
+| `delivery`     | The stages, the pull requests and the checkpoints of a delivery plan |
+| `fields`       | What one plan says: its level, its values, its proofs and its page   |
+| `ids`          | Ids and versions                                                     |
+| `links`        | What a plan serves, up to the vision, and what it belongs to         |
+| `ontology`     | The ontology itself                                                  |
+| `order`        | What comes before what: waits and places in an order                 |
+| `paths`        | The files that a plan names, and where the plan itself is            |
+| `repositories` | Which repositories a run reads together                              |
+| `states`       | The state of a plan beside those of the plans above and below it     |
+| `writes`       | What two plans change, and how they are related                      |
 
 A new file in `rules/` makes a new family, and is read with no other change.
 
@@ -102,13 +103,25 @@ that looks for the place passes over a path that is wrong, so that a person is t
 
 A fact of the program for which `planning.ttl` has no term stops the run, since no rule could ask for it.
 
+## Which repositories are read together
+
+`.agent/plans/repositories.json` of a repository names in `read_with` each repository with whose plans its own are read,
+itself among them. A repository that names itself alone is read by itself: its limits are counted in it alone, and the
+print says so. A public repository does this where it may not name a private one. The private one names both, and there
+the limits are counted over the two.
+
+Each list is a `plan:RepositoryList`, with a `plan:listOf` and a `plan:readWith` for each name, today and in
+`plan:onMain`. A name leaves a list in a run that still reads that repository, and finds no plan under way in it. The
+`--root` for it goes in a later change, once the list on main no longer names it.
+
 ## What main held
 
-The plans of the main branch stand in a graph of their own, `plan:onMain`, and nowhere else. A plan has the same address
-there as in the plans that are checked, so a rule compares the two: `GRAPH plan:onMain { ?plan plan:title ?was }`. A
-shape, and a query that does not name that graph, sees nothing of it. A query that names a graph which `planning.ttl`
-does not declare as an `sd:Graph` is refused. Inside `GRAPH` there are the plans of main alone, with the marks and the
-derived relations of them, and not the ontology or the places: what is asked of those stands outside.
+The plans of the main branch, and its list of repositories, stand in a graph of their own, `plan:onMain`, and nowhere
+else. A plan has the same address there as in the plans that are checked, so a rule compares the two:
+`GRAPH plan:onMain { ?plan plan:title ?was }`. A shape, and a query that does not name that graph, sees nothing of it.
+A query that names a graph which `planning.ttl` does not declare as an `sd:Graph` is refused. Inside `GRAPH` there are
+the plans of main, with the marks and the derived relations of them, and the lists of main, and not the ontology or the
+places: what is asked of those stands outside.
 
 A plan there may have an older form. What of it cannot be read is left out, and is said of the plan:
 `GRAPH plan:onMain { ?plan plan:leftOut plan:hasAgreement }` finds a plan whose agreement was there and could not be read,
@@ -132,8 +145,8 @@ SELECT ?plan WHERE {
 }
 ```
 
-In a case, main held nothing until a change says `"mainHeldThis": true`. It then held the plans as the changes before that
-one leave them, and the changes after it are today's.
+In a case, main held nothing until a change says `"mainHeldThis": true`. It then held the plans and the lists as the changes
+before that one leave them, and the changes after it are today's.
 
 ## Writing a case
 

@@ -21,6 +21,7 @@ import { madeBy, withDerivedPlaces } from './derived-places.js';
 import type { TextFile } from './file-system.js';
 import type { PlaceFinder } from './find-places.js';
 import { headingsOf } from './headings.js';
+import { listFacts, type RepositoryLists } from './list-facts.js';
 import { mainFacts, type RelationError } from './main-facts.js';
 import { markFacts, marksOf, markTermsOf, type MarkTerms } from './marks.js';
 import { refuseUnknownGraphsOfRules } from './named-graphs.js';
@@ -52,6 +53,11 @@ export interface PlanningOntology {
   /** Every shape, with the place of each derived property in the closed lists. */
   readonly shapes: readonly Quad[];
   readonly ruleQueries: readonly RuleQuery[];
+}
+
+/** All that one run is made over: the plans, and with which others those of each repository are read. */
+export interface RunSet extends PlanSet {
+  readonly lists: RepositoryLists;
 }
 
 /** The plans of one run as one graph, with the terms of the ontology in it. */
@@ -178,7 +184,7 @@ export function ruleNames({ shapes, ruleQueries }: PlanningOntology): readonly s
  * for something that the program found out.
  */
 export async function buildGraph(
-  { plans, records, repositories, main }: PlanSet,
+  { plans, records, repositories, main, lists }: RunSet,
   ontology: PlanningOntology,
   places: PlaceFinder,
 ): Promise<Result<PlanningGraph, readonly (FrontMatterError | RelationError | NoTermError)[]>> {
@@ -192,6 +198,7 @@ export async function buildGraph(
   const words = wordsOf(context);
   const found = [
     ...runFacts(repositories, places),
+    ...listFacts(lists.today),
     ...(await placeFacts(quads, { places, typed, origins, words })),
     ...markFacts(marksOf(loaded.value, markTerms)),
   ];
@@ -199,7 +206,7 @@ export async function buildGraph(
   if (!facts.ok) {
     return err([facts.error]);
   }
-  const held = mainFacts(main, ontology);
+  const held = mainFacts(main, lists.onMain, ontology);
   if (!held.ok) {
     return err([held.error]);
   }

@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { buildGraph, readOntology, type PlanningGraph } from './build-graph.js';
 import { placesIn } from './find-places.js';
 import { inOrder } from './in-order.js';
+import { NO_LISTS } from './list-facts.js';
 import { ontologyFiles, WORK_PLAN } from './test-helpers/samples.js';
 import { treeOf } from './test-helpers/tree.js';
 import { PLAN, PLAN_BASE } from './vocabulary.js';
@@ -50,7 +51,11 @@ async function graphSavedWith(end: string, ...lines: readonly string[]): Promise
   const text = typedText.replaceAll('\n', end);
   const plans = [{ repository: 'alpha', path: 'one.md', text }];
   return unwrap(
-    await buildGraph({ repositories: ['alpha'], plans, records: [], main: [] }, ontology, places),
+    await buildGraph(
+      { repositories: ['alpha'], plans, records: [], main: [], lists: NO_LISTS },
+      ontology,
+      places,
+    ),
   );
 }
 

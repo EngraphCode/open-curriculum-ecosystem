@@ -32,9 +32,10 @@ import {
 } from './command-result.js';
 import { gather, type Gathered } from './gather.js';
 import { inOrder } from './in-order.js';
+import { repositoryLists } from './list-facts.js';
 import { planWordsOf } from './plan-words.js';
 import { printAnswers } from './print-answers.js';
-import { printLists } from './print-lists.js';
+import { printAlone, printLists } from './print-lists.js';
 import { printMain } from './print-main.js';
 import { onOneLine, printCheck, printDerived } from './print.js';
 import { OWN_ROOT, readFlags, USAGE, type Asked, type AskedRoot } from './read-flags.js';
@@ -90,6 +91,7 @@ async function report(
   const output = [
     ...rootLines(roots),
     ...printLists(lists),
+    ...printAlone(lists),
     ...printMain(main),
     ...(graph === undefined ? [] : printDerived(graph.derived)),
     '',
@@ -106,7 +108,8 @@ async function checkGathered(
   input: PlansCommandInput,
 ): Promise<CommandResult> {
   const now = new Date(input.mint.now).toISOString();
-  const checked = await checkPlans(plans, ontology, places, now);
+  const run = { ...plans, lists: repositoryLists({ lists, main }) };
+  const checked = await checkPlans(run, ontology, places, now);
   if (!checked.ok) {
     return couldNotRun(checked.error);
   }
@@ -138,7 +141,11 @@ async function runOver(asked: Asked, input: PlansCommandInput): Promise<CommandR
   const { plans, lists, main } = gathered.value;
   const mayHaveNone = asked.roots.every(({ inCheckout }) => inCheckout !== undefined);
   return mayHaveNone && plans.plans.length === 0
-    ? { exitCode: 0, output: [NO_PLANS, ...printLists(lists), ...printMain(main)], errors: [] }
+    ? {
+        exitCode: 0,
+        output: [NO_PLANS, ...printLists(lists), ...printAlone(lists), ...printMain(main)],
+        errors: [],
+      }
     : checkGathered(gathered.value, ontology.value, asked, input);
 }
 

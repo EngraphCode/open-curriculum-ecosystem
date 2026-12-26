@@ -12,6 +12,7 @@ import { derive, type GraphError, type ReadyRelation } from '@oaknational/graph-
 import { err, ok, type Result } from '@oaknational/result';
 
 import { leftOutFacts } from './left-out.js';
+import { listFacts, type RepositoryList } from './list-facts.js';
 import { markFacts, marksOf, type MarkTerms } from './marks.js';
 import { noTerm, partFacts, withTerms, type NoTermError } from './run-facts.js';
 import { ON_MAIN } from './vocabulary.js';
@@ -53,22 +54,27 @@ function saidOf(
 }
 
 /**
- * Say what main held of every repository, in the graph that the vocabulary declares for it.
+ * Say what main held of every repository, its plans and its list, in the graph that the vocabulary declares for it.
  *
  * The relations are derived from it alone, so that a rule finds them on both sides. Where the
  * vocabulary has no such graph, or no term for what is said there, the run is refused.
  */
 export function mainFacts(
   main: readonly FrontMatterGraph[],
+  lists: readonly RepositoryList[],
   ontology: FactTerms,
 ): Result<readonly Quad[], RelationError | NoTermError> {
-  const facts: Quad[] = [];
+  const said = withTerms(listFacts(lists), ontology.terms);
+  if (!said.ok) {
+    return said;
+  }
+  const facts: Quad[] = [...said.value];
   for (const graph of main) {
-    const said = saidOf(graph, ontology);
-    if (!said.ok) {
-      return said;
+    const ofPlans = saidOf(graph, ontology);
+    if (!ofPlans.ok) {
+      return ofPlans;
     }
-    facts.push(...said.value);
+    facts.push(...ofPlans.value);
   }
   if (facts.length > 0 && !ontology.terms.some(({ subject }) => subject.value === ON_MAIN)) {
     return err(noTerm([ON_MAIN]));

@@ -10,12 +10,17 @@ import type { FrontMatterError } from '@oaknational/graph-ingest/front-matter';
 import { check, type Finding, type GraphError } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
-import { buildGraph, ruleName, type PlanningGraph, type PlanningOntology } from './build-graph.js';
+import {
+  buildGraph,
+  ruleName,
+  type PlanningGraph,
+  type PlanningOntology,
+  type RunSet,
+} from './build-graph.js';
 import { dataOf, type RelationError } from './main-facts.js';
 import type { PlaceFinder } from './find-places.js';
 import { inWords } from './in-words.js';
 import { fileOf, placesOf, type Place } from './places.js';
-import type { PlanSet } from './read-roots.js';
 import type { NoTermError } from './run-facts.js';
 import { XSD_DATE_TIME } from './vocabulary.js';
 
@@ -116,12 +121,12 @@ export async function findFaults(
  *   that asks and is given none is refused.
  */
 export async function checkPlans(
-  planSet: PlanSet,
+  runSet: RunSet,
   ontology: PlanningOntology,
   places: PlaceFinder,
   now?: string,
 ): Promise<Result<PlanCheck, RulesError>> {
-  const graph = await buildGraph(planSet, ontology, places);
+  const graph = await buildGraph(runSet, ontology, places);
   if (!graph.ok) {
     const faults = toLoaderFaults(graph.error);
     return faults.ok ? ok({ rulesRan: false, faults: faults.value }) : faults;

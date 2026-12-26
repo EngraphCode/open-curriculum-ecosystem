@@ -13,6 +13,7 @@ import {
   type PlanningOntology,
 } from './build-graph.js';
 import { findFaults } from './check-plans.js';
+import { NO_LISTS } from './list-facts.js';
 import type { OntologyFiles } from './read-ontology.js';
 import { CRITERION, NO_PLACES, NOW, ontologyFiles, plansOf } from './test-helpers/samples.js';
 import { ON_MAIN, PLAN, PLAN_BASE, PLANNING } from './vocabulary.js';
@@ -57,7 +58,7 @@ async function graphOf(
   const read = unwrap(await loadFrontMatter(main, { ...formsOf(ontology), asFarAsItGoes: true }));
   return unwrap(
     await buildGraph(
-      { repositories: ['alpha'], plans, records: [], main: [read] },
+      { repositories: ['alpha'], plans, records: [], main: [read], lists: NO_LISTS },
       ontology,
       NO_PLACES,
     ),
@@ -207,7 +208,13 @@ describe('what main held', () => {
       }));
       const ontology = ontologyWith({ terms, versioned: ontologyFiles.versioned });
       const main = unwrap(await loadFrontMatter(plansOf(), formsOf(ontology)));
-      const plans = { repositories: ['alpha'], plans: [], records: [], main: [main] };
+      const plans = {
+        repositories: ['alpha'],
+        plans: [],
+        records: [],
+        main: [main],
+        lists: NO_LISTS,
+      };
 
       const built = await buildGraph(plans, ontology, NO_PLACES);
       const errors = built.ok ? [] : built.error.map(({ name, message }) => `${name}: ${message}`);
