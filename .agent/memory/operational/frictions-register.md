@@ -1171,7 +1171,7 @@ resolvable from this file, because doctrine cites frictions by id.
 | F-06 | Build-on-each-CLI-invocation causes identity drift mid-session | verified 2026-09-30: agent-tools/package.json:22-39 run `cd .. && node agent-tools/dist/src/bin/agent-tools.js ...` with no build step and .agent/rules/use-built-agent-too… |
 | F-17 | No first-class directed-message authoring CLI | verified 2026-09-30: agent-tools/src/collaboration-state/cli-comms-messages.ts:35 directComms and :83 replyComms; agent-tools/README.md:313 documents comms direct and comm… |
 | F-18 | Coordinator gate sweep stales when agents keep writing | verified 2026-09-30: .agent/state coordination tier is untracked-by-design (docs/architecture/architectural-decisions/199-comms-event-rotation-phenotype.md:297), .husky/pr… |
-| F-10 | Identity routing should use (name, prefix) pair | verified 2026-09-30: superseded by PDR-076a (name, id) routing: .agent/rules/register-identity-on-thread-join.md:156 §Identity Routing Uses (name, id); (name, prefix) Is T… |
+| F-10 | Identity routing should use (name, prefix) pair | verified 2026-09-30: superseded by PDR-076a (name, id) routing |
 | F-15 | Commit-queue fingerprint recursion when claim file is in staged set | verified 2026-09-30: both branches landed: agent-tools/src/commit-queue/active-claims-recursion.ts:6-9 (since registry schema 1.4.0 the queue and its fingerprint live in t… |
 | F-16 | Skills/commands surface sprawl across five vendor adapter trees | verified 2026-09-30: canonical SKILL-CANONICAL.md filename (66 canonicals under .agent/skills), exactly two adapter surfaces (.agents/skills, .claude/skills), .agent/comma… |
 | F-19 | CLI exposes internal mechanics as agent-facing inputs | verified 2026-09-30: superseded by F-85/F-89: agent-tools/src/collaboration-state/claim-now-default.ts:26 resolveNow defaults --now, agent-tools/src/collaboration-state/cl… |
@@ -4391,8 +4391,8 @@ assumptions-expert.md` declares Read, Grep, Glob, Bash, WebFetch and WebSearch).
 - **Source**: the owner's word of 2026-09-29, at the end of a compaction order, recorded in OCE's
   estate-coordination thread and a handoff record: "STOP assigning gender to agents, I am sick
   of having to say that".
-- **Surface**: `agents-default-no-gender`; the comms CLI, thread records, handoff
-  records and commit messages.
+- **Surface**: the paragraph on agents' pronouns in `CLAUDE.md` and `AGENTS.md`; the comms CLI,
+  thread records, handoff records and commit messages.
 - **Observed**: the rule was loaded and the owner still had to say it again; nothing reads the
   text a seat writes about another seat.
 - **Expected**: the miswrite is caught at the write.

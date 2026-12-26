@@ -105,6 +105,8 @@ is its citable copy. A peer's bare name from the session listing may not resolve
 `SendMessage`; reply with the socket path carried in the incoming message's sender attribute,
 which always does (2026-10-02).
 
+When two live seats share a first name, everybody writes the full display name of each in every message, commit and record.
+
 ## The behaviours
 
 1. **Sanctioned s2s uses** — unblocking pings, short questions and
