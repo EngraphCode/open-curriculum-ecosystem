@@ -186,6 +186,19 @@
               "remove": "example/job-cards/ladder-line.md"
             }
           ]
+        },
+        {
+          "at": ["example/delivery-plans/book.md"],
+          "changes": [
+            { "copy": "example/work-plans/list.md", "to": "example/work-plans/alone.md", "title": "Mend the list" },
+            { "in": "example/work-plans/alone.md", "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}", "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}" },
+            { "in": "example/work-plans/alone.md", "from": "  - example/shelf/list.md\n  - example/docs/guide.md", "to": "  - example/shelf/alone.md" },
+            { "in": "example/work-plans/alone.md", "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md", "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md" },
+            { "in": "example/work-plans/alone.md", "from": "state: open\n", "to": "state: done\n" },
+            { "mainHeldThis": true },
+            { "remove": "example/work-plans/alone.md" },
+            { "in": "example/delivery-plans/book.md", "from": "    criterion: {strat-c2}\ncriteria:\n", "to": "    criterion: {strat-c2}\ncriteria:\n  - id: b0000009-0000-7000-8000-000000000025\n    text: The book lies on the table.\n    proofs:\n      - id: {new1}\n        kind: observation\n        shows: It lay there on an open morning.\n" }
+          ]
         }
       ],
       "twins": [
@@ -261,35 +274,14 @@
           }
         ],
         [
-          {
-            "do": "the shelf has no agreement of its own"
-          },
-          {
-            "copy": "example/strategic-plans/first-loans.md",
-            "to": "example/strategic-plans/more.md",
-            "title": "More loans"
-          },
-          {
-            "in": "example/strategic-plans/more.md",
-            "from": "place: 1",
-            "to": "place: 2"
-          },
-          {
-            "agree": "example/strategic-plans/more.md"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/delivery-plans/shelf.md",
-            "from": "    plan: {strat}\n",
-            "to": "    plan: b0000009-0000-7000-8000-000000000009\n"
-          },
-          {
-            "in": "example/delivery-plans/shelf.md",
-            "from": "    criterion: {strat-c}\n",
-            "to": "    criterion: b0000009-0000-7000-8000-00000000000b\n"
-          }
+          { "do": "the shelf has no agreement of its own" },
+          { "copy": "example/strategic-plans/first-loans.md", "to": "example/strategic-plans/more.md", "title": "More loans" },
+          { "in": "example/strategic-plans/more.md", "from": "place: 1", "to": "place: 2" },
+          { "agree": "example/strategic-plans/more.md" },
+          { "mainHeldThis": true },
+          { "in": "example/delivery-plans/book.md", "from": "    plan: {strat}\n", "to": "    plan: b0000009-0000-7000-8000-000000000009\n" },
+          { "in": "example/delivery-plans/book.md", "from": "    criterion: {strat-c2}\n", "to": "    criterion: b0000009-0000-7000-8000-00000000000d\n" },
+          { "in": "example/delivery-plans/book.md", "from": "place: 2", "to": "place: 1" }
         ]
       ]
     }

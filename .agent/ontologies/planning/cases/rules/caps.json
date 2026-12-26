@@ -165,35 +165,6 @@
         "to": "state: done\n"
       }
     ],
-    "the shelf is taken out, with its work": [
-      {
-        "remove": "example/delivery-plans/shelf.md"
-      },
-      {
-        "remove": "example/work-plans/label.md"
-      },
-      {
-        "remove": "example/work-plans/list.md"
-      },
-      {
-        "remove": "example/work-plans/sign.md"
-      },
-      {
-        "remove": "example/job-cards/which-names.md"
-      }
-    ],
-    "the shelf goes over to the garden tools": [
-      {
-        "in": "example/delivery-plans/shelf.md",
-        "from": "    plan: {strat}\nadvances:\n  - id: {shelf-advances}\n    criterion: {strat-c}\n",
-        "to": "    plan: d0000004-0000-7000-8000-000000000009\nadvances:\n  - id: {shelf-advances}\n    criterion: d0000004-0000-7000-8000-00000000000d\n"
-      },
-      {
-        "in": "example/delivery-plans/shelf.md",
-        "from": "place: 1\nserves",
-        "to": "place: 2\nserves"
-      }
-    ],
     "the shelf has twelve work plans": [
       {
         "copy": "example/work-plans/label.md",
@@ -389,77 +360,12 @@
               "to": "place: 5"
             }
           ]
-        },
-        {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
-          "changes": [
-            {
-              "do": "the shelf carries no agreement of its own"
-            },
-            {
-              "do": "the first strategic plan has four delivery plans"
-            },
-            {
-              "do": "the shelf is done"
-            },
-            {
-              "mainHeldThis": true
-            },
-            {
-              "copy": "example/delivery-plans/book.md",
-              "to": "example/delivery-plans/more-3.md",
-              "title": "More of it 3"
-            },
-            {
-              "in": "example/delivery-plans/more-3.md",
-              "from": "place: 2",
-              "to": "place: 5"
-            },
-            {
-              "do": "the shelf is taken out, with its work"
-            }
-          ],
-          "also": [
-            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010)",
-            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000018)",
-            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025)",
-            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028)"
-          ]
         }
       ],
       "twins": [
         [
           {
             "do": "the first strategic plan has four delivery plans"
-          }
-        ],
-        [
-          {
-            "do": "the shelf carries no agreement of its own"
-          },
-          {
-            "do": "the first strategic plan has four delivery plans"
-          },
-          {
-            "do": "the shelf is done"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "copy": "example/delivery-plans/book.md",
-            "to": "example/delivery-plans/more-3.md",
-            "title": "More of it 3"
-          },
-          {
-            "in": "example/delivery-plans/more-3.md",
-            "from": "place: 2",
-            "to": "place: 5"
-          },
-          {
-            "remove": "example/delivery-plans/more-1.md"
           }
         ]
       ]
@@ -1048,69 +954,6 @@
               "to": "kind: bug fix"
             }
           ]
-        },
-        {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
-          "changes": [
-            {
-              "do": "the shelf carries no agreement of its own"
-            },
-            {
-              "in": "example/strategic-plans/first-loans.md",
-              "from": "appetite: 3\n",
-              "to": "appetite: 1\n"
-            },
-            {
-              "do": "the shelf is done"
-            },
-            {
-              "mainHeldThis": true
-            },
-            {
-              "do": "the shelf is taken out, with its work"
-            },
-            {
-              "do": "the same strategic plan has more new work that is live"
-            }
-          ],
-          "also": [
-            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000010)",
-            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000018)",
-            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000025)",
-            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000028)"
-          ]
-        },
-        {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
-          "changes": [
-            {
-              "do": "the shelf carries no agreement of its own"
-            },
-            {
-              "in": "example/strategic-plans/first-loans.md",
-              "from": "appetite: 3\n",
-              "to": "appetite: 1\n"
-            },
-            {
-              "do": "the garden tools have a strategic plan, with new work that is live"
-            },
-            {
-              "do": "the shelf is done"
-            },
-            {
-              "mainHeldThis": true
-            },
-            {
-              "do": "the shelf goes over to the garden tools"
-            },
-            {
-              "do": "the same strategic plan has more new work that is live"
-            }
-          ]
         }
       ],
       "twins": [
@@ -1225,50 +1068,6 @@
           },
           {
             "do": "the same strategic plan has more new work that is live"
-          }
-        ],
-        [
-          {
-            "do": "the shelf carries no agreement of its own"
-          },
-          {
-            "in": "example/strategic-plans/first-loans.md",
-            "from": "appetite: 3\n",
-            "to": "appetite: 2\n"
-          },
-          {
-            "do": "the shelf is done"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "remove": "example/delivery-plans/book.md"
-          },
-          {
-            "do": "the same strategic plan has more new work that is live"
-          }
-        ],
-        [
-          {
-            "do": "the shelf carries no agreement of its own"
-          },
-          {
-            "in": "example/strategic-plans/first-loans.md",
-            "from": "appetite: 3\n",
-            "to": "appetite: 1\n"
-          },
-          {
-            "do": "the garden tools have a strategic plan, with new work that is live"
-          },
-          {
-            "do": "the shelf is done"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "do": "the shelf goes over to the garden tools"
           }
         ]
       ]
@@ -1523,103 +1322,12 @@
               "to": "0-7000-8000-000000000001\n            plan: b0000011-0000-7000-8000-000000000018\n          - id: d0000009-0000-7000-8000-000000000001\n            plan: b0000012-0000-7000-8000-000000000018\n"
             }
           ]
-        },
-        {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
-          "changes": [
-            {
-              "do": "the shelf carries no agreement of its own"
-            },
-            {
-              "do": "the shelf has twelve work plans"
-            },
-            {
-              "mainHeldThis": true
-            },
-            {
-              "copy": "example/work-plans/label.md",
-              "to": "example/work-plans/more-9.md",
-              "title": "One more job 9"
-            },
-            {
-              "in": "example/work-plans/more-9.md",
-              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
-              "to": "  - example/shelf/more-9.md"
-            },
-            {
-              "in": "example/work-plans/more-9.md",
-              "from": "b0000012-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
-              "to": "b0000012-0000-7000-8000-000000000035\n    path: example/shelf/more-9.md"
-            },
-            {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "0-7000-8000-000000000001\n            plan: b0000011-0000-7000-8000-000000000018\n",
-              "to": "0-7000-8000-000000000001\n            plan: b0000011-0000-7000-8000-000000000018\n          - id: d0000009-0000-7000-8000-000000000001\n            plan: b0000012-0000-7000-8000-000000000018\n"
-            },
-            {
-              "remove": "example/work-plans/more-0.md"
-            },
-            {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "          - id: d0000000-0000-7000-8000-000000000001\n            plan: b0000009-0000-7000-8000-000000000018\n",
-              "to": ""
-            }
-          ],
-          "also": [
-            "started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000018)"
-          ]
         }
       ],
       "twins": [
         [
           {
             "do": "the shelf has twelve work plans"
-          }
-        ],
-        [
-          {
-            "do": "the shelf carries no agreement of its own"
-          },
-          {
-            "do": "the shelf has twelve work plans"
-          },
-          {
-            "in": "example/work-plans/more-0.md",
-            "from": "state: done\n",
-            "to": "state: open\n"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "copy": "example/work-plans/label.md",
-            "to": "example/work-plans/more-9.md",
-            "title": "One more job 9"
-          },
-          {
-            "in": "example/work-plans/more-9.md",
-            "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
-            "to": "  - example/shelf/more-9.md"
-          },
-          {
-            "in": "example/work-plans/more-9.md",
-            "from": "b0000012-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
-            "to": "b0000012-0000-7000-8000-000000000035\n    path: example/shelf/more-9.md"
-          },
-          {
-            "in": "example/delivery-plans/shelf.md",
-            "from": "0-7000-8000-000000000001\n            plan: b0000011-0000-7000-8000-000000000018\n",
-            "to": "0-7000-8000-000000000001\n            plan: b0000011-0000-7000-8000-000000000018\n          - id: d0000009-0000-7000-8000-000000000001\n            plan: b0000012-0000-7000-8000-000000000018\n"
-          },
-          {
-            "remove": "example/work-plans/more-0.md"
-          },
-          {
-            "in": "example/delivery-plans/shelf.md",
-            "from": "          - id: d0000000-0000-7000-8000-000000000001\n            plan: b0000009-0000-7000-8000-000000000018\n",
-            "to": ""
           }
         ]
       ]

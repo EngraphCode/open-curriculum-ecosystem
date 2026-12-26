@@ -1,4 +1,4 @@
-# Compares the repositories that the lists name, today's and those of the main branch, with those whose plans were read, both ways.
+# Compares the repositories that the lists name with those whose plans were read, and looks, for each two that were read, whether a path of lists leads from one to the other, in the lists of today or in those of the main branch.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -10,16 +10,17 @@ WHERE {
     FILTER NOT EXISTS { ?run plan:readsRepository ?other }
     BIND(CONCAT("`", ?repository, "/.agent/plans/repositories.json` says that the plans of `", ?repository, "` are read with those of `", ?other, "`, and this run did not read `", ?other, "`. A limit over all of them would be counted over a part. Run the command again, and add `--root ", ?other, "=<the whole path of its folder of plans>`.") AS ?message)
   } UNION {
-    ?run plan:readsRepository ?repository , ?beside .
-    FILTER(?repository != ?beside)
-    FILTER NOT EXISTS {
-      { ?list plan:listOf ?from ; plan:readWith ?to }
-      UNION
-      # A name that leaves a list does so in a run that still reads its repository.
-      { GRAPH plan:onMain { ?list plan:listOf ?from ; plan:readWith ?to } }
-      FILTER(?from != ?to && (?from = ?repository || ?to = ?repository))
+    {
+      SELECT ?repository (MIN(?away) AS ?beside)
+      WHERE {
+        ?run plan:readsRepository ?repository , ?away .
+        FILTER NOT EXISTS { ?repository (^(plan:listOf|plan:readWith)/(plan:listOf|plan:readWith))+ ?away }
+        # A name that leaves a list does so in a run that still reads its repository.
+        FILTER NOT EXISTS { GRAPH plan:onMain { ?repository (^(plan:listOf|plan:readWith)/(plan:listOf|plan:readWith))+ ?away } }
+      }
+      GROUP BY ?repository
     }
-    BIND(CONCAT("This run read the plans of `", ?repository, "`, and no `read_with` ties them to another repository of the run. Each limit would count them with plans that they are not read with. If they belong together, name `", ?repository, "` in the `read_with` of `.agent/plans/repositories.json` in a repository that this run reads. If they do not, run the command again without `--root ", ?repository, "=...`.") AS ?message)
+    BIND(CONCAT("This run read the plans of `", ?repository, "` and of `", ?beside, "`, and no `read_with` ties the two, neither directly nor through other repositories of the run. Each limit would count them together, though they are not read together. If they belong together, name `", ?beside, "` in the `read_with` of `.agent/plans/repositories.json` in `", ?repository, "`, or in a repository that is tied to it. If they do not, run the command once for each group, with a `--root` for the repositories of that group alone.") AS ?message)
   }
   BIND(<https://example.org/oce/planning> AS ?subject)
   BIND(sh:Violation AS ?severity)
