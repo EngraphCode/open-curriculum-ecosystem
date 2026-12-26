@@ -1,7 +1,7 @@
 # Design: the need, one owner, no bridge, and definitions as data
 
-Part of [the `write-code` skill](../SKILL.md). Read this when you settle the shape of something new, when a second place needs what one place has, when you
-move code into a library, when you replace something, or when you define a vocabulary, entities or the shape of a record.
+Part of [the `write-code` skill](../SKILL.md). Read this when you settle the shape of something new, when you
+make a type, a field or a flag optional or general, when a second place needs what one place has, when you move code into a library, when you replace something, or when you define a vocabulary, entities or the shape of a record.
 
 ## Design from the need
 
@@ -23,13 +23,24 @@ Before you settle the shape of a tool, a feature, a schema, a migration or a ref
 the plan supports it. Months went into tools on an axis that the data did not have.
 
 - **Walk the user's way step by step,** and ask at each "does the data support this?", not "can we build this?".
-- **A cheap scan of the real source comes before code.** If it refutes the premise, mend the shape at its source, with no
+- **A cheap scan of the real source comes before code.** Scan the source itself, not something made from it, before you call a
+  thing missing too: a page, an index or a generated file can have lost what the source holds. If the scan refutes the premise, mend the shape at its source, with no
   optional field, fallback or glue. A premise that the human engineer had approved goes back to them first.
 - **Each contract, tool, resource, prompt, field and reviewer's condition cites** the plan, decision, schema or fact that
   assigns it. If the reason must be made up, strike it.
 - **A key that is present on every record is not thereby an identity:** does the source guarantee it unique? Place and
   membership are relations.
 - **Before you make a surface because a text says that something writes to it,** read that writer's own contract.
+
+## Close the shape
+
+Write exactly the cases that are in hand, with the tightest types that admit them, and ask the same when you review. If nobody
+can name a real second case, take out what was put there for one. An open shape weakens the types, every user of it handles the
+empty case for ever, and the imagined case seldom comes. When a real second one comes, open the shape then. The signs:
+
+- an index signature or a `Record<string, unknown>` where the keys are known, or a `?` on a property that every caller gives;
+- a type parameter that is always the same type, or a flag of which one side is always right;
+- a slot for plug-ins, strategies or adapters with one filling, or a kind or wrapper made for a single instance.
 
 ## A second user has come
 

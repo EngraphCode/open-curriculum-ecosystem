@@ -17,6 +17,15 @@ test helper.
 - **Prove what needs the network out of process,** in a check that CI, the deploy pipeline or an operator runs.
 - **Take no leave from older code.** That a test there reads a file is a fault to mend.
 
+## The one red that you want
+
+- **In test-first work the only red is a behaviour test that is meant to fail.** Build, types, lint, format, Markdown,
+  dependencies and unused code stay green. A missing import, a broken type or a lint warning is no failing test: it proves
+  nothing, and stops the others who share the tree.
+- **When something else is red, make it green first,** with small typed seams that compile and fail in behaviour.
+- **For a changed signature or a derived type,** the failing step is the compiler's error. It stays local, and is cured in the
+  same change.
+
 ## When a test is hard to write
 
 A test that wants a condition or a clever fake shows a fault in the product, or in how the tests are built. Change that, and

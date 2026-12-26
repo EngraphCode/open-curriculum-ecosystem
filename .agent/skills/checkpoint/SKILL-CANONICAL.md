@@ -38,7 +38,7 @@ Only add. Append the waypoint and commit ids to the thread record. Tell any live
    - Take the branches, and each worktree's status, from `git worktree list`, never from memory. Commit your own changes, by path.
    - For each touched branch, show `git ls-remote origin refs/heads/<branch>` beside `git rev-parse <branch>`, and its pull request; never only "all pushed". If the ids differ, one is empty, there is no pull request, a command fails, a head is detached or any worktree holds uncommitted files that you did not make, follow [`unpushed-work.md`](references/unpushed-work.md) now.
    - Put records, by path, on the branch of their work, or else on the coordination branch, in its worktree. Make no branch or pull request only for records.
-   - A record says "done", or "recorded, not done" with the next act and who holds it, and nothing between. It tells what has landed in the past tense, after it landed, and never what its own pull request will do.
+   - A record says "done", or "recorded, not done" with the next act and who holds it, and nothing between. It tells what has landed in the past tense, after it landed, and never what its own pull request will do. The next safe step and the landing target stay, as they stood at that commit. A reviewer who asks for a fresher account of the pull request that carries the record gets a reply, and no change.
    - A finding accepted for a cure in code is settled when its test lands. Work closed at the owner's word with no checks run is recorded as just that, and no result is made up.
    - Report git's state; never record it: it is soon false. Record only why the work sits there, and by whose word.
 3. **Run the [session handoff](references/session-handoff.md),** read in full.

@@ -87,8 +87,8 @@ Read each result, and not the exit code alone. Write the printed path where
 
 If a floor or a hold is lost, mend the declaration, never the lockfile by hand.
 Newer versions within a range are no fault; an identical result is the
-strongest pass. Copy the cold lockfile into the checkout only where its state is
-the one to commit, and before the fourth result.
+strongest pass. The cold lockfile is evidence and is never committed: the
+lockfile that you commit is the one that the change itself made in the checkout.
 
 ## Related
 

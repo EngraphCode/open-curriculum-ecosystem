@@ -52,6 +52,19 @@ At each boundary ask of every item that is left what it serves, who uses it, wha
 - **A follow-up is said in one sentence and left,** unless you can name the proven problem that it would cure. When a small change meets friction, drop the change, and do not take the friction to the owner as a question.
 - **Where a principle is sharpened while work is in hand, or a plan has come to break one, the principle wins.** Reshape the work, and never offer to carry on with the old shape or to stretch it.
 
+- **Before you spend on a fleet, a ceremony or a mechanism,** write in one sentence the end that the owner wants, and ask whether the work still serves it.
+
+### "Later" is no state
+
+Each finding, and each row of a register, is fixed, deleted or, rarely, given a place in a plan. "Later", "owed", and "recorded" with no next act and holder, are no state: to say them without a mechanism is to ignore the thing.
+
+- **A row may also be** folded into another that is named, stated anew, or closed because it is done already or was never work. One that is rejected goes with its reason.
+- **Work is live, with a gate that the owner agreed, or is removed by their decision.** Their yes to a bundle is no yes to a clause in it that puts work on hold.
+- **Write "B blocks A",** and not "A is acceptable until B". An honest wait names what ends it, and that is an event that somebody or something reads.
+- **No stopgap.** Work may land in stages when each state that lands is right by itself.
+- **No test asserts a known defect as intended,** since every later reader takes it as settled.
+- **A document's status is never a wait for the owner.** A real gate of theirs is named at the step that it holds.
+
 ## Work that needs one thing more in its plan
 
 - **It builds something, or joins with a vendor:** what was searched, what exists already, the vendor's own among it, and why that does not serve. PDR-031 says which builds need this. Under `tiers/` it is one of the `decisions` of the work plan that builds.

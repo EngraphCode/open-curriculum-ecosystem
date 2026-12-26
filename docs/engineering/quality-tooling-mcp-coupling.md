@@ -23,7 +23,7 @@ This document captures the operational knowledge for driving repo quality up usi
 
 ### Invocation patterns
 
-The Sonar MCP server (`mcp__sonarqube__*`) provides read-only inspection plus per-issue and per-hotspot status changes. The project key resolution discipline is documented in MCP server instructions; for this repo it is `oaknational_oak-open-curriculum-ecosystem` (default project for the MCP integration).
+The Sonar MCP server (`mcp__sonarqube__*`) provides read-only inspection plus per-issue and per-hotspot status changes. The project key is the fork's: `oaknational_oak-open-curriculum-ecosystem` (organisation `oaknational`) on Oak's fork, `EngraphCode_open-curriculum-ecosystem` (organisation `engraphcode`) on the Engraph fork.
 
 ### Codex / Docker MCP fallback
 
@@ -66,7 +66,7 @@ Read what a figure means before you act on it: findings that exist have been rep
 
 - **There is one project for each fork.** Confirm which one answered, and look a key up rather than guess it. Give the pull request's number. A mend shows only after the next pushed scan.
 - **Where the gate counts more than the search shows,** search again with the statuses named (`issueStatuses=OPEN,CONFIRMED,…`). A severity condition gives the highest severity and no sum, so read the gate's definition. The analysis of a snippet clears no gate.
-- **A warning that names no file** is found in the log of a local verbose scan. That scan needs a throwaway project, which is the human engineer's to authorise.
+- **A warning that names no file** is found in the log of a local verbose scan. That scan needs a throwaway project, which is the human engineer's to authorise. One known cause of "Architecture analysis executed with errors": a call is given a string literal that names a member of `Object.prototype`, such as `'constructor'` or `'toString'`. A named predicate, or a constant typed `: string`, loads cleanly.
 - **A hotspot closes by the next analysis.** Where one is marked, check that the reason was kept in the REST `changelog`.
 - **Before you call a tool missing,** read the server's entry, its connection, its address and its organisation; two can be wrong at once. "Not authorized" means a project's token where a user's is needed. The hosted server has fewer tools than the local one. That a logout ended well proves nothing: ask for the status.
 

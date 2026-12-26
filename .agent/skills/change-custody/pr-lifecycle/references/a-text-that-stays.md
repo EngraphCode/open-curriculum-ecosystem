@@ -50,10 +50,10 @@ When a fact, a name or a direction changes, search for every sentence that carri
 
 ## Name the source
 
-Credit whatever is taken from outside at the place that uses it, with a link that works, and say how ours differs.
+Credit whatever is taken from outside at every place that names or uses it, with a link that works, and say how ours differs. One sentence and the link are the least; a short quotation of the source's own words is better.
 
 - **A private source has no link.** Say that no public address exists, and give the name that the human engineer gives it, its path and how it reached us.
-- **What came from another repository of the Practice** is "in a Practice repo": say only how it reached us and how ours differs. A passage about a particular one is made general, or goes. Never refer to a particular one. Castr is named, since it will be joined into OCE.
+- **What came from another repository of the Practice** is "in a Practice repo": say only how it reached us, its path there and how ours differs. A passage about a particular one is made general, or goes. Never refer to a particular one. Castr is named, since it will be joined into OCE.
 - **Give the citation that each source asks for,** in [`ATTRIBUTION.md`](../../../../../ATTRIBUTION.md). Keep no list of single contributors: the work is a group effort.
 - **A person's e-mail address** stands in the `contributors` field of the relevant `package.json`, and nowhere else.
 
