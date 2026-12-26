@@ -136,7 +136,17 @@ Each plan, record and part has a `plan:MarkOfPart` beside it, with its `plan:tex
 stated and not from how the file is typed, in one way for today and for `plan:onMain`, so a rule finds what changed by
 comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`,
 which is of all but the `state` and the `requests`. An agreement to a delivery plan that is only named carries a `plan:outlineMark`.
-`--stamp` writes both. The program that runs the cases stamps each plan that a case changes, so a case says only what it
+`--stamp` writes both.
+
+A term is in a mark by its two names: the word that an author types for it, and its own name, which is what follows the
+last `#` or `/` of its address. The rest of the address is not. So the ontology can move to another address, whole or in part, and every agreement stands. **A
+renamed term, a renamed heading, or a word that is given to another term ends every agreement to a plan that has it,**
+but for the state, the requests, the version and the agreement itself, which it does not cover. The human engineer is
+then asked again. The context gives each word its whole address, and each address one word, or it is refused. The
+sections of a page count in no order. What a changed definition does to an agreed plan is not in its mark, so whoever
+reviews the change to the ontology looks for that.
+
+The program that runs the cases stamps each plan that a case changes, so a case says only what it
 changes.
 
 ## Naming a term

@@ -18,15 +18,8 @@ import {
 } from '@oaknational/graph-ingest/front-matter';
 
 import { inOrder } from './in-order.js';
-import { partRelationships } from './run-facts.js';
-import {
-  PLAN,
-  PLAN_BASE,
-  PLANNING,
-  RDF_TYPE,
-  RDFS_LABEL,
-  RDFS_SUB_PROPERTY_OF,
-} from './vocabulary.js';
+import type { MarkTerms } from './mark-terms.js';
+import { PLAN, PLAN_BASE, PLANNING, RDF_TYPE } from './vocabulary.js';
 
 const ofPlan = (...names: readonly string[]): ReadonlySet<string> =>
   new Set(names.map((name) => PLAN + name));
@@ -55,33 +48,6 @@ const OUTLINE: ReadonlySet<string> = new Set([
   ...ofPlan('title', 'pageHeading', 'serves', 'restores', 'place', 'intent', 'advances'),
 ]);
 
-/** What the ontology says of the statements that the marks are made from. */
-export interface MarkTerms {
-  /** The relationships by which a plan holds a part. */
-  readonly holding: ReadonlySet<string>;
-  /** The property of each section of the page, by the section's heading. */
-  readonly sections: ReadonlyMap<string, string>;
-}
-
-/** Read from the terms of the ontology what the marks are made by. */
-export function markTermsOf(terms: readonly Quad[]): MarkTerms {
-  const sections = new Set(
-    terms
-      .filter(
-        ({ predicate, object }) =>
-          predicate.value === RDFS_SUB_PROPERTY_OF && object.value === `${PLAN}section`,
-      )
-      .map(({ subject }) => subject.value),
-  );
-  const labels = terms.filter(
-    ({ subject, predicate }) => predicate.value === RDFS_LABEL && sections.has(subject.value),
-  );
-  return {
-    holding: partRelationships(terms),
-    sections: new Map(labels.map(({ subject, object }) => [object.value, subject.value])),
-  };
-}
-
 /** The marks of a plan, or of a part of one. */
 export interface Marks {
   /**
@@ -95,6 +61,9 @@ export interface Marks {
   /** That of what a plan holds that is only named. A part has none. */
   readonly outline?: string;
 }
+
+/** The parts of a page that have anything in them, each by its property. */
+type PageParts = readonly (readonly [property: string, form: string])[];
 
 const digestOf = (said: unknown): string => markOfExactText(JSON.stringify(said));
 
@@ -132,20 +101,24 @@ class Marker {
 
   /** Give the mark of what is said of an address, in the statements that are wanted. */
   markOf(address: string, isWanted: (property: string) => boolean): string {
-    const page = this.#pageOf(address);
-    const ofThePage = new Set(page.map(([property]) => property));
+    const { above, sections } = this.#pageOf(address);
+    const ofThePage = new Set([...above, ...sections].map(([property]) => property));
     const own = this.#of(address).filter(
       ({ predicate: { value } }) => isWanted(value) && !ofThePage.has(value) && value !== SUMMARY,
     );
-    const shown = page.filter(([property]) => isWanted(property));
-    return digestOf([this.#said(own, address), shown]);
+    const shown = (parts: PageParts): readonly string[] =>
+      parts
+        .filter(([property]) => isWanted(property))
+        .map(([property, form]) => JSON.stringify([this.#terms.names.ofTerm(property), form]));
+    // Each section stands under its own heading, so their order says nothing.
+    return digestOf([this.#said(own, address), shown(above), shown(sections).toSorted(inOrder)]);
   }
 
-  /** The form of each part of the page that has anything in it, by its property, in the order of the page. */
-  #pageOf(address: string): readonly (readonly [property: string, form: string])[] {
+  /** What stands above the sections of the page, and the sections. */
+  #pageOf(address: string): { readonly above: PageParts; readonly sections: PageParts } {
     const page = this.#pages.get(address);
     if (page === undefined) {
-      return [];
+      return { above: [], sections: [] };
     }
     const { title, summary, sections } = page;
     const known = sections.flatMap(({ heading, form }): readonly [string, string][] => {
@@ -156,7 +129,7 @@ class Marker {
       [TITLE, title],
       [SUMMARY, summary],
     ];
-    return [...above.filter(([, form]) => form !== ''), ...known];
+    return { above: above.filter(([, form]) => form !== ''), sections: known };
   }
 
   /** Whether a plan is of a level. */
@@ -176,17 +149,19 @@ class Marker {
 
   #saidIn(statement: Quad, root: string): readonly unknown[] {
     const { predicate, object } = statement;
+    const field = this.#terms.names.ofTerm(predicate.value);
     if (object.termType === 'Literal') {
       const { value, datatype, language } = object;
-      return [predicate.value, value, datatype.value, language];
+      return [field, value, datatype.value, language];
     }
     if (object.termType === 'BlankNode') {
       // A nameless node, as in a list, has another name at each reading.
-      return [predicate.value, this.#said(this.#of(object.value), root)];
+      return [field, this.#said(this.#of(object.value), root)];
     }
+    const id = this.#terms.names.ofObject(predicate.value, object.value);
     return this.isHolding(statement) && this.wholes.has(root)
-      ? [predicate.value, object.value, this.#said(this.#of(object.value), root)]
-      : [predicate.value, object.value === root ? '' : object.value];
+      ? [field, id, this.#said(this.#of(object.value), root)]
+      : [field, object.value === root ? '' : id];
   }
 }
 

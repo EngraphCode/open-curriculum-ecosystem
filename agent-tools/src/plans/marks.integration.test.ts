@@ -4,7 +4,7 @@ import { loadFrontMatter, type PlanText } from '@oaknational/graph-ingest/front-
 import { unwrap } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { buildGraph, readOntology } from './build-graph.js';
+import { buildGraph, readOntology, type PlanningOntology } from './build-graph.js';
 import { inOrder } from './in-order.js';
 import { NO_LISTS } from './list-facts.js';
 import { marksOf, type Marks } from './marks.js';
@@ -28,11 +28,16 @@ const REQUEST_LINK = '01900000-0000-7000-8000-000000000009';
 const FIELDS = JSON.stringify({
   JobCard: `${PLAN}JobCard`,
   state: { '@id': `${PLAN}state`, '@type': '@vocab' },
-  agreed: { '@id': `${PLAN}hasAgreement`, '@context': { at: `${PLAN}agreedAt` } },
+  agreed: { '@id': `${PLAN}hasAgreement`, '@context': { at: `${PLAN}at` } },
   restores: { '@id': `${PLAN}restores`, '@context': { of: `${PLAN}toCriterion` } },
   requests: { '@id': `${PLAN}answersRequest`, '@context': { request: `${PLAN}toRequest` } },
   place: `${PLAN}place`,
   writes: `${PLAN}writes`,
+  themes: {
+    '@id': `${PLAN}hasTheme`,
+    '@type': '@id',
+    '@context': { '@base': 'https://example.org/theme/' },
+  },
   'Who gains': `${PLAN}whoGains`,
 }).slice(1, -1);
 
@@ -53,21 +58,20 @@ plan:agreementMark a owl:DatatypeProperty .
 plan:outlineMark a owl:DatatypeProperty .
 `;
 
-const ontology = unwrap(
-  readOntology({
-    ...ontologyFiles,
-    context: {
-      path: 'context.jsonld',
-      text: ontologyFiles.context.text
-        .replace('"@context":{', `"@context":{${FIELDS},`)
-        .replace(
-          `"version":"${PLAN}hasVersion"`,
-          `"version":{"@id":"${PLAN}hasVersion","@type":"@id"}`,
-        ),
-    },
-    terms: [...ontologyFiles.terms, { path: 'marks.ttl', text: TERMS }],
-  }),
-);
+const CONTEXT = ontologyFiles.context.text
+  .replace('"@context":{', `"@context":{${FIELDS},`)
+  .replace(`"version":"${PLAN}hasVersion"`, `"version":{"@id":"${PLAN}hasVersion","@type":"@id"}`);
+
+const ontologyFrom = (context: string, terms: string): PlanningOntology =>
+  unwrap(
+    readOntology({
+      ...ontologyFiles,
+      context: { path: 'context.jsonld', text: context },
+      terms: [...ontologyFiles.terms, { path: 'marks.ttl', text: terms }],
+    }),
+  );
+
+const ontology = ontologyFrom(CONTEXT, TERMS);
 
 const PLAN_TEXT = `---
 id: ${WORK_PLAN}
@@ -76,6 +80,8 @@ type: WorkPlan
 title: Write the terms
 state: open
 writes: alpha/two words.md
+themes:
+  - lending
 restores:
   - id: ${LINK}
     of: a list
@@ -109,8 +115,14 @@ const inAlpha = (text: string, path = 'one.md'): PlanText => ({ repository: 'alp
 const OTHER = inAlpha(deliveryPlanText, 'two.md');
 
 /** The marks of some plans, as the loader alone gives them. */
-async function marksIn(...plans: readonly PlanText[]): Promise<ReadonlyMap<string, Marks>> {
-  const { context, headings, markTerms } = ontology;
+const marksIn = (...plans: readonly PlanText[]): Promise<ReadonlyMap<string, Marks>> =>
+  marksBy(ontology, plans);
+
+/** The marks of some plans that are read by an ontology. */
+async function marksBy(
+  { context, headings, markTerms }: PlanningOntology,
+  plans: readonly PlanText[],
+): Promise<ReadonlyMap<string, Marks>> {
   const loaded = unwrap(await loadFrontMatter(plans, { context, headings, base: PLAN_BASE }));
   return marksOf(loaded, markTerms);
 }
@@ -246,6 +258,7 @@ describe('what the marks of a plan leave out', () => {
   it.each([
     ['its title', 'title: Write the terms', 'title: Write them'],
     ['its level', 'type: WorkPlan', 'type: DeliveryPlan'],
+    ['the address of a theme that ends alike', '- lending', '- https://example.org/other/lending'],
     ['the id of a part', OTHER_CRITERION, '01900000-0000-7000-8000-000000000008'],
     ['a second space in a path', 'two words.md', 'two  words.md'],
     ['a text of the page', 'Each reader', 'Each writer'],
@@ -331,18 +344,30 @@ describe('the marks of two pages that a person reads differently', () => {
     expect(await areAlike(withPage('a', one), withPage('a', other))).toBe(false);
   });
 
-  it('are two where the name of a section is struck out, or the sections change places', async () => {
-    const intent = '## Intent\n\nThey agree.\n';
-    const gains = '## Who gains\n\n- Each reader.\n';
-
+  it('are two where the name of a section is struck out', async () => {
     expect(await areAlike(PLAN_TEXT, changed('## Who gains', '## ~~Who gains~~'))).toBe(false);
-    expect(await areAlike(PLAN_TEXT, changed(`${intent}\n${gains}`, `${gains}\n${intent}`))).toBe(
-      false,
+  });
+
+  it('are two where two sections exchange their texts', async () => {
+    const other = PLAN_TEXT.replace('They agree.', '- Each reader.').replace(
+      /- Each reader\.\n$/u,
+      'They agree.\n',
     );
+
+    expect(await areAlike(PLAN_TEXT, other)).toBe(false);
   });
 });
 
 describe('the marks of two pages that a person reads alike', () => {
+  it('are one where the sections change places, since each stands under its own heading', async () => {
+    const intent = '## Intent\n\nThey agree.\n';
+    const gains = '## Who gains\n\n- Each reader.\n';
+
+    expect(await areAlike(PLAN_TEXT, changed(`${intent}\n${gains}`, `${gains}\n${intent}`))).toBe(
+      true,
+    );
+  });
+
   it.each([
     ['white space', 'a  b', ' a b  '],
     ['a line that is wrapped', 'a b', 'a\nb'],
@@ -367,6 +392,67 @@ describe('the marks of two pages that a person reads alike', () => {
     ['an address that nothing leads to', 'a', 'a\n\n[b]: c'],
   ])('are one: %s', async (_what, one, other) => {
     expect(await areAlike(withPage(one), withPage(other))).toBe(true);
+  });
+});
+
+/** Change every place of a text in another, which has at least one. */
+function everywhere(text: string, from: string, to: string): string {
+  expect(text).toContain(from);
+  return text.replaceAll(from, () => to);
+}
+
+describe('the marks when the ontology changes, and the plan says the same', () => {
+  const WAYS = 'https://example.org/ways#';
+
+  it.each([
+    ['a field', 'writes'],
+    ['a field that holds parts', 'hasProof'],
+    ['a section', 'whoGains'],
+    ['a listed value', 'test'],
+  ])('are the same where %s has another address', async (_what, name) => {
+    const moved = ontologyFrom(
+      everywhere(CONTEXT, `"${PLAN}${name}"`, `"${WAYS}${name}"`),
+      TERMS.replaceAll(`plan:${name} `, `<${WAYS}${name}> `),
+    );
+
+    expect(await marksBy(moved, [inAlpha(PLAN_TEXT)])).toStrictEqual(
+      await marksIn(inAlpha(PLAN_TEXT)),
+    );
+  });
+
+  it('are the same where the themes have another address', async () => {
+    const moved = ontologyFrom(
+      everywhere(CONTEXT, 'https://example.org/theme/', 'https://example.org/elsewhere/'),
+      TERMS,
+    );
+
+    expect(await marksBy(moved, [inAlpha(PLAN_TEXT)])).toStrictEqual(
+      await marksIn(inAlpha(PLAN_TEXT)),
+    );
+  });
+
+  it.each([
+    ['a field, as it is typed', 'writes:', 'touches:', '"writes":', '"touches":'],
+    ['a listed value, as it is typed', 'kind: test', 'kind: trial', '"test":', '"trial":'],
+    ['a level, as it is typed', 'type: WorkPlan', 'type: Job', '"WorkPlan":', '"Job":'],
+    ['a heading', '## Who gains', '## Who benefits', '"Who gains"', '"Who benefits"'],
+  ])('are others where a name changes in both: %s', async (_what, from, to, word, other) => {
+    const renamed = ontologyFrom(everywhere(CONTEXT, word, other), TERMS.replaceAll(word, other));
+    const after = await marksBy(renamed, [inAlpha(changed(from, to))]);
+    const [before, now] = [await markOf(PLAN_TEXT), after.get(PLAN_BASE + WORK_PLAN)];
+
+    expect(now?.text).not.toBe(before?.text);
+    expect(now?.agreement).not.toBe(before?.agreement);
+  });
+
+  it.each([
+    ['a field', `"writes":"${PLAN}writes"`, `"writes":"${PLAN}reads"`],
+    ['a listed value', `"test":"${PLAN}test"`, `"test":"${PLAN}trial"`],
+  ])('are others where the word for %s is given to another term', async (_what, from, to) => {
+    const pointed = ontologyFrom(everywhere(CONTEXT, from, to), TERMS);
+    const after = (await marksBy(pointed, [inAlpha(PLAN_TEXT)])).get(PLAN_BASE + WORK_PLAN);
+
+    expect(after?.agreement).not.toBe((await markOf(PLAN_TEXT))?.agreement);
   });
 });
 

@@ -1,6 +1,6 @@
 ---
 id: 01a2b000-0000-7000-8000-000000000018
-version: 01a2b014-6a93-724c-83bd-386e2c620104
+version: 01a2b279-c1e3-7f49-89a6-8935f65f1680
 type: WorkPlan
 title: Label the shelf
 state: done

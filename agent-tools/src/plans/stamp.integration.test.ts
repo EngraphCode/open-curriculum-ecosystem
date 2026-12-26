@@ -14,7 +14,7 @@ const WORDS = JSON.stringify({
   JobCard: `${TERM}JobCard`,
   StrategicPlan: `${TERM}StrategicPlan`,
   state: `${TERM}state`,
-  agreed: { '@id': `${TERM}hasAgreement`, '@context': { at: `${TERM}agreedAt` } },
+  agreed: { '@id': `${TERM}hasAgreement`, '@context': { at: `${TERM}at` } },
 }).slice(1, -1);
 
 const ontology = unwrap(
