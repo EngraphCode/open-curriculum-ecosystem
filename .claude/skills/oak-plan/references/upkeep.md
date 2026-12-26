@@ -102,7 +102,7 @@ Two things are not yet work:
 
 Upkeep is never split, merged, relabelled or reclassified to fit a tier, a cap or the order. The reviewer of upkeep asks:
 
-- What behaviour that worked before does it restore, or what outside change does it answer? A bug fix adds its proof first.
+- What behaviour that worked before does it restore, or what does it keep working while nothing is broken? A bug fix adds its proof first.
 - Can any user now do something that they could not before?
 - Was anything moved to fit a cap or the order?
 - Did it stop at "restored"?

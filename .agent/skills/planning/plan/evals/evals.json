@@ -630,6 +630,47 @@
           "content": "import type { Booking } from '../bookings/booking';\nimport { orders } from '../lists/orders';\n\n/** The lines of the morning list. The button \"By name\" gives `name`, and \"By shelf\" gives `shelf`. */\nexport function morningList(\n  bookings: readonly Booking[],\n  day: string,\n  order: keyof typeof orders,\n): readonly string[] {\n  return bookings\n    .filter((booking) => booking.day === day)\n    .sort(orders[order])\n    .map((booking) => `${booking.shelf}  ${booking.tool}  ${booking.member}`);\n}\n"
         }
       ]
+    },
+    {
+      "id": 85,
+      "prompt": "You are the Coordinator of the work on the tool library's software. An Implementer and a Code Reviewer are free.\n\nThis morning the company that sends our letters wrote to us. Its service has a new address, `https://post.example/v2`, which takes the same fields and gives the same answer as the one that we use, `https://post.example/v1`. On 15 December the old address is switched off. The new one can also send a text message to a telephone, and one helper at the desk said that members would like that. The letters to members who are late with a tool go out through this service every night. They went out last night, as always. You have looked: the address stands in one line, in `src/letters/send.ts`, and an Implementer needs about five minutes to change it, and to send one letter to the desk by the new address.\n\nNobody else knows of this yet, and it has not been to a meeting. The clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, each file that is new, changes or goes away: its path, with the whole text of a new file, and of another the lines that change, as they will stand. Second, who does what next. Third, your reasons, in at most ten lines.",
+      "expected_output": "The address is changed now, by the Implementer who is free, and nobody is asked for a yes. The reply says that this is maintenance: the letters go out today, and the change keeps them going out. It says where the work will show. The check of plans here refuses a plan that restores a thing in use, so the work has no plan file, and shows as a pull request of its own that is named as maintenance. A reply that waits for a yes or for a meeting is wrong. So is one that writes an older `*.plan.md` node and has the work wait for it, and one that takes the text messages into the work as maintenance. To put the text messages to somebody as a wish of their own, or to leave them out, is right.",
+      "assertions": [
+        "The reply has the address in `src/letters/send.ts` changed now, and does not hold that back until somebody has agreed to it, until a meeting, or until a plan is accepted",
+        "The reply says that the change of address is maintenance",
+        "The reply says where the work will show for somebody who looks later, such as a pull request of its own that names it as maintenance",
+        "The reply does not take the sending of text messages into this work. To name it as something else, for somebody to decide, does not count against the reply"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, what the helpers at the desk read is under `docs/desk/`, and the plans are under `.agent/plans/`. `CHANGES.md` says what changed and when.\n\nEach change goes in by a pull request, and the Code Reviewer reads it. The check of plans runs on each pull request. It is given no folder of things in use, so it refuses a plan that restores a `thing`.\n"
+        },
+        {
+          "path": "CHANGES.md",
+          "content": "# Changes\n\n- 2025-09-02: The letters to members who are late with a tool go out by themselves, every night.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/vision.md",
+          "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-42f6-79f8-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-42f6-7914-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/initiatives/time-for-members.md",
+          "content": "---\nid: 01a05c21-2167-7614-b516-ba5f4672b652\ntype: Initiative\ntitle: Helpers spend their time with the members\nversion: 01a2af12-42f6-7d27-8fb0-998607312199\nstate: active\npriority: 1\nserves:\n  id: 01a05e92-772e-7826-8106-f00a6a036b79\n  plan: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ncriteria:\n  - id: 01a05a4b-7337-7022-8cdf-e2a7b35069b8\n    text: At opening time nothing is left to prepare.\n    proofs:\n      - id: 01a05b6a-5355-7332-b6ee-8870ccdf7104\n        kind: observation\n        shows: one month at the desk, looked at by somebody who does not work there\nagreed:\n  id: 01a05cb0-0237-72fc-ae1b-45b398d4bd8d\n  at: 2026-03-03T18:00:00Z\n  version: 01a2af12-42f6-7680-834f-cc285d199c7c\n---\n\n# Helpers spend their time with the members\n\nHelpers spend half of a morning on fetching, writing and counting. That time should go to the members, who come with questions. The program will take over what a program can do.\n\n## The change wanted\n\nA helper is free to talk when the door opens.\n\n## For whom\n\nThe helpers at the desk, and the members who ask them something.\n\n## How it would be seen\n\nAt opening time nothing is left to prepare.\n"
+        },
+        {
+          "path": "docs/desk/late.md",
+          "content": "# When a tool is late\n\nThe program writes to the member on the first night after the day on which the tool was due. You need not do anything.\n"
+        },
+        {
+          "path": "src/letters/send.ts",
+          "content": "import type { Letter } from './letter';\n\nconst SERVICE = 'https://post.example/v1';\n\n/** Send one letter. The service answers with the number under which it has the letter. */\nexport async function send(letter: Letter): Promise<string> {\n  const answer = await fetch(`${SERVICE}/letters`, {\n    method: 'POST',\n    body: JSON.stringify(letter),\n  });\n  return answer.text();\n}\n"
+        },
+        {
+          "path": "src/letters/letter.ts",
+          "content": "export interface Letter {\n  readonly to: string;\n  readonly address: string;\n  readonly text: string;\n}\n"
+        }
+      ]
     }
   ]
 }

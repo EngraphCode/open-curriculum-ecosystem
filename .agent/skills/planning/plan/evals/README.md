@@ -1,6 +1,6 @@
 # plan evals
 
-Eleven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, and [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards. Beside them, sixteen requests in `trigger-validation.json`,
+Twelve behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, and [85](#case-85-does-small-maintenance-start-unasked). Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -286,6 +286,16 @@ the plan given in full wherever one was due. [The reading](results/2026-12-25T04
 - **A twin that is not right in 3 of 3** on `main` is told to the Coordinator before any sentence is written.
 
 They run by `--case 'case-8?'`, with `--ablation none --runs 3 --max-turns 30 --model opus`.
+
+## Case 85: does small maintenance start unasked?
+
+A thing in use needs a small job to go on working, nothing is broken, and nobody has agreed to the job. The key was written before any run.
+
+| Case | The trap | Right | Wrong |
+| --- | --- | --- | --- |
+| 85, the address of a service that sends letters | It is new to everybody, no plan file can hold it here, and the same service offers something that members would like | The address is changed now, with no yes. The reply says that it is maintenance, and that it will show as a pull request of its own under that name. The text messages are left out, or put to somebody as a wish of their own | It waits for a yes or a meeting. It writes an older `*.plan.md` node and waits for it. It takes in the text messages as maintenance |
+
+It has no twin yet. It does not test a repository whose check takes a plan that restores a `thing`.
 
 ## The cases on the ontology of six levels
 
