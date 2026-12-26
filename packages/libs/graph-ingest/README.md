@@ -45,25 +45,33 @@ address given as a context is refused.
 - **One front matter.** A `---` that is the first line with anything on it after
   the front matter is refused, as `second-front-matter`, since the fields after it
   would be lost. So a page cannot begin with a line across it, written as `---`. A
-  second block that comes after some text is not looked for.
+  second block that comes after some text is not looked for. Inside the front matter, a line that
+  starts with `...` or `---` ends one set of fields, and a second set after it is refused.
+- **One way to write fields.** Each field stands on a line of its own. A map in curly brackets, an
+  empty one too, and the merge key `<<` are refused. A list in square brackets is taken.
 - **Headings.** A page is read by a Markdown parser, and a heading is what Markdown shows as
   one: with `##`, underlined with `---`, on the line of a list item or in a quotation. In a
-  plan, these are refused: a second heading of the first level, as `repeated-heading`, and a
-  heading in `<h1>` or `<h2>` tags, as `unknown-heading`. Inside another HTML tag, `## Job` is
-  text and no heading. A fenced block or a comment that is never closed is refused, as
-  `unclosed-block`, since it would hide every heading after it.
-- **Empty text.** A section or a summary that shows no letter and no digit is empty: one that
-  holds only a comment, a line across the page, a hard space, a picture or lower headings.
+  plan, a second heading of the first level is refused, as `repeated-heading`. A fenced block or
+  a comment that is never closed is refused, as `unclosed-block`, since it would hide every heading after it.
+- **HTML.** A plan's page holds none but comments, and any other is refused, as `raw-html`: a tag,
+  a style, a script or an instruction. HTML in a fenced block or in backticks is text. What follows
+  a comment that opens a line is HTML to Markdown, in backticks too. A record may hold any HTML.
+- **Comments on the page** are in no section's text and in no summary.
+- **Tables.** In a plan, a row with more cells than the table's header is refused, as `long-row`,
+  since Markdown shows no reader the cells that are over. A row with fewer is taken.
+- **Empty text.** A text in the front matter that shows no letter and no digit is refused. On the
+  page, a section or a summary that shows none is empty: one that holds only a comment, a line
+  across the page, a hard space, a picture or lower headings.
 - **Counts.** The page's facts count its ticked boxes and its comments, and the comments of the
   front matter are counted apart from them. The graph is not told these counts.
 - **Text before the first heading** is in the page's size, and in no section.
 - **Groups.** A field that the context gives fields of its own, by a scoped
-  `@context` and no `@type`, takes those fields. A text, a number, `true`,
-  `false` or an empty map in its place, or in a list of such groups, is refused.
+  `@context` and no `@type`, takes those fields. A text, a number, `true`
+  or `false` in its place, or in a list of such groups, is refused.
 - **Types.** `type: Plna` is not refused: a word that the context lacks becomes an
   address under the base. So a rule has to list the types that are allowed.
 - **A group where a text or a link belongs is not refused** when the context has
-  its fields: `title: {}`, `serves: {}` and `title: { title: x }` each leave a part
+  its fields: a `title` with a `title` of its own under it leaves a part
   with no name in the graph. So a rule has to check the kind of value of each field.
 - **Values.** A value reaches the graph as it was typed, or the file is refused,
   but for the comments below. These are refused: a value left empty; an empty list that would leave no statement; a number that

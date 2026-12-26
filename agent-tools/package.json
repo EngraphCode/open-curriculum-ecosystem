@@ -73,6 +73,7 @@
     "validate-claim-freshness": "cd .. && pnpm exec tsx agent-tools/src/validators/claim-freshness/validate-claim-freshness.ts",
     "validate-check-ci-parity": "cd .. && pnpm exec tsx agent-tools/src/validators/check-ci-parity/validate-check-ci-parity.ts",
     "validate-plan-corpus": "cd .. && pnpm exec tsx agent-tools/src/validators/plan-schema/validate-plan-corpus.ts",
+    "plans:parts": "cd .. && pnpm exec tsx agent-tools/src/plans/parts/try-parts.ts",
     "validate-planning-ontology": "cd .. && pnpm exec tsx agent-tools/src/validators/planning-ontology/validate-planning-ontology.ts",
     "validate-planning-reference": "cd .. && pnpm exec tsx agent-tools/src/validators/planning-reference/validate-planning-reference.ts",
     "validate-planning-reference:fix": "cd .. && pnpm exec tsx agent-tools/src/validators/planning-reference/validate-planning-reference.ts --fix",

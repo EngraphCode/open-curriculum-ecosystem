@@ -5,7 +5,7 @@
  * @packageDocumentation
  */
 
-import { isAlias, isNode, isScalar, Lexer, type Scalar } from 'yaml';
+import { isAlias, isNode, isScalar, Lexer, Parser, type Scalar } from 'yaml';
 
 const MARK_LOST =
   'starts with a mark that YAML takes for itself (&, * or !): put the text in quotes, or leave the mark out';
@@ -42,6 +42,21 @@ export function hashTextsIn(yaml: string): readonly number[] {
     offset += CONTROLS.has(lexeme) ? 0 : lexeme.length;
   }
   return found;
+}
+
+/**
+ * Give the place of the last mark of YAML, `...` or `---`, that stands at a place or before it. Such
+ * a mark ends one set of fields, and what follows it is read as another.
+ */
+export function markBefore(yaml: string, place: number): number | undefined {
+  return [...new Parser().parse(yaml)]
+    .flatMap((token) => {
+      if (token.type === 'document') {
+        return token.start.filter(({ type }) => type === 'doc-start').map(({ offset }) => offset);
+      }
+      return token.type === 'doc-end' ? [token.offset] : [];
+    })
+    .findLast((offset) => offset <= place);
 }
 
 /**
@@ -87,7 +102,7 @@ function lossInNumber({ value, source }: Scalar): string | undefined {
   }
   return isKept(value)
     ? `is not typed as a number is written: write ${value}, or put it in quotes if it is text`
-    : 'is a number that would not be kept as it was typed: put it in quotes';
+    : 'is a number that would not be kept as it was typed: write a shorter one, or put it in quotes if it is text';
 }
 
 /** The processor writes a fraction with sixteen digits, and one such as 1e-7 as nought. */

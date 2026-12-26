@@ -97,7 +97,7 @@ async function markOf(...fields: readonly string[]): Promise<string | undefined>
 describe('loadFrontMatter, on files with no fault', () => {
   it('addresses a part by its own id, and reaches it from another file', async () => {
     const { quads } = await graphOf(
-      plan(ONE, `criteria: [{ id: ${FIRST}, text: First }]`),
+      plan(ONE, `criteria:\n  - id: ${FIRST}\n    text: First`),
       plan(TWO, `serves: ${ONE}`, `advances: [${FIRST}]`),
     );
 
@@ -141,8 +141,8 @@ describe('loadFrontMatter, on files with no fault', () => {
 
   it('says which file each part came from', async () => {
     const { origins } = await graphOf(
-      plan(ONE, `criteria: [{ id: ${FIRST}, text: One }]`),
-      plan(TWO, `criteria: [{ id: ${SECOND}, text: Two }]`),
+      plan(ONE, `criteria:\n  - id: ${FIRST}\n    text: One`),
+      plan(TWO, `criteria:\n  - id: ${SECOND}\n    text: Two`),
     );
 
     expect(origins.get(`${BASE}${FIRST}`)).toStrictEqual({ repository: 'alpha', path: '1.md' });
@@ -209,8 +209,8 @@ describe('loadFrontMatter, on files with no fault', () => {
     const { quads } = await graphOf(
       plan(
         ONE,
-        `taken_by: { id: ${SECOND}, role: Implementer }`,
-        `criteria: [{ id: ${FIRST}, taken_by: Reviewer }]`,
+        `taken_by:\n  id: ${SECOND}\n  role: Implementer`,
+        `criteria:\n  - id: ${FIRST}\n    taken_by: Reviewer`,
       ),
     );
 
@@ -228,11 +228,11 @@ describe('loadFrontMatter, on files with no fault', () => {
 describe('loadFrontMatter, on files with a fault', () => {
   it.each([
     ['an unknown key', 'foo: 1', 'unknown-key', 'foo'],
-    ['an unknown key, nested', `criteria: [{ id: ${FIRST}, foo: [1] }]`, 'unknown-key', 'foo'],
+    ['an unknown key, nested', `criteria:\n  - id: ${FIRST}\n    foo: [1]`, 'unknown-key', 'foo'],
     ['a web address as a context', '"@context": https://example.test/c', 'unknown-key', '@context'],
     [
       'a web address as a context, nested',
-      `criteria: [{ id: ${FIRST}, "@context": https://example.test/c, text: One }]`,
+      `criteria:\n  - id: ${FIRST}\n    "@context": https://example.test/c\n    text: One`,
       'unknown-key',
       '@context',
     ],
@@ -241,7 +241,7 @@ describe('loadFrontMatter, on files with a fault', () => {
     ['a word with a space that is on no list', 'kind: old work', 'bad-value', 'kind'],
     [
       'a type in a part, which the program works out',
-      `criteria: [{ id: ${FIRST}, type: Plan }]`,
+      `criteria:\n  - id: ${FIRST}\n    type: Plan`,
       'program-key',
       'type',
     ],
@@ -265,23 +265,15 @@ describe('loadFrontMatter, on files with a fault', () => {
     ['a boolean where a group belongs', 'closed: true', 'bad-value', 'closed'],
     [
       'a text in a list of groups',
-      `criteria: [{ id: ${FIRST}, text: One }, Two]`,
+      `criteria:\n  - id: ${FIRST}\n    text: One\n  - Two`,
       'bad-value',
       'criteria',
     ],
-    ['such a text, nested', `criteria: [{ id: ${FIRST}, proofs: seen }]`, 'bad-value', 'proofs'],
-    ['an empty map where a group belongs', 'taken_by: {}', 'bad-value', 'taken_by'],
-    ['an empty map where a list of groups belongs', 'criteria: {}', 'bad-value', 'criteria'],
-    [
-      'an empty map in a list of groups',
-      `criteria: [{ id: ${FIRST}, text: One }, {}]`,
-      'bad-value',
-      'criteria',
-    ],
-    ['such a map, nested', `criteria: [{ id: ${FIRST}, proofs: {} }]`, 'bad-value', 'proofs'],
+    ['such a text, nested', `criteria:\n  - id: ${FIRST}\n    proofs: seen`, 'bad-value', 'proofs'],
+    ['an empty map', 'taken_by: {}', 'bad-front-matter', 'taken_by'],
     ['a value left empty', 'closed:', 'bad-value', 'closed'],
     ['an empty list that leaves no trace', 'closed: []', 'bad-value', 'closed'],
-    ['such a list, nested', `criteria: [{ id: ${FIRST}, proofs: [] }]`, 'bad-value', 'proofs'],
+    ['such a list, nested', `criteria:\n  - id: ${FIRST}\n    proofs: []`, 'bad-value', 'proofs'],
     ['a link to no plan', `serves: ${NOBODY}`, 'links-nowhere', 'serves'],
     [
       'a link to no plan, in upper case',
@@ -290,17 +282,17 @@ describe('loadFrontMatter, on files with a fault', () => {
       'serves',
     ],
     ['a link in a list of lists', `stages: [["${ONE}"], ["${NOBODY}"]]`, 'links-nowhere', 'stages'],
-    ['a part with no id', 'criteria: [{ text: One }]', 'bad-id', 'id'],
-    ['a part whose id is a name', 'criteria: [{ id: "#c1" }]', 'bad-id', 'id'],
+    ['a part with no id', 'criteria:\n  - text: One', 'bad-id', 'id'],
+    ['a part whose id is a name', 'criteria:\n  - id: "#c1"', 'bad-id', 'id'],
     [
       'a part whose id is a random UUID',
-      'criteria: [{ id: 99999999-9999-4999-8999-99999999999d }]',
+      'criteria:\n  - id: 99999999-9999-4999-8999-99999999999d',
       'bad-id',
       'id',
     ],
     [
       'an id twice in one file',
-      `criteria: [{ id: ${FIRST} }, { id: ${FIRST} }]`,
+      `criteria:\n  - id: ${FIRST}\n  - id: ${FIRST}`,
       'duplicate-id',
       FIRST,
     ],
@@ -323,11 +315,6 @@ describe('loadFrontMatter, on files with a fault', () => {
       'taken_at "2026-12-20T13:21:47.1234567890Z" has more than nine digits after the point',
     ],
     ['an empty list', 'closed: []', 'write at least one entry, or leave the field out where'],
-    [
-      'an empty map',
-      'taken_by: {}',
-      'such as role and agent: write each with its value, and not {}',
-    ],
     ['a day typed for a time', 'taken_at: 2026-12-20', '"2026-12-20" is not a real date and time'],
   ])('names the value, and says what is wrong with it, for %s', async (_name, field, said) => {
     const result = await loadFrontMatter([plan(ONE, field)], OPTIONS);
@@ -397,7 +384,7 @@ describe('loadFrontMatter, on files with a fault', () => {
   });
 
   it('names an unknown key once, at its own line, whatever it holds', async () => {
-    const lines = ['foo:', `  - { id: ${FIRST}, title: One }`, `  - { id: ${SECOND}, title: Two }`];
+    const lines = ['foo:', `  - id: ${FIRST}`, '    title: One', `  - id: ${SECOND}`];
     const result = await loadFrontMatter([plan(ONE, ...lines)], OPTIONS);
 
     expect(result.ok ? [] : result.error.map(({ message }) => message)).toStrictEqual([
@@ -459,7 +446,7 @@ describe('loadFrontMatter, on files with a fault', () => {
   });
 
   it('refuses an id that a plan and a part of another plan both have', async () => {
-    const files = [plan(ONE), plan(TWO, `criteria: [{ id: ${ONE} }]`)];
+    const files = [plan(ONE), plan(TWO, `criteria:\n  - id: ${ONE}`)];
 
     expect(await loadFrontMatter(files, OPTIONS)).toMatchObject({
       ok: false,

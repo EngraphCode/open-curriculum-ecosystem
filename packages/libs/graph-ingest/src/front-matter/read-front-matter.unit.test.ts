@@ -11,7 +11,7 @@ function planText(...lines: readonly string[]): string {
 
 describe('readFrontMatter', () => {
   it('gives the fields with their lines, and the facts of the page after them', () => {
-    const result = readFrontMatter(planText('title: One', 'proofs: [{ kind: test }]'), HEADINGS);
+    const result = readFrontMatter(planText('title: One', 'proofs:', '  - kind: test'), HEADINGS);
 
     expect(result).toMatchObject({
       ok: true,
@@ -28,7 +28,7 @@ describe('readFrontMatter', () => {
                 items: [
                   {
                     kind: 'map',
-                    fields: [{ key: 'kind', line: 3, value: { kind: 'scalar', value: 'test' } }],
+                    fields: [{ key: 'kind', line: 4, value: { kind: 'scalar', value: 'test' } }],
                   },
                 ],
               },
@@ -122,7 +122,7 @@ describe('readFrontMatter', () => {
     ['text cut short by a comment', 'title: Mend issue #12', '"#"'],
     ['a text that YAML splits at its colon', 'title: Search: the plan', 'in quotes'],
     ['a number typed with more than it needs', 'number: 8.0', 'write 8, or put it in quotes'],
-    ['a number that has no such form', 'number: 1e-7', 'put it in quotes'],
+    ['a number that has no such form', 'number: 1e-7', 'write a shorter one, or put it in quotes'],
     ['a number with a note beside it', 'number: 8 # a guess', 'move the comment to a line'],
     ['a value typed as null', 'called_by: null', 'null is written there'],
   ])('says how to mend %s', (_name, line, advice) => {
@@ -194,7 +194,7 @@ describe('readFrontMatter', () => {
 
   it.each([
     ['at the top', planText('title: One', 'title: Two'), 'title'],
-    ['nested', planText('agreed: { at: a, at: b }'), 'at'],
+    ['nested', planText('agreed:', '  at: a', '  at: b'), 'at'],
   ])('names a key typed twice %s', (_name, text, key) => {
     expect(readFrontMatter(text, HEADINGS)).toMatchObject({
       ok: false,
@@ -218,14 +218,14 @@ describe('readFrontMatter', () => {
     const fault = { ok: false, error: [{ name: 'program-key', key }] };
 
     expect(readFrontMatter(planText(`${key}: 1`), HEADINGS)).toMatchObject(fault);
-    expect(readFrontMatter(planText(`criteria: [{ ${key}: 1 }]`), HEADINGS)).toMatchObject(fault);
+    expect(readFrontMatter(planText('criteria:', `  - ${key}: 1`), HEADINGS)).toMatchObject(fault);
   });
 
   it('refuses a heading of the page typed as a field, at any depth', () => {
     const fault = { ok: false, error: [{ name: 'heading-as-field', key: 'Who gains' }] };
 
     expect(readFrontMatter(planText('Who gains: All'), HEADINGS)).toMatchObject(fault);
-    expect(readFrontMatter(planText('criteria: [{ Who gains: All }]'), HEADINGS)).toMatchObject(
+    expect(readFrontMatter(planText('criteria:', '  - Who gains: All'), HEADINGS)).toMatchObject(
       fault,
     );
   });
@@ -235,8 +235,8 @@ describe('readFrontMatter', () => {
     (key) => {
       const fault = { ok: false, error: [{ name: 'unknown-key', key }] };
 
-      expect(readFrontMatter(planText(`"${key}": { a: b }`), HEADINGS)).toMatchObject(fault);
-      expect(readFrontMatter(planText(`criteria: [{ "${key}": 1 }]`), HEADINGS)).toMatchObject(
+      expect(readFrontMatter(planText(`"${key}":`, '  a: b'), HEADINGS)).toMatchObject(fault);
+      expect(readFrontMatter(planText('criteria:', `  - "${key}": 1`), HEADINGS)).toMatchObject(
         fault,
       );
     },
@@ -248,7 +248,7 @@ describe('readFrontMatter', () => {
     ['that is empty text', 'serves: ""', 'serves'],
     ['that is blank text', 'serves: "  "', 'serves'],
     ['left empty in a list', 'advances: [one, ~]', 'advances'],
-    ['left empty in a nested field', 'criteria: [{ text: }]', 'text'],
+    ['left empty in a nested field', 'criteria:\n  - text:', 'text'],
     ['that loses its zeros as a number', 'agent: 007', 'agent'],
     ['that is too large a number', 'agent: 57e10234', 'agent'],
     ['that loses its last digits as a number', 'agent: 12345678901234567890', 'agent'],
@@ -293,6 +293,99 @@ describe('readFrontMatter', () => {
       ok: false,
       error: [{ name: 'program-key' }, { name: 'heading-as-field' }, { name: 'bad-value' }],
     });
+  });
+});
+
+/** The faults of some front matter, each by its name, its key and its message. */
+function faultsOf(...lines: readonly string[]): readonly (readonly (string | undefined)[])[] {
+  const result = readFrontMatter(planText(...lines), HEADINGS);
+  return result.ok ? [] : result.error.map(({ name, key, message }) => [name, key, message]);
+}
+
+describe('readFrontMatter, on YAML that a plan does not use', () => {
+  it.each([
+    ['at the top', ['title: One', '<<: { number: 8 }']],
+    ['in a part', ['agreed:', '  <<: 8', '  at: a']],
+  ])('refuses a merge key %s, and says to write the fields out', (_name, lines) => {
+    expect(faultsOf(...lines)).toStrictEqual([
+      [
+        'unknown-key',
+        '<<',
+        expect.stringMatching(/^Line 3: << is a merge key .*write out each field here/u),
+      ],
+    ]);
+  });
+
+  it.each([
+    ['three dots', ['title: One', '...', 'number: 8'], 3],
+    ['three dots, with a space between', ['title: One', '...', '', '', 'number: 8'], 3],
+    ['three dashes and more', ['title: One', 'number: 8', '--- # more', 'state: live'], 4],
+    ['the first mark of two', ['title: "..."', '...', 'number: 8', '...', 'state: live'], 3],
+  ])('refuses fields after %s, and names the line of the mark', (_name, lines, line) => {
+    const [[name, , message] = []] = faultsOf(...lines);
+
+    expect(name).toBe('bad-front-matter');
+    expect(message).toMatch(new RegExp(`^Line ${line}: .*Take that line out`, 'u'));
+    expect(message).not.toContain('quotes');
+  });
+
+  it('takes three dots inside a text', () => {
+    expect(
+      faultsOf('title: "..and so on..."', 'why: |', '  One.', '  ...', '  Two.'),
+    ).toStrictEqual([]);
+  });
+
+  it.each([
+    ['of a field', ['title: One', 'agreed: { at: a }'], 'agreed', 3],
+    ['in a list', ['criteria:', '  - text: One', '  - { text: Two }'], 'criteria', 4],
+    ['in a list in brackets', ['criteria: [{ text: One }]'], 'criteria', 2],
+    ['without brackets of its own', ['criteria: [text: One]'], 'criteria', 2],
+    ['that is empty', ['agreed: {}'], 'agreed', 2],
+  ])('refuses a map in curly brackets %s', (_name, lines, key, line) => {
+    expect(faultsOf(...lines)).toStrictEqual([
+      [
+        'bad-front-matter',
+        key,
+        expect.stringMatching(new RegExp(`^Line ${line}: ${key} .*a line of its own`, 'u')),
+      ],
+    ]);
+  });
+
+  it('refuses front matter that is one map in curly brackets', () => {
+    expect(faultsOf('# all', '{ title: One, number: 8 }')).toStrictEqual([
+      ['bad-front-matter', undefined, expect.stringMatching(/^Line 3: .*a line of its own/u)],
+    ]);
+  });
+
+  it('takes a curly bracket in a text, and a list in square brackets', () => {
+    expect(faultsOf('title: "{ One }"', 'why: One {two}', 'themes: [a, b]')).toStrictEqual([]);
+  });
+});
+
+describe('readFrontMatter, on a text that shows no letter and no digit', () => {
+  it.each([
+    ['a space that nobody sees', String.raw`title: "\u200b"`],
+    ['a letter that nobody sees', String.raw`title: "\u3164"`],
+    ['a full stop', 'title: .'],
+    ['dashes', 'title: "--"'],
+  ])('refuses %s, and says to write words', (_name, line) => {
+    expect(faultsOf('number: 8', line)).toStrictEqual([
+      ['bad-value', 'title', expect.stringMatching(/^Line 3: title .*write it in words/u)],
+    ]);
+  });
+
+  it('refuses one in a list, at its own line', () => {
+    expect(faultsOf('advances:', '  - one', '  - "?"')).toStrictEqual([
+      ['bad-value', 'advances', expect.stringMatching(/^Line 4: /u)],
+    ]);
+  });
+
+  it.each([
+    ['a digit', '"8"'],
+    ['a letter of another alphabet', 'σ'],
+    ['a letter with marks about it', '"(a)"'],
+  ])('takes %s', (_name, value) => {
+    expect(faultsOf(`title: ${value}`)).toStrictEqual([]);
   });
 });
 
