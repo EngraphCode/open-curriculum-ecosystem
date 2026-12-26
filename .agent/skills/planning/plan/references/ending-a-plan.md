@@ -7,7 +7,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you end a wo
 A Reviewer who did none of the work reads each criterion, with its proof run as it is written. That stands on the pull request, and not in the plan. If one is not met, the plan is not `done`, and there are three ways on:
 
 - **Meet it.** The work stays open until every criterion is met, unless it is stopped.
-- **Have the criterion or its proof taken out or loosened,** by new wording too. That needs a Reviewer who neither planned nor built the work, who has assessed it critically and found that it was not appropriate. The owner is then told. Where the owner approved the criterion, the owner decides.
+- **Have the criterion or its proof taken out or loosened,** by new wording too. That needs a Reviewer who neither planned nor built the work, who has assessed it critically and found that it was not appropriate. The owner is then told. Where the owner approved the criterion, the owner decides. It is merged first, with the plan as it was, and the plan ends in a later change: the command refuses a plan that ends with other criteria or proofs than those on main.
 - **Stop the work,** by a decision at a step back. A Reviewer who did none of it first confirms which criteria are not met, that what stays in use is fit to stay, and that stopping is right. Where the owner approved an unmet criterion, the owner decides. The unmet criteria stay in the file as they are written, and the commit names what stays in use and who decided. What is taken up again later is a new plan, and counts as one.
 
 A plan does not end while one that serves it is open: the command refuses it. An issue that was noted on the way is judged first: it becomes work, done or placed in a plan, or it is dropped. It never moves unjudged to another plan.
@@ -22,6 +22,8 @@ A plan does not end while one that serves it is open: the command refuses it. An
 The day and the hands stand in git, and not in the plan.
 
 **The file stays where it is.** Main is the memory that every limit counts from, so the command refuses a plan that had started and is gone. An ended plan is taken out only together with its whole strategic plan, once that has ended, and a finished repair only together with what it restored. What has not started, such as a sketch or an open job card, may be taken out.
+
+**What was accepted stays as it was accepted.** The criteria of a plan that main has as `done` or `met`, and their proofs, are not reworded, added to, taken out or moved to another plan. Only the path in `runs` may follow a file that has moved.
 
 **Work called done that turns out to miss a criterion is opened again:** a work plan is `open`, and a delivery plan `live`.
 

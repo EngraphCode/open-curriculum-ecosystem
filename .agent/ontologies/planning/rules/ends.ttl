@@ -1,0 +1,12 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What holds of a plan when it ends, and from then on.
+
+rule:accepted-stays a plan:Rule ;
+  dcterms:identifier "01a2b12c-9905-73a3-b487-e76772b9b73b" ;
+  rdfs:comment "Compares the criteria of each plan that has ended with what it promised with those that the main branch has for the same plan: the text of each, and what each of its proofs is and shows. The path of a proof may be another one. Where the main branch has the plan as ended already, a path that is changed or taken out is looked for among the files that are there." ;
+  sh:severity sh:Violation .

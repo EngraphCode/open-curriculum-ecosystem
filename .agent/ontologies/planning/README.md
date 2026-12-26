@@ -68,6 +68,7 @@ The families of the rules that are queries:
 | `agreed`       | What an agreement covers, and what needs one                         |
 | `caps`         | How many there may be, and how long a page may be                    |
 | `delivery`     | The stages, the pull requests and the checkpoints of a delivery plan |
+| `ends`         | What holds of a plan when it ends, and from then on                  |
 | `fields`       | What one plan says: its level, its values, its proofs and its page   |
 | `ids`          | Ids and versions                                                     |
 | `links`        | What a plan serves, up to the vision, and what it belongs to         |

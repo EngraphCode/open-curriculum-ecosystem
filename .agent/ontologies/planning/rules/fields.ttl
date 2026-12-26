@@ -33,7 +33,7 @@ rule:page-title a plan:Rule ;
 
 rule:proof-names-run a plan:Rule ;
   dcterms:identifier "01a2aeb0-bc14-7884-891a-2c43f492197c" ;
-  rdfs:comment "Compares the kind of each proof with whether it names the file that is run. Each proof of a work plan or a job card that a program gives is in place before the rest of the work, so its file is what says which check comes first. Any other plan that has ended with what it promised names the file too, but for a proof with which the main branch has it as ended so already." ;
+  rdfs:comment "Compares the kind of each proof with whether it names the file that is run. Each proof of a work plan or a job card that a program gives is in place before the rest of the work, so its file is what says which check comes first. Any other plan that has ended with what it promised names the file too, where the main branch does not have it as ended already." ;
   sh:severity sh:Violation .
 
 rule:relationship-range a plan:Rule ;

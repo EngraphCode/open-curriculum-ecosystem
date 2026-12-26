@@ -1,4 +1,4 @@
-# Looks in the files of its repository for each place that a plan names, but for what a work plan reads first, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more. It passes over the file of a proof that nobody can be asked to write yet: that of an initiative or a strategic plan, and that of a delivery plan whose jobs are not written or of which one was stopped. A plan that has ended with what it promised has the file of each of its proofs, but for a proof with which the main branch has it as ended so already, since a file may move once the work is done. A job card that is a step of a work plan has ended as that work plan has.
+# Looks in the files of its repository for each place that a plan names, but for what a work plan reads first, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more. It passes over the file of a proof that nobody can be asked to write yet: that of an initiative or a strategic plan, and that of a delivery plan whose jobs are not written or of which one was stopped. A plan that has ended with what it promised has the file of each of its proofs, where the main branch does not have it as ended already. A job card that is a step of a work plan has ended as that work plan has.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -18,9 +18,9 @@ WHERE {
     ?isProof && ?hasEnded
     && NOT EXISTS { ?whose plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
     && NOT EXISTS {
-      GRAPH plan:onMain { ?whose plan:state ?was . ?holder plan:runs ?where }
+      # A card that is new there is looked at, whenever its job ended.
+      GRAPH plan:onMain { ?whose plan:state ?was . ?subject plan:title ?title }
       ?was rdf:type/rdfs:subClassOf* plan:EndedState .
-      FILTER NOT EXISTS { ?was rdf:type/rdfs:subClassOf* plan:DroppedState }
     }
     AS ?endsNow)
   FILTER(?endsNow || !?hasEnded)
@@ -56,6 +56,6 @@ WHERE {
   })
   BIND(sh:Violation AS ?severity)
   BIND(IF(?endsNow,
-    CONCAT(IF(BOUND(?job), "The job of this card has ended with what it promised, and one of the card's proofs runs `", "This plan has ended with what it promised, and one of its proofs runs `"), ?where, "`, which is not there. Put the file there, or mend its path, the capital letters too. Until the file is there, leave the `state` ", IF(BOUND(?job), "of the job ", ""), "and the proof as they were."),
+    CONCAT(IF(BOUND(?job), "The job of this card has ended with what it promised, and one of the card's proofs runs `", "This plan has ended with what it promised, and one of its proofs runs `"), ?where, "`, which is not there. Put the file there, or mend its path, the capital letters too. Until the file is there, leave the `state` ", IF(BOUND(?job), "of the job ", ""), "as it was."),
     CONCAT("There is no `", ?where, "`, and no plan that is still to be carried out writes it: not this one, nor one under it, nor one that it waits for, nor the work plan of a job card. Mend the path, its capital letters too, or name the file in `writes` of the plan that makes it. If that plan has ended, the file was not made or is gone.")) AS ?message)
 }

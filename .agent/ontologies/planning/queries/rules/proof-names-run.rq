@@ -1,4 +1,4 @@
-# Compares the kind of each proof with whether it names the file that is run. Each proof of a work plan or a job card that a program gives is in place before the rest of the work, so its file is what says which check comes first. Any other plan that has ended with what it promised names the file too, but for a proof with which the main branch has it as ended so already.
+# Compares the kind of each proof with whether it names the file that is run. Each proof of a work plan or a job card that a program gives is in place before the rest of the work, so its file is what says which check comes first. Any other plan that has ended with what it promised names the file too, where the main branch does not have it as ended already.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -21,13 +21,8 @@ WHERE {
     ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState .
     FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
     FILTER NOT EXISTS {
-      GRAPH plan:onMain {
-        ?subject plan:state ?was .
-        ?proof plan:proofKind ?kind .
-        FILTER NOT EXISTS { ?proof plan:runs ?ran }
-      }
+      GRAPH plan:onMain { ?subject plan:state ?was }
       ?was rdf:type/rdfs:subClassOf* plan:EndedState .
-      FILTER NOT EXISTS { ?was rdf:type/rdfs:subClassOf* plan:DroppedState }
     }
   })))
   BIND(sh:Violation AS ?severity)
