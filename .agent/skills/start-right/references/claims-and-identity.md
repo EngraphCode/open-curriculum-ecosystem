@@ -8,9 +8,7 @@ thread record, and any active plan have been checked for owner-direction
 landing notes or explicit hold-state. Some legitimate slices become visible
 there before a claim or comms event exists.
 
-Apply the
-[`register-active-areas-at-session-open`](../../../rules/register-active-areas-at-session-open.md)
-rule before any edit: enumerate the areas you intend to touch, register
+Before any edit, enumerate the areas you intend to touch, register
 your own active claim through the collaboration-state helper when available,
 and leave an artefact proving the registry was
 consulted. When the session is playing a named coordination role
@@ -21,8 +19,7 @@ the registry; the vocabulary is open and honest-by-convention. If no
 entries other than your own exist and the comms log shows no live peer,
 the session is solo: record your claim, read the registry and the log once
 more straight after recording it (seats opened at the same moment see each
-other only then), and proceed without broadcasts
-(`use-agent-comms-log` §Scale ceremony to the audience; bootstrap fast-path).
+other only then), and proceed without broadcasts.
 The solo test and what follows from it are stated once, in
 [`choosing-the-mode.md`](choosing-the-mode.md); a seat making a thorough start applies the same test.
 On overlap, consult the shared communication log and any
@@ -30,11 +27,8 @@ open decision-thread and escalation files before deciding whether to
 proceed, ping, append a decision thread, request a sidebar, record a
 joint decision, open or close an escalation, or ask the owner (in a
 team with a Coordinator, every other seat takes an escalation or a question for the
-owner to its Coordinator, as
-[`route-blocks-and-questions-to-coordinator`](../../../rules/route-blocks-and-questions-to-coordinator.md)
-says). A seat whose live peers can all
-be messaged directly opens its claim with `--direct-messaging`, in place of a live watcher
-([`comms-all-channels-watcher`](../../../rules/comms-all-channels-watcher.md)).
+owner to its Coordinator). A seat whose live peers can all
+be messaged directly opens its claim with `--direct-messaging`, in place of a live watcher.
 
 With your first records commit in this repository, on the branch of your work, put yourself
 in the identity table of each thread whose work you do, also in passing; to read a record or

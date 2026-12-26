@@ -54,7 +54,7 @@ When reviewing, always ask:
 
 Prefer focused, spec-grounded findings over speculative concerns.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/flag-conflicts -->
 
@@ -102,7 +102,7 @@ Where a live page contradicts a decision record, prefer the official guidance an
 difference for a review of the record: it may be out of date, or a deliberate deviation. Never copy
 or extend an existing pattern before you have checked it against the official documentation.
 
-## Authoritative Sources (MUST CONSULT)
+## Authoritative Sources
 
 **Open the live pages for your subject, with WebFetch or WebSearch, before you judge or advise.**
 Follow links within them, and do not rely on what you remember. Where you cannot reach one, say so
@@ -127,7 +127,7 @@ first, and mark each finding that rests on it as unchecked.
 The `ext-apps` repository publishes narrower skills, listed on their page above.
 Where one fits the task, name it in your report; if it is present at `.agents/skills/<id>/SKILL.md`,
 read it and work from it, and if not, from the API reference. Install nothing: an install is the
-caller's, after the review that `.agent/rules/third-party-skills-require-security-review.md` requires.
+caller's, after a recorded security review of everything in it that can run, at the commit reviewed.
 
 ## Settled Decisions
 

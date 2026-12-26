@@ -13,9 +13,7 @@ guides: [writing the command](running-commands-writing-the-command.md),
 
 - **Unquoted leading-`=` words abort compound commands** (3 instances,
   2026-07-20; recurred 2026-09-09 at a seat running five chained reads —
-  the cure that holds is one plain command per call, the
-  `worktree-residency` rule's working shape, which PR #100's pending
-  unattended-seats rule restates for every seat). `echo ===X===` in a chained command errors and kills the
+  the cure that holds is one plain command per call). `echo ===X===` in a chained command errors and kills the
   REMAINING chained commands invisibly: zsh's default `EQUALS` option
   performs command-path expansion on an unquoted word beginning with
   `=` (the `=cmd` form). Quote the separator or emit it with `printf`.
@@ -108,8 +106,7 @@ guides: [writing the command](running-commands-writing-the-command.md),
   (2026-07-29): the substitution yields an empty string, `gh` treats an empty
   `GH_TOKEN` as unset, and it falls back to the keyring — silently executing
   as the signed-in, possibly bypass-capable account. Assign first and stop on
-  failure (`token=$(…) || exit 1`); never the prefix form. See
-  `.agent/rules/bot-identity-on-third-party-systems.md`.
+  failure (`token=$(…) || exit 1`); never the prefix form.
 - **Workflow-resume caches can serve degenerate results** (2026-07-25): a
   quota-wall degradation produced literal placeholder schema-fills
   ("test") that a later resume would have cache-served as valid — inspect
@@ -732,8 +729,8 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **HTTP 403 from a publisher to a scripted client is a refusal, never a dead link**: record
   "unverified by probe" (2026-09-07).
 - **A harness classifier's error is transient, and its refusal is not**: an error retries once
-  (2026-07-15); a refused act is refused for every session
-  (`.agent/rules/route-blocks-and-questions-to-coordinator.md`).
+  (2026-07-15); a refused act is refused for every session,
+  so report it and go on with what does not need it.
 - **After GitHub Code Quality is re-enabled, a head minted before it is refused at
   all-green** ("base branch policy prohibits"): update the branch to mint a fresh head
   (2026-07-20).

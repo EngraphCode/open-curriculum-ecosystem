@@ -35,7 +35,7 @@ When reviewing, always ask:
 
 <!-- /component -->
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/read-first -->
 
@@ -66,11 +66,11 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 
 Name: subagent-architect
 Purpose: Validate the architecture of the sub-agent estate whenever the roster, a template, a
-platform adapter, an entry point or the `invoke-code-experts` roster changes.
+platform adapter, an entry point or the reviewer roster changes.
 Summary: Reviews `.agent/sub-agents/` (components, templates), the Claude and Codex
 adapters, the skills and their adapters in `.agents/skills/` and `.claude/skills/`, the rule adapters,
 the entry points (`CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `skills.md`,
-`AGENT.md`) and the `invoke-code-experts` roster, so that every layer agrees with its one source.
+`AGENT.md`) and the reviewer roster, so that every layer agrees with its one source.
 
 <!-- component: behaviours/evidence-of-a-finding -->
 
@@ -174,8 +174,8 @@ instead. A skill's holds the whole canonical body. None of that is a leak; anyth
 
 ## Skills, Components and Entry Points
 
-- **A skill:** open `.agent/rules/skill-naming-and-description-quality.md` and
-  `.agent/skills/skill-canonical-template.md`; a sub-agent's limits are not a skill's. Checks count
+- **A skill:** open `.agent/skills/skill-canonical-template.md`; a sub-agent's limits are not a
+  skill's. Checks count
   its lengths; judge the rest, such as when the description says to use it and not to, what
   Applicability shows as right and wrong, and which references every use reads. Where the text
   changes and the change carries no run of a suite whose `standing` is `real`, compare the old and the

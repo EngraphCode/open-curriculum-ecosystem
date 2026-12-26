@@ -109,14 +109,14 @@ Two lessons that generalise:
 - **Plans encode beliefs; gates encode facts.** A carefully-authored,
   reviewer-verified runbook can still carry false premises that only execution-time
   gates catch. A runbook's quality is **failing loudly and stopping at the first
-  contradiction**. (Oak's `plan-body-first-principles-check` rule is the same
-  instinct.)
+  contradiction**. (Checking a plan's premises before building on it is the
+  same instinct.)
 - **Retirement never retires history.** Deleting a file removes it from the live
   tree and leaves it in git history, so any history-scanning tool holds a permanent
   contract with retired paths. The tension between historical truth and live
   usefulness is cured by **additive supersession notes** — a dated blockquote
   routing the reader to the live home while the historical text below stays
-  verbatim. (Note the seam with oak's `no-tombstones-for-removed-ideas`: they govern
+  verbatim. (Note the seam with oak's removal of tombstones from living texts: they govern
   different surfaces — history records vs living doctrine vs graph nodes — and the
   reconciliation belongs in the WS0 protocol PDR and ADR-200's evolution ops.)
 
@@ -229,8 +229,8 @@ a cheap narrow context — that loses vital information silently.
 3. **Verify the flagged findings AND adversarially challenge the clean bills** — a
    verification layer scoped to positives leaves false-negatives untouched.
 
-The verification protocol run on **100% of delegated replies** (this is
-`verify-dont-trust` applied to delegated work): (i) **format conformance** —
+The verification protocol run on **100% of delegated replies** (a delegate's
+reply is a claim to check): (i) **format conformance** —
 nonconforming gets one re-dispatch with the deviation named, then the task is pulled;
 (ii) **count parity** — the dispatcher recomputes the expected count cheaply;
 (iii) **sampled byte-fidelity** — random lines re-read and compared byte-for-byte;
@@ -271,7 +271,7 @@ no-loss decision.
 | Worker fan-out + brief discipline + 4-step verification + economics (§1, §3) | **WS6** — deep harvest | the harvest pipeline is a worker fan-out with decision-complete briefs + refusal clauses; overlapping blind nets for no-known-answer extraction; verify every reply by the 4-step protocol; budget mechanical waves as cheap insurance, adversarial passes for meaning |
 | The conservation method + retire operational detail (§1) | **WS7** — no-loss audit + retire | freeze (+ standing diff-gate) → byte-identity → tiling ledger → challenge-the-clean → planted synthetic orphan (+ orphan-disposition taxonomy) → repoint-before-retire (+ reference-class classifier + two-way banners + five-wave harness); full-set equality over sampling; conserve concepts not structure |
 | **Loss-detection is non-delegable (§3 clause 2)** | **WS7** — audit split | the re-expression / fidelity direction (graph → corpus) MAY go to a fresh-context reviewer; the **harvest-recall / loss direction** (source → graph: "what valuable span has no node?") MUST stay with the harvest context-holder — a fresh reviewer can only audit the written graph, not detect what the harvest never captured |
-| Worker class + verification doctrine (§3) | **oak sub-agent estate** (new lane, per the WS6 assessment) | `agent_class` discriminator, generator-enforced tools allowlist, refusal-clause brief convention, standing reply-verification protocol; composes with PDR-122 and `agentic-judgment-conserve-by-default` |
+| Worker class + verification doctrine (§3) | **oak sub-agent estate** (new lane, per the WS6 assessment) | `agent_class` discriminator, generator-enforced tools allowlist, refusal-clause brief convention, standing reply-verification protocol; composes with PDR-122 |
 | Team-state recomputation (§2) | **team-tooling / OQ5 lane** | the claims⋈plans⋈git join answers oak's F-44 freshness≠liveness defect; sequenced on OQ5 composed-liveness |
 
 **Standing constraint (do not lose this):** oak integrates these by re-expressing

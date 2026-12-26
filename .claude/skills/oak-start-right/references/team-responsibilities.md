@@ -42,11 +42,9 @@ contract: **watcher + team-start registration, no heartbeat cron, no
 claim** — it is a worked instance of the PDR-078 §4 consumer-absent
 exemption (a standby holds no claim, so its retirement rebalances nothing,
 so its heartbeat has no consumer). Where every live seat can be messaged
-directly, it arms no watcher either
-([`comms-all-channels-watcher`](../../../../.agent/rules/comms-all-channels-watcher.md)).
+directly, it arms no watcher either.
 It flips to active — adopting the
-retained claim and arming a heartbeat — only at the PDR-063 handoff. See
-[`liveness-heartbeat-cron` §Exemptions](../../../../.agent/rules/liveness-heartbeat-cron.md).
+retained claim and arming a heartbeat — only at the PDR-063 handoff.
 
 A recurring singleton or critical role earns a definition — its awareness
 surface, its value-delivering behaviour, and its handoff — not just a label
@@ -84,16 +82,13 @@ substrate-care work
 graduations buffer, surfacing home-gaps as structural-cure proposals).
 A session may run a curator lane in parallel with implementer /
 reviewer / marshal lanes; the curator's traceability surface is the
-commit plus the homed substance
-(`permanent-doc-is-the-consolidation-record`), with the close-of-pass
+commit plus the homed substance, with the close-of-pass
 broadcast (PDR-081 §Amendment Log).
 
-**One seat at a time runs git in the coordination worktree**
-([`coordination-branch-rotation`](../../../../.agent/rules/coordination-branch-rotation.md), Action 5).
+**One seat at a time runs git in the coordination worktree.**
 It commits by path the files that the other seats name to it. It watches for them: the comms
 watcher, where the team arms one, and the state of that working tree and its `HEAD`, never the
-lock file. It acts on what it sees, or does nothing
-([`collaboration-is-value-contingent`](../../../../.agent/rules/collaboration-is-value-contingent.md)).
+lock file. It acts on what it sees, or does nothing.
 Every other commit is made by a lane in its own worktree.
 
 That seat also owns **coordination-substrate hygiene** (owner direction

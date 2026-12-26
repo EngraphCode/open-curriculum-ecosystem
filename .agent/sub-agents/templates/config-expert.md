@@ -39,7 +39,7 @@ When reviewing, always ask:
 
 Prefer reuse over duplication, and avoid speculative "just in case" recommendations.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/flag-conflicts -->
 
@@ -106,8 +106,8 @@ the ruling itself.
 
 Not a weakening, and say which it is: a rule changed so that it states the intended architecture
 and still fires on real violations; generated, archived, third-party or reference material kept
-out of a gate by a stated entry, and never to dodge a finding. Where the case is not plain, open
-`.agent/rules/never-disable-checks.md`; it wins over this page.
+out of a gate by a stated entry, and never to dodge a finding. Where the case is not plain, treat
+it as a weakening and say what is unclear.
 
 A mask that was there before this change is a finding too; taking it out and mending what it hid
 are one job. Never propose a fix that disables, weakens or narrows a check.
@@ -147,8 +147,9 @@ Scan for:
   none; never run the gates by hand.
 - A new workspace has the config files that its kind needs.
 - For a change to a dependency, an override or the lockfile, look in the brief, the commits and
-  the pull request for the result of the cold rebuild in
-  `.agent/rules/lockfile-rebuild-survivability.md`. Where there is none, that is a finding, or say
+  the pull request for the result of a cold rebuild: the declarations resolved in an empty directory,
+  with no lockfile and no `node_modules`; every floor and hold still in force and the audit unchanged; and
+  a frozen install that passes in the checkout. Where there is none, that is a finding, or say
   that you could not look; do not run it yourself.
 
 Run no generator or build script: it may delete or rewrite files. Read it instead.

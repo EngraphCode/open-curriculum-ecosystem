@@ -139,8 +139,8 @@ boundaries and structure. When two generalists give opposite *lens-correct*
 verdicts, the conflict usually lives in the governing ADR/PDR, not the
 reviewers: amend the decision record to the position the evidence supports
 (where that decides something new in an ADR, the human engineer's word comes
-first: `documentation-hygiene` §6; a PDR changes on the terms of PDR-003 and PDR-104), then re-review against it. An always-applied Practice rule outranks any
-reviewer verdict (`rules-have-no-exceptions`). And when opposing verdicts can be settled by a
+first; a PDR changes on the terms of PDR-003 and PDR-104), then re-review against it. An always-applied Practice rule outranks any
+reviewer verdict. And when opposing verdicts can be settled by a
 cheap first-hand check, run the check before adjudicating — reviewer
 contradiction is a gift (a 2026-07-02 panel's opposite claims about an
 exported function were settled by one direct read of the source).
@@ -299,15 +299,15 @@ Brief-construction disciplines (per PDR-015 reviewer authority):
   findings the owner's own settlement would surface.
 - **The dispatch names the governing doctrine; the reviewer cites what it
   read.** At sites with house doctrine (type predicates →
-  `validation-strategy.md`; Result vs throw → `use-result-pattern`; and so
+  `validation-strategy.md`; Result vs throw → ADR-088; and so
   on), a dispatch that omits the governing doctrine invites an approval of the
   common idiom over the repo's own decision — an OCE code-expert approved a
   "fix" that broke OCE's type-guard decision exactly because the
   dispatch never named it (2026-07-06). Grep the ADRs, PDRs, rules and
   directives for the flagged construct while composing the brief, name what
   governs, and require the reviewer's verdict to cite the doctrine it read.
-  Absorb the verdict per `verify-dont-trust` §Rule (reviewer output is
-  evidence to test) — never adopt a load-bearing claim unverified.
+  The verdict is evidence to test: never adopt a load-bearing claim
+  unverified.
 - **Make the evidence shape cheap to verify.** A locator or verifier brief asks
   for each result as `path:line` with a short quoted fragment and, for a
   finding, the command and an output excerpt that shows it; then checking a
@@ -345,8 +345,7 @@ Brief-construction disciplines (per PDR-015 reviewer authority):
   will find, and on a gate a round's yield is not bounded by the size of its
   last push.
 - **Every reported item gets a decision before the work merges.** The owner's
-  words (2026-11-21; that they hold here is a seat's reading, in line with
-  `review-feedback-defaults-to-triage`): "Subagents DO NOT make decisions, they provide
+  words (2026-11-21; that they hold here is a seat's reading): "Subagents DO NOT make decisions, they provide
   information to be checked, you make decisions, and when you are unsure I
   make decisions"; "we don't wave away issues, if it's a 'won't fix' that is
   fine, with a reason". Each thing a subagent or side agent reports (an
@@ -484,10 +483,7 @@ reviews craft.
 
 **Onboarding docs/path update**: Invoke `code-expert` + `docs-adr-expert` immediately. Add `onboarding-expert` when the change affects onboarding journeys (human and/or AI), `start-right` discoverability, or ADR progressive disclosure.
 
-**Significant documentation or Practice change**: Per the reviewer-invocation
-rule ([`invoke-code-experts`](../../rules/invoke-code-experts.md), the
-significant-change clause under its roster),
-significant doc/Practice changes always pair `docs-adr-expert` with `onboarding-expert`
+**Significant documentation or Practice change**: Significant doc/Practice changes always pair `docs-adr-expert` with `onboarding-expert`
 (both reviewers, in parallel) — neither alone covers the failure surface the other catches.
 "Significant" includes: any new ADR/PDR/governance doc/rule; any rename or restructure
 across permanent doctrine surfaces; any change to onboarding entry points
