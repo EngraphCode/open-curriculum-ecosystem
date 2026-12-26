@@ -1448,7 +1448,6 @@ plan:strategicPlanDoneToActive plan:asksFor plan:hisYes .
 plan:deliveryPlanNewToNamed a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7d09-9bd6-ea933e24c181" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:named .
 plan:deliveryPlanNewToWritten a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-708c-9c4d-6709892dc1e4" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:written .
 plan:deliveryPlanNewToLive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7d31-affc-cf45f8628461" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:live .
-plan:deliveryPlanNewToYielded a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7e06-913e-2dcdc611e405" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:yielded .
 plan:deliveryPlanNewToDone a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7a3e-a271-be65e51f9a68" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:done .
 plan:deliveryPlanNewToStopped a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-77c2-920d-4851a9a933c1" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:new ; plan:toState plan:stopped .
 plan:deliveryPlanNamedToWritten a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7d52-93c1-a2a35c654cfa" ; plan:ofLevel plan:DeliveryPlan ; plan:fromState plan:named ; plan:toState plan:written .

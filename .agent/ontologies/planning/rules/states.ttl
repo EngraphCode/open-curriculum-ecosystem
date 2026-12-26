@@ -5,7 +5,7 @@
 @prefix rule: <https://example.org/oce/planning-shapes#> .
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 
-# The state of a plan beside those of the plans above and below it.
+# The state of a plan beside the one that it had, and beside those of the plans above and below it.
 
 rule:ended-with-open a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6f-7a51-8fcb-727d6dfd3cb5" ;
@@ -28,6 +28,11 @@ rule:named-with-work-plans a plan:Rule ;
 rule:sketch-with-delivery-plans a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa76-79a7-b040-d1436521b8e4" ;
   rdfs:comment "Reads the state of the strategic plan that each delivery plan serves." ;
+  sh:severity sh:Violation .
+
+rule:step-not-declared a plan:Rule ;
+  dcterms:identifier "01a2b0dc-f041-7891-86f1-0825c071edc2" ;
+  rdfs:comment "Compares the state that each plan has on the main branch with the one that it has now, and looks for that step among those that are declared for its level." ;
   sh:severity sh:Violation .
 
 rule:written-and-started a plan:Rule ;

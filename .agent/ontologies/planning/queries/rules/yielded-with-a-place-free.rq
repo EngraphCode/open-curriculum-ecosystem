@@ -19,5 +19,5 @@ WHERE {
   # What took the place may be in a repository that this run did not read. The print says so.
   FILTER EXISTS { ?run plan:readsRepository ?read , ?another . FILTER(?read != ?another) }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("This delivery plan has yielded its live place, and a live place is free: ", STR(?count), " of the 3 are taken over every repository read, and no other delivery plan of its strategic plan is live. A plan yields only while upkeep needs a place and none is free. Make this one `live`. If its work has not started, make it `written`.") AS ?message)
+  BIND(CONCAT("This delivery plan has yielded its live place, and a live place is free: ", STR(?count), " of the 3 are taken over every repository read, and no other delivery plan of its strategic plan is live. A plan yields only while upkeep needs a place and none is free. Make this one `live`, or end it.") AS ?message)
 }

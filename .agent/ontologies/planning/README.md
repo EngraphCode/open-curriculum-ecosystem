@@ -42,7 +42,7 @@ The families of the rules that are queries:
 | `order`        | What comes before what: waits and places in an order                 |
 | `paths`        | The files that a plan names, and where the plan itself is            |
 | `repositories` | Which repositories a run reads together                              |
-| `states`       | The state of a plan beside those of the plans above and below it     |
+| `states`       | The state of a plan beside the one it had, and those around it       |
 | `writes`       | What two plans change, and how they are related                      |
 
 A new file in `rules/` makes a new family, and is read with no other change.
@@ -57,6 +57,9 @@ Where a rule means one state and no kind, as a cap that counts live plans does, 
 rule that is a query in `rules/<family>.ttl`, and for a shape, an answer or a relation in `states-meant.ttl`. Below it
 an `owl:Axiom`, which is how OWL annotates one statement, says why with `plan:meansStateBecause`. Each reason is for one
 rule and one state, so a state that is added needs a reason too. The rule `state-by-hand` refuses any other.
+
+Each step from one state to another that a plan may take is a `plan:AllowedStep` in `planning.ttl`, from `plan:new` too.
+The rule `step-not-declared` refuses every other: a step is allowed by a line there, and by no change of a rule.
 
 ## Comparing two texts of a plan
 
@@ -115,15 +118,18 @@ main branch, ties one of them to another, since every limit would count its plan
 
 A plan may yield its live place to upkeep in another repository, which a run that reads one repository alone cannot see.
 So `cap-yielded` and `yielded-with-a-place-free` refuse only in a run that reads more than one, and a run that reads one
-names each plan that has yielded, in a section of its own.
+says so of each plan that has yielded. The print names each plan that has yielded in a run over several too, since which
+of the live plans should have yielded is judged by a reader.
 
 Each list is a `plan:RepositoryList`, with a `plan:listOf`, a `plan:readWith` for each name and a `plan:leavesFolder` for
 each folder in `left_to_another_check`, today and in `plan:onMain`. A name leaves a list in a run that still reads that repository, and finds no
-plan under way in it, nor on its main branch: a plan that ends there is merged first. The `--root` for it goes in a later change, once the list on main no longer names it.
+plan under way in it, nor on its main branch: a plan that ends there is merged first. An initiative that is inactive there is not under way, so
+the name may go, and the limit on inactive initiatives is then counted without it. The `--root` for it goes in a later change, once the list on main no longer names it.
 
 A plan links only to what is in a repository that its own list names, since who checks that repository by itself finds
 nothing at the end of any other link. The folders that are left to another check only get fewer: a folder may leave the
-list, or be cut down to one inside it, and none is added.
+list, or be cut down to one inside it, and none is added. The print gives how many plans each holds, and how many it held
+on the main branch, since no rule reads them.
 
 ## What main held
 

@@ -15,8 +15,8 @@ SELECT ?plan ?title (1 AS ?open) (0 AS ?done) (0 AS ?stopped) WHERE {
   ?plan a plan:DeliveryPlan ; plan:title ?title }`,
   'idle.rq': `${PREFIX}
 SELECT ?plan ?title WHERE { ?plan a plan:StrategicPlan ; plan:title ?title }`,
-  'yielded-alone.rq': `${PREFIX}
-SELECT ?plan ?title WHERE { ?plan plan:yieldedAlone ?title }`,
+  'yielded.rq': `${PREFIX}
+SELECT ?plan ?title ?alone WHERE { ?plan plan:yieldedPlace ?title BIND(true AS ?alone) }`,
   'map.rq': `${PREFIX}
 SELECT ?plan ?title ?parent WHERE { ?plan plan:title ?title . OPTIONAL { ?plan plan:serves ?parent } }`,
 };

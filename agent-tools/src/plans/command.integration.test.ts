@@ -147,7 +147,7 @@ describe('the check of plans', () => {
         'Stated with nobody acting (0)',
         'none',
         '',
-        'Yielded, and not checked by this run (0)',
+        'Yielded (0)',
         'none',
         '',
         'What serves what (2)',

@@ -102,7 +102,7 @@ rule:cap-yielded a plan:Rule ;
 
 rule:new-work-while-yielded a plan:Rule ;
   dcterms:identifier "01a2b0b5-074b-7afb-9c3b-026cbf02d0ff" ;
-  rdfs:comment "Looks for a delivery plan that has yielded, for each one of new work that is live and was not on the main branch, or that is live in the same strategic plan." ;
+  rdfs:comment "Looks for a delivery plan that has yielded, for each one of new work that is live in the same strategic plan, or that was not live on the main branch and has a place that the other could take." ;
   plan:meansState plan:live , plan:yielded ;
   sh:severity sh:Violation .
 [] a owl:Axiom ; owl:annotatedSource rule:new-work-while-yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;

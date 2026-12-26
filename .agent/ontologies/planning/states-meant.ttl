@@ -33,6 +33,6 @@ answer:live-plans plan:meansState plan:live , plan:open , plan:done , plan:stopp
 [] a owl:Axiom ; owl:annotatedSource answer:live-plans ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:stopped ;
   plan:meansStateBecause "The line has the number of its work plans that were stopped, by that name." .
 
-answer:yielded-alone plan:meansState plan:yielded .
-[] a owl:Axiom ; owl:annotatedSource answer:yielded-alone ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;
-  plan:meansStateBecause "The print has a line for each plan that has `yielded`, where the rules on yielding are not asked." .
+answer:yielded plan:meansState plan:yielded .
+[] a owl:Axiom ; owl:annotatedSource answer:yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;
+  plan:meansStateBecause "The print has a line for each plan that has `yielded`, since which of the live plans should have is judged by a reader." .

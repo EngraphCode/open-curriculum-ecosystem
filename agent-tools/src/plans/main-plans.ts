@@ -8,7 +8,7 @@
 import { posix } from 'node:path';
 
 import type { FrontMatterGraph, FrontMatterOptions } from '@oaknational/graph-ingest/front-matter';
-import { err, ok, type Result } from '@oaknational/result';
+import { err, map, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
 import { isMarkdown, tellPlan } from './find-plans.js';
@@ -51,6 +51,8 @@ export interface OnMain {
   readonly isMainItself: boolean;
   /** Its lists, or nothing where main had none there, and those of today are used. */
   readonly lists: PlanLists | undefined;
+  /** How many plans lay there in each folder that is left to another check today, by the folder. */
+  readonly leftToAnother: ReadonlyMap<string, number>;
   /** The id that a file had there, by its path now from the folder of plans, also where it was moved. */
   readonly ids: ReadonlyMap<string, string>;
   /** What its plans say, as far as today's form can hold it. */
@@ -112,6 +114,26 @@ function plansThen(
   return ok({ texts, untold });
 }
 
+/** Count the plans that main had in each folder that is left to another check today. */
+function countLeft(
+  past: Past,
+  { left_to_another_check }: PlanLists,
+  words: PlanWords,
+): Result<OnMain['leftToAnother'], CouldNotRunError> {
+  const folders = left_to_another_check.map(({ folder }) => folder);
+  const files = [...past.files.keys()].filter(
+    (file) => isMarkdown(file) && folders.some((folder) => file.startsWith(folder)),
+  );
+  return map(textsThen(past, files), (texts) => {
+    const plans = [...texts]
+      .filter(([, text]) => tellPlan(text, words) !== undefined)
+      .map(([file]) => file);
+    return new Map(
+      folders.map((folder) => [folder, plans.filter((file) => file.startsWith(folder)).length]),
+    );
+  });
+}
+
 /** Refuse a plan of main that is still there, in a folder that is not read now: no rule would see that it went. */
 function refuseHidden(
   { moved }: Past,
@@ -150,6 +172,10 @@ async function readPast(
   if (!hidden.ok) {
     return hidden;
   }
+  const left = countLeft(past, today.lists, words);
+  if (!left.ok) {
+    return left;
+  }
   const graph = await graphThen(past, today, plans.value, forms);
   if (!graph.ok) {
     return graph;
@@ -163,6 +189,7 @@ async function readPast(
     repository: today.repository,
     commit: past.commit,
     lists: lists.value.lists,
+    leftToAnother: left.value,
     ids: new Map([...ids, ...moves]),
     graph: graph.value,
   });
@@ -185,6 +212,7 @@ export async function readMain(
       commit,
       isMainItself,
       lists: undefined,
+      leftToAnother: new Map(),
       ids: new Map(),
       graph: NOTHING,
     });

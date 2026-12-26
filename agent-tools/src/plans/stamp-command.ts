@@ -11,7 +11,7 @@ import type { Result } from '@oaknational/result';
 
 import type { PlanningOntology } from './build-graph.js';
 import { couldNotRun, type CommandResult } from './command-result.js';
-import { findEveryPlan } from './every-plan.js';
+import { findEveryPlan, type PlansOfRepository } from './every-plan.js';
 import type { ReadError, TextFile } from './file-system.js';
 import { inOrder } from './in-order.js';
 import { foldersNotRead } from './plan-lists.js';
@@ -43,6 +43,16 @@ const notStamped = (
   file: fileOf(plan),
   lines: faults.map(({ name, message }) => onOneLine(`- ${fileOf(plan)}: ${name}: ${message}`)),
 });
+
+/** What the lists say. What is new to the main branch is for the check to say, which reads it. */
+const listLines = (all: readonly Pick<PlansOfRepository, 'lists'>[]): readonly string[] =>
+  printLists(
+    all.map(({ lists }) => ({
+      ...lists,
+      onMain: new Set(foldersNotRead(lists.lists)),
+      leftOnMain: new Map(),
+    })),
+  );
 
 /**
  * Write an id for each `id: new`, and a new version into each plan whose text has changed, wherever
@@ -83,10 +93,7 @@ export async function stampPlans(
   }
   const causes = left.toSorted((a, b) => inOrder(a.file, b.file)).flatMap((one) => one.lines);
   const output = [
-    // Which entries are new to the main branch is for the check to say, which reads it.
-    ...printLists(
-      all.value.map(({ lists }) => ({ ...lists, onMain: new Set(foldersNotRead(lists.lists)) })),
-    ),
+    ...listLines(all.value),
     `Stamped ${String(written.length)} of ${String(found.length)} plans`,
     ...written.toSorted(inOrder).map((file) => onOneLine(`- ${file}`)),
   ];

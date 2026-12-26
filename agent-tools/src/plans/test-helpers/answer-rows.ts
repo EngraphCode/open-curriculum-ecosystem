@@ -39,7 +39,7 @@ export function rowsOf(rows: Partial<AnswerRows>): AnswerRows {
     blocked: [],
     livePlans: [],
     idle: [],
-    yieldedAlone: [],
+    yielded: [],
     map: [],
     ...rows,
   };

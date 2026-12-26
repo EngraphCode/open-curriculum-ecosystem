@@ -69,17 +69,8 @@ async function answerLines(
   if (!answers.ok) {
     return answers;
   }
-  const { map, inProgress, ready, notReady, nobodyActing, yieldedAlone } = printAnswers(
-    answers.value,
-  );
-  const sections = [
-    inProgress,
-    ready,
-    notReady,
-    nobodyActing,
-    yieldedAlone,
-    ...(withMap ? [map] : []),
-  ];
+  const { map, inProgress, ready, notReady, nobodyActing, yielded } = printAnswers(answers.value);
+  const sections = [inProgress, ready, notReady, nobodyActing, yielded, ...(withMap ? [map] : [])];
   return ok(sections.flatMap((lines) => ['', ...lines]));
 }
 

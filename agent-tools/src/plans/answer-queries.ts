@@ -27,14 +27,7 @@ import { ONTOLOGY_FOLDER, QUERY_ENDING } from './read-ontology.js';
 const ANSWERS_FOLDER = `${ONTOLOGY_FOLDER}/queries/answers`;
 
 /** Each query by the name of its file. */
-const QUERY_NAMES = [
-  'candidates',
-  'blocked',
-  'live-plans',
-  'idle',
-  'yielded-alone',
-  'map',
-] as const;
+const QUERY_NAMES = ['candidates', 'blocked', 'live-plans', 'idle', 'yielded', 'map'] as const;
 
 type QueryName = (typeof QUERY_NAMES)[number];
 
@@ -113,7 +106,7 @@ export function askAnswers(
       blocked: rowsOf('blocked'),
       livePlans: rowsOf('live-plans'),
       idle: rowsOf('idle'),
-      yieldedAlone: rowsOf('yielded-alone'),
+      yielded: rowsOf('yielded'),
       map: rowsOf('map'),
     },
     graph.origins,

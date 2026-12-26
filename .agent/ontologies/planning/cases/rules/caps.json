@@ -116,6 +116,9 @@
     ],
     "the shelf has yielded": [
       {
+        "mainHeldThis": true
+      },
+      {
         "in": "example/delivery-plans/shelf.md",
         "from": "state: live\n",
         "to": "state: yielded\n"
@@ -127,12 +130,18 @@
     ],
     "the garden tools have yielded": [
       {
+        "mainHeldThis": true
+      },
+      {
         "in": "example/delivery-plans/garden.md",
         "from": "state: live\n",
         "to": "state: yielded\n"
       }
     ],
     "the kitchen tools have yielded": [
+      {
+        "mainHeldThis": true
+      },
       {
         "in": "example/delivery-plans/kitchen.md",
         "from": "state: live\n",
@@ -515,7 +524,7 @@
           {
             "in": "example/delivery-plans/more-1.md",
             "from": "state: named\nkind: new work\nplace: 2",
-            "to": "state: written\nkind: new work\nplace: 3"
+            "to": "state: written\nkind: new work\nplace: 2"
           },
           {
             "in": "example/delivery-plans/more-1.md",
@@ -541,6 +550,11 @@
             "in": "example/work-plans/more-1.md",
             "from": "state: done",
             "to": "state: open"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "place: 2\n",
+            "to": "place: 3\n"
           }
         ],
         [
@@ -688,7 +702,7 @@
           {
             "in": "example/delivery-plans/more-1.md",
             "from": "state: named\nkind: new work\nplace: 2",
-            "to": "state: written\nkind: new work\nplace: 3"
+            "to": "state: written\nkind: new work\nplace: 2"
           },
           {
             "in": "example/delivery-plans/more-1.md",
@@ -714,14 +728,14 @@
             "in": "example/work-plans/more-1.md",
             "from": "state: done",
             "to": "state: open"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "place: 2\n",
+            "to": "place: 3\n"
           }
         ],
         [
-          {
-            "in": "example/delivery-plans/shelf.md",
-            "from": "state: live\n",
-            "to": "state: yielded\n"
-          },
           {
             "copy": "example/delivery-plans/book.md",
             "to": "example/delivery-plans/more-1.md",
@@ -735,7 +749,7 @@
           {
             "in": "example/delivery-plans/more-1.md",
             "from": "state: named\nkind: new work\nplace: 2",
-            "to": "state: written\nkind: new work\nplace: 3"
+            "to": "state: written\nkind: new work\nplace: 2"
           },
           {
             "in": "example/delivery-plans/more-1.md",
@@ -811,6 +825,23 @@
             "in": "example/work-plans/more-2.md",
             "from": "kind: new work",
             "to": "kind: bug fix"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "place: 2\n",
+            "to": "place: 3\n"
+          },
+          {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
+            "do": "the garden tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the shelf has yielded"
           }
         ]
       ]
@@ -923,9 +954,7 @@
               "to": "appetite: 1\n"
             },
             {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "state: live\n",
-              "to": "state: yielded\n"
+              "do": "the shelf has yielded"
             },
             {
               "copy": "example/delivery-plans/book.md",
@@ -1134,7 +1163,7 @@
           {
             "in": "example/delivery-plans/more-1.md",
             "from": "state: named\nkind: new work\nplace: 2",
-            "to": "state: written\nkind: new work\nplace: 3"
+            "to": "state: written\nkind: new work\nplace: 2"
           },
           {
             "in": "example/delivery-plans/more-1.md",
@@ -1160,6 +1189,11 @@
             "in": "example/work-plans/more-1.md",
             "from": "state: done",
             "to": "state: open"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "place: 2\n",
+            "to": "place: 3\n"
           }
         ],
         [
@@ -1384,11 +1418,6 @@
             "to": "appetite: 1\n"
           },
           {
-            "in": "example/delivery-plans/shelf.md",
-            "from": "state: live\n",
-            "to": "state: yielded\n"
-          },
-          {
             "copy": "example/delivery-plans/book.md",
             "to": "example/delivery-plans/more-1.md",
             "title": "More of it 1"
@@ -1437,6 +1466,18 @@
             "in": "example/work-plans/more-1.md",
             "from": "kind: new work",
             "to": "kind: bug fix"
+          },
+          {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
+            "do": "the garden tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the shelf has yielded"
           }
         ]
       ]
@@ -2643,6 +2684,9 @@
               "do": "the shelf has yielded"
             },
             {
+              "mainHeldThis": true
+            },
+            {
               "in": "example/delivery-plans/mend-2.md",
               "from": "state: live\n",
               "to": "state: yielded\n"
@@ -2753,12 +2797,50 @@
               "do": "the garden tools have a strategic plan, with new work that is live"
             }
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/garden.md"
+          ],
+          "changes": [
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "in": "example/delivery-plans/garden.md",
+              "from": "state: live\n",
+              "to": "state: written\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the shelf has yielded"
+            },
+            {
+              "do": "the first repair is live"
+            },
+            {
+              "in": "example/delivery-plans/garden.md",
+              "from": "state: written\n",
+              "to": "state: live\n"
+            }
+          ]
         }
       ],
       "twins": [
         [
           {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
             "do": "the garden tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the kitchen tools have a strategic plan, with new work that is live"
           },
           {
             "mainHeldThis": true
@@ -2772,7 +2854,19 @@
         ],
         [
           {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
             "do": "the garden tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the first repair is live"
+          },
+          {
+            "mainHeldThis": true
           },
           {
             "do": "the garden tools have yielded"
@@ -2784,9 +2878,6 @@
             "do": "the shelf has yielded"
           },
           {
-            "do": "the first repair is live"
-          },
-          {
             "in": "example/delivery-plans/garden.md",
             "from": "state: yielded\n",
             "to": "state: live\n"
@@ -2794,18 +2885,13 @@
         ],
         [
           {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
             "do": "the garden tools have a strategic plan, with new work that is live"
           },
           {
-            "do": "the shelf has yielded"
-          },
-          {
-            "do": "the first repair is live"
-          }
-        ],
-        [
-          {
-            "do": "the shelf has yielded"
+            "do": "the kitchen tools have a strategic plan, with new work that is live"
           },
           {
             "do": "the first repair is live"
@@ -2814,15 +2900,44 @@
             "mainHeldThis": true
           },
           {
+            "do": "the shelf has yielded"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
             "do": "the second repair is live"
+          },
+          {
+            "do": "the garden tools have yielded"
           }
         ],
         [
+          {
+            "do": "another repository is read with this one, and each names the other"
+          },
           {
             "do": "the shelf has yielded"
           },
           {
             "do": "the same strategic plan has maintenance that is live"
+          }
+        ],
+        [
+          {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "the shelf has yielded"
+          },
+          {
+            "do": "the same strategic plan has maintenance that is live"
+          },
+          {
+            "do": "the garden tools have a strategic plan, with new work that is live"
           }
         ]
       ]
@@ -2872,21 +2987,21 @@
           {
             "in": "example/work-plans/list.md",
             "from": "Write the page from the list of tools, by name.",
-            "to": "Write it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it."
+            "to": "Write the saw, and the name of who lends it.\n\nWrite the hammer, and the name of who lends it.\n\nWrite the drill, and the name of who lends it.\n\nWrite the ladder, and the name of who lends it.\n\nWrite the spade, and the name of who lends it.\n\nWrite the rake, and the name of who lends it.\n\nWrite the plane, and the name of who lends it.\n\nWrite the chisel, and the name of who lends it.\n\nWrite the file, and the name of who lends it.\n\nWrite the vice, and the name of who lends it.\n\nWrite the clamp, and the name of who lends it.\n\nWrite the trowel, and the name of who lends it.\n\nWrite the axe, and the name of who lends it.\n\nWrite the wrench, and the name of who lends it.\n\nWrite the mallet, and the name of who lends it."
           }
         ],
         [
           {
             "in": "example/work-plans/list.md",
             "from": "Write the page from the list of tools, by name.",
-            "to": "Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. "
+            "to": "Put the saw on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the saw before, give one line on how it is held safely and how it is cleaned.\n\nPut the hammer on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the hammer before, give one line on how it is held safely and how it is cleaned.\n\nPut the drill on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the drill before, give one line on how it is held safely and how it is cleaned.\n\nPut the ladder on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the ladder before, give one line on how it is held safely and how it is cleaned.\n\nPut the spade on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the spade before, give one line on how it is held safely and how it is cleaned.\n\nPut the rake on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the rake before, give one line on how it is held safely and how it is cleaned.\n\nPut the plane on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the plane before, give one line on how it is held safely and how it is cleaned.\n\nPut the chisel on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the chisel before, give one line on how it is held safely and how it is cleaned.\n\nPut the file on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the file before, give one line on how it is held safely and how it is cleaned.\n\nPut the vice on the page by its name, and beside it the name of the household that lends it, so that a neighbour knows whom to thank. Say whether it is on the shelf today, or out on loan, and until which open morning. Where nobody has used the vice before, give one line on how it is held safely and how it is cleaned.\n\nThen read the page to somebody who has never borrowed a tool, and mend each line at which that neighbour stops. Then read the page to somebody who has never borrowed a tool, and mend each line at which that neighbour stops. "
           }
         ],
         [
           {
             "in": "example/work-plans/list.md",
             "from": "    question: In which order do the tools stand?\n",
-            "to": "    question: In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? \n"
+            "to": "    question: In which order do the tools stand?\n    answer: By name, since a neighbour looks for a word and not for a shelf.\n  - id: 01a2b0dc-f041-77b4-8cc9-3571fd93eaea\n    question: Is a tool with two names listed twice?\n    answer: Once, by the name that most of the households use, with the other name behind it.\n  - id: 01a2b0dc-f041-7a87-8b4f-5643e7860559\n    question: Is a tool that is out on loan left off the page?\n    answer: It stays, with the open morning on which it is due back.\n  - id: 01a2b0dc-f041-7736-8233-cbc02e63a47e\n    question: Who may change the page between two open mornings?\n    answer: Whoever keeps the loans book on that day, and nobody else.\n  - id: 01a2b0dc-f041-7c14-8d1c-e10e1a22bf88\n    question: Does the page say what a tool costs to replace?\n    answer: It does not, since a loan rests on trust between neighbours.\n  - id: 01a2b0dc-f041-7809-8dfe-fdd63b5e5592\n    question: Does the page name the household that lends the tool?\n    answer: It does, where that household has said that it may.\n  - id: 01a2b0dc-f041-76d8-8ee0-d9a1d9133c9c\n    question: How is a tool listed that needs a second person to hold it?\n    answer: With the words `for two` behind its name.\n  - id: 01a2b0dc-f041-7d30-8a71-dd861dc51436\n    question: What is done with a tool that nobody has borrowed for a year?\n    answer: It stays on the page, and its household is asked whether it wants the tool back.\n  - id: 01a2b0dc-f041-73b3-8db5-3a3d6d5a9f7c\n    question: Are the blades and the bits of a tool listed by themselves?\n    answer: They are listed under their tool, since nobody borrows them alone.\n  - id: 01a2b0dc-f041-7e85-8b3d-9a5383d95711\n    question: Does the page hold the tools that are being mended?\n    answer: It does not, until the mended tool is on the shelf again.\n  - id: 01a2b0dc-f041-7209-8ac4-dbe562c91f68\n    question: Is there a picture of each tool?\n    answer: There is none, since the page is printed on one sheet and pinned to the door.\n  - id: 01a2b0dc-f041-721d-88d6-94882eb4fd08\n    question: Which words are used for the size of a tool?\n    answer: Small, middle and large, as the households say them.\n  - id: 01a2b0dc-f041-72cf-8eb4-c902fc1d2c94\n    question: Is the page kept in more than one language?\n    answer: In one, with a line at its foot that says who can read it out in another.\n  - id: 01a2b0dc-f041-78ac-8336-9a840dc1d2cf\n    question: What stands at the head of the page?\n    answer: The day on which it was last changed, and the hours of the next open morning.\n  - id: 01a2b0dc-f041-7db4-8ed4-d28538e08030\n    question: Where does the page hang?\n    answer: On the inside of the door, at the height of a child's eyes.\n  - id: 01a2b0dc-f041-710a-836e-08842fcdc076\n    question: In which order do the parts of one tool stand?\n"
           }
         ]
       ]
@@ -2922,13 +3037,13 @@
               "do": "another repository is read with this one, and each names the other"
             },
             {
-              "do": "the shelf has yielded"
-            },
-            {
               "do": "the first repair is live"
             },
             {
               "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the shelf has yielded"
             }
           ]
         }
@@ -2939,9 +3054,6 @@
             "do": "another repository is read with this one, and each names the other"
           },
           {
-            "do": "the shelf has yielded"
-          },
-          {
             "do": "the first repair is live"
           },
           {
@@ -2949,6 +3061,9 @@
           },
           {
             "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the shelf has yielded"
           }
         ],
         [

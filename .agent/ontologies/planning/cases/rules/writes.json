@@ -341,9 +341,16 @@
         ],
         [
           {
+            "mainHeldThis": true
+          },
+          {
             "in": "example/delivery-plans/shelf.md",
             "from": "state: live\n",
             "to": "state: yielded\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
           },
           {
             "do": "a second live delivery plan, with a job of its own"

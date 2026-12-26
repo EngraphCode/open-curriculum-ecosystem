@@ -16,12 +16,14 @@ import {
   readMapRow,
   readName,
   readRows,
+  readYielded,
   type AnswerError,
   type BlockedRow,
   type LivePlan,
   type MapRow,
   type Origins,
   type PlanName,
+  type YieldedPlan,
 } from './answer-rows.js';
 
 /** The rows of the answer queries. */
@@ -30,7 +32,7 @@ export interface AnswerRows {
   readonly blocked: readonly Row[];
   readonly livePlans: readonly Row[];
   readonly idle: readonly Row[];
-  readonly yieldedAlone: readonly Row[];
+  readonly yielded: readonly Row[];
   readonly map: readonly Row[];
 }
 
@@ -59,8 +61,7 @@ export interface Answers {
   readonly ready: readonly PlanName[];
   readonly notReady: readonly NotReady[];
   readonly nobodyActing: readonly NobodyActing[];
-  /** Those that the rules on yielding were not asked of, since one repository was read alone. */
-  readonly yieldedAlone: readonly PlanName[];
+  readonly yielded: readonly YieldedPlan[];
   readonly map: readonly MapNode[];
 }
 
@@ -70,7 +71,7 @@ interface ReadAnswers {
   readonly blocked: readonly BlockedRow[];
   readonly livePlans: readonly LivePlan[];
   readonly idle: readonly PlanName[];
-  readonly yieldedAlone: readonly PlanName[];
+  readonly yielded: readonly YieldedPlan[];
   readonly map: readonly MapRow[];
 }
 
@@ -93,11 +94,9 @@ function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, Answer
   if (!idle.ok) {
     return idle;
   }
-  const yieldedAlone = readRows(rows.yieldedAlone, origins, (row) =>
-    readName(row, origins, 'yielded-alone.rq'),
-  );
-  if (!yieldedAlone.ok) {
-    return yieldedAlone;
+  const yielded = readRows(rows.yielded, origins, readYielded);
+  if (!yielded.ok) {
+    return yielded;
   }
   const map = readRows(rows.map, origins, readMapRow);
   return map.ok
@@ -106,7 +105,7 @@ function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, Answer
         blocked: blocked.value,
         livePlans: livePlans.value,
         idle: idle.value,
-        yieldedAlone: yieldedAlone.value,
+        yielded: yielded.value,
         map: map.value,
       })
     : map;
@@ -175,7 +174,7 @@ export function answersOf(rows: AnswerRows, origins: Origins): Result<Answers, A
     ready,
     notReady,
     nobodyActing: nobodyActing(read.value, ready),
-    yieldedAlone: read.value.yieldedAlone,
+    yielded: read.value.yielded,
     map: mapOf(read.value.map),
   });
 }

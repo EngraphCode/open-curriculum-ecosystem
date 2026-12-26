@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 
-import type { BlockedRow, LivePlan, PlanName } from './answer-rows.js';
+import type { BlockedRow, LivePlan, PlanName, YieldedPlan } from './answer-rows.js';
 import type { Answers, MapNode, NobodyActing, NotReady } from './answers.js';
 import { inOrder } from './in-order.js';
 import { onOneLine, section } from './print.js';
@@ -27,6 +27,9 @@ const ACTING_WORDS = {
 } as const;
 
 const YIELDED_WORDS =
+  'has yielded its live place to upkeep, and takes it back when that has ended. No program judges whether it was the lowest in the order of those that were live';
+
+const YIELDED_ALONE_WORDS =
   'has yielded its live place, and this run reads one repository alone. The plan of upkeep that took the place may be in another, so only a run that reads all the repositories of the project can refuse this';
 
 const countOf = (nodes: readonly MapNode[]): number =>
@@ -45,6 +48,9 @@ const notReadyLines = ({ plan, blockers }: NotReady): readonly string[] => [
 
 const actingLine = ({ plan, why }: NobodyActing): string => lineOf(plan, ACTING_WORDS[why]);
 
+const yieldedLine = ({ plan, isReadAlone }: YieldedPlan): string =>
+  lineOf(plan, isReadAlone ? YIELDED_ALONE_WORDS : YIELDED_WORDS);
+
 /** A plan and all that stands under it, two spaces to a level. */
 function nodeLines({ plan, state, under }: MapNode, indent: string): readonly string[] {
   const line = state === undefined ? headOf(plan) : lineOf(plan, state);
@@ -57,13 +63,13 @@ export interface AnswerSections {
   readonly ready: readonly string[];
   readonly notReady: readonly string[];
   readonly nobodyActing: readonly string[];
-  readonly yieldedAlone: readonly string[];
+  readonly yielded: readonly string[];
   readonly map: readonly string[];
 }
 
 /** The answers, each section by itself. */
 export function printAnswers(answers: Answers): AnswerSections {
-  const { inProgress, ready, notReady, nobodyActing, yieldedAlone, map } = answers;
+  const { inProgress, ready, notReady, nobodyActing, yielded, map } = answers;
   return {
     inProgress: section('In progress', inProgress.map(progressLine).toSorted(inOrder)),
     ready: section('Ready', ready.map(headOf)),
@@ -72,10 +78,7 @@ export function printAnswers(answers: Answers): AnswerSections {
       'Stated with nobody acting',
       nobodyActing.map(actingLine).toSorted(inOrder),
     ),
-    yieldedAlone: section(
-      'Yielded, and not checked by this run',
-      yieldedAlone.map((plan) => lineOf(plan, YIELDED_WORDS)),
-    ),
+    yielded: section('Yielded', yielded.map(yieldedLine)),
     map: section(
       'What serves what',
       map.flatMap((node) => nodeLines(node, '')),

@@ -45,7 +45,7 @@ const alpha: Tree = {
 /** Run over `alpha`, whose file of lists has this text, or is not there. */
 async function runWith(
   lists: string | undefined,
-  { more = {}, onMain }: { more?: Tree; onMain?: string } = {},
+  { more = {}, onMain, moreOnMain = {} }: { more?: Tree; onMain?: string; moreOnMain?: Tree } = {},
 ): Promise<CommandResult> {
   const files = { ...alpha, ...more, ...(lists !== undefined && { [`/alpha/${FILE}`]: lists }) };
   const result = await runPlansCommand({
@@ -56,7 +56,7 @@ async function runWith(
     runGit: gitOver({
       tops: ['/alpha/'],
       files,
-      ...(onMain !== undefined && { onMain: { [FILE]: onMain } }),
+      ...(onMain !== undefined && { onMain: { ...moreOnMain, [FILE]: onMain } }),
     }),
   });
   return { ...result, errors: result.errors.map(withSlashes) };
@@ -80,10 +80,30 @@ describe('the lists of a repository', () => {
     expect(output.slice(0, 5)).toStrictEqual([
       'alpha = /alpha/.agent/plans/tiers',
       'alpha: read with alpha, beta',
-      'alpha: left to another check, 1 in .agent/plans/older/: the check of last year',
+      'alpha: left to another check, 1 in .agent/plans/older/ (0 on main): the check of last year',
       'alpha: not real, and passed over, 1 in docs/drawn/: invented for a guide (main does not have this entry)',
       'alpha: compared with main as it stood at base',
     ]);
+  });
+
+  it('are told with how many plans main had in a folder that is left to another check', async () => {
+    const lists = JSON.stringify({
+      ...NO_ENTRY,
+      left_to_another_check: [older],
+      not_real: [drawn],
+    });
+    const { output } = await runWith(lists, {
+      onMain: lists,
+      more: { '/alpha/.agent/plans/older/d.md': workPlanText() },
+      moreOnMain: {
+        '.agent/plans/older/c.md': workPlanText(),
+        '.agent/plans/older/README.md': '# The older plans',
+      },
+    });
+
+    expect(output).toContain(
+      'alpha: left to another check, 2 in .agent/plans/older/ (1 on main): the check of last year',
+    );
   });
 
   it('say of a repository that is read by itself that its limits are its own', async () => {

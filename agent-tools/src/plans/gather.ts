@@ -60,7 +60,8 @@ async function withMain(
     return idBefore === undefined ? plan : { ...plan, idBefore };
   });
   const { top } = checkout;
-  return ok({ repository, top, lists: { ...lists, onMain: folders }, plans, main: main.value });
+  const read = { ...lists, onMain: folders, leftOnMain: main.value.leftToAnother };
+  return ok({ repository, top, lists: read, plans, main: main.value });
 }
 
 /** Read all that is asked for. Nothing is judged while any of it is missing. */
