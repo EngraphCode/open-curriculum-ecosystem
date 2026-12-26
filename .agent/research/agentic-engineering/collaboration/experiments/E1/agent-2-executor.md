@@ -315,8 +315,8 @@ P11). You own your own:
 - Your [E1] napkin entry per the structured surprise format.
 - Your identity-row last_session refresh in the thread record.
 - Your claim close (via collaboration-state CLI).
-- Your subjective experience file at
-  .agent/experience/<date>-<slug>.md if a reflective surplus
+- Your subjective experience file, kept where the formation
+  letter is, if a reflective surplus
   emerges (optional).
 
 If no Orchestrator role is in effect this session, the

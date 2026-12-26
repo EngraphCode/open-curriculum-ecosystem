@@ -7,6 +7,11 @@
 
 # What two plans change, and how they are related.
 
+rule:card-writes-files a plan:Rule ;
+  dcterms:identifier "01a2b2c5-d852-747a-bcba-d224a110369e" ;
+  rdfs:comment "Looks for a folder among the places that a job card changes." ;
+  sh:severity sh:Violation .
+
 rule:card-writes-within a plan:Rule ;
   dcterms:identifier "01a2aea3-130a-7d46-aa75-2f94af4b9d18" ;
   rdfs:comment "Compares the places that a job card changes with those of the work plan that it serves." ;
@@ -14,12 +19,17 @@ rule:card-writes-within a plan:Rule ;
 
 rule:cards-write-apart a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6e-7803-afd7-62814536d56f" ;
-  rdfs:comment "Compares the places that every two job cards of one work plan change." ;
+  rdfs:comment "Compares the files that every two job cards of one work plan change." ;
   sh:severity sh:Violation .
 
 rule:one-relation-each a plan:Rule ;
   dcterms:identifier "01a2aea3-130b-7f71-a3fd-9208d75776dd" ;
   rdfs:comment "Counts the relationships that every two plans of a level state between them." ;
+  sh:severity sh:Violation .
+
+rule:proofs-cover-writes a plan:Rule ;
+  dcterms:identifier "01a2b2c5-d852-7348-87f8-12f4e5fcfa9b" ;
+  rdfs:comment "Looks for each file that a job card changes, or for a folder that holds it, in the commands of the card's proofs." ;
   sh:severity sh:Violation .
 
 rule:reads-first-what-is-there a plan:Rule ;

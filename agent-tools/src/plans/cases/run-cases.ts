@@ -4,6 +4,7 @@
  * @packageDocumentation
  */
 
+import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
@@ -15,6 +16,7 @@ import { printAnswers } from '../print-answers.js';
 import type { Change, PrintCase, RelationCases, RuleCases } from './case-form.js';
 import { chooseCases, familiesOf, type Choice, type PlacedCases } from './choose-cases.js';
 import { layCase, type Ground } from './lay-case.js';
+import { putIdsOfFiles } from './case-text.js';
 import { Ontologies } from './ontologies.js';
 import { readMain } from './read-main.js';
 import { judgeRelations } from './relation-cases.js';
@@ -22,12 +24,17 @@ import type { CasesRun, Judged, Share } from './share-cases.js';
 
 const nameOf = ({ rule, place }: PlanFault): string => `${rule} at ${place}`;
 
+/** What a check found, and the plans of the set as they were stamped, those of main after those of today. */
+interface CheckedSet extends PlanCheck {
+  readonly laid: readonly PlanText[];
+}
+
 /** Lay a set and check it, or say why it cannot be. */
 async function checkSet(
   ground: Ground,
   changes: readonly Change[],
   ontologies: Ontologies,
-): Promise<Result<PlanCheck, string>> {
+): Promise<Result<CheckedSet, string>> {
   const laid = await layCase(ground, changes, (files) => ontologies.of(files));
   if (!laid.ok) {
     return laid;
@@ -47,7 +54,9 @@ async function checkSet(
     places,
     ground.facts.now,
   );
-  return checked.ok ? checked : err(checked.error.message);
+  return checked.ok
+    ? ok({ ...checked.value, laid: [...plans, ...laid.value.main] })
+    : err(checked.error.message);
 }
 
 /** What is wrong with what a set was refused for, as lines, or nothing. */
@@ -84,12 +93,15 @@ async function judge(
   ontologies: Ontologies,
 ): Promise<readonly string[]> {
   const checked = await checkSet(ground, changes, ontologies);
-  const wrong = checked.ok
-    ? [
-        ...differences(new Set(checked.value.faults.map(nameOf)), new Set(faults)),
-        ...saidOtherwise(checked.value.faults, says),
-      ]
-    : [`cannot be run: ${checked.error}`];
+  if (!checked.ok) {
+    return [`${name} cannot be run: ${checked.error}`];
+  }
+  const { faults: found, laid } = checked.value;
+  const wanted = faults.map((fault) => putIdsOfFiles(fault, laid));
+  const wrong = [
+    ...differences(new Set(found.map(nameOf)), new Set(wanted)),
+    ...saidOtherwise(found, says),
+  ];
   return wrong.map((line) => `${name} ${line}`);
 }
 

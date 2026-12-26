@@ -139,16 +139,24 @@ rule:proof-runs-no-page a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "A page cannot be run, so it proves nothing by itself. Give in `runs` the test, the configuration or the program that is run. Where somebody has to read the page, the `kind` is `observation`, with no `runs`." .
 
+rule:proof-command a sh:PropertyShape ;
+  dcterms:identifier "01a2b2c5-d850-79b9-84e5-bd3bbb95491e" ;
+  rdfs:comment "Counts `command` of each proof, and looks for a change of folder in it." ;
+  sh:targetClass plan:Proof ;
+  sh:path plan:command ; sh:maxCount 1 ; sh:not [ sh:pattern "^(([^'\"]|'[^']*'|\"[^\"]*\")*[;&|({\\n])?\\s*cd(\\s|$)" ] ;
+  sh:severity sh:Violation ;
+  sh:message "A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`. On a job card each proof has one, and needs no `runs`." .
+
 rule:proof-no-other a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa60-709e-872a-e2410a2edab3" ;
   rdfs:comment "Compares each field and heading of the proof with the ones that it may have." ;
   sh:targetClass plan:Proof ;
   sh:closed true ;
   sh:ignoredProperties (
-    rdf:type plan:proofKind plan:shows plan:runs
+    rdf:type plan:proofKind plan:shows plan:runs plan:command
   ) ;
   sh:severity sh:Violation ;
-  sh:message "This proof has a field that belongs elsewhere. It has `id`, `kind`, `shows`, `runs` and no other." .
+  sh:message "This proof has a field that belongs elsewhere. It has `id`, `kind`, `shows`, `runs`, `command` and no other." .
 
 rule:agreement-at a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa60-7adf-8acc-d69794dade7e" ;
@@ -357,6 +365,18 @@ rule:step-script a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "A step has one `script` at most: the repository, `/` and the path of the program from there." .
 
+rule:step-command a sh:NodeShape ;
+  dcterms:identifier "01a2b2c5-d850-70a2-9458-4a48d0394f6c" ;
+  rdfs:comment "Counts `command` of each step, looks for a change of folder in it, and compares whether there is one with whether there is a script." ;
+  sh:targetClass plan:Step ;
+  sh:node [ sh:property [ sh:path plan:command ; sh:maxCount 1 ; sh:not [ sh:pattern "^(([^'\"]|'[^']*'|\"[^\"]*\")*[;&|({\\n])?\\s*cd(\\s|$)" ] ] ] ;
+  sh:or (
+    [ sh:property [ sh:path plan:script ; sh:maxCount 0 ] ]
+    [ sh:property [ sh:path plan:command ; sh:minCount 1 ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A step has one `command` at most: the whole line, as it is typed at the root of the card's own repository, with no `cd`. A step with a `script` has one, which runs that script." .
+
 rule:step-expected a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa64-79a6-aa61-7c0f81dd33d4" ;
   rdfs:comment "Reads `expected` of each step." ;
@@ -379,10 +399,10 @@ rule:step-no-other a sh:NodeShape ;
   sh:targetClass plan:Step ;
   sh:closed true ;
   sh:ignoredProperties (
-    rdf:type plan:place plan:precondition plan:action plan:recognises plan:atMost plan:script plan:expected plan:evidence
+    rdf:type plan:place plan:precondition plan:action plan:recognises plan:atMost plan:script plan:command plan:expected plan:evidence
   ) ;
   sh:severity sh:Violation ;
-  sh:message "This step has a field that belongs elsewhere. It has `id`, `place`, `precondition`, `action`, `recognises`, `at_most`, `script`, `expected`, `evidence` and no other." .
+  sh:message "This step has a field that belongs elsewhere. It has `id`, `place`, `precondition`, `action`, `recognises`, `at_most`, `script`, `command`, `expected`, `evidence` and no other." .
 
 rule:plan-link-plan a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa64-7900-8b65-aad61cae9aab" ;

@@ -294,7 +294,7 @@ knowledge assessment + curation as an explicit, non-optional step.
 curation obligation covers out-of-repo platform plans (`~/.claude/plans/` and
 files like them) as instance/individual-tier knowledge sources, wired into the
 same lifecycle skill step. The obligation is **knowledge** curation; it imposes
-no quota or ritual on the voluntary, self-framed `.agent/experience/` register.
+no quota or ritual on the voluntary, self-framed experience files.
 
 ## Migration path for the held corpus (item-level disposition)
 

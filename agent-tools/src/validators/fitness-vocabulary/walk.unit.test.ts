@@ -38,10 +38,6 @@ describe('shouldInspectFile', () => {
     expect(shouldInspectFile('.agent/practice-core/incoming/practice.md')).toBe(false);
   });
 
-  it('excludes experience files (reflective, not normative)', () => {
-    expect(shouldInspectFile('.agent/experience/2026-04-05-concepts-as-currency.md')).toBe(false);
-  });
-
   it('excludes backup directories', () => {
     expect(shouldInspectFile('.agent/practice-core-backup-2026-03-23/practice.md')).toBe(false);
   });

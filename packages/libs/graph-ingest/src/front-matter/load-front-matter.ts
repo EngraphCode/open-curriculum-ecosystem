@@ -18,6 +18,7 @@ import { typedValues } from './typed-values.js';
 import type {
   FrontMatterError,
   FrontMatterGraph,
+  FrontMatterMap,
   FrontMatterOptions,
   LeftOutField,
   PlanFault,
@@ -98,7 +99,7 @@ async function readPlans(
 
 function readPlan(
   { repository, path, pathInGraph, text, idBefore, isRecord = false }: PlanText,
-  { headings, asFarAsItGoes = false }: FrontMatterOptions,
+  { headings, asFarAsItGoes = false, mayBeEmpty = new Set() }: FrontMatterOptions,
 ): Result<ReadPlan, readonly FrontMatterError[]> {
   const origin = { repository, path };
   const known = isRecord ? undefined : headings;
@@ -107,9 +108,29 @@ function readPlan(
     return inFile(origin, read);
   }
   const ids = readPlanIds(read.value.frontMatter);
-  return ids.ok
-    ? ok({ leftOut: [], ...read.value, origin, pathInGraph, ids: ids.value, idBefore, isRecord })
-    : inFile(origin, ids);
+  if (!ids.ok) {
+    return inFile(origin, ids);
+  }
+  const said = { origin, pathInGraph, ids: ids.value, idBefore, isRecord };
+  return ok({
+    leftOut: [],
+    ...read.value,
+    ...setApart(read.value.frontMatter, mayBeEmpty),
+    ...said,
+  });
+}
+
+/** Take out each field that is an empty list and may be one, and give its word. */
+function setApart(
+  { fields, ...rest }: FrontMatterMap,
+  mayBeEmpty: ReadonlySet<string>,
+): Pick<ReadPlan, 'frontMatter' | 'leftEmpty'> {
+  const isEmpty = ({ key, value }: FrontMatterMap['fields'][number]): boolean =>
+    mayBeEmpty.has(key) && value.kind === 'list' && value.items.length === 0;
+  return {
+    frontMatter: { ...rest, fields: fields.filter((field) => !isEmpty(field)) },
+    leftEmpty: fields.filter(isEmpty).map(({ key }) => key),
+  };
 }
 
 /** Read what a file has of today's form, or say why it cannot be told what it says. */

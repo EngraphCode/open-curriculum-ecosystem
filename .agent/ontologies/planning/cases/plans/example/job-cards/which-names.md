@@ -1,18 +1,20 @@
 ---
-id: 01a2b2b4-6830-729e-8122-c3dfa194851c
-version: 01a2b2b4-6830-729e-8122-c3dfa194851c
+id: 01a2b2c6-1711-7259-831e-809d267446c6
+version: 01a2b2c6-1711-7259-831e-809d267446c6
 type: JobCard
 title: Find which tools have two names
 serves:
   - id: 01a2b000-0000-7000-8000-000000000048
     plan: 01a2b000-0000-7000-8000-000000000025
 estimate_minutes: 2
+writes: []
 steps:
   - id: 01a2b000-0000-7000-8000-000000000049
     place: 1
     precondition: The list of tools is there.
     action: Run the program that prints the names in pairs.
     script: example/scripts/pairs.ts
+    command: node scripts/pairs.ts
     expected: Each pair stands on a line.
     evidence: The number of lines.
   - id: 01a2b000-0000-7000-8000-00000000004a
@@ -31,6 +33,7 @@ criteria:
         kind: tool
         shows: The number of judged pairs is the number of pairs.
         runs: example/scripts/pairs.ts
+        command: node scripts/pairs.ts --count shelf
 ---
 
 # Find which tools have two names

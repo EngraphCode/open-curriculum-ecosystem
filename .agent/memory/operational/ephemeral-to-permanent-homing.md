@@ -60,7 +60,7 @@ of these:
 | **Tooling / ergonomics gap** | the frictions register (`.agent/memory/operational/frictions-register.md`)     |
 | Repo-wide canonical rules / principles                         | `.agent/directives/principles.md` or rule files at `.agent/rules/`              |
 | Always-applied agent operational rules                         | `.agent/rules/*.md` with platform adapters at `.claude/rules/`, `.agents/rules/` |
-| Subjective experience (texture, what work was like)            | `.agent/experience/<date>-<slug>.md`                                            |
+| Subjective experience (texture, what work was like)            | An experience file, kept where the letter is (`.agent/skills/checkpoint/references/formation-letter.md`), never in this repository |
 | A lesson not yet stable enough to graduate                     | It stays in `.agent/memory/active/field-notes.md`, by `graduate` step 7b        |
 | Inbound Practice exchange (incoming sender→this-repo)          | `.agent/practice-core/incoming/` (transient; integrate per PDR-007 / PDR-024 then clear) |
 | Outbound Practice exchange substance (durable, by shape)       | Routes to PDRs / `.agent/reference/` / `.agent/research/` per PDR-024 amendment 2026-04-29 (Practice Context outbound surface retired) |

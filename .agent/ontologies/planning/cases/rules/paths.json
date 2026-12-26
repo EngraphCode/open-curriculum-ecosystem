@@ -302,6 +302,11 @@
               "in": "example/job-cards/which-names.md",
               "from": "    script: example/scripts/pairs.ts\n",
               "to": "    script: example/scripts/none.ts\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node scripts/none.ts\n"
             }
           ]
         },
@@ -410,8 +415,13 @@
             },
             {
               "in": "example/job-cards/other.md",
-              "from": "estimate_minutes: 2\n",
+              "from": "estimate_minutes: 2\nwrites: []\n",
               "to": "estimate_minutes: 2\nwrites:\n  - example/new/page.md\n"
+            },
+            {
+              "in": "example/job-cards/other.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node scripts/pairs.ts --count new\n"
             }
           ]
         },
@@ -498,8 +508,13 @@
             },
             {
               "in": "example/job-cards/other.md",
-              "from": "estimate_minutes: 2\n",
+              "from": "estimate_minutes: 2\nwrites: []\n",
               "to": "estimate_minutes: 2\nwrites:\n  - example/new/page.md\n"
+            },
+            {
+              "in": "example/job-cards/other.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node scripts/pairs.ts --count new\n"
             },
             {
               "in": "example/delivery-plans/shelf.md",
@@ -804,6 +819,11 @@
             "in": "example/job-cards/which-names.md",
             "from": "{{the script of the step}}",
             "to": "    script: example/scripts/marks.ts\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    command: node scripts/pairs.ts\n",
+            "to": "    command: node scripts/marks.ts\n"
           }
         ],
         [
@@ -843,6 +863,11 @@
             "in": "example/job-cards/which-names.md",
             "from": "    script: example/scripts/pairs.ts\n",
             "to": "    script: example/shelf/list.md\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    command: node scripts/pairs.ts\n",
+            "to": "    command: node shelf/list.md\n"
           }
         ],
         [
@@ -1078,6 +1103,16 @@
             "to": "    script: example/scripts/none.ts\n"
           },
           {
+            "in": "example/job-cards/which-names.md",
+            "from": "    command: node scripts/pairs.ts\n",
+            "to": "    command: node scripts/none.ts\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        command: node scripts/pairs.ts --count shelf\n",
+            "to": "        command: node tests/loans.test.ts\n"
+          },
+          {
             "in": "example/work-plans/list.md",
             "from": "state: open\n",
             "to": "state: done\n"
@@ -1091,6 +1126,11 @@
             "in": "example/job-cards/which-names.md",
             "from": "{{the script of the step}}",
             "to": "    script: example/scripts/none.ts\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    command: node scripts/pairs.ts\n",
+            "to": "    command: node scripts/none.ts\n"
           },
           {
             "mainHeldThis": true
@@ -1111,6 +1151,16 @@
             "in": "example/job-cards/which-names.md",
             "from": "{{the script of the step}}",
             "to": "    script: example/scripts/none.ts\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    command: node scripts/pairs.ts\n",
+            "to": "    command: node scripts/none.ts\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        command: node scripts/pairs.ts --count shelf\n",
+            "to": "        command: node tests/loans.test.ts\n"
           },
           {
             "in": "example/work-plans/sign.md",
@@ -1297,6 +1347,11 @@
               "in": "example/job-cards/which-names.md",
               "from": "{{the script of the step}}",
               "to": "    script: example/scripts/\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node scripts/\n"
             }
           ]
         },
@@ -1331,7 +1386,7 @@
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
-              "from": "estimate_minutes: 2\n",
+              "from": "estimate_minutes: 2\nwrites: []\n",
               "to": "estimate_minutes: 2\nwrites:\n  - example/\n"
             }
           ],
@@ -1396,6 +1451,411 @@
             "in": "example/work-plans/list.md",
             "from": "{{what the proof runs}}",
             "to": "        runs: \"example/app/[slug].test.ts\"\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "command-runs-script",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node pairs.ts\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node example/scripts/pairs.ts\n"
+            }
+          ],
+          "also": [
+            "path-not-named at example/job-cards/which-names.md"
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node pairs.ts\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    action: Run the program that prints the names in pairs.\n",
+              "to": "    action: Run `scripts/pairs.ts`.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    command: node scripts/pairs.ts\n",
+            "to": "    command: node ./scripts/pairs.ts --all\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    command: node scripts/pairs.ts\n",
+            "to": "    command: node --run \"scripts/pairs.ts\"\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "path-not-named",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    action: Mark each pair that names one tool.\n",
+              "to": "    action: Mark each pair in `docs/guide.md`.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    action: Mark each pair that names one tool.\n",
+              "to": "    action: Mark each pair in `guide.md`.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node scripts/pairs.ts shelf/labels.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "place": "example/shelf/"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node scripts/pairs.ts /shelf/labels.md\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node scripts/pairs.ts --count shelf\ndocuments:\n  - id: {new1}\n    path: example/shelf\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "place": "example/shelf/"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node scripts/pairs.ts ../example/shelf/labels.md\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node scripts/pairs.ts --count shelf\ndocuments:\n  - id: {new1}\n    path: example/shelf\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node scripts/pairs.ts --count shelf docs/guide.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node scripts/pairs.ts --count shelf docs/\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    action: Mark each pair that names one tool.\n",
+              "to": "    action: Write the marks in `shelf/`.\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\nwrites: []\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    action: Mark each pair that names one tool.\n",
+              "to": "    action: Mark each pair in `shelf/labels.md`.\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node scripts/pairs.ts --count shelf\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\nwrites: []\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node scripts/pairs.ts --count shelf docs/\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node scripts/pairs.ts --write docs/guide.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node scripts/pairs.ts -a docs/guide.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node scripts/pairs.ts --out docs/guide.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node scripts/pairs.ts --out=docs/guide.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        runs: example/scripts/pairs.ts\n",
+              "to": ""
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node --test tests/page.test.ts\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    action: Mark each pair that names one tool.\n",
+            "to": "    action: Mark each pair in `docs/guide.md`.\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        command: node scripts/pairs.ts --count shelf\n",
+            "to": "        command: node scripts/pairs.ts --count shelf\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    action: Mark each pair that names one tool.\n",
+            "to": "    action: Mark each pair in `example/docs/guide.md`.\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        command: node scripts/pairs.ts --count shelf\n",
+            "to": "        command: node scripts/pairs.ts --count shelf\ndocuments:\n  - id: {new1}\n    path: example/docs\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    action: Mark each pair that names one tool.\n",
+            "to": "    action: Write the marks in `shelf/list.md`.\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "estimate_minutes: 2\nwrites: []\n",
+            "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    action: Mark each pair that names one tool.\n",
+            "to": "    action: Copy `title` from `docs/*.md` where `^a/b$` is found, and/or leave it.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    command: node scripts/pairs.ts\n",
+            "to": "    command: node scripts/pairs.ts --kind a/b 'and/or'\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    action: Mark each pair that names one tool.\n",
+            "to": "    action: Read what `scripts/pairs.ts` printed.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        command: node scripts/pairs.ts --count shelf\n",
+            "to": "        command: node scripts/pairs.ts --count shelf/\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "estimate_minutes: 2\nwrites: []\n",
+            "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    script: example/scripts/pairs.ts\n    command: node scripts/pairs.ts\n",
+            "to": ""
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        runs: example/scripts/pairs.ts\n",
+            "to": "        runs: example/tests/page.test.ts\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        command: node scripts/pairs.ts --count shelf\n",
+            "to": "        command: node tests/page.test.ts\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "estimate_minutes: 2\nwrites: []\n",
+            "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        command: node scripts/pairs.ts --count shelf\n",
+            "to": "        command: node scripts/pairs.ts shelf/\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    command: node scripts/pairs.ts\n",
+            "to": "    command: node scripts/pairs.ts --out=docs/guide.md 2>/dev/null\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        command: node scripts/pairs.ts --count shelf\n",
+            "to": "        command: node scripts/pairs.ts --count shelf\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    action: Mark each pair that names one tool.\n",
+            "to": "    action: Mark each pair `one tool`/`two tools`.\n"
           }
         ]
       ]

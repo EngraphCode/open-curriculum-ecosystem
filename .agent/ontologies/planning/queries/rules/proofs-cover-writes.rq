@@ -1,0 +1,21 @@
+# Looks for each file that a job card changes, or for a folder that holds it, in the commands of the card's proofs.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:JobCard ;
+    plan:writes ?where .
+  ?place plan:placeName ?where ;
+    plan:placeKey ?file .
+  FILTER NOT EXISTS { ?fault plan:faultOf ?subject ; plan:faultIn ?place }
+  FILTER NOT EXISTS {
+    ?subject plan:hasCriterion/plan:hasProof ?proof .
+    ?said plan:saidBy ?proof ;
+      plan:saidIn plan:command ;
+      plan:mayMean ?around .
+    FILTER(STRSTARTS(?file, ?around))
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("The card changes `", ?where, "`, and no proof looks at it. Name that file, or a folder that holds it, in the `command` of a proof, by its path from the root of the card's own repository.") AS ?message)
+}

@@ -74,7 +74,6 @@ const EXCLUDED_PATH_FRAGMENTS: readonly string[] = [
   '.agent/practice-core/incoming/',
   '.agent/memory/',
   '.agent/reports/',
-  '.agent/experience/',
   '.agent/evaluations/',
   '.agent/research/',
   '.agent/state/',
