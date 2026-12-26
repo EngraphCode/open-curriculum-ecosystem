@@ -26,6 +26,11 @@ rule:id-time a plan:Rule ;
   rdfs:comment "Compares the time in the id of each plan, part and term with the first moment of 2025 and with the present." ;
   sh:severity sh:Violation .
 
+rule:part-id-changed a plan:Rule ;
+  dcterms:identifier "01a2b080-7edf-7d08-97e3-e91371344eee" ;
+  rdfs:comment "Compares each part of a plan whose id the main branch does not have with each part that the main branch has in the same plan and that is gone, by the marks of what they say." ;
+  sh:severity sh:Violation .
+
 rule:uuid-form a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa77-7acf-a537-c2f63a133d70" ;
   rdfs:comment "Reads the last part of the address of each version, of a text and of an agreement." ;

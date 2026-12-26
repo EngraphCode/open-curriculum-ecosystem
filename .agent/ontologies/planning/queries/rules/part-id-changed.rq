@@ -1,0 +1,22 @@
+# Compares each part of a plan whose id the main branch does not have with each part that the main branch has in the same plan and that is gone, by the marks of what they say.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  # The path goes through each kind of part that holds parts itself.
+  GRAPH plan:onMain {
+    ?plan plan:readFrom ?repository ;
+      (plan:hasCriterion|plan:hasDecision|plan:hasCheckpoint|plan:hasStage|plan:hasPullRequest)* ?holder .
+    ?holder ?held ?was .
+    ?mark plan:markOf ?was ; plan:textMark ?text .
+  }
+  FILTER NOT EXISTS { ?was a ?still }
+  BIND(STRAFTER(STR(?was), "/planning/") AS ?before)
+  ?plan (plan:hasCriterion|plan:hasDecision|plan:hasCheckpoint|plan:hasStage|plan:hasPullRequest)* ?holds .
+  ?holds ?held ?subject .
+  ?beside plan:markOf ?subject ; plan:textMark ?text .
+  FILTER NOT EXISTS { GRAPH plan:onMain { ?subject a ?then } }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("The part with the `id` ", STRAFTER(STR(?subject), "/planning/"), " has the `id` ", ?before, " on the main branch, and says the same there. A part keeps its `id`, as a plan does. Put the old one back, here and wherever this plan names it. Look at the part that this one stands in too: its `id` may have changed with it.") AS ?message)
+}

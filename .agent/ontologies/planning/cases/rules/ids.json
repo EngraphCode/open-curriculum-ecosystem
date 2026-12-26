@@ -532,6 +532,198 @@
           }
         ]
       ]
+    },
+    {
+      "rule": "part-id-changed",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - id: {list-d}\n    question",
+              "to": "  - id: {new2}\n    question"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - id: {list-c}\n",
+              "to": "  - id: {new1}\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "      - id: {list-p}\n",
+              "to": "      - id: {new2}\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    proof: {list-p}\n",
+              "to": "    proof: {new2}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: By name.\n    measured_by:\n      id: {new1}\n      plan: {label}\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - id: {list-d}\n    question",
+              "to": "  - id: {new2}\n    question"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "      id: {new1}\n      plan",
+              "to": "      id: {new4}\n      plan"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {k1}\n",
+              "to": "  - id: {new1}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      id: {k1a}\n",
+              "to": "      id: {new2}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {st1}\n",
+              "to": "  - id: {new1}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      - id: {pr1}\n",
+              "to": "      - id: {new2}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      pull_request: {pr1}\n",
+              "to": "      pull_request: {new2}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "          - id: {pr1w}\n",
+              "to": "          - id: {new3}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - id: {list-d}\n    question",
+            "to": "  - id: {new2}\n    question"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "By name.",
+            "to": "By size."
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "find_first:\n",
+            "to": "find_first:\n  - id: {new3}\n    path: example/docs/guide.md\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - id: {list-f}\n    path: example/docs/guide.md\n",
+            "to": ""
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - id: {list-d}\n    question",
+            "to": "  - id: 10d08b81-8299-43fe-b03a-3dbfab1374af\n    question"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - id: 10d08b81-8299-43fe-b03a-3dbfab1374af\n    question",
+            "to": "  - id: {list-d}\n    question"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - id: {list-d}\n    question",
+            "to": "  - id: {new2}\n    question"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "decisions:\n",
+            "to": "decisions:\n  - id: {list-d}\n    question: In which order do the tools stand?\n    answer: By name.\n"
+          }
+        ]
+      ]
     }
   ]
 }
