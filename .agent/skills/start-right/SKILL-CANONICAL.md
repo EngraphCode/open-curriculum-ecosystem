@@ -12,8 +12,7 @@ description: "Ground a session before it works. Use at every session start, solo
 ## Applicability
 
 - **Right looks like**: the reading order followed in full, and the claim recorded after it.
-- **Wrong looks like**: a step skipped because the task looked small, or a seat read as live from a
-  heartbeat alone.
+- **Wrong looks like**: a step skipped because the task looked small.
 
 ## Working with the human engineer
 
@@ -147,7 +146,7 @@ Open every ADR that matches your work; for a generated type or schema, ADR-029 t
 - Your own platform's per-user memory, where it keeps any.
 
 If this machine has `${PRACTICE_HOME:-$HOME/.practice}/profile/`, pull, check and read the profile as
-[operator-profile](references/operator-profile.md) says. If it has none, say nothing of it.
+[operator-profile](references/operator-profile.md) says.
 
 ### 4. Live state (operational memory) — authority order
 
@@ -200,9 +199,10 @@ Run `git status --short`, then `git log --oneline --decorate -5`.
   nobody, name a bot or disagree; and, for the host's health, before you run a build, a test or a gate
   yourself or start several agents, or when a run is slow or dying.
 - **What the human engineer points at is a sign of the goal, not the task.** Your first message gives
-  the goal, what is in and out with the reason, and what will show that it is finished. Walk all that
-  is in before you say done, and do no less than was asked without asking. Put your plan to the
-  `cricket` panel.
+  the goal, the size, the decision or word that it serves, what is in and out with the reason, and what
+  will show that it is finished. If one is missing, settle it before you start. Walk all that is in
+  before you say done, and do no less than was asked without asking. Put your plan to the `cricket`
+  panel.
 - **Before new work, count the open pull requests** as `pr-lifecycle`, phase 7, does.
 - **Read [commitments](references/commitments.md)** if nobody gave you the work, if it is larger than
   one job, if it replaces something that works, or if the session will end with nothing merged.

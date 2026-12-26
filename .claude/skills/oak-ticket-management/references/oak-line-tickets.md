@@ -6,6 +6,8 @@ the Engraph fork, where no ticket is made.
 - **Work of a delivery lane opens with its ticket,** made before the work starts, whatever its pull request changes, doctrine
   and documents too, and the pull request is linked to it. Yet no check in the repository may require a record in an
   outside service.
+- **The team's measures are kept tight on the tracker.** A pull request that is open for 12 hours of active work, with
+  hundreds of comments, is a red flag.
 - **Any other ticket is made only at the human engineer's word.** There is no need for one for everything, and a connector
   that is there is no request to use it.
 - **Every ticket of ours is in the team MCP App Pathfinder, and never in another,** and in the right project from the start.

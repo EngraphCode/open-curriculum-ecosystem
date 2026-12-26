@@ -4,7 +4,7 @@ Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this at step 3 of
 
 ## 3a. Operator profile (home directory; absence is normal)
 
-Read the operator profile if this machine has one. It carries facts about the
+Read the operator profile if this machine has one, and say nothing of it if there is none. It carries facts about the
 human you are working with that cannot be tracked: which credential identity
 performs which action class on third-party systems, their tone-of-voice and
 communication preferences, and personal operating preferences. The contract,
