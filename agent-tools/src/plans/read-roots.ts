@@ -66,7 +66,8 @@ function judgeNames(repositories: readonly string[]): Result<undefined, ReadErro
 /** What a root may hold beside its plans: words about them, the lists of the repository, and what macOS writes into a folder. */
 const PASSED_OVER: ReadonlySet<string> = new Set(['README.md', 'repositories.json', LEFT_BY_MACOS]);
 
-const isPlan = (name: string): boolean =>
+/** Whether a file of this name in a folder of plans is one. */
+export const isPlanFile = (name: string): boolean =>
   name.toLowerCase().endsWith('.md') && !PASSED_OVER.has(name);
 
 /** Why something in a root is refused, when it is no plan and is not passed over. */
@@ -98,7 +99,7 @@ async function readRoot(
   if (!there.ok) {
     return err(asRootError(repository, there.error));
   }
-  const files = await readTree(fileSystem, folder, isPlan, whyNoPlan);
+  const files = await readTree(fileSystem, folder, isPlanFile, whyNoPlan);
   return files.ok ? ok(files.value.map((file) => ({ repository, ...file }))) : files;
 }
 

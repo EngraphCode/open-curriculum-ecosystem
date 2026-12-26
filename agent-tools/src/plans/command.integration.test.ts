@@ -1,6 +1,6 @@
 /** Proves, from source, what the plans command prints and how it ends, over a tree in memory. */
 
-import { err, ok } from '@oaknational/result';
+import { err } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import type { GitRunner } from '../coordination/git.js';
@@ -14,7 +14,6 @@ import {
   deliveryPlanText,
   NOW,
   shapesFile,
-  WORK_PLAN,
   workPlanText,
 } from './test-helpers/samples.js';
 import { treeOf, withSlashes } from './test-helpers/tree.js';
@@ -45,20 +44,6 @@ const noCommit =
     args.includes('--verify')
       ? err(new Error('unknown revision'))
       : noPlansBefore(files)(args, cwd);
-
-/** Git over a commit that holds the work plan with its id. */
-const workPlanBefore =
-  (files: Tree): GitRunner =>
-  (args, cwd) => {
-    switch (args[0]) {
-      case 'ls-tree':
-        return ok('plans/work-plan.md\n');
-      case 'grep':
-        return ok(`abc:plans/work-plan.md\0${String(2)}\0id: ${WORK_PLAN}\n`);
-      default:
-        return noPlansBefore(files)(args, cwd);
-    }
-  };
 
 const plans = {
   '/plans/delivery-plan.md': deliveryPlanText,
@@ -244,23 +229,6 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       expect.stringMatching(/^- alpha\/a\.md: no-front-matter: /u),
       expect.stringMatching(/^- beta\/b\.md: no-front-matter: /u),
     ]);
-  });
-
-  it('gives each plan the id that its file had', async () => {
-    const shapes = shapesFile(
-      'before.ttl',
-      `rule:id-kept a sh:PropertyShape ; sh:targetClass plan:WorkPlan ;
-        sh:path plan:idBefore ; sh:maxCount 0 ; sh:message "it had an id" .`,
-    );
-    const files = { ...ontologyTree, ...plans, [`${IN}/shapes/before.ttl`]: shapes.text };
-    const { output } = await runWith(treeOf({ ...lists, ...files }), workPlanBefore(files), [
-      '--root',
-      'alpha=/plans',
-    ]);
-
-    expect(output.join('\n')).toContain(
-      '- Write the terms (alpha/work-plan.md): id-kept: it had an id',
-    );
   });
 });
 

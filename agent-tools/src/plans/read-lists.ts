@@ -11,20 +11,17 @@ import type { GitRunner } from '../coordination/git.js';
 import type { CouldNotRunError } from './command-result.js';
 import type { PlanFileSystem, TextFile } from './file-system.js';
 import { filesOf, readMarkdown, tellPlan, type Untold } from './find-plans.js';
-import { textBefore } from './id-before.js';
-import { badLists, foldersNotRead, LIST_PATH, listsOf, readPlanLists } from './plan-lists.js';
+import { badLists, foldersNotRead, LIST_PATH, listsOf } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import type { ReadLists } from './print-lists.js';
 import { onOneLine } from './print.js';
 import type { Checkout, Root } from './read-roots.js';
 import { refuseLinks } from './refuse-links.js';
 
-/** What the files and the past of a repository are read from, and the words that make a file a plan. */
+/** What the files of a repository are read from, and the words that make a file a plan. */
 export interface Sources {
   readonly fileSystem: PlanFileSystem;
   readonly runGit: GitRunner;
-  /** The commit that the plans are compared with. */
-  readonly against: string;
   readonly words: PlanWords;
 }
 
@@ -48,17 +45,6 @@ export function checkoutOf(
   return ok({ top, plansFolder: prefix });
 }
 
-/** The folders that the lists of the main branch name. Lists that cannot be read there name none, so that every entry is told as new. */
-function foldersOnMain(
-  repository: string,
-  { top }: Checkout,
-  { against, runGit }: Sources,
-): ReadonlySet<string> {
-  const text = textBefore(top, against, LIST_PATH, runGit);
-  const lists = text === undefined ? undefined : readPlanLists(`${repository} on main`, text);
-  return new Set(lists?.ok === true ? foldersNotRead(lists.value) : []);
-}
-
 /** Say why an entry that leaves out nothing is refused. */
 function whyEmpty(folder: string, files: readonly string[]): string {
   const what = files.some((file) => file.startsWith(folder))
@@ -75,6 +61,11 @@ interface Survey {
   readonly passedOver: ReadonlyMap<string, number>;
   /** Each file that may be a plan under a type that nobody knows, in words. */
   readonly untold: readonly string[];
+}
+
+/** The same, with every file that it was made from. */
+interface Surveyed extends Survey {
+  readonly texts: readonly TextFile[];
 }
 
 function inWords(file: string, { field, types }: Untold): string {
@@ -115,9 +106,11 @@ const noKnownType = (
 
 /** What a repository gives beside the plans in its folder of plans. */
 export interface FromCheckout {
-  readonly lists: ReadLists;
+  readonly lists: Omit<ReadLists, 'onMain'>;
   /** Every plan that lies elsewhere, by its path from the top of the checkout. */
   readonly elsewhere: readonly TextFile[];
+  /** Every Markdown file that was not read from the folder of plans, a plan or not. */
+  readonly texts: readonly TextFile[];
 }
 
 /** Survey the files of a checkout, and refuse those of which it cannot be told whether they are plans. */
@@ -126,7 +119,7 @@ async function surveyOf(
   { top }: Checkout,
   isRead: ReadonlySet<string>,
   { fileSystem, runGit, words }: Sources,
-): Promise<Result<Survey, CouldNotRunError>> {
+): Promise<Result<Surveyed, CouldNotRunError>> {
   const files = filesOf(top, runGit);
   if (!files.ok) {
     return files;
@@ -154,7 +147,9 @@ async function surveyOf(
   if (empty !== undefined) {
     return err(badLists(repository, whyEmpty(empty, files.value)));
   }
-  return found.untold.length === 0 ? ok(found) : err(noKnownType(repository, found.untold, words));
+  return found.untold.length === 0
+    ? ok({ ...found, texts: texts.value })
+    : err(noKnownType(repository, found.untold, words));
 }
 
 /**
@@ -179,7 +174,6 @@ export async function readCheckout(
   if (!found.ok) {
     return found;
   }
-  const { passedOver, elsewhere } = found.value;
-  const onMain = foldersOnMain(repository, checkout, sources);
-  return ok({ lists: { ...read, passedOver, onMain }, elsewhere });
+  const { passedOver, elsewhere, texts } = found.value;
+  return ok({ lists: { ...read, passedOver }, elsewhere, texts });
 }

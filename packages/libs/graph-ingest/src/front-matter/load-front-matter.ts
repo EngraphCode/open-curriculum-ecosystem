@@ -25,7 +25,8 @@ import type {
  *
  * On any fault it returns the faults of every file, and no graph. A link is
  * looked up only when the ids of every file could be read, since a link to a
- * file that could not be read is not known to be broken.
+ * file that could not be read is not known to be broken. Nor is it looked up
+ * where the caller says that the files may link to others.
  *
  * @param files - every file of the set, since a link may point to any of them
  * @param options - the context, the base address and the headings a page may have
@@ -45,7 +46,8 @@ export async function loadFrontMatter(
   const read = files.map((file) => readPlan(file, options.headings));
   const plans = valuesOf(read);
   const addresses = plans.flatMap(({ ids }) => idsOf(ids).map((id) => `${options.base}${id}`));
-  const known = plans.length === files.length ? new Set(addresses) : undefined;
+  const isWhole = plans.length === files.length && options.mayLinkElsewhere !== true;
+  const known = isWhole ? new Set(addresses) : undefined;
   const loaded: Result<LoadedPlan, readonly FrontMatterError[]>[] = [];
   for (const plan of read) {
     loaded.push(

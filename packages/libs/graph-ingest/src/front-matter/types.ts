@@ -29,6 +29,11 @@ export interface FrontMatterOptions {
   readonly base: string;
   /** Every level-two heading that any plan may have. Each is a term of the context. */
   readonly headings: readonly string[];
+  /**
+   * True where the files are a part of the set that they link into, so that a link to none of them
+   * is no fault. Without it, such a link is refused.
+   */
+  readonly mayLinkElsewhere?: boolean;
 }
 
 /** Where a subject was written. */

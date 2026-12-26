@@ -10,6 +10,7 @@ import type { Quad } from '@oaknational/graph-core/term';
 import {
   loadFrontMatter,
   type FrontMatterError,
+  type FrontMatterOptions,
   type PlanOrigin,
 } from '@oaknational/graph-ingest/front-matter';
 import { parseTurtle } from '@oaknational/graph-ingest/turtle';
@@ -157,6 +158,16 @@ export function readOntology(
   });
 }
 
+/** What a file of plans is read with, on main as today. */
+export const formsOf = ({
+  context,
+  headings,
+}: Pick<PlanningOntology, 'context' | 'headings'>): FrontMatterOptions => ({
+  context,
+  headings,
+  base: PLAN_BASE,
+});
+
 /** Whether there is any rule, without which a check would find nothing wrong. */
 export function hasRules({ shapes, ruleQueries }: PlanningOntology): boolean {
   return (
@@ -197,11 +208,12 @@ export function withStated<T extends Omit<PlanningGraph, 'quads' | 'stated'>>(
  */
 export async function buildGraph(
   { plans, records, repositories }: PlanSet,
-  { classes, context, headings, markTerms, relations, terms }: PlanningOntology,
+  ontology: PlanningOntology,
   places: PlaceFinder,
 ): Promise<Result<PlanningGraph, readonly (FrontMatterError | RelationError)[]>> {
+  const { classes, context, markTerms, relations, terms } = ontology;
   const files = [...plans, ...records];
-  const loaded = await loadFrontMatter(files, { context, headings, base: PLAN_BASE });
+  const loaded = await loadFrontMatter(files, formsOf(ontology));
   if (!loaded.ok) {
     return loaded;
   }

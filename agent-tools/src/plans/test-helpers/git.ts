@@ -1,7 +1,7 @@
 /** Git over a tree in memory: which checkout holds a folder, which files it has, and what main held. */
 
-import { err, ok } from '@oaknational/result';
-import { typeSafeKeys } from '@oaknational/type-helpers';
+import { err, ok, type Result } from '@oaknational/result';
+import { typeSafeEntries, typeSafeKeys } from '@oaknational/type-helpers';
 
 import type { GitRunner } from '../../coordination/git.js';
 import { withSlashes } from './tree.js';
@@ -15,37 +15,85 @@ export interface GitTree {
   readonly files: Tree;
   /** The files on the main branch, by their paths from the top of their checkout. */
   readonly onMain?: Tree;
+  /** Where files of main are now, by their paths there. */
+  readonly moved?: Tree;
+  /** What git says in place of that, by the first of its words that is a key here. */
+  readonly says?: Readonly<Partial<Record<string, Result<string, Error>>>>;
 }
 
-/** What git prints of a place: the top of its checkout and the way there from the top, or a commit. */
-const whereIs = (asked: readonly string[], top: string, folder: string): string =>
-  asked.includes('--show-toplevel')
-    ? `${top.replace(/(?<=.)\/$/u, '')}\n${folder.slice(top.length)}\n`
-    : 'abc\n';
+/** Git that ended with this number. */
+export const endedWith = (status: number): Result<never, Error> =>
+  err(Object.assign(new Error('git'), { status }));
 
-/** Git over such a tree. No plan had an id before. */
-export function gitOver({ tops, files, onMain = {} }: GitTree): GitRunner {
-  const listed = (top: string): string =>
-    typeSafeKeys(files)
-      .filter((file) => file.startsWith(top))
-      .map((file) => `${file.slice(top.length)}\0`)
-      .join('');
-  return ([verb, ...asked], cwd) => {
+/** The commits: main's last, the one checked out, and the one where they part. */
+const COMMITS = { 'origin/main^{commit}': ok('tip\n'), 'HEAD^{commit}': ok('head\n') } as const;
+
+/** What git says of a checkout with a branch of its own and its whole history. */
+const OF_A_BRANCH = {
+  ...COMMITS,
+  '--is-shallow-repository': ok('false\n'),
+  '--symbolic-full-name': ok('refs/heads/work\n'),
+  'merge-base': ok('base\n'),
+  'rev-list': ok('head first second\n'),
+} as const;
+
+/** What git prints with a null after each entry. */
+const print = (entries: readonly string[]): Result<string, Error> =>
+  ok(entries.map((entry) => `${entry}\0`).join(''));
+
+/** What git says of the files, where that is what it is asked. */
+function ofFiles(
+  { files, onMain = {}, moved = {} }: GitTree,
+  top: string,
+  [verb = '', named = '']: readonly string[],
+): Result<string, Error> | undefined {
+  const verbs: Readonly<Partial<Record<string, () => Result<string, Error>>>> = {
+    'ls-files': () =>
+      print(
+        typeSafeKeys(files)
+          .filter((file) => file.startsWith(top))
+          .map((file) => file.slice(top.length)),
+      ),
+    'ls-tree': () => print(typeSafeKeys(onMain).map((file) => `100644 blob abc\t${file}`)),
+    diff: () =>
+      print(
+        typeSafeEntries(onMain)
+          .filter(([file, text]) => files[`${top}${file}`] !== text)
+          .map(([file]) => {
+            const now = moved[file];
+            return now === undefined ? `M\0${file}` : `R095\0${file}\0${now}`;
+          }),
+      ),
+    show: () => {
+      const shown = onMain[named.split(':')[1] ?? ''];
+      return shown === undefined ? endedWith(128) : ok(shown);
+    },
+  };
+  return verbs[verb]?.();
+}
+
+/** What is said for the first of these words that has an answer. */
+const firstOf = (
+  answers: GitTree['says'],
+  words: readonly string[],
+): Result<string, Error> | undefined =>
+  words.map((word) => answers?.[word]).find((said) => said !== undefined);
+
+/** Git over such a tree. With no file on main, no plan was there before. */
+export function gitOver(tree: GitTree): GitRunner {
+  return (args, cwd) => {
     const folder = `${withSlashes(cwd)}/`.replace('//', '/');
-    const top = tops.toSorted((a, b) => b.length - a.length).find((one) => folder.startsWith(one));
+    const top = tree.tops
+      .toSorted((a, b) => b.length - a.length)
+      .find((one) => folder.startsWith(one));
     if (top === undefined) {
       return err(new Error('not a git repository'));
     }
-    const shown = onMain[(asked[0] ?? '').split(':')[1] ?? ''];
-    switch (verb) {
-      case 'rev-parse':
-        return ok(whereIs(asked, top, folder));
-      case 'ls-files':
-        return ok(listed(top));
-      case 'show':
-        return shown === undefined ? err(new Error('no such path')) : ok(shown);
-      default:
-        return ok('');
-    }
+    return (
+      firstOf(tree.says, args) ??
+      ofFiles(tree, top, args) ??
+      firstOf(OF_A_BRANCH, args) ??
+      ok(`${top.replace(/(?<=.)\/$/u, '')}\n${folder.slice(top.length)}\n`)
+    );
   };
 }

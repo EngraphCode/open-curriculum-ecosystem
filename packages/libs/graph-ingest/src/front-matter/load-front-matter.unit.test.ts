@@ -515,4 +515,12 @@ describe('loadFrontMatter, on a context that cannot be used', () => {
       'Refused to load https://example.test/c',
     );
   });
+
+  it('takes a link to no plan where the files may link to others', async () => {
+    const files = [plan(ONE, `serves: ${NOBODY}`)];
+
+    expect(await loadFrontMatter(files, { ...OPTIONS, mayLinkElsewhere: true })).toMatchObject({
+      ok: true,
+    });
+  });
 });

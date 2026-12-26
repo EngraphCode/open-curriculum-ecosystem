@@ -71,17 +71,6 @@ describe('the lists of a repository', () => {
     ]);
   });
 
-  it('tell every entry as new where the lists on main cannot be read', async () => {
-    const { output } = await runWith(
-      JSON.stringify({ ...NO_ENTRY, left_to_another_check: [older], not_real: [drawn] }),
-      {
-        onMain: '{}',
-      },
-    );
-
-    expect(output.join('\n')).toContain('(main does not have this entry)');
-  });
-
   it('name a folder with its slash or without it', async () => {
     const { exitCode } = await withLists({
       left_to_another_check: [older],

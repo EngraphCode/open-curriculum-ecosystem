@@ -15,6 +15,7 @@ import { ok, type Result } from '@oaknational/result';
 import type { GitRunner } from '../coordination/git.js';
 import { askAnswers, readAnswerQueries } from './answer-queries.js';
 import {
+  formsOf,
   hasRules,
   readOntology,
   type PlanningGraph,
@@ -129,8 +130,10 @@ async function runOver(asked: Asked, input: PlansCommandInput): Promise<CommandR
     return couldNotRun(ontology.error);
   }
   const { fileSystem, runGit } = input;
+  const { against } = asked;
   const words = planWordsOf(ontology.value);
-  const gathered = await gather(asked, { fileSystem, runGit, against: asked.against, words });
+  const forms = formsOf(ontology.value);
+  const gathered = await gather(asked, { fileSystem, runGit, against, words, forms });
   if (!gathered.ok) {
     return couldNotRun(gathered.error);
   }
