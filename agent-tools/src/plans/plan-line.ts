@@ -18,10 +18,16 @@ export const lineOf = (plan: PlanName, text: string): string =>
 export const LIST_UNDER_ERRORS =
   'A plan with an error may be missing from this list, or be on it although it is refused.';
 
+/** The registers of requests of the repositories that were read. */
+export interface ReadRegisters {
+  /** Each register that was read, with what it does not hold. */
+  readonly registers: readonly RegisterRead[];
+  /** The name of each repository that names no register. */
+  readonly withoutRegister: readonly string[];
+}
+
 /** What a list is printed with, beside its rows. */
-export interface ListContext {
+export interface ListContext extends ReadRegisters {
   /** Whether a plan breaks a rule, so that a plan may be missing from the list. */
   readonly isUnderErrors: boolean;
-  /** Each register of requests that was read. */
-  readonly registers: readonly RegisterRead[];
 }

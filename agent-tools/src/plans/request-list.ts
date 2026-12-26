@@ -42,6 +42,9 @@ export interface RequestLine {
 const QUERY = 'request-list.rq';
 const OPEN = 'open';
 const EVERY = 'Every request';
+/** It does not say that nothing was asked, since nobody looked. */
+const NO_REGISTER =
+  'No register of requests was read: no `repositories.json` that was read names one in `register_of_requests`.';
 
 function readTaker(row: Row, origins: Origins): Result<Taker | undefined, AnswerError> {
   if (textOf(row, 'plan') === undefined) {
@@ -152,20 +155,26 @@ function registerLines({ repository, holds, notGoneThrough }: RegisterRead): rea
       ];
 }
 
+const withoutLine = (repository: string): string =>
+  onOneLine(
+    `${repository} names no register of requests, so what was asked there is not in this list.`,
+  );
+
 /** Print every request once, in the order in which each was first asked. */
 export function printRequestList(
   rows: readonly RequestLine[],
-  { isUnderErrors, registers }: ListContext,
+  { isUnderErrors, registers, withoutRegister }: ListContext,
 ): readonly string[] {
   const requests = [...byRequest(rows)].map(([id, own]) => listed(id, own));
   if (requests.length === 0 && registers.length === 0) {
-    return section(EVERY, []);
+    return [EVERY, NO_REGISTER];
   }
   const open = requests.filter(({ standing }) => standing === OPEN);
   return [
     `${EVERY} (${String(requests.length)})`,
     ...(isUnderErrors ? [LIST_UNDER_ERRORS] : []),
     ...registers.flatMap(registerLines),
+    ...withoutRegister.map(withoutLine),
     ...part(
       'Open, and no plan takes it',
       open.filter(({ isTaken }) => !isTaken),

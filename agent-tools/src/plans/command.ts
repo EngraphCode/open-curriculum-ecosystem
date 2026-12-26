@@ -34,6 +34,7 @@ import { gather, type Gathered } from './gather.js';
 import { inOrder } from './in-order.js';
 import { repositoryLists } from './list-facts.js';
 import { LIST_NAMES, listOf, type ListName } from './own-lists.js';
+import type { ReadRegisters } from './plan-line.js';
 import { planWordsOf } from './plan-words.js';
 import { printAnswers, printUnderErrors } from './print-answers.js';
 import { printAlone, printLists } from './print-lists.js';
@@ -64,7 +65,9 @@ const apart = (sections: readonly (readonly string[])[]): readonly string[] =>
   sections.flatMap((lines) => (lines.length === 0 ? [] : ['', ...lines]));
 
 /** Which part of the print a person asks for by an option, and the registers that a list speaks of. */
-type Options = Pick<Asked, 'withMap' | 'withRequests'> & Pick<Gathered, 'registers'>;
+type Options = Pick<Asked, 'withMap' | 'withRequests'> & {
+  readonly registers: ReadRegisters;
+};
 
 /** The lists that are printed always, with those whose option was given. */
 const listsAskedFor = ({ withRequests }: Pick<Options, 'withRequests'>): readonly ListName[] =>
@@ -138,13 +141,18 @@ async function linesUnder(
 /** What a check of plans leaves behind: the roots, what is wrong, and the answers where nothing is. */
 async function report(
   checked: PlanCheck,
-  { lists, main, registers }: Pick<Gathered, 'lists' | 'main' | 'registers'>,
+  { lists, main, registers, withoutRegister }: Omit<Gathered, 'plans' | 'places'>,
   asked: Asked,
   input: PlansCommandInput,
 ): Promise<CommandResult> {
   const { faults, graph } = checked;
   const isRight = faults.length === 0;
-  const answers = await linesUnder(graph, isRight, { ...asked, registers }, input);
+  const answers = await linesUnder(
+    graph,
+    isRight,
+    { ...asked, registers: { registers, withoutRegister } },
+    input,
+  );
   if (!answers.ok) {
     return couldNotRun(answers.error);
   }
@@ -162,20 +170,20 @@ async function report(
 }
 
 async function checkGathered(
-  { plans, places, lists, main, registers }: Gathered,
+  { plans, places, ...read }: Gathered,
   ontology: PlanningOntology,
   asked: Asked,
   input: PlansCommandInput,
 ): Promise<CommandResult> {
   const now = new Date(input.mint.now).toISOString();
-  const run = { ...plans, lists: repositoryLists({ lists, main }) };
+  const run = { ...plans, lists: repositoryLists(read) };
   const checked = await checkPlans(run, ontology, places, now);
   if (!checked.ok) {
     return couldNotRun(checked.error);
   }
   return checked.value.rulesRan && !hasRules(ontology)
     ? couldNotRun(noRuleIn(ONTOLOGY_FOLDER))
-    : report(checked.value, { lists, main, registers }, asked, input);
+    : report(checked.value, read, asked, input);
 }
 
 async function runOver(asked: Asked, input: PlansCommandInput): Promise<CommandResult> {

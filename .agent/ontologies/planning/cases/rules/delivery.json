@@ -679,6 +679,24 @@
             "do": "the shelf has one stage, with a pull request for the label and the list and one for the sign"
           },
           {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "          - id: {pr1w2}\n            plan: {list}\n",
+            "to": ""
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "          - id: {pr2w}\n            plan: {sign}\n",
+            "to": "          - id: {pr1w2}\n            plan: {list}\n          - id: {pr2w}\n            plan: {sign}\n"
+          },
+          {
+            "do": "the midpoint of the shelf is after the list"
+          }
+        ],
+        [
+          {
+            "do": "the shelf has one stage, with a pull request for the label and the list and one for the sign"
+          },
+          {
             "do": "the shelf has two jobs, each in a pull request of its own, and no sign"
           },
           {

@@ -80,7 +80,7 @@ async function runWith(
     cwd: '/repo',
     mint: { now: Date.parse(NOW), digits: (count) => '0'.repeat(count) },
     fileSystem: { ...treeOf(files), writeFile: async () => undefined },
-    runGit: gitOver({ tops: ['/alpha/'], files }),
+    runGit: gitOver({ tops: ['/alpha/', '/beta/'], files }),
   });
   return { ...result, errors: result.errors.map(withSlashes) };
 }
@@ -264,4 +264,42 @@ describe('the register of requests', () => {
       expect(errors.join('\n')).toMatch(/^bad-lists: .*register_of_requests/su);
     },
   );
+});
+
+describe('the list of every request, where a repository names no register', () => {
+  it('says that no register was read, and not that nothing was asked', async () => {
+    const { exitCode, output } = await runWith(undefined, {
+      lists: NO_REGISTER,
+      argv: ['--requests'],
+    });
+
+    expect(exitCode).toBe(0);
+    expect(output.join('\n')).toContain(
+      '\nEvery request\nNo register of requests was read: no `repositories.json` that was read names one in `register_of_requests`.\n\nIn progress',
+    );
+  });
+
+  it('names each repository without one, beside the register that was read', async () => {
+    const { errors, output } = await runWith(registerOf(byName), {
+      lists: { ...LISTS, read_with: ['alpha', 'beta'] },
+      more: {
+        '/beta/.agent/plans/tiers/delivery-plan.md': deliveryPlanText.replaceAll(
+          '-8000-',
+          '-9000-',
+        ),
+        '/beta/.agent/plans/tiers/work-plan.md': workPlanText().replaceAll('-8000-', '-9000-'),
+        '/beta/.agent/plans/repositories.json': JSON.stringify({
+          ...NO_REGISTER,
+          read_with: ['alpha', 'beta'],
+        }),
+      },
+      argv: ['--root', 'beta=/beta/.agent/plans/tiers', '--requests'],
+    });
+
+    expect(errors).toStrictEqual([]);
+    expect(output.join('\n')).toContain(
+      'beta names no register of requests, so what was asked there is not in this list.\n\nOpen, and no plan takes it (1)',
+    );
+    expect(output.join('\n')).not.toContain('alpha names no register');
+  });
 });

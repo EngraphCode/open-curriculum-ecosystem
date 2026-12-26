@@ -1,6 +1,6 @@
 # Each wording of each request of the registers that were read, and each plan that takes the request, with where that
-# plan stands. A plan that was dropped answers nothing, so it takes none, as in `requests`. Where a later request took
-# the place of this one, it is given too.
+# plan stands. A plan that was dropped answers nothing, so it takes none, nor does a job card of it, as in `requests`.
+# Where a later request took the place of this one, it is given too.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -17,6 +17,7 @@ WHERE {
       plan:title ?title .
     OPTIONAL { ?plan plan:state/rdfs:label ?state }
     FILTER NOT EXISTS { ?plan plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
+    FILTER NOT EXISTS { ?plan a plan:JobCard ; plan:serves/plan:toPlan/plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
   }
   OPTIONAL {
     ?request plan:replacedBy ?replacing .

@@ -22,7 +22,7 @@ import {
 } from './file-system.js';
 import { refuseUnknownGraphs } from './named-graphs.js';
 import { LIST_NAMES, linesOfLists, listOf, type ListLines, type ListName } from './own-lists.js';
-import type { ListContext } from './plan-line.js';
+import type { ListContext, ReadRegisters } from './plan-line.js';
 import { ONTOLOGY_FOLDER, QUERY_ENDING } from './read-ontology.js';
 
 /** Where the answer queries are, from the repository's root. */
@@ -148,12 +148,15 @@ function withLists<TAnswers>(
   return lists.ok ? ok({ answers: answers.value, lists: lists.value }) : lists;
 }
 
+/** The registers of a run that names no repository's lists. */
+const NONE_READ: ReadRegisters = { registers: [], withoutRegister: [] };
+
 /** Ask only what is known also where a plan breaks a rule: the requests, and the upkeep with no agreement of its own. */
 export function askUnderErrors(
   graph: PlanningGraph,
   queries: AnswerQueries,
   lists: readonly ListName[],
-  registers: ListContext['registers'] = [],
+  registers: ReadRegisters = NONE_READ,
 ): Result<WithLists<AnswersUnderErrors>, CouldNotRunError> {
   const known = lists.filter((name) => listOf(name).isKnownUnderErrors);
   const rows = ask(graph, queries, [...UNDER_ERRORS, ...queriesOf(known)]);
@@ -161,7 +164,10 @@ export function askUnderErrors(
     return rows;
   }
   const answers = readUnderErrors(underErrorRows(rows.value), graph.origins);
-  return withLists(answers, known, rows.value, graph.origins, { registers, isUnderErrors: true });
+  return withLists(answers, known, rows.value, graph.origins, {
+    ...registers,
+    isUnderErrors: true,
+  });
 }
 
 /** Ask every answer query of the plans of one run, with those of these lists, and join what they say. */
@@ -169,7 +175,7 @@ export function askAnswers(
   graph: PlanningGraph,
   queries: AnswerQueries,
   lists: readonly ListName[],
-  registers: ListContext['registers'] = [],
+  registers: ReadRegisters = NONE_READ,
 ): Result<WithLists<Answers>, CouldNotRunError> {
   const rows = ask(graph, queries, [...QUERY_NAMES, ...queriesOf(lists)]);
   if (!rows.ok) {
@@ -189,5 +195,8 @@ export function askAnswers(
     },
     graph.origins,
   );
-  return withLists(answers, lists, rows.value, graph.origins, { registers, isUnderErrors: false });
+  return withLists(answers, lists, rows.value, graph.origins, {
+    ...registers,
+    isUnderErrors: false,
+  });
 }

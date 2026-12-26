@@ -15,22 +15,21 @@ import { readMain, type Reading } from './main-plans.js';
 import type { OnMain } from './on-main.js';
 import { eachIdOnce } from './one-id-on-main.js';
 import { foldersNotRead } from './plan-lists.js';
+import type { ReadRegisters } from './plan-line.js';
 import type { ReadLists } from './print-lists.js';
 import type { Asked } from './read-flags.js';
 import type { Sources as TodaysSources } from './read-lists.js';
 import { readRecords } from './read-records.js';
-import { readRequests, type RegisterRead, type RequestsRead } from './read-requests.js';
+import { readRequests, type RequestsRead } from './read-requests.js';
 import { planIn, type PlanSet, type Root } from './read-roots.js';
 
 /** What today's plans and those of main are read from. */
 type Sources = TodaysSources & Reading;
 
-export interface Gathered {
+export interface Gathered extends ReadRegisters {
   readonly plans: PlanSet;
   readonly places: PlaceFinder;
   readonly lists: readonly ReadLists[];
-  /** Each register that was read, with what it does not hold. */
-  readonly registers: readonly RegisterRead[];
   /** What main held of each repository. */
   readonly main: readonly OnMain[];
 }
@@ -118,6 +117,9 @@ export async function gather(
     places: placesIn(checkouts, fileSystem),
     lists: all.map(({ lists }) => lists),
     registers: all.flatMap(({ asked: { register } }) => register ?? []),
+    withoutRegister: all.flatMap(({ repository, asked: { register } }) =>
+      register === undefined ? [repository] : [],
+    ),
     main: all.map(({ main }) => main),
   });
 }
