@@ -78,6 +78,17 @@ describe('a derived relation', () => {
     expect(output.join('\n')).toMatch(/alpha\/delivery-plan\.md.*it carries another/u);
   });
 
+  it('has the number of its facts printed, also where it made none', async () => {
+    const none = RELATION.replace(
+      '?below plan:serves ?above',
+      '?above plan:serves plan:WorkPlan . ?above plan:serves ?below',
+    );
+    const { output } = await run({ 'carries.rq': RELATION, 'idle.rq': none });
+
+    expect(output).toContain('derived by carries.rq: 1 fact');
+    expect(output).toContain('derived by idle.rq: 0 facts');
+  });
+
   it.each([
     ['a file of rules', `${IN}/rules/agreed.ttl`],
     ['the file of terms', TERMS_FILE],

@@ -4,6 +4,7 @@
  * @packageDocumentation
  */
 
+import type { PlanningGraph } from './build-graph.js';
 import type { Causes } from './causes.js';
 import type { PlanCheck, PlanFault } from './check-plans.js';
 import { inOrder } from './in-order.js';
@@ -76,6 +77,16 @@ function faultLines(faults: readonly PlanFault[], causes: Causes): readonly stri
       ...following.map((fault) => `  ${faultLine(fault)}`),
     ]);
 }
+
+/** How many facts each relation made, also where it is none, so that one which has stopped is seen. */
+export const printDerived = (derived: PlanningGraph['derived']): readonly string[] =>
+  derived
+    .map(({ name, quads }) =>
+      onOneLine(
+        `derived by ${name}: ${String(quads.length)} ${quads.length === 1 ? 'fact' : 'facts'}`,
+      ),
+    )
+    .toSorted(inOrder);
 
 const NO_RULE_RUN = 'No rule was run, and which work is ready is not known.';
 

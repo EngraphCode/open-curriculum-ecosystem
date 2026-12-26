@@ -4,20 +4,20 @@ The six levels of plan, what each holds, how they relate, and every rule that a 
 anything here, follow
 [changing the framework](../../skills/planning/plan/references/changing-the-framework.md).
 
-| File or folder     | What it holds                                                                        |
-| ------------------ | ------------------------------------------------------------------------------------ |
-| `planning.ttl`     | The terms, in OWL: classes, properties, listed values and sizes                      |
-| `borrowed-terms.ttl` | Every term of another vocabulary that a query or a shape may name, with its reason |
-| `states-meant.ttl` | The states that a shape, an answer or a relation means by name                      |
-| `context.jsonld`   | The word that an author types for each term                                          |
-| `shapes/`          | The rules that are shapes, in SHACL, a file for each level, and what is said of each |
-| `queries/rules/`   | The rules that are queries, in SPARQL, a file for each rule                          |
+| File or folder       | What it holds                                                                                       |
+| -------------------- | --------------------------------------------------------------------------------------------------- |
+| `planning.ttl`       | The terms, in OWL: classes, properties, listed values and sizes                                     |
+| `borrowed-terms.ttl` | Every term of another vocabulary that a query or a shape may name, with its reason                  |
+| `states-meant.ttl`   | The states that a shape, an answer or a relation means by name                                      |
+| `context.jsonld`     | The word that an author types for each term                                                         |
+| `shapes/`            | The rules that are shapes, in SHACL, a file for each level, and what is said of each                |
+| `queries/rules/`     | The rules that are queries, in SPARQL, a file for each rule                                         |
 | `queries/relations/` | The relations that are derived before the rules run, a `CONSTRUCT` for each. No relation, no folder |
-| `rules/`           | What each rule of `queries/rules/` calculates, a file for each family                |
-| `queries/answers/` | The queries that the command prints the answers of                                   |
-| `themes.ttl`       | The themes of this repository                                                        |
-| `version.ttl`      | The version, of the text of every file above but the answers and the themes          |
-| `cases/`           | For each rule, sets of plans that it refuses, and near twins that pass               |
+| `rules/`             | What each rule of `queries/rules/` calculates, a file for each family                               |
+| `queries/answers/`   | The queries that the command prints the answers of                                                  |
+| `themes.ttl`         | The themes of this repository                                                                       |
+| `version.ttl`        | The version, of the text of every file above but the answers and the themes                         |
+| `cases/`             | For each rule, sets of plans that it refuses, and near twins that pass                              |
 
 ## The families of rules
 
@@ -75,7 +75,8 @@ the program gives it its place in the closed list of each class of that domain: 
 A relation that finds nothing breaks no rule, so each relation has cases of its own, in `cases/relations.json`: sets of
 plans, with statements that it has to make of them (`makes`) and that it may not (`makesNot`), each as
 `{name} property {name}`, by the names of the ids in `cases/ground.json`.
-`pnpm agent-tools:plans:parts --relation <name>` names each part of it that no set misses.
+`pnpm agent-tools:plans:parts --relation <name>` names each part of it that no set misses. The `plans` command prints how
+many facts each relation made.
 
 ## Running the cases
 

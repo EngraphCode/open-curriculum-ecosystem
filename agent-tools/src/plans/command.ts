@@ -36,7 +36,7 @@ import { inOrder } from './in-order.js';
 import { planWordsOf } from './plan-words.js';
 import { printAnswers } from './print-answers.js';
 import { printLists, type ReadLists } from './print-lists.js';
-import { onOneLine, printCheck } from './print.js';
+import { onOneLine, printCheck, printDerived } from './print.js';
 import { OWN_ROOT, readFlags, USAGE, type Asked, type AskedRoot } from './read-flags.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
 import { stampOntology, stampPlans } from './stamp-command.js';
@@ -89,6 +89,7 @@ async function report(
   const output = [
     ...rootLines(roots),
     ...printLists(lists),
+    ...printDerived(graph?.derived ?? []),
     '',
     ...printCheck(checked, causes),
     ...answers.value,
