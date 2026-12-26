@@ -305,7 +305,7 @@ overrides:
 # direct dependencies ship into the agent skill directories (such as
 # .claude/skills) once they are approved. No third-party skill enters this
 # estate without a recorded security review
-# (.agent/rules/third-party-skills-require-security-review.md), so the skill
+# (.agent/skills/lever-authoring/author-skills/references/a-skill-from-outside.md), so the skill
 # dotenv ships is denied; written by `pnpm approve '!dotenv'`, 2026-11-03.
 # Approving it is the outcome of that review, never a side effect of
 # `pnpm approve`, which reviews build scripts and skills in one prompt.

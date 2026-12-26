@@ -140,17 +140,17 @@ all-emitters cutover or a schema migration.
 ### Migration discipline
 
 (Noted 2026-12-08: the SKILL §0.5 this ADR was written against was a section of the
-`start-right-team` skill. The heartbeat invocation now lives in the
-`liveness-heartbeat-cron` rule, and the one `start-right` skill points at that rule
+`start-right-team` skill. The heartbeat invocation now lives in
+`.agent/reference/comms-watch-mechanism.md`, and the one `start-right` skill points at that page
 from its team bootstrap, First Moves move 2. The three clauses that bind emitters
-name the rule; Related and Notes keep the name they were written with.)
+name the page; Related and Notes keep the name they were written with.)
 
 Existing operational heartbeats emitted as `narrative + tags:
 ["heartbeat"]` (observable in the comms stream during this
 session and prior team sessions) remain valid during the
 transition window. The migration to `lifecycle +
 event_type='heartbeat'` happens at each emission site's next
-natural cycle (a CLI flag update, a refresh of the `liveness-heartbeat-cron` rule, a
+natural cycle (a CLI flag update, a refresh of the heartbeat section of `comms-watch-mechanism.md`, a
 heartbeat-loop refactor) — not as a coordinated cutover. The
 shared rendering convention (the `[HEARTBEAT]` token) absorbs
 both shapes through ADR-183's tag composition until all emitters
@@ -199,7 +199,7 @@ cutover.
 
 **Migration window closure signal**: the dual-shape window
 closes when (a) all named heartbeat emitters in this repository
-(the `liveness-heartbeat-cron` rule's invocation, agent-tools CLI heartbeat
+(the invocation in `comms-watch-mechanism.md`, agent-tools CLI heartbeat
 surface, any other documented emitters) have landed the
 lifecycle shape, and (b) a sweep of the operational
 comms-event stream confirms zero recent `narrative + tags:
@@ -310,7 +310,7 @@ event_type='heartbeat'` shape; the substrate names the
   - The agent-tools CLI heartbeat surface is the canonical
     emission point and enforces the literal by construction
     (TypeScript type-narrowing on the constant).
-  - The `liveness-heartbeat-cron` rule's invocation and any host-local
+  - The invocation in `comms-watch-mechanism.md` and any host-local
     heartbeat-loop scripts MUST cite the typed constant by name
     rather than copying the string. Hand-rolled emitters
     bypassing the typed constant carry the typo risk explicitly

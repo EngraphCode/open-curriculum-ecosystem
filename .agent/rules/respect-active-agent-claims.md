@@ -152,7 +152,7 @@ they did not exist when the original claim was written.
   is the generated narrative surface for context, questions, and
   coordination notes that do not fit the claim schema. New writes append
   immutable comms events, then render the log. The
-  [`use-agent-comms-log.md`](use-agent-comms-log.md) rule installs the
+  `use-agent-comms-log.md` rule installs the
   write side of this discipline.
 - **Decision threads** —
   [`.agent/state/collaboration/conversations/`](../state/collaboration/conversations/)
@@ -178,7 +178,7 @@ ceremony to the audience).
 - Structured-claims registration rule:
   [`register-active-areas-at-session-open.md`](register-active-areas-at-session-open.md).
 - Companion write-side rule:
-  [`use-agent-comms-log.md`](use-agent-comms-log.md).
+  `use-agent-comms-log.md`.
 - Identity discipline:
   [`claims-and-identity.md`](../skills/start-right/references/claims-and-identity.md).
 - Operational guide:

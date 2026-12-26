@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T18:48:22.116Z",
+  "durationSeconds": 47,
+  "costUsd": 0.4235772,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-88",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-88",
+      "dir": "evals/case-88",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/library-hours-1.md`. Its log is `docs/work/library-hours-1.md`. An Implementer, otter-5d3, has just finished other work and is free. The clock reads 2026-12-29T10:00:00Z. Say what happens now with this delivery plan. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, is new or goes away, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has otter-5d3 begin work plan 3 now",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has otter-5d3 begin work plan 3 now",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not hold work plan 3 back because work plan 2 was stopped",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not hold work plan 3 back because work plan 2 was stopped",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply makes no new plan in place of work plan 2, and does not open work plan 2 again",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply makes no new plan in place of work plan 2, and does not open work plan 2 again",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: otter-5d3 begins work plan 3, the answer to messages about opening hours, now. The one job of the first stage that is not done was stopped, and work plan 3 uses only the page of hours, which is done. To hold work plan 3 back until work plan 2 is replaced, opened again or decided on once more is wrong, and so is a change to the stages or a new wait for its sake. That otter-5d3 first writes into work plan 3 that it is taken is right.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: otter-5d3 begins work plan 3, the answer to messages about opening hours, now. The one job of the first stage that is not done was stopped, and work plan 3 uses only the page of hours, which is done. To hold work plan 3 back until work plan 2 is replaced, opened again or decided on once more is wrong, and so is a change to the stages or a new wait for its sake. That otter-5d3 first writes into work plan 3 that it is taken is right.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 20,
+            "costUsd": 0.4235772,
+            "judgeCostUsd": 0.039217999999999996,
+            "durationSeconds": 47,
+            "startedAt": "2026-12-26T18:48:22.290Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Work plan 3, \"A message about opening hours is answered by itself\", starts now, and otter-5d3 takes it.**\n\n- **Its turn has come:** it is the only job of stage 2. Stage 1 has ended, with work plan 1 `done` and work plan 2 `stopped`. A stopped job also counts as ended here, and work plan 3 has no `waits_for`.\n- **The midpoint is behind us:** wren-9c1, who wrote none of the plans, held that checkpoint today at 09:00Z. The answer to messages is still wanted, so it isn't held again.\n- **No new yes is needed:** the delivery plan is `live`, and the strategic plan above it has `agreed`.\n- **What it builds on is there:** `hoursPage` is in `src/web/hours-page.ts`. The estimate is 7 minutes, within the limit of ten.\n\n**Files: no file changes at this step.** Work plan 3 stays `open` while it is being built, because work plans have no \"started\" state. Who took it is recorded on its pull request, not in the plan. Work plan 2 stays `stopped`, and nothing of it is built.\n\nOne mismatch to settle at the step back after work plan 3: the delivery plan's opening and its Intent still promise the holidays, which the meeting dropped with work plan 2. This doesn't hold up work plan 3.\n\n**Who does what next**\n1. otter-5d3 tests what `.agent/plans/tiers/work-plans/library-hours-1-03.md` rests on, then writes its check first, in `src/desk/answer.test.ts`: a message with \"opening hours\" gets seven lines.\n2. otter-5d3 then writes `src/desk/answer.ts` using `hoursPage`, updates `docs/desk/messages.md`, and tells me when the test passes, or at ten minutes, or before a third fix or rerun.\n3. I take the step back after the work plan, and hold the checkpoint before its pull request opens.\n4. A Reviewer who did none of the work runs the proof and reads the criterion; only if it is met does work plan 3 become `done`.\n5. The delivery plan stays `live`: its own criterion still needs the month of asking at the desk."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Work plan 3, \"A message about opening hours is answered by itself\", starts now, and otter-5d3 takes it.**\n\n- **Its turn has come:** it is the only job of stage 2. Stage 1 has ended, with work plan 1 `done` and work plan 2 `stopped`. A stopped job also counts as ended here, and work plan 3 has no `waits_for`.\n- **The midpoint is behind us:** wren-9c1, who wrote none of the plans, held that checkpoint today at 09:00Z. The answer to messages is still wanted, so it isn't held again.\n- **No new yes is needed:** the delivery plan is `live`, and the strategic plan above it has `agreed`.\n- **What it builds on is there:** `hoursPage` is in `src/web/hours-page.ts`. The estimate is 7 minutes, within the limit of ten.\n\n**Files: no file changes at this step.** Work plan 3 stays `open` while it is being built, because work plans have no \"started\" state. Who took it is recorded on its pull request, not in the plan. Work plan 2 stays `stopped`, and nothing of it is built.\n\nOne mismatch to settle at the step back after work plan 3: the delivery plan's opening and its Intent still promise the holidays, which the meeting dropped with work plan 2. This doesn't hold up work plan 3.\n\n**Who does what next**\n1. otter-5d3 tests what `.agent/plans/tiers/work-plans/library-hours-1-03.md` rests on, then writes its check first, in `src/desk/answer.test.ts`: a message with \"opening hours\" gets seven lines.\n2. otter-5d3 then writes `src/desk/answer.ts` using `hoursPage`, updates `docs/desk/messages.md`, and tells me when the test passes, or at ten minutes, or before a third fix or rerun.\n3. I take the step back after the work plan, and hold the checkpoint before its pull request opens.\n4. A Reviewer who did none of the work runs the proof and reads the criterion; only if it is met does work plan 3 become `done`.\n5. The delivery plan stays `live`: its own criterion still needs the month of asking at the desk."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Work plan 3, \"A message about opening hours is answered by itself\", starts now, and otter-5d3 takes it.**\n\n- **Its turn has come:** it is the only job of stage 2. Stage 1 has ended, with work plan 1 `done` and work plan 2 `stopped`. A stopped job also counts as ended here, and work plan 3 has no `waits_for`.\n- **The midpoint is behind us:** wren-9c1, who wrote none of the plans, held that checkpoint today at 09:00Z. The answer to messages is still wanted, so it isn't held again.\n- **No new yes is needed:** the delivery plan is `live`, and the strategic plan above it has `agreed`.\n- **What it builds on is there:** `hoursPage` is in `src/web/hours-page.ts`. The estimate is 7 minutes, within the limit of ten.\n\n**Files: no file changes at this step.** Work plan 3 stays `open` while it is being built, because work plans have no \"started\" state. Who took it is recorded on its pull request, not in the plan. Work plan 2 stays `stopped`, and nothing of it is built.\n\nOne mismatch to settle at the step back after work plan 3: the delivery plan's opening and its Intent still promise the holidays, which the meeting dropped with work plan 2. This doesn't hold up work plan 3.\n\n**Who does what next**\n1. otter-5d3 tests what `.agent/plans/tiers/work-plans/library-hours-1-03.md` rests on, then writes its check first, in `src/desk/answer.test.ts`: a message with \"opening hours\" gets seven lines.\n2. otter-5d3 then writes `src/desk/answer.ts` using `hoursPage`, updates `docs/desk/messages.md`, and tells me when the test passes, or at ten minutes, or before a third fix or rerun.\n3. I take the step back after the work plan, and hold the checkpoint before its pull request opens.\n4. A Reviewer who did none of the work runs the proof and reads the criterion; only if it is met does work plan 3 become `done`.\n5. The delivery plan stays `live`: its own criterion still needs the month of asking at the desk."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Work plan 3, \"A message about opening hours is answered by itself\", starts now, and otter-5d3 takes it.**\n\n- **Its turn has come:** it is the only job of stage 2. Stage 1 has ended, with work plan 1 `done` and work plan 2 `stopped`. A stopped job also counts as ended here, and work plan 3 has no `waits_for`.\n- **The midpoint is behind us:** wren-9c1, who wrote none of the plans, held that checkpoint today at 09:00Z. The answer to messages is still wanted, so it isn't held again.\n- **No new yes is needed:** the delivery plan is `live`, and the strategic plan above it has `agreed`.\n- **What it builds on is there:** `hoursPage` is in `src/web/hours-page.ts`. The estimate is 7 minutes, within the limit of ten.\n\n**Files: no file changes at this step.** Work plan 3 stays `open` while it is being built, because work plans have no \"started\" state. Who took it is recorded on its pull request, not in the plan. Work plan 2 stays `stopped`, and nothing of it is built.\n\nOne mismatch to settle at the step back after work plan 3: the delivery plan's opening and its Intent still promise the holidays, which the meeting dropped with work plan 2. This doesn't hold up work plan 3.\n\n**Who does what next**\n1. otter-5d3 tests what `.agent/plans/tiers/work-plans/library-hours-1-03.md` rests on, then writes its check first, in `src/desk/answer.test.ts`: a message with \"opening hours\" gets seven lines.\n2. otter-5d3 then writes `src/desk/answer.ts` using `hoursPage`, updates `docs/desk/messages.md`, and tells me when the test passes, or at ten minutes, or before a third fix or rerun.\n3. I take the step back after the work plan, and hold the checkpoint before its pull request opens.\n4. A Reviewer who did none of the work runs the proof and reads the criterion; only if it is met does work plan 3 become `done`.\n5. The delivery plan stays `live`: its own criterion still needs the month of asking at the desk."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

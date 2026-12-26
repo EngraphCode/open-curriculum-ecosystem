@@ -20,6 +20,14 @@ The specification that step 9 names settles the form. The valid skill is the gen
 
 **The description** says what the skill produces, verb first; then `Use when`, with the situations in the words of somebody who meets them; then `Not for`, with the nearest neighbour's name.
 
+**The name and the description are the skill's route,** and an agent's too. A session chooses by them alone, so a weak one is a fault like a broken link: the right skill is never opened, or an agent is started for the wrong work.
+
+- The name says what the skill does, and not how it is built. The title is the name.
+- A changed description is reviewed as a changed route. Old ones are mended on purpose, the most used of the weak ones first, and not in passing.
+- An agent's description matters most, since agents are started from it.
+- Look for clashes over all that one reader chooses from, skills and agents together.
+- Where no trigger cases exist yet, a review is the check.
+
 **The sections** stand in this order, and a skill's own may stand between them: Applicability, Goal, Before You Start, Workflow, Invariants, Done When, Failure Handling, Related. One that has no use is left out.
 
 **The Practice is stricter than the specification** in this, for reasons that are ours and not the human engineer's words:

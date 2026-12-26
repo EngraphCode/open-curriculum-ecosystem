@@ -20,6 +20,7 @@ Every pull request, from before it is opened until it is merged and read once mo
 - **Green and clean merges, and you merge it.** The owner: "green and clean PRs get merged, they don't wait on me unless I explicitly say so". It goes by a merge commit, never a squash, as the bot. What a rule or a freeze reserves to the owner stays his. If a merge causes a problem, preventing the next one comes first.
 - **A gate that nobody can name is invented.** Before you say that something holds a pull request, name the rule, and what speaks against your reading. Where two clauses disagree, the owner's later word governs: mend the text, and do not ask him.
 - **Every comment is a claim to verify,** and an open finding comes before new work. After each push the whole reading is out of date: read it all again before you report anything.
+- **Whatever you post says in itself that an agent wrote it, and which one,** since the service shows the account and never who used it. The form is in [`merge-bot`](../../../.agent/reference/merge-bot.md), "Agent actions run as the bot".
 - **The record outlives the merge.** Check each reply before you post it: a false one misleads for good.
 - **A human colleague's attention is the owner's to ask for.** Never request a review from one, assign, mention or question one without the owner's express word. An exception holds for that one time.
 - **The owner is told when it merges,** at that moment. If you arrive later and he has not been told, tell him.

@@ -18,6 +18,10 @@ scripts that run on their own, the validators, the hooks, and `oaksearch`. Hooks
 and 17 to 22 only, because their platform sets the form of the rest. A rule says what a tool does, and
 names no library. A path with no first folder is under `agent-tools/src/`.
 
+**When you design or review anything that agents use** (a command, a watcher, shared state, a check, a hook), weigh
+how it is to use. That it works does not finish it: tests show that a command works, not that an agent will use it
+rightly. No use that looks right may change the wrong thing. A line of success over a wrong write is the worst fault.
+
 **How to use this page now.**
 
 - **A new command** follows the rules as far as the present code allows. The shared parts that some rules

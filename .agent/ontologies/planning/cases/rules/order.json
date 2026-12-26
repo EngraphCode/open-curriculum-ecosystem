@@ -38,6 +38,37 @@
         "from": "state: open\n",
         "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
       }
+    ],
+    "a repair of the size of a delivery plan is live": [
+      {
+        "write": "example/delivery-plans/mend-1.md",
+        "text": "---\nid: d0000001-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the first tool\nstate: live\nkind: bug fix\nrestores:\n  - id: d0000001-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000001-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000001-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000001-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000001-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000001-0000-7000-8000-000000000017\n      plan: d0000001-0000-7000-8000-000000000018\n  - id: d0000001-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000001-0000-7000-8000-00000000001a\n      stopping_criterion: d0000001-0000-7000-8000-000000000015\n  - id: d0000001-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000001-0000-7000-8000-00000000001d\n      pull_request: d0000001-0000-7000-8000-00000000001e\nstages:\n  - id: d0000001-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000001-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000001-0000-7000-8000-000000000023\n            plan: d0000001-0000-7000-8000-000000000018\n---\n\n# Mend the first tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- A household can see what may be borrowed.\n"
+      },
+      {
+        "write": "example/work-plans/mend-1.md",
+        "text": "---\nid: d0000001-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the first tool, the job\nstate: open\nkind: bug fix\nserves:\n  - id: d0000001-0000-7000-8000-000000000030\n    plan: d0000001-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-1.md\ndecisions:\n  - id: d0000001-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000001-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000001-0000-7000-8000-000000000035\n    path: example/shelf/mend-1.md\ncriteria:\n  - id: d0000001-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000001-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the first tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- A household can read what is on the shelf.\n"
+      }
+    ],
+    "the repair waits for the shelf": [
+      {
+        "in": "example/delivery-plans/mend-1.md",
+        "from": "title: Mend the first tool\n",
+        "to": "title: Mend the first tool\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"
+      }
+    ],
+    "the repair and the shelf conflict": [
+      {
+        "in": "example/delivery-plans/mend-1.md",
+        "from": "title: Mend the first tool\n",
+        "to": "title: Mend the first tool\nconflicts_with:\n  - id: {new1}\n    plan: {shelf}\n"
+      }
+    ],
+    "the sign waits for the list by its stage alone": [
+      {
+        "in": "example/work-plans/sign.md",
+        "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+        "to": ""
+      }
     ]
   },
   "cases": [
@@ -211,7 +242,8 @@
             }
           ],
           "also": [
-            "first-work-plan-first at example/delivery-plans/shelf.md"
+            "first-work-plan-first at example/delivery-plans/shelf.md",
+            "starts-too-early at example/work-plans/label.md"
           ]
         },
         {
@@ -320,7 +352,8 @@
             }
           ],
           "also": [
-            "first-work-plan-first at example/delivery-plans/shelf.md"
+            "first-work-plan-first at example/delivery-plans/shelf.md",
+            "starts-too-early at example/work-plans/label.md"
           ]
         },
         {
@@ -341,7 +374,9 @@
             }
           ],
           "also": [
-            "first-work-plan-first at example/delivery-plans/shelf.md"
+            "first-work-plan-first at example/delivery-plans/shelf.md",
+            "starts-too-early at example/delivery-plans/shelf.md",
+            "starts-too-early at example/work-plans/label.md"
           ],
           "says": {
             "example/delivery-plans/book.md": "This plan can never start, since in the end it waits for itself. These wait for each other in a ring: The shelf and its list (example/delivery-plans/shelf.md); The loans book (example/delivery-plans/book.md); and so on round. A plan waits for what its `waits_for` and `measured_by` name, for what its delivery plan waits for, and for every job of the stages before its own. Take out one of these waits, or move a job to another stage."
@@ -357,6 +392,10 @@
               "from": "title: The shelf and its list\n",
               "to": "title: The shelf and its list\nwaits_for:\n  - id: {new1}\n    plan: {book}\n"
             }
+          ],
+          "also": [
+            "starts-too-early at example/delivery-plans/shelf.md",
+            "starts-too-early at example/work-plans/label.md"
           ]
         },
         {
@@ -571,6 +610,502 @@
             "in": "example/work-plans/sign.md",
             "from": "state: open\n",
             "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "starts-too-early",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/mend-1.md"
+          ],
+          "changes": [
+            {
+              "do": "a repair of the size of a delivery plan is live"
+            },
+            {
+              "in": "example/delivery-plans/mend-1.md",
+              "from": "title: Mend the first tool\n",
+              "to": "title: Mend the first tool\nwaits_for:\n  - id: {new1}\n    plan: {book}\n"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/mend-1.md": "This plan is now `live`, and what has to end before it has not: The loans book (example/delivery-plans/book.md) is `named`. Put the `state` back to what it was, or make a new plan `written` or `open`, and go on when that one is `done`. If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/mend-1.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: yielded\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "do": "a repair of the size of a delivery plan is live"
+            },
+            {
+              "do": "the repair waits for the shelf"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/mend-1.md": "This plan is now `live`, and what has to end before it has not: The shelf and its list (example/delivery-plans/shelf.md) is `yielded`. Put the `state` back to what it was, or make a new plan `written` or `open`, and go on when that one is `done`. If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan."
+          }
+        },
+        {
+          "at": [
+            "example/work-plans/mend-1.md"
+          ],
+          "changes": [
+            {
+              "do": "a repair of the size of a delivery plan is live"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the repair waits for the shelf"
+            },
+            {
+              "in": "example/work-plans/mend-1.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/mend-1.md",
+            "example/work-plans/mend-1.md"
+          ],
+          "changes": [
+            {
+              "do": "a repair of the size of a delivery plan is live"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the repair waits for the shelf"
+            },
+            {
+              "in": "example/work-plans/mend-1.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/delivery-plans/mend-1.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: done\n",
+              "to": "state: reopened\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ],
+          "says": {
+            "example/work-plans/sign.md": "This plan is now `done`, and what has to end before it has not: List the tools (example/work-plans/list.md) is `stopped`, and a stopped plan never meets a wait that names it. Put the `state` back to what it was, or make a new plan `written` or `open`, and let it wait for the plan that gives what that one was to give. If this work needs nothing of that one, the wait is not true: take it out where it stands, in this plan or in its delivery plan."
+          }
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "do": "the sign waits for the list by its stage alone"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: By name.\n    measured_by:\n      id: {new8}\n      plan: {list}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/mend-1.md"
+          ],
+          "changes": [
+            {
+              "do": "the sign waits for the list by its stage alone"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "do": "a repair of the size of a delivery plan is live"
+            },
+            {
+              "do": "the repair waits for the shelf"
+            },
+            {
+              "in": "example/work-plans/mend-1.md",
+              "from": "title: Mend the first tool, the job\n",
+              "to": "title: Mend the first tool, the job\nwaits_for:\n  - id: {new2}\n    plan: {list}\n"
+            },
+            {
+              "in": "example/work-plans/mend-1.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "do": "the sign waits for the list by its stage alone"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ],
+          "says": {
+            "example/work-plans/sign.md": "This plan is now `done`, and what has to end before it has not: List the tools (example/work-plans/list.md) is `open`. Put the `state` back to what it was, or make a new plan `written` or `open`, and go on when that one is `done` or `stopped`. It stands in an earlier stage of the delivery plan."
+          }
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          }
+        ],
+        [
+          {
+            "do": "the list was stopped"
+          },
+          {
+            "do": "the sign waits for the list by its stage alone"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: done\n",
+            "to": "state: reopened\n"
+          }
+        ],
+        [
+          {
+            "do": "a repair of the size of a delivery plan is live"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "the repair waits for the shelf"
+          }
+        ],
+        [
+          {
+            "do": "the sign waits for the list by its stage alone"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "the list was stopped"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: done\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "do": "a repair of the size of a delivery plan is live"
+          },
+          {
+            "do": "the repair waits for the shelf"
+          }
+        ],
+        [
+          {
+            "do": "a repair of the size of a delivery plan is live"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "title: The shelf and its list\n",
+            "to": "title: The shelf and its list\nwaits_for:\n  - id: {new1}\n    plan: d0000001-0000-7000-8000-000000000010\n"
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: yielded\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "conflicting-both-live",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/mend-1.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "a repair of the size of a delivery plan is live"
+            },
+            {
+              "do": "the repair and the shelf conflict"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/mend-1.md": "This plan is made `live`, and The shelf and its list (example/delivery-plans/shelf.md), which is `live`, conflicts with it, so the two cannot run at once. Put the `state` back to what it was, or make a new plan `written`, and make it `live` when that one is `live` no more. If the two no longer change one place, take `conflicts_with` out where it stands, in this plan or in that one."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/mend-1.md"
+          ],
+          "changes": [
+            {
+              "do": "a repair of the size of a delivery plan is live"
+            },
+            {
+              "in": "example/delivery-plans/mend-1.md",
+              "from": "state: live\n",
+              "to": "state: written\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "title: The shelf and its list\n",
+              "to": "title: The shelf and its list\nconflicts_with:\n  - id: {new1}\n    plan: d0000001-0000-7000-8000-000000000010\n"
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/mend-1.md",
+              "from": "state: written\n",
+              "to": "state: live\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "do": "a repair of the size of a delivery plan is live"
+            },
+            {
+              "do": "the repair and the shelf conflict"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: yielded\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: yielded\n",
+              "to": "state: live\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: yielded\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "do": "a repair of the size of a delivery plan is live"
+          },
+          {
+            "do": "the repair and the shelf conflict"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "a repair of the size of a delivery plan is live"
+          },
+          {
+            "do": "the repair and the shelf conflict"
+          },
+          {
+            "in": "example/delivery-plans/mend-1.md",
+            "from": "state: live\n",
+            "to": "state: written\n"
+          }
+        ],
+        [
+          {
+            "do": "a repair of the size of a delivery plan is live"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "the repair and the shelf conflict"
           }
         ]
       ]

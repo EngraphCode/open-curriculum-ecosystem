@@ -5,7 +5,8 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pu
 ## Phase 1 — Before opening
 
 1. **Before you open, if you are behind, fetch and merge `origin/<default>`.** Run `git remote set-head origin --auto`
-   and read the name from `git symbolic-ref --short refs/remotes/origin/HEAD`; never type it from memory. After that,
+   and read the name from `git symbolic-ref --short refs/remotes/origin/HEAD`; never type it from memory. In a clone of one branch,
+   ask `git ls-remote --symref origin HEAD`. After that,
    merge it in only as [Running a merge](running-a-merge.md) says, to cure [a conflict or a
    check](a-check-that-is-not-green.md), with [the records of a review](asking-for-a-review.md), or where a rule
    orders it, as on a coordination branch; never merely because you push. Never rebase, pushed or not, whatever a handoff or a plan says. The owner: "anything

@@ -35,9 +35,8 @@ diagnosis path: compare `started` against `result` counts in the run's
 running. The cure: `TaskStop` the run, edit the prompt to name the held
 command classes as forbidden (say what the trial would be and mark the
 claim unverified instead), and resume with `resumeFromRunId`, which returns
-every cached agent instantly. The doctrine side, that research prompts name
-the held classes, lives in the
-[fleet-design-review rule](../rules/fleet-design-review-before-expensive-fleets.md);
+every cached agent instantly. That each prompt names them before launch is step 5 of
+["Start a Fleet"](../sub-agents/roles-and-agents.md#start-a-fleet);
 expensive trials belong to the main seat or an explicitly isolated worktree
 agent, never to a verifier.
 

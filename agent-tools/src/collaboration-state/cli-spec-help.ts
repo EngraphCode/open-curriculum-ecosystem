@@ -80,7 +80,7 @@ export const commsPeerLivenessHelp =
   'active <4m / offline 4-10m / retired >=10m, most-stale-first; read-only, ' +
   'no identity seed; --now defaults to the real wall clock and is accepted ' +
   'only for deterministic tests/replay. Pull side of peer heartbeat-silence ' +
-  'detection — see liveness-heartbeat-cron.md for the Monitor/poll alert ' +
+  'detection — see .agent/reference/comms-watch-mechanism.md for the Monitor/poll alert ' +
   'recipe; treat output as input-to-verify, never an auto-retirement verdict; ' +
   'the identity column renders the visual-disambiguator token — display-only, ' +
   'never the --to-session-prefix value)';

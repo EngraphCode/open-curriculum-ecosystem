@@ -2,19 +2,20 @@
 
 Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this in the cases that step 7 of the reading order names.
 
+Before you start several agents for one question, go through "Start a Fleet" in `.agent/sub-agents/roles-and-agents.md`
+too.
+
 ## 6a. Collaborating human (resolve, don't assume)
 
 Nothing in a session may assume who the human collaborator is — the
 estate serves any user on any machine (`principles.md` §Any User, Any
 Machine). Resolve the collaborating human at session open,
-derive-first per
-[`read-before-asking`](../../../rules/read-before-asking.md), with
+from what can be read before you ask, with
 `git config user.name` and `git config user.email`, each in a call of its own.
 
 1. **Local git identity is the default answer** — zero interaction
    cost and present in every checkout. It resolves nothing when it
-   names a bot or shared credential (see
-   [`identify-as-agent-under-shared-credentials`](../../../rules/identify-as-agent-under-shared-credentials.md));
+   names a bot or shared credential;
    and it is config, not authentication, so treat it as a default,
    never proof.
 2. **A per-user-authenticated service is the authoritative

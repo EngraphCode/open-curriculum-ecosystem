@@ -4,6 +4,8 @@ Part of [the `start-right` skill](../SKILL.md). Read this when the environment c
 
 ## Environment Classification
 
+On this host use the platform's own coordination, and none of the estate's.
+
 Before choosing the mode (`choosing-the-mode.md`) or any team command, use the tri-state classification in
 `.agent/skills/references/cloud-environment-routing.md`. When it selects ChatGPT Work,
 the team route's visibility preconditions cannot be met from that host: the
@@ -18,8 +20,6 @@ ownership change and overlapping source work would follow. It proceeds only on
 a task-scoped lane assigned to it alone, solo under the Work profile, and its
 first message declares that it holds no canonical visibility; a coordinator who
 hears such a seat treats it as one without canonical visibility and routes
-nothing to it
-([`agent-state-observable`](../../../../.agent/rules/agent-state-observable.md),
-[`silence-is-never-liveness`](../../../../.agent/rules/silence-is-never-liveness.md)). Every
+nothing to it. Every
 “run” or “execute” in this skill is conditional on the selected profile permitting that
 command. Detector error is a stop, not a fall-through.

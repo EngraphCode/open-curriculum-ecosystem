@@ -21,6 +21,18 @@ more straight after recording it (seats opened at the same moment see each
 other only then), and proceed without broadcasts.
 The solo test and what follows from it are stated once, in
 [`choosing-the-mode.md`](choosing-the-mode.md); a seat making a thorough start applies the same test.
+
+Three moments are missed most. A session that began by only reading records its claim before the first edit
+too: a review turns into edits, and nobody else can see that the files are taken. A new worktree and its claim
+are one step. Work that grows past the claim widens it before that edit. Take a chain of small requests as work
+from the first of them: ground yourself and record your claim then, however small it is.
+
+An area is a path, a plan, a decision record, a workspace or a git surface. Find yours from the landing target
+and the plan that it names, and not from memory; slightly too wide is better than too narrow. Change claims and
+other shared JSON only by their command, or by a small edit where there is none, and never write the whole file.
+When the human engineer closes a claim in an agent's place, write that closure by hand with the kind
+`owner_forced`, and cite their direction: `claims close` records only `explicit`.
+
 On overlap, consult the shared communication log and any
 open decision-thread and escalation files before deciding whether to
 proceed, ping, append a decision thread, request a sidebar, record a
@@ -86,6 +98,10 @@ developer context, but the preflight command remains the correctness check.
 A session's prefix lasts and its name can change. Where the two do not agree in a record or a
 message, say so there or in your hand-back, change no row for it, and go on; the work is the
 prefix's. For a session that is gone and has no id, cite the prefix and not the name.
+Where two live sessions share a first name, everybody writes the full names.
+
+Call another agent "they" on every surface, unless that agent has itself declared other pronouns. Keep a
+declaration where later sessions see it, and mend a wrong pronoun wherever you find it.
 
 Before staging or committing, which a Coordinator leaves to a delegate, use the always-active commit skill. Commit in a
 worktree: the primary checkout stays on the default branch, and the hook refuses

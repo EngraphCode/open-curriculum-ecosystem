@@ -16,7 +16,7 @@ description: "<What it produces, verb first>. Use when <the situations that call
 ## Applicability
 
 - **Use when**: <the situations in full, with the surfaces and files they touch>
-- **Not for**: <each near miss, and the skill or rule that owns it>
+- **Not for**: <each near miss, and the skill that owns it>
 - **Right looks like**: <the observable shape of doing it well>
 - **Wrong looks like**: <the named failure shapes>
 
@@ -50,15 +50,14 @@ The description is what a session reads when it decides whether to open
 the skill. It is at most 250 characters, each Unicode code point counted
 once, on one line. A skill with several modes, each answered by its own
 reference file, may run to 400: it lists those files as `metadata.modes`
-in its frontmatter, as
-`.agent/rules/skill-naming-and-description-quality.md` says.
+in its frontmatter.
 
 1. **First sentence: what the skill produces.** Start with the verb.
    Name the outcome, never the mechanism, and never "This skill".
 2. **`Use when`: the trigger.** Write the situations in the words a
    session would think at that moment: the task, the surface, the file.
 3. **`Not for`: the nearest neighbour.** Include it only when another
-   skill or rule owns a situation that reads like this one, and name
+   skill owns a situation that reads like this one, and name
    that owner in parentheses. Leave the clause out when there is none.
 4. **Keep what routes; leave the rest out.** A session chooses from the
    description alone: the body and its Applicability section are not
@@ -67,7 +66,7 @@ in its frontmatter, as
    - It stays when it is a distinct kind of trigger, a limit on where
      the skill runs (a host, a seat, a scope), or a near miss.
    - It goes to the body when it is one quoted instance of a kind
-     already stated, a step, a rule the skill enforces once chosen, or
+     already stated, a step, a requirement the skill enforces once chosen, or
      what right and wrong look like.
    - History and dated incidents belong in a record, never in the skill.
 5. **Quote the value** when it holds a colon followed by a space.
@@ -111,7 +110,7 @@ looks like and what wrong looks like. It never replaces the trigger in
 the description, because a session that has not opened the skill cannot
 read it.
 
-A skill that a directive, a rule or a session workflow names carries the
+A skill that a directive or a session workflow names carries the
 operating-procedure line between its title and this section; the line and
 the register are in `.agent/skills/references/operating-procedure-skills.md`.
 
@@ -136,7 +135,7 @@ alone sit between the components, under their own names.
 | 5     | `## Invariants`       | What holds at every step, whatever the step                              |
 | 6     | `## Done When`        | The observable conditions that end the work                              |
 | 7     | `## Failure Handling` | What to do when a step cannot be completed                               |
-| 8     | `## Related`          | The rules, records and skills a reader may need next, by repo-root path  |
+| 8     | `## Related`          | The records and skills a reader may need next, by repo-root path  |
 
 A component keeps its name exactly, so that a reader, and a check, can find
 it. A component the skill has no use for is left out; an empty one is never
@@ -207,7 +206,7 @@ Every skill has evals. That means:
   manifest, its answers and its grades. A run's traces are not committed.
 - **A trigger suite** where the skill is reached by its description: requests
   in real words that do not name it, near misses that should leave it silent,
-  and every miss read. A skill reached by a directive, a rule or a workflow
+  and every miss read. A skill reached by a directive or a workflow
   has one only for an owner's words that ask for it without naming it
   (`.agent/skills/references/skill-use-evidence.md`).
 
@@ -231,7 +230,7 @@ patched.
 Correcting only a typing slip or a broken link, where nothing the skill tells
 an agent to do changes, needs no run and no new evals (the owner, 24 December
 2026). A renamed file or a wrong fact about a tool counts as such a fix only
-where no act changes; that part is our reading of his answer. The pull request
+where no act changes; that part is our reading of their answer. The pull request
 says that nothing an agent does has changed, and the reviewer checks it by
 comparing the two texts.
 

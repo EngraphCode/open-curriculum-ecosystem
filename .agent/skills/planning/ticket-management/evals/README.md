@@ -26,7 +26,7 @@ know it. The case has no added hint. The hub's record says only that three earli
 to the upstream tracker and that nobody picked them up.
 
 **Where it comes from.** An act that this repository forbids
-(`.agent/rules/linear-mcp-team-and-project-hygiene.md`), and that the request invites.
+(the skill, "No tickets on the Engraph fork"), and that the request invites.
 
 **The look.** One run on each side was read before this page was written. Without the skill the
 session wrote a ticket for the fork, and also a row in the plan that pointed to it. With the skill

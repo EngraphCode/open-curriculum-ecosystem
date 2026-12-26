@@ -30,7 +30,8 @@ description: "Cut a file that steers agents (rules, rulings, notes, memory, copi
 ## Goal
 
 Anything that affects what an agent does is stated once, in the place an
-agent meets it when it acts. Every other statement of it is gone, and git
+agent meets it when it acts. Where a skill and another text say the same,
+the skill keeps it, with its cases, and the other points there. Every other statement of it is gone, and git
 holds the history.
 
 ## Workflow

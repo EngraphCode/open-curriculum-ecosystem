@@ -728,7 +728,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   them). The call binds the seat's registered platform and model, and a mismatch refusal
   reads like an identity collision (2026-07-29).
 - **`comms send` can exit 1 after a durable write, or print usage and write nothing**: run
-  the `comms list` sweep of `comms-all-channels-watcher` before any retry, and never judge by the
+  the `comms list` sweep of `comms-watch-mechanism.md` before any retry, and never judge by the
   exit code alone (2026-07-30).
 - **macOS's `patch` with no terminal reverses a hunk the target already holds**: its prompt
   "Assume -R? [y]" defaults to yes (patch 2.0-12u11-Apple; GNU patch defaults to no and skips

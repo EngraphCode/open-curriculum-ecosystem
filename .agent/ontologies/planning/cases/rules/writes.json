@@ -445,6 +445,9 @@
           },
           {
             "agree": "example/delivery-plans/shelf.md"
+          },
+          {
+            "mainHeldThis": true
           }
         ],
         [
@@ -455,6 +458,9 @@
             "in": "example/delivery-plans/more-1.md",
             "from": "title: More of it 1\n",
             "to": "title: More of it 1\nconflicts_with:\n  - id: {new1}\n    plan: {shelf}\n"
+          },
+          {
+            "mainHeldThis": true
           }
         ],
         [

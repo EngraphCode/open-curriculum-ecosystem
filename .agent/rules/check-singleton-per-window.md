@@ -110,11 +110,11 @@ their own sweeps under
 
 ## Composition
 
-- [`agent-state-observable`](agent-state-observable.md) — agent
+- `agent-state-observable` — agent
   state changes (including in-flight gate runs) must be observable
   to peers. This rule names a specific observable: the in-flight
   check broadcast.
-- [`use-agent-comms-log`](use-agent-comms-log.md) — the broadcast
+- `use-agent-comms-log` — the broadcast
   is a standard comms event; no new transport.
 - `monitor-branch-touched-files` —
   peers observe the comms stream; the singleton convention rides on

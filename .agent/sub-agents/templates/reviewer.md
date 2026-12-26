@@ -52,20 +52,14 @@ When reviewing, always ask:
 
 <!-- component: behaviours/read-first -->
 
-Read and apply all Principles all the time.
-
-`.agent/directives/principles.md`
-
-Every agent MUST read and internalise these documents before performing any review, design, or analysis work:
+Before any review, design or analysis, read these two: they hold what this project judges its work by.
 
 | Document | Purpose |
 |----------|---------|
 | `.agent/directives/AGENT.md` | Core directives, the documentation index and the pointer to the reviewer roster |
 | `.agent/directives/principles.md` | Authoritative project rules and quality expectations |
 
-Reading requirements are not optional. They exist because review quality depends on understanding the project's specific rules and philosophy.
-
-**Reading is not enough.** Reflect on the guidance. Apply it.
+**Reading is not enough.** Reflect on the guidance, and apply it to the work in front of you.
 
 <!-- /component -->
 

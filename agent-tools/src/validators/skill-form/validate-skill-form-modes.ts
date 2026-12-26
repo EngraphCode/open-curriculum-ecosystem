@@ -2,8 +2,7 @@
  * The modes a skill declares, and the standards the declaration is held to.
  *
  * @remarks
- * The estate's rule (`.agent/rules/skill-naming-and-description-quality.md`)
- * gives a skill's `description` 250 characters, and 400 where the skill has
+ * This repository gives a skill's `description` 250 characters, and 400 where the skill has
  * several modes: one skill that answers several distinct requests, each by its
  * own reference file. A skill says so in its frontmatter, under the
  * specification's free `metadata` map: `metadata.modes` holds the path of each

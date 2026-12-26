@@ -14,7 +14,7 @@ import {
 
 const REPO_ROOT = '/repo';
 const AGENTS_PATH = 'AGENTS.md';
-const CANONICAL_RULE_PATH = '.agent/rules/use-monitor-for-event-driven-wake.md';
+const CANONICAL_SOURCE_PATH = '.agent/reference/comms-watch-mechanism.md';
 const SOURCE_PROJECTION_START = '<!-- CODEX_TEAM_ALERT_BOOTSTRAP_SOURCE_START -->';
 const SOURCE_PROJECTION_END = '<!-- CODEX_TEAM_ALERT_BOOTSTRAP_SOURCE_END -->';
 const PROJECTION = `## Codex team-session alert bootstrap
@@ -118,7 +118,7 @@ describe('Codex team-alert projection generation', () => {
     };
 
     const failure = unwrapErr(await generateTeamAlertBootstrap(REPO_ROOT, io));
-    expect(failure.message).toBe(`Cannot read canonical rule ${CANONICAL_RULE_PATH}`);
+    expect(failure.message).toBe(`Cannot read canonical source ${CANONICAL_SOURCE_PATH}`);
     expect(failure.cause).toBe(sourceError);
   });
 
@@ -131,7 +131,7 @@ describe('Codex team-alert projection generation', () => {
     };
 
     const failure = unwrapErr(await generateTeamAlertBootstrap(REPO_ROOT, io));
-    expect(failure.message).toBe(`Cannot read canonical rule ${CANONICAL_RULE_PATH}`);
+    expect(failure.message).toBe(`Cannot read canonical source ${CANONICAL_SOURCE_PATH}`);
     expect(failure.cause).toBe(sourceError);
   });
 

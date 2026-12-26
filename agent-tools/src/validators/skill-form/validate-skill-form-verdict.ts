@@ -27,8 +27,8 @@ const GUIDANCE =
   'Each line names the file, the standard, what was measured and the limit. The limits on ' +
   '`name` and `compatibility` are those of the Agent Skills specification ' +
   '(https://agentskills.io/specification), the name judged with the estate prefix a platform ' +
-  "loads it under. The limits on `description` are the estate's own, in " +
-  '.agent/rules/skill-naming-and-description-quality.md: 250 characters, and 400 for a skill ' +
+  "loads it under. The limits on `description` are the estate's own, since " +
+  'a session chooses by it from one list of all skills: 250 characters, and 400 for a skill ' +
   'whose `metadata.modes` names two or more of its files; `evals/evals.json` is the eval home of ' +
   '.agent/directives/validation-strategy.md. For a skill, edit its file until it is inside ' +
   'the limit: this validator has no exemption. For the number of skills, do what the ' +

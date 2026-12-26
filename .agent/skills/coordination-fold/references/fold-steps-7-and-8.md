@@ -4,7 +4,7 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this once t
 settlement push, precondition 2 in [`fold-start.md`](fold-start.md) is run.
 
 7. Arm a settle watch (Monitor) whose filter is loud on EVERY terminal
-   state (`silence-is-never-liveness`). Full condition = the verdict
+   state, since a dead watch and a quiet one look the same. Full condition = the verdict
    `merge-bot merge` acts on, SETTLE-READY, which a fold meets as any pull
    request does: every reported check green, required by the default
    branch's rules or not; every status context those rules require green by

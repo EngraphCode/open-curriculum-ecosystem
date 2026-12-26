@@ -1,7 +1,7 @@
 ---
 name: author-rules
 classification: active
-description: "Write or change a rule under `.agent/rules/` to the estate's standard for structure, size, content, declaration and checks. Use when minting a rule, editing a rule's body or frontmatter, moving a rule between core and situational, or reviewing a rule someone else wrote. Good looks like a standing invariant stated in the rule's opening lines, with its frontmatter declaration, the decision it operationalises, and its adapters and index row rendered by `pnpm portability:fix`. Bad looks like a multi-step procedure filed as a rule, history or dated incidents in the body, an exception clause, a fact that is true of one checkout only, or a hand-edited adapter. Not for choosing which lever a capability takes (the rule `capability-landing-decision-procedure` decides that), for a clause that belongs in an existing decision record (`new-rule-vs-pdr-clause`), or for skills (`author-skills`)."
+description: "Write or change a rule under `.agent/rules/` to the estate's standard for structure, size, content, declaration and checks. Use when minting a rule, editing a rule's body or frontmatter, moving a rule between core and situational, or reviewing a rule someone else wrote. Good looks like a standing invariant stated in the rule's opening lines, with its frontmatter declaration, the decision it operationalises, and its adapters and index row rendered by `pnpm portability:fix`. Bad looks like a multi-step procedure filed as a rule, history or dated incidents in the body, an exception clause, a fact that is true of one checkout only, or a hand-edited adapter. Not for choosing which lever a capability takes, for a clause that belongs in an existing decision record, or for skills (`author-skills` holds all three)."
 ---
 
 # Author Rules
@@ -22,10 +22,11 @@ differ.
 ## Before Writing
 
 1. **Check that it is a rule.** Follow
-   `.agent/rules/capability-landing-decision-procedure.md`. A rule carries a standing
+   `.agent/skills/lever-authoring/author-skills/references/where-a-requirement-goes.md`. A rule carries a standing
    invariant. A multi-step procedure is a skill (`author-skills`). A procedure that must
    always be in force lands as a skill and a paired rule, each pointing at the other.
-2. **Check that it is a new rule.** Follow `.agent/rules/new-rule-vs-pdr-clause.md`.
+2. **Check that it is a new rule.** Follow step 2 of
+   `.agent/skills/lever-authoring/author-skills/SKILL-CANONICAL.md`.
    Where two homes look plausible, the cheaper comes first: the skill, role template,
    check or code that is open when it matters, then a clause in an existing decision record, then a new rule, then a new decision record.
 3. **Check that no rule says it already.** Search `RULES_INDEX.md` and the rule bodies.
@@ -46,8 +47,8 @@ Command, or Sub-agent, and the closed shape of its declaration is
   rule is `situational` only when one can: a file surface, a tool call, a session shape,
   or a ceremony skill that always runs. A trigger that depends on the seat noticing its
   own situation is not a trigger. A move between the two classes is decided by the test
-  for a new rule (`.agent/rules/new-rule-vs-pdr-clause.md`), and its commit explains the
-  change.
+  for a new rule (step 2 of `.agent/skills/lever-authoring/author-skills/SKILL-CANONICAL.md`),
+  and its commit explains the change.
 - **The title is followed by the Operationalises line**, which names the decision
   records (ADRs or PDRs) the rule puts into practice.
 - **The opening of the body carries the whole instruction**: the command, the ordering
@@ -66,7 +67,7 @@ that `pnpm portability:check` enforces, and every rule's row counts towards it.
 
 ### Content
 
-The landing checks of `.agent/rules/capability-landing-decision-procedure.md` bind a rule
+The checks of `.agent/skills/lever-authoring/author-skills/SKILL-CANONICAL.md` bind a rule
 as they bind a skill. The first two bullets below are theirs, in brief.
 
 - **Current requirements only.** State what is required now. Dated incidents, worked
@@ -76,10 +77,10 @@ as they bind a skill. The first two bullets below are theirs, in brief.
   route this checkout's identity configuration names"). Which bot, which credential and
   which named model are facts about one checkout or one operator.
 - **No exceptions.** A rule holds in every case it governs
-  (`.agent/rules/rules-have-no-exceptions.md`). When a case does not fit, rewrite the
+  (step 10 of `.agent/skills/lever-authoring/author-skills/SKILL-CANONICAL.md`). When a case does not fit, rewrite the
   single statement until it covers the case.
-- **Name and description meet `.agent/rules/skill-naming-and-description-quality.md`.**
-  The description is the routing surface. It serves the three targets that rule sets:
+- **Name and description meet `.agent/skills/lever-authoring/author-skills/references/what-a-skill-may-hold.md`.**
+  The description is the routing surface. It serves the three targets that page sets:
   discovery, applicability (a use-when and a do-not-use-when), and what right and wrong
   look like.
 - **Positive statement.** Say what the seat does. A rule that names a removed idea in
@@ -92,7 +93,7 @@ as they bind a skill. The first two bullets below are theirs, in brief.
 
 A rule takes no evaluation suite. Of the levers, only a skill carries evals, so substance
 that must be tested against behaviour is homed in a skill and the rule points at it
-(`.agent/rules/capability-landing-decision-procedure.md` §Overlap and de-duplication). In
+(`.agent/skills/lever-authoring/author-skills/SKILL-CANONICAL.md`). In
 place of evals, a rule is read by a reviewer when it lands.
 
 ### Scripts

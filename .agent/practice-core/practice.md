@@ -329,7 +329,7 @@ shape per PDR-024.
 ## The Review System
 
 Specialist sub-agents provide targeted review after non-trivial changes. The
-canonical `invoke-code-experts` rule owns the roster, triage, timing, and
+host's reviewer catalogue owns the roster, triage, timing, and
 depth model. Larger rosters should use a gateway pattern: route by change
 profile, state `focused` vs `deep`, and reintegrate delegated findings before
 completion. The practice-index bridge should list installed roles or say the layer is

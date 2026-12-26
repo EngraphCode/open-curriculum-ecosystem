@@ -589,6 +589,9 @@
               "from": "{{what the proof runs}}",
               "to": "        runs: example/tests/loans.test.ts\n"
             }
+          ],
+          "also": [
+            "starts-too-early at example/work-plans/list.md"
           ]
         },
         {
@@ -986,6 +989,11 @@
           }
         ],
         [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
           {
             "place": "example/tests/loans.test.ts"
           },

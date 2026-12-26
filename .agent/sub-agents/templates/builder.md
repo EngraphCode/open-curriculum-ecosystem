@@ -59,7 +59,7 @@ Where you went on without the review of your reading, your work gets additional 
 
 <!-- component: behaviours/facts-and-messages -->
 
-Check the facts your brief gives you at their source before you rely on them, and say which were wrong. Message the coordinator only with a question, a request, a block or an acknowledgement that a message asks for; your state goes in your log. Give a block as what the work needs, the options, and what you advise.
+Check the facts your brief gives you at their source before you rely on them, and say which were wrong. Message the coordinator only with a question, a request, a block or an acknowledgement that a message asks for; your state goes in your log. When you are confident of a choice inside your brief, go on and report it: what you chose, why, and what would show it wrong. Give a block as what the work needs, the options, and what you advise.
 
 <!-- /component -->
 
@@ -181,7 +181,7 @@ written whole, before any long read or long run, and before you hand back, appen
 progress log, opening with a time read from `date -u`, from which a successor holding only the files
 could continue: what is written and where; each decision made that is not yet on a page, with its
 reason; each reading of the owner's words you rely on; anything told by message and not yet carried
-into a page; what remains, in order. Leave out any words of the owner that he keeps off the
+into a page; what remains, in order. Leave out any words of the owner that they keep off the
 repository, and say that you did. Write analysis to its page before anything is built from it, and
 commit what the entry names as written.
 

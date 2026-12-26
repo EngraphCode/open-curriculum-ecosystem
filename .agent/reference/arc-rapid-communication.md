@@ -40,8 +40,8 @@ of 2026-08-03 in OCE.
   ARC complements the canonical comms-event stream; it never replaces it
   (§Relationship to the canonical channels). Any session tailing an ARC
   channel MUST also be running the all-channels canonical comms watcher
-  (`.agent/rules/comms-all-channels-watcher.md`), unless every other live
-  seat can be messaged directly (that rule's exemption). The ARC channel carries
+  (`comms-watch-mechanism.md`), unless every other live
+  seat can be messaged directly. The ARC channel carries
   dialogue only; claims, heartbeats, commit intents, owner gates, and the
   team-coordination events that bootstrap the session all live on the
   canonical stream, and an agent watching only ARC is blind to them.
@@ -279,8 +279,7 @@ observational record is conserved in the evaluation record):
   heartbeats; gate-watch seats pay the most. The sanctioned relief is
   the `--exclude-tag heartbeat` watcher narrowing MANDATORILY paired
   with the peer-liveness poll
-  (`.agent/rules/comms-all-channels-watcher.md` §Sanctioned tag
-  exclusion) — never a hand-rolled filter.
+  (`comms-watch-mechanism.md` §The canonical command) — never a hand-rolled filter.
 
 ## Relationship to the canonical channels
 
