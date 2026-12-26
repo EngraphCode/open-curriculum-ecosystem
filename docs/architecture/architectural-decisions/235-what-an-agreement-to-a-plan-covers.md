@@ -24,13 +24,15 @@ beside them in `queries/rules/`. What they decide:
    work below it. An agreement to the vision or to an initiative starts no work.
 2. **Some upkeep of a thing in use needs none:** the answer to a critical advisory, of any size, and a bug fix or
    maintenance that is one work plan or one job card by itself. The plans command lists what goes ahead so.
-   Upkeep of a criterion rests on the agreement to the strategic plan that holds it.
+   Upkeep of a criterion rests on the agreement to the strategic plan that holds it. Upkeep that is one work plan by
+   itself may have an agreement of its own instead. A job card can hold none.
 3. **The agreement is a time and a mark.** The mark is worked out from what the plan states, not from how its file
-   is typed. It covers everything but the `state` and the `requests`.
+   is typed. It covers everything but the `state` and the `requests`, and for an outline what point 5 says.
 4. **A changed text ends the agreement.** Either the old text is put back, or the human engineer agrees to the new
    one. A new agreement has a later time and an `id` of its own, and none moves to another plan.
 5. **An outline can be agreed.** A delivery plan that is only `named` may be agreed as it is. Once `main` has that
-   agreement, the plan may be written out under it, as long as the outline stays the same.
+   agreement, the plan may be written out under it, as long as the outline stays the same: its title, its parent, its
+   place, its intent and the criteria that it advances.
 6. **Some steps ask again, though the text is the same.** To stop an agreed plan, or to set it aside, takes a new
    agreement. So does ending an initiative, or opening a strategic plan again that was done.
 7. **The check refuses, and work stops.** It refuses started work with no agreement, finished work too, a text that
@@ -65,8 +67,9 @@ beside them in `queries/rules/`. What they decide:
 - The ontology can move to another address, and every agreement stands.
 - A changed definition of a term is not in the mark. Whoever reviews a change to the ontology looks for what it does
   to agreed plans.
-- What is written out under an agreed outline is not compared with the agreement. A reader has to see whether it is
-  still what was agreed.
+- What is written out under an agreed outline is not compared with the agreement. Nor is the rest of what a `named` plan
+  has to state already, such as its kind, its summary and its own criteria. The check passes a change to these, so a
+  reader has to look for one.
 - The check sees a time and a mark. It cannot see who gave the agreement, or whether they saw this text. A reader
   compares it with the record of their words.
 - The check cannot tell a repair from new work that is called one from the start. The Coordinator says which it is,
