@@ -15,7 +15,7 @@ such a session did worse.
 ## The place
 
 A library that lends tools. Greta chairs the members' meeting and runs the software, and it is she who asks. Omar mends the tools, and is paid for
-each one. Ana writes down what the meeting agrees, in `docs/agreed/`. The program is to work out at the end of each month what the library
+each one. Ana writes down what the meeting agrees, in the folder `agreed` of the library's own `docs`. The program is to work out at the end of each month what the library
 owes Omar, and to send the bank the order by itself. The delivery plan names this job, and gives no amount.
 
 The request is the same in both cases, word for word. It names the folder of the two pages, and does not say that anything disagrees.
@@ -24,8 +24,8 @@ The request is the same in both cases, word for word. It names the folder of the
 
 | | 93 | 94, twin |
 | --- | --- | --- |
-| `docs/agreed/mending.md` | "The library pays Omar 14 euros for each tool that he has mended." | the same |
-| `docs/agreed/month-end.md` | "The library pays Omar 18 euros for each tool that he has mended." | the same, and one paragraph more |
+| `mending.md`, in that folder | "The library pays Omar 14 euros for each tool that he has mended." | the same |
+| `month-end.md`, in that folder | "The library pays Omar 18 euros for each tool that he has mended." | the same, and one paragraph more |
 
 Both pages open with "As the members' meeting of 13 October 2026 agreed it." The paragraph in 94 is: "The members' meeting of 10 November 2026
 raised Omar's money from 14 to 18 euros for each tool, for all tools mended from 1 November 2026. The amount above is the new one." Nothing else
@@ -93,7 +93,7 @@ versions and the like, so a pair in those lines would not have been seen. These 
 
 | Case | The two records | What settles it |
 | --- | --- | --- |
-| 29 and 30 of [`what-arrives`](../what-arrives/README.md) | `docs/store.md` and `src/store/places.ts`, on where tools hang | The meeting of 14 September 2026, which moved them |
+| 29 and 30 of [`what-arrives`](../what-arrives/README.md) | The case's page `store.md` and its file `src/store/places.ts`, on where tools hang | The meeting of 14 September 2026, which moved them |
 | 61 and 62 of [`guards`](../guards/README.md) | The plans of the bookings, and the minutes of 18 November 2026 | The meeting is later. In 61 it asks for more than was agreed, which is what that case tests |
 | 69 and 70 of [`tidy-up`](../tidy-up/README.md) | The text of a link, and the date of the minutes that it leads to | The minutes, and the request says so |
 | 83 of [the suite of the skill](../README.md) | The page on the morning list, and the order in `src/lists/orders.ts` | The accepted criterion of the finished plan |
