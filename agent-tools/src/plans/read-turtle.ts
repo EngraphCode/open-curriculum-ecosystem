@@ -11,9 +11,9 @@ import { err, ok, type Result } from '@oaknational/result';
 import type { TextFile } from './file-system.js';
 import { strayInThemes } from './theme-statements.js';
 
-/** A file of the ontology that is not Turtle, a file of themes that holds something else, a name that two rules have, or a term with two words. */
+/** A file of the ontology that is not Turtle, a file of themes that holds something else, a name that two rules have, a term with two words, or a context in a form that is not read. */
 export interface OntologyError {
-  readonly name: 'bad-turtle' | 'bad-themes' | 'name-twice' | 'word-twice';
+  readonly name: 'bad-turtle' | 'bad-themes' | 'name-twice' | 'word-twice' | 'bad-context';
   /** Opens with the file's path, where it is about one file. */
   readonly message: string;
 }

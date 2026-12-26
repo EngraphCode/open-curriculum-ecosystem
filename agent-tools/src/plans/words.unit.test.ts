@@ -53,4 +53,37 @@ describe('a context', () => {
       oneWordEach(JSON.stringify({ '@context': { title: `${TERM}title`, part: inPart } })).ok,
     ).toBe(true);
   });
+
+  it.each<[string, Readonly<Record<string, unknown>>]>([
+    ['another word', { urgency: 'priority' }],
+    ['another word, as its `@id`', { urgency: { '@id': 'priority' } }],
+    ['a prefix', { plans: TERM, urgency: 'plans:priority' }],
+    ['an address that an author could type a name after', { plans: TERM }],
+    ['a prefix in the word itself', { 'plans:priority': { '@type': '@id' } }],
+    ['a whole address as the word', { [`${TERM}priority`]: { '@type': '@id' } }],
+    ['no address', { priority: {} }],
+    ['nothing', { priority: null }],
+    ['a link that is read backwards', { urgency: { '@reverse': `${TERM}priority` } }],
+    ['a vocabulary that gives each word an address', { '@vocab': TERM }],
+    ['another context, by its address', { '@import': 'https://example.test/more.jsonld' }],
+    ['a list of contexts', { part: { '@id': `${TERM}part`, '@context': [{ a: `${TERM}a` }] } }],
+  ])('is refused where a word stands for %s', (_what, more) => {
+    const text = JSON.stringify({ '@context': { priority: `${TERM}priority`, ...more } });
+    const inPart = { part: { '@id': `${TERM}holds`, '@context': more } };
+
+    expect(unwrapErr(oneWordEach(text)).name).toBe('bad-context');
+    expect(unwrapErr(oneWordEach(JSON.stringify({ '@context': inPart }))).name).toBe('bad-context');
+  });
+
+  it('is refused where two words stand for what JSON-LD itself has a name for', () => {
+    const text = JSON.stringify({ '@context': { type: '@type', level: '@type' } });
+
+    expect(unwrapErr(oneWordEach(text)).name).toBe('word-twice');
+  });
+
+  it('names the word that is at fault, and what to write', () => {
+    const text = JSON.stringify({ '@context': { urgency: 'priority' } });
+
+    expect(unwrapErr(oneWordEach(text)).message).toMatch(/`urgency`.* whole address/u);
+  });
 });

@@ -9,6 +9,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
 import { getJsonValue, isJsonObject, parseJsonTextResult } from '../core/json.js';
+import { standsFor, wordInAnotherForm } from './context-form.js';
 import type { OntologyError } from './read-turtle.js';
 
 /** The terms of the context that a text or a term holds, each with its definition. */
@@ -19,7 +20,7 @@ function termsIn(holder: unknown): readonly (readonly [string, unknown])[] {
 
 /** The address that a term of a context stands for, where it has one. */
 function addressOf(definition: unknown): string | undefined {
-  const address = isJsonObject(definition) ? getJsonValue(definition, '@id') : definition;
+  const address = standsFor(definition);
   return typeof address === 'string' && !address.startsWith('@') ? address : undefined;
 }
 
@@ -38,23 +39,28 @@ function baseOf(definition: unknown): string | undefined {
   return typeof base === 'string' ? base : undefined;
 }
 
-/** The terms of a JSON-LD context that stand for an address, at any depth, the outermost first. */
-function addressedTerms(contextText: string): readonly Term[] {
+/** The words of a JSON-LD context, at any depth, each with its definition, the outermost first. */
+function definitionsIn(contextText: string): readonly (readonly [string, unknown])[] {
   const json = parseJsonTextResult(contextText, 'the context');
-  const terms: Term[] = [];
+  const found: (readonly [string, unknown])[] = [];
   const waiting: unknown[] = [json.ok ? json.value : undefined];
   for (const holder of waiting) {
-    for (const [word, definition] of termsIn(holder)) {
-      const address = addressOf(definition);
-      if (address !== undefined && !word.startsWith('@')) {
-        const base = baseOf(definition);
-        terms.push(base === undefined ? { word, address } : { word, address, base });
-      }
-      waiting.push(definition);
-    }
+    const terms = termsIn(holder);
+    found.push(...terms.filter(([word]) => !word.startsWith('@')));
+    waiting.push(...terms.map(([, definition]) => definition));
   }
-  return terms;
+  return found;
 }
+
+/** The words of a JSON-LD context that stand for an address. */
+const addressedTerms = (contextText: string): readonly Term[] =>
+  definitionsIn(contextText).flatMap(([word, definition]) => {
+    const address = addressOf(definition);
+    const base = baseOf(definition);
+    return address === undefined
+      ? []
+      : [base === undefined ? { word, address } : { word, address, base }];
+  });
 
 /**
  * The terms of a JSON-LD context, at any depth, by the address that each stands for.
@@ -77,16 +83,28 @@ export const basesOf = (contextText: string): ReadonlyMap<string, string> =>
     ),
   );
 
-/** Refuse a context that has two words for one address, of which only one would be looked at. */
+/** Refuse a context that gives one address two words, or a word in a form that would hide that it does. */
 export function oneWordEach(contextText: string): Result<undefined, OntologyError> {
-  const words = wordsOf(contextText);
-  const other = addressedTerms(contextText).find(
-    ({ address, word }) => words.get(address) !== word,
-  );
-  return other === undefined
-    ? ok(undefined)
-    : err({
+  const json = parseJsonTextResult(contextText, 'the context');
+  const context = json.ok && isJsonObject(json.value) && getJsonValue(json.value, '@context');
+  const strange = wordInAnotherForm(context);
+  if (strange !== undefined) {
+    return err({
+      name: 'bad-context',
+      message: `The context defines \`${strange}\` in a form that is not read here. Give the word a whole address, such as \`https://example.org/terms#name\`, and no other word, prefix, vocabulary or list of contexts in its place.`,
+    });
+  }
+  const words = new Map<unknown, string>();
+  for (const [word, definition] of definitionsIn(contextText)) {
+    const address = standsFor(definition);
+    const known = words.get(address) ?? word;
+    if (known !== word) {
+      return err({
         name: 'word-twice',
-        message: `The context has two words for ${other.address}: \`${words.get(other.address) ?? ''}\` and \`${other.word}\`. Give it one word, wherever it stands.`,
+        message: `The context has two words for ${String(address)}: \`${known}\` and \`${word}\`. Give it one word, wherever it stands.`,
       });
+    }
+    words.set(address, word);
+  }
+  return ok(undefined);
 }
