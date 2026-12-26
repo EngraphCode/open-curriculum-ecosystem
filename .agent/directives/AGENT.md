@@ -185,7 +185,7 @@ Agent artefacts follow ADR-125's three-layer model: canonical content in
 `.agent/`, thin platform adapters, and platform entrypoints. See
 [artefact-inventory.md](../memory/executive/artefact-inventory.md) and
 [docs/engineering/extending.md](../../docs/engineering/extending.md) before
-adding rules, skills, commands, sub-agents, adapters, or ADRs.
+adding skills, commands, sub-agents, adapters, or ADRs.
 
 Use the [commit skill canonical](../skills/change-custody/commit/SKILL-CANONICAL.md) for
 commits. It enumerates live commitlint constraints and validates the drafted

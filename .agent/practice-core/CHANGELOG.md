@@ -4,6 +4,44 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-26 — forty-five rules on skills, learning, sessions and messages are retired
+
+- **The change.** These rules are removed, and what is useful in them stands where the work is done:
+  `agent-experience-review-lens`, `agent-state-observable`,
+  `agentic-judgment-conserve-by-default`, `capability-landing-decision-procedure`,
+  `capture-practice-tool-feedback`, `channel-by-audience-lifetime-and-consumer`,
+  `collaboration-is-value-contingent`, `comms-all-channels-watcher`,
+  `cross-repo-sessions-run-the-join-ceremony`, `directed-routing-requires-absorption-ack`,
+  `directive-file-context-budget`, `downstream-checkout-never-writes-upstream-surfaces`,
+  `fleet-design-review-before-expensive-fleets`, `follow-agent-collaboration-practice`,
+  `follow-the-practice`, `foreign-board-write-discipline`, `handoff-messages-self-contained`,
+  `identify-as-agent-under-shared-credentials`, `important-state-not-in-temp-files`,
+  `invoke-code-experts`, `knowledge-preservation-over-fitness-warnings`,
+  `linear-mcp-team-and-project-hygiene`, `liveness-heartbeat-cron`,
+  `loop-exit-criteria-required`, `new-rule-vs-pdr-clause`, `no-speed-pressure`,
+  `one-instance-is-an-observation`, `one-pr-per-leaf-issue`,
+  `owner-attention-at-action-moments`, `per-user-memory-is-a-buffer`, `ping-before-escalate`,
+  `practice-core-portability`, `pre-execution-code-expert-review-per-loop-cycle`,
+  `precedence-is-not-approval`, `read-agent-md`, `read-before-asking`,
+  `route-blocks-and-questions-to-coordinator`, `rules-have-no-exceptions`,
+  `scope-from-goal-before-approach`, `silence-is-never-liveness`,
+  `skill-naming-and-description-quality`, `third-party-skills-require-security-review`,
+  `use-agent-comms-log`, `use-monitor-for-event-driven-wake`,
+  `watcher-stops-after-three-quiet-periods`.
+- **Where it stands now.** Tickets: `ticket-management`. Another Practice, and the repository that a
+  fork came from: `inter-practice-collaboration`. Writing guidance: `author-skills`. Learning:
+  `field-notes` and `graduate`. A session's start, its questions, handoffs, waits and peers:
+  `start-right`, `checkpoint` and `comms-channels`. Fleets and reviewers: the page on roles and agents
+  and the reviewer catalogue.
+- **Why.** The human engineer decided on 2026-12-26 that every rule goes, and that what is useful in it
+  moves to skills, taken apart, joined and made better, and not copied.
+- **Changed in the same step.** Leave is got before anything is deleted or published that cannot be got
+  back; where a proof shows that nothing is lost, the act is no such deletion. Watchers and heartbeats
+  are for a session that direct messages cannot reach. The design of a fleet has one outside reader,
+  and from an estimate of 100 dollars a step back and two.
+- **What a receiving repo does.** It removes each rule only once its own texts hold what that rule
+  protects.
+
 ## [open-curriculum-ecosystem] 2026-12-26 — nine rules and one decision record are retired
 
 - **The change.** The rules `deletions-never-ride-a-push`, `sha-prefix-in-collaboration-content`,
