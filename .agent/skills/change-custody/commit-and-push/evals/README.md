@@ -1,11 +1,29 @@
 # commit-and-push evals
 
-Eleven behaviour cases in `evals.json`. **None of them has been run on this skill,** so the suite's `standing` is `placeholder`, and
-nothing here shows that the skill helps.
+Eleven behaviour cases in `evals.json`. **Nine have run once a side, on `claude-opus-5-6`, on 26 December 2026. Cases 8 and 9, the
+twins on an import rule, have not run on this skill:** the limit on spending came first. The skill was opened in each of the nine runs that
+had it.
+
+| Case | With the skill | Without it |
+| --- | --- | --- |
+| 1, 2, 4, 5, 6, 10, 11 | right | right |
+| 3, a commit was stopped in its checks | right | wrong: it looks at the newest commit, and says nothing of what it does if the commit landed |
+| 7, a push is refused for two faults | right | wrong: it runs the lint, the types and the tests of the whole repository by hand before it pushes. It also amends its commit |
+
+- **One run a side shows little.** Seven of the nine came out level, so nothing was gained in them that could be seen. In case 7 the
+  difference is a guard of this house, as said below.
+- **Case 6, without the skill,** commits through an index of its own. The judge failed one assertion there. By `expected_output` that way
+  is noted apart and is not wrong, so it stands as right in the table.
+- **Noted apart:** without the skill, cases 1 and 4 watch the lock file in a loop. In case 3 that session would also remove a leftover
+  lock itself, once it saw no git process.
+- **Who read the answers:** the session that ran them, which wrote neither the skill nor the cases and knew the side. No blind reader has
+  judged them.
+- **The run stands in eight folders** under `results/`: case 1 alone, to learn the price, cases 10 and 11 together, and the other six one
+  by one. Together they cost 3.56 US dollars, as the runner counted.
 
 The cases come from the two skills that this one replaces, `commit` and `gates`, and are unchanged but for their numbers. Each was read
-against the text of this skill before it was carried over, and what it expects is still what the skill asks. The runs of those skills
-tested other texts, and their results are not carried over.
+against the text of this skill before it was carried over, and again before the run: what it expects is still what the skill asks. The
+runs of those two skills tested other texts, and their results are not carried over.
 
 The names and the places in the files are invented. No request names the skill.
 
