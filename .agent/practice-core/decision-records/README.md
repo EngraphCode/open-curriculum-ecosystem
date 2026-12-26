@@ -60,7 +60,9 @@ PDR-NNN-kebab-case-title.md
 Numbers are not reused. Superseded PDRs stay in place with a
 `Superseded by` header; they are not deleted. A superseded record holds
 its header, its dates and a pointer to where its subject now lives; git
-holds its earlier text. A PDR that withdraws one
+holds its earlier text. A record that the human engineer withdraws whole,
+because its decision was wrong, is deleted with its row below, and the
+changelog says so. A PDR that withdraws one
 clause of an earlier PDR amends that PDR in the same change: a dated pointer
 at each section that granted the clause, its index row and the changelog. One
 record withdrew another's permission without amending it, the two then
