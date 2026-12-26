@@ -733,6 +733,78 @@
               "to": "## Job\n\n<!-- to be written -->\n\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "&nbsp;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "***"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "[a]: https://example.org"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "​"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "<!-- Write it. -->"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "..."
+            }
+          ]
         }
       ],
       "twins": [

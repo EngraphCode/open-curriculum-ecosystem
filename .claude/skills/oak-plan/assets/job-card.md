@@ -27,8 +27,7 @@ serves:
 # How long the work is expected to take, from the agent's start until its own proofs pass.
 # `estimate_minutes` is one whole number from 1 to 2, without quotes. A longer job is split into more cards.
 estimate_minutes:
-# A file or a folder that the work changes, as its repository and its path from there. A folder ends in `/`. What is not named is not changed.
-# `writes` names each file or folder that the card changes, as the repository, `/` and the path from there, with no pattern in it. A folder ends in `/`. A card that changes nothing leaves it out.
+# A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed.
 # Such as `- open-curriculum-ecosystem/docs/guide.md`.
 writes:
   -
@@ -103,8 +102,8 @@ decision_records:
 # Such as `- path: open-curriculum-ecosystem/docs/guide.md`.
 documents:
   - id: new
-    # A file or a folder, as its repository and its path from there. A folder ends in `/`.
-    # A link has one `path`: the repository, `/` and the path from there, with no pattern in it. A folder ends in `/`.
+    # A file or a folder, as its repository and its path from there, with no pattern in it.
+    # A link has one `path`: the repository, `/` and the path from there.
     path:
 ---
 

@@ -123,7 +123,7 @@ describe('readFrontMatter', () => {
     ['a text that YAML splits at its colon', 'title: Search: the plan', 'in quotes'],
     ['a number typed with more than it needs', 'number: 8.0', 'write 8, or put it in quotes'],
     ['a number that has no such form', 'number: 1e-7', 'write a shorter one, or put it in quotes'],
-    ['a number with a note beside it', 'number: 8 # a guess', 'move the comment to a line'],
+    ['a number with a note beside it', 'number: 8 # a guess', 'take the comment out'],
     ['a value typed as null', 'called_by: null', 'null is written there'],
   ])('says how to mend %s', (_name, line, advice) => {
     const result = readFrontMatter(planText(line), HEADINGS);
@@ -209,6 +209,8 @@ describe('readFrontMatter', () => {
     'page_heading',
     'page_summary',
     'front_matter_characters',
+    'front_matter_comments',
+    'ticked_boxes',
     'id_before',
     'read_from',
     'file_path',

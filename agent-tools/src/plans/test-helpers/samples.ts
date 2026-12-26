@@ -78,6 +78,8 @@ export const LOADER_WORDS = {
   page_heading: `${PLAN}pageHeading`,
   page_summary: `${PLAN}summary`,
   front_matter_characters: `${PLAN}frontMatterCount`,
+  front_matter_comments: `${PLAN}frontMatterCommentCount`,
+  ticked_boxes: `${PLAN}tickedBoxCount`,
   id_before: `${PLAN}idBefore`,
   read_from: `${PLAN}readFrom`,
   file_path: `${PLAN}filePath`,

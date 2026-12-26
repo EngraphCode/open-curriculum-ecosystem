@@ -48,6 +48,8 @@ const CONTEXT = {
   page_heading: `${TERM}pageHeading`,
   page_summary: `${TERM}summary`,
   front_matter_characters: `${TERM}frontMatterCharacters`,
+  front_matter_comments: `${TERM}frontMatterComments`,
+  ticked_boxes: `${TERM}tickedBoxes`,
   id_before: `${TERM}idBefore`,
   read_from: `${TERM}readFrom`,
   file_path: `${TERM}filePath`,

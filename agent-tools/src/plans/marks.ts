@@ -39,6 +39,8 @@ const OF_THE_FILE = ofPlan(
   'lineCount',
   'characterCount',
   'frontMatterCount',
+  'frontMatterCommentCount',
+  'tickedBoxCount',
 );
 /** Which text this is, and who agreed to it. The plan's own id is left out too, as an address. */
 const OF_THE_TEXT = ofPlan('hasVersion', 'hasAgreement');

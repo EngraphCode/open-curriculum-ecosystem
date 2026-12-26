@@ -830,7 +830,7 @@ plan:estimateMinutes a owl:DatatypeProperty ;
 plan:writes a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-7d20-aa30-20f0907e9e3b" ;
   rdfs:label "writes"@en ;
-  skos:definition "A file or a folder that the work changes, as its repository and its path from there. A folder ends in `/`. What is not named is not changed."@en ;
+  skos:definition "A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range xsd:string ;
   skos:example "- open-curriculum-ecosystem/docs/guide.md" .
@@ -874,7 +874,7 @@ plan:answer a owl:DatatypeProperty ;
 plan:path a owl:DatatypeProperty ;
   dcterms:identifier "01a2aea2-f82f-7c55-8339-4c4c2802e6ee" ;
   rdfs:label "path"@en ;
-  skos:definition "A file or a folder, as its repository and its path from there. A folder ends in `/`."@en ;
+  skos:definition "A file or a folder, as its repository and its path from there, with no pattern in it."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:FileLink plan:ThingInUse ) ] ;
   rdfs:range xsd:string .
 
@@ -1091,6 +1091,20 @@ plan:frontMatterCount a owl:DatatypeProperty ;
   dcterms:identifier "01a2aea2-f830-7358-8431-6653e3d982e0" ;
   rdfs:label "front matter count"@en ;
   skos:definition "The number of characters of the front matter."@en ;
+  rdfs:domain plan:Plan ;
+  rdfs:range xsd:integer .
+
+plan:frontMatterCommentCount a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b074-ebe5-7411-8680-7c70d98b233e" ;
+  rdfs:label "front matter comment count"@en ;
+  skos:definition "The number of comments in the front matter. Those of the page are not counted."@en ;
+  rdfs:domain plan:Plan ;
+  rdfs:range xsd:integer .
+
+plan:tickedBoxCount a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b074-ebe8-7d4a-ac78-244b5c5c7c29" ;
+  rdfs:label "ticked box count"@en ;
+  skos:definition "The number of boxes that the page shows as ticked, in a list of any kind."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:integer .
 

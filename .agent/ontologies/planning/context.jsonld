@@ -304,6 +304,8 @@
     "lines": "https://example.org/oce/planning#lineCount",
     "characters": "https://example.org/oce/planning#characterCount",
     "front_matter_characters": "https://example.org/oce/planning#frontMatterCount",
+    "front_matter_comments": "https://example.org/oce/planning#frontMatterCommentCount",
+    "ticked_boxes": "https://example.org/oce/planning#tickedBoxCount",
     "page_heading": "https://example.org/oce/planning#pageHeading",
     "page_summary": "https://example.org/oce/planning#summary",
     "id_before": "https://example.org/oce/planning#idBefore",
