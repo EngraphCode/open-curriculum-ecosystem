@@ -9,10 +9,10 @@
 import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
 import { markOfText } from '@oaknational/graph-ingest/front-matter';
-import type { RuleQuery } from '@oaknational/graph-validate';
+import { addressesOf, type RuleQuery } from '@oaknational/graph-validate';
 
 import type { TextFile } from './file-system.js';
-import { namedInQuery, namedInShapes } from './named-terms.js';
+import { namedInShapes } from './named-terms.js';
 import { VERSION_FILE } from './read-ontology.js';
 import { PLAN, PLANNING, RDF_TYPE, SHACL } from './vocabulary.js';
 
@@ -49,7 +49,7 @@ export function ruleFacts(
     ...rules.map((rule) => quad(namedNode(rule), namedNode(RDF_TYPE), namedNode(IS_RULE))),
     ...[...namedInShapes(shapes)].flatMap(namesFacts),
     ...[...ruleQueries, ...others].flatMap(({ rule, text }) =>
-      namesFacts([rule, namedInQuery(text)]),
+      namesFacts([rule, addressesOf(text)]),
     ),
     ...shapes,
   ];

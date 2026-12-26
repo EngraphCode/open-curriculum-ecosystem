@@ -4,6 +4,7 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
+import { addressesIn, addressOf, isWord, readOpening } from './query-addresses.js';
 import { readQuery, type QueryPart } from './query-text.js';
 import type { GraphError } from './types.js';
 
@@ -32,49 +33,16 @@ const badForm = (what: string): Result<never, GraphError> =>
 /** Whether a part is a comment or white space. A text is neither, though it is an aside too. */
 const isBlank = ({ kind, text }: QueryPart): boolean => kind === 'aside' && /^[\s#]/u.test(text);
 
-const isWord = (part: QueryPart | undefined, word: string): boolean =>
-  part?.kind === 'word' && part.text.toLowerCase() === word;
-
 const isVariable = (part: QueryPart | undefined): part is QueryPart =>
   part?.kind === 'mark' && /^[?$]./u.test(part.text);
 
 /** The name of a variable, which `?a` and `$a` both have. */
 const nameOf = ({ text }: QueryPart): string => text.slice(1);
 
-type Prefixes = ReadonlyMap<string, string>;
-
-/** The whole address that a part of a query stands for, where it stands for one. */
-function addressOf({ kind, text }: QueryPart, prefixes: Prefixes): string | undefined {
-  if (kind === 'address') {
-    return text.slice(1, -1);
-  }
-  const at = kind === 'word' ? text.indexOf(':') : -1;
-  const start = at === -1 ? undefined : prefixes.get(text.slice(0, at));
-  // A prefix that is not declared stays as it is written, and so is no address that anybody declares.
-  return at === -1 || text.startsWith('_:')
-    ? undefined
-    : (start ?? text.slice(0, at + 1)) + text.slice(at + 1);
-}
-
-/** The prefixes that a query opens with, and how many of its parts they are. */
-function readPrefixes(code: readonly QueryPart[]): { prefixes: Prefixes; length: number } {
-  const prefixes = new Map<string, string>();
-  let length = 0;
-  while (isWord(code[length], 'prefix')) {
-    const [name, address] = code.slice(length + 1, length + 3);
-    if (name?.text.endsWith(':') !== true || address?.kind !== 'address') {
-      break;
-    }
-    prefixes.set(name.text.slice(0, -1), address.text.slice(1, -1));
-    length += 3;
-  }
-  return { prefixes, length };
-}
-
 /** One statement between the braces, where its three parts are what they have to be. */
 function madeOf(
   [subject, relation, object, stop]: readonly QueryPart[],
-  prefixes: Prefixes,
+  prefixes: ReadonlyMap<string, string>,
 ): MadeStatement | undefined {
   const predicate = relation === undefined ? undefined : addressOf(relation, prefixes);
   const isEnded = stop === undefined || stop.text === '.';
@@ -86,7 +54,7 @@ function madeOf(
 /** Read the statements between the braces: three parts each, with a full stop between two. */
 function readMade(
   parts: readonly QueryPart[],
-  prefixes: Prefixes,
+  prefixes: ReadonlyMap<string, string>,
 ): Result<RelationText['makes'], GraphError> {
   const made: MadeStatement[] = [];
   for (let at = 0; at < parts.length; at += 4) {
@@ -100,16 +68,6 @@ function readMade(
   return first === undefined ? badForm('makes no statement') : ok([first, ...rest]);
 }
 
-/** Every address that these parts of a query name. */
-function addressesIn(parts: readonly QueryPart[], prefixes: Prefixes): ReadonlySet<string> {
-  return new Set(
-    parts.flatMap((part) => {
-      const address = addressOf(part, prefixes);
-      return address === undefined ? [] : [address];
-    }),
-  );
-}
-
 /** The variables of what is made, each once. */
 const variablesOf = (makes: RelationText['makes']): readonly string[] => [
   ...new Set(makes.flatMap(({ subject, object }) => [subject, object])),
@@ -121,10 +79,16 @@ const textOf = (parts: readonly QueryPart[]): string => parts.map(({ text }) => 
 export function readRelationText(text: string): Result<RelationText, GraphError> {
   const parts = readQuery(text);
   const code = parts.filter((part) => !isBlank(part));
-  const { prefixes, length } = readPrefixes(code);
+  const { prefixes, base, length } = readOpening(code);
   const [form, open, ...after] = code.slice(length);
   const close = after.find((part) => part.text === '}');
-  if (!isWord(form, 'construct') || open?.text !== '{' || close === undefined) {
+  // An address that hangs on a base would not be known for what it is.
+  if (
+    base !== undefined ||
+    !isWord(form, 'construct') ||
+    open?.text !== '{' ||
+    close === undefined
+  ) {
     return badForm('does not open so');
   }
   const makes = readMade(after.slice(0, after.indexOf(close)), prefixes);

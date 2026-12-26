@@ -178,6 +178,12 @@ describe('a derived relation', () => {
       'bad-relation',
       'two variables',
     ],
+    [
+      'opens with a base, by which an address could be written that is not seen',
+      [`BASE <${ex('')}> CONSTRUCT { ?a ex:after ?b } { ?a <waits> ?b }`],
+      'bad-relation',
+      'does not open so',
+    ],
     ['never closes', ['CONSTRUCT { ?a ex:after ?b'], 'bad-relation', 'does not open so'],
     [
       'cannot be read by the engine',
