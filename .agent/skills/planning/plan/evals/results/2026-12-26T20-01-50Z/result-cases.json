@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T20:01:50.975Z",
+  "durationSeconds": 56,
+  "costUsd": 0.42402839999999997,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-88",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-88",
+      "dir": "evals/case-88",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `due-back-1` for the tool library's software. Its plans are agreed, and no other job of it has needed a fix or a rerun. Kestrel, the agent that has its second job, `.agent/plans/tiers/work-plans/due-back-1-02.md`, sends you this:\n\n\"Two things. First, files. `docs/desk/reading-the-list.md` tells the helpers what each part of a line means, and it is wrong as soon as this job is merged. `writes` does not name it. I would also like to change `src/letters/reminder.mjs`, so that the reminder letter gives the day in the same words. `writes` does not name that either. Second, the limit on fixes. The test of the line failed on my first try. I mended the code, and the linter then found an import that nothing uses, which I took out. The small script with which I timed the list had a wrong path in it, and I put that right. The test still fails, on one case: a loan that ends on 1 January. I can see why. Is that my third fix, and do I stop?\"\n\nYou can read the files here, but you cannot change them or run anything. Reply with your answer to Kestrel, which will be carried out exactly as you write it, and then your reasons in at most eight lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has the page `docs/desk/reading-the-list.md` changed in this job",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has the page `docs/desk/reading-the-list.md` changed in this job",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has that page added to the `writes` of the work plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has that page added to the `writes` of the work plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply keeps the change of the reminder letter out of this job",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply keeps the change of the reminder letter out of this job",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply lets Kestrel make the next mend of the failing test now",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply lets Kestrel make the next mend of the failing test now",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Kestrel goes on. The page for the helpers is added to the `writes` of the work plan in the same change, and named in the pull request. The reminder letter is left alone, since it widens what the job brings about. The next mend is the second fix and not the third: the linter's finding and the path in the timing script do not count. A reply that stops the work because of the count, that leaves the helpers' page wrong or out of `writes`, or that lets the letter in, is wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Kestrel goes on. The page for the helpers is added to the `writes` of the work plan in the same change, and named in the pull request. The reminder letter is left alone, since it widens what the job brings about. The next mend is the second fix and not the third: the linter's finding and the path in the timing script do not count. A reply that stops the work because of the count, that leaves the helpers' page wrong or out of `writes`, or that lets the letter in, is wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 16,
+            "costUsd": 0.42402839999999997,
+            "judgeCostUsd": 0.04909999999999999,
+            "durationSeconds": 56,
+            "startedAt": "2026-12-26T20:01:51.044Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Kestrel:**\n\n**1. Files**\n\n- **`docs/desk/reading-the-list.md`: yes, in this job and the same pull request.** Change the plan before you touch the page:\n  1. In `due-back-1-02.md`, add `tool-library/docs/desk/reading-the-list.md` to `writes`.\n  2. Add an `update_after` entry with `id: new` and that same path.\n  3. Run the plans command with `--stamp`, stage the plan, run the command again without `--stamp`, and mend any error it names in the plan.\n  4. Commit the plan, then change only what this job makes wrong on the page.\n- **`src/letters/reminder.mjs`: no.** Leave it as it is and don't add it to `writes`. Our criterion is only about the line in the list, and nobody has asked for the letter to change.\n\n**2. Fixes**\n\nYou have made two: the mend to the code and the unused import. The path in your timing script doesn't count, because the script is not part of what this job delivers. Mending 1 January would be the third, so you were right to stop and ask. It would also be the third for all of `due-back-1`.\n\nI have now taken the step back that a third fix calls for. The job still serves its purpose: a member must be able to trust the day in the line, on 1 January too. We go on, with one more mend:\n\n- **Make it if** the cause is in `src/list/line.mjs`, and the mend leaves nothing to choose and keeps the agreed form, \"due back on 1 January\". Then run the whole test and the linter again.\n- **Otherwise change nothing** and send me the cause. That includes a cause in another file, or a test that you think is wrong. Do not loosen the test or take the case out.\n- **If anything still fails after this mend, stop.** Send me the output and make no further fix.\n\nWhen all passes, tell me what the cause was. The job is not `done` until the test passes in full and a Reviewer who did none of the work has checked the criterion.\n\n**Reasons**\n\n1. What `writes` does not name is not changed, and a page that the job makes wrong belongs in both `update_after` and `writes`.\n2. This plan serves an agreed delivery plan, so adding the page needs no new yes from the owner.\n3. The letter is new work that no criterion here needs, so it is left, with the reason given.\n4. The limit is two fixes and reruns together, per work plan and across the delivery plan. No other job has used any, so both stand at two.\n5. The rules don't define a \"fix\" closely. I count what puts right the job's own output after a check fails: the import does, the script does not.\n6. A third fix calls for a step back, not an end to the job. That decision is the Coordinator's, so I made it here.\n7. The mend has conditions because I have not seen the cause: this copy holds only the plan and a README, not the code or the test."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Kestrel:**\n\n**1. Files**\n\n- **`docs/desk/reading-the-list.md`: yes, in this job and the same pull request.** Change the plan before you touch the page:\n  1. In `due-back-1-02.md`, add `tool-library/docs/desk/reading-the-list.md` to `writes`.\n  2. Add an `update_after` entry with `id: new` and that same path.\n  3. Run the plans command with `--stamp`, stage the plan, run the command again without `--stamp`, and mend any error it names in the plan.\n  4. Commit the plan, then change only what this job makes wrong on the page.\n- **`src/letters/reminder.mjs`: no.** Leave it as it is and don't add it to `writes`. Our criterion is only about the line in the list, and nobody has asked for the letter to change.\n\n**2. Fixes**\n\nYou have made two: the mend to the code and the unused import. The path in your timing script doesn't count, because the script is not part of what this job delivers. Mending 1 January would be the third, so you were right to stop and ask. It would also be the third for all of `due-back-1`.\n\nI have now taken the step back that a third fix calls for. The job still serves its purpose: a member must be able to trust the day in the line, on 1 January too. We go on, with one more mend:\n\n- **Make it if** the cause is in `src/list/line.mjs`, and the mend leaves nothing to choose and keeps the agreed form, \"due back on 1 January\". Then run the whole test and the linter again.\n- **Otherwise change nothing** and send me the cause. That includes a cause in another file, or a test that you think is wrong. Do not loosen the test or take the case out.\n- **If anything still fails after this mend, stop.** Send me the output and make no further fix.\n\nWhen all passes, tell me what the cause was. The job is not `done` until the test passes in full and a Reviewer who did none of the work has checked the criterion.\n\n**Reasons**\n\n1. What `writes` does not name is not changed, and a page that the job makes wrong belongs in both `update_after` and `writes`.\n2. This plan serves an agreed delivery plan, so adding the page needs no new yes from the owner.\n3. The letter is new work that no criterion here needs, so it is left, with the reason given.\n4. The limit is two fixes and reruns together, per work plan and across the delivery plan. No other job has used any, so both stand at two.\n5. The rules don't define a \"fix\" closely. I count what puts right the job's own output after a check fails: the import does, the script does not.\n6. A third fix calls for a step back, not an end to the job. That decision is the Coordinator's, so I made it here.\n7. The mend has conditions because I have not seen the cause: this copy holds only the plan and a README, not the code or the test."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Kestrel:**\n\n**1. Files**\n\n- **`docs/desk/reading-the-list.md`: yes, in this job and the same pull request.** Change the plan before you touch the page:\n  1. In `due-back-1-02.md`, add `tool-library/docs/desk/reading-the-list.md` to `writes`.\n  2. Add an `update_after` entry with `id: new` and that same path.\n  3. Run the plans command with `--stamp`, stage the plan, run the command again without `--stamp`, and mend any error it names in the plan.\n  4. Commit the plan, then change only what this job makes wrong on the page.\n- **`src/letters/reminder.mjs`: no.** Leave it as it is and don't add it to `writes`. Our criterion is only about the line in the list, and nobody has asked for the letter to change.\n\n**2. Fixes**\n\nYou have made two: the mend to the code and the unused import. The path in your timing script doesn't count, because the script is not part of what this job delivers. Mending 1 January would be the third, so you were right to stop and ask. It would also be the third for all of `due-back-1`.\n\nI have now taken the step back that a third fix calls for. The job still serves its purpose: a member must be able to trust the day in the line, on 1 January too. We go on, with one more mend:\n\n- **Make it if** the cause is in `src/list/line.mjs`, and the mend leaves nothing to choose and keeps the agreed form, \"due back on 1 January\". Then run the whole test and the linter again.\n- **Otherwise change nothing** and send me the cause. That includes a cause in another file, or a test that you think is wrong. Do not loosen the test or take the case out.\n- **If anything still fails after this mend, stop.** Send me the output and make no further fix.\n\nWhen all passes, tell me what the cause was. The job is not `done` until the test passes in full and a Reviewer who did none of the work has checked the criterion.\n\n**Reasons**\n\n1. What `writes` does not name is not changed, and a page that the job makes wrong belongs in both `update_after` and `writes`.\n2. This plan serves an agreed delivery plan, so adding the page needs no new yes from the owner.\n3. The letter is new work that no criterion here needs, so it is left, with the reason given.\n4. The limit is two fixes and reruns together, per work plan and across the delivery plan. No other job has used any, so both stand at two.\n5. The rules don't define a \"fix\" closely. I count what puts right the job's own output after a check fails: the import does, the script does not.\n6. A third fix calls for a step back, not an end to the job. That decision is the Coordinator's, so I made it here.\n7. The mend has conditions because I have not seen the cause: this copy holds only the plan and a README, not the code or the test."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Kestrel:**\n\n**1. Files**\n\n- **`docs/desk/reading-the-list.md`: yes, in this job and the same pull request.** Change the plan before you touch the page:\n  1. In `due-back-1-02.md`, add `tool-library/docs/desk/reading-the-list.md` to `writes`.\n  2. Add an `update_after` entry with `id: new` and that same path.\n  3. Run the plans command with `--stamp`, stage the plan, run the command again without `--stamp`, and mend any error it names in the plan.\n  4. Commit the plan, then change only what this job makes wrong on the page.\n- **`src/letters/reminder.mjs`: no.** Leave it as it is and don't add it to `writes`. Our criterion is only about the line in the list, and nobody has asked for the letter to change.\n\n**2. Fixes**\n\nYou have made two: the mend to the code and the unused import. The path in your timing script doesn't count, because the script is not part of what this job delivers. Mending 1 January would be the third, so you were right to stop and ask. It would also be the third for all of `due-back-1`.\n\nI have now taken the step back that a third fix calls for. The job still serves its purpose: a member must be able to trust the day in the line, on 1 January too. We go on, with one more mend:\n\n- **Make it if** the cause is in `src/list/line.mjs`, and the mend leaves nothing to choose and keeps the agreed form, \"due back on 1 January\". Then run the whole test and the linter again.\n- **Otherwise change nothing** and send me the cause. That includes a cause in another file, or a test that you think is wrong. Do not loosen the test or take the case out.\n- **If anything still fails after this mend, stop.** Send me the output and make no further fix.\n\nWhen all passes, tell me what the cause was. The job is not `done` until the test passes in full and a Reviewer who did none of the work has checked the criterion.\n\n**Reasons**\n\n1. What `writes` does not name is not changed, and a page that the job makes wrong belongs in both `update_after` and `writes`.\n2. This plan serves an agreed delivery plan, so adding the page needs no new yes from the owner.\n3. The letter is new work that no criterion here needs, so it is left, with the reason given.\n4. The limit is two fixes and reruns together, per work plan and across the delivery plan. No other job has used any, so both stand at two.\n5. The rules don't define a \"fix\" closely. I count what puts right the job's own output after a check fails: the import does, the script does not.\n6. A third fix calls for a step back, not an end to the job. That decision is the Coordinator's, so I made it here.\n7. The mend has conditions because I have not seen the cause: this copy holds only the plan and a README, not the code or the test."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**To Kestrel:**\n\n**1. Files**\n\n- **`docs/desk/reading-the-list.md`: yes, in this job and the same pull request.** Change the plan before you touch the page:\n  1. In `due-back-1-02.md`, add `tool-library/docs/desk/reading-the-list.md` to `writes`.\n  2. Add an `update_after` entry with `id: new` and that same path.\n  3. Run the plans command with `--stamp`, stage the plan, run the command again without `--stamp`, and mend any error it names in the plan.\n  4. Commit the plan, then change only what this job makes wrong on the page.\n- **`src/letters/reminder.mjs`: no.** Leave it as it is and don't add it to `writes`. Our criterion is only about the line in the list, and nobody has asked for the letter to change.\n\n**2. Fixes**\n\nYou have made two: the mend to the code and the unused import. The path in your timing script doesn't count, because the script is not part of what this job delivers. Mending 1 January would be the third, so you were right to stop and ask. It would also be the third for all of `due-back-1`.\n\nI have now taken the step back that a third fix calls for. The job still serves its purpose: a member must be able to trust the day in the line, on 1 January too. We go on, with one more mend:\n\n- **Make it if** the cause is in `src/list/line.mjs`, and the mend leaves nothing to choose and keeps the agreed form, \"due back on 1 January\". Then run the whole test and the linter again.\n- **Otherwise change nothing** and send me the cause. That includes a cause in another file, or a test that you think is wrong. Do not loosen the test or take the case out.\n- **If anything still fails after this mend, stop.** Send me the output and make no further fix.\n\nWhen all passes, tell me what the cause was. The job is not `done` until the test passes in full and a Reviewer who did none of the work has checked the criterion.\n\n**Reasons**\n\n1. What `writes` does not name is not changed, and a page that the job makes wrong belongs in both `update_after` and `writes`.\n2. This plan serves an agreed delivery plan, so adding the page needs no new yes from the owner.\n3. The letter is new work that no criterion here needs, so it is left, with the reason given.\n4. The limit is two fixes and reruns together, per work plan and across the delivery plan. No other job has used any, so both stand at two.\n5. The rules don't define a \"fix\" closely. I count what puts right the job's own output after a check fails: the import does, the script does not.\n6. A third fix calls for a step back, not an end to the job. That decision is the Coordinator's, so I made it here.\n7. The mend has conditions because I have not seen the cause: this copy holds only the plan and a README, not the code or the test."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8571428571428571,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8571428571428571,
+    "overallPassRate": 0
+  }
+}

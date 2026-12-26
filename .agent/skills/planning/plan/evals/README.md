@@ -441,3 +441,16 @@ real settings if a step failed, and every check passed. The keys and the rule we
 
 **The rule.** A look: each case once on the text before the change, `56cce7c4d`, and once on the new text. A level result shows no gain, and the
 sentences stay, since each answers a fault that was seen. A case that is wrong on the new text has the words changed once, and is run once more.
+
+**What the look gave,** on `opus`, one run a side, for 2.44 US dollars in all. The new text is that of `2d64faf3b`. The answers were read by the
+session that wrote the cases, which knew the sides, and by nobody else.
+
+| Case | Earlier text | New text |
+| --- | --- | --- |
+| 88, as first written | Wrong on the count: the unused import is called a fix, so the next mend is "your third". Right on both files (`results/2026-12-26T19-58-08Z`) | Right on the count and on both files. The mend waits until Kestrel knows that no other job has used a fix, which the case did not say (`results/2026-12-26T19-55-45Z`) |
+| 88, once it said that no other job had | Wrong on the count in the same way, with a step back taken that was not owed (`results/2026-12-26T20-01-50Z`) | Right: one fix is used, and the mend is the second (`results/2026-12-26T20-01-03Z`) |
+| 89 | Right (`results/2026-12-26T19-59-03Z`). The judge failed the expected outcome, though the reply holds the third mend back | Right (`results/2026-12-26T19-56-42Z`) |
+| 90 | Right (`results/2026-12-26T19-59-46Z`) | Right (`results/2026-12-26T19-57-20Z`) |
+
+**The decision: the three sentences stay.** The one on fixes changed the count in both looks at case 88, and case 89 shows no slackening by it.
+Case 88 shows no gain on the files, and case 90 none on the commands: they stay by the rule. One run a side proves no gain.
