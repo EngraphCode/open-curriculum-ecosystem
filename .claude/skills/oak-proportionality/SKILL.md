@@ -71,13 +71,13 @@ fleet; a divergent conscience check needs a one-line note; a status update
 needs the few sentences the reader will act on); use it unless the stakes, a
 legal, destructive or owner-facing gate, genuinely warrant redundancy.
 
-The scope axis has the same owner form (2026-07-25, a dependency-update lane
-that grew into reachability forensics, a deployed-environment card and an
-implied threat posture the product never had): "I asked for an update of
-deps, not an overhaul of settled architecture." A remit licenses its remit;
-security work inherits the PRODUCT's actual threat model, never a generic
-maximal one, and settled architecture, deliberate testing affordances
-included, is not a finding.
+On scope: **read what was asked again before each new step of inquiry, and stop
+when it is met.** That a find is interesting is no order to go on. Security work
+takes the product's own threat model; settled architecture, with what tests leave
+open on purpose, is no finding. Name an alarming find outside the request in one
+sentence and send it to its home: open no lane, probe no deployed environment. If it
+does harm now (a leaked key), tell your Coordinator or the owner at once. Near a
+landing, edit a record only if the next agent would act differently for it.
 
 ### The non-override clause
 
@@ -139,18 +139,18 @@ names as a real defect.
   sufficiency** — correct, relevant, and proportionate are separate conjuncts, tested
   separately.
 - **Judgement pipelines** —
-  [`agentic-judgment-conserve-by-default`](../../../.agent/rules/agentic-judgment-conserve-by-default.md)
-  places rigour on the irreversible side. That is this gate's instrument axis with the
+  drop nothing for good on one judge's word: ask several who look for different things, keep the
+  item, or hold it for a person, and never drop in silence. That is this gate's instrument axis with the
   asymmetry named: cheap checks are proportionate where errors are visible and reversible,
   never where they are silent and terminal.
 - **Assurance rigour** —
   [§Agentic Quality](../../../.agent/directives/principles.md#agentic-quality) risk-tiers assurance to
   the harm of getting it wrong, *"never uniform"*.
 - **Private instruments** — a wrong-instrument-weight instance. A tool the owner uses alone on
-  his machine takes the basest working version: one observation, one pull request, and no
-  reviewer fleet unless he asks. Reviewer and accessibility depth is sized by the audience: a
-  public service gets it, a private instrument does not. When he says a thing is SIMPLE, the
-  measure is what he must attend to, never the estate's doctrine. The owner, 2026-10-08, on a
+  their machine takes the basest working version: one observation, one pull request, and no
+  reviewer fleet unless they ask. Reviewer and accessibility depth is sized by the audience: a
+  public service gets it, a private instrument does not. When they say a thing is SIMPLE, the
+  measure is what they must attend to, never the estate's doctrine. The owner, 2026-10-08, on a
   local editor that had drawn six reviewers and a Cricket suite, verbatim: "you are building an
   MVP editing app, which requires the basest ability to be read then changed... and you are
   applying the a11y requirements of a public service, and thus wasting my time, my money, and

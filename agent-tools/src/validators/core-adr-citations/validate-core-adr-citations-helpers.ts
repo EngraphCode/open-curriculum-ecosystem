@@ -1,12 +1,12 @@
 /**
  * Pure helpers for the Core ADR-citation validator: PDR-105's portability axis,
- * in the strict form the `practice-core-portability` rule gives it.
+ * in its strict form.
  *
  * @remarks
  * The Practice Core travels to every Practice-bearing repository; an ADR is
  * one repository's decision. A Core file that names an ADR by its number points
  * at a record that is absent wherever the Core arrives, and the reader is left
- * holding a number with nothing behind it. The rule states it: no file under
+ * holding a number with nothing behind it. So no file under
  * `.agent/practice-core/` carries an ADR identifier. The reference-direction
  * validator enforces the axis for resolvable markdown links; this validator
  * enforces it for the written identifier, which no link check sees. The cure is

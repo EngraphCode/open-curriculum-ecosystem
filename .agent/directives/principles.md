@@ -223,13 +223,12 @@ defences:
 - **Memetic immune system** — the innate-immunity layer at
   write-time and the adaptive-immunity layer at consolidation-time
   enforce the principle structurally. See PDR-044 (this can be replaced with critical analysis for things coming in, and forgetting for bad things that make it in).
-- **Quality-gate fences** — `never-disable-checks`,
-  `no-warning-toleration`, `replace-don't-bridge`,
-  `dont-break-build-without-fix-plan`, `read-before-asking`, and
-  adjacent rules each exist to defeat one expression of the
-  rush impulse. The principle is their common generator.
-- **Invented-urgency guard** — [`no-speed-pressure`](../rules/no-speed-pressure.md)
-  names the failure mode where the agent supplies its own urgency
+- **Quality-gate fences** — no check is disabled, no warning is left
+  for later, an old way is replaced and never bridged, the build is
+  not broken without a plan to mend it, and the source is read before
+  a question is asked. Each defeats one expression of the rush
+  impulse. The principle is their common generator.
+- **Invented-urgency guard** — an agent can supply its own urgency
   to justify skipping the doctrine substrate; the urge is the
   diagnostic, not friction to refactor around.
 
@@ -907,8 +906,7 @@ Concretely: no named person where a role or derivation belongs
 (resolve the collaborating human per the ladder in the start-right skill's
 `references/human-and-host.md`), no machine-local paths
 ([safety-and-security.md §Machine-local paths](../../docs/governance/safety-and-security.md#machine-local-paths)), no
-state that only exists because an earlier session happened to leave it
-([important-state-not-in-temp-files](../rules/important-state-not-in-temp-files.md)),
+state that only exists because an earlier session happened to leave it,
 and per-user surfaces derive their user at run time rather than at
 authoring time. A surface that silently assumes its author's identity
 or host is a portability defect even while it works perfectly for

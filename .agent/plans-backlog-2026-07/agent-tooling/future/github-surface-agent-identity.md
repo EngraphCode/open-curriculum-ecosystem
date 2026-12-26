@@ -3,7 +3,7 @@
 **Status**: 🧭 EXPLORATORY NOTE — for other agents to explore and expand on  
 **Domain**: Agent Tooling (identity plumbing)  
 **Parents / siblings**:
-[`identify-as-agent-under-shared-credentials.md`](../../../rules/identify-as-agent-under-shared-credentials.md)
+[`identify-as-agent-under-shared-credentials.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/identify-as-agent-under-shared-credentials.md)
 (the rule this note proposes to demote);
 [`register-identity-on-thread-join.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/7530909fe644be9a20c347528209d8411f8797bc/.agent/rules/register-identity-on-thread-join.md);
 [`PDR-027`](../../../practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md);

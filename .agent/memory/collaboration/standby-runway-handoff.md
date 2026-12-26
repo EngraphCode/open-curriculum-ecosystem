@@ -5,7 +5,6 @@ graduated_at: 2026-07-07
 graduated_from: napkin 2026-07-07 entries (Stoat, Leopard, Goshawk R0-lane rotations)
 instances: 4
 related_directive: ../../directives/agent-collaboration.md
-related_rule: ../../rules/liveness-heartbeat-cron.md
 ---
 
 # Standby Runway Handoff
@@ -68,5 +67,4 @@ the third rotation).
 
 Related: [PDR-063 (mid-cycle retirement protocol)](../../practice-core/decision-records/PDR-063-mid-cycle-retirement-protocol.md);
 [PDR-078 §4 (consumer-absent exemption)](../../practice-core/decision-records/PDR-078-liveness-heartbeat-contract.md);
-[`liveness-heartbeat-cron` §Exemptions](../../rules/liveness-heartbeat-cron.md)
-(the standby worked instance); [`start-right-team` §3 standby seat](../../skills/start-right/references/team-responsibilities.md).
+[`start-right-team` §3 standby seat](../../skills/start-right/references/team-responsibilities.md).

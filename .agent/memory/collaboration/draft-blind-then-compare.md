@@ -23,9 +23,7 @@ first, so it does not show what reading first would have hidden.
 
 ## Why it is kept on one instance
 
-It is a cure shape and claims nothing about frequency
-([`one-instance-is-an-observation`](../../rules/one-instance-is-an-observation.md),
-"A cure is not a distribution"). The reason it would work is an inference, not
+It is a cure shape and claims nothing about frequency. The reason it would work is an inference, not
 part of the record: a draft read before one's own is written sets the frame
 the second draft is written in.
 

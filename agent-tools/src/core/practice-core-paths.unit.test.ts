@@ -15,7 +15,7 @@ describe('isPracticeCorePath', () => {
   it('holds nothing else of the sub-agents folder, and no host path', () => {
     expect(isPracticeCorePath('.agent/sub-agents/README.md')).toBe(false);
     expect(isPracticeCorePath('.agent/sub-agents/roles-and-agents.md')).toBe(false);
-    expect(isPracticeCorePath('.agent/rules/practice-core-portability.md')).toBe(false);
+    expect(isPracticeCorePath('.agent/rules/x.md')).toBe(false);
     expect(isPracticeCorePath('docs/practice-core/x.md')).toBe(false);
   });
 });

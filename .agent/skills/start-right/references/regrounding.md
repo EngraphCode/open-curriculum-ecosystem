@@ -2,6 +2,22 @@
 
 Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when resuming after a compaction or a handoff, and when opened with `continue <thread>`.
 
+## The four first steps
+
+Before you propose, edit or send anything:
+
+1. Read what the human engineer wrote in the last day, in their own messages and not only in the
+   summary or handover; then the plan, and the skill that governs your next act. The main page of a
+   skill may be back; its other pages are not. The messages are in the platform's session logs: in
+   `~/.claude/projects/<project>/`, or in `~/.codex/history.jsonl`.
+2. Look in git, the pull requests and the records for whether your next step has since been done or
+   answered.
+3. List your running tasks before you start one, and go back to your own worktree.
+4. Open the record behind each limit or wait that the summary names. It holds until the record
+   shows that it has ended.
+
+## What a summary does not carry
+
 Regrounding has TWO legs, and the second is the one skipped. After a
 compaction or a handoff, verifying mechanical state — PRs, claims, comms,
 git, the board — is not being up to speed; the governing corpus (the plans
@@ -36,6 +52,24 @@ be an earlier day's text (2026-12-07, 2026-12-08); the same miss recurred on
 resume. Prediction: the skill-use report shows no "text not read" ask after a
 compaction; falsifier: one such ask in a session that resumed with this file
 read.
+
+For what ran before the gap, read [waiting-and-watching](waiting-and-watching.md), "After a compaction, a restart or a gap".
+
+## Taking over what another began
+
+**Keep to what the handoff wants, and work out afresh how it is done.** Before you follow a step, run the
+cheapest check that could prove it wrong: a forbidden test form and a broken workflow were once carried on
+from a handoff.
+
+- **Take over as they are written** the human engineer's rulings, deliberate oddities and recorded mistakes, since
+  nothing in the tree can bring them back. Work out again from the live places the state of lanes, branches and
+  pull requests, before an act rests on it.
+- **Go on from the handoff itself,** and never from a summary's line about it. Start from the file, and check a
+  pasted opener against it.
+- **Before you obey an inherited limit,** read the interest that it protects, and judge anew how urgent it is and
+  whether it forbids more than that interest needs: one written in haste at a close is often too wide. A limit in the
+  human engineer's own words is not narrowed by your reading, but put to them.
+- **Of two messages from one author, the later and more specific holds.** Say your reading back, ask once, then act.
 
 ## Continuation Pointer Contract
 

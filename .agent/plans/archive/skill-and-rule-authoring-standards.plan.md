@@ -55,7 +55,7 @@ owner, and the checks this node does not build are held by no plan.
 
 - **The gap.** The standards exist in pieces: the skill
   [`author-skills`](../../skills/lever-authoring/author-skills/SKILL-CANONICAL.md); the rules
-  [`skill-naming-and-description-quality`](../../rules/skill-naming-and-description-quality.md)
+  [`skill-naming-and-description-quality`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/skill-naming-and-description-quality.md)
   and `capability-landing-decision-procedure`; the contracts and budgets of the
   [design](../../research/agentic-engineering/rules-and-skills-system-design-2026-11/design.md),
   which the owner decided on 2026-11-13; and the Agent Skills specification. No one place
@@ -70,8 +70,8 @@ owner, and the checks this node does not build are held by no plan.
   measured the same shape: a contract in a guide that seventy-one rules did not meet.
 - **The constraint that orders the work.** A check that the estate fails cannot land as a
   failing gate, and this node adds no baseline, no exemption list and no mode that only
-  reports ([`never-disable-checks`](../../rules/never-disable-checks.md),
-  [`no-warning-toleration`](../../rules/no-warning-toleration.md)). So a check lands when the
+  reports ([`never-disable-checks`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/never-disable-checks.md),
+  [`no-warning-toleration`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/no-warning-toleration.md)). So a check lands when the
   estate passes it, and not before.
 
 ## What the estate passes today

@@ -58,7 +58,7 @@ In order:
 4. **The owner rules**, on the verdicts, the cards and the text. His words are recorded
    verbatim in this node under a dated heading.
 5. **The skill changes to his rulings.** The skill's evals are then run on the changed
-   text, under `.agent/rules/fleet-design-review-before-expensive-fleets.md`.
+   text, under "Start a Fleet" in `.agent/sub-agents/roles-and-agents.md`.
 6. **The runbook is drafted** as a sketch in `.agent/plans/runbooks/`, from what steps 1 to
    5 did. It cites the pass for the method and holds the steps an owner-present review
    adds.

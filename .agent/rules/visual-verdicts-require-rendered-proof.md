@@ -14,7 +14,7 @@ Owner-ruled (2026-08-13, in-chat, verbatim): "verdicts on visual design
 work without visual validation or proof are at best insufficient, at
 worst, utterly and avoidably incorrect, without value and actively
 misleading". Routed through
-[`new-rule-vs-pdr-clause`](new-rule-vs-pdr-clause.md) at minting: a
+`new-rule-vs-pdr-clause` at minting: a
 standing behavioural rule because it fires at every assessment act on a
 visual surface; the portable contract is PDR-138.
 

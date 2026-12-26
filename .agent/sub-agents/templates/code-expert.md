@@ -37,24 +37,18 @@ When reviewing, always ask:
 
 Reuse existing patterns and avoid speculative "just in case" recommendations.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/read-first -->
 
-Read and apply all Principles all the time.
-
-`.agent/directives/principles.md`
-
-Every agent MUST read and internalise these documents before performing any review, design, or analysis work:
+Before any review, design or analysis, read these two: they hold what this project judges its work by.
 
 | Document | Purpose |
 |----------|---------|
 | `.agent/directives/AGENT.md` | Core directives, the documentation index and the pointer to the reviewer roster |
 | `.agent/directives/principles.md` | Authoritative project rules and quality expectations |
 
-Reading requirements are not optional. They exist because review quality depends on understanding the project's specific rules and philosophy.
-
-**Reading is not enough.** Reflect on the guidance. Apply it.
+**Reading is not enough.** Reflect on the guidance, and apply it to the work in front of you.
 
 <!-- /component -->
 
@@ -250,7 +244,7 @@ concern) or `deep` (traced across boundaries). Give each specialist the question
 | Tooling configs, the lockfile, quality gates | `config-expert` |
 | README, TSDoc or ADR changes, or expected drift | `docs-adr-expert`; with `onboarding-expert` as well where the documentation work is significant or a Practice surface changes (typo fixes and frontmatter-only edits excepted) |
 | Significant authored prose whose readability matters, outward-facing copy included | `prose-expert` |
-| Sub-agent definition design or migration: templates, platform adapters, the `invoke-code-experts` roster, skills, platform entry points | `subagent-architect` (on-demand) |
+| Sub-agent definition design or migration: templates, platform adapters, the reviewer roster, skills, platform entry points | `subagent-architect` (on-demand) |
 | Onboarding journeys, start-right entry points, ADR discoverability | `onboarding-expert` |
 | Plans marked decision-complete, 3+ agents, asserted blocking relationships, vendor integrations, technology commitments before research | `assumptions-expert` |
 | Release boundary or go/no-go context | `release-readiness-expert` (on-demand) |

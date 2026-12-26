@@ -7,7 +7,7 @@
  * numbers in the Agent Skills specification's own sentences
  * (https://agentskills.io/specification: "Must be 1-64 characters", "Must be
  * 1-500 characters if provided"). The limit on the description is the
- * estate's rule (`.agent/rules/skill-naming-and-description-quality.md`: 250
+ * estate's own (`.agent/skills/skill-canonical-template.md`: 250
  * characters), which is inside the specification's 1024. So these tests hold
  * the product to those sources and never to its own constants. A finding is read by the standard it names and by the
  * values it carries, never by its prose.

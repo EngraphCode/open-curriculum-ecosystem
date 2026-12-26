@@ -53,15 +53,14 @@ the discovery structure for the humans and agents navigating the corpus.
 
 Where a new capability lands — in this corpus, another audience set,
 or another lever entirely — is decided by
-[the capability landing decision procedure](../rules/capability-landing-decision-procedure.md).
-No new rule is written: what somebody asks for as a rule goes into a skill, or
-where [`author-skills`](lever-authoring/author-skills/SKILL-CANONICAL.md) sends it.
+[`author-skills`](lever-authoring/author-skills/SKILL-CANONICAL.md), steps 2 and 3.
+No new rule is written: what would have been one becomes a line in a skill, on a
+page or in a check.
 
 ## Audience-set registry
 
 One row per audience set. A capability that fits no existing set
-does not stretch one: a new set lands deliberately, through the
-landing procedure, as a new row here.
+does not stretch one: a new set lands deliberately, as a new row here.
 
 | Audience set | Audience | Home | Delivery mechanism |
 | --- | --- | --- | --- |
@@ -77,8 +76,8 @@ ChatGPT and Codex package, built and released from oaknational/oak-ai-plugins
 since 2026-10-21 and in this repository's history up to release v1.186.0), with
 their own lane and owners; and third-party
 vendor-managed skills installed by the host's vendored-skills installer (OCE's
-`skills` script) into `.agents/skills` (the
-`third-party-skills-require-security-review` rule governs them). Every lane
+`skills` script) into `.agents/skills` (after
+the security review that `author-skills` asks for). Every lane
 quantifier — "finish the skill work", "all Practice skills have evals" —
 ranges over `.agent/skills` only; conflating any two mis-scopes sweeps,
 evals, reviews and lane quantifiers, so when a path, a command or a PR says

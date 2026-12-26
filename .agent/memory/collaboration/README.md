@@ -36,9 +36,8 @@ A three-part bar drawn from the active-patterns barrier:
 2. **Proven by an executed instance** with concrete evidence. A second
    instance is the default heuristic, not a gate: a one-instance cure
    graduates when the decision lenses give a clear answer
-   ([PDR-100](../../practice-core/decision-records/PDR-100-decision-debt-as-a-first-class-pillar.md),
-   the [active-patterns barrier](../active/patterns/README.md#barrier-to-entry)
-   and [`one-instance-is-an-observation`](../../rules/one-instance-is-an-observation.md)).
+   ([PDR-100](../../practice-core/decision-records/PDR-100-decision-debt-as-a-first-class-pillar.md) and
+   the [active-patterns barrier](../active/patterns/README.md#barrier-to-entry)).
    It states its count (`n = 1`) and its falsifier, and claims nothing about
    frequency.
 3. **Stable** — survived at least one subsequent session without

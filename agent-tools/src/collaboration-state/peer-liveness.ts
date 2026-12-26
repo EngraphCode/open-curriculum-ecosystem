@@ -24,7 +24,7 @@ import { type CollaborationAgentId, type CommsEvent } from './types.js';
  * routing key, take the latest per peer, and classify its age against the
  * PDR-078 state thresholds. It is the reusable liveness core the F-44 / OQ5
  * composed-liveness work consumes unchanged; treat its output as
- * input-to-verify (pair with `ping-before-escalate`), never an automatic
+ * input-to-verify (look for other signs of life and ask first), never an automatic
  * retirement verdict.
  */
 

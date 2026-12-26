@@ -123,10 +123,9 @@ declarations, so a platform a declaration names is the one the probe expects.
 
 ## Roster
 
-The templates under `templates/` are the one source for every adapter. The roster table in
-`.agent/rules/invoke-code-experts.md` (one row per general reviewer, with its trigger) and this
-host's executive catalogue, `.agent/memory/executive/invoke-code-experts.md` (the host's
-triggers and paths), carry the invocation policy:
+The templates under `templates/` are the one source for every adapter. The
+catalogue, `.agent/memory/executive/invoke-code-experts.md`, says when each is invoked, and holds this
+host's triggers and paths:
 
 - The general reviewers, the same in every Practice instance: `accessibility-expert`,
   `architecture-expert` read through the four shared lenses (`components/personas/`),

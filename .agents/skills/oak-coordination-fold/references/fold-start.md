@@ -39,12 +39,12 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    (b) a peer's possible mid-edit — check completeness first (a settled
    edit reads whole: closing signature, complete table row, clean diff
    boundaries) and coordinate on their channel when in doubt. Never
-   capture a half-state; never delete or revert anything found
-   (`never-use-git-to-remove-work`). A directory no fleet seat wrote or
+   capture a half-state; never delete or revert anything found.
+   A directory no fleet seat wrote or
    claims can be wanted work, or a person's own files: it is left where it is,
    kept off the fold, and reported to the owner with its path, its size and
    what it appears to be. Nothing in it is committed or pushed until the owner
-   says that it may be published (`precedence-is-not-approval`). Then it is
+   says that it may be published. Then it is
    copied to its own branch from the default branch in a worktree, with its own
    pull request counted toward the WIP limit, and the Practice agents decide
    whether it needs changes before it merges.
@@ -56,8 +56,7 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    push that runs the hook checks the working tree, so a fault in an
    uncommitted edit to a tracked file fails it, whoever made the edit.
    This checks named files, as the pre-commit hook
-   does; it is not a gate run (`coordination-branch-rotation` clause 5
-   at the fold). Link and machine-local-path validation has no by-name
+   does; it is not a gate run. Link and machine-local-path validation has no by-name
    form: a push that fails on one names the file, which routes as below. A
    failing file that is a live peer's in-flight edit, class (b), routes to
    its owner for the cure, never edited or reverted by the folding seat,
@@ -111,5 +110,5 @@ review, settlement, the bot's merge) touches no local index and proceeds.
 
 ## Step 3
 
-3. Commit by explicit pathspec (`stage-by-explicit-pathspec`);
+3. Commit by explicit pathspec, each file named;
    lowercase-start subjects (commitlint).

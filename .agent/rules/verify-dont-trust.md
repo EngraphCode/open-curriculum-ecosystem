@@ -868,11 +868,11 @@ UTC-to-UTC; never a local clock).
 
 - [`respect-active-agent-claims`](respect-active-agent-claims.md) — claims are
   a live ownership surface; read them before acting on scope.
-- [`use-agent-comms-log`](use-agent-comms-log.md) — comms events are evidence
+- `use-agent-comms-log` — comms events are evidence
   surfaces, not just notifications.
 - [`present-verdicts-not-menus`](present-verdicts-not-menus.md) — once the
   artefacts prove a verdict, present it instead of asking the owner to choose.
-- [`knowledge-preservation-over-fitness-warnings`](knowledge-preservation-over-fitness-warnings.md)
+- `knowledge-preservation-over-fitness-warnings`
   — process source substance before archive moves, even under fitness pressure.
 
 ## Worked Instances

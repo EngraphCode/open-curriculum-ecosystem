@@ -59,7 +59,7 @@ When reviewing, always ask:
 
 Reuse established query patterns where suitable, and avoid speculative categories or complexity not required by current ground truth goals.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/flag-conflicts -->
 
@@ -67,7 +67,7 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 
 <!-- /component -->
 
-Before designing or reviewing ground truths, you MUST also read and internalise these domain-specific documents:
+Before you design or review a ground truth, read these: they hold its form, its method and its scoring.
 
 | Document | Purpose |
 |----------|---------|

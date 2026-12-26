@@ -1,7 +1,7 @@
 ---
 name: ticket-management
 classification: active
-description: "Write and tidy tickets: one story each, links, milestones. Use to create, defer, order or link tickets, or when the board is hard to read. On the Engraph fork no ticket is made: use it to see where such work goes instead. Not for plans (plan)."
+description: "Write and tidy tickets: one story each, links, milestones. Use to create, defer, order or link tickets, or before writing on another's issue or board. On the Engraph fork no ticket is made: this says where such work goes. Not for plans (plan)."
 ---
 
 # Ticket Management
@@ -11,13 +11,15 @@ description: "Write and tidy tickets: one story each, links, milestones. Use to 
 
 ## Applicability
 
-Author and curate the ticket graph deliberately — scoping, relationships, milestone homes, and the standing curation sweep. Use when minting any ticket, deferring or sequencing work, wiring blockedBy chains, placing milestone homes, or when the graph has grown dense enough that only its authors can navigate it. The graph is authored, not endured. In a checkout of the Engraph fork, only the next section applies.
+Author and curate the ticket graph deliberately — scoping, relationships, milestone homes, and the standing curation sweep. Use when minting any ticket, deferring or sequencing work, wiring blockedBy chains, placing milestone homes, or when the graph has grown dense enough that only its authors can navigate it. The graph is authored, not endured. In a checkout of the Engraph fork, only the next two sections apply.
 
 ## No tickets on the Engraph fork
 
 The Engraph fork (`origin` under `EngraphCode`) never uses Linear: no ticket is minted, moved or
-pointed at there, by the owner's ruling in
-[`linear-mcp-team-and-project-hygiene`](../../../rules/linear-mcp-team-and-project-hygiene.md).
+pointed at there: the human engineer has ruled so. A connector that is present, or a habit from Oak's
+line, is no reason to write one. That one is not signed in is not raised with the human engineer unless work that was
+asked for needs it. Oak's tracker is closed to us, for reading as for writing. Only once the human engineer
+opens it to us again, read [`references/oak-line-tickets.md`](references/oak-line-tickets.md) before you write there.
 What a skill sends to a ticket goes here instead:
 
 | What the ticket would hold | Where it goes on the fork |
@@ -26,6 +28,24 @@ What a skill sends to a ticket goes here instead:
 | Work to be done later, such as a class D major version | The plan node that owns it, or a new sketch node where none does; its order is a `depends_on` edge |
 | Dates, milestones, versions, delivery state, public deployment addresses, the record of a ratification | The lane's thread record. A plan under `.agent/plans/tiers/` states its own delivery state and holds the record of what was `agreed` |
 | Anything internal | No file of this public repository. Give it to the coordinator, or to the owner where there is none |
+
+## Somebody else's ticket
+
+On a ticket, board or tracker that is somebody else's, set only links to our own tickets, and the status.
+The description, the comments and the priority are theirs, and a field that is not on this list is not
+written. Being right about the content is no leave to correct it. Do set the links and the status, or the
+two boards stay cut off from each other.
+
+- **Look at the field before the call.** An edit that is put back still stands in the log, as words that a
+  colleague did not write. Reading is free, but for a tracker that is closed to us.
+- **Send what you have to say to the owner of the record,** and ask them to write it. The record decides
+  whose it is, and not the dependency, the fix or a shared series of numbers.
+- **Where the human engineer has set a limit for that place, it comes first,** and the stricter answer
+  holds. This list allows nothing that such a limit forbids; the ban on writing to the upstream is one.
+- **Mention or tag no person in a ticket without the human engineer's express request.** It notifies a colleague, and cannot
+  be taken back. A permission holds for that one time.
+- **Before you save to a document that has no merge,** such as one in Linear, read it as it is now, and send
+  only your change, never the whole from your own last copy. Their edits were wiped so twice in one afternoon.
 
 ## The owner's ruling on the graph
 
@@ -47,7 +67,12 @@ curation practice that keeps it navigable by someone who did not write it.
 - **Blocking posture is explicit** when a dated gate exists — the worked form: a
   "BLOCKS / DOES NOT BLOCK <gate>" header line in the description (instance: the Wednesday
   submission record on MCP-201..213).
-- Team and project hygiene per `linear-mcp-team-and-project-hygiene`; milestone homes are
+- **An issue with no children is delivered by exactly one pull request,** which closes it with `Fixes`,
+  `Closes` or `Resolves` in the tracker's form. One pull request may close several. Settle this before a
+  branch exists, and the closing word before the pull request opens. An issue that needs a second one is
+  broken down first: by repository, work inside a repository from work outside it, and deciding from
+  building. Otherwise it is half done, and nobody can see which half.
+- Milestone homes are
   PROPOSE-AND-AGREE with the owner, on a card that says in words what each ticket is about —
   never set unilaterally, never dangled.
   Three owner rulings from one milestone-reshape sitting (2026-07-26): "Milestones are not
@@ -133,11 +158,11 @@ ticket is a false signal.
 
 ## Linear Platform Behaviours (operational facts, recorded 2026-07-31)
 
-- **A closing keyword closes its ticket at the merge.** Work that takes more
-  than one pull request is a parent with child tickets: each child is closed
-  by its one pull request with `Fixes`, and the pull request names the parent
-  only with `References`, which does not close it, and says that it is the
-  parent ([`one-pr-per-leaf-issue`](../../../rules/one-pr-per-leaf-issue.md)). Reopen
+- **A closing keyword closes its ticket at the merge.** `References`, `Refs`,
+  `Related` or a bare mention closes nothing: use one only for a parent or a
+  related issue, and say which it is. A parent may have many pull requests, is
+  closed by none of them, and closes with its last child; a childless ticket
+  kept as a lasting record counts as a parent. Reopen
   a parent that a merge closed before its last child was done, or it silently
   reads Done.
 - **A ticket's state is not the work's state.** After a merge that names a

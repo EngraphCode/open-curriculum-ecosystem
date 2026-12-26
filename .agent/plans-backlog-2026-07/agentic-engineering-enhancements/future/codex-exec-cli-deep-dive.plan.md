@@ -11,7 +11,7 @@ second concrete consumer (the trigger condition below).
 - ADR-125 — Skill Canonicalisation and Adapter Topology (`../../../../docs/architecture/architectural-decisions/125-skill-canonicalisation-and-adapter-topology.md`)
 - [ADR-178 — Agent-Tools Build Isolation](../../../../docs/architecture/architectural-decisions/178-agent-tools-build-isolation.md)
 - [`.agent/skills-under-assessment/sif/instruments/codex-helper/SKILL-CANONICAL.md`](../../../skills-under-assessment/sif/instruments/codex-helper/SKILL-CANONICAL.md)
-- [`.agent/rules/consolidate-at-second-consumer.md`](../../../rules/consolidate-at-second-consumer.md)
+- [`.agent/rules/consolidate-at-second-consumer.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/consolidate-at-second-consumer.md)
 
 ## Problem and Intent
 
@@ -58,7 +58,7 @@ through the codebase's complexity discipline.
 ## Mechanism
 
 Driven by real consumer demand, not anticipated demand. The
-[`consolidate-at-second-consumer`](../../../rules/consolidate-at-second-consumer.md)
+[`consolidate-at-second-consumer`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/consolidate-at-second-consumer.md)
 discipline applies: extract shared mechanism when the second consumer
 appears.
 

@@ -23,7 +23,7 @@ deferred and homed in
 see [`eef-d4-graph-capability-contract.md`](eef-d4-graph-capability-contract.md)
 §"EEF v1 is a homogeneous strand graph".
 
-Grounding rule ([`eef-corpus-grounding`](../../../../rules/eef-corpus-grounding.md)):
+Grounding rule ([`eef-corpus-grounding`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/eef-corpus-grounding.md)):
 every corpus claim below cites an `EEF_TOOLKIT_DATA` source path (the
 [D2 source-path table](eef-d2-source-path-table.md) is the canonical citation
 surface); concepts that are the invoking agent's reasoning are tagged

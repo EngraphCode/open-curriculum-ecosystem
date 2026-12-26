@@ -43,11 +43,11 @@ existing function, not in a parallel function.
 
 ## Cross-References
 
-- `.agent/rules/pre-execution-code-expert-review-per-loop-cycle.md` —
-  the gateway where this check fires.
+- `.agent/memory/executive/invoke-code-experts.md`, "A `/loop` cycle" —
+  the review where this check is made.
 - `.agent/skills/oak-plan/` — the plan-authoring surface that
   benefits from this check.
-- This pattern now carries the live trigger: a third instance from a
-  different author or plan, or owner direction, promotes the substance to a
-  PDR or skill amendment. The duplicate pending-register body was drained on
+- This pattern now carries the live trigger: a clear answer from the decision
+  lenses, or owner direction, promotes the substance to a PDR or skill
+  amendment. It waits for no third instance. The duplicate pending-register body was drained on
   2026-05-24 after this home was verified.

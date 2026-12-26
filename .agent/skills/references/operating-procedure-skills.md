@@ -7,15 +7,15 @@ differ.
 
 ## What an operating-procedure skill is
 
-A skill is operating procedure when a directive, a rule, or a workflow that
-opens or closes a session names it. The session did not pick it from the
-skill listing. `AGENT.md` sends every session to `start-right`; a rule
-sends every commit to `commit`; `checkpoint` offers `retrospective`.
+A skill is operating procedure when a directive, a line that every session
+loads, or a workflow that opens or closes a session names it. The session did not pick it from the
+skill listing. `AGENT.md` sends every session to `start-right` and
+every commit to `commit`; `checkpoint` offers `retrospective`.
 
 Two consequences follow.
 
 - **The invocation count says nothing about it.** A session that reads the
-  file because a rule told it to makes no invocation. `field-notes` is read every
+  file because it was told to makes no invocation. `field-notes` is read every
   session and is central to how the Practice learns; counting invocations
   would read it as unused.
 - **Its description is not what gets it used.** The instruction is. The
@@ -24,11 +24,9 @@ Two consequences follow.
 
 ## Why they are skills
 
-A procedure that must hold every session lands as a skill with a paired
-rule: the rule carries the standing instruction in every session's context,
-and the skill carries the steps, loaded only when the work reaches them
-(`.agent/rules/capability-landing-decision-procedure.md`, step 5). A skill
-is also the one form every supported platform loads by name, so the same
+The steps of a procedure cost a session nothing until the work reaches
+them, since a skill is loaded only then; one short line that every session
+loads says when that is. A skill is also the one form every supported platform loads by name, so the same
 procedure reaches a session on each of them.
 
 ## How the label is shown
@@ -60,40 +58,36 @@ itself is the skill's own text. Procedures enter it at their moments of judgemen
 
 ## The register
 
-The register starts from a computation and ends with a reading. The
-candidates are every skill that a file under `.agent/directives/` or
-`.agent/rules/`, or one of the session workflows (`start-right`, `graduate`, `checkpoint`
-with its session handoff), names by path, by adapter name or by its name
-in backticks. A name can be an instruction or a passing mention, so each
-candidate that rested on a rule alone was read: it stays when the rule
-sends the session to the skill for the procedure, and goes when the rule
-only uses the name to explain something else. `plan` and `codex-helper`
-went on that reading.
+The register holds each skill to which a directive, a line that every
+session loads, or one of the session workflows (`start-right`, `graduate`,
+`checkpoint` with its session handoff) sends a session for the procedure.
+A text that only uses a skill's name to explain something else does not
+count.
 
-| Skill | Reached from |
+| Skill | Reached from, or at |
 | --- | --- |
-| `commit` | directive `AGENT`; rule `capability-landing-decision-procedure`, `identify-as-agent-under-shared-credentials` and 3 more; reference `cloud-environment-routing` |
-| `comms-channels` | rule `channel-by-audience-lifetime-and-consumer`; workflow `graduate`, `start-right` |
-| `complex-merge` | rule `capability-landing-decision-procedure`, `pre-merge-divergence-analysis` |
-| `concept-exploration` | directive `principles`; rule `route-blocks-and-questions-to-coordinator` |
-| `graduate` | directive `agent-collaboration`, `continuity-practice`, `operationalisation-contract`; rule `per-user-memory-is-a-buffer`, `permanent-doc-is-the-consolidation-record`; workflow `start-right`, `checkpoint` |
-| `coordination-fold` | rule `coordination-branch-rotation`, `stage-by-explicit-pathspec` |
-| `cricket` | directive `AGENT`; rule `invoke-code-experts`; workflow `start-right` |
-| `gates` | directive `validation-strategy`; rule `lint-after-edit` |
-| `inter-practice-collaboration` | rule `cross-repo-sessions-run-the-join-ceremony` |
+| `commit` | directive `AGENT`; every commit; reference `cloud-environment-routing` |
+| `comms-channels` | a message to another live seat; workflow `graduate`, `start-right` |
+| `complex-merge` | a merge of two branches that have moved far apart |
+| `concept-exploration` | directive `principles` |
+| `graduate` | directive `agent-collaboration`, `continuity-practice`, `operationalisation-contract`; workflow `start-right`, `checkpoint` |
+| `coordination-fold` | a coordination branch 72 hours after its cut |
+| `cricket` | directive `AGENT`; workflow `start-right` |
+| `gates` | directive `validation-strategy`; a gate that refuses |
+| `inter-practice-collaboration` | a session whose worktree and coordination home are in different repositories |
 | `metacognition` | a practice, not a procedure; directive `principles`; workflow `start-right`, `checkpoint` |
-| `field-notes` | rule `capability-landing-decision-procedure`, `capture-practice-tool-feedback`, `per-user-memory-is-a-buffer`; the entry files `CLAUDE.md` and `AGENTS.md` |
-| `pr-lifecycle` | rule `worktree-hygiene`, `design-work-for-small-prs`, `one-pr-per-leaf-issue` and 4 more; workflow `start-right`, `checkpoint` |
-| `proportionality` | directive `principles`; rule `design-work-for-small-prs` |
+| `field-notes` | the entry files `CLAUDE.md` and `AGENTS.md` |
+| `pr-lifecycle` | a pull request opened, reviewed or merged; workflow `start-right`, `checkpoint` |
+| `proportionality` | directive `principles` |
 | `reason` | directive `principles`; skill `metacognition`; workflow `start-right`, `checkpoint` |
 | `retrospective` | workflow `checkpoint` |
-| `semantic-merge` | directive `continuity-practice`; rule `pre-merge-divergence-analysis`, `worktree-hygiene` |
-| `set-up-worktree-lane` | rule `worktree-hygiene`, `bot-identity-on-third-party-systems`; reference `cloud-environment-routing` |
-| `start-right` | directive `AGENT`; rule `comms-all-channels-watcher`, `handoff-messages-self-contained` and 5 more; workflow `checkpoint` |
-| `ticket-management` | the owner's ruling that it is operating procedure; rule `linear-mcp-team-and-project-hygiene` and `foreign-board-write-discipline` link it |
+| `semantic-merge` | directive `continuity-practice`; a merge that touches memory or state files |
+| `set-up-worktree-lane` | a worktree cut for a lane; reference `cloud-environment-routing` |
+| `start-right` | directive `AGENT`; workflow `checkpoint` |
+| `ticket-management` | the owner's ruling that it is operating procedure; a change to a ticket |
 | `under-the-hood` | directive `AGENT` |
 | `update-dependencies` | directive `secops`, for the whole-estate pass; also chosen from the listing |
-| `checkpoint` | directive `continuity-practice`, `definition-of-delivery`; rule `check-singleton-per-window`, `continuity-surface-commits-as-orphans` and 1 more (for its session handoff); workflow `graduate`, `start-right` |
+| `checkpoint` | directive `continuity-practice`, `definition-of-delivery`; workflow `graduate`, `start-right` |
 
 ## The other kinds
 

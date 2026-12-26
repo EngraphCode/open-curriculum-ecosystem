@@ -14,7 +14,7 @@ The owner: "There is no automatic requirement for a review, GitHub reviews are r
   - Ask on the last head of a batch, at most once for each push that answers a review: Copilot with `merge-bot pull-request request-review --pr <n>`, Codex with an `@codex review` comment as the bot.
   - The request counts once the pull request's timeline shows it, which can take a minute: do not merge before that. The answer of the call and the list of requested reviewers prove nothing. Make the same request at most twice.
 - **No review is a clean one because it is silent.** A notice of a quota, a spend limit or too many files is no review and no gate. A reviewer silent on every pull request is down: say so once, and do not shape pull requests around it.
-- This policy binds reviews on the pull request. Our own expert sub-agents follow `invoke-code-experts`.
+- This policy binds reviews on the pull request. Our own expert sub-agents follow the reviewer catalogue, `.agent/memory/executive/invoke-code-experts.md`.
 
 ## When you review
 

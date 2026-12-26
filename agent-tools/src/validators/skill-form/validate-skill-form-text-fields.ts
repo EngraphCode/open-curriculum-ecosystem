@@ -30,7 +30,7 @@ import type { SkillFormFinding } from './validate-skill-form-finding.js';
  * The longest a skill's `description` may be, in characters.
  *
  * @remarks
- * The estate's rule, `.agent/rules/skill-naming-and-description-quality.md`:
+ * The estate's own limit, as `.agent/skills/skill-canonical-template.md` gives it:
  * a session's listing has one budget for every skill it lists, so a
  * description earns its place by routing. The Agent Skills specification
  * (https://agentskills.io/specification, read on 2026-11-30) allows 1024
@@ -43,7 +43,7 @@ const MAX_DESCRIPTION_CHARACTERS = 250;
  * characters.
  *
  * @remarks
- * The same rule. One description that has to route several distinct requests
+ * The same page. One description that has to route several distinct requests
  * lost trigger cases at 250 characters that it kept when it stated every
  * mode. Which skills have several modes is decided by `hasSeveralModes` in
  * `validate-skill-form-modes.ts`.

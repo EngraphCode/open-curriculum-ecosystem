@@ -7,7 +7,7 @@ description: When consolidation homes knowledge, the permanent doc plus the git 
 
 Operationalises PDR-011 (capture → distil → graduate → enforce; the permanent
 home is the endpoint, the buffer just empties) and generalises
-[`collaboration-is-value-contingent`](collaboration-is-value-contingent.md) from
+`collaboration-is-value-contingent` from
 collaboration to knowledge-recording. Graduates a standing owner principle.
 
 ## The principle
@@ -106,10 +106,10 @@ ceremony.
 
 ## Related surfaces
 
-- [`collaboration-is-value-contingent`](collaboration-is-value-contingent.md) —
+- `collaboration-is-value-contingent` —
   the same generator (value-contingent, anti-ceremony) for collaboration
   functionality.
-- [`knowledge-preservation-over-fitness-warnings`](knowledge-preservation-over-fitness-warnings.md)
+- `knowledge-preservation-over-fitness-warnings`
   — preserve the substance; this rule says do not also account for having
   preserved it.
 - The `graduate` skill and its dedicated pass (`references/until-done.md`) — reconciled to stop

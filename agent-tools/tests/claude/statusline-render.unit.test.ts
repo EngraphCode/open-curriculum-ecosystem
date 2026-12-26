@@ -10,8 +10,7 @@ const base: StatuslineParts = {
   identity: undefined,
   identityPrefix: undefined,
   sessionMarks: undefined,
-  ownerJobsOpen: undefined,
-  ownerJobsLink: undefined,
+  ownerAttention: undefined,
   dir: 'repo',
   branch: undefined,
   dirty: false,
@@ -459,7 +458,7 @@ describe('owner-attention bell', () => {
       ...base,
       identity: 'Forge rides Brimstone',
       identityPrefix: '398e24',
-      ownerJobsOpen: 5,
+      ownerAttention: { kind: 'number', waiting: 5, link: 'https://example.com/jobs' },
     });
     const summaryRow = out.split('\n').find((row) => row.includes('Forge rides Brimstone'));
     expect(summaryRow).toBeDefined();
@@ -468,7 +467,12 @@ describe('owner-attention bell', () => {
 
   it('renders the bell beside the identity summary in the logo layout', () => {
     const out = renderStatusline(
-      { ...base, identity: 'Forge rides Brimstone', identityPrefix: '398e24', ownerJobsOpen: 2 },
+      {
+        ...base,
+        identity: 'Forge rides Brimstone',
+        identityPrefix: '398e24',
+        ownerAttention: { kind: 'number', waiting: 2, link: 'https://example.com/jobs' },
+      },
       { logo: STILL },
     );
     const summaryRow = out.split('\n').find((row) => row.includes('Forge rides Brimstone'));

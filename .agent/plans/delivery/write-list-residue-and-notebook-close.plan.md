@@ -101,7 +101,7 @@ Finished within one day of the resume.
      tracked count lands beside its output, and a record cites only what the tip can read, or
      quotes the content. A generator in a gitignored session directory makes its report's count a
      number, not a count."
-   - `.agent/rules/invoke-code-experts.md`, after the consult paragraph (W37): "Each test change
+   - `.agent/memory/executive/invoke-code-experts.md`, beside "Test-only change" (W37): "Each test change
      gets a `test-expert` verdict before it is committed, and the commit message or the
      pull-request body records the verdict."
    - `.agent/rules/verify-dont-trust.md`, its evidence-handling section (W32, verbatim): "A review

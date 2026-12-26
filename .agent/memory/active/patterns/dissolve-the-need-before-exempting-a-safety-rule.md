@@ -6,7 +6,7 @@ category: process
 layer: general
 proven_in: "agent-tools spawn-flow T1 — orphan-worktree-on-build-failure (2026-06-28); the never-use-git-to-remove-work exemption it seemed to need was dissolved by an idempotent-retry redesign"
 proven_date: 2026-06-28
-adjacent: ".agent/rules/never-use-git-to-remove-work.md and .agent/rules/rules-have-no-exceptions.md (the safety rules this protects); the cowpath anti-pattern (this is its constructive inverse — redesign so the constraint never binds, instead of designing around it)"
+adjacent: ".agent/rules/never-use-git-to-remove-work.md (the safety rule this protects); the cowpath anti-pattern (this is its constructive inverse — redesign so the constraint never binds, instead of designing around it)"
 barrier:
   broadly_applicable: true
   proven_by_implementation: true
@@ -76,9 +76,8 @@ before the redesign search is the failure mode this pattern names.
 
 ## Adjacent
 
-- [`never-use-git-to-remove-work`](../../../rules/never-use-git-to-remove-work.md)
-  and [`rules-have-no-exceptions`](../../../rules/rules-have-no-exceptions.md) —
-  the safety rules this protects; the redesign keeps them intact.
+- [`never-use-git-to-remove-work`](../../../rules/never-use-git-to-remove-work.md) —
+  the safety rule this protects; the redesign keeps it intact.
 - [`no-verify-requires-fresh-authorisation`](../../../rules/no-verify-requires-fresh-authorisation.md)
   — the same shape: dissolve the need to skip the gate (fix the gate input)
   before asking to bypass it.
