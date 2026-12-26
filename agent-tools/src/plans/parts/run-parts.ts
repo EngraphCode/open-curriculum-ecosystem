@@ -38,8 +38,8 @@ export interface PartsRun {
   readonly found: readonly PartFound[];
 }
 
-function toFound(
-  { rule, file }: RuleParts,
+export function toFound(
+  { rule, file }: Pick<RuleParts, 'rule' | 'file'>,
   { kind, says, at }: PartSeen,
   notTried?: string,
 ): PartFound {
@@ -81,7 +81,7 @@ function setsOf({ rule, refused, twins }: RuleCases): readonly CaseSet[] {
 }
 
 /** Lay one case over the base set, and make its graph. */
-async function graphOf(
+export async function graphOf(
   changes: readonly Change[],
   ground: Ground,
   base: PlanningOntology,

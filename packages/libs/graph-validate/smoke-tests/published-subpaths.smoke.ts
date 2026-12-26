@@ -74,4 +74,4 @@ assert.ok(relations.ok);
 const [from, to] = [namedNode('urn:a'), namedNode('urn:b')];
 const derived = published['.'].derive([quad(from, namedNode('urn:to'), to)], relations.value);
 assert.ok(derived.ok);
-assert.deepEqual(derived.value, [quad(to, namedNode('urn:back'), from)]);
+assert.deepEqual(derived.value, [{ name: 'back', quads: [quad(to, namedNode('urn:back'), from)] }]);

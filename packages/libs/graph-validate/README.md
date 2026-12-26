@@ -18,7 +18,8 @@ reads no file and prints nothing.
 - **`readyRelations(queries, vocabulary)` and `derive(data, relations)`** give the statements
   that SPARQL `CONSTRUCT` queries make of a graph, to be put beside it before its rules
   are run.
-  - A relation makes statements between two variables, and nothing else.
+  - A relation makes statements between two variables, and nothing else. What each made comes back
+    under its name, also where that is nothing.
   - One that names an address that the vocabulary does not have is refused, and so is one that
     gives an answer with a node missing. Neither ever makes nothing in silence.
   - Every relation is asked of the graph as it was handed over, so their order changes

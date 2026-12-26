@@ -9,6 +9,7 @@ export { check, type CheckInput } from './check.js';
 export {
   derive,
   readyRelations,
+  type DerivedRelation,
   type ReadyRelation,
   type RelationQuery,
   type Vocabulary,

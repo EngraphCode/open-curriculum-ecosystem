@@ -14,9 +14,10 @@ import type { CouldNotRunError } from '../command-result.js';
 import { inOrder } from '../in-order.js';
 import { printAnswers } from '../print-answers.js';
 import type { OntologyFiles } from '../read-ontology.js';
-import type { Change, PrintCase, RuleCases } from './case-form.js';
+import type { Change, PrintCase, RelationCases, RuleCases } from './case-form.js';
 import { chooseCases, familiesOf, type Choice, type PlacedCases } from './choose-cases.js';
 import { layCase, type Ground } from './lay-case.js';
+import { judgeRelations } from './relation-cases.js';
 
 /** What the rules are read from, kept from one case to the next where no case changes them. */
 class Ontologies {
@@ -134,6 +135,7 @@ async function runPrint(
 /** Every case there is. */
 export interface AllCases {
   readonly rules: readonly PlacedCases[];
+  readonly relations: readonly RelationCases[];
   readonly prints: readonly PrintCase[];
   /** The queries that the prints are made from. */
   readonly queries: AnswerQueries;
@@ -184,11 +186,20 @@ export async function runCases(
   }
   const { cases, wrong } = chooseCases(all.rules, choice, ontology.value, families.value);
   const isAll = choice.rules.length === 0 && choice.families.length === 0;
-  const chosen = { ...all, rules: cases, prints: isAll ? all.prints : [] };
+  const relations = isAll ? all.relations : [];
+  const chosen = { ...all, rules: cases, prints: isAll ? all.prints : [], relations };
   const ofRules = cases.reduce((sum, { refused, twins }) => sum + refused.length + twins.length, 0);
   return ok({
-    sets: 1 + ofRules + chosen.prints.length,
+    sets: 1 + ofRules + chosen.prints.length + relations.flatMap(({ sets }) => sets).length,
     rules: cases.length,
-    wrong: [...wrong, ...(await judgeAll(chosen, ground, ontologies))],
+    wrong: [
+      ...wrong,
+      ...(await judgeAll(chosen, ground, ontologies)),
+      ...(isAll
+        ? await judgeRelations(relations, ontology.value, ground.facts.ids, async (changes) =>
+            checkSet(ground, changes, ontologies),
+          )
+        : []),
+    ],
   });
 }

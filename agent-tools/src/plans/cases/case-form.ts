@@ -55,6 +55,32 @@ export const caseFile = z.strictObject({
 
 export type RuleCases = z.output<typeof caseFile>['cases'][number];
 
+const statements = z.array(z.string()).default([]);
+
+/** A set of plans, and what a relation makes of it, each statement as `<id> <property> <id>`. */
+const relationSet = z.strictObject({
+  changes: z.array(change).default([]),
+  makes: statements,
+  makesNot: statements,
+});
+
+export type RelationSet = z.output<typeof relationSet>;
+
+/** For each relation, sets of plans with what it has to make of them, and what it may not. */
+export const relationFile = z.strictObject({
+  cases: z.array(
+    z.strictObject({
+      relation: z.string(),
+      sets: z
+        .array(relationSet)
+        .refine((sets) => sets.some(({ makes }) => makes.length > 0), 'no set makes anything')
+        .refine((sets) => sets.some(({ makesNot }) => makesNot.length > 0), 'no set has a twin'),
+    }),
+  ),
+});
+
+export type RelationCases = z.output<typeof relationFile>['cases'][number];
+
 const lines = z.array(z.string()).optional();
 
 /** What the command prints of a set that breaks no rule: each section named, word for word. */

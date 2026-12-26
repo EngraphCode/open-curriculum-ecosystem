@@ -89,10 +89,8 @@ function inOntology(
   laying: Laying,
   { ontology: path, from, to }: Extract<Change, { ontology: string }>,
 ): Result<undefined, string> {
-  const { context, terms, themes, shapes, ruleQueries } = laying.ontology;
-  const file = [context, ...terms, ...themes, ...shapes, ...ruleQueries].find(
-    (one) => one.path === path,
-  );
+  const { themes, versioned } = laying.ontology;
+  const file = [...versioned, ...themes].find((one) => one.path === path);
   const changed = file === undefined ? err('is no file of it') : replaceOnce(file.text, from, to);
   if (!changed.ok) {
     return err(`the ontology: ${path} ${changed.error}`);
@@ -188,9 +186,12 @@ function makeWhole(laying: Laying, change: Change): Result<undefined, string> {
 }
 
 /** Put the id in the place of each `{name}`. */
+export const putIds = (text: string, ids: Readonly<Record<string, string>>): string =>
+  text.replaceAll(/\{([a-z][a-z0-9-]*)\}/gu, (all, name: string) => ids[name] ?? all);
+
+/** Put the ids in a change. */
 function withIds(change: Change, ids: Readonly<Record<string, string>>): Change {
-  const put = (text: string): string =>
-    text.replaceAll(/\{([a-z][a-z0-9-]*)\}/gu, (all, name: string) => ids[name] ?? all);
+  const put = (text: string): string => putIds(text, ids);
   if ('from' in change) {
     return { ...change, from: put(change.from), to: put(change.to) };
   }

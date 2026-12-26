@@ -63,6 +63,11 @@ What a relation makes, nothing else states. A relation is refused where it makes
 word for, and so is a statement of its property in any file. The property has its `rdfs:domain` in `planning.ttl`, and
 the program gives it its place in the closed list of each class of that domain: write it in no shape.
 
+A relation that finds nothing breaks no rule, so each relation has cases of its own, in `cases/relations.json`: sets of
+plans, with statements that it has to make of them (`makes`) and that it may not (`makesNot`), each as
+`{name} property {name}`, by the names of the ids in `cases/ground.json`.
+`pnpm agent-tools:plans:parts --relation <name>` names each part of it that no set misses.
+
 ## Running the cases
 
 `pnpm planning-ontology:check` runs every case, as CI does. While you work on some of the rules, run theirs alone:

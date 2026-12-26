@@ -12,7 +12,12 @@ import {
   type FrontMatterError,
   type PlanOrigin,
 } from '@oaknational/graph-ingest/front-matter';
-import type { GraphError, ReadyRelation, RuleQuery } from '@oaknational/graph-validate';
+import type {
+  DerivedRelation,
+  GraphError,
+  ReadyRelation,
+  RuleQuery,
+} from '@oaknational/graph-validate';
 import { err, mapErr, ok, type Result } from '@oaknational/result';
 
 import { madeBy, withDerivedPlaces } from './derived-places.js';
@@ -65,6 +70,8 @@ export interface PlanningGraph {
   readonly quads: readonly Quad[];
   /** All of them but the relations that are derived. */
   readonly stated: readonly Quad[];
+  /** What each relation made. */
+  readonly derived: readonly DerivedRelation[];
   /** The file of every plan and of every part of one, by its value. */
   readonly origins: ReadonlyMap<string, PlanOrigin>;
   /** The address of each file's own plan or record, and of none of its parts. */
@@ -158,15 +165,23 @@ export function ruleNames({ shapes, ruleQueries }: PlanningOntology): readonly s
   );
 }
 
+/** What of a graph hangs on what is stated. */
+type Derived = 'quads' | 'stated' | 'derived';
+
 /** A graph with other statements in it, and the relations derived from them again. */
-export function withStated<T extends Omit<PlanningGraph, 'quads' | 'stated'>>(
+export function withStated<T extends Omit<PlanningGraph, Derived>>(
   graph: T,
   stated: readonly Quad[],
   relations: readonly ReadyRelation[],
-): Result<T & Pick<PlanningGraph, 'quads' | 'stated'>, RelationError> {
+): Result<T & Pick<PlanningGraph, Derived>, RelationError> {
   const derived = deriveFrom(stated, relations);
   return derived.ok
-    ? ok({ ...graph, stated, quads: [...stated, ...derived.value] })
+    ? ok({
+        ...graph,
+        stated,
+        derived: derived.value,
+        quads: [...stated, ...derived.value.flatMap(({ quads }) => quads)],
+      })
     : err({ ...derived.error, name: 'bad-relation' });
 }
 

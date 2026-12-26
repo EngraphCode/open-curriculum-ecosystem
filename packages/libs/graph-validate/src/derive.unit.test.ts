@@ -30,6 +30,7 @@ function made(...texts: readonly string[]): Result<readonly string[], GraphError
   return statements.ok
     ? ok(
         statements.value
+          .flatMap(({ quads }) => quads)
           .map(({ subject, predicate, object }: Quad) =>
             [subject, predicate, object].map(({ value }) => value.replace(ex(''), '')).join(' '),
           )
@@ -48,6 +49,25 @@ describe('a derived relation', () => {
 
     expect(both).toMatchObject({ ok: true, value: { length: 5 } });
     expect(made(AFTER, BEFORE)).toStrictEqual(both);
+  });
+
+  it('says of each what it made, by its name, also where that is nothing', () => {
+    const queries = [
+      { name: 'before', text: `PREFIX ex: <${ex('')}>\n${BEFORE}` },
+      {
+        name: 'none',
+        text: `PREFIX ex: <${ex('')}>\n${AFTER.replace('?two ex:waits', 'ex:kind ex:waits ?two . ?two ex:waits')}`,
+      },
+    ];
+    const ready = readyRelations(queries, VOCABULARY);
+    const derived = ready.ok ? derive(plans, ready.value) : ready;
+
+    expect(
+      derived.ok && derived.value.map(({ name, quads }) => [name, quads.length]),
+    ).toStrictEqual([
+      ['before', 3],
+      ['none', 0],
+    ]);
   });
 
   it('makes several statements of one answer', () => {

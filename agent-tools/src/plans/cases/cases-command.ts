@@ -24,7 +24,14 @@ import { onOneLine } from '../print.js';
 import { readJson } from '../read-json.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from '../read-ontology.js';
 import { checkThemes } from '../themes.js';
-import { caseFile, groundFile, printFile, type GroundFacts } from './case-form.js';
+import {
+  caseFile,
+  groundFile,
+  printFile,
+  relationFile,
+  type GroundFacts,
+  type RelationCases,
+} from './case-form.js';
 import type { Choice, PlacedCases } from './choose-cases.js';
 import type { Ground } from './lay-case.js';
 import { runCases, type AllCases } from './run-cases.js';
@@ -40,7 +47,8 @@ const USAGE = `Usage: pnpm --filter @oaknational/agent-tools validate-planning-o
 
 Runs every case in ${CASES_FOLDER}: for each rule, sets of plans that it has to
 refuse, and near twins of them that no rule may refuse. It fails too where a rule has no case, or has
-its cases in another file than <family>.json. What the plans command prints of some of the sets
+its cases in another file than <family>.json, and where a relation does not make of its
+own sets, in relations.json beside them, what they say. What the plans command prints of some of the sets
 is compared, word for word. Then it compares the list of themes with its page.
 
 With --rule or --family, only the cases that they choose are run, over the base set, and nothing printed is compared.
@@ -127,7 +135,20 @@ async function readRules(
   return ok(cases);
 }
 
-/** Read the cases of the rules, those of the print, and the queries that the print is made from. */
+/** Read the cases of the relations. An ontology that derives none has no file of them. */
+async function readRelationCases(
+  folder: string,
+  fileSystem: PlanFileSystem,
+): Promise<Result<readonly RelationCases[], CouldNotRunError>> {
+  const file = await readOne(fileSystem, folder, 'relations.json');
+  if (!file.ok) {
+    return file.error.name === 'missing-file' ? ok([]) : file;
+  }
+  const read = readForm(file.value, relationFile);
+  return read.ok ? ok(read.value.cases) : read;
+}
+
+/** Read the cases of the rules, those of the relations, those of the print, and the queries that the print is made from. */
 export async function readCases(
   cwd: string,
   fileSystem: PlanFileSystem,
@@ -136,14 +157,24 @@ export async function readCases(
   if (!rules.ok) {
     return rules;
   }
-  const file = await readOne(fileSystem, path.join(cwd, CASES_FOLDER), 'prints.json');
+  const folder = path.join(cwd, CASES_FOLDER);
+  const relations = await readRelationCases(folder, fileSystem);
+  if (!relations.ok) {
+    return relations;
+  }
+  const file = await readOne(fileSystem, folder, 'prints.json');
   const print = file.ok ? readForm(file.value, printFile) : file;
   if (!print.ok) {
     return print;
   }
   const queries = await readAnswerQueries(cwd, fileSystem);
   return queries.ok
-    ? ok({ rules: rules.value, prints: print.value.prints, queries: queries.value })
+    ? ok({
+        rules: rules.value,
+        relations: relations.value,
+        prints: print.value.prints,
+        queries: queries.value,
+      })
     : queries;
 }
 

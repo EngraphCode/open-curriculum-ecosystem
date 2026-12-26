@@ -11,11 +11,13 @@ import type { Quad } from '@oaknational/graph-core/term';
 import {
   derive,
   readyRelations,
+  type DerivedRelation,
   type GraphError,
   type ReadyRelation,
+  type RelationQuery,
   type Vocabulary,
 } from '@oaknational/graph-validate';
-import { err, type Result } from '@oaknational/result';
+import { err, ok, type Result } from '@oaknational/result';
 
 import { madeBy } from './derived-places.js';
 import type { TextFile } from './file-system.js';
@@ -69,6 +71,31 @@ function refuseStatable(
   return undefined;
 }
 
+/** The files of the relations, among those that the version of the ontology is of. */
+export const relationFiles = (versioned: readonly TextFile[]): readonly TextFile[] =>
+  versioned.filter(({ path }) => path.startsWith(`${RELATIONS}/`));
+
+const toQuery = ({ path, text }: TextFile): RelationQuery => ({
+  name: posix.relative(RELATIONS, path),
+  text,
+});
+
+/** Read one relation by itself. */
+export function readRelation(
+  file: TextFile,
+  terms: readonly Quad[],
+): Result<ReadyRelation, GraphError> {
+  const { name, text } = toQuery(file);
+  const ready = readyRelations([{ name, text }], vocabularyOf(terms));
+  if (!ready.ok) {
+    return ready;
+  }
+  const [relation] = ready.value;
+  return relation === undefined
+    ? err({ name: 'bad-relation', message: `${name} holds no relation.` })
+    : ok(relation);
+}
+
 /**
  * Read the relations among the files that the version of the ontology is of.
  *
@@ -79,9 +106,7 @@ export function readRelations(
   terms: readonly Quad[],
   words: ReadonlyMap<string, string>,
 ): Result<readonly ReadyRelation[], GraphError> {
-  const queries = versioned
-    .filter(({ path }) => path.startsWith(`${RELATIONS}/`))
-    .map(({ path, text }) => ({ name: posix.relative(RELATIONS, path), text }));
+  const queries = relationFiles(versioned).map(toQuery);
   const relations = readyRelations(queries, vocabularyOf(terms));
   if (!relations.ok) {
     return relations;
@@ -94,7 +119,7 @@ export function readRelations(
 export function deriveFrom(
   stated: readonly Quad[],
   relations: readonly ReadyRelation[],
-): Result<readonly Quad[], GraphError> {
+): Result<readonly DerivedRelation[], GraphError> {
   const made = madeBy(relations);
   const own = stated.find(({ predicate }) => made.has(predicate.value));
   return own === undefined

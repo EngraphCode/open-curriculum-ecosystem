@@ -18,6 +18,7 @@ const term = (name: string): ReturnType<typeof namedNode> => namedNode(`${PLAN}$
 
 const graph = {
   stated: [],
+  derived: [],
   words: new Map([
     [`${PLAN}hasProof`, 'proofs'],
     [`${PLAN}hasStage`, 'stages'],

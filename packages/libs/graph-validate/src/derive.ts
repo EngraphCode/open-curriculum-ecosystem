@@ -152,8 +152,15 @@ function runRelation(
   return ok(made);
 }
 
+/** What one relation makes of a graph. */
+export interface DerivedRelation {
+  readonly name: string;
+  /** Its statements, without the graph's own. */
+  readonly quads: readonly Quad[];
+}
+
 /**
- * The statements that the relations make of a graph, without the graph's own.
+ * The statements that each relation makes of a graph, in the order of the relations.
  *
  * Each relation is asked of the graph as it was handed over, and none sees what another
  * makes, so their order changes nothing.
@@ -161,18 +168,18 @@ function runRelation(
 export function derive(
   data: readonly Quad[],
   relations: readonly ReadyRelation[],
-): Result<readonly Quad[], GraphError> {
+): Result<readonly DerivedRelation[], GraphError> {
   if (relations.length === 0) {
     return ok([]);
   }
   return withGraph(data, (graph) => {
-    const made: Quad[] = [];
+    const made: DerivedRelation[] = [];
     for (const relation of relations) {
       const statements = runRelation(graph, relation);
       if (!statements.ok) {
         return err(ofRelation(relation.name, statements.error));
       }
-      made.push(...statements.value);
+      made.push({ name: relation.name, quads: statements.value });
     }
     return ok(made);
   });
