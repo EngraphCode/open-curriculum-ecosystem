@@ -32,6 +32,8 @@ function linesOfCode(page: string): ReadonlySet<number> {
   );
 }
 
+const isMark = (line: string): boolean => line.trim() === MARK;
+
 /**
  * Give what stands after each mark further down than the first line, but in code that shows an
  * example. Most of it is the text between two lines across a page: what it says is for the caller.
@@ -44,9 +46,12 @@ export function lateFrontMatters(text: string): readonly LateFrontMatter[] {
   // Front matter is no Markdown, so nothing in it opens a block of code.
   const start = isOpened ? end + 1 : 0;
   const page = lines.slice(start);
+  if (!page.some(isMark)) {
+    return [];
+  }
   const code = linesOfCode(page.join('\n'));
   const shown = page.map((line, index) => (code.has(index) ? '' : line));
-  const marks = shown.flatMap((line, index) => (line.trim() === MARK ? [index] : []));
+  const marks = shown.flatMap((line, index) => (isMark(line) ? [index] : []));
   return marks.map((mark, index) => ({
     line: start + mark + 1,
     typed: shown.slice(mark + 1, marks[index + 1]).join('\n'),

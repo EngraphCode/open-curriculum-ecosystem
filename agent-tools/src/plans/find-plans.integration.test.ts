@@ -154,6 +154,17 @@ describe('a plan whose front matter comes late', () => {
     }
   });
 
+  it.each<[string, string, number]>([
+    ['is refused where its level is typed with an escape', String.raw`"Work\x50lan"`, 2],
+    ['is none where another type is typed with an escape', String.raw`"\x4Eote"`, 0],
+  ])('%s, outside the folder of plans', async (_, type, ends) => {
+    const text = `# The work\n\n---\ntype: ${type}\n---\n`;
+    const { exitCode, errors } = await run({ '/alpha/docs/a.md': text });
+
+    expect(exitCode).toBe(ends);
+    expect(errors.join('\n').includes('docs/a.md (line 3, "WorkPlan")')).toBe(ends === 2);
+  });
+
   it('is refused in a README of the folder of plans under any type', async () => {
     const text = under('# The work\n\n').replace('WorkPlan', 'workplan');
     const { errors } = await run({ [`${PLANS}/README.md`]: text });

@@ -136,9 +136,6 @@ export function findLate(
   isAnyRefused: boolean,
 ): Late | undefined {
   const bare = laidBare(text);
-  if (!isAnyRefused && ![...levels].some((level) => bare.includes(level))) {
-    return undefined;
-  }
   const above = text.replaceAll('\0', '').split('\n').length - bare.split('\n').length;
   return lateFrontMatters(bare)
     .map(({ line, typed }) => ({ line: line + above, types: typesIn(readYaml(typed).fields) }))
