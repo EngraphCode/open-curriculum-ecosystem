@@ -115,6 +115,7 @@ const CONTEXT = {
     '@id': `${PLAN}hasWording`,
     '@context': {
       at: { '@id': `${PLAN}saidAt`, '@type': 'http://www.w3.org/2001/XMLSchema#dateTime' },
+      on: { '@id': `${PLAN}saidOn`, '@type': 'http://www.w3.org/2001/XMLSchema#date' },
       text: `${PLAN}text`,
     },
   },

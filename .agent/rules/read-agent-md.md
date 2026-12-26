@@ -12,8 +12,8 @@ followed by a second and a third owner ask, each executed carefully and none gro
 read, no claim, no comms event — until the owner's correction ("do things properly please") at the third.
 The grounding read fires at the FIRST work request, whatever its size — a one-line remote mutation is
 work; the claim and the bootstrap event fire when the session is coordinated (a team session or a
-lane), never at the twentieth ask. The platform's auto-loaded `.claude/rules/` forwarders are one-line
-pointers, not the canonical bodies under `.agent/rules/`; the same session treated the injected pointer
+lane), never at the twentieth ask. The platform's auto-loaded files in `.claude/rules/` (one list, and a pointer
+for each path-scoped rule) hold paths, not the canonical bodies under `.agent/rules/`; the same session treated the injected pointer
 list as the rules read. A loaded pointer is followed to its canonical file before acting in its area.
 
 Re-read AGENT.md when scope, platform, or workflow questions appear; it is the entry point for
