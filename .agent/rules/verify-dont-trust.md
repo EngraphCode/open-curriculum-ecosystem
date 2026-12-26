@@ -870,7 +870,7 @@ UTC-to-UTC; never a local clock).
   a live ownership surface; read them before acting on scope.
 - `use-agent-comms-log` — comms events are evidence
   surfaces, not just notifications.
-- [`present-verdicts-not-menus`](present-verdicts-not-menus.md) — once the
+- `present-verdicts-not-menus` — once the
   artefacts prove a verdict, present it instead of asking the owner to choose.
 - `knowledge-preservation-over-fitness-warnings`
   — process source substance before archive moves, even under fitness pressure.

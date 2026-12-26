@@ -1,7 +1,7 @@
 # @oaknational/fidelity-review
 
 Shared fidelity capture/diff/report core for the demo apps, extracted
-when its second consumer arrived (`consolidate-at-second-consumer`): the
+when its second consumer arrived: the
 curriculum hub built the mechanism; the design showcase's port (PR #834)
 duplicated it, hardened it, and thereby forced this consolidation — the
 hardened versions are canonical here, and both apps consume the
@@ -29,8 +29,8 @@ modules they use, and app migration diffs stay mechanical
   embedded NULs are a decision, never a throw inside an http listener)
   and `resolveWithinRoot` (absolute-root contract, then
   canonicalise-then-prefix-check traversal guard). Security-critical
-  path/IO guards; the consolidation floor of
-  `consolidate-at-second-consumer` applies to this module first.
+  path/IO guards: a second copy of them is joined here in the change
+  that needs it, never after it.
   CONTAINMENT IS LEXICAL: a symlink inside a served root is followed —
   fine for the demos' tool-generated local roots; a consumer serving a
   root that can carry untrusted symlinks must add a realpath check.

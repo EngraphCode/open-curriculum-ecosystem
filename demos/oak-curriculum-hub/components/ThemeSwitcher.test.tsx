@@ -8,7 +8,7 @@
  * theme-neutral.
  *
  * The runtime is a simple fake injected through the store factory
- * (no-global-state-in-tests / ADR-078) — nothing here touches `window`.
+ * (ADR-078) — nothing here touches `window`.
  */
 import { render, screen, fireEvent } from '@testing-library/react';
 import { axe } from 'jest-axe';

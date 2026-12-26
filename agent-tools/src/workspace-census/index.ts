@@ -12,7 +12,7 @@
  * This barrel exports the instrument's consumed surface only (the CLI
  * wires the commands; the vocabularies stay module-internal until a
  * second consumer — the survey-machinery ledger instrument — earns
- * their export per consolidate-at-second-consumer).
+ * their export).
  */
 export { CODE_EXTENSIONS } from './vocabulary.js';
 export { deriveSubjects, type CensusSubject } from './subjects.js';

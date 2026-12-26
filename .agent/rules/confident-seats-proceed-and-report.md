@@ -37,7 +37,7 @@ The grant covers in-lane decisions: scope calls, review triage under the pr-life
 rule, base updates, sequencing within the seat's own claim, tooling choices. It does NOT cover:
 
 - **freeze-bound surfaces** (served surface, auth path), whoever executes: a change of class C or D
-  in [`production-change-sign-off`](production-change-sign-off.md), sign-in among them, takes the
+  in `production-change-sign-off`, sign-in among them, takes the
   owner's word, and any other the word of the seat's Coordinator;
 - **merge execution** at settled follows the standing merge doctrine, not this rule's grant.
   That doctrine (owner verbatim, 2026-07-26/29, superseding the earlier word/key-turn

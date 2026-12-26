@@ -24,10 +24,19 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pu
    or as the page for your cloud host says.
 3. **A worktree's branch has its draft from its first push** that carries a commit. Never base a
    pull request on another's branch (`worktree-hygiene` §1).
-4. **Size it for review.** About 5 changed files is normal, 10 is acceptable, 20 is a problem: past 10,
-   split it before opening. Past about 300 added lines or 8 files, look for a second story in it now; records
+4. **Size it for review,** by [the sizes that a plan is cut to](../../../planning/plan/references/special-cases.md#small-by-design):
+   past what is acceptable there, split it before opening. Past about 300 added lines or 8 files, look for a second story in it now; records
    are exempt from this second test (PDR-132). About eight claims settle in two rounds of review. What invites a deep review, such as a design or a rewritten rule,
    has a pull request of its own.
+   - **What stands alone goes first,** each piece through every check and under its own claim, unless the owner has
+     asked for one push. Work has no value until it is merged to `main`. Where more are
+     opened than merged, open one and merge it before the next. Record his word where he asked for fewer runs: to
+     save runs is no reason of your own to hold a mend back. The mends of one review round still go together, and
+     only a fault in something live goes at once.
+   - **Pull requests that change the same lines, the same list or the same test block are not independent.** Put
+     them in order, or say beforehand how both sides are kept: the second merge can undo the first.
+   - **A stack over the same memory and state files is never merged one after another.** Keep each accepted text,
+     account for every commit, and build them again as one change on the fresh default branch.
 5. **In records and rules, state a rule once, as a property, with its cases as examples.** A list of cases
    draws one finding a round for each case that it leaves out.
 6. **An expert's pass before opening pays on code and on rule text.** It does not make the first round empty.

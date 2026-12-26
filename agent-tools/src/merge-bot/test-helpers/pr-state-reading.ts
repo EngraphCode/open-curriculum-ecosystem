@@ -3,8 +3,8 @@ import { NO_LOCAL_REVIEWS } from '../../pr-watch/local-reviews.js';
 import type { PrStateReading } from '../../pr-watch/state-types.js';
 
 /**
- * The canonical settled-PR reading for merge-bot tests. One owner
- * (consolidate-at-second-consumer): the CLI tests' whole premise is that
+ * The canonical settled-PR reading for merge-bot tests. One owner:
+ * the CLI tests' whole premise is that
  * this reading yields SETTLE-READY, so a silent value drift between twin
  * fixtures would change what those tests prove without breaking anything.
  * Variation is expressed through `overrides` at call sites, never by

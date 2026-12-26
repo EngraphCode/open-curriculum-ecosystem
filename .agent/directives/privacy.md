@@ -35,6 +35,10 @@ files, tool-output dumps), not only runtime payloads:
 - **Never ship a "PII-clean" verdict from a regex sweep plus a skim.** A clean verdict needs a real
   read of the surfaces at stake; borderline finds are surfaced, not adjudicated by the scanner.
 
+- **Asked to take something out of the record**, search every place that it may have reached (memory
+  files, field notes, messages, commits, pull requests, and each page that a lesson was copied to),
+  and confirm that it is gone from each before you say "done".
+
 ## PII scrubbing
 
 Payloads that would otherwise leave the process pass through one shared redaction policy before any

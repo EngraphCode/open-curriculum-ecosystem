@@ -70,7 +70,7 @@ export type SpecPortableFrontmatter = Pick<
 /**
  * The outcome of reading a canonical's frontmatter: the validated fields,
  * or a REASON the operator can act on. This is the estate's own
- * `Result<T, E>` (ADR-088, `use-result-pattern`) — a bare `undefined`
+ * `Result<T, E>` (ADR-088) — a bare `undefined`
  * would throw the reason away at the only point that knows it.
  */
 export type FrontmatterRead = Result<CanonicalFrontmatter, string>;

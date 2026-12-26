@@ -11,7 +11,7 @@ description: "Keep field notes as you work: record mistakes, corrections, surpri
 
 ## Applicability
 
-Keep field notes: the continuous, unprompted record of what a session learns as it happens. Maintain a per-repo field-notes file at .agent/memory/active/field-notes.md that tracks mistakes, corrections, surprises, and what works. Always active, every session, unconditionally. Write to the field notes continuously as you work. Log your own mistakes, not just user corrections.
+Keep field notes: the continuous, unprompted record of what a session learns as it happens. Maintain a per-repo field-notes file at .agent/memory/active/field-notes.md that tracks mistakes, corrections, surprises, and what works. Write to the field notes continuously as you work. Log your own mistakes, not just user corrections.
 
 Maintain a per-repo markdown file that tracks mistakes, corrections,
 and what works or doesn't. Update it continuously as you work.
@@ -27,8 +27,7 @@ surprises you, and before you try again what went wrong before.
 A lesson that every session needs is therefore not safe here: `graduate` moves it to the text or check
 that is open when it matters, and then takes the note out. A lesson that has no home yet stays here.
 
-If `field-notes.md` does not exist, create `field-notes.md` at
-`.agent/memory/active/field-notes.md` with a session heading and start
+If the file does not exist, create it with a session heading and start
 logging.
 
 ## Knowledge Preservation Is Absolute — Fitness Is Never a Constraint
@@ -173,6 +172,12 @@ next session:
   written HERE, never chat-only, preferably at occurrence — the full
   doctrine lives in step 6e.2 of
   [`session-handoff`](../../checkpoint/references/session-handoff.md).
+
+Give the fact, the correction and the cure, and never the human engineer's
+tone, mood or way of correcting: a public record is no place to judge a
+person's state of mind. This holds for messages, commits, pull requests and
+thread records too, and not for a file
+in which an agent writes of its own session, which is never trimmed for it.
 
 **Nothing that must last stands only in a message, a pull request's text, a
 plan, a ticket or a temporary file:** all pass. Write it into its permanent page when it

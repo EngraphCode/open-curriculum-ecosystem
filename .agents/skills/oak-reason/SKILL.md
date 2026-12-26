@@ -30,6 +30,19 @@ well. Distinct from its neighbours: not reflecting on whether you are about to d
 thing (`metacognition`), and not authoring a repo plan artefact (`plan`, which *uses* these
 moves). Fires on analysis / decision / diagnosis / design work — not every turn.
 
+## Trace the Problem First
+
+Before you take up a finding, a ticket or a queued item, trace the problem to something that the human
+engineer saw, or to a fault that you reproduced in what is ours. It may be only the opinion of an
+earlier agent, repeated until it gained authority.
+
+- Set aside a problem that exists only because our own check assumes it, until that assumption is
+  verified.
+- Read whether the record that is given as the reason orders the thing or only guides, and build no
+  machinery for guidance. An item that defends itself in jargon is a warning.
+- Hold each thing that comes in against what the work is for: most need a judgement, and often no
+  action.
+
 ## The Direct Trial Gate
 
 Before writing a plan, opening a broad scan, creating a benchmark matrix, or asking another agent
@@ -165,6 +178,20 @@ not a box to tick.
    observations → a model → an identity)? What is the strongest version of the alternative? Quick
    scan for the common failures: premature solution, hidden values dressed as technical, evidence
    theatre, abstraction drift, local optimisation.
+
+## A Word in Defence
+
+When a word in your own text defends a choice or an unfinished thing, get the evidence, do the work,
+say plainly what is true, or reverse the choice. Do not look for a better word: the label travels
+between records faster than the defect, and others then decide by it.
+
+- The words are "legitimately", "warranted", "justified", "acceptable because", and any label that
+  makes a known defect sound handled, such as a "standing workaround", when it has neither a cure
+  under way nor a ratified policy. To the human engineer
+  the word "legitimate" shows that its writer does not believe what they say.
+- A mitigation is written with the ticket or plan that ends it, and what ends it, in the same
+  sentence.
+- An agreed name for a kind of thing is not meant.
 
 ## The Success Test
 

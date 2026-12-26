@@ -232,7 +232,7 @@ cataloguing-document scope overlap:
   a violating heading as a worked example, is a cataloguing surface.
   The linter's ignore-list excludes its own README.
 - **Trip-list documentation surfaces** (like
-  `.agent/rules/no-hedging-vocabulary.md`) where the rule body must
+  a rule against hedging words) where the rule body must
   print the literal trip-list to teach what the rule bans: the rule's
   own host file is a cataloguing surface. The host's enforcement
   mechanism either excludes the rule file by path or ships the
@@ -263,6 +263,4 @@ overlap requires an explicit exclusion list as the structural cure.
   enforcer architecture this pattern's exclusion list is most often
   expressed in.
 - PDR-047 §Notes — the second worked instance recorded inline.
-- `.agent/rules/no-hedging-vocabulary.md` §Excluded Surfaces — the
-  host rule that names the exclusion list and cites the structural
-  reason.
+- `.agent/hooks/policy.json`, `exclude_paths` — the host's exclusion list.

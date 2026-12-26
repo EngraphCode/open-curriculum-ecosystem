@@ -51,6 +51,6 @@ with this pattern — the per-rule, purpose-derived zones stayed.
 
 ## Related
 
-- `never-disable-checks`; `generator-first-mindset`;
+- `never-disable-checks`;
   `docs/engineering/claude-design-conversion-playbook.md`
   §gate-integration (the demo-tier worked example).

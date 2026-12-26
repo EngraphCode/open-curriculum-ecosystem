@@ -10,8 +10,8 @@
  * row, a breakdown that does not add up — is unit-testable without spawning a
  * process.
  *
- * The census schema is STRICT at every object level (the
- * `strict-validation-at-boundary` rule): an unrecognised key is a typo or a
+ * The census schema is STRICT at every object level:
+ * an unrecognised key is a typo or a
  * stale field, and in a ratchet contract either one silently means "this row
  * does not say what its author thought". The `breakdown` rows are part of the
  * schema and are cross-checked

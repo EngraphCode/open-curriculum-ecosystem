@@ -36,7 +36,7 @@ const namedRollupItemSchema = z
 
 // A review request names a User or a Bot (`login`) or a Team (`slug`, with
 // `name` as a fallback). An entry with NO identity field is misshapen external
-// input and fails loud at the boundary (strict-validation-at-boundary):
+// input and fails loud at the boundary:
 // transforming it to 'unknown' would mint a real reviewer identifier that
 // drives leg verdicts. A bot's or a person's request makes a reviewer; a team's does not.
 const reviewRequestSchema = z

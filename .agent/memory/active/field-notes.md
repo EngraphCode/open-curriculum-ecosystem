@@ -18,8 +18,7 @@ Append below. Rotate when over ~500 lines (`graduate`
 step 6): extract every behaviour-changing entry, graduate it to a permanent home, verify the
 home, then archive and start fresh with what has no home yet. Rotation is the preservation
 step AFTER processing — never a fitness-relief move or a queue (owner correction, 2026-07-06).
-Author entries per `records-are-technical-not-emotional` §Records carry their authority
-honestly: observations get past tense, a named instance, and scope/expiry in the same
+Author entries so that they carry their authority honestly: observations get past tense, a named instance, and scope/expiry in the same
 sentence; only owner-ratified doctrine gets the imperative. On this shared surface, edit by
 exact-match anchor or append-only — never rewrite from a positional marker (truncate-race,
 2026-07-28).

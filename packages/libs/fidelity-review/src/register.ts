@@ -48,7 +48,7 @@ const RegisterEntrySchema = z
 
 // strictObject, not object: this is an owner-edited JSON boundary, and a
 // typo'd field name must be rejected loudly, never silently stripped from
-// the machine-read register (strict-validation-at-boundary).
+// the machine-read register.
 const RegisterSchema = z.strictObject({
   version: z.literal(1),
   entries: z.array(RegisterEntrySchema),

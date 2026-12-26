@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-26T19:56:22.444Z",
+  "repo_head": "563ae150fc3f6052a27ebfa358ad364c9fa0535a",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-write-code",
+  "canonical_dir": ".agent/skills/domain-craft/write-code",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "84d157d8497980df7ca9a890554d7e8949f9b191"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "707cf274a4678fc57a589951c4e5c9b832d4d841"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "404dd37457f0601246bb7b547724d83af7d5566e"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "58afa90f56a64d54746a2549b2b22ed9a13092c1"
+    },
+    {
+      "path": "references/design.md",
+      "blob": "0a436b8bdaec2149afff9d1b0f8baabb06fa043c"
+    },
+    {
+      "path": "references/tests.md",
+      "blob": "f47277e9d0ffdb7df5ef4e71f44982dfba2a62c4"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "cca9d85852a9766ec8f268bcec85e2c66acd6747"
+    },
+    {
+      "path": "references/design.md",
+      "blob": "cc6da2105ceded7af72bd34318dd7104bf04914e"
+    },
+    {
+      "path": "references/tests.md",
+      "blob": "b632ee88604a09f0bb0649c0a2247870d4943e54"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 3,
+      "cases": [
+        "case-01",
+        "case-02"
+      ],
+      "ran": [
+        "case-01",
+        "case-02"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "3",
+        "--case",
+        "case-*",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "4",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 1.7616786000000002,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 3,
+          "assertions": [
+            2
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            2
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 2,
+          "assertions": [
+            2
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 3,
+          "assertions": [
+            2
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

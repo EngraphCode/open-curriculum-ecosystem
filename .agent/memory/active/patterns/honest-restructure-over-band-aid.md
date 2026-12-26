@@ -31,8 +31,8 @@ template, and the gateway review endorsed it.
 # Honest Restructure Over Band-aid
 
 When a quality-gate fires mid-authoring — `max-lines` on a growing
-file, a `no-conditional-tests` violation on an external-resource
-guard, a lint-rule signal at a real conceptual seam — the emergent
+file, a conditional test that guards an external resource,
+a lint-rule signal at a real conceptual seam — the emergent
 team response was **honest architectural restructure rather than
 band-aid to pass the gate**. The cure is taking the gate's signal
 seriously as a load-bearing design observation; the anti-pattern is
@@ -94,10 +94,8 @@ expected location. The test used `describe.runIf(...)` for file-
 existence gating.
 
 The test-expert pre-execution dispatch surfaced that the file
-violated `no-conditional-tests.md` §Forbidden mechanisms (the
-`describe.runIf` shape) and §Diagnosis #3 "External-resource gating"
-(the file-existence guard pattern is the exact anti-pattern the rule
-forbids).
+held a conditional test: a `describe.runIf` that asked whether a
+file exists, which gates a test on an outside resource.
 
 **Band-aid response would have been**: refactor the guard to a
 manual `it.skip` or `if (!fs.existsSync(...)) return` early-exit;
@@ -110,7 +108,7 @@ plan §Phase G narrative to reflect the gate's two-phase activation
 (*structurally active* via synthetic unit tests + *operationally
 active* when t2 lands the data file via the typed loader).
 
-The `no-conditional-tests` rule's signal exposed a real test-shape
+The ban on conditional tests exposed a real test-shape
 mismatch — the binding test wanted runtime resources that didn't
 exist yet, and the cleanest cure was to acknowledge the temporal
 dependency in the plan + delete the premature test, not gate the

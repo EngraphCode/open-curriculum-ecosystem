@@ -145,7 +145,7 @@ says when it is due and gives it to a lane:
 2. **Stale scopes**: tickets whose described world has moved (superseded rulings, landed cures) —
    re-true the description (its Definition of Done only by the ceremony below) or close with the
    superseding pointer; a ticket steering a future
-   reader wrong is worse than no ticket (`no-moving-targets-in-permanent-docs` applies in spirit).
+   reader wrong is worse than no ticket.
 3. **Orphan edges and dangling deferred work**: chains whose carrier evaporated get re-carried or
    surfaced to the owner; dense subgraphs only their author can navigate get a one-paragraph map
    comment on the root ticket.

@@ -5,7 +5,7 @@ import type { StateViewSeed } from '../state-view-fixture.js';
  * the view, the review threads, the commits, the reviews harvest, and the
  * dispatch of one `api graphql` call on the connection its query reads
  * (shapes mirror gh 2.x verified live 2026-07-21). One owner at the second
- * consumer (consolidate-at-second-consumer).
+ * consumer.
  */
 
 export const HEAD = 'f'.repeat(40);

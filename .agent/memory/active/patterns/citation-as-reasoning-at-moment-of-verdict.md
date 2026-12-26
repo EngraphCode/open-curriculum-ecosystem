@@ -73,7 +73,7 @@ shaped**.
 
 ## Cross-References
 
-- `.agent/rules/no-hedging-vocabulary.md` — sibling rule targeting
+- The skill `reason`, "A Word in Defence" — sibling text targeting
   vocabulary that *softens* claims; this pattern targets vocabulary
   that *closes inquiry*.
 - [`patterns/breadth-as-evasion.md`](breadth-as-evasion.md) —

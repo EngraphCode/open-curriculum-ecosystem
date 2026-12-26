@@ -75,8 +75,8 @@ shaped.
 5. **Slicing happens at planning time.** Executable plan steps are sliced
    to PR-shaped units when the plan is authored — each step names its
    changeset class and is stateable as a two-round PR, or it is
-   under-decomposed. The plan and pr-lifecycle skills and the rule
-   design-work-for-small-prs carry pointers here; this record is the single
+   under-decomposed. The plan and pr-lifecycle skills, and the `plan` skill's page
+   `special-cases`, "Small by design", carry pointers here; this record is the single
    source and the numbers above never restate in operational skill text
    (dated evidence artefacts and delivery records may quote them as
    historical fact).
@@ -128,7 +128,7 @@ amendment.
 - `pr-lifecycle` SKILL: round-budget expectation note in the review-round
   state machine; silent-wait verification legs in Phases 6 and 7; Phase 1
   changeset-shape check (pointer form).
-- `design-work-for-small-prs` rule: the lower bound of item 7 (pointer form).
+- `plan` skill, "Small by design": the lower bound of item 7.
 - The falsifier's measurement is the corpus-methodology re-run above; the
   register's added dimensions are the standing instrument once landed.
 

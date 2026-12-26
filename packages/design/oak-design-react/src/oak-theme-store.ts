@@ -27,7 +27,7 @@
  *
  * The store is a factory (`createOakThemeStore`) with the runtime resolver
  * injected, so tests build a store over a simple fake instead of mutating
- * globals (no-global-state-in-tests / ADR-078); the app-wide instance
+ * globals (ADR-078); the app-wide instance
  * below binds the real inlined runtime.
  *
  * This package's edge to `@oaknational/oak-design-system` is CONTRACT-ONLY

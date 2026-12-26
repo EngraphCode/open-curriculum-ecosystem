@@ -10,11 +10,11 @@
 [ADR-191](191-deterministic-data-surface-agent-reasons.md) — the consuming agent is the only reasoner over `structuredContent`;
 [ADR-038](038-compilation-time-revolution.md) — compilation-time strict typing via `as const` compile-time-known data;
 [ADR-141](141-mcp-apps-standard-primary.md) — MCP Apps standard as the only UI surface (the `_meta.ui` convention on tool results that egress functions produce).
-Operationalised by the rules `strict-validation-at-boundary` and `never-disable-checks`, and by `docs/governance/typescript-practice.md` (§Compiler-time Types and Runtime Validation; §Preserving Type Information).
+Operationalised by `.agent/directives/validation-strategy.md`, by the rule `never-disable-checks`, and by `docs/governance/typescript-practice.md` (§Compiler-time Types and Runtime Validation; §Preserving Type Information).
 
 ## Context
 
-Strict types are a non-negotiable doctrine in this repository: external input is the only `unknown`, it is narrowed exactly once at the input boundary (ADR-032, `strict-validation-at-boundary`), and everything thereafter is exactly typed with no `as`, no widening, no `Record<string, unknown>`/index-signature fallbacks, and no disabled checks.
+Strict types are a non-negotiable doctrine in this repository: external input is the only `unknown`, it is narrowed exactly once at the input boundary (ADR-032), and everything thereafter is exactly typed with no `as`, no widening, no `Record<string, unknown>`/index-signature fallbacks, and no disabled checks.
 
 Building the `get-eef-evidence` MCP tool surfaced a hard question about the **other end** of the system. The tool produces a strict, fully-known evidence envelope (`EefEvidenceEnvelope`) derived entirely from the fixed `as const` EEF corpus. The owner's requirement was that this exact type flow "all the way in and out of the system without mutation." Grounding the MCP SDK (`@modelcontextprotocol/sdk` 1.29.0, the latest) first-hand established:
 

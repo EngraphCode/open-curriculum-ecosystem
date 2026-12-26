@@ -77,7 +77,7 @@ export const noEnvFilesInTestsRule: RuleWithReappraisingMessages<'readsEnvFiles'
         prohibition:
           "Tests must not read this computer's `.env` files: the result would then depend on whose computer runs them.",
         reappraisal:
-          "Pass the values as literals. A check that needs real settings reads them once, in its runner's configuration, and hands them in. See .agent/rules/test-immediate-fails.md.",
+          "Pass the values as literals. A check that needs real settings reads them once, in its runner's configuration, and hands them in.",
       }),
     },
   },

@@ -133,7 +133,7 @@ export interface InvalidSemverError {
  *
  * @returns `ok(true)` if `a` ≤ `b` in semver order, `ok(false)` otherwise; or
  * `err(InvalidSemverError)` if either input is not strict-semver-valid. Errors
- * flow through the Result type (ADR-088 / use-result-pattern), keeping the
+ * flow through the Result type (ADR-088), keeping the
  * failure mode in the type signature rather than as an invisible throw.
  *
  * @example

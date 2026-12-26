@@ -107,7 +107,7 @@ Transplantation runs in three phases:
    convention, read from its live manifests at the pin rather than
    its doctrine, before the first surface citing it is copied, and
    surface the choice; an alias layer that keeps both is a
-   compatibility layer (`replace-dont-bridge`) and doubles every
+   compatibility layer and doubles every
    citation until the owner rules.
 
 3. **Audit close** — the destination Practice passes five audits

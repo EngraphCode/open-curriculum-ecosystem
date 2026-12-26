@@ -88,7 +88,7 @@ content originates.
 - test fixtures that demonstrate the rule by example.
 
 The recursive-exclusion shape is the same as for
-[`no-hedging-vocabulary`](no-hedging-vocabulary.md): a structural
+`no-hedging-vocabulary`: a structural
 enforcer that names its own pathogen must exclude the documents
 that define the pathogen.
 
@@ -175,7 +175,7 @@ comms- and write-side only; the discipline is the author's.
 - [`no-verify-requires-fresh-authorisation`](no-verify-requires-fresh-authorisation.md) —
   the prohibition the hook policy operationalises for one family of
   forbidden patterns
-- [`no-hedging-vocabulary`](no-hedging-vocabulary.md) — the
+- `no-hedging-vocabulary` — the
   structural-enforcer recursive-exclusion pattern this rule mirrors
 
 ## Source Landing

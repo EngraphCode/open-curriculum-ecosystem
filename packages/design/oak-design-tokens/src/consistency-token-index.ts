@@ -36,8 +36,8 @@ export interface TokenLeafEntry {
 /**
  * Walk one tree into comparison leaves via the core's strict walker —
  * hybrid leaf-with-children nodes and non-primitive `$value`s are
- * `invalid_node`, never silently coerced (consolidate-at-second-consumer:
- * the walker is owned once, in design-tokens-core).
+ * `invalid_node`, never silently coerced (the
+ * walker is owned once, in design-tokens-core).
  */
 export function collectTokenLeaves(
   tree: DtcgTokenTree,

@@ -82,7 +82,7 @@ never run by hand beside them
 
 The tier sets the **proof**. A second classification, made in the same step,
 sets the **sign-off**: the four classes of
-[`production-change-sign-off`](../../../../.agent/rules/production-change-sign-off.md), by
+[Production Change Sign-Off](../../../../docs/engineering/production-change-sign-off.md), by
 what the bump does to the user-facing apps. The two are independent. A
 type-neutral lint tool is class A and merges by the ordinary path. A
 product-runtime patch is class B and names its proof in the pull request. A

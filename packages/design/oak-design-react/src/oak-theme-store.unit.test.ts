@@ -9,7 +9,7 @@
  * (persisted removal, the automatic contrast route surviving a clear) are
  * the KIT's behaviour, pinned by its own integration suite — re-asserting
  * them here through a fake runtime would test the fake. All collaborators
- * are simple injected fakes (no-global-state-in-tests / ADR-078).
+ * are simple injected fakes (ADR-078).
  */
 import { describe, expect, it, vi } from 'vitest';
 

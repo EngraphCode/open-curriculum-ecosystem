@@ -170,7 +170,8 @@ describe('the guard on commands: in-place edits of the files that no subagent ch
 
     expect(cure).toBe(
       "git grep -l 'TEXT' -- . ':!AGENTS.md' ':!CLAUDE.md' ':!.agent/practice-core' " +
-        "':!.agent/directives' ':!.agent/rules' ':!.agent/sub-agents/roles.md' ':!.claude/rules'",
+        "':!.agent/directives' ':!.agent/rules' ':!.agent/sub-agents/roles.md' " +
+        "':!.agent/reference/comms-watch-mechanism.md' ':!.claude/rules'",
     );
     for (const top of CHECKOUTS) {
       const answer = await answerTo({ ...bash(`${cure} | ${EDIT}`, top), ...SUBAGENT });

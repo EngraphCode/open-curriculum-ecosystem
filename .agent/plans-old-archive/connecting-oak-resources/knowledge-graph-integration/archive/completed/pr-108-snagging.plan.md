@@ -413,7 +413,7 @@ artefacts. Every cycle defers to them:
 | --- | --- |
 | [`docs/governance/sonar-disposition-policy.md`](../../../../docs/governance/sonar-disposition-policy.md) | Per-rule SAFE/FIXED/FALSE_POSITIVE decision criteria for documented classes; the policy is the source of class-level rationale. Two-Outcome Rule: every finding resolves to FIXED or (FALSE_POSITIVE for issues / SAFE for hotspots). ACCEPTED/ACKNOWLEDGED dispositions are owner-gated and not used in this plan. |
 | [`.agent/rules/never-disable-checks.md`](../../../../.agent/rules/never-disable-checks.md) | No gate is disabled, downgraded, or path-excluded by this plan. Any expansion of the Sonar mechanical encoding (`sonar.issue.ignore.multicriteria`) goes through the policy's Expansion Discipline (policy amendment first, then owner authorisation, then config). |
-| [`.agent/rules/sonarqube-mcp-instructions.md`](../../../../.agent/rules/sonarqube-mcp-instructions.md) | The Sonar MCP usage guidelines: per-issue dismissals are acceptable when each disposition is grounded in a specific architectural tension at the site, not a labelled category; rule-level disables are an anti-pattern. |
+| [`.agent/rules/sonarqube-mcp-instructions.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/sonarqube-mcp-instructions.md) | The Sonar MCP usage guidelines: per-issue dismissals are acceptable when each disposition is grounded in a specific architectural tension at the site, not a labelled category; rule-level disables are an anti-pattern. |
 | [`.agent/rules/consolidate-at-third-consumer.md`](../../../../.agent/rules/consolidate-at-third-consumer.md) | The ESLint config duplication has now reached the third consumer (graph-core / graph-ingest / graph-project, plus oak-design-ink); cycle 9 makes the consolidation move. |
 | [`principles.md` §Code Quality](../../../../.agent/directives/principles.md#code-quality) | "NEVER disable checks" — the durable principle that the policy and the rule operationalise. |
 
@@ -497,7 +497,7 @@ sequence; root `package.json` is the executable source of truth.
 
 ## Plan-Body First-Principles Check
 
-Per [`.agent/rules/plan-body-first-principles-check.md`](../../../../.agent/rules/plan-body-first-principles-check.md),
+Per [`.agent/rules/plan-body-first-principles-check.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md),
 the following clauses must fire before execution:
 
 1. **Shape clause**: this plan disposes findings against documented
@@ -511,7 +511,7 @@ the following clauses must fire before execution:
 3. **Vendor-literal clause**: every Sonar MCP call (`change_sonar_issue_status`,
    `change_security_hotspot_status`) cites the policy class and the
    site path:line in the rationale comment, per
-   [`.agent/rules/sonarqube-mcp-instructions.md`](../../../../.agent/rules/sonarqube-mcp-instructions.md).
+   [`.agent/rules/sonarqube-mcp-instructions.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/sonarqube-mcp-instructions.md).
 4. **Re-grounding clause**: the Sonar live state changes only on push
    (the MCP guidelines say "the Sonar server will not reflect the
    change until the next scan completes"). Each cycle's verification
@@ -1186,7 +1186,7 @@ Run before dispatch:
 - SonarCloud PR dashboard: [PR 108](https://sonarcloud.io/dashboard?id=oaknational_oak-open-curriculum-ecosystem&pullRequest=108)
 - Policy: [`docs/governance/sonar-disposition-policy.md`](../../../../docs/governance/sonar-disposition-policy.md)
 - Rule: [`.agent/rules/never-disable-checks.md`](../../../../.agent/rules/never-disable-checks.md)
-- MCP guidelines: [`.agent/rules/sonarqube-mcp-instructions.md`](../../../../.agent/rules/sonarqube-mcp-instructions.md)
+- MCP guidelines: [`.agent/rules/sonarqube-mcp-instructions.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/sonarqube-mcp-instructions.md)
 - Consolidate-at-third-consumer: [`.agent/rules/consolidate-at-third-consumer.md`](../../../../.agent/rules/consolidate-at-third-consumer.md)
 - Disposition Ledger discipline: [`/jc-plan` SKILL §Disposition Ledger](../../../../.agent/skills/plan/SKILL-CANONICAL.md)
 - Foundation: [`principles.md`](../../../../.agent/directives/principles.md), [`testing-strategy.md`](../../../../.agent/directives/testing-strategy.md), [`schema-first-execution.md`](../../../../.agent/directives/schema-first-execution.md)

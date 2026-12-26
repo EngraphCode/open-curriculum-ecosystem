@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { shellSingleQuote } from './shell-single-quote.js';
 
 // Quoting contract for the one shared POSIX single-quoting primitive
-// (consolidate-at-second-consumer: the Claude SessionStart env-file lines and
+// (one owner: the Claude SessionStart env-file lines and
 // the spawn launch-command render both rely on exactly these renderings).
 describe('shellSingleQuote', () => {
   it('wraps a plain value in single quotes', () => {

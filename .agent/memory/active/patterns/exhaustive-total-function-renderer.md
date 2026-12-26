@@ -22,7 +22,7 @@ barrier:
 ## The shape
 
 1. The input type is a **closed discriminated union** whose data
-   boundary validates schema-first (`strict-validation-at-boundary`), so
+   boundary validates schema-first, so
    no out-of-union value can reach the dispatcher at runtime.
 2. The dispatcher assigns its result under **definite assignment**
    (`let view: ReactElement;` + a `switch` over the discriminant with a
@@ -51,7 +51,6 @@ widening surfaced every affected dispatch site at compile time.
 
 ## Related
 
-- `use-result-pattern` / no-throw doctrine (ADR-088);
-  `strict-validation-at-boundary`; `closed-shape-design-optionality`.
+- The no-throw doctrine (ADR-088), and `principles.md`, "Strict and Complete".
 - `validate-sampled-schema-against-complete-corpus` — the companion
   gate that keeps the union honest against the full corpus.

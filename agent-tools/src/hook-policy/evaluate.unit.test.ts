@@ -11,7 +11,7 @@ const SCOPED_GROUP: ScopedContentBlockGroup = {
   concept: 'tombstone comment',
   patterns: ['removed for brevity'],
   include_paths: ['docs/'],
-  citation: 'no-tombstones-for-removed-ideas',
+  citation: 'one-home',
 };
 
 /** One change adding the scoped block's text at the given path. */
