@@ -50,8 +50,8 @@ a PDR is proposed or applied, and before a directive or a rule is edited.
         `.agent/memory/operational/repo-continuity.md`, go on with other work, and make the edit after the next
         compaction, on a new reading. It never stops a session, and you cannot compact yourself. If only such edits are
         left, report the edit, the reading and what it waits for.
-      - **If he asks for the edit above the limit,** name the limit and the reading, and offer the other work now and the
-        edit after the compaction. Make it now only if he expressly allows it for this session.
+      - **If the human engineer asks for the edit above the limit,** name the limit and the reading, and offer the other work now and the
+        edit after the compaction. Make it now only if they expressly allow it for this session.
       - Reading a directive, mending a citation and changing only front matter are free at any figure.
       - Read the directive whole, and every waiting change to the same passage, before the edit. In a pass over what was
         learned, directives come last: say early which context will hold them.

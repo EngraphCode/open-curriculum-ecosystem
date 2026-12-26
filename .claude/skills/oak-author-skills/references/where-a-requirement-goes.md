@@ -10,8 +10,8 @@ Step 1 of the skill names the three grounds. Here they are held more closely:
 
 - **A reader can open it.** Only a guard (question 4) may rest on a harm that is not on record: name that harm.
 - **A habit is not a harm.** Name what it caused.
-- **A ruling of the human engineer's** is read in his own words, in the record that holds them.
-- **What he asked for is carried just as wide as he gave it.** Where he asks that two things match, they match in what they can do and in effect, never in how they are built. What can be seen on a remote service can also be shown and built from the repository, and a missing generator is no debt if the ability comes by a better way.
+- **A ruling of the human engineer's** is read in their own words, in the record that holds them.
+- **What they asked for is carried just as wide as they gave it.** Where they ask that two things match, they match in what they can do and in effect, never in how they are built. What can be seen on a remote service can also be shown and built from the repository, and a missing generator is no debt if the ability comes by a better way.
 - **A requirement may serve another one** that has a ground itself. It then shares that one's fate.
 
 Look in the text itself, then search by subject, in the human engineer's words and in the history, by two different words at least. Only then write "none found", with the searches. An old requirement with no ground goes once the human engineer agrees.

@@ -124,14 +124,14 @@ Before diving in, pause and ask:
    - **Before you replace or change a configuration,** list what works now and carry each over. Argue anything
      that you leave out, and never leave it out in silence: a new tool once took the place of one that served.
    - A boundary that the human engineer states holds. What a failed check names is in. Anything else that you
-     find is named and left. What he calls fixed becomes a check where a program can hold it.
+     find is named and left. What the engineer calls fixed becomes a check where a program can hold it.
    - **Never do less than was asked,** narrower, fewer, in part or later, without asking first. A limit on cost is
-     real only in his own words; a field note or a peer's remark is none.
+     real only in the human engineer's own words; a field note or a peer's remark is none.
    - **Done** means that nobody who arrives by any way in meets something stale or wrong. A reviewer asks too
      whether the change answers the right problem at the right layer.
-   - **A value that he set stays as he set it** (a package's licence, name, description or author): leave it and say
-     what you noticed. If you are about to write that he can veto it in the summary, you are taking his decision.
-     Compare the result with his version, and not with what you meant to do.
+   - **A value that the human engineer set stays as they set it** (a package's licence, name, description or author): leave it and say
+     what you noticed. If you are about to write that they can veto it in the summary, you are taking their decision.
+     Compare the result with their version, and not with what you meant to do.
 
 These questions are **not** session-open-only: re-ask them at every task/pointer
 arrival and before declaring done, not just here.

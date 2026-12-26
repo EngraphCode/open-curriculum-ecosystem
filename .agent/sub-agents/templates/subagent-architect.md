@@ -188,9 +188,8 @@ List `.agent/sub-agents/templates/` before you judge overlap; trust no copied ro
 complete only when these agree:
 
 - §Roster and §Roles of `.agent/sub-agents/README.md`, and `.agent/practice-index.md` §Experts;
-- the roster table in `.agent/rules/invoke-code-experts.md`, with a row for each general reviewer that
-  has a standing trigger, and the host's catalogue, `.agent/memory/executive/invoke-code-experts.md`,
-  which also holds the triggers of the reviewers that only this host has;
+- the catalogue, `.agent/memory/executive/invoke-code-experts.md`, with the trigger of each reviewer that
+  has a standing one;
 - §Gateway Responsibility in `.agent/sub-agents/templates/code-expert.md`;
 - the generated adapters with Codex's registry, less any platform that a declaration leaves out;
 - for an architecture lens, `.agent/sub-agents/components/architecture/reviewer-team.md`, §Persona

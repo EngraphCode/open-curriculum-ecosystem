@@ -84,5 +84,5 @@ corroboration when every leg read the same baseline first.
 - [`passive-guidance-loses-to-artefact-gravity`](passive-guidance-loses-to-artefact-gravity.md)
   — why the baseline's gravity wins unless the brief structurally removes
   it.
-- `fleet-design-review-before-expensive-fleets` §Briefs centre the
-  question — the rule surface that fires at dispatch time.
+- "When You Start Several Agents" in `.agent/sub-agents/templates/coordinator.md` — the text
+  that is open at dispatch time.

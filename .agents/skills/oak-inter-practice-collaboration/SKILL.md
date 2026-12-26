@@ -47,7 +47,7 @@ Three situations have their own file. When one applies, read its file in full be
 
 | Read | When |
 | --- | --- |
-| [`references/upstream-repository.md`](../../../.agent/skills/inter-practice-collaboration/references/upstream-repository.md) | Before you read or write anything of the repository that this one was forked from, or of its organisation. Nothing is written there until the human engineer lifts the ban for it, and only what he has opened is read |
+| [`references/upstream-repository.md`](../../../.agent/skills/inter-practice-collaboration/references/upstream-repository.md) | Before you read or write anything of the repository that this one was forked from, or of its organisation. Nothing is written there until the human engineer lifts the ban for it, and only what they have opened is read |
 | [`references/quiet-estate.md`](../../../.agent/skills/inter-practice-collaboration/references/quiet-estate.md) | Before a solo write into a Practice estate other than your own that looks to have no live seats, before calling it QUIET or skipping any ceremony step: how QUIET is classified, and what the lighter path still requires (steps 1 and 2 below, and a fresh branch) |
 | [`references/porting-and-joint-text.md`](../../../.agent/skills/inter-practice-collaboration/references/porting-and-joint-text.md) | Before cutting a port from a donor estate, before amending a peer's joint text, before opening or merging a pull request for text that more than one estate carries, and when a Core record needs a cure in every estate that carries it |
 

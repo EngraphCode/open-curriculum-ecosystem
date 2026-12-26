@@ -21,7 +21,7 @@ is amended, or a skill is written or amended.
    - If an agent went wrong although the text was there, the text has failed: build a check, by the route of
      [PDR-098](../../../../practice-core/decision-records/PDR-098-doctrine-traction-firing-detection-response.md). If a
      claim that carried its source still misled, the cure goes on the side of the one who receives it.
-   - "He always wants X" is a question of where the system itself should say X, and no fact about him to file.
+   - "The human engineer always wants X" is a question of where the system itself should say X, and no fact about them to file.
 
    **Take the local facts out.** A note says what is true of one checkout: which bot pushes, which credential, which
    model, what a branch is called. A tracked page says what is true of every checkout (`principles.md` §Any User, Any

@@ -62,7 +62,7 @@ wait for, and what you hold. A wait that stands only in one session's thoughts e
 - The first message introduces you to an active coordinator, and a lane's names its worktree beside the claim. An
   agent that another started does the same.
 - Move the to-do list, and the heartbeat's label where one runs, at each real change of phase and at a long wait
-  for him, not once for each piece of work.
+  for the human engineer, not once for each piece of work.
 - Whatever you hand out, or somebody must start again, has a deadline and what happens without an answer.
 - Tell the others of a fault in the shared tools when it occurs, in brief: what you saw, the cause, the cure. At
   the close it goes into the field notes.
@@ -102,18 +102,18 @@ cannot tell a message that was taken in from one that was lost.
 or a question that the records and the decision lenses do not settle to your Coordinator, and not to the human
 engineer, and go on with the rest.**
 
-- **With a peer,** settle whom to ask, by which channel, by when, and what happens with no answer. He is asked only
-  what is his: direction, scope, a delay that he named, or what lies outside the other's claim. The message runs
-  beside your own work and beside what you put to him, and is no step to finish first.
+- **With a peer,** settle whom to ask, by which channel, by when, and what happens with no answer. The human
+  engineer is asked only what is theirs: direction, scope, a delay that they named, or what lies outside the other's claim. The message runs
+  beside your own work and beside what you put to the engineer, and is no step to finish first.
 - **First find out why it refuses,** and read the text that bars it to its end: it often names the way on. Use the
   cures that it names, and see what the session that is held up can still do. Then say what would lift it and what
   that costs, not only who must act. Never offer to weaken the control as the way past.
 - **Give the act word for word, the refusal's text,** what another session would need to take it over, and what you
   can still do.
-- **Another session takes it over only where yours lacks a tool, a sign-in or access.** Never ask him to step into one
+- **Another session takes it over only where yours lacks a tool, a sign-in or access.** Never ask the human engineer to step into one
   session for that. An act that a guard, a permission or a classifier refused is refused for every session,
   whatever verdict of an agent stands behind it. The Coordinator looks for a permitted way that does not bring
-  about the refused effect. Where there is none, the refusal word for word and the exact command go up to him.
+  about the refused effect. Where there is none, the refusal word for word and the exact command go up to the human engineer.
 - **A quality gate that refuses for a fault is another thing:** mend the fault and run it again.
 - **Bring what is left up at once, as a verdict with your advice.** A member of the team who has no work is a fault
   to mend or to pass up, and not a state to report.
@@ -126,23 +126,24 @@ engineer, and go on with the rest.**
   off carries its deadline, and what you will do then within your own authority. A peer's deadline that you cannot
   check binds nobody.
 - **A pause that a Coordinator announced holds for that one alone.** What cannot wait goes to the Lead, else to
-  another Coordinator, and only with neither to him.
+  another Coordinator, and only with neither to the human engineer.
 - Read a message that was shown cut short in full before you act on it.
 
-### What he stopped stays stopped
+### What the human engineer stopped stays stopped
 
 **Before a wake-up, a timer or a monitor's line sets you to work, read the human engineer's latest message.** If it
 says stop, pause, wait or go elsewhere, that holds, and the timer ends.
 
-- A watch that vanished with no notice while he was active was probably stopped by him. Hunt no fault, and check
-  and arm it again only after his pause.
-- **Paused by him,** stop the watcher and the heartbeat and keep the claim, with a handover record where work is under
-  way. Only his word in that same session lifts it, as far as the word goes. If the claim was swept meanwhile, open
-  it again from the archived row.
+- A watch that vanished with no notice while they were active was probably stopped by them. Hunt no fault, and check
+  and arm it again only after their pause.
+- **Paused by the human engineer,** stop the watcher and the heartbeat and keep the claim, with a handover record where work is under
+  way. Only their word in that same session lifts it, as far as the word goes: no message passed on by another does.
+  Then see first that your watches run. If the claim was swept meanwhile, open it again from the archived row, and
+  attach the handover record again.
 - **Facing a session that has announced such a pause,** take neither its claim nor its silence for an end. Its work goes
   to another only where the pause named the session and not the work.
 - **Paused by a coordinator,** go on only at a release that names you, all paused agents or everybody.
-- **Moved by him to other work,** tell the team at once: the new work, how long, and what becomes of the old.
+- **Moved by the human engineer to other work,** tell the team at once: the new work, how long, and what becomes of the old.
 
 ### When a session falls silent
 

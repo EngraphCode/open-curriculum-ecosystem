@@ -10,7 +10,7 @@ semantics this ADR makes more robust against a specific false-positive);
 (comms-event heartbeat lifecycle substrate — a distinct concern: ADR-186 settles
 _which event-shape_ carries a heartbeat; this ADR settles _how peers tell a
 heartbeat-emitting cron loop is alive-but-silent from dead_);
-[`ping-before-escalate`](../../../.agent/rules/ping-before-escalate.md)
+[when a session falls silent](../../../.agent/skills/start-right/references/when-a-session-falls-silent.md)
 (the current manual retirement-detection cross-check this ADR composes with and
 demotes to belt-and-braces);
 [`watcher-staleness.ts`](../../../agent-tools/src/collaboration-state/watcher-staleness.ts)

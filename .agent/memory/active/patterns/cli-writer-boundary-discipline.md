@@ -78,5 +78,4 @@ pull request.
 
 - `security-expert` §Input handling and injection risk and `code-expert` §Security: the
   boundary-validation cell, already stated there; this pattern adds the two write-time cells.
-- `important-state-not-in-temp-files`: what the writer protects is state that matters.
 - `exit-codes-in-band-never-piped`: the writer's refusal is an exit code the caller reads.

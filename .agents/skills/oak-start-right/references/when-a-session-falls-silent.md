@@ -4,18 +4,18 @@ Part of [the `start-right` skill](../SKILL.md). Read this before you say, act as
 
 1. **Look first:** at its worktree if it is on this computer, then at its recent commits, pull requests and unanswered messages. Any sign of life means a question to it, and no report.
 2. **Rule out a silence that was announced:** a handover between coordinators, a run of commits, a wait for reviewers, a pause by the human engineer.
-3. **When every session falls silent at once, suspect the computer first:** its sleep, a restart, the clock or the message store. Announce nobody's end. Under heavy load, silence is reported too often.
+3. **When every session falls silent at once, suspect the computer first:** its sleep, a restart, the clock or the message store. On a Mac, `sysctl kern.sleeptime kern.waketime kern.boottime` shows the first two. Announce nobody's end. Under heavy load, silence is reported too often.
 4. **Ask it once.** Ten minutes of silence allow the question and settle nothing. Wait four minutes at most for the answer. Only then announce that it is gone.
 
-- **Heartbeats with nothing else for two intervals, and no reply,** are treated the same way, a coordinator's too. Every session also looks at the coordinator's watcher each time it reads the messages, and not only when it suspects something.
-- **Let a tool work out the length of a silence,** UTC to UTC. Read the replies from the stored messages. "Retired" in a tool's output is an age and not a finding.
+- **Heartbeats with nothing else for two intervals, and no reply,** are treated the same way, a coordinator's too: one that owes an answer shows that it lives by a ruling or a reply, within a few hours, and not by its heartbeat. Every session also looks at the coordinator's watcher each time it reads the messages, and not only when it suspects something.
+- **Let a tool work out the length of a silence,** UTC to UTC: `comms peer-liveness`, or `date -u` against the time of the last message. Read the replies from the stored messages. "Retired" in a tool's output is an age and not a finding.
 
 ## Its claims and its work
 
-- Take up a claim that has a handover record. One without goes to the coordinator. One kept for a named successor waits for it.
+- Take up a claim that has a handover record, once you have read the record and nobody else is named in it. One without goes to the coordinator. One kept for a named successor waits for it.
 - Where a session has gone silent past its own rhythm, declare a time, what will be done then, and that the work stays that session's. Then do it, without touching its worktree, branch or claim.
 
 ## Where the silent one is the one that routes
 
-- **A Coordinator:** tell the Lead, else another Coordinator, who tells the human engineer. With neither, tell him.
-- **The Lead:** he is told once, a quarter of an hour after a second message to the Lead, by a session with nothing else to do. It is one push notification, a statement and no question. With no such tool, write it on the pull request, and say there that no push was sent.
+- **A Coordinator:** tell the Lead, else another Coordinator, who tells the human engineer. With neither, tell the human engineer.
+- **The Lead:** the human engineer is told once, a quarter of an hour after a second message to the Lead, by a session with nothing else to do. It is one push notification, a statement and no question. With no such tool, write it on the pull request, and say there that no push was sent.

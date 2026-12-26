@@ -166,8 +166,8 @@ Phase 5 implementation work.
 2. **Reviewer-matrix question** at every phase close:
    "Does this capability have a loop across each applicable axis?"
    Codified in
-   [`.agent/rules/invoke-code-experts.md`](../../../.agent/rules/invoke-code-experts.md)
-   (or its canonical counterpart) so it is asked routinely, not
+   [`.agent/memory/executive/invoke-code-experts.md`](../../../.agent/memory/executive/invoke-code-experts.md)
+   so it is asked routinely, not
    remembered ad-hoc.
 3. **Conformance test** in
    [`packages/core/observability-events/`](../../../packages/core/)
@@ -341,8 +341,7 @@ Phased execution remains implementation follow-through. In summary:
   specified. Phase 5 authors the rule implementation and RuleTester
   cases; the opt-out comment format is decided there.
 - Whether the reviewer-matrix question should live in
-  `.agent/rules/invoke-code-experts.md` directly or in a dedicated
-  `.agent/rules/axis-coverage-interrogation.md` file is a Phase 5
+  `.agent/memory/executive/invoke-code-experts.md` directly or in a page of its own is a Phase 5
   structural choice. Either placement satisfies this ADR.
 - Whether the vendor-independence conformance test should run in CI
   PR checks (network-free per ADR-161, so yes in principle) or only

@@ -57,10 +57,10 @@ at the act, the PDR that travels, the top of the page the next worker opens. It 
 
 ## Limits on a change
 
-- **A text that the human engineer ratified changes only on his recorded word.** Quote that word before a verdict that
-  touches the text, and give none against it: a better argument is not enough. A verdict once overturned a point that he
-  had ratified, and he learned of it afterwards. Any other decision record, accepted or proposed, changes with whoever
-  decided it named, and the date. He may overrule any of it.
+- **A text that the human engineer ratified changes only on their recorded word.** Quote that word before a verdict that
+  touches the text, and give none against it: a better argument is not enough. A verdict once overturned a point that they
+  had ratified, and they learned of it afterwards. Any other decision record, accepted or proposed, changes with whoever
+  decided it named, and the date. They may overrule any of it.
 - **Change the content, sections or cross-references of a file in `.agent/directives/` only while less than 70 per cent
   of the session's context is used,** as measured and not as felt. A full context fills gaps by guessing, and every agent
   reads these files at its start. How it is read, and what follows at 70 or above, is in step 8.

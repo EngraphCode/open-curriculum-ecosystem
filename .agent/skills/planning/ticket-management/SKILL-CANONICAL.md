@@ -17,7 +17,7 @@ Author and curate the ticket graph deliberately — scoping, relationships, mile
 
 The Engraph fork (`origin` under `EngraphCode`) never uses Linear: no ticket is minted, moved or
 pointed at there: the human engineer has ruled so. A connector that is present, or a habit from Oak's
-line, is no reason to write one. Oak's tracker is closed to us, for reading as for writing. Only once he
+line, is no reason to write one. Oak's tracker is closed to us, for reading as for writing. Only once the human engineer
 opens it to us again, read [`references/oak-line-tickets.md`](references/oak-line-tickets.md) before you write there.
 What a skill sends to a ticket goes here instead:
 
@@ -41,10 +41,10 @@ two boards stay cut off from each other.
   whose it is, and not the dependency, the fix or a shared series of numbers.
 - **Where the human engineer has set a limit for that place, it comes first,** and the stricter answer
   holds. This list allows nothing that such a limit forbids; the ban on writing to the upstream is one.
-- **Mention or tag no person in a ticket without his express request.** It notifies a colleague, and cannot
+- **Mention or tag no person in a ticket without the human engineer's express request.** It notifies a colleague, and cannot
   be taken back. A permission holds for that one time.
 - **Before you save to a document that has no merge,** such as one in Linear, read it as it is now, and send
-  only your change, never the whole from your own last copy. His edits were wiped so twice in one afternoon.
+  only your change, never the whole from your own last copy. Their edits were wiped so twice in one afternoon.
 
 ## The owner's ruling on the graph
 

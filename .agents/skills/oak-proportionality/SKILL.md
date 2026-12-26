@@ -139,18 +139,18 @@ names as a real defect.
   sufficiency** — correct, relevant, and proportionate are separate conjuncts, tested
   separately.
 - **Judgement pipelines** —
-  [`agentic-judgment-conserve-by-default`](../../../.agent/rules/agentic-judgment-conserve-by-default.md)
-  places rigour on the irreversible side. That is this gate's instrument axis with the
+  drop nothing for good on one judge's word: ask several who look for different things, keep the
+  item, or hold it for a person, and never drop in silence. That is this gate's instrument axis with the
   asymmetry named: cheap checks are proportionate where errors are visible and reversible,
   never where they are silent and terminal.
 - **Assurance rigour** —
   [§Agentic Quality](../../../.agent/directives/principles.md#agentic-quality) risk-tiers assurance to
   the harm of getting it wrong, *"never uniform"*.
 - **Private instruments** — a wrong-instrument-weight instance. A tool the owner uses alone on
-  his machine takes the basest working version: one observation, one pull request, and no
-  reviewer fleet unless he asks. Reviewer and accessibility depth is sized by the audience: a
-  public service gets it, a private instrument does not. When he says a thing is SIMPLE, the
-  measure is what he must attend to, never the estate's doctrine. The owner, 2026-10-08, on a
+  their machine takes the basest working version: one observation, one pull request, and no
+  reviewer fleet unless they ask. Reviewer and accessibility depth is sized by the audience: a
+  public service gets it, a private instrument does not. When they say a thing is SIMPLE, the
+  measure is what they must attend to, never the estate's doctrine. The owner, 2026-10-08, on a
   local editor that had drawn six reviewers and a Cricket suite, verbatim: "you are building an
   MVP editing app, which requires the basest ability to be read then changed... and you are
   applying the a11y requirements of a public service, and thus wasting my time, my money, and

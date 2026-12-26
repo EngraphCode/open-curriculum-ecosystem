@@ -475,7 +475,7 @@ substrate-primitive equivalent.
 
 The canonical implementation of the liveness substrate in this
 repo is `agent-tools/src/collaboration-state/watcher-heartbeat.ts`
-(landed `SHA:db275c09`). It implements the same substrate
+. It implements the same substrate
 primitive described above but with a richer schema sized to the
 operational needs of the in-tree `comms watch` CLI:
 

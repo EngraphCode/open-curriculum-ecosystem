@@ -30,10 +30,10 @@ Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this before you s
 
 - A period is one arming, from its start to its expiry; its own start and expiry lines do not count. Whatever brings something to act on sets the count back to nothing. A monitor that you arm again at each expiry has the three periods.
 - Say once that it stopped, why, what it achieved, and how you can be reached; ask nothing. Arm it again when work that needs it resumes, when another session is known to have joined, or when the human engineer asks. An expiry is no such cue.
-- Each loop, timer and repeating prompt names an end that can be reached before it first fires, and a template for one has a field for it. Only he raises a number, or allows one with no automatic stop, with an end that he will signal.
-- It is no loop when it is a single task, a monitor that wakes you only on matching output, or prompts that he writes himself.
+- Each loop, timer and repeating prompt names an end that can be reached before it first fires, and a template for one has a field for it. Only the human engineer raises a number, or allows one with no automatic stop, with an end that they then signal.
+- It is no loop when it is a single task, a monitor that wakes you only on matching output, or prompts that the human engineer writes.
 - Keep the rounds out of tracked files: a committed one reads as a change, and the end is never reached.
-- Keep a watch whose news you must act on in time, also when he asks for less ceremony.
+- Keep a watch whose news you must act on in time, also when the human engineer asks for less ceremony.
 
 ## After a compaction, a restart or a gap
 
@@ -41,5 +41,5 @@ Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this before you s
 
 - Stop the old watch, by its id, before you start its successor: two that share a read position lose messages. Arm on the host's notice that it ended, not on the watch's own exit line.
 - Read from before the gap, or on a first start from before the session began, by `comms list --since`. Then look at the claims and the state again, and answer what was asked in its order.
-- Before you raise a question card, start each watch again at its full time. After the card, start what ended meanwhile and read the claim's time back.
+- Before you raise a question card, start each watch again at its full time, and tell your Coordinator that the card is up. After the card, start what ended meanwhile and read the claim's time back.
 - After you move to another worktree, check each watch, and start again what died, from where you are.

@@ -144,6 +144,8 @@ next session:
 - **Why an idea was rejected, or work was removed.** What was not done
   leaves no trace, and the next agent builds the removed thing again. The
   reason for a decision that you act on goes into its lasting home then.
+  What others must follow stands in a lasting page: a commit message, a plan
+  or a field note only tells what was decided.
 - **Practice/tooling feedback**, at the level of what was to be done, and
   not of this one tool: frustrations, friction, surprises,
   insights, ideas, wishlist items, or general impressions from using the

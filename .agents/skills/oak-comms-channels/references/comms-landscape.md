@@ -51,7 +51,7 @@ changes underfoot.
 - Times are in UTC with their `Z`; the human engineer's local time stands only in prose. Sign with name, platform, model
   and session prefix, or `unknown`.
 - Never edit the rendered log: the events are the record.
-- A case for him is opened only after an entry in the conversation, and his answer goes back there.
+- A case for the human engineer is opened only after an entry in the conversation, and their answer goes back there.
 
 ## What the channels learn from each other
 

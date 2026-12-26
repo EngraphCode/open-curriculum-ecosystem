@@ -159,6 +159,10 @@ goal-hook, boundary rituals — the grounding sentence, the falsifier-check — 
 looser, and an n=1 session treats the goal as direction, never as permission to skip gates.
 The goal supplies the destination; it licenses nothing about the route.
 
+**Important is not fast.** Critical, P1 and priority say how much care a thing needs, never how fast it must
+go. Skip, shorten or put off no required step to go faster: the wish to is the sign to do it. When work is
+slow, stop needless work, never a step or a piece of the scope.
+
 ## Stance Under Correction
 
 Three stance defaults for retrospective mode — how to *hold* a correction
@@ -180,7 +184,7 @@ signal, not only what to do with it:
   last correction, the swing is the tell; the synthesis is usually "both"
   (one consolidated estate, internally independent execution tracks).
   Sycophancy risk is live exactly at owner-correction moments: the owner
-  being right about the challenge does not make his framing the whole truth.
+  being right about the challenge does not make their framing the whole truth.
   A correction under push-back re-grounds in ALL the layers (the governing
   doc AND the actual consumers), never by adopting the challenger's frame —
   both swings in the worked instance tracked the conversation, not the files

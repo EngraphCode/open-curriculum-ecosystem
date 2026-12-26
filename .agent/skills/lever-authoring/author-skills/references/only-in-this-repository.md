@@ -18,7 +18,7 @@ This page holds for the Open Curriculum Ecosystem alone, as the section of the s
 
 Where the template differs from this skill, this skill holds.
 
-**What the human engineer's yes in step 4 rests on:** removing a skill needs his sign-off by his own words, and that merging and retiring fall under it is our reading. That adding one needs it is our sentence, to which he agreed.
+**What the human engineer's yes in step 4 rests on:** removing a skill needs their sign-off by their own words, and that merging and retiring fall under it is our reading. That adding one needs it is our sentence, to which they agreed.
 
 ## The checks
 
@@ -38,7 +38,7 @@ The hooks and CI run these, and their messages give the numbers.
 - **Name a file outside the skill's own folder** by its path from the top of the repository, as code.
 - **Enter a new skill in the table "Skills" of `.agent/practice-index.md`,** and take a retired one out.
 - **Give the size of the list** when you add a skill: all names, descriptions and paths together, as `.agents/skills/` holds them, have 10,000 characters.
-- **A run of the suite is paid for,** so `.agent/rules/fleet-design-review-before-expensive-fleets.md` governs it. Its traces are not committed.
+- **A run of the suite is paid for,** so go through "Start a Fleet" in `.agent/sub-agents/roles-and-agents.md` first. Its traces are not committed.
 
 ## After a compaction
 

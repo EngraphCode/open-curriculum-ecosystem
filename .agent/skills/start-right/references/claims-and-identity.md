@@ -32,7 +32,7 @@ An area is a path, a plan, a decision record, a workspace or a git surface. Find
 and the plan that it names, and not from memory; slightly too wide is better than too narrow. Change claims and
 other shared JSON only by their command, or by a small edit where there is none, and never write the whole file.
 When the human engineer closes a claim in an agent's place, write that closure by hand with the kind
-`owner_forced`, and cite his direction: `claims close` records only `explicit`.
+`owner_forced`, and cite their direction: `claims close` records only `explicit`.
 
 On overlap, consult the shared communication log and any
 open decision-thread and escalation files before deciding whether to

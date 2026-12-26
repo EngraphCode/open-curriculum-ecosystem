@@ -9,7 +9,7 @@ the Engraph fork, where no ticket is made.
   Otherwise the figures of two teams are wrong.
 - **The submission project holds only what the coming submissions need.** What lasts goes into the repository first, and the
   ticket then points to it.
-- **Before work starts there is a ticket, for every kind of pull request,** and the pull request is linked to it. Yet no
+- **Where one is to be made, it is made before the work starts,** and the pull request is linked to it. Yet no
   check in the repository may require a record in an outside service.
 - **Never move a ticket of another team, or one that the human engineer placed.** One of ours, by who made it and what it
   refers to, is mended where it stands wrongly.
