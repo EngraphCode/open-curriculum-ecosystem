@@ -61,9 +61,9 @@ there is no Coordinator.
 - **A value that looks like a secret:** run `git cat-file -t <its first nine characters>`.
   - If it prints `commit`, it is a commit id. Write only those nine characters, or take it out of a permanent document.
   - If it prints anything else, or fails, treat it as a secret: take it out, add the file again and commit again.
-  - If the push was refused, a commit already holds the value, and a new commit does not take it out. Do not push that
-    branch. Take it to the Coordinator, or to the human engineer where there is none, and never write the value in your
-    report.
+  - If the push was refused, or the secret scan on GitHub is red, a commit already holds the value, and a new commit does
+    not take it out. Do not push that branch. Take it to the Coordinator, or to the human engineer where there is none, and
+    never write the value in your report.
 - **`footer-leading-blank`:** a line of the body reads as a footer. It opens with one word and a colon, often only because
   the text was wrapped there, or it holds a form such as `PR #170`. Reword or wrap it anew, and look at the start of every
   line. A warning refuses here as an error does.

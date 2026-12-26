@@ -62,8 +62,8 @@ description: Commit finished work, push it, and mend what a check refuses, on Gi
 8. **In the acts of this skill, write nothing on GitHub under a person's name where a bot stands for us.** If the bot fails,
    stop and say so. On ChatGPT Work cloud, that host's page says whose sign-in is used.
 9. **Delete no remote branch by a push.**
-10. **When the human engineer says stop, pause, hold or freeze,** commit and push nothing until he lifts it. No timer and no
-    other agent does. `start-right`, line 10, says what else stops.
+10. **When the human engineer says stop, pause, hold or freeze,** commit and push nothing until he lifts it. If he named one
+    thing, this holds for that alone. No timer and no other agent does. `start-right`, line 10, says what else stops.
 11. **Mark no breaking change in the message:** not `BREAKING CHANGE` in any letter case, with a space or a hyphen, and no
     `!` before the header's colon. Describe such a change in the body, in other words. A major version is a person's
     decision.
