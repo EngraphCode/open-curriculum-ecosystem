@@ -300,6 +300,34 @@
           "none"
         ]
       }
+    },
+    {
+      "says": "the proof of an initiative and that of a strategic plan name no file yet",
+      "changes": [
+        {
+          "in": "example/strategic-plans/first-loans.md",
+          "from": "        kind: human judgement\n",
+          "to": "        kind: test\n"
+        },
+        {
+          "agree": "example/strategic-plans/first-loans.md"
+        },
+        {
+          "in": "example/initiatives/borrowing.md",
+          "from": "        kind: observation\n",
+          "to": "        kind: tool\n"
+        },
+        {
+          "agree": "example/initiatives/borrowing.md"
+        }
+      ],
+      "sections": {
+        "unwrittenProofs": [
+          "Proofs that nobody writes yet (2)",
+          "- Neighbours borrow before they buy (example/initiatives/borrowing.md): the `tool` of \"Half of the households have borrowed a tool.\" names no file in `runs` yet",
+          "- The first loans (example/strategic-plans/first-loans.md): the `test` of \"A tool can be borrowed without asking its owner.\" names no file in `runs` yet"
+        ]
+      }
     }
   ]
 }

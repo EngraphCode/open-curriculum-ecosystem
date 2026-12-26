@@ -25,6 +25,12 @@ You need nothing else on this page to write a plan. A plan is a Markdown file, a
 The commands are run from the root of this repository. For the plans of another repository, add
 `--root <its name>=<whole path of its folder of plans>` to both.
 
+**A new repository first needs three things,** before the first stamp: a git checkout, as `git init -b main` makes; the
+list of the repositories that its plans are read with, in `.agent/plans/repositories.json`, which for a repository by
+itself is `{ "read_with": ["<its name>"], "left_to_another_check": [], "not_real": [] }`; and a first commit on `main`
+with that list in it, since the check compares the plans with those of main. While it has no remote, add
+`--against main` to the check.
+
 ## What the ontology holds
 
 The six levels of plan, what each holds, how they relate, and every rule that a program holds them to. To change

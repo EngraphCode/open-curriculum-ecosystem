@@ -3,7 +3,9 @@
     "the page that the list writes": "  - example/shelf/list.md\n",
     "what the proof runs": "        runs: example/tests/page.test.ts\n",
     "the title of the list": "title: List the tools\n",
-    "the script of the step": "    script: example/scripts/pairs.ts\n"
+    "the script of the step": "    script: example/scripts/pairs.ts\n",
+    "what a test that is not there runs": "        runs: example/tests/loans.test.ts\n",
+    "stopped, with the reason": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\n"
   },
   "cases": [
     {
@@ -53,6 +55,9 @@
           ],
           "changes": [
             {
+              "mainHeldThis": true
+            },
+            {
               "unread": "example"
             }
           ]
@@ -87,6 +92,46 @@
           ],
           "also": [
             "path-form at example/work-plans/sign.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{what the proof runs}}",
+              "to": "        runs: another/tests/page.test.ts\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{{what the proof runs}}",
+              "to": "        runs: another/tests/page.test.ts\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "{{stopped, with the reason}}"
+            },
+            {
+              "do": "the sign was stopped and is done"
+            }
           ]
         }
       ],
@@ -124,6 +169,36 @@
             "in": "example/work-plans/sign.md",
             "from": "state: open\n",
             "to": "state: done\n"
+          },
+          {
+            "mainHeldThis": true
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{what the proof runs}}",
+            "to": "        runs: another/tests/page.test.ts\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "mainHeldThis": true
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "{{what the proof runs}}",
+            "to": "        runs: another/tests/page.test.ts\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "{{stopped, with the reason}}"
           }
         ]
       ]
@@ -396,7 +471,7 @@
             }
           ],
           "says": {
-            "example/work-plans/label.md": "This plan has ended with what it promised, and one of its proofs runs `example/tests/loans.test.ts`, which is not there. Put the file there, or mend its path, the capital letters too. Until the file is there, leave the `state` as it was."
+            "example/work-plans/label.md": "This plan has ended with what it promised, and one of its proofs runs `example/tests/loans.test.ts`, which is not there. Put the file there, or mend its path, the capital letters too. Until the file is there, leave the `state` and the proof as they were."
           }
         },
         {
@@ -481,6 +556,109 @@
               "in": "example/work-plans/sign.md",
               "from": "writes:\n",
               "to": "writes:\n  - example/tests/loans.test.ts\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "do": "the sign is stopped, and a test that is not there proves it"
+            },
+            {
+              "do": "the sign was stopped and is done"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "do": "a test that is not there proves the first loans"
+            },
+            {
+              "do": "the shelf and its open work are stopped"
+            },
+            {
+              "do": "the first loans were stopped and are done"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "do": "a test that is not there proves the shelf"
+            },
+            {
+              "do": "the shelf and its open work are stopped"
+            },
+            {
+              "do": "the shelf was stopped and is done"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/more.md"
+          ],
+          "changes": [
+            {
+              "do": "a test that is not there proves a second initiative"
+            },
+            {
+              "do": "the second initiative was retired and is met"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "{{what the proof runs}}",
+              "to": "{{what a test that is not there runs}}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "{{what the proof runs}}",
+              "to": "{{what the proof runs}}      - id: {new5}\n        kind: test\n        shows: Another test passes.\n        runs: example/tests/loans.test.ts\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "criteria:\n",
+              "to": "criteria:\n  - id: {new5}\n    text: The page is read.\n    proofs:\n      - id: {new6}\n        kind: test\n        shows: It is so.\n        runs: example/tests/loans.test.ts\n"
             }
           ]
         }
@@ -742,6 +920,95 @@
             "in": "example/work-plans/label.md",
             "from": "title: Label the shelf\n",
             "to": "title: Label the shelf\ndocuments:\n  - id: {new1}\n    path: example/docs/gone.md\n"
+          }
+        ],
+        [
+          {
+            "place": "example/tests/loans.test.ts"
+          },
+          {
+            "do": "the sign is stopped, and a test that is not there proves it"
+          },
+          {
+            "do": "the sign was stopped and is done"
+          }
+        ],
+        [
+          {
+            "place": "example/tests/loans.test.ts"
+          },
+          {
+            "do": "a test that is not there proves the first loans"
+          },
+          {
+            "do": "the shelf and its open work are stopped"
+          },
+          {
+            "do": "the first loans were stopped and are done"
+          }
+        ],
+        [
+          {
+            "place": "example/tests/loans.test.ts"
+          },
+          {
+            "do": "a test that is not there proves the shelf"
+          },
+          {
+            "do": "the shelf and its open work are stopped"
+          },
+          {
+            "do": "the shelf was stopped and is done"
+          }
+        ],
+        [
+          {
+            "place": "example/tests/loans.test.ts"
+          },
+          {
+            "do": "a test that is not there proves a second initiative"
+          },
+          {
+            "do": "the second initiative was retired and is met"
+          }
+        ],
+        [
+          {
+            "place": "example/tests/loans.test.ts"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "{{what the proof runs}}",
+            "to": "{{what a test that is not there runs}}"
+          }
+        ],
+        [
+          {
+            "place": "example/tests/loans.test.ts"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "{{what the proof runs}}",
+            "to": "{{what the proof runs}}      - id: {new5}\n        kind: test\n        shows: Another test passes.\n        runs: example/tests/loans.test.ts\n"
+          }
+        ],
+        [
+          {
+            "place": "example/tests/loans.test.ts"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "criteria:\n",
+            "to": "criteria:\n  - id: {new5}\n    text: The page is read.\n    proofs:\n      - id: {new6}\n        kind: test\n        shows: It is so.\n        runs: example/tests/loans.test.ts\n"
           }
         ]
       ]
@@ -1070,6 +1337,106 @@
         "in": "example/initiatives/more.md",
         "from": "        kind: observation\n        shows: The loans book names more than half of the households.\n",
         "to": "        kind: test\n        shows: A loan is written down.\n        runs: example/tests/loans.test.ts\n"
+      },
+      {
+        "agree": "example/initiatives/more.md"
+      }
+    ],
+    "the sign is stopped, and a test that is not there proves it": [
+      {
+        "in": "example/work-plans/sign.md",
+        "from": "{{what the proof runs}}",
+        "to": "{{what a test that is not there runs}}"
+      },
+      {
+        "in": "example/work-plans/sign.md",
+        "from": "state: open\n",
+        "to": "{{stopped, with the reason}}"
+      }
+    ],
+    "the sign was stopped and is done": [
+      {
+        "mainHeldThis": true
+      },
+      {
+        "in": "example/work-plans/sign.md",
+        "from": "{{stopped, with the reason}}",
+        "to": "state: done\n"
+      },
+      {
+        "place": "example/shelf/sign.md"
+      }
+    ],
+    "the shelf was stopped and is done": [
+      {
+        "mainHeldThis": true
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "{{stopped, with the reason}}",
+        "to": "state: done\n"
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "  - id: {new1}\n    at: 2026-02-07T09:00:00Z\n",
+        "to": "  - id: {new4}\n    at: 2026-03-04T09:00:00Z\n"
+      },
+      {
+        "agree": "example/delivery-plans/shelf.md"
+      }
+    ],
+    "the first loans were stopped and are done": [
+      {
+        "remove": "example/delivery-plans/book.md"
+      },
+      {
+        "in": "example/strategic-plans/first-loans.md",
+        "from": "state: active\n",
+        "to": "{{stopped, with the reason}}"
+      },
+      {
+        "in": "example/strategic-plans/first-loans.md",
+        "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n",
+        "to": "  - id: {new2}\n    at: 2026-02-08T09:00:00Z\n"
+      },
+      {
+        "agree": "example/strategic-plans/first-loans.md"
+      },
+      {
+        "mainHeldThis": true
+      },
+      {
+        "in": "example/strategic-plans/first-loans.md",
+        "from": "{{stopped, with the reason}}",
+        "to": "state: done\n"
+      },
+      {
+        "in": "example/strategic-plans/first-loans.md",
+        "from": "  - id: {new2}\n    at: 2026-02-08T09:00:00Z\n",
+        "to": "  - id: {new4}\n    at: 2026-03-04T09:00:00Z\n"
+      },
+      {
+        "agree": "example/strategic-plans/first-loans.md"
+      }
+    ],
+    "the second initiative was retired and is met": [
+      {
+        "in": "example/initiatives/more.md",
+        "from": "state: active\n",
+        "to": "state: retired\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\n"
+      },
+      {
+        "mainHeldThis": true
+      },
+      {
+        "in": "example/initiatives/more.md",
+        "from": "state: retired\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\n",
+        "to": "state: met\n"
+      },
+      {
+        "in": "example/initiatives/more.md",
+        "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+        "to": "  - id: {new9}\n    at: 2026-03-09T09:00:00Z\n"
       },
       {
         "agree": "example/initiatives/more.md"

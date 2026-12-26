@@ -42,8 +42,13 @@ const notReadyLines = ({ plan, blockers }: NotReady): readonly string[] => [
 
 const actingLine = ({ plan, why }: NobodyActing): string => lineOf(plan, ACTING_WORDS[why]);
 
-const unwrittenLine = ({ plan, file }: UnwrittenProof): string =>
-  lineOf(plan, `it is proved by \`${file}\`, which is not there`);
+const unwrittenLine = ({ plan, file, kind, criterion }: UnwrittenProof): string =>
+  lineOf(
+    plan,
+    file === undefined
+      ? `the \`${kind}\` of "${criterion}" names no file in \`runs\` yet`
+      : `it is proved by \`${file}\`, which is not there`,
+  );
 
 /** A plan and all that stands under it, two spaces to a level. */
 function nodeLines({ plan, state, under }: MapNode, indent: string): readonly string[] {

@@ -26,8 +26,8 @@ export const USAGE = `Usage: pnpm agent-tools:plans [--root <repository>=<folder
 Prints which folder each repository's plans are read from. Then it checks the plan files against the
 rules of the planning ontology, and prints every error. With none, it prints what is in progress;
 which work plans are ready, in the order in which to take them up; what each of the others waits
-for; what is stated with nobody acting on it; and which proofs name a file that is not there, and that
-no plan writes yet.
+for; what is stated with nobody acting on it; and which proofs nobody writes yet, since they name no
+file, or one that is not there and that no plan writes.
 A root is a folder of plans. A plan is a file in it, at any depth, whose name ends in .md. A
 README.md that is no plan is passed over, and so is a .DS_Store. Any other file in a root is
 refused, and so is any \`type\` there that is no level of plan. A Markdown file elsewhere in the same

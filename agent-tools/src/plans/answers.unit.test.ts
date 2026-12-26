@@ -105,6 +105,23 @@ describe('what is in progress, and what nobody acts on', () => {
   });
 });
 
+describe('the proofs that nobody writes yet', () => {
+  it('names the file that is not there, or the criterion whose proof names no file', () => {
+    const { unwrittenProofs } = print({
+      unwrittenProofs: [
+        planRow('b', { kind: 'test', criterion: 'It is lent.', file: 'alpha/b.test.ts' }),
+        planRow('a', { kind: 'lint', criterion: 'It is found.' }),
+      ],
+    });
+
+    expect(unwrittenProofs).toStrictEqual([
+      'Proofs that nobody writes yet (2)',
+      '- The a (alpha/a.md): the `lint` of "It is found." names no file in `runs` yet',
+      '- The b (alpha/b.md): it is proved by `alpha/b.test.ts`, which is not there',
+    ]);
+  });
+});
+
 describe('the map', () => {
   it('nests each plan under what it stands under, with its state', () => {
     const { map } = print({
@@ -133,6 +150,7 @@ describe('a row that a query has filled wrongly', () => {
     ['a reason it does not know', { blocked: [beside('odd', 'a', 'b')] }, '?reason'],
     ['a wait for nothing', { blocked: [planRow('a', { reason: 'waits' })] }, '?other'],
     ['no count', { livePlans: [planRow('d', { open: '1' })] }, 'live-plans.rq'],
+    ['a proof of no kind', { unwrittenProofs: [planRow('a')] }, 'unwritten-proofs.rq'],
     ['a plan of the map with no title', { map: [rowOf({ plan: at('a') })] }, 'map.rq'],
   ])('is an error, and no answer: %s', (_, rows, said) => {
     const answers = answersOf(rowsOf(rows), origins);

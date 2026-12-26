@@ -1,17 +1,29 @@
-# Each proof of a plan that has not ended, whose file is not there, and which no plan that is still to be carried out
-# writes. The rule `place-not-found` refuses such a proof wherever somebody should write it by now, so what is left
-# here is the proof of a plan whose jobs are not all written, or of one under which work was stopped.
+# Each proof by a program, of a plan that has not ended, that nobody writes yet: it names no file in `runs`, or its
+# file is not there and no plan that is still to be carried out writes it. The rules `proof-names-run` and
+# `place-not-found` refuse such a proof wherever somebody should have named or written its file by now, so what is
+# left here is the proof of a plan whose jobs are not all written, or of one under which work was stopped.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT DISTINCT ?plan ?title ?file
+SELECT DISTINCT ?plan ?title ?criterion ?kind ?file
 WHERE {
   ?plan plan:title ?title ;
-    plan:hasCriterion/plan:hasProof/plan:runs ?file .
+    plan:hasCriterion ?holder .
+  ?holder plan:text ?criterion ;
+    plan:hasProof ?proof .
+  ?way rdfs:label ?kind .
   FILTER NOT EXISTS { ?plan plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
-  ?place plan:placeName ?file .
-  FILTER NOT EXISTS { ?place plan:foundAs ?found }
+  {
+    VALUES ?way { plan:test plan:lint plan:tool }
+    ?proof plan:proofKind ?way .
+    FILTER NOT EXISTS { ?proof plan:runs ?any }
+  } UNION {
+    ?proof plan:proofKind ?way ;
+      plan:runs ?file .
+    ?place plan:placeName ?file .
+    FILTER NOT EXISTS { ?place plan:foundAs ?found }
+  }
   FILTER NOT EXISTS {
     ?plan (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
     ?maker plan:writes ?made .
@@ -20,4 +32,4 @@ WHERE {
     FILTER(STRSTARTS(CONCAT(?file, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
   }
 }
-ORDER BY ?plan ?file
+ORDER BY ?plan ?criterion ?file

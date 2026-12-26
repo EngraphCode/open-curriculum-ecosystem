@@ -47,11 +47,15 @@ export interface LivePlan {
   readonly stopped: number;
 }
 
-/** A plan with a proof whose file is not there, and which no plan that is still to be carried out writes. */
+/** A plan with a proof that a program gives, where no file is named yet, or nobody who has still to work writes it. */
 export interface UnwrittenProof {
   readonly plan: PlanName;
-  /** `<repository>/<path>`, as the plan has it. */
-  readonly file: string;
+  /** `<repository>/<path>`, as the plan has it, or nothing where the proof names no file yet. */
+  readonly file: string | undefined;
+  /** The word for how the criterion is proved, such as `test`. */
+  readonly kind: string;
+  /** What the criterion says. */
+  readonly criterion: string;
 }
 
 export interface MapRow {
@@ -138,13 +142,14 @@ export function readUnwrittenProof(
   origins: Origins,
 ): Result<UnwrittenProof, AnswerError> {
   const plan = readName(row, origins, 'unwritten-proofs.rq');
-  const file = textOf(row, 'file');
+  const kind = textOf(row, 'kind');
+  const criterion = textOf(row, 'criterion');
   if (!plan.ok) {
     return plan;
   }
-  return file === undefined
-    ? badRow('unwritten-proofs.rq', 'no ?file')
-    : ok({ plan: plan.value, file });
+  return kind === undefined || criterion === undefined
+    ? badRow('unwritten-proofs.rq', 'no ?kind or no ?criterion')
+    : ok({ plan: plan.value, file: textOf(row, 'file'), kind, criterion });
 }
 
 export function readMapRow(row: Row, origins: Origins): Result<MapRow, AnswerError> {

@@ -4,6 +4,8 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read the first part when the 
 
 Plans form one graph. Its terms, its shapes and its rule queries, in `.agent/ontologies/planning/`, are the one source of what a program holds a plan to: where this page differs from them, they are right. Every rule refuses. A plan, and each thing in it, such as a criterion, a step or a link, has an `id` of its own that never changes, and a plan has a new `version` whenever its text changes.
 
+Before the first plan of a new repository can be checked, that repository needs three things. `.agent/ontologies/planning/README.md` names them, under "Writing a plan".
+
 ## How the tiers fit together
 
 **Six tiers, each serving the one above it.** The table in the skill says what each is. In a library that lends tools, one line of plans could run like this:

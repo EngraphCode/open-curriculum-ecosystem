@@ -372,7 +372,7 @@ describe('a check that cannot be made', () => {
 
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toMatch(
-      /^no-main-branch: .*git fetch origin.*no remote.*`--against main`/u,
+      /^no-main-branch: .*git fetch origin.*no remote.*`--against main`.*no commit yet, make the first one/u,
     );
   });
 });
