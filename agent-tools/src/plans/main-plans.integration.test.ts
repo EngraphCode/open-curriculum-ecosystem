@@ -168,6 +168,27 @@ const work = `${TIERS}/work-plan.md`;
 const outside = 'docs/pages/work-plan.md';
 const hadId = (path: string): string => `(alpha/${path}): had-this-id: it had this id`;
 
+describe('the print', () => {
+  it('says which commit the plans were compared with', async () => {
+    const { output } = await run({});
+
+    expect(output).toContain('alpha: compared with main as it stood at base');
+    expect(output.join('\n')).not.toMatch(/today's (?:form|lists)/u);
+  });
+
+  it('says that nothing was compared where main begins with the commit that is checked out', async () => {
+    const { output } = await run({ says: { ...ON_MAIN, 'rev-list': ok('head\n') } });
+
+    expect(output.join('\n')).toMatch(/^alpha: compared with nothing/mu);
+  });
+
+  it('says that the lists of today were used where main has none', async () => {
+    const { output } = await run({ onMain: mainWithout(LISTS) });
+
+    expect(output.join('\n')).toMatch(/^alpha: main has no .*repositories\.json there/mu);
+  });
+});
+
 describe('the id that a plan had on main', () => {
   it.each<[string, Setting, string]>([
     ['as it stands', {}, 'work-plan.md'],
@@ -223,8 +244,59 @@ describe('a plan on main', () => {
     const { exitCode, errors } = await run({ onMain: { ...asOnMain, ...more } });
 
     expect(exitCode).toBe(2);
-    expect(errors.join('\n')).toMatch(/^unreadable-on-main: alpha: main at base .*--against/u);
+    expect(errors.join('\n')).toMatch(
+      /^unreadable-on-main: alpha: main at base .*To run the change that mends it, .*--against/u,
+    );
     expect(errors.join('\n')).toMatch(said);
+  });
+
+  const old = workPlanText()
+    .replace('title:', 'judged_by: somebody\ntitle:')
+    .replace('---\n\n#', '---\n\n<b>Old</b>\n\n## Gone\n\nWords.\n\n#');
+
+  it.each<[string, Tree, readonly string[]]>([
+    [
+      'has fields and a page of another form',
+      { [work]: old },
+      [
+        `Write the terms (alpha/${work}) does not have today's form`,
+        'judged_by is not a field here',
+        'No plan has the heading "Gone"',
+        'Compared as it was typed: Line 16: HTML is written here',
+      ],
+    ],
+    [
+      'has a type that nobody knows, and an id',
+      { [work]: '', [outside]: workPlanText().replace('type: WorkPlan', 'type: Wrok') },
+      [`(alpha/${outside}) does not have today's form`, 'type "Wrok"'],
+    ],
+    [
+      'has no type, and an id',
+      { [work]: '', [outside]: workPlanText().replace('type: WorkPlan\n', '') },
+      ['it has `criteria`, which only a plan has, and no known `type`'],
+    ],
+  ])('is read as far as it goes where it %s, and the print names what', async (_, more, said) => {
+    const onMain = Object.fromEntries(
+      Object.entries({ ...asOnMain, ...more }).filter(([, text]) => text !== ''),
+    );
+    const moved = { [outside]: work };
+    const { output, errors } = await run({ onMain, moved });
+    const print = output.join('\n');
+
+    expect(errors).toStrictEqual([]);
+    expect(print).toContain('Errors (1)');
+    expect(print).toContain(hadId('work-plan.md'));
+    said.forEach((words) => {
+      expect(print).toContain(words);
+    });
+  });
+
+  it('is no measure for the plan here, whose fault is refused all the same', async () => {
+    const both = { ...asOnMain, [work]: old };
+    const { exitCode, output } = await run({ today: both, onMain: both });
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toContain('No rule was run');
   });
 
   it('is refused where git does not give its text', async () => {

@@ -61,6 +61,12 @@ const withNoRule: Tree = {
   [`${IN}/queries/rules/.DS_Store`]: '',
 };
 
+/** What is printed of a repository of which main had no lists yet. */
+const comparedWithMain = (repository: string): readonly string[] => [
+  `${repository}: compared with main as it stood at base`,
+  `${repository}: main has no .agent/plans/repositories.json there, so today's lists say which of its plans are read`,
+];
+
 interface Run extends CommandResult {
   readonly written: Tree;
 }
@@ -102,6 +108,7 @@ describe('the check of plans', () => {
       output: [
         'alpha = /plans',
         'alpha: read with alpha, beta',
+        ...comparedWithMain('alpha'),
         '',
         'Errors (1)',
         '- Write the terms (alpha/work-plan.md) at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]',
@@ -119,6 +126,7 @@ describe('the check of plans', () => {
       output: [
         'alpha = /plans',
         'alpha: read with alpha, beta',
+        ...comparedWithMain('alpha'),
         '',
         'Errors (0)',
         'none',
@@ -181,7 +189,7 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
 
     const { output } = await runPlans(files, '--root', 'alpha=/plans');
 
-    expect(output.slice(3)).toStrictEqual([
+    expect(output.slice(output.indexOf('') + 1)).toStrictEqual([
       'Errors (2)',
       '- all plans: any-work: a class has a title [title]',
       '- in no plan (elsewhere): elsewhere: it is a text',
@@ -219,11 +227,13 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
 
     const { output } = await runPlans(files, '--root', 'beta=/two', '--root', 'alpha=../one');
 
-    expect(output.slice(0, 8)).toStrictEqual([
+    expect(output.slice(0, 12)).toStrictEqual([
       'alpha = ../one',
       'beta = /two',
       'alpha: read with alpha, beta',
       'beta: read with alpha, beta',
+      ...comparedWithMain('alpha'),
+      ...comparedWithMain('beta'),
       '',
       'Errors (2)',
       expect.stringMatching(/^- alpha\/a\.md: no-front-matter: /u),
@@ -267,7 +277,7 @@ describe('the plans of its own repository', () => {
     const { output } = await runPlans(files);
 
     expect(output[0]).toBe('open-curriculum-ecosystem = .agent/plans/tiers');
-    expect(output[4]).toMatch(/^- open-curriculum-ecosystem\/bad\.md: no-front-matter/u);
+    expect(output.join('\n')).toMatch(/^- open-curriculum-ecosystem\/bad\.md: no-front-matter/mu);
   });
 });
 

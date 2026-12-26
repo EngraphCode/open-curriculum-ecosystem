@@ -24,6 +24,8 @@ export interface ReadPlan extends PlanFileParts {
   readonly idBefore?: string;
   readonly isRecord: boolean;
   readonly ids: PlanIds;
+  /** What is not in today's form, in a file that is read as far as it goes. */
+  readonly leftOut: readonly PlanFault[];
 }
 
 export interface LoadedPlan {
@@ -34,6 +36,7 @@ export interface LoadedPlan {
   readonly quads: readonly Quad[];
   /** Everything in the plan that a rule could find a fault in. */
   readonly subjects: readonly string[];
+  readonly leftOut: readonly PlanFault[];
 }
 
 /**
@@ -79,6 +82,7 @@ export async function loadPlan(
     values: typedValues(frontMatter),
     quads,
     subjects: [...quads.map(({ subject }) => subject.value), ...parts],
+    leftOut: plan.leftOut,
   });
 }
 

@@ -7,23 +7,25 @@
 
 import { posix } from 'node:path';
 
-import {
-  loadFrontMatter,
-  type FrontMatterError,
-  type FrontMatterOptions,
-  type PlanText,
-} from '@oaknational/graph-ingest/front-matter';
+import type { FrontMatterGraph, FrontMatterOptions } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
 import { isMarkdown, tellPlan } from './find-plans.js';
 import { commitOfMain, type Compared } from './main-commit.js';
 import { pastOf, textThen, type Past } from './main-files.js';
+import {
+  ANOTHER_COMMIT,
+  graphThen,
+  idsIn,
+  noKnownType,
+  NOTHING,
+  type PlansThen,
+} from './main-graph.js';
 import { foldersNotRead, LIST_PATH, readPlanLists, type PlanLists } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import { onOneLine } from './print.js';
 import { isPlanFile, type Checkout } from './read-roots.js';
-import { PLAN } from './vocabulary.js';
 
 /** A repository as it stands today, whose past is asked for. */
 interface Today {
@@ -41,15 +43,19 @@ export interface Reading extends Omit<Compared, 'top'> {
 }
 
 /** What main held of one repository. */
-interface OnMain {
+export interface OnMain {
+  readonly repository: string;
+  /** The commit of main that was read, or nothing where main begins with the one that is checked out. */
+  readonly commit: string | undefined;
+  /** False where main had no lists there, and those of today are used. */
+  readonly hasLists: boolean;
   /** Every folder that its lists named. */
   readonly folders: ReadonlySet<string>;
   /** The id that a file had there, by its path now from the top, also where it was moved. */
   readonly ids: ReadonlyMap<string, string>;
+  /** What its plans say, as far as today's form can hold it. */
+  readonly graph: FrontMatterGraph;
 }
-
-const ANOTHER_COMMIT =
-  'If main itself has the fault, give with `--against` the last commit of it that has none.';
 
 /**
  * The lists as they stood. Main has none until the change that brings them is merged. Until then no
@@ -58,9 +64,9 @@ const ANOTHER_COMMIT =
 function listsThen(
   past: Past,
   { repository, lists, texts }: Today,
-): Result<{ readonly lists: PlanLists; readonly folders: OnMain['folders'] }, CouldNotRunError> {
+): Result<{ readonly lists: PlanLists } & Pick<OnMain, 'folders' | 'hasLists'>, CouldNotRunError> {
   if (!past.files.includes(LIST_PATH)) {
-    return ok({ lists, folders: new Set() });
+    return ok({ lists, folders: new Set(), hasLists: false });
   }
   const text = textThen(past, LIST_PATH, texts);
   if (!text.ok) {
@@ -68,35 +74,22 @@ function listsThen(
   }
   const then = readPlanLists(`${repository}/${LIST_PATH}`, text.value);
   return then.ok
-    ? ok({ lists: then.value, folders: new Set(foldersNotRead(then.value)) })
+    ? ok({ lists: then.value, folders: new Set(foldersNotRead(then.value)), hasLists: true })
     : err({
         name: 'bad-lists-on-main',
         message: `${then.error.message}. That is how it stood on main at ${past.commit}, so it cannot be told which plans main had. ${ANOTHER_COMMIT}`,
       });
 }
 
-/** Say that a file on main cannot be read, and what is wrong with it. */
-const unreadable = (
-  { repository }: Today,
-  { commit }: Past,
-  why: readonly string[],
-): Result<never, CouldNotRunError> =>
-  err({
-    name: 'unreadable-on-main',
-    message: onOneLine(
-      `${repository}: main at ${commit} has plans that cannot be read, so today's cannot be compared with them: ${why.join(' ')} ${ANOTHER_COMMIT}`,
-    ),
-  });
-
-/** Every plan that main had, by its path from the top. */
+/** Every plan that main had, and every file that may be one under a type that is no longer known. */
 function plansThen(
   past: Past,
   today: Today,
   notRead: readonly string[],
   words: PlanWords,
-): Result<ReadonlyMap<string, string>, CouldNotRunError> {
-  const plans = new Map<string, string>();
-  const untold: string[] = [];
+): Result<PlansThen, CouldNotRunError> {
+  const texts = new Map<string, string>();
+  const untold = new Map<string, string>();
   const isOut = (file: string): boolean => notRead.some((folder) => file.startsWith(folder));
   for (const file of past.files.filter((one) => isMarkdown(one) && !isOut(one))) {
     const text = textThen(past, file, today.texts);
@@ -106,15 +99,14 @@ function plansThen(
     const isInFolder =
       file.startsWith(today.checkout.plansFolder) && isPlanFile(posix.basename(file));
     const told = isInFolder ? 'plan' : tellPlan(text.value, words);
-    if (told === 'plan') {
-      plans.set(file, text.value);
-    } else if (told !== undefined) {
-      untold.push(
-        `${file}: it has \`${told.field}\`, which only a plan has, and no known \`type\`.`,
-      );
+    if (told !== undefined) {
+      texts.set(file, text.value);
+    }
+    if (told !== undefined && told !== 'plan') {
+      untold.set(file, noKnownType(told));
     }
   }
-  return untold.length === 0 ? ok(plans) : unreadable(today, past, untold);
+  return ok({ texts, untold });
 }
 
 /** Refuse a plan of main that is still there, in a folder that is not read now: no rule would see that it went. */
@@ -137,35 +129,6 @@ function refuseHidden(
       });
 }
 
-const faultInWords = (error: FrontMatterError): string =>
-  'path' in error ? `${error.path}: ${error.message}` : error.message;
-
-/** The id of each plan, by the file that it was read from, once every plan could be read. */
-async function idsThen(
-  past: Past,
-  today: Today,
-  plans: ReadonlyMap<string, string>,
-  forms: FrontMatterOptions,
-): Promise<Result<ReadonlyMap<string, string>, CouldNotRunError>> {
-  const { repository } = today;
-  const files = [...plans].map(([path, text]): PlanText => ({ repository, path, text }));
-  const loaded = await loadFrontMatter(files, { ...forms, mayLinkElsewhere: true });
-  if (!loaded.ok) {
-    return unreadable(today, past, loaded.error.map(faultInWords));
-  }
-  const { quads, origins } = loaded.value;
-  return ok(
-    new Map(
-      quads
-        .filter(({ predicate }) => predicate.value === `${PLAN}readFrom`)
-        .flatMap(({ subject: { value } }): readonly (readonly [string, string])[] => {
-          const file = origins.get(value)?.path;
-          return file === undefined ? [] : [[file, value.slice(forms.base.length)]];
-        }),
-    ),
-  );
-}
-
 /** Read what one commit of main held of a repository. */
 async function readPast(
   past: Past,
@@ -180,19 +143,28 @@ async function readPast(
   if (!plans.ok) {
     return plans;
   }
-  const hidden = refuseHidden(past, today, plans.value.keys());
+  const hidden = refuseHidden(past, today, plans.value.texts.keys());
   if (!hidden.ok) {
     return hidden;
   }
-  const ids = await idsThen(past, today, plans.value, forms);
-  if (!ids.ok) {
-    return ids;
+  const graph = await graphThen(past, today, plans.value, forms);
+  if (!graph.ok) {
+    return graph;
   }
+  const ids = idsIn(graph.value, forms);
   const moves = [...past.moved].flatMap(([before, now]) => {
-    const id = ids.value.get(before);
+    const id = ids.get(before);
     return id === undefined ? [] : [[now, id] as const];
   });
-  return ok({ folders: lists.value.folders, ids: new Map([...ids.value, ...moves]) });
+  const { folders, hasLists } = lists.value;
+  return ok({
+    repository: today.repository,
+    commit: past.commit,
+    hasLists,
+    folders,
+    ids: new Map([...ids, ...moves]),
+    graph: graph.value,
+  });
 }
 
 /** Read what main held of a repository, or say why it cannot be told. */
@@ -206,7 +178,14 @@ export async function readMain(
     return commit;
   }
   if (commit.value === undefined) {
-    return ok({ folders: new Set(), ids: new Map() });
+    return ok({
+      repository: today.repository,
+      commit: undefined,
+      hasLists: false,
+      folders: new Set(),
+      ids: new Map(),
+      graph: NOTHING,
+    });
   }
   const past = pastOf(compared, commit.value);
   return past.ok ? readPast(past.value, today, reading) : past;

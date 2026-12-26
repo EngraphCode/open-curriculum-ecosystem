@@ -30,10 +30,12 @@ export interface FrontMatterOptions {
   /** Every level-two heading that any plan may have. Each is a term of the context. */
   readonly headings: readonly string[];
   /**
-   * True where the files are a part of the set that they link into, so that a link to none of them
-   * is no fault. Without it, such a link is refused.
+   * True for files as they stood at another time, which may not have today's form. What that form
+   * cannot take is then left out and named, and the rest is read. A link to none of the files is no
+   * fault, since they may be a part of the set. A file with no front matter, with YAML that cannot
+   * be read, with no id or with the id of another is refused all the same.
    */
-  readonly mayLinkElsewhere?: boolean;
+  readonly asFarAsItGoes?: boolean;
 }
 
 /** Where a subject was written. */
@@ -65,7 +67,12 @@ export interface FrontMatterGraph {
   readonly pages: ReadonlyMap<string, PageForms>;
   /** What each file gives in its front matter, and on which lines. */
   readonly typed: readonly TypedFile[];
+  /** What is not in today's form in files that are read as far as they go. None in any others. */
+  readonly leftOut: readonly FileFault[];
 }
+
+/** A fault, with the file that it is in. */
+export type FileFault = PlanFault & PlanOrigin;
 
 /**
  * A fault in what the loader was given. `bad-context` and `bad-repository`
@@ -79,7 +86,7 @@ export type FrontMatterError =
       /** The name that can be no part of an address. */
       readonly repository: string;
     } & Caused)
-  | (PlanFault & PlanOrigin);
+  | FileFault;
 
 interface Caused {
   /**

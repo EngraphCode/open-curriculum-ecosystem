@@ -102,8 +102,10 @@ and what is stated with nobody acting on it. `--map` adds what serves
 what. By itself it reads this repository's own plans. For another repository's,
 give `--root <repository>=<whole path>`, with the folder that holds them.
 `--files` gives the checkout of a repository whose files the plans name, and
-`--records` a folder of decision records or things in use. The command asks git
-whether each plan has kept its `id` since `origin/main`. `--stamp` writes into
+`--records` a folder of decision records or things in use. The command compares
+the plans with those of `origin/main` where the branch left it, and prints that commit. A plan there in an older
+form is read as far as it goes, and the print names what could not be compared. One that cannot be read is
+refused: `--against` gives an earlier commit, to run the change that mends it. `--stamp` writes into
 each plan an id for each `id: new`, and a new `version` where its text has
 changed. The Coordinator who runs a delivery plan, or a repair that is in none,
 gives its work out, and who has taken it stands in no plan. It is a

@@ -36,7 +36,8 @@ import { gather, type Gathered } from './gather.js';
 import { inOrder } from './in-order.js';
 import { planWordsOf } from './plan-words.js';
 import { printAnswers } from './print-answers.js';
-import { printLists, type ReadLists } from './print-lists.js';
+import { printLists } from './print-lists.js';
+import { printMain } from './print-main.js';
 import { onOneLine, printCheck } from './print.js';
 import { OWN_ROOT, readFlags, USAGE, type Asked, type AskedRoot } from './read-flags.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
@@ -76,7 +77,7 @@ async function answerLines(
 /** What a check of plans leaves behind: the roots, what is wrong, and the answers where nothing is. */
 async function report(
   checked: PlanCheck,
-  { lists, causes }: { readonly lists: readonly ReadLists[]; readonly causes: Causes },
+  { lists, main, causes }: Pick<Gathered, 'lists' | 'main'> & { readonly causes: Causes },
   { roots, withMap }: Asked,
   input: PlansCommandInput,
 ): Promise<CommandResult> {
@@ -90,6 +91,7 @@ async function report(
   const output = [
     ...rootLines(roots),
     ...printLists(lists),
+    ...printMain(main),
     '',
     ...printCheck(checked, causes),
     ...answers.value,
@@ -98,7 +100,7 @@ async function report(
 }
 
 async function checkGathered(
-  { plans, places, lists }: Gathered,
+  { plans, places, lists, main }: Gathered,
   ontology: PlanningOntology,
   asked: Asked,
   input: PlansCommandInput,
@@ -114,7 +116,7 @@ async function checkGathered(
   }
   const causes = graph === undefined ? ok(new Map()) : await causesOf(faults, graph, ontology, now);
   return causes.ok
-    ? report(checked.value, { lists, causes: causes.value }, asked, input)
+    ? report(checked.value, { lists, main, causes: causes.value }, asked, input)
     : couldNotRun(causes.error);
 }
 
@@ -137,10 +139,10 @@ async function runOver(asked: Asked, input: PlansCommandInput): Promise<CommandR
   if (!gathered.ok) {
     return couldNotRun(gathered.error);
   }
-  const { plans, lists } = gathered.value;
+  const { plans, lists, main } = gathered.value;
   const mayHaveNone = asked.roots.every(({ inCheckout }) => inCheckout !== undefined);
   return mayHaveNone && plans.plans.length === 0
-    ? { exitCode: 0, output: [NO_PLANS, ...printLists(lists)], errors: [] }
+    ? { exitCode: 0, output: [NO_PLANS, ...printLists(lists), ...printMain(main)], errors: [] }
     : checkGathered(gathered.value, ontology.value, asked, input);
 }
 

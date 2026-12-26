@@ -56,6 +56,16 @@ export function readPageFacts(
   headings: readonly string[] | undefined,
   firstLine = 1,
 ): Result<PageFacts, readonly PlanFault[]> {
+  const { facts, faults } = readPageAsFar(page, headings, firstLine);
+  return faults.length > 0 ? err(faults) : ok(facts);
+}
+
+/** Read the facts of a page beside its faults, and leave out each section that one of them names. */
+export function readPageAsFar(
+  page: string,
+  headings: readonly string[] | undefined,
+  firstLine: number,
+): { readonly facts: PageFacts; readonly faults: readonly PlanFault[] } {
   const text = page === '' ? [] : page.replace(/\n$/u, '').split('\n');
   // A last line with no end would be counted as one fewer in a block that is never closed.
   const read: ReadPage = { ...readPageTokens(`${text.join('\n')}\n`), text };
@@ -63,7 +73,17 @@ export function readPageFacts(
     ...(headings === undefined ? [] : planFaults(read, new Set(headings), firstLine)),
     ...read.unclosed.map(({ what, line }) => unclosed(what, line + firstLine)),
   ];
-  return faults.length > 0 ? err(faults) : ok(factsOf(read));
+  return { facts: withoutSections(factsOf(read), faults), faults };
+}
+
+function withoutSections(facts: PageFacts, faults: readonly PlanFault[]): PageFacts {
+  const out = new Set(faults.map(({ key }) => key));
+  const isKept = ({ heading }: { readonly heading: string }): boolean => !out.has(heading);
+  return {
+    ...facts,
+    sections: facts.sections.filter(isKept),
+    forms: { ...facts.forms, sections: facts.forms.sections.filter(isKept) },
+  };
 }
 
 function factsOf(read: ReadPage): PageFacts {

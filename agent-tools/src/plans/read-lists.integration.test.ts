@@ -67,7 +67,7 @@ describe('the lists of a repository', () => {
       'alpha: read with alpha, beta',
       'alpha: left to another check, 1 in .agent/plans/older/: the check of last year',
       'alpha: not real, and passed over, 1 in docs/drawn/: invented for a guide (main does not have this entry)',
-      '',
+      'alpha: compared with main as it stood at base',
     ]);
   });
 

@@ -220,7 +220,7 @@ describe('loadFrontMatter, on files with no fault', () => {
   it('gives an empty graph for no file', async () => {
     expect(await loadFrontMatter([], OPTIONS)).toStrictEqual({
       ok: true,
-      value: { quads: [], origins: new Map(), pages: new Map(), typed: [] },
+      value: { quads: [], origins: new Map(), pages: new Map(), typed: [], leftOut: [] },
     });
   });
 });
@@ -515,12 +515,81 @@ describe('loadFrontMatter, on a context that cannot be used', () => {
       'Refused to load https://example.test/c',
     );
   });
+});
 
-  it('takes a link to no plan where the files may link to others', async () => {
-    const files = [plan(ONE, `serves: ${NOBODY}`)];
+const readFar = (...files: readonly PlanText[]): ReturnType<typeof loadFrontMatter> =>
+  loadFrontMatter(files, { ...OPTIONS, asFarAsItGoes: true });
 
-    expect(await loadFrontMatter(files, { ...OPTIONS, mayLinkElsewhere: true })).toMatchObject({
+describe('loadFrontMatter, on files that are read as far as they go', () => {
+  it('takes a link to no plan, since the files may link to others', async () => {
+    expect(await readFar(plan(ONE, `serves: ${NOBODY}`))).toMatchObject({
       ok: true,
+      value: { leftOut: [] },
     });
+  });
+
+  it.each<[string, readonly string[], string]>([
+    ['a field that is not known', ['judged_by: someone'], 'judged_by'],
+    ['a field that the program adds', ['content_mark: abc'], 'content_mark'],
+    ['a heading as a field', ['Job: build'], 'Job'],
+    ['a field with nothing in it', ['advances: []'], 'advances'],
+    ['a word on no list', ['state: "on hold"'], 'state'],
+    ['a value where fields belong', ['closed: done'], 'closed'],
+    ['fields in brackets', ['closed: { as: done }'], 'closed'],
+    ['a text cut short by a hash', ['serves: x #1 of them'], 'serves'],
+    ['a part with no id', ['criteria:', '  - text: First'], 'id'],
+    ['a part with a type of its own', ['criteria:', `  - id: ${FIRST}`, '    type: Plan'], 'type'],
+  ])('leaves out %s, names it, and reads the rest', async (_, fields, key) => {
+    const result = await readFar(plan(ONE, ...fields, 'title: The terms'));
+
+    expect(result).toMatchObject({ ok: true, value: { leftOut: [{ key, path: '1.md' }] } });
+    const said = result.ok ? statementsOf(result.value.quads, `${BASE}${ONE}`) : [];
+    expect(said).toContain('title The terms');
+    expect(said).toContain('job Build it.');
+    expect(said.filter((line) => line.startsWith(`${key} `))).toStrictEqual([]);
+  });
+
+  it('keeps the parts beside one that is left out, and the fields beside one in a part', async () => {
+    const criteria = ['criteria:', `  - id: ${FIRST}`, '    text: First', '    judged_by: someone'];
+    const result = await readFar(plan(ONE, ...criteria, '  - text: Second'));
+    const quads = result.ok ? result.value.quads : [];
+
+    expect(statementsOf(quads, `${BASE}${ONE}`)).toContain(`criteria ${BASE}${FIRST}`);
+    expect(statementsOf(quads, `${BASE}${FIRST}`)).toStrictEqual(['text First']);
+    expect(quads.some(({ subject }) => subject.termType === 'BlankNode')).toBe(false);
+  });
+
+  it('leaves out a section that no plan has or that stands twice, and names each', async () => {
+    const whole = plan(ONE);
+    const text = `${whole.text}\n## Old\n\nGone.\n\n## Who gains\n\nA\n\n## Who gains\n\nB\n`;
+    const result = await readFar({ ...whole, text });
+
+    expect(result).toMatchObject({
+      ok: true,
+      value: { leftOut: [{ key: 'Old' }, { key: 'Who gains' }] },
+    });
+    const said = result.ok ? statementsOf(result.value.quads, `${BASE}${ONE}`) : [];
+    expect(said).toContain('job Build it.');
+    expect(said.filter((line) => line.startsWith('whoGains'))).toStrictEqual([]);
+  });
+
+  it('reads a page that Markdown shows and a plan may not have, and names what it is', async () => {
+    const whole = plan(ONE);
+    const result = await readFar({ ...whole, text: `${whole.text}\n<b>Now</b>\n` });
+
+    expect(result).toMatchObject({ ok: true, value: { leftOut: [{ name: 'raw-html' }] } });
+  });
+
+  it.each<[string, string]>([
+    ['no front matter', 'Only words.'],
+    ['front matter that is not closed', `---\nid: ${ONE}\n`],
+    ['YAML that cannot be read', `---\nid: ${ONE}\ntitle: [\n---\n`],
+    ['a field that is typed twice', `---\nid: ${ONE}\ntitle: a\ntitle: b\n---\n`],
+    ['no id', '---\ntype: Plan\n---\n'],
+    ['the id of another', plan(TWO).text],
+  ])('refuses a file with %s all the same', async (_, text) => {
+    const result = await readFar(plan(TWO), { repository: 'alpha', path: 'bad.md', text });
+
+    expect(result.ok ? [] : result.error.map(({ name }) => name)).not.toStrictEqual([]);
   });
 });

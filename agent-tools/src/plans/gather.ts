@@ -12,7 +12,7 @@ import { ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
 import { placesIn, type PlaceFinder } from './find-places.js';
-import { readMain, type Reading } from './main-plans.js';
+import { readMain, type OnMain, type Reading } from './main-plans.js';
 import type { ReadLists } from './print-lists.js';
 import type { Asked } from './read-flags.js';
 import { checkoutOf, readCheckout, type Sources as TodaysSources } from './read-lists.js';
@@ -26,6 +26,8 @@ export interface Gathered {
   readonly plans: PlanSet;
   readonly places: PlaceFinder;
   readonly lists: readonly ReadLists[];
+  /** What main held of each repository. */
+  readonly main: readonly OnMain[];
 }
 
 /** A repository with its plans, those of its folder of plans and those that lie elsewhere. */
@@ -34,6 +36,7 @@ interface Read {
   readonly top: string;
   readonly lists: ReadLists;
   readonly plans: PlanSet['plans'];
+  readonly main: OnMain;
 }
 
 /** Read what the checkout of a root holds beside the plans in its folder of plans, and put all its plans together. */
@@ -76,7 +79,7 @@ async function readAround(
     const idBefore = ids.get(path);
     return idBefore === undefined ? plan : { ...plan, idBefore };
   });
-  return ok({ repository, top, lists: { ...lists, onMain: folders }, plans });
+  return ok({ repository, top, lists: { ...lists, onMain: folders }, plans, main: main.value });
 }
 
 /** Read all that is asked for. Nothing is judged while any of it is missing. */
@@ -114,5 +117,6 @@ export async function gather(
     },
     places: placesIn(checkouts, fileSystem),
     lists: all.map(({ lists }) => lists),
+    main: all.map(({ main }) => main),
   });
 }
