@@ -59,7 +59,7 @@ Practice to another repository needs the reason, and that is what a later look a
 Practice-Generalisation: <element> — <what became more general, and why>
 ```
 
-- **It is for the Practice's own texts and tools:** `agent-tools/`, `.agent/practice-core/`, `.agent/rules/`,
+- **It is for the Practice's own texts and tools:** `agent-tools/`, `.agent/practice-core/`,
   `.agent/skills/`, `.agent/directives/` and the copies made for each platform. A mend to this repository's own product or
   paths has none.
 - **What counts:** the element now works out what it used to list, asks the repository and not the disk, no longer names
