@@ -1,0 +1,422 @@
+{
+  "cases": [
+    {
+      "rule": "strategic-plan-serves",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "serves:\n  - id: {strat-serves}\n    plan: {init}\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "path-to-vision at example/strategic-plans/first-loans.md",
+            "path-to-vision at example/delivery-plans/shelf.md",
+            "path-to-vision at example/delivery-plans/book.md",
+            "path-to-vision at example/work-plans/label.md",
+            "path-to-vision at example/work-plans/list.md",
+            "path-to-vision at example/work-plans/sign.md",
+            "path-to-vision at example/job-cards/which-names.md"
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "    plan: {init}\n",
+              "to": "    plan: {vision}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "  - id: {strat-serves}\n",
+            "to": "  - id: {new1}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "strategic-plan-agreed",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "    at: 2026-01-06T09:00:00Z\n",
+              "to": "    at: 2026-01-06T09:00:00Z\n    version: {new9}\n  - id: {new1}\n    at: 2026-01-08T09:00:00Z\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "    at: 2026-01-06T09:00:00Z\n",
+            "to": "    at: 2026-01-08T09:00:00Z\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "strategic-plan-state",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: live\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: active\nthemes: [lending]\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "strategic-plan-place",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "place: 1\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "place: 1\n",
+              "to": "place: 0\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "place: 1\n",
+            "to": "place: 4\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "strategic-plan-appetite",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "appetite: 3\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "appetite: 3\n",
+              "to": "appetite: 5\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "appetite: 3\n",
+              "to": "appetite: 0\n"
+            }
+          ],
+          "also": [
+            "cap-appetite at example/strategic-plans/first-loans.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "appetite: 3\n",
+            "to": "appetite: 4\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "strategic-plan-criteria",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/more-1.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-1.md",
+              "title": "More loans 1"
+            },
+            {
+              "in": "example/strategic-plans/more-1.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: sketch\nplace: 2"
+            },
+            {
+              "in": "example/strategic-plans/more-1.md",
+              "from": "criteria:\n  - id: b0000009-0000-7000-8000-00000000000b\n    text: A tool can be borrowed without asking its owner.\n    proofs:\n      - id: b0000009-0000-7000-8000-00000000000c\n        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n  - id: b0000009-0000-7000-8000-00000000000d\n    text: A tool that is lent can be found.\n    proofs:\n      - id: b0000009-0000-7000-8000-00000000000e\n        kind: observation\n        shows: The loans book says who has each tool.\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "    text: A tool can be borrowed without asking its owner.\n",
+            "to": "    text: Any tool can be borrowed without asking its owner.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "strategic-plan-section-outcome",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "## Outcome\n\nA household borrows a tool and brings it back.\n\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "## Outcome\n\nA household borrows a tool and brings it back.\n\n",
+              "to": "## Outcome\n\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "## Outcome\n\nA household borrows a tool and brings it back.\n\n",
+              "to": "## Outcome\n\n<!-- to be written -->\n\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "A household borrows a tool",
+            "to": "One household borrows a tool"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "strategic-plan-section-who-gains",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "## Who gains\n\n- A household with no drill can hang a shelf.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "## Who gains\n\n- A household with no drill can hang a shelf.\n",
+              "to": "## Who gains\n\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "## Who gains\n\n- A household with no drill can hang a shelf.\n",
+              "to": "## Who gains\n\n<!-- to be written -->\n\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "- A household with no drill",
+            "to": "- Any household with no drill"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "strategic-plan-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "title: The first loans\n",
+              "to": "title: The first loans\nkind: new work\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "title: The first loans\n",
+              "to": "title: The first loans\npriority: 1\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "title: The first loans\n",
+              "to": "title: The first loans\nestimate_minutes: 5\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "## Who gains",
+              "to": "## Intent\n\nLoans.\n\n## Who gains"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "title: The first loans\n",
+            "to": "title: The first loans\nstopping_criteria:\n  - id: {new1}\n    text: Nobody borrows for a year.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "title: The first loans\n",
+            "to": "title: The first loans\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "title: The first loans\n",
+            "to": "title: The first loans\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/strategic-plans/first-loans.md"
+          }
+        ]
+      ]
+    }
+  ]
+}

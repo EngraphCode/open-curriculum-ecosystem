@@ -1,0 +1,33 @@
+# Compares the midpoint of a delivery plan with the number of its stages and of its work plans.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:DeliveryPlan .
+  {
+    SELECT ?subject (COUNT(DISTINCT ?stage) AS ?stages) (COUNT(DISTINCT ?carried) AS ?jobs)
+    WHERE {
+      ?subject plan:hasStage ?stage .
+      OPTIONAL { ?stage plan:hasPullRequest/plan:carries/plan:toPlan ?carried }
+    }
+    GROUP BY ?subject
+  }
+  OPTIONAL { ?subject plan:hasCheckpoint ?midpoint . ?midpoint plan:checkpointKind plan:midpoint }
+  BIND(?jobs > 1 || ?stages > 1 AS ?wanted)
+  BIND(EXISTS { ?midpoint plan:comesAfter ?link } AS ?given)
+  BIND(EXISTS {
+    ?midpoint plan:comesAfter/plan:toPlan ?job .
+    ?subject plan:hasStage/plan:hasPullRequest/plan:carries/plan:toPlan ?job .
+  } AS ?own)
+  FILTER(
+    ?wanted != BOUND(?midpoint)
+    || (BOUND(?midpoint) && (?given != (?stages = 1) || (?given && !?own)))
+    || EXISTS {
+      ?subject plan:hasCheckpoint ?second . ?second plan:checkpointKind plan:midpoint .
+      FILTER(?second != ?midpoint)
+    }
+  )
+  BIND(sh:Violation AS ?severity)
+  BIND("A delivery plan of more than one work plan has one `midpoint`, and one of a single work plan has none. With one stage, the midpoint has `after`, one of the work plans of this plan. With two, it has none, because it is the boundary between them." AS ?message)
+}

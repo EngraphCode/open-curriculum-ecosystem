@@ -3,7 +3,7 @@ import { link, open, rename, rm } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
 export interface AtomicFileSystem {
-  /** `mode`, when given, is the mode the file is created with; otherwise the platform's default applies. */
+  /** `mode`, when given, is the mode the file has, whatever the umask; otherwise the platform's default applies. */
   readonly writeSyncedFile: (filePath: string, text: string, mode?: number) => Promise<void>;
   readonly link: (existingPath: string, newPath: string) => Promise<void>;
   readonly rename: (oldPath: string, newPath: string) => Promise<void>;
@@ -49,7 +49,7 @@ export function nodeAtomicFileSystem(): AtomicFileSystem {
 
 interface AtomicWriteOptions {
   readonly exclusiveCreate?: boolean;
-  /** The mode the file is created with, so its text is never readable under a wider one; omitted, the platform's default applies. */
+  /** The mode the file has before its text is in it, so the text is never readable under a wider one; omitted, the platform's default applies. */
   readonly mode?: number;
 }
 
@@ -89,6 +89,9 @@ export function atomicTextWriter(fileSystem: AtomicFileSystem): AtomicTextWriter
 async function writeSyncedFile(filePath: string, text: string, mode?: number): Promise<void> {
   const file = await open(filePath, 'wx', mode);
   try {
+    if (mode !== undefined) {
+      await file.chmod(mode);
+    }
     await file.writeFile(text);
     await file.sync();
   } finally {

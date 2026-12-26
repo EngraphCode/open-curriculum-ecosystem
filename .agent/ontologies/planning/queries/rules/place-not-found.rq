@@ -1,0 +1,69 @@
+# Looks in the files of its repository for each place that a plan names, but for what a work plan reads first, and in what this plan, the plans under it and the plans that must end before them change, and for a job card its own work plan. Of these only a plan that has not ended counts, since one that has ended writes no more. It passes over the file of a proof that nobody can be asked to write yet: that of an initiative or a strategic plan, and that of a delivery plan whose jobs are not written or of which one was stopped. A plan that has ended with what it promised has the file of each of its proofs, where the main branch does not have it as ended already. A job card that is a step of a work plan has ended as that work plan has.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  # The few places that can be at fault are found first, since what follows is slow to ask of every place.
+  {
+    SELECT ?place ?where ?repository
+    WHERE {
+      ?place plan:placeName ?where .
+      BIND(STRBEFORE(?where, "/") AS ?repository)
+      FILTER EXISTS { ?run plan:readsFilesOf ?repository }
+      FILTER NOT EXISTS { ?place plan:foundAs ?found }
+    }
+  }
+  ?subject plan:readFrom ?from ;
+    (plan:hasDocument|plan:updatesAfter|(plan:hasCriterion/plan:hasProof)|plan:hasStep)? ?holder .
+  ?holder (plan:path|plan:runs|plan:script) ?where .
+  # A job card that is a step of a work plan has ended as that work plan has. One by itself has a state of its own.
+  OPTIONAL { ?subject a plan:JobCard ; plan:serves/plan:toPlan ?job }
+  BIND(COALESCE(?job, ?subject) AS ?whose)
+  BIND(EXISTS { ?subject plan:hasCriterion/plan:hasProof ?holder } AS ?isProof)
+  BIND(EXISTS { ?whose plan:state/rdf:type/rdfs:subClassOf* plan:EndedState } AS ?hasEnded)
+  BIND(
+    ?isProof && ?hasEnded
+    && NOT EXISTS { ?whose plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
+    && NOT EXISTS {
+      # A card that is new there is looked at, whenever its job ended.
+      GRAPH plan:onMain { ?whose plan:state ?was . ?subject plan:title ?title }
+      ?was rdf:type/rdfs:subClassOf* plan:EndedState .
+    }
+    AS ?endsNow)
+  FILTER(?endsNow || !?hasEnded)
+  # A proof whose file nobody can be asked to write yet. The answer `unwritten-proofs` names it.
+  FILTER(?endsNow || !?isProof || !(
+    EXISTS {
+      VALUES ?above { plan:Initiative plan:StrategicPlan }
+      ?subject a ?above .
+    } || EXISTS {
+      ?subject a plan:DeliveryPlan .
+      FILTER NOT EXISTS { ?subject plan:hasStage ?stage }
+    } || EXISTS {
+      ?subject a plan:DeliveryPlan ;
+        ^plan:toPlan/^plan:serves ?job .
+      ?job plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState .
+    }
+  ))
+  FILTER NOT EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }
+  FILTER(?endsNow || NOT EXISTS {
+    {
+      ?subject (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
+    } UNION {
+      ?subject a plan:JobCard ; plan:serves/plan:toPlan ?maker .
+    }
+    ?maker plan:writes ?made .
+    # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
+    # Two questions, since one with `(plan:serves/plan:toPlan)?` in it can be asked of every node there is.
+    FILTER NOT EXISTS { ?maker plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+    FILTER NOT EXISTS { ?maker plan:serves/plan:toPlan/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+    FILTER(STRSTARTS(CONCAT(?where, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
+  })
+  BIND(sh:Violation AS ?severity)
+  BIND(IF(?endsNow,
+    CONCAT(IF(BOUND(?job), "The job of this card has ended with what it promised, and one of the card's proofs runs `", "This plan has ended with what it promised, and one of its proofs runs `"), ?where, "`, which is not there. Put the file there, or mend its path, the capital letters too. Until the file is there, leave the `state` ", IF(BOUND(?job), "of the job ", ""), "as it was."),
+    CONCAT("There is no `", ?where, "`, and no plan that is still to be carried out writes it: not this one, nor one under it, nor one that it waits for, nor the work plan of a job card. Mend the path, its capital letters too, or name the file in `writes` of the plan that makes it. If that plan has ended, the file was not made or is gone.")) AS ?message)
+}

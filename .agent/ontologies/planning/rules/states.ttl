@@ -1,0 +1,44 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# The state of a plan beside the one that it had, and beside those of the plans above and below it.
+
+rule:ended-with-open a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6f-7a51-8fcb-727d6dfd3cb5" ;
+  rdfs:comment "Compares the state of each plan that has ended with the states of the plans that serve it." ;
+  sh:severity sh:Violation .
+
+rule:idle-holds-more a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6f-7c14-bd3a-2d500923e4a0" ;
+  rdfs:comment "Compares the state of each strategic plan with the state of the initiative that it serves." ;
+  sh:severity sh:Violation .
+
+rule:named-with-work-plans a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa70-79f8-9eb1-2b8fc46387e6" ;
+  rdfs:comment "Reads the state of the delivery plan that each work plan serves." ;
+  plan:meansState plan:named ;
+  sh:severity sh:Violation .
+[] a owl:Axiom ; owl:annotatedSource rule:named-with-work-plans ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:named ;
+  plan:meansStateBecause "Of the states that have not started, only `written` may have work plans." .
+
+rule:sketch-with-delivery-plans a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa76-79a7-b040-d1436521b8e4" ;
+  rdfs:comment "Reads the state of the strategic plan that each delivery plan serves." ;
+  sh:severity sh:Violation .
+
+rule:step-not-declared a plan:Rule ;
+  dcterms:identifier "01a2b0dc-f041-7891-86f1-0825c071edc2" ;
+  rdfs:comment "Compares the state that each plan has on the main branch with the one that it has now, and looks for that step among those that are declared for its level." ;
+  sh:severity sh:Violation .
+
+rule:written-and-started a plan:Rule ;
+  dcterms:identifier "01a2aeed-37c4-74d9-800c-35b5b669dd2b" ;
+  rdfs:comment "Compares the state of each written delivery plan with the states of its work plans." ;
+  plan:meansState plan:written ;
+  sh:severity sh:Violation .
+[] a owl:Axiom ; owl:annotatedSource rule:written-and-started ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:written ;
+  plan:meansStateBecause "A plan that is only named may have no work plan at all, which is a rule of its own." .

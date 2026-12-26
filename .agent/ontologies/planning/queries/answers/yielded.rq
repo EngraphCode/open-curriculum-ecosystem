@@ -1,0 +1,11 @@
+# Each delivery plan that has yielded, and whether the run reads one repository alone, since the rules on yielding are asked only where the others are read too.
+PREFIX plan: <https://example.org/oce/planning#>
+
+SELECT DISTINCT ?plan ?title ?alone
+WHERE {
+  ?plan a plan:DeliveryPlan ;
+    plan:state plan:yielded ;
+    plan:title ?title .
+  BIND(NOT EXISTS { ?run plan:readsRepository ?read , ?another . FILTER(?read != ?another) } AS ?alone)
+}
+ORDER BY ?plan

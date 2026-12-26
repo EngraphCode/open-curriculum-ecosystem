@@ -1,46 +1,13 @@
-# A plan's file stands straight in the folder of its tier, at the root of the plans, and in no folder inside
-# it. A vision is `vision.md`, at the root itself. Where the file and its `type` disagree, one of the two is
-# wrong: move the file, or mend the `type`.
-#
-# This is a query because it compares the path of the file with the folder of the plan's tier. The path is
-# from the root that was read, and the folder is said of the tier in planning.ttl. A tier whose folder is the
-# root, `.`, has one file there, named after the last part of the tier's IRI in small letters. No label is
-# read, so a tier with none is judged, and one with two has one place. A plan whose type is no tier has no
-# place to be judged by, and breaks known-type; so does one of two tiers, for which the place of either is
-# enough. A tier has exactly one folder: with none, or two, it has no place, and every plan of it is refused.
+# Compares the path of the file with the form of the paths of its level.
 PREFIX plan: <https://example.org/oce/planning#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?file plan:holds ?subject ;
+  ?subject a ?level ;
     plan:filePath ?path .
-  ?subject a ?tier .
-  ?tier rdfs:subClassOf plan:Plan .
-  FILTER NOT EXISTS {
-    ?subject a ?one .
-    ?one rdfs:subClassOf plan:Plan ;
-      plan:folder ?at .
-    FILTER NOT EXISTS { ?one plan:folder ?another . FILTER(?another != ?at) }
-    FILTER(IF(?at = ".",
-      ?path = CONCAT(LCASE(REPLACE(STR(?one), "^.*#", "")), ".md"),
-      REPLACE(?path, "[^/]+$", "") = CONCAT(?at, "/")))
-  }
-  OPTIONAL {
-    ?tier plan:folder ?folder .
-    FILTER NOT EXISTS { ?tier plan:folder ?second . FILTER(?second != ?folder) }
-  }
-  BIND(COALESCE(
-    CONCAT(
-      IF(?folder = ".",
-        CONCAT("is `", LCASE(REPLACE(STR(?tier), "^.*#", "")), ".md`, at the root of the plans"),
-        CONCAT("is the folder `", ?folder, "/`, at the root of the plans, and no folder inside it")),
-      ". One of the two is wrong: move the file, or mend the `type`."),
-    "is not known: the tier needs exactly one `plan:folder` in planning.ttl, and has none or more than one. The ontology is at fault and not this plan: mend it there."
-  ) AS ?place)
+  ?level plan:filePattern ?pattern .
+  FILTER(!REGEX(?path, ?pattern))
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT(
-    "The file is at `", ?path, "`, and its `type` is `", REPLACE(STR(?tier), "^.*#", ""), "`, whose place ", ?place
-  ) AS ?message)
+  BIND(CONCAT("The file is at `", ?path, "`. The path of a plan of its level has the form `", ?pattern, "`. Move the file, or mend its `type`.") AS ?message)
 }

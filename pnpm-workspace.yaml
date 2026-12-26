@@ -235,9 +235,10 @@ overrides:
   js-yaml: '>=4.3.2 <5'
   # Security floor: quadratic-complexity ReDoS via the mailto: matcher in
   # linkify-it (high; patched in 5.0.2). Arrives transitively through markdown
-  # tooling. Bounded below 6 for the same reason as fast-uri: 6.x exists and an
-  # open floor would take it. Raise the bound when markdown-it moves.
-  linkify-it: '>=5.0.2 <6'
+  # tooling. Raised 2026-12-25: markdown-it 15 declares ^6.1.0, and does not load
+  # with 5.x. Bounded below 7 for the same reason as fast-uri: an open floor would
+  # take the next major. Raise the bound when markdown-it moves.
+  linkify-it: '>=6.1.0 <7'
   # Security floor, raised 2026-11-02: advisories patched in 15.0.3; the tree
   # already resolves 15.x under the earlier open floor. Bounded below 16 so
   # the next major arrives reviewed. Remove when every dependent declares

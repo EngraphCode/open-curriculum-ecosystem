@@ -2,10 +2,9 @@
 
 This schema governs `*.plan.md` nodes alone. A plan under
 `.agent/plans/tiers/` is governed by the shapes and rule queries in
-`.agent/ontologies/planning/`. There an initiative, a strategic plan and a
-delivery plan state their own `state`, and a work plan states who has taken
-it and how it closed. Such a plan has no `superseded`, and is replaced with
-no dated note.
+`.agent/ontologies/planning/`. There every plan but a vision and a job card
+has a `state`. Such a plan has no `superseded`, and is replaced with no dated
+note.
 
 **Status: sketch.** The *structure* this document transcribes was
 owner-ratified on 2026-07-22 (planning sitting, part 1; decisions

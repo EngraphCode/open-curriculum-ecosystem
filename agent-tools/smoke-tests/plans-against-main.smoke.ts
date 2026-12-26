@@ -1,0 +1,142 @@
+import { spawnSync, type SpawnSyncReturns } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { typeSafeEntries } from '@oaknational/type-helpers';
+
+import { ONTOLOGY, ontologyTree } from '../src/plans/test-helpers/ontology-tree';
+import { deliveryPlanText, workPlanText } from '../src/plans/test-helpers/samples';
+import { hermeticGitEnv } from './hermetic-git-env';
+
+/**
+ * CLI truth-set smoke for how the built `plans` command reads main, over a true repository of git.
+ *
+ * Main holds two plans and a page that is none, with letters that are no ASCII and a null in it. A
+ * rule refuses a plan whose title is another than on main. Then: a branch with nothing changed
+ * passes; one plan that is changed is refused, and the other is not, also where git has been told to
+ * say nothing of the change; on main, by any name of it, the change that was merged is seen; and the
+ * commit that is checked out is not taken for main by its id.
+ */
+
+const HERE = fileURLToPath(new URL('.', import.meta.url));
+const PLANS = join(HERE, '..', 'dist', 'src', 'bin', 'plans.js');
+const WORK_PLAN = 'plans/work-plan.md';
+const FAULT = `Errors (1)
+- Lire (alpha/plans/work-plan.md): retitled: on main it was Écrire at work-plan.md
+`;
+
+const RETITLED = `PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+SELECT ?subject (sh:Violation AS ?severity) (CONCAT("on main it was ", ?was, " at ", ?place) AS ?message)
+WHERE {
+  ?subject plan:title ?is .
+  GRAPH plan:onMain { ?subject plan:title ?was ; plan:filePath ?place }
+  FILTER(?is != ?was)
+}
+`;
+const LISTS = { read_with: ['alpha'], left_to_another_check: [], not_real: [] };
+
+const root = mkdtempSync(join(tmpdir(), 'plans-against-main-smoke-'));
+
+function put(file: string, text: string): void {
+  const target = join(root, file);
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, text);
+}
+
+const titled = (title: string): string =>
+  workPlanText()
+    .replace('title: Write the terms', `title: ${title}`)
+    .replace('# Write the terms', `# ${title}`);
+
+/** Run git in the throwaway repository, and give what it prints. */
+function git(...args: readonly string[]): string {
+  const ran = spawnSync('git', [...args], {
+    cwd: root,
+    env: hermeticGitEnv(root),
+    encoding: 'utf8',
+  });
+  if (ran.status !== 0) {
+    throw new Error(`git ${args.join(' ')}: ${ran.stderr}`);
+  }
+  return ran.stdout.trim();
+}
+
+function commit(message: string): void {
+  git('add', '--', '.');
+  git('commit', '--quiet', '--message', message);
+}
+
+/** Say what is wrong with a run against this name of main, or nothing. */
+function judge(what: string, against: string, exitCode: number, said: string): readonly string[] {
+  const ran: SpawnSyncReturns<string> = spawnSync(
+    process.execPath,
+    [PLANS, '--root', 'alpha=plans', '--against', against],
+    { cwd: root, env: hermeticGitEnv(root), encoding: 'utf8' },
+  );
+  const all = `${ran.stdout}${ran.stderr}`;
+  return ran.status === exitCode && all.includes(said)
+    ? []
+    : [
+        `${what}: expected exit ${String(exitCode)} and "${said}", got ${String(ran.status)}\n${all}`,
+      ];
+}
+
+function layMain(): void {
+  for (const [file, text] of typeSafeEntries(ontologyTree)) {
+    put(file.replace(/^\/repo\//u, ''), text);
+  }
+  put(`${ONTOLOGY}/queries/rules/retitled.rq`, RETITLED);
+  put('.agent/plans/repositories.json', JSON.stringify(LISTS));
+  put('a page.md', 'é\0ü\n');
+  put('plans/delivery-plan.md', deliveryPlanText);
+  put(WORK_PLAN, titled('Écrire'));
+  git('init', '--quiet', '--initial-branch', 'main');
+  git('config', 'user.name', 'smoke');
+  git('config', 'user.email', 'smoke@example.org');
+  commit('the plans');
+}
+
+function findFaults(): readonly string[] {
+  layMain();
+  git('switch', '--quiet', '--create', 'work');
+  const unchanged = judge(
+    'a branch with nothing changed',
+    'main',
+    0,
+    'compared with main as it stood',
+  );
+  put(WORK_PLAN, titled('Lire'));
+  git('update-index', '--assume-unchanged', WORK_PLAN);
+  const unsaid = judge('a change of which git says nothing', 'main', 1, FAULT);
+  git('update-index', '--no-assume-unchanged', WORK_PLAN);
+  commit('another title');
+  const changed = judge('a plan that a branch changed', 'main', 1, FAULT);
+  git('switch', '--quiet', 'main');
+  git('merge', '--quiet', '--no-ff', '--message', 'the merge', 'work');
+  git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+  const names = ['main', 'origin/main', 'refs/remotes/origin/main'];
+  const merged = names.flatMap((name) => judge(`main itself, as ${name}`, name, 1, FAULT));
+  const itself = judge(
+    'the id of the commit',
+    git('rev-parse', 'HEAD'),
+    2,
+    'compared-with-itself: ',
+  );
+  return [...unchanged, ...unsaid, ...changed, ...merged, ...itself];
+}
+
+try {
+  const faults = findFaults();
+  faults.forEach((fault) => process.stderr.write(`plans against main smoke: ${fault}\n`));
+  if (faults.length === 0) {
+    process.stdout.write(
+      'plans against main smoke OK: a changed plan is refused, wherever it is checked\n',
+    );
+  }
+  process.exitCode = faults.length === 0 ? 0 : 1;
+} finally {
+  rmSync(root, { recursive: true });
+}

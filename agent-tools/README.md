@@ -94,25 +94,28 @@ pnpm agent-tools --log-json agent-identity --seed example-session-id-001
 
 `pnpm agent-tools:plans` checks plan files against the rules of the planning
 ontology. It prints which folder each repository's plans are read from, and what
-is wrong. Then it prints what is in progress, and who has taken it; what was taken
-long ago, more than 24 hours or at a time still to come, so that somebody asks;
-which work plans are ready, in the order in which to take them up; what blocks each of the
-others; and what is stated with nobody acting on it. `--map` adds what serves
+is wrong, from the vision down: a plan stands before those that it is above, and what is wrong in
+its own fields before what follows from its links. So mend the first fault first. Then it prints which delivery plans are in progress; which work plans are
+ready, in the order in which to take them up; what each of the others waits for;
+what is stated with nobody acting on it; and which proofs nobody writes yet, since they
+name no file, or one that is not there and that no plan writes. `--map` adds what serves
 what. By itself it reads this repository's own plans. For another repository's,
-give `--root <repository>=<whole path>`, with the folder that holds them. The
-Coordinator who runs a delivery plan, or a repair that is in none, gives its work
-out. Work is taken when the
-agent that takes it writes `taken_by` and `taken_at` in its file, in its first
-commit. Until that commit reaches a checkout, the command there still counts the
-work as not taken. It is a
+give `--root <repository>=<whole path>`, with the folder that holds them.
+`--files` gives the checkout of a repository whose files the plans name, and
+`--records` a folder of decision records or things in use. The command compares
+the plans with those of `origin/main` where the branch left it, and prints that commit. A plan there in an older
+form is read as far as it goes, and the print names what could not be compared. One that cannot be read is
+refused: `--against` gives an earlier commit, to run the change that mends it. `--stamp` writes into
+each plan an id for each `id: new`, and a new `version` where its text has
+changed. The Coordinator who runs a delivery plan, or a repair that is in none,
+gives its work out, and who has taken it stands in no plan. It is a
 command of its own, and no topic of the unified entrypoint, which would
 otherwise load the graph engines for every topic. It reads the rules from
 `.agent/ontologies/planning` in the checkout that it is run in, and it needs
 `pnpm agent-tools:build` first. `--help` has the rest.
 
 `pnpm repo-validators:check` runs the same command from source over this
-repository's own plans in the new form, in `.agent/plans/tiers`. An error in one
-fails the check, and a tripwire does not. While that folder holds no plan, it
+repository's own plans, in `.agent/plans/tiers`. An error in one fails the check. While that folder holds no plan, it
 says so and passes.
 
 The template of each tier of plan, in `.agent/skills/planning/plan/assets`, is

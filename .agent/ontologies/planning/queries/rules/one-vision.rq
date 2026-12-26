@@ -1,0 +1,18 @@
+# Counts the visions of each repository that was read.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    SELECT ?subject ?repository (COUNT(DISTINCT ?vision) AS ?visions)
+    WHERE {
+      ?subject plan:readsRepository ?repository .
+      OPTIONAL { ?vision a plan:Vision ; plan:readFrom ?repository }
+    }
+    GROUP BY ?subject ?repository
+  }
+  FILTER(?visions != 1)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("The repository `", ?repository, "` has ", STR(?visions), " visions, and a repository has exactly one, in `vision.md`.") AS ?message)
+}

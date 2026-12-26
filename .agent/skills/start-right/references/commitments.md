@@ -77,8 +77,8 @@ artefact whose size matches the work:
 - **Bounded non-trivial work**: record a simple plan in chat or the
   touched thread record naming goal, scope, validation, and lifecycle
   touch points.
-- **Anything larger than one job, or that needs a new yes**: use a plan under
-  `.agent/plans/tiers/`, written with the `plan` skill, which says when work may start.
+- **Anything larger than one job, or that needs a new yes**: use the `plan` skill, which says
+  where the plan goes and when work may start.
 
 This is a work-shape declaration, not a repo plan file for every edit.
 It operationalises PDR-026 without turning small fixes into plan theatre.

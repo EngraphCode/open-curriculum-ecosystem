@@ -1,9 +1,0 @@
-{
-  "rows": [129],
-  "breaks": {
-    "over-size": {
-      "severity": "error",
-      "places": ["alpha/job-cards/job-card-1.md"]
-    }
-  }
-}

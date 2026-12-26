@@ -9,6 +9,11 @@ const FOLDER = `/repo/${ONTOLOGY_FOLDER}`;
 const files = {
   [`${FOLDER}/context.jsonld`]: '{}',
   [`${FOLDER}/planning.ttl`]: '',
+  [`${FOLDER}/borrowed-terms.ttl`]: '',
+  [`${FOLDER}/states-meant.ttl`]: '',
+  [`${FOLDER}/queries/answers/map.rq`]: 'map',
+  [`${FOLDER}/version.ttl`]: '',
+  [`${FOLDER}/rules/order.ttl`]: 'order',
   [`${FOLDER}/themes.ttl`]: '',
   [`${FOLDER}/shapes/shared.ttl`]: 'shared',
   [`${FOLDER}/shapes/parts/proofs.ttl`]: 'proofs',
@@ -21,6 +26,7 @@ describe('the folders of rules', () => {
       ...files,
       [`${FOLDER}/shapes/.DS_Store`]: '',
       [`${FOLDER}/shapes/parts/.DS_Store`]: '',
+      [`${FOLDER}/rules/.DS_Store`]: '',
       [`${FOLDER}/queries/rules/.DS_Store`]: '',
     });
 
@@ -32,6 +38,14 @@ describe('the folders of rules', () => {
           { path: 'shared.ttl', text: 'shared' },
         ],
         ruleQueries: [{ path: 'no-cycle.rq', text: 'no cycle' }],
+        terms: [
+          { path: 'planning.ttl' },
+          { path: 'borrowed-terms.ttl' },
+          { path: 'states-meant.ttl' },
+          { path: 'version.ttl' },
+          { path: 'rules/order.ttl', text: 'order' },
+        ],
+        themes: [{ path: `${ONTOLOGY_FOLDER}/themes.ttl` }],
       },
     });
   });
@@ -40,8 +54,11 @@ describe('the folders of rules', () => {
     ['shapes/late.TTL', '.ttl'],
     ['shapes/parts/late.rq', '.ttl'],
     ['shapes/README.md', '.ttl'],
+    ['rules/order.TTL', '.ttl'],
+    ['rules/parts/README.md', '.ttl'],
     ['queries/rules/late.ttl', '.rq'],
     ['queries/rules/parts/late.sparql', '.rq'],
+    ['queries/relations/late.sparql', '.rq'],
   ])('refuse %s, and say that a rule there ends in %s', async (stray, ending) => {
     const result = await readOntologyFiles(
       '/repo',

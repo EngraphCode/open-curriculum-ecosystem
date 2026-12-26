@@ -18,9 +18,15 @@ import type { GraphError } from './types.js';
 
 const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
 const RDFS = 'http://www.w3.org/2000/01/rdf-schema#';
+const DCTERMS_IDENTIFIER = 'http://purl.org/dc/terms/identifier';
 
-/** What a shape may say that is no word of SHACL. */
-const PLAIN: ReadonlySet<string> = new Set([RDF_TYPE, `${RDFS}label`, `${RDFS}comment`]);
+/** What a shape may say that is no word of SHACL: what it is, and the id that it keeps. */
+const PLAIN: ReadonlySet<string> = new Set([
+  RDF_TYPE,
+  `${RDFS}label`,
+  `${RDFS}comment`,
+  DCTERMS_IDENTIFIER,
+]);
 
 /** What the reading has come to. */
 interface Reading {

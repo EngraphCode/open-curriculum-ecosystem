@@ -1,0 +1,2834 @@
+{
+  "texts": {
+    "shelf agreed": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+    "strategic plan agreed": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
+    "new work for the shelf": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+    "agreed again": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n",
+    "another initiative agreed": "agreed:\n  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-7561-8280-7c3443f9d747\n",
+    "the initiative agreed": "agreed:\n  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-7561-8280-7c3443f9d747\n",
+    "stages of the book": "checkpoints:\n  - id: {new1}\n    when: after first work plan\n    after:\n      id: {new2}\n      plan: b0000009-0000-7000-8000-000000000018\n  - id: {new3}\n    when: tripwire\n    limit:\n      id: {new4}\n      stopping_criterion: {book-s}\n  - id: {new5}\n    when: before pull request\n    before:\n      id: {new6}\n      pull_request: {new7}\nstages:\n  - id: {new8}\n    place: 1\n    pull_requests:\n      - id: {new7}\n        place: 1\n        work_plans:\n          - id: 01a2b000-0000-7000-8000-00000000fff1\n            plan: b0000009-0000-7000-8000-000000000018\n",
+    "why it was dropped": "why: Nobody came.\nreconsider_when: Somebody asks.\n"
+  },
+  "steps": {
+    "the book is agreed while it is only named": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "    text: Nobody has used it after two open mornings.\n",
+        "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
+      },
+      {
+        "agree": "example/delivery-plans/book.md"
+      }
+    ],
+    "the book is written out, with a work plan of its own": [
+      {
+        "copy": "example/work-plans/label.md",
+        "to": "example/work-plans/more.md",
+        "title": "One more job"
+      },
+      {
+        "in": "example/work-plans/more.md",
+        "from": "plan: {shelf}",
+        "to": "plan: {book}"
+      },
+      {
+        "in": "example/work-plans/more.md",
+        "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+        "to": "  - example/shelf/more.md"
+      },
+      {
+        "in": "example/work-plans/more.md",
+        "from": "b0000009-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+        "to": "b0000009-0000-7000-8000-000000000035\n    path: example/shelf/more.md"
+      },
+      {
+        "in": "example/work-plans/more.md",
+        "from": "state: done",
+        "to": "state: open"
+      },
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "state: named\n",
+        "to": "state: written\n"
+      },
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "agreed:\n",
+        "to": "{{stages of the book}}agreed:\n"
+      }
+    ],
+    "a second strategic plan, a sketch": [
+      {
+        "copy": "example/strategic-plans/first-loans.md",
+        "to": "example/strategic-plans/more.md",
+        "title": "More loans"
+      },
+      {
+        "in": "example/strategic-plans/more.md",
+        "from": "state: active\nplace: 1",
+        "to": "state: sketch\nplace: 2"
+      }
+    ],
+    "a second work plan like that of the list": [
+      {
+        "copy": "example/work-plans/list.md",
+        "to": "example/work-plans/alone.md",
+        "title": "Mend the list"
+      },
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+        "to": "  - example/shelf/alone.md"
+      },
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+        "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+      }
+    ],
+    "a second initiative, with nothing under it": [
+      {
+        "copy": "example/initiatives/borrowing.md",
+        "to": "example/initiatives/more.md",
+        "title": "More neighbours"
+      },
+      {
+        "in": "example/initiatives/more.md",
+        "from": "priority: 1",
+        "to": "priority: 2"
+      }
+    ],
+    "the book is upkeep of a thing in use": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+        "to": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n"
+      }
+    ],
+    "a second strategic plan, active, that is agreed": [
+      {
+        "copy": "example/strategic-plans/first-loans.md",
+        "to": "example/strategic-plans/more.md",
+        "title": "More loans"
+      },
+      {
+        "in": "example/strategic-plans/more.md",
+        "from": "place: 1",
+        "to": "place: 2"
+      },
+      {
+        "agree": "example/strategic-plans/more.md"
+      }
+    ],
+    "that work plan is maintenance that is agreed": [
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "{{new work for the shelf}}",
+        "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+      }
+    ],
+    "the ladder serves the second initiative": [
+      {
+        "in": "example/strategic-plans/yard.md",
+        "from": "plan: {init}",
+        "to": "plan: b0000009-0000-7000-8000-000000000004"
+      }
+    ],
+    "all the work under the first loans is done": [
+      {
+        "remove": "example/delivery-plans/book.md"
+      },
+      {
+        "in": "example/work-plans/list.md",
+        "from": "state: open\n",
+        "to": "state: done\n"
+      },
+      {
+        "in": "example/work-plans/sign.md",
+        "from": "state: open\n",
+        "to": "state: done\n"
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "state: live\n",
+        "to": "state: done\n"
+      }
+    ],
+    "the notice of opening hours gets its line on Saturday back": [
+      {
+        "write": "example/work-plans/hours.md",
+        "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- A household knows before it leaves home whether the library is open.\n"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "rule": "not-agreed",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": ""
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "{{strategic plan agreed}}",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
+            },
+            {
+              "do": "the book is written out, with a work plan of its own"
+            },
+            {
+              "do": "the book is upkeep of a thing in use"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: maintenance",
+              "to": "kind: bug fix"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "kind: new work",
+              "to": "kind: bug fix"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: written\n",
+              "to": "state: live\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "agreed:\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "do": "a second work plan like that of the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "{{new work for the shelf}}",
+              "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "{{strategic plan agreed}}",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "do": "a second work plan like that of the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "{{new work for the shelf}}",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {strat-c}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "do": "a second work plan like that of the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "{{new work for the shelf}}",
+              "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "state: open",
+              "to": "state: done"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": ""
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "{{strategic plan agreed}}",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": ""
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "{{strategic plan agreed}}",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {shelf-n}\n    criterion: {shelf-c}\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/more.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
+            },
+            {
+              "do": "the book is written out, with a work plan of its own"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "agreed:\n",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/delivery-plans/book.md"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000030\n    plan: {book}",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000030\n    thing: {thing}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book is upkeep of a thing in use"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book is upkeep of a thing in use"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: maintenance\n",
+              "to": "kind: bug fix\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c2}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    criterion: {strat-c2}\n",
+              "to": "    thing: {thing}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "do": "a second work plan like that of the list"
+            },
+            {
+              "do": "that work plan is maintenance that is agreed"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
+            }
+          ],
+          "also": [
+            "agreement-replaced at example/work-plans/alone.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "{{shelf agreed}}",
+            "to": ""
+          }
+        ],
+        [
+          {
+            "do": "the book is upkeep of a thing in use"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "state: named\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+          }
+        ],
+        [
+          {
+            "do": "the book is agreed while it is only named"
+          },
+          {
+            "do": "the book is written out, with a work plan of its own"
+          },
+          {
+            "do": "the book is upkeep of a thing in use"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "kind: new work",
+            "to": "kind: maintenance"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "state: written\n",
+            "to": "state: live\n"
+          },
+          {
+            "agree": "example/delivery-plans/book.md"
+          }
+        ],
+        [
+          {
+            "do": "the book is upkeep of a thing in use"
+          }
+        ],
+        [
+          {
+            "do": "the notice of opening hours gets its line on Saturday back"
+          }
+        ],
+        [
+          {
+            "do": "a second work plan like that of the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "{{new work for the shelf}}",
+            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+          }
+        ],
+        [
+          {
+            "do": "the notice of opening hours gets its line on Saturday back"
+          },
+          {
+            "in": "example/work-plans/hours.md",
+            "from": "    thing: {thing}\n",
+            "to": "    thing: {thing}\nagreed:\n  - id: {hours-agreed}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
+          }
+        ],
+        [
+          {
+            "do": "a second work plan like that of the list"
+          },
+          {
+            "do": "that work plan is maintenance that is agreed"
+          }
+        ],
+        [
+          {
+            "do": "a second work plan like that of the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "{{new work for the shelf}}",
+            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+          }
+        ],
+        [
+          {
+            "do": "a second work plan like that of the list"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "{{new work for the shelf}}",
+            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+          }
+        ],
+        [
+          {
+            "do": "the notice of opening hours gets its line on Saturday back"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/hours.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    text: Nobody has used it after two open mornings.\n",
+            "to": "    text: Nobody has used it after two open mornings.\nagreed:\n"
+          },
+          {
+            "do": "the book is written out, with a work plan of its own"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "agreed:\n",
+            "to": ""
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/delivery-plans/book.md"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000030\n    plan: {book}",
+            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000030\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+            "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    text: Nobody has used it after two open mornings.\n",
+            "to": "    text: Nobody has used it after two open mornings.\n{{agreed again}}"
+          },
+          {
+            "agree": "example/delivery-plans/book.md"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+            "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "title: The loans book\n",
+            "to": "title: The book of loans\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "# The loans book\n",
+            "to": "# The book of loans\n"
+          }
+        ],
+        [
+          {
+            "do": "the notice of opening hours gets its line on Saturday back"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/hours.md",
+            "from": "kind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\n",
+            "to": "kind: critical advisory\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "agreed-text",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "A household borrows a tool and brings it back.",
+              "to": "A household borrows a ladder and brings it back."
+            },
+            {
+              "keep": "agreement",
+              "of": "example/strategic-plans/first-loans.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book is agreed while it is only named"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the book is written out, with a work plan of its own"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "One thing that",
+              "to": "Something that"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book is agreed while it is only named"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "One thing that",
+              "to": "Something that"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: written\n"
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: written",
+              "to": "state: live"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {k3}\n    when: midpoint\n",
+              "to": "  - id: {new1}\n    when: midpoint\n"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: done",
+              "to": "state: open"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "          - id: {pr1w2}\n            plan: {list}\n",
+              "to": "          - id: {new1}\n            plan: {list}\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "One thing that a household can use by itself.",
+              "to": "One really thing that a household can use by itself."
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/more.md"
+          ],
+          "changes": [
+            {
+              "do": "a second strategic plan, a sketch"
+            },
+            {
+              "agree": "example/strategic-plans/more.md"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: sketch",
+              "to": "state: active"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "A tool that is lent can be found.",
+              "to": "A tool that is lent is found on most days."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
+              "to": "    version: 01a2b014-6a93-71e1-8a84-ae5e081a52c3\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/strategic-plans/first-loans.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/more.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more.md",
+              "title": "More loans"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "place: 1",
+              "to": "place: 2"
+            },
+            {
+              "agree": "example/strategic-plans/more.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: active",
+              "to": "state: done"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "A tool that is lent can be found.",
+              "to": "A tool that is lent is found on most days."
+            }
+          ],
+          "also": [
+            "enters-with-nothing at example/strategic-plans/more.md",
+            "accepted-stays at example/strategic-plans/more.md"
+          ]
+        },
+        {
+          "at": [
+            "example/vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/vision.md",
+              "from": "723b-8241-2f9b3a6b762a",
+              "to": "723b-8e8a-a07c9d880e34"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/vision.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/vision.md",
+              "from": "723b-8241-2f9b3a6b762a",
+              "to": "723b-8e8a-a07c9d880e34"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/vision.md"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "7561-8280-7c3443f9d747",
+              "to": "7561-856c-924088b2e623"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/initiatives/borrowing.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "7fb3-8fe9-83630e3f490b",
+              "to": "7fb3-848d-38bbbf6f023d"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book is agreed while it is only named"
+            },
+            {
+              "do": "the book is written out, with a work plan of its own"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book is agreed while it is only named"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the book is written out, with a work plan of its own"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n",
+              "to": "  - id: b0000009-0000-7000-8000-0000000000aa\n    at: 2026-01-09T09:00:00Z\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n",
+              "to": "judged_by: a reviewer\nagreed:\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "judged_by: a reviewer\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "One thing that",
+              "to": "Something that"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book is agreed while it is only named"
+            },
+            {
+              "do": "the book is written out, with a work plan of its own"
+            },
+            {
+              "agree": "example/delivery-plans/book.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/work-plans/more.md"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: written\n",
+              "to": "state: named\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "{{stages of the book}}",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the book is agreed while it is only named"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "the book is written out, with a work plan of its own"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: written\n"
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: written",
+            "to": "state: live"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "state: done",
+            "to": "state: open"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: written\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "state: done",
+            "to": "state: open"
+          }
+        ],
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "Trust grows from loans that come back. A",
+            "to": "Trust grows from loans that come back.\nA"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/strategic-plans/first-loans.md"
+          }
+        ],
+        [
+          {
+            "do": "a second strategic plan, a sketch"
+          },
+          {
+            "agree": "example/strategic-plans/more.md"
+          }
+        ],
+        [
+          {
+            "do": "a second strategic plan, a sketch"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: sketch",
+            "to": "state: active"
+          },
+          {
+            "agree": "example/strategic-plans/more.md"
+          }
+        ],
+        [
+          {
+            "do": "a second strategic plan, a sketch"
+          },
+          {
+            "agree": "example/strategic-plans/more.md"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: sketch",
+            "to": "state: active"
+          }
+        ],
+        [
+          {
+            "do": "all the work under the first loans is done"
+          },
+          {
+            "agree": "example/strategic-plans/first-loans.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: done\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    text: Nobody has used it after two open mornings.\n",
+            "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
+          },
+          {
+            "do": "the book is written out, with a work plan of its own"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "agreed:\n",
+            "to": "judged_by: a reviewer\nagreed:\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "judged_by: a reviewer\n",
+            "to": ""
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "agreed:\n",
+            "to": "judged_by: a reviewer\nagreed:\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "judged_by: a reviewer\n",
+            "to": ""
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "One thing that",
+            "to": "Something that"
+          }
+        ],
+        [
+          {
+            "do": "the book is agreed while it is only named"
+          }
+        ],
+        [
+          {
+            "do": "the book is agreed while it is only named"
+          },
+          {
+            "do": "the book is written out, with a work plan of its own"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/work-plans/more.md"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "state: written\n",
+            "to": "state: named\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "{{stages of the book}}",
+            "to": ""
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "agreed-ahead",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "    at: 2026-01-06T09:00:00Z\n",
+              "to": "    at: 9999-01-01T00:00:01Z\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "    at: 2026-01-06T09:00:00Z\n",
+            "to": "    at: 9999-01-01T01:00:00+01:00\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "agreement-replaced",
+      "refused": [
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "---\n---\n{{shelf agreed}}---\n" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "---\n---\n{{shelf agreed}}---\n", "to": "---\n" }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "---\n---\n{{shelf agreed}}---\n" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "---\n---\n{{shelf agreed}}---\n", "to": "---\n" },
+            { "in": "example/delivery-plans/shelf.md", "from": "One thing that", "to": "Something that" }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "---\n---\n{{shelf agreed}}---\n" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "---\n---\n{{shelf agreed}}---\n", "to": "{{agreed again}}---\n" }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-09T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-09T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "One thing that",
+              "to": "Something that"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": "agreed:\n  - id: {new9}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "One thing that",
+              "to": "Something that"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": "agreed:\n  - id: {new9}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "One thing that",
+              "to": "Something that"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": "{{agreed again}}"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{agreed again}}",
+              "to": "{{shelf agreed}}"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "One thing that",
+              "to": "Something that"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md",
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": "    text: Nobody has used it after two open mornings.\n{{shelf agreed}}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": "{{agreed again}}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": "    text: Nobody has used it after two open mornings.\n{{shelf agreed}}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/list.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "move": "example/delivery-plans/shelf.md",
+              "to": "example/delivery-plans/list.md"
+            },
+            {
+              "in": "example/delivery-plans/list.md",
+              "from": "title: The shelf and its list",
+              "to": "title: The list"
+            },
+            {
+              "in": "example/delivery-plans/list.md",
+              "from": "# The shelf and its list",
+              "to": "# The list"
+            },
+            {
+              "in": "example/delivery-plans/list.md",
+              "from": "{{shelf agreed}}",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": "agreed:\n  - id: {new9}\n    at: 2026-01-07T09:30:00+01:00\n    version: new\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "One thing that",
+              "to": "Something that"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": "agreed: 2026-01-07\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed: 2026-01-07\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": "agreed: 2026-01-07\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed: 2026-01-07\n",
+              "to": "{{agreed again}}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": "agreed_at: 2026-01-07\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed_at: 2026-01-07\n",
+              "to": "{{agreed again}}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": "agreed:\n  - at: 2026-01-07T09:00:00Z\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - at: 2026-01-07T09:00:00Z\n",
+              "to": "{{agreed again}}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": "{{agreed again}}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: early in January\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: early in January\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": "{{agreed again}}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n",
+              "to": "{{agreed again}}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": "{{shelf agreed}}  - at: 2026-01-07T09:00:00Z\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}  - at: 2026-01-07T09:00:00Z\n",
+              "to": "{{shelf agreed}}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-000000000001)"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "copy": "example/vision.md",
+              "to": "example/anew.md",
+              "title": "Another vision of the library"
+            },
+            {
+              "remove": "example/vision.md"
+            },
+            {
+              "move": "example/anew.md",
+              "to": "example/vision.md"
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "plan: {vision}",
+              "to": "plan: b0000009-0000-7000-8000-000000000001"
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "{{the initiative agreed}}",
+              "to": "{{agreed again}}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000004)"
+          ],
+          "changes": [
+            {
+              "do": "a second initiative, with nothing under it"
+            },
+            {
+              "agree": "example/initiatives/more.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/initiatives/more.md"
+            }
+          ],
+          "also": [
+            "started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000004)"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009)"
+          ],
+          "changes": [
+            {
+              "do": "a second strategic plan, a sketch"
+            },
+            {
+              "agree": "example/strategic-plans/more.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/strategic-plans/more.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009)"
+          ],
+          "changes": [
+            {
+              "do": "a second strategic plan, active, that is agreed"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/strategic-plans/more.md"
+            }
+          ],
+          "also": [
+            "started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000009)"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)"
+          ],
+          "changes": [
+            {
+              "do": "the book is agreed while it is only named"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/delivery-plans/book.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)"
+          ],
+          "changes": [
+            {
+              "do": "the book is agreed while it is only named"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: named\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+            },
+            {
+              "agree": "example/delivery-plans/book.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/delivery-plans/book.md"
+            }
+          ],
+          "also": [
+            "started-left-main at in no plan (https://example.org/oce/planning/01a2b000-0000-7000-8000-00000000002a)"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"
+          ],
+          "changes": [
+            {
+              "do": "a second work plan like that of the list"
+            },
+            {
+              "do": "that work plan is maintenance that is agreed"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/work-plans/alone.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"
+          ],
+          "changes": [
+            {
+              "do": "a second work plan like that of the list"
+            },
+            {
+              "do": "that work plan is maintenance that is agreed"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "    thing: {thing}",
+              "to": "    criterion: {yard-c}"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "agree": "example/work-plans/alone.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/work-plans/alone.md"
+            }
+          ],
+          "also": [
+            "started-left-main at in no plan (https://example.org/oce/planning/b0000009-0000-7000-8000-000000000025)"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "{{shelf agreed}}---\n---\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n---\n" },
+          { "mainHeldThis": true },
+          { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n---\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n---\n", "to": "{{agreed again}}---\n" },
+          { "in": "example/delivery-plans/shelf.md", "from": "One thing that", "to": "Something that" }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "{{shelf agreed}}",
+            "to": "{{agreed again}}"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "One thing that",
+            "to": "Something that"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    text: Nobody has used it after two open mornings.\n",
+            "to": "    text: Nobody has used it after two open mornings.\n{{agreed again}}"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "move": "example/delivery-plans/shelf.md",
+            "to": "example/delivery-plans/list.md"
+          },
+          {
+            "in": "example/delivery-plans/list.md",
+            "from": "title: The shelf and its list",
+            "to": "title: The list"
+          },
+          {
+            "in": "example/delivery-plans/list.md",
+            "from": "# The shelf and its list",
+            "to": "# The list"
+          },
+          {
+            "in": "example/delivery-plans/list.md",
+            "from": "{{shelf agreed}}",
+            "to": "{{agreed again}}"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "move": "example/delivery-plans/shelf.md",
+            "to": "example/delivery-plans/list.md"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/list.md"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "{{shelf agreed}}",
+            "to": "{{shelf agreed}}    by: the owner\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "{{shelf agreed}}    by: the owner\n",
+            "to": "{{shelf agreed}}"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "{{shelf agreed}}",
+            "to": "judged_by: a reviewer\n{{shelf agreed}}"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "judged_by: a reviewer\n",
+            "to": ""
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "{{shelf agreed}}",
+            "to": "judged_by: a reviewer\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "judged_by: a reviewer\n",
+            "to": ""
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "{{shelf agreed}}",
+            "to": "agreed:\n  - id: {new9}\n    at: 2026-01-07T08:30:00-05:00\n    version: new\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "One thing that",
+            "to": "Something that"
+          }
+        ],
+        [
+          {
+            "do": "a second strategic plan, a sketch"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
+            "to": ""
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "copy": "example/strategic-plans/more.md",
+            "to": "example/strategic-plans/anew.md",
+            "title": "Loans, begun again"
+          },
+          {
+            "remove": "example/strategic-plans/more.md"
+          },
+          {
+            "in": "example/strategic-plans/anew.md",
+            "from": "    at: 2026-01-06T09:00:00Z\n",
+            "to": "    at: 2026-01-09T09:00:00Z\n    version: new\n"
+          }
+        ],
+        [
+          {
+            "do": "a second strategic plan, a sketch"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "agreed:\n  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
+            "to": ""
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/strategic-plans/more.md"
+          }
+        ],
+        [
+          {
+            "do": "a second strategic plan, active, that is agreed"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: active\n",
+            "to": "state: done\n"
+          },
+          {
+            "do": "the book is agreed while it is only named"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    plan: {strat}\n",
+            "to": "    plan: b0000009-0000-7000-8000-000000000009\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "criterion: {strat-c2}",
+            "to": "criterion: b0000009-0000-7000-8000-00000000000d"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "state: named\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+          },
+          {
+            "agree": "example/delivery-plans/book.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/strategic-plans/more.md"
+          },
+          {
+            "remove": "example/delivery-plans/book.md"
+          }
+        ],
+        [
+          {
+            "do": "a second work plan like that of the list"
+          },
+          {
+            "do": "that work plan is maintenance that is agreed"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/work-plans/alone.md"
+          },
+          {
+            "remove": "example/opening-hours.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "enters-without-yes",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book is agreed while it is only named"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: named\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/more.md"
+          ],
+          "changes": [
+            {
+              "do": "a second initiative, with nothing under it"
+            },
+            {
+              "agree": "example/initiatives/more.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: inactive\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/more.md"
+          ],
+          "changes": [
+            {
+              "do": "a second initiative, with nothing under it"
+            },
+            {
+              "do": "the ladder serves the second initiative"
+            },
+            {
+              "agree": "example/initiatives/more.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: met\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/more.md"
+          ],
+          "changes": [
+            {
+              "do": "a second initiative, with nothing under it"
+            },
+            {
+              "do": "the ladder serves the second initiative"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "{{another initiative agreed}}",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: met\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/more.md"
+          ],
+          "changes": [
+            {
+              "do": "a second initiative, with nothing under it"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "{{another initiative agreed}}",
+              "to": ""
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: inactive\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: inactive\n",
+              "to": "state: retired\n{{why it was dropped}}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/more.md"
+          ],
+          "changes": [
+            {
+              "do": "a second initiative, with nothing under it"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "{{another initiative agreed}}",
+              "to": ""
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: retired\n{{why it was dropped}}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/more.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more.md",
+              "title": "More loans"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "place: 1",
+              "to": "place: 2"
+            },
+            {
+              "agree": "example/strategic-plans/more.md"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: active\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: done\n",
+              "to": "state: active\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/more.md"
+          ],
+          "changes": [
+            {
+              "do": "a second initiative, with nothing under it"
+            },
+            {
+              "agree": "example/initiatives/more.md"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: paused\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: paused\n",
+              "to": "state: inactive\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/more.md"
+          ],
+          "changes": [
+            {
+              "do": "a second strategic plan, active, that is agreed"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: active\n",
+              "to": "state: sketch\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/more.md"
+          ],
+          "changes": [
+            {
+              "do": "a second initiative, with nothing under it"
+            },
+            {
+              "agree": "example/initiatives/more.md"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: done\n",
+              "to": "state: met\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/more.md"
+          ],
+          "changes": [
+            {
+              "do": "a second initiative, with nothing under it"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "{{another initiative agreed}}",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: met\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/more.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "a second initiative, with nothing under it"
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "{{another initiative agreed}}",
+              "to": ""
+            },
+            {
+              "in": "example/initiatives/more.md",
+              "from": "state: active\n",
+              "to": "state: retired\n{{why it was dropped}}"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "a second initiative, with nothing under it"
+          },
+          {
+            "do": "the ladder serves the second initiative"
+          },
+          {
+            "in": "example/strategic-plans/yard.md",
+            "from": "  - id: {yard-agreed}\n    at: 2026-01-05T10:00:00Z\n",
+            "to": "  - id: {new5}\n    at: 2026-02-05T10:00:00Z\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "agree": "example/initiatives/more.md"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: met\n"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "a second initiative, with nothing under it"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "{{another initiative agreed}}",
+            "to": ""
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: inactive\n"
+          }
+        ],
+        [
+          {
+            "do": "the book is agreed while it is only named"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n",
+            "to": "  - id: {new8}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "state: named\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+          },
+          {
+            "agree": "example/delivery-plans/book.md"
+          }
+        ],
+        [
+          {
+            "do": "a second strategic plan, a sketch"
+          },
+          {
+            "agree": "example/strategic-plans/more.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: sketch\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {strat-n}\n    criterion: b0000009-0000-7000-8000-00000000000b\n"
+          },
+          {
+            "agree": "example/strategic-plans/more.md"
+          }
+        ],
+        [
+          {
+            "do": "a second work plan like that of the list"
+          },
+          {
+            "do": "that work plan is maintenance that is agreed"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n",
+            "to": "  - id: {new8}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "state: open\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {list-n}\n    criterion: b0000009-0000-7000-8000-00000000003e\n"
+          },
+          {
+            "agree": "example/work-plans/alone.md"
+          }
+        ],
+        [
+          {
+            "do": "a second initiative, with nothing under it"
+          },
+          {
+            "agree": "example/initiatives/more.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: inactive\n"
+          },
+          {
+            "agree": "example/initiatives/more.md"
+          }
+        ],
+        [
+          {
+            "do": "a second initiative, with nothing under it"
+          },
+          {
+            "do": "the ladder serves the second initiative"
+          },
+          {
+            "agree": "example/initiatives/more.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: met\n"
+          },
+          {
+            "agree": "example/initiatives/more.md"
+          }
+        ],
+        [
+          {
+            "do": "a second initiative, with nothing under it"
+          },
+          {
+            "do": "the ladder serves the second initiative"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "{{another initiative agreed}}",
+            "to": ""
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: met\n"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "        shows: The loans book names more than half of the households.\n",
+            "to": "        shows: The loans book names more than half of the households.\n{{agreed again}}"
+          }
+        ],
+        [
+          {
+            "do": "a second initiative, with nothing under it"
+          },
+          {
+            "agree": "example/initiatives/more.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: retired\n{{why it was dropped}}"
+          },
+          {
+            "agree": "example/initiatives/more.md"
+          }
+        ],
+        [
+          {
+            "do": "a second initiative, with nothing under it"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "{{another initiative agreed}}",
+            "to": ""
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: inactive\n"
+          }
+        ],
+        [
+          {
+            "do": "a second initiative, with nothing under it"
+          },
+          {
+            "agree": "example/initiatives/more.md"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: inactive\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: inactive\n",
+            "to": "state: active\n"
+          }
+        ],
+        [
+          {
+            "do": "a second initiative, with nothing under it"
+          },
+          {
+            "agree": "example/initiatives/more.md"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: met\n"
+          },
+          {
+            "mainHeldThis": true
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "state: named\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+          }
+        ],
+        [
+          {
+            "do": "all the work under the first loans is done"
+          },
+          {
+            "agree": "example/strategic-plans/first-loans.md"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: done\n"
+          }
+        ],
+        [
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more.md",
+            "title": "More loans"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "place: 1",
+            "to": "place: 2"
+          },
+          {
+            "agree": "example/strategic-plans/more.md"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: active\n",
+            "to": "state: done\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: done\n",
+            "to": "state: active\n"
+          },
+          {
+            "agree": "example/strategic-plans/more.md"
+          }
+        ],
+        [
+          {
+            "do": "a second initiative, with nothing under it"
+          },
+          {
+            "agree": "example/initiatives/more.md"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: paused\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: paused\n",
+            "to": "state: inactive\n"
+          },
+          {
+            "agree": "example/initiatives/more.md"
+          }
+        ],
+        [
+          {
+            "do": "a second strategic plan, active, that is agreed"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: active\n",
+            "to": "state: sketch\n"
+          },
+          {
+            "agree": "example/strategic-plans/more.md"
+          }
+        ],
+        [
+          {
+            "do": "a second initiative, with nothing under it"
+          },
+          {
+            "agree": "example/initiatives/more.md"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: done\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: done\n",
+            "to": "state: met\n"
+          },
+          {
+            "agree": "example/initiatives/more.md"
+          }
+        ],
+        [
+          {
+            "do": "a second initiative, with nothing under it"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: retired\n{{why it was dropped}}"
+          },
+          {
+            "mainHeldThis": true
+          }
+        ]
+      ]
+    }
+  ]
+}

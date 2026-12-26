@@ -1,0 +1,24 @@
+# Each plan and each job card that restores a thing in use, and that goes ahead or has ended with no agreement to it,
+# with the kind of the work, its state and the thing. Those of one thing stand together, since several small ones may
+# be one large one. What was dropped is left out, and so is a delivery plan that has not started, which may still get
+# its agreement.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?plan ?title ?kind ?state ?thing ?thingTitle
+WHERE {
+  ?plan plan:title ?title ;
+    plan:workKind/rdfs:label ?kind ;
+    plan:state ?now ;
+    plan:restores/plan:toThing ?thing .
+  ?thing plan:title ?thingTitle .
+  ?now rdfs:label ?state .
+  FILTER NOT EXISTS { ?plan plan:hasAgreement/plan:agreedAt ?at }
+  FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:DroppedState }
+  FILTER NOT EXISTS {
+    ?plan a plan:DeliveryPlan .
+    FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:StartedState }
+  }
+}
+ORDER BY ?thingTitle ?thing ?title ?plan

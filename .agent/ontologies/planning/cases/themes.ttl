@@ -1,0 +1,18 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan:  <https://example.org/oce/planning#> .
+@prefix theme: <https://example.org/oce/theme/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+
+# The themes of the repository that the base set of the cases is of.
+
+<https://example.org/oce/themes/example> a skos:ConceptScheme ;
+  dcterms:identifier "01a2b000-0000-7000-8000-00000000e001" ;
+  rdfs:label "Themes of the tool library"@en ;
+  plan:themesOf "example" .
+
+theme:lending a skos:Concept ;
+  dcterms:identifier "01a2b000-0000-7000-8000-00000000e002" ;
+  skos:inScheme <https://example.org/oce/themes/example> ;
+  rdfs:label "lending"@en ;
+  skos:definition "How a tool goes out and comes back"@en .

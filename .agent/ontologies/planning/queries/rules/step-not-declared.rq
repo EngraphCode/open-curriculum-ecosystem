@@ -1,0 +1,38 @@
+# Compares the state that each plan has on the main branch with the one that it has now, and looks for that step among those that are declared for its level.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    ?subject a ?level ;
+      plan:state ?now .
+    FILTER NOT EXISTS { GRAPH plan:onMain { ?subject a ?any } }
+    BIND(plan:new AS ?before)
+    BIND("The main branch does not have this plan" AS ?found)
+    BIND("Give it the one that is true of it. A plan is yielded, done or met only after the main branch has had it, so bring it there first, and make that step in a later change." AS ?mend)
+  } UNION {
+    ?subject a ?level ;
+      plan:state ?now .
+    GRAPH plan:onMain { ?subject plan:state ?before }
+    FILTER(?before != ?now)
+    BIND(CONCAT("On the main branch this plan is `", REPLACE(STR(?before), "^.*#", ""), "`") AS ?found)
+    BIND("Put the `state` of the main branch back, or give it one of the others if that is true of it. Where a plan cannot be taken up again, write what is still to do as a new plan." AS ?mend)
+  }
+  FILTER NOT EXISTS { ?step plan:ofLevel ?level ; plan:fromState ?before ; plan:toState ?now }
+  # A state that is none of the level is refused by itself.
+  FILTER EXISTS { ?into plan:ofLevel ?level ; plan:toState ?now }
+  # One that main has, and that is none of the level, has no row here: leaving it asks for a new agreement.
+  {
+    SELECT ?level ?before (GROUP_CONCAT(DISTINCT ?word) AS ?allowed)
+    WHERE {
+      { ?one plan:ofLevel ?level ; plan:fromState ?before ; plan:toState ?may }
+      UNION
+      { ?one plan:ofLevel ?level ; plan:toState ?before . BIND(?before AS ?may) }
+      BIND(CONCAT("`", REPLACE(STR(?may), "^.*#", ""), "`") AS ?word)
+    }
+    GROUP BY ?level ?before
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT(?found, ", and here it is `", REPLACE(STR(?now), "^.*#", ""), "`. From there the `state` may be one of these: ", ?allowed, ". ", ?mend) AS ?message)
+}

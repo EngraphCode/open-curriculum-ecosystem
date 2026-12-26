@@ -15,7 +15,7 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
-import { readTurtle } from '../../plans/build-graph.js';
+import { readTurtle } from '../../plans/read-turtle.js';
 import type { TextFile } from '../../plans/file-system.js';
 import { RDF_TYPE, RDFS_LABEL } from '../../plans/vocabulary.js';
 import { USAGE } from '../../usage-events/vocabulary.js';

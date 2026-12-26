@@ -1,0 +1,36 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What the page of a thing in use holds.
+
+rule:thing-in-use-title a sh:PropertyShape ;
+  dcterms:identifier "01a2aeb8-0b0c-7b44-8e99-10ebd17704ff" ;
+  rdfs:comment "Counts the titles of the thing." ;
+  sh:targetClass plan:ThingInUse ;
+  sh:path plan:title ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "A thing in use has exactly one `title`, in words." .
+
+rule:thing-in-use-path a sh:PropertyShape ;
+  dcterms:identifier "01a2aeb8-0b0c-7c42-8dcd-52f5aacf78e0" ;
+  rdfs:comment "Counts the paths of the thing." ;
+  sh:targetClass plan:ThingInUse ;
+  sh:path plan:path ; sh:minCount 1 ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A thing in use has one `path`: its repository and its place from there." .
+
+rule:thing-in-use-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2aeb8-0b0c-7011-80b4-9d793c5366af" ;
+  rdfs:comment "Compares each field and heading of the thing in use with the ones that it may have." ;
+  sh:targetClass plan:ThingInUse ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:title plan:path
+    plan:pageHeading plan:readFrom plan:filePath
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "The front matter of a thing in use has `id`, `type`, `title` and `path` and no other field." .

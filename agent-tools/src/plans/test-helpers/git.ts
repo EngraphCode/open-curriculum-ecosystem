@@ -1,0 +1,118 @@
+/** Git over a tree in memory: which checkout holds a folder, which files it has, and what main held. */
+
+import { err, ok, type Result } from '@oaknational/result';
+import { typeSafeEntries, typeSafeKeys } from '@oaknational/type-helpers';
+
+import type { GitRunner } from '../../coordination/git.js';
+import { withSlashes } from './tree.js';
+
+type Tree = Readonly<Record<string, string>>;
+
+export interface GitTree {
+  /** The top folder of each checkout, each ended by `/`. */
+  readonly tops: readonly string[];
+  /** Every file that is there now, by its whole path, and every link. */
+  readonly files: Tree;
+  /** Those of them that git has not been told of. */
+  readonly untracked?: readonly string[];
+  /** The files on the main branch, by their paths from the top of their checkout. */
+  readonly onMain?: Tree;
+  /** Where files of main are now, by their paths there. */
+  readonly moved?: Tree;
+  /** What git says in place of that, by the first of its words that is a key here. */
+  readonly says?: Readonly<Partial<Record<string, Result<string, Error>>>>;
+}
+
+/** Git that ended with this number. */
+export const endedWith = (status: number): Result<never, Error> =>
+  err(Object.assign(new Error('git'), { status }));
+
+/** The commits: main's last, the one checked out, and the one where they part. */
+const COMMITS = { 'origin/main^{commit}': ok('tip\n'), 'HEAD^{commit}': ok('head\n') } as const;
+
+/** What git says of a checkout with a branch of its own and its whole history. */
+const OF_A_BRANCH = {
+  ...COMMITS,
+  '--is-shallow-repository': ok('false\n'),
+  HEAD: ok('refs/heads/work\n'),
+  'origin/main': ok('refs/remotes/origin/main\n'),
+  'merge-base': ok('base\n'),
+  'rev-list': ok('head first second\n'),
+} as const;
+
+/** What git prints with a null after each entry. */
+const print = (entries: readonly string[]): Result<string, Error> =>
+  ok(entries.map((entry) => `${entry}\0`).join(''));
+
+/** The name of what a file held. */
+const idOf = (file: string): string => `held-${file.replaceAll(' ', '-')}`;
+
+/** What git says of the files, where that is what it is asked. */
+function ofFiles(
+  { files, untracked = [], onMain = {}, moved = {} }: GitTree,
+  top: string,
+  [verb = '', ...flags]: readonly string[],
+  input: string,
+): Result<string, Error> | undefined {
+  const verbs: Readonly<Partial<Record<string, () => Result<string, Error>>>> = {
+    'ls-files': () =>
+      print(
+        typeSafeKeys(files)
+          .filter((file) => file.startsWith(top))
+          .filter((file) => flags.includes(untracked.includes(file) ? '--others' : '--cached'))
+          .map((file) => file.slice(top.length)),
+      ),
+    'ls-tree': () =>
+      print(typeSafeKeys(onMain).map((file) => `100644 blob ${idOf(file)}\t${file}`)),
+    diff: () =>
+      print(
+        typeSafeEntries(onMain)
+          .filter(([file, text]) => files[`${top}${file}`] !== text)
+          .map(([file]) => {
+            const now = flags.some((one) => one.startsWith('--find-renames'))
+              ? moved[file]
+              : undefined;
+            return now === undefined ? `M\0${file}` : `R095\0${file}\0${now}`;
+          }),
+      ),
+    'cat-file': () => {
+      const texts = new Map(typeSafeEntries(onMain).map(([file, text]) => [idOf(file), text]));
+      return print(
+        input
+          .split('\0')
+          .slice(0, -1)
+          .flatMap((id) => {
+            const text = texts.get(id);
+            return text === undefined ? [`${id} missing`] : [`${id} blob ${text.length}`, text];
+          }),
+      );
+    },
+  };
+  return verbs[verb]?.();
+}
+
+/** What is said for the first of these words that has an answer. */
+const firstOf = (
+  answers: GitTree['says'],
+  words: readonly string[],
+): Result<string, Error> | undefined =>
+  words.map((word) => answers?.[word]).find((said) => said !== undefined);
+
+/** Git over such a tree. With no file on main, no plan was there before. */
+export function gitOver(tree: GitTree): GitRunner {
+  return (args, cwd, input = '') => {
+    const folder = `${withSlashes(cwd)}/`.replace('//', '/');
+    const top = tree.tops
+      .toSorted((a, b) => b.length - a.length)
+      .find((one) => folder.startsWith(one));
+    if (top === undefined) {
+      return err(new Error('not a git repository'));
+    }
+    return (
+      firstOf(tree.says, args) ??
+      ofFiles(tree, top, args, input) ??
+      firstOf(OF_A_BRANCH, args) ??
+      ok(`${top.replace(/(?<=.)\/$/u, '')}\n${folder.slice(top.length)}\n`)
+    );
+  };
+}

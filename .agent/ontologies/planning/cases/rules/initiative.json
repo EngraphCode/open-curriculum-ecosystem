@@ -1,0 +1,434 @@
+{
+  "cases": [
+    {
+      "rule": "initiative-serves",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "serves:\n  - id: {init-serves}\n    plan: {vision}\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "path-to-vision at example/initiatives/borrowing.md",
+            "path-to-vision at example/strategic-plans/first-loans.md",
+            "path-to-vision at example/delivery-plans/shelf.md",
+            "path-to-vision at example/delivery-plans/book.md",
+            "path-to-vision at example/work-plans/label.md",
+            "path-to-vision at example/work-plans/list.md",
+            "path-to-vision at example/work-plans/sign.md",
+            "path-to-vision at example/job-cards/which-names.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "    plan: {vision}\n",
+              "to": "    plan: {vision}\n  - id: {new1}\n    plan: {vision}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "  - id: {init-serves}\n",
+            "to": "  - id: {new1}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "initiative-agreed",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "    at: 2026-01-05T09:00:00Z\n",
+              "to": "    at: 2026-01-05T09:00:00Z\n    version: {new9}\n  - id: {new1}\n    at: 2026-01-08T09:00:00Z\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "    at: 2026-01-05T09:00:00Z\n",
+            "to": "    at: 2026-01-08T09:00:00Z\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "initiative-state",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "state: active\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "state: active\n",
+              "to": "state: sketch\n"
+            }
+          ],
+          "also": [
+            "idle-holds-more at example/strategic-plans/first-loans.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "state: active\n",
+              "to": "state: [active, met]\n"
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n",
+              "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+            }
+          ],
+          "also": [
+            "ended-with-open at example/initiatives/borrowing.md",
+            "idle-holds-more at example/strategic-plans/first-loans.md",
+            "enters-with-nothing at example/initiatives/borrowing.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "state: active\n",
+            "to": "state: active\nthemes: [lending]\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "initiative-criteria",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "criteria:\n  - id: {init-c}\n    text: Half of the households have borrowed a tool.\n    proofs:\n      - id: {init-p}\n        kind: observation\n        shows: The loans book names more than half of the households.\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "    text: Half of the households have borrowed a tool.\n",
+            "to": "    text: Most of the households have borrowed a tool.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "initiative-priority",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "priority: 1\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "priority: 1\n",
+              "to": "priority: 0\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "priority: 1\n",
+            "to": "priority: 2\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "initiative-section-the-change-wanted",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n",
+              "to": "## The change wanted\n\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n",
+              "to": "## The change wanted\n\n<!-- to be written -->\n\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "Neighbours look in the library",
+            "to": "Neighbours ask in the library"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "initiative-section-for-whom",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## For whom\n\nThe households of the street, those with no shed first.\n\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## For whom\n\nThe households of the street, those with no shed first.\n\n",
+              "to": "## For whom\n\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## For whom\n\nThe households of the street, those with no shed first.\n\n",
+              "to": "## For whom\n\n<!-- to be written -->\n\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "The households of the street",
+            "to": "All households of the street"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "initiative-section-how-it-would-be-seen",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## How it would be seen\n\nThe loans book fills, and fewer new tools are bought.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## How it would be seen\n\nThe loans book fills, and fewer new tools are bought.\n",
+              "to": "## How it would be seen\n\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## How it would be seen\n\nThe loans book fills, and fewer new tools are bought.\n",
+              "to": "## How it would be seen\n\n<!-- to be written -->\n\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "The loans book fills",
+            "to": "The loans book is full"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "initiative-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "title: Neighbours borrow before they buy\n",
+              "to": "title: Neighbours borrow before they buy\nkind: new work\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "title: Neighbours borrow before they buy\n",
+              "to": "title: Neighbours borrow before they buy\nplace: 1\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "title: Neighbours borrow before they buy\n",
+              "to": "title: Neighbours borrow before they buy\nestimate_minutes: 5\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## For whom",
+              "to": "## Who gains\n\nAll.\n\n## For whom"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "title: Neighbours borrow before they buy\n",
+            "to": "title: Neighbours borrow before they buy\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "title: Neighbours borrow before they buy\n",
+            "to": "title: Neighbours borrow before they buy\nstopping_criteria:\n  - id: {new1}\n    text: Nobody borrows for a year.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "title: Neighbours borrow before they buy\n",
+            "to": "title: Neighbours borrow before they buy\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          }
+        ]
+      ]
+    }
+  ]
+}

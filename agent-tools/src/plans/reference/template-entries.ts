@@ -43,10 +43,8 @@ export interface FieldEntry extends TemplateEntry {
   readonly part: PartEntry | undefined;
 }
 
-/** What stands inside a field. */
+/** What stands inside a field. Every part has an `id` too, which no template has to say. */
 export interface PartEntry {
-  /** The message of the rule that asks for an `id`. A part with none has no `id`. */
-  readonly idMessage: string | undefined;
   readonly fields: readonly FieldEntry[];
 }
 
@@ -72,17 +70,20 @@ export type TemplateError = TemplateGap | FactsError;
  */
 const ADDED_BY_PROGRAM: ReadonlySet<string> = new Set([
   RDF_TYPE,
-  `${PLAN}heldIn`,
+  `${PLAN}summary`,
+  `${PLAN}pageHeading`,
   `${PLAN}lineCount`,
   `${PLAN}characterCount`,
-  `${PLAN}pageHeading`,
-  `${PLAN}pageHasSummary`,
+  `${PLAN}frontMatterCount`,
+  `${PLAN}frontMatterCommentCount`,
+  `${PLAN}tickedBoxCount`,
+  `${PLAN}idBefore`,
+  `${PLAN}readFrom`,
+  `${PLAN}filePath`,
 ]);
 
 /** Where a term stands. */
 interface Place {
-  /** The address of the tier whose template is made. */
-  readonly tier: string;
   /** The tier or the part, by the name that its rules open with. */
   readonly within: string;
   /** The words of the context that hold there. */
@@ -93,11 +94,16 @@ interface Place {
 /** The name of what a closed shape closes: a tier, or a part. */
 const closedBy = (shape: string): string => ruleName(shape).replace(/-no-other$/u, '');
 
-/** The rule of a field or a heading, by the word that an author types. */
+/**
+ * The rule of a field or a heading, by the word that an author types: one of its own, one that every
+ * level shares, or the one that asks for one of several fields.
+ */
 function ruleOf(term: string, word: string, { within, facts }: Place): RuleFacts | undefined {
   const dashed = word.toLowerCase().replaceAll(/[ _]/gu, '-');
   const section = facts.terms.get(term)?.isSection === true ? 'section-' : '';
-  return facts.rules.get(`${within}-${section}${dashed}`);
+  return [`${within}-${section}${dashed}`, `plan-${dashed}`, `${within}-one`]
+    .map((name) => facts.rules.get(name))
+    .find((rule) => rule !== undefined);
 }
 
 /** Read the message of a term's rule. A term with no rule has an example in its place. */
@@ -127,9 +133,6 @@ function readEntry(term: string, place: Place): Read<TemplateEntry> {
 
 /** Whether a field takes a list. With no rule to say that it takes one value, its example says which. */
 function takesMany(term: string, { word, example }: TemplateEntry, place: Place): boolean {
-  if (place.facts.terms.get(term)?.isList === true) {
-    return true;
-  }
   const rule = ruleOf(term, word, place);
   return rule === undefined ? example?.startsWith('- ') === true : !rule.single.has(term);
 }
@@ -159,24 +162,16 @@ function readField(term: string, place: Place): Read<FieldEntry> {
 }
 
 /**
- * Read what stands inside a field, without what a rule refuses there in a plan of this tier.
+ * Read what stands inside a field.
  *
  * A part that contained itself would be read without end, and the stack would overflow: the
  * ontology has none.
  */
-function readPart(term: string, shape: string, outside: Place): Read<PartEntry> {
-  const { facts, tier } = outside;
-  const within = closedBy(shape);
-  const place = { tier, within, words: wordsInside(term, outside.words), facts };
-  const isAllowed = (inner: string): boolean => facts.tierBound.get(inner)?.includes(tier) ?? true;
-  const terms = (facts.members.get(shape) ?? []).filter(isAllowed);
+function readPart(term: string, shape: string, { facts, words }: Place): Read<PartEntry> {
+  const place = { within: closedBy(shape), words: wordsInside(term, words), facts };
+  const terms = (facts.members.get(shape) ?? []).filter((inner) => !ADDED_BY_PROGRAM.has(inner));
   const fields = together(terms.map((inner) => readField(inner, place)));
-  const idRule = facts.rules.get(`${within}-id`);
-  const isSilent = idRule !== undefined && idRule.message === undefined;
-  const idGaps = gapWhere(isSilent, 'id', within, 'a message in its rule');
-  return fields.ok && idGaps.length === 0
-    ? ok({ idMessage: idRule?.message, fields: fields.value })
-    : err([...idGaps, ...gapsOf(fields)]);
+  return fields.ok ? ok({ fields: fields.value }) : fields;
 }
 
 function readTier({ tier, note, shape }: TierFacts, facts: OntologyFacts): Read<TierEntries> {
@@ -188,7 +183,7 @@ function readTier({ tier, note, shape }: TierFacts, facts: OntologyFacts): Read<
       ...gapWhere(shape === undefined, tier, 'the tiers', 'a closed shape'),
     ]);
   }
-  const place = { tier, within: closedBy(shape), words, facts };
+  const place = { within: closedBy(shape), words, facts };
   const terms = (facts.members.get(shape) ?? []).filter((term) => !ADDED_BY_PROGRAM.has(term));
   const isHeading = (term: string): boolean => facts.terms.get(term)?.isSection === true;
   const inFront = terms.filter((term) => !isHeading(term));

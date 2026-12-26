@@ -1,0 +1,17 @@
+# Compares each folder that a list leaves to another check with those that the same list leaves on the main branch.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  GRAPH plan:onMain { ?list plan:listOf ?repository }
+  ?list plan:leavesFolder ?folder .
+  # A folder in one that main left is not new.
+  FILTER NOT EXISTS {
+    GRAPH plan:onMain { ?list plan:leavesFolder ?was }
+    FILTER(STRSTARTS(?folder, ?was))
+  }
+  BIND(<https://example.org/oce/planning> AS ?subject)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("`", ?repository, "/.agent/plans/repositories.json` leaves the folder `", ?folder, "` to another check, and the main branch does not. This check would not read the plans in it. The list `left_to_another_check` is for the old folders, and only grows shorter. Take the entry out. Write the plans of that folder in the form of today, or move plans that are not real out of the folder of plans and name their new folder in `not_real`.") AS ?message)
+}
