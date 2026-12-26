@@ -533,6 +533,7 @@ New to the repo? Read these five ADRs first for the architectural foundations:
   practice index; a Core heading never names the host, and the `validate-no-host-names-in-core-headings`
   gate refuses the shape)
 - [ADR-233: Retained framework and configurable instances](233-retained-framework-and-configurable-instances.md) — owner direction, 10 October 2026; detailed design remains proposed.
+- [ADR-234: No Direct Learner Surface Before a Safeguarding Programme](234-no-direct-learner-surface-before-a-safeguarding-programme.md) (Accepted 2026-12-26)
 
 ## Key Architectural Decisions
 
@@ -543,6 +544,7 @@ For understanding our API integration approach:
 - **[ADR-141](141-mcp-apps-standard-primary.md)** - MCP Apps standard as the only UI surface (supersedes ChatGPT-specific coupling)
 - **[ADR-157](157-multi-source-open-education-integration.md)** - Proposed multi-source open education knowledge integration across API, ontology, EEF, MCP, and graph surfaces
 - **[ADR-194](194-teacher-as-expert-product-boundary.md)** - Teacher-as-expert product boundary: surfaces inform teachers and may present evidenced options and trade-offs, but never make the pedagogical decision that belongs to the teacher; the teacher is the pedagogical expert and the authority on what should happen; the product principle that ADR-191 is the engineering corollary of
+- **[ADR-234](234-no-direct-learner-surface-before-a-safeguarding-programme.md)** - No direct learner surface before a safeguarding programme
 - **[ADR-066](066-sdk-response-caching.md)** - SDK response caching with Redis
 - **[ADR-070](070-sdk-rate-limiting-and-retry.md)** - SDK rate limiting and exponential backoff retry
 - **[ADR-063](063-sdk-domain-synonyms-source-of-truth.md)** - SDK as single source of truth for domain synonyms

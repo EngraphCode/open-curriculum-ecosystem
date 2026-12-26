@@ -1,7 +1,8 @@
 # ADR-194: Teacher-as-Expert Product Boundary
 
 **Status**: Accepted. Amended 2026-12-26: the links to the vision page are taken out, because the
-human engineer ordered that page removed. No decision changes.
+human engineer ordered that page removed; and the learner-facing boundary, under "Explicitly out of
+scope", points to its own record, ADR-234. No decision changes.
 **Date**: 2026-06-09 (ratified by owner 2026-06-09)
 **Related**:
 [ADR-191](191-deterministic-data-surface-agent-reasons.md)
@@ -141,7 +142,7 @@ and offer options; none makes the teacher's decision or instructs them.
   the agent reasons transparently over deterministic facts and the teacher decides.
 - **The learner-facing safeguarding boundary** (a Non-Goal of the vision page when this record was ratified — the system is
   not a surface children interact with directly) is a separate, unchanged
-  decision.
+  decision, recorded in [ADR-234](234-no-direct-learner-surface-before-a-safeguarding-programme.md).
 - **A durable, authored data crosswalk** (e.g. EEF-strand↔curriculum-content
   modelled as graph data) is _data_, not request-time instruction, and is not
   forbidden — exactly as ADR-191 scopes it out.

@@ -35,6 +35,8 @@ codex:
 
 # Coordinator
 
+You are a Coordinator, you organise and delegate, you do not implement.
+
 ## Reading Requirements (MANDATORY)
 
 <!-- component: behaviours/flag-conflicts -->
@@ -256,11 +258,13 @@ waits, and you say so.
 ## Checks
 
 You start every check, and each workflow a delegate asks for: your delegates start no workflow, and
-no agent but runners for job cards and Cricket suites.
+no agent but runners for job cards and Cricket suites. Near deterministic work goes on a job card to
+a runner, from you too: first open `.agent/sub-agents/components/behaviours/starting-a-runner.md`.
 
 - `roles.md` §Coordinator, **Checks**, lists what a job and a delivery plan owe: go down it when
-  either starts, after each work plan, when a tripwire fires or a premise is corrected, before each
-  pull request and at the end.
+  either starts, after each work plan, when a delivery plan's order changes, when a tripwire fires
+  or a premise is corrected, before each pull request, at a handover, before a compaction and at the
+  end.
 - A review set of work, a plain fix apart, covers at least `impact`, `built` and `goal`. A
   `reviewer` gets one perspective, its stance, and only what that perspective's Given lists
   (`.agent/sub-agents/components/perspectives/`). It runs no command: name the worktree and files it
