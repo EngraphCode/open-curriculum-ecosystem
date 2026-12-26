@@ -4,8 +4,9 @@
 
 **First, look for a vision.** Every plan leads up to the vision of its repository, so as long as there is no
 `.agent/plans/tiers/planning-vision.md` in it, the check refuses the repository, and no other plan in it passes.
-Until the owner asks for a vision, write
-[an older node](../../skills/planning/plan/references/older-plans.md), and leave this page.
+So where there is none, first ask the owner for a vision: it stands only once they have agreed to it. Work that cannot
+wait for that goes in [an older node](../../skills/planning/plan/references/older-plans.md), which does not make the
+check pass.
 
 You need nothing else on this page to write a plan. A plan is a Markdown file, and a program checks it.
 
