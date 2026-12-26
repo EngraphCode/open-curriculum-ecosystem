@@ -131,9 +131,15 @@ export function readingsIn(results: readonly unknown[]): readonly Reading[] {
   return resultsOf(results, readerLineSchema);
 }
 
-/** The ids of findings that the comparers named. */
-export function comparedIdsIn(results: readonly unknown[]): readonly string[] {
-  return resultsOf(results, compareLineSchema).flatMap(({ held, lacking }) =>
+/** The ids that the comparers named, each once, and those of them that no finding has. */
+export function comparedIdsIn(
+  results: readonly unknown[],
+  findings: readonly { readonly id: string }[],
+): { readonly named: readonly string[]; readonly unknown: readonly string[] } {
+  const ids = resultsOf(results, compareLineSchema).flatMap(({ held, lacking }) =>
     [...held, ...lacking].flatMap((one) => one.ids),
   );
+  const named = [...new Set(ids)];
+  const known = new Set(findings.map(({ id }) => id));
+  return { named, unknown: named.filter((id) => !known.has(id)) };
 }

@@ -182,7 +182,6 @@ export function unknownIds(input: {
   readonly unknown: readonly string[];
 } {
   const { results, brokenLines } = openJournals(input.journals);
-  const known = new Set(storedFindings(input.folder).map(({ id }) => id));
-  const named = [...new Set(comparedIdsIn(results))];
-  return { idsNamed: named.length, brokenLines, unknown: named.filter((id) => !known.has(id)) };
+  const { named, unknown } = comparedIdsIn(results, storedFindings(input.folder));
+  return { idsNamed: named.length, brokenLines, unknown };
 }

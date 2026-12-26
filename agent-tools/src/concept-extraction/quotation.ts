@@ -36,7 +36,7 @@ const ALTERED_SHARE = 0.7;
 export function wordsOf(text: string): readonly Word[] {
   return text.split('\n').flatMap((line, i) => {
     const plain = line
-      .replaceAll(/<!--|-->|[-=]>|^\s*>+/g, ' ')
+      .replaceAll(/<!--|--!?>|[-=]>|^\s*>+/g, ' ')
       .replaceAll(/\]\([^()\s]*\)/g, ']')
       .toLowerCase();
     return [...plain.matchAll(/[\p{L}\p{N}]+|[<>≤≥=%£$€]/gu)].map(([word]) => ({

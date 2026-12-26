@@ -12,7 +12,7 @@ import { buildWorkflows } from './build-workflows.js';
 import { writeSplit } from './prepare-run.js';
 import { unknownIds, writeJoin, writeSettled } from './run-folder.js';
 
-/** Chosen from the scan that src/concept-extraction/README.md describes, "The size of a section". */
+/** The most characters in one section, where the call names no size. */
 const SECTION_SIZE = 8000;
 /** The most characters in one file of findings: about fifteen thousand tokens. */
 const READ_SIZE = 60_000;

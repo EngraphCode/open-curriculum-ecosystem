@@ -12,7 +12,7 @@ few short texts, read them.
 | Part                        | Where                                                                    |
 | --------------------------- | ------------------------------------------------------------------------ |
 | The splitter and the joiner | `split-text.ts`, `join-findings.ts`, run by `cli.ts`                     |
-| The eight briefs            | `briefs.ts`                                                              |
+| The eight briefs            | `briefs/`, one file each, written out by `briefs.ts`                     |
 | The workflow scripts        | `workflows/`, built into the folder of each run by `split`               |
 | The four types of agent     | `.agent/sub-agents/templates/concept-{scanner,reader,judge,comparer}.md` |
 
@@ -142,10 +142,10 @@ above it and the words that lead in to the list that it begins inside.
 
 ## The size of a section
 
-The default is 8,000 characters. In a scan of 125 rules with six briefs, judges scored 16 of them against the
-text. The eleven under 10,000 characters lost at most 3 points that mattered each, and the three over 30,000 lost
-17 to 25 each. Many
-lists also stopped at or near 40 entries, and the shortest text where one came near that had some 8,500 characters.
+The default is 8,000 characters; `--size` sets another.
+
+In one trial on four texts, from which the briefs had been written, the kit found all 51 things that an earlier
+scan had missed. Which parts are needed is being tested.
 
 ## What the joiner does
 

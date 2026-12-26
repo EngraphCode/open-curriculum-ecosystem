@@ -25,7 +25,7 @@ codex:
 
 ## Purpose
 
-Finds one kind of thing (such as duties, harms or the steps of procedures) in one section of a text. One scanner is started for each pair of a section and a brief, so that a small model has one question and a text that it can hold whole. The briefs are in `agent-tools/src/concept-extraction/briefs.ts`.
+Finds one kind of thing (such as duties, harms or the steps of procedures) in one section of a text. One scanner is started for each pair of a section and a brief, so that a small model has one question and a text that it can hold whole. The briefs are in `agent-tools/src/concept-extraction/briefs/`.
 
 How a run goes is in `agent-tools/src/concept-extraction/README.md`.
 

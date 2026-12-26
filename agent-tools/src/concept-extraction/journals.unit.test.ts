@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { readJournals, scansIn } from './journals.js';
+import { comparedIdsIn, readJournals, scansIn } from './journals.js';
 
 const scan = (section: string): string =>
   JSON.stringify({ type: 'result', result: { section, kind: 'duty', findings: [] } });
@@ -12,5 +12,18 @@ describe('readJournals', () => {
     ]);
     expect(brokenLines).toBe(1);
     expect(scansIn(results).map(({ section }) => section)).toStrictEqual(['s001']);
+  });
+});
+
+describe('comparedIdsIn', () => {
+  it('names each id that no finding has, whichever list of the comparer it stands in', () => {
+    const compared = {
+      type: 'result',
+      result: { held: [{ ids: ['D0001', 'D0008'] }], lacking: [{ ids: ['D0009', 'D0008'] }] },
+    };
+    expect(comparedIdsIn([compared], [{ id: 'D0001' }])).toStrictEqual({
+      named: ['D0001', 'D0008', 'D0009'],
+      unknown: ['D0008', 'D0009'],
+    });
   });
 });

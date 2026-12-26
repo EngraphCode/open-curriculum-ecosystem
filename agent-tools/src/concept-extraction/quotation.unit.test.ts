@@ -21,6 +21,7 @@ describe('locateQuotation', () => {
       3,
       3,
     ],
+    ['the other end that a comment may have', 'the main branch — not once --!>', 3, 3],
     ['a line wrap inside a quoted block, and emphasis', 'Wait for the long-running check', 4, 5],
     ['a link and a full stop at the end', 'unless the owner says so', 5, 5],
   ])('finds words that differ only by %s', (_, quote, first, last) => {
