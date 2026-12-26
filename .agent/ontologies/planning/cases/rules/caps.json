@@ -335,6 +335,20 @@
         "from": "place: 2",
         "to": "place: 4"
       }
+    ],
+    "the second repair and the shelf conflict": [
+      {
+        "in": "example/delivery-plans/mend-2.md",
+        "from": "title: Mend the second tool\n",
+        "to": "title: Mend the second tool\nconflicts_with:\n  - id: {new9}\n    plan: {shelf}\n"
+      }
+    ],
+    "the garden tools and the shelf conflict": [
+      {
+        "in": "example/delivery-plans/garden.md",
+        "from": "title: Garden tools, their list\n",
+        "to": "title: Garden tools, their list\nconflicts_with:\n  - id: {new9}\n    plan: {shelf}\n"
+      }
     ]
   },
   "cases": [
@@ -1373,6 +1387,9 @@
               "in": "example/delivery-plans/shelf.md",
               "from": "0-7000-8000-000000000001\n            plan: b0000011-0000-7000-8000-000000000018\n",
               "to": "0-7000-8000-000000000001\n            plan: b0000011-0000-7000-8000-000000000018\n          - id: d0000009-0000-7000-8000-000000000001\n            plan: b0000012-0000-7000-8000-000000000018\n"
+            },
+            {
+              "mainHeldThis": true
             }
           ]
         }
@@ -1381,6 +1398,9 @@
         [
           {
             "do": "the shelf has twelve work plans"
+          },
+          {
+            "mainHeldThis": true
           }
         ]
       ]
@@ -2488,6 +2508,34 @@
               "to": "state: yielded\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/kitchen.md"
+          ],
+          "changes": [
+            {
+              "do": "another repository is read with this one, and each names the other"
+            },
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the garden tools and the shelf conflict"
+            },
+            {
+              "do": "the shelf has yielded"
+            },
+            {
+              "do": "the kitchen tools have yielded"
+            }
+          ],
+          "also": [
+            "yielded-with-a-place-free at example/delivery-plans/kitchen.md"
+          ]
         }
       ],
       "twins": [
@@ -2523,6 +2571,61 @@
         [
           {
             "do": "the shelf has yielded"
+          }
+        ],
+        [
+          {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
+            "do": "the garden tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the garden tools and the shelf conflict"
+          },
+          {
+            "do": "the first repair is live"
+          },
+          {
+            "do": "the shelf has yielded"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/mend-1.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/delivery-plans/mend-1.md",
+            "from": "state: live\n",
+            "to": "state: done\n"
+          }
+        ],
+        [
+          {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
+            "do": "the garden tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
+            "in": "example/delivery-plans/garden.md",
+            "from": "title: Garden tools, their list\n",
+            "to": "title: Garden tools, their list\nconflicts_with:\n  - id: {new9}\n    plan: d0000005-0000-7000-8000-000000000010\n"
+          },
+          {
+            "do": "the shelf has yielded"
+          },
+          {
+            "do": "the same strategic plan has maintenance that is live"
+          },
+          {
+            "do": "the garden tools have yielded"
           }
         ]
       ]
@@ -2879,6 +2982,20 @@
           },
           {
             "do": "the first repair is live"
+          }
+        ],
+        [
+          {
+            "do": "another repository is read with this one, and each names the other"
+          },
+          {
+            "do": "the shelf has yielded"
+          },
+          {
+            "do": "the second repair is live"
+          },
+          {
+            "do": "the second repair and the shelf conflict"
           }
         ]
       ]

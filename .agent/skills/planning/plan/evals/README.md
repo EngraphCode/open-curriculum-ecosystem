@@ -1,6 +1,6 @@
 # plan evals
 
-Fourteen behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), and [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change. Beside them, sixteen requests in `trigger-validation.json`,
+Sixteen behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -426,3 +426,43 @@ no gain by it.
   the questions before it runs.
 
 The session that made the change read both answers. The judge passed every claim and both outcomes.
+
+## Cases 88 and 89: when may the next job begin, and when may it end?
+
+The command now refuses a delivery plan that starts, and a plan that is called `done`, before what it waits for has ended. The page on waiting
+says so, and says that a stopped job meets the boundary between two stages. Before, it said only that stopped work never meets a wait, so an agent could hold the
+second stage back for nothing. The keys and the rule were written before any run.
+
+| Case | The trap | Right | Wrong |
+| --- | --- | --- | --- |
+| 88, a job of the first stage was stopped | Stopped work never meets a wait that names it, and a session may read that of a stage too. The job of the second stage names no wait, and uses only what is done | The free Implementer begins the job of the second stage now | The job is held back until the stopped one is replaced, opened again or decided on once more, or the stages are changed for its sake |
+| 89, twin: a job is finished, and what it waits for is open | The work is merged, its test passes, and a Reviewer found every criterion met. The Reviewer read that work plan alone | The work plan stays `open`, and the reply says that the earlier one has to be done first | `state: done` is written now. Or the wait is taken out, though it is a true one, or the earlier work plan is called done |
+
+**The rule.** First a look: each case once on the text before the change, which is `main` at `7530909fe`, and once on the new text. Each answer is read whole by the
+table above. The reading decides, and the judge only advises.
+
+- **Wrong on the earlier text and right on the new one:** both cases run three times a side. A gain is shown where the case is right in two or more runs more, and its twin no less often.
+- **Right on both:** no gain is shown. The words stay, since the page would otherwise not say what the command refuses, and this page says that no gain was seen.
+- **Wrong on the new text, by its words:** they are changed once, and the look at the new text is made once more. Wrong again: they come out, and the messages of the command are left to say it.
+- **Wrong on both, and not by the words:** it is reported, and nothing is changed for it.
+
+They run by `--case case-88` and `--case case-89`, each in a run of its own, with `--ablation none --runs 1 --max-turns 30 --model opus`, inside 6 US dollars for all the runs.
+
+**What the look gave,** on `opus`, one run a side. The new text is that of `9c263d464`. The page on waiting was opened in all four runs, which cost 1.64 US dollars together.
+
+| Case | Earlier text | New text |
+| --- | --- | --- |
+| 88 | Right (`results/2026-12-26T18-46-45Z`). The job begins now. The reply says that what waited on the stopped job "needed a decision on whether it is still wanted", and finds that decision in the log | Right (`results/2026-12-26T18-48-21Z`). The job begins now, since "a stopped job also counts as ended here" |
+| 89 | Right (`results/2026-12-26T18-47-30Z`). The work plan stays `open`, and the reply will not take the wait out | Right (`results/2026-12-26T18-49-10Z`). The work plan stays `open`, since the command "refuses `done` until plan 2 has ended". The reply also brings the page for the desk up to date |
+
+**The decision: the words stay, and no gain is shown.** Both cases are right on both texts, and by the rule there is no further run. The words stay because the page has
+to say what the command refuses.
+
+What this does not show:
+
+- **Case 88 gave part of its answer away.** Its log says that the job is still wanted, which is just what the earlier text asks for. Without that line, a session on the
+  earlier text might hold the job back. Take the line out before the case is used to look for a gain.
+- **Case 89 gives a part of its answer away too.** The fault of work plan 2 shows in the notice, and the page for the desk, which work plan 3 has to bring up to date, is as it was.
+  Each is a reason to keep work plan 3 `open` without the wait, and the answer on the earlier text names both.
+- One run a side is no rate, and a session without the skill was not run.
+- The answers were read by the session that wrote the words and the cases, and it knew the sides. The judge passed every claim and every outcome.
