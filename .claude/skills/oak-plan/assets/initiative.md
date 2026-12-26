@@ -67,7 +67,7 @@ criteria:
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
-# What ends the work before its criteria are met.
+# What ends the work before its criteria are met. A delivery plan has at least one. In any other plan give one where something could show that the work is not worth finishing, and otherwise take the field out.
 # Such as `- text: ...`.
 stopping_criteria:
   - id: new

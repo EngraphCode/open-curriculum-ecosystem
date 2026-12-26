@@ -365,6 +365,60 @@
       ]
     },
     {
+      "rule": "proof-runs-no-page",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: example/docs/guide.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "place": "example/docs/GUIDE.MD"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: example/docs/GUIDE.MD\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "place": "example/docs/guide.md.test.ts"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "        runs: example/tests/page.test.ts\n",
+            "to": "        runs: example/docs/guide.md.test.ts\n"
+          }
+        ],
+        [
+          {
+            "place": "example/scripts/readmd"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "        runs: example/tests/page.test.ts\n",
+            "to": "        runs: example/scripts/readmd\n"
+          }
+        ]
+      ]
+    },
+    {
       "rule": "proof-no-other",
       "refused": [
         {

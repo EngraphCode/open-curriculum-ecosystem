@@ -131,6 +131,14 @@ rule:proof-runs a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "A proof has one `runs` at most: the repository, `/` and the path of the file from there." .
 
+rule:proof-runs-no-page a sh:PropertyShape ;
+  dcterms:identifier "01a2b112-4714-7bac-8505-046e91c46890" ;
+  rdfs:comment "Reads the ending of the file that each proof runs." ;
+  sh:targetClass plan:Proof ;
+  sh:path plan:runs ; sh:not [ sh:pattern "\\.[Mm][Dd]$" ] ;
+  sh:severity sh:Violation ;
+  sh:message "A page cannot be run, so it proves nothing by itself. Give in `runs` the test, the configuration or the program that is run. Where somebody has to read the page, the `kind` is `observation`, with no `runs`." .
+
 rule:proof-no-other a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa60-709e-872a-e2410a2edab3" ;
   rdfs:comment "Compares each field and heading of the proof with the ones that it may have." ;

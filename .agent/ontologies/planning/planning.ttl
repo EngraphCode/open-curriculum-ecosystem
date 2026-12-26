@@ -505,7 +505,7 @@ plan:hasCriterion a owl:ObjectProperty ;
 plan:hasStoppingCriterion a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-7fff-950a-6822ac9e230a" ;
   rdfs:label "stopping criteria"@en ;
-  skos:definition "What ends the work before its criteria are met."@en ;
+  skos:definition "What ends the work before its criteria are met. A delivery plan has at least one. In any other plan give one where something could show that the work is not worth finishing, and otherwise take the field out."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range plan:StoppingCriterion ;
   rdfs:subPropertyOf plan:holds ;

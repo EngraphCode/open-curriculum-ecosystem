@@ -48,6 +48,8 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 3. Where it is not settled what the work is good for, go to `user-value`; where it is not settled what a thing that a step relies on must do, go to `specification`. Never invent the answer in the plan. Only the steps that rest on it wait.
 4. Take each question that is left through the decision lenses of `principles.md`, and write the answer into the plan with the lens that gave it. Ask the owner only what they leave open, or what is the owner's alone.
 
+**For any plan but a vision or a job card, first [look up the owner's requests](../../../.agent/skills/planning/plan/references/requests.md) that it answers.**
+
 ### 2. Find where the work belongs
 
 Where a plan needs a parent, none exists that it can truly serve, and it restores nothing, **write no plan file, name no false parent, and put the question of its place to the owner.** Ask only that, and say what you looked at and where the work might belong. Small work may need no plan file: `start-right` says when, under "Work Shape and Simple Plan". Only a vision and a standing runbook need no parent. **A new vision or initiative is written only at the owner's word.**
@@ -77,7 +79,7 @@ Where a request could mean plans at two tiers, say which you take, and why. Neve
 
 ### 3. Make the file
 
-1. Copy the tier's template from `assets/`, beside this file, and fill it in, as its comments say. Add no field or heading: the command refuses them. `--stamp` writes each `id: new` and the `version`: run it after each change. Where one new part names another, take that id from `--ids <number>`, and never write one by hand.
+1. Copy the tier's template from `assets/`, beside this file, and fill it in, as its comments say. Add no field or heading: the command refuses them. `--stamp` writes each `id: new` and the `version`: run it after each change. Never write an id by hand.
 2. **A delivery plan stays `named`,** with no `checkpoints` and no `stages`, until it is the next one and its first work plan can have a file. Then write it in full, and make that work plan with it.
 3. **A work plan gets its file only when each thing that it waits for has one,** so that `waits_for` can name it. [The page on waiting](../../../.agent/skills/planning/plan/references/waiting.md) says why, and where the work stands until then.
 4. **Where a new work plan `serves` a delivery plan, write its `id` there too,** in `stages`, under the pull request that carries it. With one stage, choose the `midpoint` again at each work plan that is added.
@@ -86,7 +88,7 @@ Where a request could mean plans at two tiers, say which you take, and why. Neve
 
 - **Ask the six questions** of the rule `plan-body-first-principles-check` before you write.
 - **Leave no choice of mechanism to the builder.** Design comes first, then the plan, then the building. A plan that would have to choose one goes back to the plan above it.
-- **Ask of each criterion what result would fail it.** If none would, it is a record and not a criterion. Read it against `testing-strategy.md` and `validation-strategy.md` too: one that a directive forbids is otherwise found after the work.
+- **Ask of each criterion what result would fail it.** If none would, it is a record and not a criterion. Read it against `testing-strategy.md` and `validation-strategy.md` too.
 - **Name no later phase, cycle or follow-on that nobody asked for.** One that was asked for cites where. "Later" stands only with a named event that somebody can observe.
 - **An open question** stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Work that needs the answer has no file yet.
 - **Once the plan exists, it is the source.** The page it was written from links to it, and keeps only what the plan has no place for.

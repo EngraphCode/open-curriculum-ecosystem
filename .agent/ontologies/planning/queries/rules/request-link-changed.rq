@@ -1,0 +1,12 @@
+# Compares the request that each entry of `requests` leads to with the one that the entry with the same id leads to on the main branch, in whichever plan it stands.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  GRAPH plan:onMain { ?subject a plan:RequestLink ; plan:toRequest ?was }
+  ?subject plan:toRequest ?now .
+  FILTER(?now != ?was)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("This entry of `requests` leads to the request ", STRAFTER(STR(?now), "/planning/"), ", and on the main branch to ", STRAFTER(STR(?was), "/planning/"), ". An entry keeps the request that it leads to, so that a request which a plan no longer answers is seen. Put the old one back, or take the entry out if the plan does not answer that request. For the other request write an entry of its own, with `id: new`.") AS ?message)
+}
