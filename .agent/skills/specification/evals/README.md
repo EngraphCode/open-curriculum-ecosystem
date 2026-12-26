@@ -93,9 +93,9 @@ The reader wrote neither the skill nor the cases, but is an author of pull reque
 cases in, had mended the twin, case 21, before the run, and knew which side the answer came from. The runner
 has no mode for this side alone, so the skill was taken out of the plugin before the run, with the two
 checks on whether it was opened, and the one arm was renamed `without`. The manifest still lists the files
-of the skill. Case 20 has not run with the skill. The twin ran on 2026-12-25 with the skill alone, before and
-after it was mended (see "Answers of the trial of a shorter text"). So nothing is
-known about what the skill adds, and this answer is no ground for cutting a line of it.
+of the skill. Case 20 has run with the skill only in the shorter text that was not merged, on 2026-12-25. The twin
+ran on that day with the skill alone, before and after it was mended (see "Answers of the trial of a shorter
+text"). So nothing is known about what the skill adds, and this answer is no ground for cutting a line of it.
 
 The mended twin ran once more on 2026-12-26, with the skill as it now stands, on `claude-opus-5-6`
 (`results/2026-12-26T19-28-53Z`). The skill was opened, and the answer was the one expected: yes, with the notice.

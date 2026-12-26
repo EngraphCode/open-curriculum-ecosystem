@@ -1,6 +1,6 @@
 ---
 id: 01a2b1d5-c527-711a-8bf2-6be3e52202cd
-version: 01a2b3d3-f79f-791c-83be-0a9c67bd003e
+version: 01a2b3e6-6ca2-7214-810e-fc041d7f9bb1
 type: Initiative
 title: People find something good close by
 state: active
@@ -15,6 +15,9 @@ criteria:
       - id: 01a2b1d5-c527-749b-8b72-82fe9dcf5ab7
         kind: observation
         shows: Of at least 100 answers in one month to the question on the page, whether they went and whether the place was new to them, at least half say yes to both.
+requests:
+  - id: 01a2b3e6-6ca2-76c1-814b-c5df664487bd
+    request: 01a2b1d5-c895-7f06-8029-82b2fcbe3221
 agreed:
   - id: 01a2b1d5-c527-75a1-88da-ffad0ef2a45d
     at: 2026-01-05T09:00:00Z

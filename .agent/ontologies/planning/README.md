@@ -56,7 +56,7 @@ anything here, follow
 | `queries/answers/`   | The queries that the command prints the answers of                                                  |
 | `themes.ttl`         | The themes of this repository                                                                       |
 | `version.ttl`        | The version, of the text of every file above but the answers and the themes                         |
-| `cases/`             | For each rule, sets of plans that it refuses, and near twins that pass. In `made-up-project/`, a whole example to read, from a vision to a job card, which no rule's cases use |
+| `cases/`             | For each rule, sets of plans that it refuses, and near twins that pass. In `made-up-project/`, a whole example to read, from a vision to a job card, which no rule's cases use. Two things there are laid out as cases are: in a repository, an ended plan stays in its folder, and requests stand in the register, not in pages. |
 
 All that a plan names, and each term, rule, shape and theme that the ontology names, has a UUIDv7, and the rule
 `ontology-ids` refuses one of the ontology's without it. A term borrowed from another vocabulary keeps its own name, and a note on an
