@@ -280,9 +280,7 @@ assumptions fail ([Doyle, 1979](https://dspace.mit.edu/entities/publication/5377
 The repository already models parts of this split. PDR-134's authored status versus computed
 confidence is especially important because it prevents popularity becoming authority.
 [PDR-091](../../practice-core/decision-records/PDR-091-precedence-is-not-approval.md) says that a
-prior verdict is evidence rather than current approval, while
-[PDR-114](../../practice-core/decision-records/PDR-114-knowledge-surfaces-are-curated-suggestions-not-control-flow.md)
-keeps a knowledge surface from becoming control-flow merely because it was retrieved. The missing
+prior verdict is evidence rather than current approval. The missing
 extension is not another global enum; it is a consistent ability to answer all seven questions when
 a retrieved artefact is about to affect work. In the rest of this report, _canonical or source
 authority_ identifies the authored surface that governs a fact; _operational eligibility_ means
@@ -444,7 +442,6 @@ strengths are treated as real architecture rather than as gaps waiting to be ren
 | Independent no-loss review                            | ADR-200 as reconciled by ADR-221                                                                                                                                                             | Fresh-context reviewers test both missed harvest and failed re-expression rather than trusting the transformation's own output.                |
 | Current theatre hypothesis                            | [Practice-evolution journey](./agent-tools-practice-evolution-concept-journey-2026-08-01.md) and [skills-estate exploration](./skills-estate-organisation-concept-exploration-2026-08-02.md) | Internal legibility and procedural completeness are already recognised as possible selection pressures rather than accepted proxies for value. |
 | Prior verdict is evidence, not present approval       | [PDR-091](../../practice-core/decision-records/PDR-091-precedence-is-not-approval.md)                                                                                                        | Historical evidence is already separated from legitimate current approval.                                                                     |
-| Knowledge surfaces inform judgement, not control-flow | [PDR-114](../../practice-core/decision-records/PDR-114-knowledge-surfaces-are-curated-suggestions-not-control-flow.md)                                                                       | Retrieval does not by itself authorise a branch or action.                                                                                     |
 | Conservative consequential judgement                  | [PDR-122](../../practice-core/decision-records/PDR-122-agentic-judgment-pipelines.md) and [conserve-by-default](../../rules/agentic-judgment-conserve-by-default.md)                         | Reversible demotion can be cheap; irreversible false kills require stronger, diverse evidence.                                                 |
 | Fresh-frame correction                                | [PDR-089](../../practice-core/decision-records/PDR-089-conservation-reflex-external-check.md)                                                                                                | An inherited interpretation can be tested without treating its own downstream conclusions as independent support.                              |
 
@@ -1455,7 +1452,7 @@ or replace it; no stage is authorised by this report.
 ### Stage 0 — Review the synthesis against current doctrine
 
 **Proposed experiment:** have source-status, architecture, security, and fresh-frame reviewers try to prove that
-the claimed residual gaps are already closed. In particular, review PDR-091, PDR-107, PDR-114,
+the claimed residual gaps are already closed. In particular, review PDR-091, PDR-107,
 PDR-122, PDR-130, PDR-134, ADR-221, the no-tombstones rule, and the knowledge-preservation rule.
 
 **Potential evidence:** corrections to this report and a short list of truly unresolved decisions. No schema,
@@ -1794,7 +1791,6 @@ learning framework.
 - [PDR-091 — Precedence Is Not Approval](../../practice-core/decision-records/PDR-091-precedence-is-not-approval.md): old verdicts remain evidence rather than current authority.
 - [PDR-094 — Coordination Event Rotation Is Class-Tiered Archive, Not Delete](../../practice-core/decision-records/PDR-094-coordination-event-rotation-is-class-tiered-archive-not-delete.md): extraction, class-tiered retention, optional archive, and correction-aware policy.
 - [PDR-107 — Directive Supersedes and Reconciles ADR](../../practice-core/decision-records/PDR-107-directive-supersedes-and-reconciles-adr.md): live owner direction and same-arc source reconciliation.
-- [PDR-114 — Knowledge Surfaces Are Curated Suggestions, Not Control-Flow](../../practice-core/decision-records/PDR-114-knowledge-surfaces-are-curated-suggestions-not-control-flow.md): retrieval informs judgement without automatically executing policy.
 - [PDR-119 — Agent Memory as an Event Graph with Renderers](../../practice-core/decision-records/PDR-119-agent-memory-as-an-event-graph-with-renderers.md): proposed architecture and its limited evidentiary status.
 - [PDR-122 — Agentic Judgement Pipelines](../../practice-core/decision-records/PDR-122-agentic-judgment-pipelines.md): consequence-sensitive, diverse-lens judgement for uncertain classification.
 - [PDR-125 — Inter-Practice Collaboration Protocol](../../practice-core/decision-records/PDR-125-inter-practice-collaboration-protocol.md): peer autonomy, transport versioning, provenance, and integration semantics.

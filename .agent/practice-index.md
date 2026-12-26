@@ -139,7 +139,6 @@ and `.agents/rules/`.
 | --- | --- | --- |
 | [`documentation-hygiene.md`](rules/documentation-hygiene.md) | PDR-014 §Composition discipline (`principle + rule` row) | "Misleading docs are blocking" — stale prescriptive text is how inherited framing propagates |
 | [`plan-body-first-principles-check.md`](rules/plan-body-first-principles-check.md) | PDR-014 §Composition discipline + §Amendment Log | Plan-body Class A.1 tripwire (firing the first-principles check on plan promotion) |
-| [`executive-memory-drift-capture.md`](rules/executive-memory-drift-capture.md) | PDR-028 (operationalising rule) | The `active → executive` memory feedback path |
 | [`never-disable-checks.md`](rules/never-disable-checks.md) | PDR-038 (worked instance — gate-off-fix-gate-on) | Quality-gate dismissal discipline |
 | [`visual-verdicts-require-rendered-proof.md`](rules/visual-verdicts-require-rendered-proof.md) | PDR-138 (enforcement rule) | A verdict on visual work carries rendered proof read first-hand |
 | [`schemas-and-ontologies-are-structured-data.md`](rules/schemas-and-ontologies-are-structured-data.md) | PDR-145 (enforcement rule) | A schema or ontology is defined in a structured data file; prose only explains it |

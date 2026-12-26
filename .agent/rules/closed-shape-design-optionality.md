@@ -92,5 +92,5 @@ Two named instances established the graduation bar PDR-058 required of Surface 2
   sibling rule: when a refactor is due.
 - [`replace-dont-bridge.md`](replace-dont-bridge.md) — closing a speculative
   shape means replacing it, not bridging to it.
-- [`apply-architectural-principles.md`](apply-architectural-principles.md) — the
+- [`principles.md`](../directives/principles.md) — the
   broader discipline of shaping for what is, not what might be.

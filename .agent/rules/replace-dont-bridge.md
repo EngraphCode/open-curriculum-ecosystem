@@ -115,8 +115,6 @@ failure shape.
 ## Related
 
 - [`principles.md`](../directives/principles.md) — source doctrine
-- [`apply-architectural-principles.md`](apply-architectural-principles.md)
-  — broad architectural rule layer
 - `workaround-debt-compounds-through-rationalisation.md`
   — failure mode this rule counters
 - `passive-guidance-loses-to-artefact-gravity.md`

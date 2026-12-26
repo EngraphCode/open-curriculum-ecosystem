@@ -44,6 +44,14 @@ same session whenever possible. The pending-graduations register may
 track deeper governance work, but it must not be the only live carrier
 for a correction that should affect immediate behaviour.
 
+## Amendment Log
+
+- **2026-12-26 — the entry files take the rule's part.** On this estate
+  the always-applied surface of which "Why a PDR and a rule" speaks is a
+  short text in the entry files `CLAUDE.md` and `AGENTS.md`, and no
+  longer a rule file. The default, the declaration and the ban on a
+  queue as the only carrier are unchanged.
+
 ## Rationale
 
 **Why no gender by default.** Agent names, codenames, platform voices,
