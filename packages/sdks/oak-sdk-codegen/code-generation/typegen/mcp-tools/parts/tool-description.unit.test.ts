@@ -272,7 +272,8 @@ describe('appendToolEnhancements', () => {
       'gives $toolName its short-list note only while the schema cache has no offset or limit for it, because a tool that can page makes the note wrong',
       ({ path, toolName, note }) => {
         // The expectation derives from the generation source, so this reddens
-        // when a refreshed spec lets the tool page: the cure is to remove the note.
+        // when a refreshed spec lets the tool page: the cure is to remove the note,
+        // its constant and this case.
         const operation = loadSchemaCachePaths()[path]?.get;
         expect(operation, `${path} missing from schema cache`).toBeDefined();
         const canPage = (operation?.parameters ?? []).some(

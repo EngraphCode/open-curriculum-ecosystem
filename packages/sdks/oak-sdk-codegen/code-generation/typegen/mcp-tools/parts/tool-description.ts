@@ -115,12 +115,12 @@ NOTE: This tool can return a large payload at broad scope and may exceed a host'
  */
 export const SHORT_UNITS_LIST_NOTE = `
 
-NOTE: This tool returns at most the first 20 units, so the list may be incomplete, and the result does not say when it is. The full list comes from \`get-sequences-units\`, once for each year of the key stage, with a \`sequence\` slug from \`get-subject-detail\`. At KS4 a subject can have one sequence for each exam board, each with only that board's units. For \`physical-education-primary\`, some units come with \`year\` set to \`all-years\`, and not with any single year.`;
+NOTE: This tool returns at most the first 20 units, so the list may be incomplete, and the result does not say when it is. The full list comes from \`get-sequences-units\`, once for each year of the key stage and each \`sequenceSlug\` in \`get-subject-detail\` whose \`keyStages\` include it. Where a subject has a sequence for each exam board, each holds only that board's units, and one unit can be in several. For \`physical-education-primary\`, some units come with \`year\` set to \`all-years\`, and not with any single year.`;
 
 /** The assets counterpart of {@link SHORT_UNITS_LIST_NOTE}. */
 export const SHORT_ASSETS_LIST_NOTE = `
 
-NOTE: This tool returns the assets of at most the first 20 lessons, so the result may be incomplete, and does not say when it is. The rest come from \`get-programmes-assets\`, for each programme of the key stage, with a \`programme\` slug from \`get-subjects-programmes\`. While a result's \`pagination\` has \`hasMore\` true, its \`nextOffset\` is the \`offset\` of the next page.`;
+NOTE: This tool returns the assets of at most the first 20 lessons. The result may be incomplete, even with fewer than 20 lessons, and does not say when it is. The rest come from \`get-programmes-assets\`, for each programme of the key stage, with a \`programme\` slug from \`get-subjects-programmes\`. While a result's \`pagination\` has \`hasMore\` true, its \`nextOffset\` is the \`offset\` of the next page.`;
 
 /**
  * Clarification appended to the programmes tools whose upstream descriptions use
