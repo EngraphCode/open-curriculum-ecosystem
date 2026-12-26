@@ -1,0 +1,70 @@
+# Compares each property that the ontology says stays, always, once the plan has started or once it has ended, with what the main branch has for it: in a plan, in a criterion of it, in a proof of that, and in an entry that leads to a request.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  # What one side has and the other has not. Of a link, that is where it leads.
+  {
+    ?line plan:whenLate ?instead ; plan:ofProperty ?property .
+    FILTER NOT EXISTS { ?property rdfs:range/rdfs:subClassOf plan:Link }
+    GRAPH plan:onMain { ?holder ?property ?value . }
+    FILTER NOT EXISTS { ?holder ?property ?value }
+    BIND(true AS ?lost)
+  } UNION {
+    ?line plan:whenLate ?instead ; plan:ofProperty ?property .
+    FILTER NOT EXISTS { ?property rdfs:range/rdfs:subClassOf plan:Link }
+    ?holder ?property ?value .
+    FILTER NOT EXISTS { GRAPH plan:onMain { ?holder ?property ?value } }
+    BIND(false AS ?lost)
+  } UNION {
+    ?line plan:whenLate ?instead ; plan:ofProperty ?property .
+    ?property rdfs:range/rdfs:subClassOf plan:Link .
+    ?leads a owl:ObjectProperty .
+    GRAPH plan:onMain { ?holder ?property ?entry . ?entry ?leads ?value . }
+    FILTER NOT EXISTS { ?holder ?property ?other . ?other ?leads ?value }
+    BIND(true AS ?lost)
+  } UNION {
+    ?line plan:whenLate ?instead ; plan:ofProperty ?property .
+    ?property rdfs:range/rdfs:subClassOf plan:Link .
+    ?leads a owl:ObjectProperty .
+    ?holder ?property ?entry . ?entry ?leads ?value .
+    FILTER NOT EXISTS { GRAPH plan:onMain { ?holder ?property ?other . ?other ?leads ?value } }
+    BIND(false AS ?lost)
+  }
+  {
+    # In whichever plan the entry stands.
+    ?line plan:staysFrom plan:always .
+    GRAPH plan:onMain { ?holder ?property ?then }
+    ?holder ?property ?today .
+    BIND(?holder AS ?subject)
+    BIND("" AS ?when)
+  } UNION {
+    VALUES (?from ?counts ?when) {
+      (plan:onceStarted plan:StartedState "On the main branch this plan has started. ")
+      (plan:onceEnded plan:EndedState "On the main branch this plan has ended with what it promised, and it stays as it was accepted. ")
+    }
+    ?line plan:staysFrom ?from .
+    GRAPH plan:onMain { ?subject plan:state ?was ; (plan:hasCriterion/plan:hasProof?)? ?holder }
+    ?was rdf:type/rdfs:subClassOf* ?counts .
+    ?subject plan:state ?now ; (plan:hasCriterion/plan:hasProof?)? ?holder .
+    # What was dropped was not accepted, and what is opened again may change.
+    FILTER(?from = plan:onceStarted || (
+      EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState }
+      && NOT EXISTS { ?was rdf:type/rdfs:subClassOf* plan:DroppedState }))
+    FILTER(NOT EXISTS { ?line plan:ofHolder ?some } || EXISTS { ?line plan:ofHolder ?class . ?holder a ?class })
+  }
+  ?line plan:fieldName ?field ; plan:staysBecause ?because .
+  OPTIONAL { GRAPH plan:onMain { ?value plan:title|plan:text|plan:shows ?said } }
+  OPTIONAL { ?value plan:title|plan:text|plan:shows|rdfs:label ?says }
+  BIND(COALESCE(STR(?said), STR(?says), REPLACE(STR(?value), "^.*/planning/", "")) AS ?shown)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT(
+    ?when,
+    IF(?lost, "The main branch has \"", "Here stands \""), ?shown, "\" as the ", ?field,
+    IF(?lost, ", and here that is gone or changed. ", ", and the main branch does not have it so. "),
+    ?because, " Put back what the main branch has. ", ?instead) AS ?message)
+}

@@ -1,4 +1,8 @@
 {
+  "texts": {
+    "a second criterion": "  - id: {new5}\n    text: Each tool has a label.\n    proofs:\n      - id: {new6}\n        kind: observation\n        shows: Somebody reads the labels.\n",
+    "shelf agreed": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+  },
   "steps": {
     "the shelf has no agreement of its own": [
       {
@@ -87,6 +91,26 @@
       {
         "in": "example/work-plans/alone.md",
         "from": "state: open\n",
+        "to": "state: done\n"
+      }
+    ],
+    "all the work under the first loans is done": [
+      {
+        "remove": "example/delivery-plans/book.md"
+      },
+      {
+        "in": "example/work-plans/list.md",
+        "from": "state: open\n",
+        "to": "state: done\n"
+      },
+      {
+        "in": "example/work-plans/sign.md",
+        "from": "state: open\n",
+        "to": "state: done\n"
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "state: live\n",
         "to": "state: done\n"
       }
     ]
@@ -337,6 +361,972 @@
             "in": "example/delivery-plans/book.md",
             "from": "place: 2",
             "to": "place: 1"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "stays-as-main-has-it",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "place: 1\nserves",
+              "to": "serves"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "serves:\n  - id: {shelf-serves}\n    plan: {strat}\nadvances:\n  - id: {shelf-advances}\n    criterion: {strat-c}\n",
+              "to": "restores:\n  - id: {shelf-serves}\n    thing: {thing}\n"
+            }
+          ],
+          "also": [
+            "not-agreed at example/delivery-plans/shelf.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "kind: new work\n",
+              "to": "kind: maintenance\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "place: 1\nserves",
+              "to": "serves"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "serves:\n  - id: {shelf-serves}\n    plan: {strat}\nadvances:\n  - id: {shelf-advances}\n    criterion: {strat-c}\n",
+              "to": "restores:\n  - id: {shelf-serves}\n    thing: {thing}\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "restores:\n  - id: {shelf-serves}\n    thing: {thing}\n",
+              "to": "serves:\n  - id: {shelf-serves}\n    plan: {strat}\nadvances:\n  - id: {shelf-advances}\n    criterion: {strat-c}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "serves:\n  - id: {shelf-serves}",
+              "to": "place: 1\nserves:\n  - id: {shelf-serves}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": ""
+            },
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more.md",
+              "title": "More loans"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "place: 1",
+              "to": "place: 2"
+            },
+            {
+              "agree": "example/strategic-plans/more.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    plan: {strat}\n",
+              "to": "    plan: b0000009-0000-7000-8000-000000000009\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    criterion: {strat-c}\n",
+              "to": "    criterion: b0000009-0000-7000-8000-00000000000b\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {yard-c}"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "criterion: {yard-c}",
+              "to": "criterion: 01a2b0f8-aeb2-7372-8c95-532538db634f"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "title: The first loans\n",
+              "to": "title: The first loans\nrequests:\n  - id: {new1}\n    request: {request}\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "requests:\n  - id: {new1}\n    request: {request}\n",
+              "to": "requests:\n  - id: {new1}\n    request: {request-old}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "requests:\n  - id: {new1}\n    request: {request}\n",
+              "to": "requests:\n  - id: {new1}\n    request: {request-old}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "requests:\n  - id: {new1}\n    request: {request}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "title: Put up the sign\n",
+              "to": "title: Put up the sign\nrequests:\n  - id: {new1}\n    request: {request-old}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "criteria:\n",
+              "to": "criteria:\n{{a second criterion}}"
+            }
+          ],
+          "says": {
+            "example/work-plans/label.md": "On the main branch this plan has ended with what it promised, and it stays as it was accepted. Here stands \"Each tool has a label.\" as the `criteria`, and the main branch does not have it so. The plan was accepted by its criteria. Put back what the main branch has. If the work has to change, open the plan again where its `state` allows that, or write a new plan. A criterion of new work has an `id` of its own."
+          }
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "criteria:\n",
+              "to": "criteria:\n{{a second criterion}}"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "{{a second criterion}}",
+              "to": ""
+            }
+          ],
+          "says": {
+            "example/work-plans/label.md": "On the main branch this plan has ended with what it promised, and it stays as it was accepted. The main branch has \"Each tool has a label.\" as the `criteria`, and here that is gone or changed. The plan was accepted by its criteria. Put back what the main branch has. If the work has to change, open the plan again where its `state` allows that, or write a new plan. A criterion of new work has an `id` of its own."
+          }
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "text: The page holds every tool.",
+              "to": "text: Every tool has its price and its owner."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "shows: The test of the page passes.",
+              "to": "shows: The test of the prices passes."
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "        kind: test\n",
+              "to": "        kind: tool\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: example/tests/page.test.ts\n      - id: {new5}\n        kind: observation\n        shows: Somebody reads the page.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: example/tests/page.test.ts\n      - id: {new5}\n        kind: observation\n        shows: Somebody reads the page.\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "      - id: {new5}\n        kind: observation\n        shows: Somebody reads the page.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "criteria:\n",
+              "to": "criteria:\n{{a second criterion}}"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{{a second criterion}}",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "criteria:\n",
+              "to": "criteria:\n{{a second criterion}}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md",
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "criteria:\n",
+              "to": "criteria:\n{{a second criterion}}"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "{{a second criterion}}",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "criteria:\n",
+              "to": "criteria:\n{{a second criterion}}"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": "        runs: example/scripts/pairs.ts\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "do": "all the work under the first loans is done"
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "        kind: human judgement\n        shows: Somebody who knows no owner borrows a tool.\n",
+              "to": "        kind: test\n        shows: Somebody who knows no owner borrows a tool.\n        runs: example/tests/page.test.ts\n"
+            },
+            {
+              "agree": "example/strategic-plans/first-loans.md"
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": ""
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n",
+              "to": "  - id: {new2}\n    at: 2026-02-08T09:00:00Z\n"
+            },
+            {
+              "agree": "example/strategic-plans/first-loans.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "do": "all the work under the first loans is done"
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "text: A tool can be borrowed without asking its owner.",
+              "to": "text: A tool can be borrowed by anybody."
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n",
+              "to": "  - id: {new2}\n    at: 2026-02-08T09:00:00Z\n"
+            },
+            {
+              "agree": "example/strategic-plans/first-loans.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "advances:\n",
+              "to": "advances:\n  - id: {new1}\n    criterion: {strat-c2}\n"
+            },
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {strat-c2}"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    criterion: {strat-c}\n",
+              "to": "    criterion: {strat-c2}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    criterion: {strat-c}\n",
+              "to": "    criterion: {strat-c}\n  - id: {new1}\n    criterion: {strat-c2}\n"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/shelf.md": "On the main branch this plan has started. Here stands \"A tool that is lent can be found.\" as the `criterion` in `advances`, and the main branch does not have it so. A repair may restore a criterion that finished work advanced, and the agreement to the strategic plan is to work on the criteria that were named. Put back what the main branch has. If the work is to bring about another criterion too, write another delivery plan for that. If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    criterion: {strat-c}\n",
+              "to": "    criterion: {strat-c}\n  - id: {new1}\n    criterion: {strat-c2}\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    criterion: {strat-c}\n  - id: {new1}\n    criterion: {strat-c2}\n",
+              "to": "    criterion: {strat-c}\n"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/shelf.md": "On the main branch this plan has started. The main branch has \"A tool that is lent can be found.\" as the `criterion` in `advances`, and here that is gone or changed. A repair may restore a criterion that finished work advanced, and the agreement to the strategic plan is to work on the criteria that were named. Put back what the main branch has. If the work is to bring about another criterion too, write another delivery plan for that. If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are."
+          }
+        },
+        {
+          "at": [
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "{{shelf agreed}}",
+              "to": ""
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {shelf-advances}\n",
+              "to": "  - id: {new1}\n"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "text: The page holds every tool.",
+              "to": "text: The page holds each tool."
+            }
+          ],
+          "also": [
+            "part-id-changed at example/delivery-plans/shelf.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "place: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+            "to": "restores:\n  - id: {book-serves}\n    thing: {thing}\n"
+          }
+        ],
+        [
+          {
+            "copy": "example/initiatives/borrowing.md",
+            "to": "example/initiatives/more.md",
+            "title": "More neighbours"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "priority: 1",
+            "to": "priority: 2"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "plan: {init}",
+            "to": "plan: b0000009-0000-7000-8000-000000000004"
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+          }
+        ],
+        [
+          {
+            "write": "example/work-plans/hours.md",
+            "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- A household knows before it leaves home whether the library is open.\n"
+          },
+          {
+            "in": "example/work-plans/hours.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/hours.md",
+            "from": "state: done\n",
+            "to": "state: open\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "requests:\n  - id: {new1}\n    request: {request}\n",
+            "to": "requests:\n  - id: {new2}\n    request: {request-old}\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "requests:\n  - id: {new1}\n    request: {request}\n",
+            "to": ""
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "title: Put up the sign\n",
+            "to": "title: Put up the sign\nrequests:\n  - id: {new2}\n    request: {request}\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          },
+          {
+            "mainHeldThis": true
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "answer: By name.",
+            "to": "answer: By their names."
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/label.md",
+            "from": "criteria:\n",
+            "to": "criteria:\n{{a second criterion}}"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "{{a second criterion}}",
+            "to": ""
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "state: done\n",
+            "to": "state: open\n"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "copy": "example/work-plans/label.md",
+            "to": "example/work-plans/hooks.md",
+            "title": "Count the hooks"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "            plan: {list}\n",
+            "to": "            plan: {list}\n          - id: {new1}\n            plan: b0000009-0000-7000-8000-000000000018\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n",
+            "to": "  - id: {new2}\n    at: 2026-02-08T09:00:00Z\n"
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "{{shelf agreed}}",
+            "to": ""
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "title: The shelf and its list\n",
+            "to": "title: The shelf with its list\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "# The shelf and its list\n",
+            "to": "# The shelf with its list\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "One thing that a household can use by itself.",
+            "to": "One shelf that a household can use by itself."
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "text: Nobody has used it after two open mornings.",
+            "to": "text: Nobody has used it after three open mornings."
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "text: The result of this delivery is in use.",
+            "to": "text: The shelf and its list are in use."
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "answer: By name.",
+            "to": "answer: By name, from A to Z."
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "estimate_minutes: 8\n",
+            "to": "estimate_minutes: 9\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new2}\n    request: {request}\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "criteria:\n",
+            "to": "criteria:\n{{a second criterion}}"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    criterion: {strat-c2}\n",
+            "to": "    criterion: {strat-c}\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "text: The page holds every tool.",
+            "to": "text: The page holds each tool."
           }
         ]
       ]

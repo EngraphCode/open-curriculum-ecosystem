@@ -42,8 +42,3 @@ rule:written-and-started a plan:Rule ;
   sh:severity sh:Violation .
 [] a owl:Axiom ; owl:annotatedSource rule:written-and-started ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:written ;
   plan:meansStateBecause "A plan that is only named may have no work plan at all, which is a rule of its own." .
-
-rule:started-keeps-its-kind a plan:Rule ;
-  dcterms:identifier "01a2b111-0aa2-7da0-897f-cce2cf580197" ;
-  rdfs:comment "Compares each plan of work that the main branch has as started with what it is now: the kind of the work, the plan that it serves, and what it restores." ;
-  sh:severity sh:Violation .

@@ -21,6 +21,7 @@ owl:ObjectProperty a plan:BorrowedTerm ; rdfs:comment "The type of a property wh
 owl:Ontology a plan:BorrowedTerm ; rdfs:comment "The type of the ontology itself." .
 owl:Thing a plan:BorrowedTerm ; rdfs:comment "The range of a property that leads to anything." .
 owl:allValuesFrom a plan:BorrowedTerm ; rdfs:comment "The class that holds every state of a level." .
+owl:disjointUnionOf a plan:BorrowedTerm ; rdfs:comment "The list of the six levels, of which each plan is one." .
 owl:inverseOf a plan:BorrowedTerm ; rdfs:comment "A second name for a property read backwards, which is refused." .
 owl:onProperty a plan:BorrowedTerm ; rdfs:comment "The property that a restriction on a level is about." .
 owl:unionOf a plan:BorrowedTerm ; rdfs:comment "The classes that a domain or a range joins." .

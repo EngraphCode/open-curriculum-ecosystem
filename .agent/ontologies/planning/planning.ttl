@@ -161,53 +161,59 @@ plan:Step a owl:Class ;
   skos:definition "One action of a job card, with what holds before it and after it."@en ;
   rdfs:subClassOf plan:Part .
 
+plan:Link a owl:Class ;
+  dcterms:identifier "01a2b15f-8f58-7269-b705-9ec48a05cde5" ;
+  rdfs:label "Link"@en ;
+  skos:definition "A part that says no more than where it leads. What it says is changed where it leads elsewhere, whatever its `id` is."@en ;
+  rdfs:subClassOf plan:Part .
+
 plan:PlanLink a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-781a-ac06-4fc02c3195f2" ;
   rdfs:label "Link to a plan"@en ;
   skos:definition "One link from a plan, or from a part of one, to another plan."@en ;
-  rdfs:subClassOf plan:Part .
+  rdfs:subClassOf plan:Link .
 
 plan:CriterionLink a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-725f-8353-5c67cec1e82a" ;
   rdfs:label "Link to a criterion"@en ;
   skos:definition "One link from a plan to a criterion."@en ;
-  rdfs:subClassOf plan:Part .
+  rdfs:subClassOf plan:Link .
 
 plan:StoppingCriterionLink a owl:Class ;
   dcterms:identifier "01a2aea2-f829-74e5-b1b8-e9f226a4629b" ;
   rdfs:label "Link to a stopping criterion"@en ;
   skos:definition "One link from a checkpoint to a stopping criterion."@en ;
-  rdfs:subClassOf plan:Part .
+  rdfs:subClassOf plan:Link .
 
 plan:PullRequestLink a owl:Class ;
   dcterms:identifier "01a2aea2-f82a-779e-8adb-3ce306a20757" ;
   rdfs:label "Link to a pull request"@en ;
   skos:definition "One link from a checkpoint to a pull request."@en ;
-  rdfs:subClassOf plan:Part .
+  rdfs:subClassOf plan:Link .
 
 plan:RestoredLink a owl:Class ;
   dcterms:identifier "01a2aeb8-0b0c-7707-8fb5-1405408464d8" ;
   rdfs:label "Link to what upkeep restores"@en ;
   skos:definition "One link from a plan to a criterion, or to a thing in use."@en ;
-  rdfs:subClassOf plan:Part .
+  rdfs:subClassOf plan:Link .
 
 plan:RequestLink a owl:Class ;
   dcterms:identifier "01a2b0de-6d9b-7754-8ac9-bbaa703885c3" ;
   rdfs:label "Link to a request"@en ;
   skos:definition "One link from a plan to a request."@en ;
-  rdfs:subClassOf plan:Part .
+  rdfs:subClassOf plan:Link .
 
 plan:RecordLink a owl:Class ;
   dcterms:identifier "01a2aea2-f82a-7ada-ba53-b287adaa6f77" ;
   rdfs:label "Link to a decision record"@en ;
   skos:definition "One link from a plan to a decision record."@en ;
-  rdfs:subClassOf plan:Part .
+  rdfs:subClassOf plan:Link .
 
 plan:FileLink a owl:Class ;
   dcterms:identifier "01a2aea2-f82a-7060-9382-2603a8ff3e85" ;
   rdfs:label "Link to a file"@en ;
   skos:definition "One link from a plan to a file, or to a folder, of a repository."@en ;
-  rdfs:subClassOf plan:Part .
+  rdfs:subClassOf plan:Link .
 
 plan:Version a owl:Class ;
   dcterms:identifier "01a2ae99-3b94-7b0b-8dfa-0f90e1ada81e" ;
@@ -1561,3 +1567,233 @@ plan:workPlanOpenToStopped plan:asksFor plan:hisYesAgain .
 plan:jobCardNewToOpen a plan:AllowedStep ; dcterms:identifier "01a2b0fd-b000-7cd1-895b-617697dbe237" ; plan:ofLevel plan:JobCard ; plan:fromState plan:new ; plan:toState plan:open .
 plan:jobCardNewToDone a plan:AllowedStep ; dcterms:identifier "01a2b0fd-b000-7a4c-8e40-f84a61e07204" ; plan:ofLevel plan:JobCard ; plan:fromState plan:new ; plan:toState plan:done .
 plan:jobCardOpenToDone a plan:AllowedStep ; dcterms:identifier "01a2b0fd-b000-7d54-8312-1d4928ebb56d" ; plan:ofLevel plan:JobCard ; plan:fromState plan:open ; plan:toState plan:done .
+
+# ---------------- from when each property stays as the main branch has it
+
+plan:Staying a owl:Class ;
+  dcterms:identifier "01a2b15f-8f59-7963-96d8-e95251fa6eea" ;
+  rdfs:label "Staying"@en ;
+  skos:definition "From when one property of a plan, of a criterion, of a proof or of an entry of `requests` stays as the main branch has it. Each has one line for each class that can hold it, and one that has none is refused."@en ;
+  rdfs:subClassOf plan:ListedValue .
+
+plan:Moment a owl:Class ;
+  dcterms:identifier "01a2b15f-8f59-7453-af79-a4f311b90b9b" ;
+  rdfs:label "Moment"@en ;
+  skos:definition "From when a property stays as the main branch has it."@en ;
+  rdfs:subClassOf plan:ListedValue .
+
+plan:always a plan:Moment ;
+  dcterms:identifier "01a2b15f-8f59-7067-90b6-f1ba2c92a764" ;
+  rdfs:label "always"@en ;
+  skos:definition "From when the main branch has it, whatever the state of the plan."@en .
+
+plan:onceStarted a plan:Moment ;
+  dcterms:identifier "01a2b15f-8f59-7b56-b150-4b0e0881b7a0" ;
+  rdfs:label "once started"@en ;
+  skos:definition "From when the main branch has the plan in a state that counts as started, ended ones included."@en .
+
+plan:onceEnded a plan:Moment ;
+  dcterms:identifier "01a2b15f-8f59-7280-b23c-d9fae5d9695e" ;
+  rdfs:label "once ended"@en ;
+  skos:definition "While the plan has ended with what it promised, there and here. A plan that was dropped was not accepted, and one that is opened again may change."@en .
+
+plan:never a plan:Moment ;
+  dcterms:identifier "01a2b15f-8f59-7497-9895-9d35b1ddb30f" ;
+  rdfs:label "never"@en ;
+  skos:definition "It may change at any time, as far as the comparison with the main branch goes."@en .
+
+plan:ofProperty a owl:ObjectProperty ;
+  dcterms:identifier "01a2b15f-8f59-7f30-8016-dcf540411b6e" ;
+  rdfs:label "of property"@en ;
+  skos:definition "The property that the line is about."@en ;
+  rdfs:domain plan:Staying ;
+  rdfs:range rdf:Property .
+
+plan:ofHolder a owl:ObjectProperty ;
+  dcterms:identifier "01a2b15f-8f59-72f6-8cc7-f8a00a0382da" ;
+  rdfs:label "of holder"@en ;
+  skos:definition "A class for which alone the line holds. A line without one is for every class that can have the property."@en ;
+  rdfs:domain plan:Staying ;
+  rdfs:range owl:Class .
+
+plan:staysFrom a owl:ObjectProperty ;
+  dcterms:identifier "01a2b15f-8f59-7160-9796-969a846e9188" ;
+  rdfs:label "stays from"@en ;
+  skos:definition "From when it stays."@en ;
+  rdfs:domain plan:Staying ;
+  rdfs:range plan:Moment .
+
+plan:fieldName a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b163-3da2-7173-8ec1-044b1793f060" ;
+  rdfs:label "field name"@en ;
+  skos:definition "What stays, as an author knows it."@en ;
+  rdfs:domain plan:Staying ;
+  rdfs:range xsd:string .
+
+plan:staysBecause a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b15f-8f59-74c3-bd3d-c4f15cba99aa" ;
+  rdfs:label "stays because"@en ;
+  skos:definition "Why it stays from then, or why it may change."@en ;
+  rdfs:domain plan:Staying ;
+  rdfs:range xsd:string .
+
+plan:whenLate a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b15f-8f59-7b9c-9bbe-5d097647239b" ;
+  rdfs:label "when late"@en ;
+  skos:definition "What somebody does who wants to change it when it already stays."@en ;
+  rdfs:domain plan:Staying ;
+  rdfs:range xsd:string .
+
+# The `plan:fieldName` of a line is the field as its author knows it. The rule `stays-as-main-has-it` compares each that ever stays.
+
+# Always.
+
+plan:toRequestStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7e84-bcd9-400009b3f095" ; plan:ofProperty plan:toRequest ; plan:staysFrom plan:always ;
+  plan:fieldName "`request` of an entry of `requests`" ;
+  plan:staysBecause "An entry keeps the request that it leads to, so that a request which a plan no longer answers is seen." ;
+  plan:whenLate "Take the entry out if the plan does not answer that request. For the other request write an entry of its own, with `id: new`." .
+
+# Once the plan has started.
+
+plan:workKindStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-758f-821d-62072f85ec3b" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;
+  plan:fieldName "`kind`" ;
+  plan:staysBecause "The limits, the order and the agreement to the work rest on the kind of the work." ;
+  plan:whenLate "If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right." .
+plan:servesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7223-a128-3dce8190d5d0" ; plan:ofProperty plan:serves ; plan:ofHolder plan:DeliveryPlan , plan:WorkPlan , plan:JobCard ; plan:staysFrom plan:onceStarted ;
+  plan:fieldName "`plan` in `serves`" ;
+  plan:staysBecause "The limits count started work under the plan that it serves, and the agreement to that plan covers it." ;
+  plan:whenLate "To split a plan, move only what has not started to the new one. If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are." .
+plan:restoresStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-708e-a9de-2372be9e336b" ; plan:ofProperty plan:restores ; plan:staysFrom plan:onceStarted ;
+  plan:fieldName "`criterion` or `thing` in `restores`" ;
+  plan:staysBecause "What a repair restores says whether it needs an agreement, and how often one thing was repaired." ;
+  plan:whenLate "If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are." .
+plan:advancesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7941-a074-b7d596a34724" ; plan:ofProperty plan:advances ; plan:staysFrom plan:onceStarted ;
+  plan:fieldName "`criterion` in `advances`" ;
+  plan:staysBecause "A repair may restore a criterion that finished work advanced, and the agreement to the strategic plan is to work on the criteria that were named." ;
+  plan:whenLate "If the work is to bring about another criterion too, write another delivery plan for that. If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are." .
+
+# Once the plan has ended with what it promised.
+
+plan:hasCriterionStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7194-9267-c934150bba4d" ; plan:ofProperty plan:hasCriterion ; plan:staysFrom plan:onceEnded ;
+  plan:fieldName "`criteria`" ;
+  plan:staysBecause "The plan was accepted by its criteria." ;
+  plan:whenLate "If the work has to change, open the plan again where its `state` allows that, or write a new plan. A criterion of new work has an `id` of its own." .
+plan:textStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-79de-9193-46bf8d2f8a86" ; plan:ofProperty plan:text ; plan:ofHolder plan:Criterion ; plan:staysFrom plan:onceEnded ;
+  plan:fieldName "`text` of a criterion" ;
+  plan:staysBecause "The plan was accepted by these words." ;
+  plan:whenLate "A slip of spelling stays as it is. If the work has to change, open the plan again where its `state` allows that, or write a new plan." .
+plan:hasProofStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7c9d-8d20-656f3c7246ed" ; plan:ofProperty plan:hasProof ; plan:staysFrom plan:onceEnded ;
+  plan:fieldName "`proofs` of a criterion" ;
+  plan:staysBecause "The plan was accepted by its proofs." ;
+  plan:whenLate "If the work has to change, open the plan again where its `state` allows that, or write a new plan." .
+plan:proofKindStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-76f3-82f5-648c92188e57" ; plan:ofProperty plan:proofKind ; plan:staysFrom plan:onceEnded ;
+  plan:fieldName "`kind` of a proof" ;
+  plan:staysBecause "The plan was accepted by proofs of this kind." ;
+  plan:whenLate "If the work has to change, open the plan again where its `state` allows that, or write a new plan." .
+plan:showsStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-76d9-858d-beb658e6a215" ; plan:ofProperty plan:shows ; plan:staysFrom plan:onceEnded ;
+  plan:fieldName "`shows` of a proof" ;
+  plan:staysBecause "The plan was accepted by what its proofs show." ;
+  plan:whenLate "A slip of spelling stays as it is. If the work has to change, open the plan again where its `state` allows that, or write a new plan." .
+plan:runsStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7487-bcaf-3677f5a1f4a4" ; plan:ofProperty plan:runs ; plan:staysFrom plan:onceEnded ;
+  plan:fieldName "`runs` of a proof" ;
+  plan:staysBecause "The file was there when the plan was accepted." ;
+  plan:whenLate "The path of a file that has moved or gone since stays too: git shows where it went. If the work has to change, open the plan again where its `state` allows that, or write a new plan." .
+
+# Never. What another rule holds it to is said here.
+
+plan:servesAboveStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-757e-a40f-10b930576baa" ; plan:ofProperty plan:serves ; plan:ofHolder plan:Initiative , plan:StrategicPlan ; plan:staysFrom plan:never ;
+  plan:staysBecause "A strategic plan may go over to another initiative, and an initiative stays under the vision of its repository. Where the human engineer agreed to the plan, the agreement covers it." .
+plan:hasVersionStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-78a5-a695-b8b23f3e775d" ; plan:ofProperty plan:hasVersion ; plan:staysFrom plan:never ;
+  plan:staysBecause "The program makes it anew from each text." .
+plan:visionOfStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7ef0-835e-edfa15dc4075" ; plan:ofProperty plan:visionOf ; plan:staysFrom plan:never ;
+  plan:staysBecause "`vision-of-another` compares it with the repository that holds the file." .
+plan:hasStoppingCriterionStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7f1d-8e37-9fc1837040d6" ; plan:ofProperty plan:hasStoppingCriterion ; plan:staysFrom plan:never ;
+  plan:staysBecause "What would show that the work is not worth finishing is learnt as the work goes. Where the human engineer agreed to the plan, the agreement covers it." .
+plan:hasAgreementStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-77f9-9bcb-ee7a17202f5a" ; plan:ofProperty plan:hasAgreement ; plan:staysFrom plan:never ;
+  plan:staysBecause "A later agreement takes the place of an earlier one. `agreement-replaced` refuses one that is changed, moved or only taken out." .
+plan:hasDecisionRecordStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-75c5-a2aa-2c95363aa055" ; plan:ofProperty plan:hasDecisionRecord ; plan:staysFrom plan:never ;
+  plan:staysBecause "A record may be written while the work goes on, or after it." .
+plan:answersRequestStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-75f7-a5d3-1a59b71aa214" ; plan:ofProperty plan:answersRequest ; plan:staysFrom plan:never ;
+  plan:staysBecause "A plan is found to answer a request, or not to, at any time. Where an entry leads has a line of its own." .
+plan:hasDocumentStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-788f-a374-f915a76d2626" ; plan:ofProperty plan:hasDocument ; plan:staysFrom plan:never ;
+  plan:staysBecause "A document may be written, moved or found to matter at any time." .
+plan:findsFirstStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-791a-8fc8-0cbb1ab5eff0" ; plan:ofProperty plan:findsFirst ; plan:staysFrom plan:never ;
+  plan:staysBecause "What there is to read may move, and more of it is found." .
+plan:updatesAfterStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-778d-9750-b824d54c88b2" ; plan:ofProperty plan:updatesAfter ; plan:staysFrom plan:never ;
+  plan:staysBecause "What has to be brought up to date is found as the work goes." .
+plan:hasDecisionStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7b12-96e2-54f63a9a08a9" ; plan:ofProperty plan:hasDecision ; plan:staysFrom plan:never ;
+  plan:staysBecause "A question may come up, and an answer may be made clearer, while the work goes on." .
+plan:hasCheckpointStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7075-9751-0b4a29c2d17a" ; plan:ofProperty plan:hasCheckpoint ; plan:staysFrom plan:never ;
+  plan:staysBecause "The checkpoints follow the stages and the pull requests, which change as jobs are split. Where the human engineer agreed to the plan, the agreement covers them." .
+plan:hasStageStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7b24-b91d-0bb4a30c656c" ; plan:ofProperty plan:hasStage ; plan:staysFrom plan:never ;
+  plan:staysBecause "A job may be split, added or dropped while the plan is under way. Where the human engineer agreed to the plan, the agreement covers them." .
+plan:hasStepStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7f83-a1d0-23f62da1b144" ; plan:ofProperty plan:hasStep ; plan:staysFrom plan:never ;
+  plan:staysBecause "Nothing in a job card changes but its `state`, which `card-never-changed` sees to." .
+plan:leavesUnmetStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7c18-a4a1-1f0654a24fac" ; plan:ofProperty plan:leavesUnmet ; plan:staysFrom plan:never ;
+  plan:staysBecause "That a criterion was missed may be seen only after the plan was stopped." .
+plan:waitsForStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7481-98d5-02866a64e3c9" ; plan:ofProperty plan:waitsFor ; plan:staysFrom plan:never ;
+  plan:staysBecause "The order is looked at again as the work goes, and a wait is found or falls away." .
+plan:sharesInterfaceWithStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-77a4-b006-760fc8ac1f76" ; plan:ofProperty plan:sharesInterfaceWith ; plan:staysFrom plan:never ;
+  plan:staysBecause "That two plans meet is found as either is worked on." .
+plan:conflictsWithStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7dcb-8866-13afc2253d07" ; plan:ofProperty plan:conflictsWith ; plan:staysFrom plan:never ;
+  plan:staysBecause "That two plans are in each other's way is found as either is worked on." .
+plan:hasThemeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7741-8811-bfb7df15e761" ; plan:ofProperty plan:hasTheme ; plan:staysFrom plan:never ;
+  plan:staysBecause "The list of themes changes, and says nothing of what was promised." .
+plan:stateStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-73d2-a6d9-8f8486dab4a2" ; plan:ofProperty plan:state ; plan:staysFrom plan:never ;
+  plan:staysBecause "It is there to change. `step-not-declared` holds each change to the steps that are allowed." .
+plan:titleStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-775d-8cc8-4d39d911d857" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;
+  plan:staysBecause "The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`." .
+plan:priorityStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7fa6-9a0a-e3792f094848" ; plan:ofProperty plan:priority ; plan:staysFrom plan:never ;
+  plan:staysBecause "It is one order over all initiatives, and is set again when one comes or ends." .
+plan:placeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7617-8be8-fb3ecaaa7028" ; plan:ofProperty plan:place ; plan:staysFrom plan:never ;
+  plan:staysBecause "It is set again when a plan comes, goes or is moved in the order." .
+plan:appetiteStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-796b-8924-40019568d771" ; plan:ofProperty plan:appetite ; plan:staysFrom plan:never ;
+  plan:staysBecause "It may be lowered at any time. `appetite-raised` refuses one that is raised." .
+plan:whyStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7b4a-be5b-3b67102806fd" ; plan:ofProperty plan:why ; plan:staysFrom plan:never ;
+  plan:staysBecause "The reason may be made clearer, and goes when work is taken up again." .
+plan:reconsiderWhenStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7bb5-9080-ff9e971a0e53" ; plan:ofProperty plan:reconsiderWhen ; plan:staysFrom plan:never ;
+  plan:staysBecause "What would change the decision may be seen better later." .
+plan:advisoryStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7d2d-8612-26c0cd2d750f" ; plan:ofProperty plan:advisory ; plan:staysFrom plan:never ;
+  plan:staysBecause "One advisory may be known by several numbers and addresses. What it exposes stands in `restores`, which stays." .
+plan:estimateMinutesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7cb7-a214-daa22d82bba6" ; plan:ofProperty plan:estimateMinutes ; plan:staysFrom plan:never ;
+  plan:staysBecause "An estimate is made better as more is known." .
+plan:writesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-77e2-8ffe-68c5cd8723ef" ; plan:ofProperty plan:writes ; plan:staysFrom plan:never ;
+  plan:staysBecause "The files that a job changes are found as it is done." .
+plan:theVisionStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7222-838e-12a49a75dd52" ; plan:ofProperty plan:theVision ; plan:staysFrom plan:never ;
+  plan:staysBecause "It is changed when it is seen better, and is then agreed again." .
+plan:theChangeWantedStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7478-9903-f4e5a17e9c1d" ; plan:ofProperty plan:theChangeWanted ; plan:staysFrom plan:never ;
+  plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
+plan:forWhomStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7f61-b316-a1853a17c91c" ; plan:ofProperty plan:forWhom ; plan:staysFrom plan:never ;
+  plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
+plan:howSeenStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7cc3-a456-548f8b1b6ca7" ; plan:ofProperty plan:howSeen ; plan:staysFrom plan:never ;
+  plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
+plan:outcomeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7431-8f95-007ce42ac463" ; plan:ofProperty plan:outcome ; plan:staysFrom plan:never ;
+  plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
+plan:whoGainsStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7647-a981-8c0c55b3f6fd" ; plan:ofProperty plan:whoGains ; plan:staysFrom plan:never ;
+  plan:staysBecause "More people may be found who gain. Where the human engineer agreed to the plan, the agreement covers it." .
+plan:intentStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-79ea-8741-380339814a71" ; plan:ofProperty plan:intent ; plan:staysFrom plan:never ;
+  plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
+plan:jobStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-76cc-b379-bf4a52409ae3" ; plan:ofProperty plan:job ; plan:staysFrom plan:never ;
+  plan:staysBecause "The words may be made clearer. What the job promised stands in its criteria." .
+plan:summaryStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-722b-a8da-dbb446c0345e" ; plan:ofProperty plan:summary ; plan:staysFrom plan:never ;
+  plan:staysBecause "The words may be made clearer. What the plan promised stands in its criteria." .
+plan:pageHeadingStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7d74-ae66-404b11aa092d" ; plan:ofProperty plan:pageHeading ; plan:staysFrom plan:never ;
+  plan:staysBecause "It is the title, which may be made clearer." .
+plan:lineCountStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7596-8eaa-1996c52a2af1" ; plan:ofProperty plan:lineCount ; plan:staysFrom plan:never ;
+  plan:staysBecause "The program counts it." .
+plan:characterCountStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7738-a094-09c074b6b35a" ; plan:ofProperty plan:characterCount ; plan:staysFrom plan:never ;
+  plan:staysBecause "The program counts it." .
+plan:frontMatterCountStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7825-8158-2570d9b59adf" ; plan:ofProperty plan:frontMatterCount ; plan:staysFrom plan:never ;
+  plan:staysBecause "The program counts it." .
+plan:frontMatterCommentCountStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7f09-a038-b52f531483c2" ; plan:ofProperty plan:frontMatterCommentCount ; plan:staysFrom plan:never ;
+  plan:staysBecause "The program counts it." .
+plan:tickedBoxCountStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-743c-a955-03e086127bcd" ; plan:ofProperty plan:tickedBoxCount ; plan:staysFrom plan:never ;
+  plan:staysBecause "The program counts it." .
+plan:idBeforeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7a8b-948e-a20b84ab77cc" ; plan:ofProperty plan:idBefore ; plan:staysFrom plan:never ;
+  plan:staysBecause "The program finds it in git." .
+plan:readFromStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-718c-8861-9e30b1cf409f" ; plan:ofProperty plan:readFrom ; plan:staysFrom plan:never ;
+  plan:staysBecause "A plan may move to another repository, and keeps its `id`." .
+plan:filePathStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-713d-a983-050ccdfac146" ; plan:ofProperty plan:filePath ; plan:staysFrom plan:never ;
+  plan:staysBecause "A plan may move to another file, and keeps its `id`." .
+plan:mustEndBeforeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-747e-89f7-c3f469582d2f" ; plan:ofProperty plan:mustEndBefore ; plan:staysFrom plan:never ;
+  plan:staysBecause "No plan states it. It follows from the waits and the stages." .

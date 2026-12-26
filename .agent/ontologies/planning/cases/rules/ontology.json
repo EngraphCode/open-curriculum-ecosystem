@@ -274,7 +274,7 @@
           {
             "ontology": "planning.ttl",
             "from": "# ---------------- the sections of a page\n",
-            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\n# ---------------- the sections of a page\n"
+            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
           },
           {
             "ontology": "vision.ttl",
@@ -2380,6 +2380,471 @@
             "ontology": "planning.ttl",
             "from": "plan:RepositoryList a owl:Class ;",
             "to": "plan:aList a plan:RepositoryList ; plan:listOf \"example\" ; plan:readWith \"example\" .\n\nplan:RepositoryList a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ontology-stays",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#colour)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "# ---------------- the sections of a page\n",
+              "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\n# ---------------- the sections of a page\n"
+            },
+            {
+              "ontology": "vision.ttl",
+              "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
+              "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:colour"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKind)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#title)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#runs)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:runsStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7487-bcaf-3677f5a1f4a4\" ; plan:ofProperty plan:runs ; plan:staysFrom plan:onceEnded ;\n  plan:fieldName \"`runs` of a proof\" ;\n  plan:staysBecause \"The file was there when the plan was accepted.\" ;\n  plan:whenLate \"The path of a file that has moved or gone since stays too: git shows where it went. If the work has to change, open the plan again where its `state` allows that, or write a new plan.\" .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#toRequest)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:toRequestStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7e84-bcd9-400009b3f095\" ; plan:ofProperty plan:toRequest ; plan:staysFrom plan:always ;\n  plan:fieldName \"`request` of an entry of `requests`\" ;\n  plan:staysBecause \"An entry keeps the request that it leads to, so that a request which a plan no longer answers is seen.\" ;\n  plan:whenLate \"Take the entry out if the plan does not answer that request. For the other request write an entry of its own, with `id: new`.\" .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#serves)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:servesStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7223-a128-3dce8190d5d0\" ; plan:ofProperty plan:serves ; plan:ofHolder plan:DeliveryPlan , plan:WorkPlan , plan:JobCard ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`plan` in `serves`\" ;\n  plan:staysBecause \"The limits count started work under the plan that it serves, and the agreement to that plan covers it.\" ;\n  plan:whenLate \"To split a plan, move only what has not started to the new one. If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are.\" .\n",
+              "to": "plan:servesStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-7223-a128-3dce8190d5d0\" ; plan:ofProperty plan:serves ; plan:ofHolder plan:DeliveryPlan , plan:WorkPlan ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`plan` in `serves`\" ;\n  plan:staysBecause \"The limits count started work under the plan that it serves, and the agreement to that plan covers it.\" ;\n  plan:whenLate \"To split a plan, move only what has not started to the new one. If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#titleAgain)",
+            "in no plan (https://example.org/oce/planning#titleStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\n",
+              "to": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\nplan:titleAgain a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#servesStays)",
+            "in no plan (https://example.org/oce/planning#servesAboveStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:servesAboveStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-757e-a40f-10b930576baa\" ; plan:ofProperty plan:serves ; plan:ofHolder plan:Initiative , plan:StrategicPlan ; plan:staysFrom plan:never ;\n  plan:staysBecause \"A strategic plan may go over to another initiative, and an initiative stays under the vision of its repository. Where the human engineer agreed to the plan, the agreement covers it.\" .\n",
+              "to": "plan:servesAboveStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-757e-a40f-10b930576baa\" ; plan:ofProperty plan:serves ; plan:ofHolder plan:WorkPlan , plan:Initiative , plan:StrategicPlan ; plan:staysFrom plan:never ;\n  plan:staysBecause \"A strategic plan may go over to another initiative, and an initiative stays under the vision of its repository. Where the human engineer agreed to the plan, the agreement covers it.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#text)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:textStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-79de-9193-46bf8d2f8a86\" ; plan:ofProperty plan:text ; plan:ofHolder plan:Criterion ; plan:staysFrom plan:onceEnded ;\n  plan:fieldName \"`text` of a criterion\" ;\n  plan:staysBecause \"The plan was accepted by these words.\" ;\n  plan:whenLate \"A slip of spelling stays as it is. If the work has to change, open the plan again where its `state` allows that, or write a new plan.\" .\n",
+              "to": ""
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#titleAgain)",
+            "in no plan (https://example.org/oce/planning#titleStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\n",
+              "to": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\nplan:titleAgain a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:title ; plan:ofHolder plan:WorkPlan ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "# ---------------- the sections of a page\n",
+            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
+          },
+          {
+            "ontology": "vision.ttl",
+            "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
+            "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:colour"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+            "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:ofHolder plan:DeliveryPlan , plan:WorkPlan , plan:JobCard ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "staying-whole",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ],
+          "also": [
+            "ontology-stays at in no plan (https://example.org/oce/planning#workKind)"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind , plan:holds ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted , plan:onceEnded ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:done ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" , \"It does.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \" \" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" , \"Ask.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \" \" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" , \"kinds\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#titleStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\n",
+              "to": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" ;\n  plan:whenLate \"Ask.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#titleStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" .\n",
+              "to": "plan:titleStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-775d-8cc8-4d39d911d857\" ; plan:ofProperty plan:title ; plan:staysFrom plan:never ;\n  plan:staysBecause \"The `id` says which plan it is, so the title may be made clearer. `id-reused` refuses another plan under the same `id`.\" ;\n  plan:fieldName \"title\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ; plan:priority 1 ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#workKindStays)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+              "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" .\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n",
+            "to": "plan:workKindStays a plan:Staying ; dcterms:identifier \"01a2b15f-8f59-758f-821d-62072f85ec3b\" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceEnded ;\n  plan:fieldName \"`kind`\" ;\n  plan:staysBecause \"The limits, the order and the agreement to the work rest on the kind of the work.\" ;\n  plan:whenLate \"If it was wrong from the start, make the plan `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right.\" .\n"
           },
           {
             "stampOntology": true

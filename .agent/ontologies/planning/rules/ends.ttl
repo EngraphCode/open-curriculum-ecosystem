@@ -8,7 +8,7 @@
 
 rule:accepted-stays a plan:Rule ;
   dcterms:identifier "01a2b12c-9905-73a3-b487-e76772b9b73b" ;
-  rdfs:comment "Compares the criteria of each plan that has ended with what it promised with those that the main branch has for the same plan: the text of each, and what each of its proofs is and shows. Where the main branch has the plan as ended already, it compares the path of each proof too." ;
+  rdfs:comment "Compares the criteria of each plan that ends here with what it promised with those that the main branch has for the same plan: the text of each, and what each of its proofs is and shows." ;
   sh:severity sh:Violation .
 
 rule:enters-with-nothing a plan:Rule ;

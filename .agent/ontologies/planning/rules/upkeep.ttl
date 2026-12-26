@@ -13,5 +13,5 @@ rule:repair-of-paused a plan:Rule ;
 
 rule:restores-accepted a plan:Rule ;
   dcterms:identifier "01a2b0f1-8755-746c-8afa-58379bb04b3e" ;
-  rdfs:comment "Looks, for each criterion of a strategic plan that something restores, whether that plan is done, or whether a delivery plan that is done advanced the criterion. A repair that was dropped, or that has ended and had ended on the main branch already, is passed over. What a delivery plan that had ended there adds to its advances afterwards does not count." ;
+  rdfs:comment "Looks, for each criterion of a strategic plan that something restores, whether that plan is done, or whether a delivery plan that is done advanced the criterion. A repair that was dropped, or that has ended and had ended on the main branch already, is passed over." ;
   sh:severity sh:Violation .

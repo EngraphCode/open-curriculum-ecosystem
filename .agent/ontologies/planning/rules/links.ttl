@@ -36,11 +36,6 @@ rule:path-to-vision a plan:Rule ;
   rdfs:comment "Follows the path up from each plan, by what it serves and by what it restores, and looks for a vision at its end. A thing in use leads to the vision of the repository that holds it." ;
   sh:severity sh:Violation .
 
-rule:request-link-changed a plan:Rule ;
-  dcterms:identifier "01a2b112-4714-7749-8645-b2b4778e962a" ;
-  rdfs:comment "Compares the request that each entry of `requests` leads to with the one that the entry with the same id leads to on the main branch, in whichever plan it stands." ;
-  sh:severity sh:Violation .
-
 rule:request-not-there a plan:Rule ;
   dcterms:identifier "01a2b10b-6091-7872-8615-cadcb36b193b" ;
   rdfs:comment "Looks in the registers that were read for each request that a plan names. Where none was read it says nothing, and the answer `requests-not-looked-up` names each." ;

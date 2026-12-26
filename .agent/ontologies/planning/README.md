@@ -73,7 +73,7 @@ The families of the rules that are queries:
 | `ids`          | Ids and versions                                                     |
 | `links`        | What a plan serves, up to the vision, and what it belongs to         |
 | `ontology`     | The ontology itself                                                  |
-| `main`         | What has to stay on the main branch                                  |
+| `main`         | What has to stay on the main branch, and as it is there              |
 | `order`        | What comes before what: waits and places in an order                 |
 | `paths`        | The files that a plan names, and where the plan itself is            |
 | `repositories` | Which repositories a run reads together                              |
@@ -98,6 +98,28 @@ rule and one state, so a state that is added needs a reason too. The rule `state
 Each step from one state to another that a plan may take is a `plan:AllowedStep` in `planning.ttl`, from `plan:new` too.
 The rule `step-not-declared` refuses every other: a step is allowed by a line there, and by no change of a rule.
 No initiative, strategic plan or delivery plan ends in the change that brings it in. A work plan and a job card may.
+
+## From when a property stays
+
+For each property of a plan, a criterion or a proof, and for the `request` of an entry of `requests`, a `plan:Staying`
+in `planning.ttl` says from when it stays as the main branch has it, with the reason:
+
+| Moment             | It is compared                                                                 |
+| ------------------ | ------------------------------------------------------------------------------ |
+| `plan:always`      | From when the main branch has it                                               |
+| `plan:onceStarted` | Where the main branch has the plan as started, also where it is opened again   |
+| `plan:onceEnded`   | Where the plan has ended with what it promised, both there and here            |
+| `plan:never`       | Not by this. The reason names another rule where one holds it to something     |
+
+The one rule `stays-as-main-has-it` compares them all, and its message says the `plan:whenLate` of the line. Of a link it
+compares where the link leads, and not its `id`. The rule `ontology-stays` refuses a property that has no line, so whoever
+adds one decides. A line that is not for every class that has the property names its classes with `plan:ofHolder`. Write no
+rule for one property that stays: change its line.
+
+Three things are no matter of one property and one moment, and have a rule of their own. `accepted-stays` holds a plan, in
+the change that ends it, to the criteria that the main branch has. `not-agreed` asks for an agreement to work that is
+called the answer to an advisory, or a bug fix, and that the main branch has as work which needs it, also before it starts.
+`started-left-main` keeps the plan itself.
 
 ## Comparing two texts of a plan
 

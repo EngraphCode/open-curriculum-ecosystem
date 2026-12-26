@@ -394,6 +394,106 @@
               "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000030\n    thing: {thing}"
             }
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book is upkeep of a thing in use"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: maintenance\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book is upkeep of a thing in use"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: maintenance\n",
+              "to": "kind: bug fix\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: bug fix\nrestores:\n  - id: {book-serves}\n    thing: {thing}\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+              "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    criterion: {strat-c2}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    criterion: {strat-c2}\n",
+              "to": "    thing: {thing}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "do": "a second work plan like that of the list"
+            },
+            {
+              "do": "that work plan is maintenance that he agreed"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}"
+            }
+          ],
+          "also": [
+            "agreement-replaced at example/work-plans/alone.md"
+          ]
         }
       ],
       "twins": [
@@ -536,6 +636,57 @@
             "in": "example/work-plans/more.md",
             "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000030\n    plan: {book}",
             "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000030\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+            "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    text: Nobody has used it after two open mornings.\n",
+            "to": "    text: Nobody has used it after two open mornings.\n{{agreed again}}"
+          },
+          {
+            "agree": "example/delivery-plans/book.md"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "kind: new work\nplace: 2\nserves:\n  - id: {book-serves}\n    plan: {strat}\nadvances:\n  - id: {book-advances}\n    criterion: {strat-c2}\n",
+            "to": "kind: critical advisory\nrestores:\n  - id: {book-serves}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "title: The loans book\n",
+            "to": "title: The book of loans\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "# The loans book\n",
+            "to": "# The book of loans\n"
+          }
+        ],
+        [
+          {
+            "do": "the notice of opening hours gets its line on Saturday back"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/hours.md",
+            "from": "kind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\n",
+            "to": "kind: critical advisory\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
           }
         ]
       ]

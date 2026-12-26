@@ -30,6 +30,25 @@ rule:state-step-no-other a sh:NodeShape ;
   sh:severity sh:Violation ;
   sh:message "Of a step only its level, its two states and what it asks for are said. The ontology is at fault, and no plan." .
 
+# When a property stays.
+
+rule:staying-whole a sh:NodeShape ;
+  dcterms:identifier "01a2b15f-8f5a-7204-9930-a589226c9341" ;
+  rdfs:comment "Counts the property, the moment, the reason, the field's name and the advice of each line that says from when a property stays, and compares each thing that is said of it with what may be said of one." ;
+  sh:targetClass plan:Staying ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type dcterms:identifier plan:fieldName plan:ofProperty plan:ofHolder plan:staysFrom plan:staysBecause plan:whenLate ) ;
+  sh:node [ sh:property
+    [ sh:path plan:ofProperty ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path plan:staysFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:Moment ] ,
+    [ sh:path plan:staysBecause ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] ] ;
+  sh:or (
+    [ sh:property [ sh:path plan:staysFrom ; sh:hasValue plan:never ] , [ sh:path plan:whenLate ; sh:maxCount 0 ] , [ sh:path plan:fieldName ; sh:maxCount 0 ] ]
+    [ sh:property [ sh:path plan:whenLate ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] , [ sh:path plan:fieldName ; sh:minCount 1 ; sh:maxCount 1 ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A line on when a property stays has one `plan:ofProperty`, one `plan:staysFrom`, which is `plan:always`, `plan:onceStarted`, `plan:onceEnded` or `plan:never`, and one `plan:staysBecause`, in words. Unless it is `plan:never`, it has one `plan:fieldName`, the field as an author knows it, and one `plan:whenLate`, what to do in place of the change. The ontology is at fault, and no plan." .
+
 # What the program says of the marks that it makes.
 
 rule:mark-whole a sh:NodeShape ;
