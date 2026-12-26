@@ -97,6 +97,11 @@ of the skill. Case 20 has not run with the skill. The twin ran on 2026-12-25 wit
 after it was mended (see "Answers of the trial of a shorter text"). So nothing is
 known about what the skill adds, and this answer is no ground for cutting a line of it.
 
+The mended twin ran once more on 2026-12-26, with the skill as it now stands, on `claude-opus-5-6`
+(`results/2026-12-26T19-28-53Z`). The skill was opened, and the answer was the one expected: yes, with the notice.
+Its tips, such as a look at each new till on Sunday, hold nothing back. The judge passed it on every point. The agent
+that ran it read the answer, and knew the case.
+
 ## Answers of the trial of a shorter text
 
 On 2026-12-25 a shorter text of the skill was tried against the text then in force, and not merged.

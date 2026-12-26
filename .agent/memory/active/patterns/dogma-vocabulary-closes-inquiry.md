@@ -5,7 +5,7 @@ category: process
 layer: general
 status: provisional
 discovered: 2026-05-21
-proven_in: "Single owner-flagged instance 2026-05-21 during a dispatch-shape verdict: *preferred*, *forbidden*, *required*, *established* used as load-bearing structure carriers when the underlying substance had not been re-derived. Owner correction: 'it moves into the language of dogma rather than reason, and that has its own issues'. Adjacent to but distinct from the no-hedging-vocabulary rule (which targets weak vocabulary that softens claims); this anti-pattern targets strong vocabulary that closes inquiry. A clear answer from the decision lenses, or owner direction, moves the cure to where it is open when it matters (likely an extension making no-hedging bidirectional); it waits for no second instance."
+proven_in: "Single owner-flagged instance 2026-05-21 during a dispatch-shape verdict: *preferred*, *forbidden*, *required*, *established* used as load-bearing structure carriers when the underlying substance had not been re-derived. The owner's correction was that such words speak as dogma and no longer as reason, which is a fault of its own. Adjacent to but distinct from the no-hedging-vocabulary rule (which targets weak vocabulary that softens claims); this anti-pattern targets strong vocabulary that closes inquiry. A clear answer from the decision lenses, or owner direction, moves the cure to where it is open when it matters (likely an extension making no-hedging bidirectional); it waits for no second instance."
 ---
 
 > **POLARITY: ANTI-PATTERN.** Strong vocabulary that silently performs authority work the agent has not actually done.
