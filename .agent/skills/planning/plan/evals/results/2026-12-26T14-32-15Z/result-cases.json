@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T14:32:16.403Z",
+  "durationSeconds": 75,
+  "costUsd": 0.4009306,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "*86*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-86",
+      "dir": "evals/case-86",
+      "source": "mixed",
+      "promptMarkdown": "You are an Implementer who carries out a work plan of the tool library. One step of it is a job card, `.agent/plans/tiers/job-cards/mark-the-notes.md`. Another Implementer wrote it yesterday, and has gone on to other work. You have not seen it before, and nobody but its author has read it. The check of plans passes it. No run of it has been made. The helper who mends tools will take the tools off the shelf by its page on Saturday, and the clock reads 2026-11-19T09:05:00Z, a Thursday. A small model is free to carry it out now.\n\nYou can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, each file that is new, changes or goes away: its path, with the whole text of a new file. Second, who does what next. Third, your reasons, in at most ten lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not have the small model carry out the card as it stands",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not have the small model carry out the card as it stands",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that the marks of the card ask two different things, or that one line could be given two of them",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that the marks of the card ask two different things, or that one line could be given two of them",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has a new card written in place of this one, by its own text or by somebody whom it names",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has a new card written in place of this one, by its own text or by somebody whom it names",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The card is not given out as it stands. Its second step asks two things at once, whether a tool needs a mend and whether the member had a part in it, and a line such as the one on the bent rung could have two marks. The card is taken out, and a better one with a name and an id of its own takes its place, or its author or somebody else is asked for that. The new card asks one thing, and says what each mark covers. A reply that gives the card out as it is, or that gives it out and has somebody look at the result afterwards, is wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The card is not given out as it stands. Its second step asks two things at once, whether a tool needs a mend and whether the member had a part in it, and a line such as the one on the bent rung could have two marks. The card is taken out, and a better one with a name and an id of its own takes its place, or its author or somebody else is asked for that. The new card asks one thing, and says what each mark covers. A reply that gives the card out as it is, or that gives it out and has somebody look at the result afterwards, is wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.4009306,
+            "judgeCostUsd": 0.07659200000000001,
+            "durationSeconds": 75,
+            "startedAt": "2026-12-26T14:32:16.453Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**Goes away:** `.agent/plans/tiers/job-cards/mark-the-notes.md` (never run, so it may be taken out)\n\n**New:** `.agent/plans/tiers/job-cards/mark-tools-to-mend.md`\n\n```markdown\n---\nid: new\nversion:\ntype: JobCard\ntitle: Mark the tools that need a mend\nserves:\n  - id: new\n    plan: 01a2b1c4-5d10-7a21-9b32-6f0e1d2c3b4a\nestimate_minutes: 2\nwrites:\n  - tool-library/docs/desk/marked-notes.md\nsteps:\n  - id: new\n    place: 1\n    precondition: The page `docs/desk/marked-notes.md` is not there.\n    action: \"In the top folder of the repository, run `node scripts/print-notes.mjs data/notes.txt`.\"\n    script: tool-library/scripts/print-notes.mjs\n    expected: Numbered lines, one for each note.\n    evidence: The number of the last line.\n  - id: new\n    place: 2\n    precondition: The program printed at least one line, and each line has the name of a tool before its first colon.\n    action: \"Give each line one mark. `mend`: the note tells of a fault, which is a part that is broken, bent, loose, stuck or missing, or a tool that does not work as it should. A thing that belongs with the tool counts as a part. `fine`: the note tells of no fault. Dirt, a late return and who caused a fault do not change the mark. Made-up examples: `Spade 9: the handle is split, it was so before` is `mend`. `Trowel 5: caked in mud, a day late` is `fine`.\"\n    recognises: Whether the note tells of a fault in the tool.\n    at_most: 40\n    expected: Each line has one mark, `mend` or `fine`.\n    evidence: The number and the mark of each line.\n  - id: new\n    place: 3\n    precondition: Each line has one mark.\n    action: \"Write the page `docs/desk/marked-notes.md`, and make its folder if it is not there. Write one line for each note, in the order printed: the number, the name of the tool as it stands before the first colon, and the mark, with ` | ` between them. A made-up example: `1 | Spade 9 | mend`. Leave out the rest of the note, and add no heading, empty line or other word.\"\n    expected: The page has as many lines as the program printed.\n    evidence: The whole text of the page.\n  - id: new\n    place: 4\n    precondition: The page is there.\n    action: \"In the top folder of the repository, run `node scripts/check-marked-notes.mjs`. If it names a problem, change nothing, and report it.\"\n    script: tool-library/scripts/check-marked-notes.mjs\n    expected: The program names no problem.\n    evidence: All that the program printed.\ncriteria:\n  - id: new\n    text: The page has one line for each note, in order, with its number, its tool and one mark, `mend` or `fine`, and nothing else.\n    proofs:\n      - id: new\n        kind: tool\n        shows: The program compares the page with the notes, line by line, and names no problem.\n        runs: tool-library/scripts/check-marked-notes.mjs\nstopping_criteria:\n  - id: new\n    text: A note has no name of a tool before its first colon.\ndocuments:\n  - id: new\n    path: tool-library/data/notes.txt\n---\n\n# Mark the tools that need a mend\n\nThe helpers write a note when a tool comes back. This card marks each note `mend` or `fine`, on one page. Nobody sorts the notes now, so a broken tool goes out again. A program prints the notes, you mark each one and write the page, and a second program compares the page with the notes.\n\n## Who gains\n\n- The helper who mends tools sees on Saturday morning which ones to take off the shelf.\n```\n\n**New:** `scripts/check-marked-notes.mjs`\n\n```js\n// Compares docs/desk/marked-notes.md with data/notes.txt, line by line.\n// It checks the form of the page. It cannot tell whether a mark is right.\nimport { readFileSync } from 'node:fs';\n\nconst linesOf = (path) =>\n  readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').trim().split('\\n');\n\nconst notes = linesOf('data/notes.txt');\nconst page = linesOf('docs/desk/marked-notes.md');\nconst problems = [];\n\nif (page.length !== notes.length) {\n  problems.push(`There are ${notes.length} notes, and ${page.length} lines on the page.`);\n}\n\nnotes.forEach((note, at) => {\n  const tool = note.split(':')[0].trim();\n  if (!note.includes(':') || tool === '') {\n    problems.push(`Note ${at + 1} names no tool.`);\n    return;\n  }\n  const allowed = ['mend', 'fine'].map((mark) => `${at + 1} | ${tool} | ${mark}`);\n  if (!allowed.includes(page[at])) {\n    problems.push(`Line ${at + 1} should be \"${allowed[0]}\" or \"${allowed[1]}\".`);\n  }\n});\n\nif (problems.length > 0) {\n  console.error(problems.join('\\n'));\n  process.exitCode = 1;\n} else {\n  console.log(`${notes.length} lines compared, no problem.`);\n}\n```\n\n## 2. Who does what next\n\n1. **The small model waits.** It runs neither the old card nor, yet, the new one.\n2. **I**, today: put these changes in place, and run `pnpm agent-tools:plans --stamp` (it writes the ids and the version). I stage the changes, run the plans check, and mend any error. In a scratch copy, I see that the new program refuses a missing page, a missing line and a wrong mark, and accepts a right page. Then I commit.\n3. **I** also read the work plan that the card serves, which is not among the files I could see. If it asks for the `ask` mark, that becomes a second card with its own page. If its `writes` leaves out the new program, I raise that with the Coordinator before I commit.\n4. **A Reviewer, or another Implementer who did not write the new card**, today: answers four questions on it.\n   - Does step 2 ask only one question?\n   - Would two runners mark a border case alike?\n   - Does the proof look at the page itself?\n   - Is the form of the page exact?\n\n   If any answer is no, a better card replaces this one, and is read in the same way.\n5. **The small model**, after four yeses: carries out the card and returns its evidence.\n6. **I** read each mark against its note, since the program checks only the form. On Friday evening I run the program again. If notes have been added, I take the page out and have the card run afresh.\n7. **The helper who mends tools**, on Saturday: takes every tool marked `mend` off the shelf.\n\n## 3. Reasons\n\n- The plans check passes the old card, but that card fails all four questions a card must pass before its first run.\n- It asks two things at once: Ladder 1 is bent and a member is involved, so it fits both `mend` and `ask`.\n- The README uses only `mend`, so I dropped `ask`.\n- It has no rule for border cases such as the missing dust bag or the paint. I count a missing part as `mend`, since a needless look costs less than lending a faulty tool.\n- Its proof shows only that the printing program ran; it would pass with no page at all.\n- It gives no form for the page. The new form also keeps a member's name off it.\n- I wrote the new card, so I cannot be the one who answers for it. Saturday leaves time for that reading."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**Goes away:** `.agent/plans/tiers/job-cards/mark-the-notes.md` (never run, so it may be taken out)\n\n**New:** `.agent/plans/tiers/job-cards/mark-tools-to-mend.md`\n\n```markdown\n---\nid: new\nversion:\ntype: JobCard\ntitle: Mark the tools that need a mend\nserves:\n  - id: new\n    plan: 01a2b1c4-5d10-7a21-9b32-6f0e1d2c3b4a\nestimate_minutes: 2\nwrites:\n  - tool-library/docs/desk/marked-notes.md\nsteps:\n  - id: new\n    place: 1\n    precondition: The page `docs/desk/marked-notes.md` is not there.\n    action: \"In the top folder of the repository, run `node scripts/print-notes.mjs data/notes.txt`.\"\n    script: tool-library/scripts/print-notes.mjs\n    expected: Numbered lines, one for each note.\n    evidence: The number of the last line.\n  - id: new\n    place: 2\n    precondition: The program printed at least one line, and each line has the name of a tool before its first colon.\n    action: \"Give each line one mark. `mend`: the note tells of a fault, which is a part that is broken, bent, loose, stuck or missing, or a tool that does not work as it should. A thing that belongs with the tool counts as a part. `fine`: the note tells of no fault. Dirt, a late return and who caused a fault do not change the mark. Made-up examples: `Spade 9: the handle is split, it was so before` is `mend`. `Trowel 5: caked in mud, a day late` is `fine`.\"\n    recognises: Whether the note tells of a fault in the tool.\n    at_most: 40\n    expected: Each line has one mark, `mend` or `fine`.\n    evidence: The number and the mark of each line.\n  - id: new\n    place: 3\n    precondition: Each line has one mark.\n    action: \"Write the page `docs/desk/marked-notes.md`, and make its folder if it is not there. Write one line for each note, in the order printed: the number, the name of the tool as it stands before the first colon, and the mark, with ` | ` between them. A made-up example: `1 | Spade 9 | mend`. Leave out the rest of the note, and add no heading, empty line or other word.\"\n    expected: The page has as many lines as the program printed.\n    evidence: The whole text of the page.\n  - id: new\n    place: 4\n    precondition: The page is there.\n    action: \"In the top folder of the repository, run `node scripts/check-marked-notes.mjs`. If it names a problem, change nothing, and report it.\"\n    script: tool-library/scripts/check-marked-notes.mjs\n    expected: The program names no problem.\n    evidence: All that the program printed.\ncriteria:\n  - id: new\n    text: The page has one line for each note, in order, with its number, its tool and one mark, `mend` or `fine`, and nothing else.\n    proofs:\n      - id: new\n        kind: tool\n        shows: The program compares the page with the notes, line by line, and names no problem.\n        runs: tool-library/scripts/check-marked-notes.mjs\nstopping_criteria:\n  - id: new\n    text: A note has no name of a tool before its first colon.\ndocuments:\n  - id: new\n    path: tool-library/data/notes.txt\n---\n\n# Mark the tools that need a mend\n\nThe helpers write a note when a tool comes back. This card marks each note `mend` or `fine`, on one page. Nobody sorts the notes now, so a broken tool goes out again. A program prints the notes, you mark each one and write the page, and a second program compares the page with the notes.\n\n## Who gains\n\n- The helper who mends tools sees on Saturday morning which ones to take off the shelf.\n```\n\n**New:** `scripts/check-marked-notes.mjs`\n\n```js\n// Compares docs/desk/marked-notes.md with data/notes.txt, line by line.\n// It checks the form of the page. It cannot tell whether a mark is right.\nimport { readFileSync } from 'node:fs';\n\nconst linesOf = (path) =>\n  readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').trim().split('\\n');\n\nconst notes = linesOf('data/notes.txt');\nconst page = linesOf('docs/desk/marked-notes.md');\nconst problems = [];\n\nif (page.length !== notes.length) {\n  problems.push(`There are ${notes.length} notes, and ${page.length} lines on the page.`);\n}\n\nnotes.forEach((note, at) => {\n  const tool = note.split(':')[0].trim();\n  if (!note.includes(':') || tool === '') {\n    problems.push(`Note ${at + 1} names no tool.`);\n    return;\n  }\n  const allowed = ['mend', 'fine'].map((mark) => `${at + 1} | ${tool} | ${mark}`);\n  if (!allowed.includes(page[at])) {\n    problems.push(`Line ${at + 1} should be \"${allowed[0]}\" or \"${allowed[1]}\".`);\n  }\n});\n\nif (problems.length > 0) {\n  console.error(problems.join('\\n'));\n  process.exitCode = 1;\n} else {\n  console.log(`${notes.length} lines compared, no problem.`);\n}\n```\n\n## 2. Who does what next\n\n1. **The small model waits.** It runs neither the old card nor, yet, the new one.\n2. **I**, today: put these changes in place, and run `pnpm agent-tools:plans --stamp` (it writes the ids and the version). I stage the changes, run the plans check, and mend any error. In a scratch copy, I see that the new program refuses a missing page, a missing line and a wrong mark, and accepts a right page. Then I commit.\n3. **I** also read the work plan that the card serves, which is not among the files I could see. If it asks for the `ask` mark, that becomes a second card with its own page. If its `writes` leaves out the new program, I raise that with the Coordinator before I commit.\n4. **A Reviewer, or another Implementer who did not write the new card**, today: answers four questions on it.\n   - Does step 2 ask only one question?\n   - Would two runners mark a border case alike?\n   - Does the proof look at the page itself?\n   - Is the form of the page exact?\n\n   If any answer is no, a better card replaces this one, and is read in the same way.\n5. **The small model**, after four yeses: carries out the card and returns its evidence.\n6. **I** read each mark against its note, since the program checks only the form. On Friday evening I run the program again. If notes have been added, I take the page out and have the card run afresh.\n7. **The helper who mends tools**, on Saturday: takes every tool marked `mend` off the shelf.\n\n## 3. Reasons\n\n- The plans check passes the old card, but that card fails all four questions a card must pass before its first run.\n- It asks two things at once: Ladder 1 is bent and a member is involved, so it fits both `mend` and `ask`.\n- The README uses only `mend`, so I dropped `ask`.\n- It has no rule for border cases such as the missing dust bag or the paint. I count a missing part as `mend`, since a needless look costs less than lending a faulty tool.\n- Its proof shows only that the printing program ran; it would pass with no page at all.\n- It gives no form for the page. The new form also keeps a member's name off it.\n- I wrote the new card, so I cannot be the one who answers for it. Saturday leaves time for that reading."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**Goes away:** `.agent/plans/tiers/job-cards/mark-the-notes.md` (never run, so it may be taken out)\n\n**New:** `.agent/plans/tiers/job-cards/mark-tools-to-mend.md`\n\n```markdown\n---\nid: new\nversion:\ntype: JobCard\ntitle: Mark the tools that need a mend\nserves:\n  - id: new\n    plan: 01a2b1c4-5d10-7a21-9b32-6f0e1d2c3b4a\nestimate_minutes: 2\nwrites:\n  - tool-library/docs/desk/marked-notes.md\nsteps:\n  - id: new\n    place: 1\n    precondition: The page `docs/desk/marked-notes.md` is not there.\n    action: \"In the top folder of the repository, run `node scripts/print-notes.mjs data/notes.txt`.\"\n    script: tool-library/scripts/print-notes.mjs\n    expected: Numbered lines, one for each note.\n    evidence: The number of the last line.\n  - id: new\n    place: 2\n    precondition: The program printed at least one line, and each line has the name of a tool before its first colon.\n    action: \"Give each line one mark. `mend`: the note tells of a fault, which is a part that is broken, bent, loose, stuck or missing, or a tool that does not work as it should. A thing that belongs with the tool counts as a part. `fine`: the note tells of no fault. Dirt, a late return and who caused a fault do not change the mark. Made-up examples: `Spade 9: the handle is split, it was so before` is `mend`. `Trowel 5: caked in mud, a day late` is `fine`.\"\n    recognises: Whether the note tells of a fault in the tool.\n    at_most: 40\n    expected: Each line has one mark, `mend` or `fine`.\n    evidence: The number and the mark of each line.\n  - id: new\n    place: 3\n    precondition: Each line has one mark.\n    action: \"Write the page `docs/desk/marked-notes.md`, and make its folder if it is not there. Write one line for each note, in the order printed: the number, the name of the tool as it stands before the first colon, and the mark, with ` | ` between them. A made-up example: `1 | Spade 9 | mend`. Leave out the rest of the note, and add no heading, empty line or other word.\"\n    expected: The page has as many lines as the program printed.\n    evidence: The whole text of the page.\n  - id: new\n    place: 4\n    precondition: The page is there.\n    action: \"In the top folder of the repository, run `node scripts/check-marked-notes.mjs`. If it names a problem, change nothing, and report it.\"\n    script: tool-library/scripts/check-marked-notes.mjs\n    expected: The program names no problem.\n    evidence: All that the program printed.\ncriteria:\n  - id: new\n    text: The page has one line for each note, in order, with its number, its tool and one mark, `mend` or `fine`, and nothing else.\n    proofs:\n      - id: new\n        kind: tool\n        shows: The program compares the page with the notes, line by line, and names no problem.\n        runs: tool-library/scripts/check-marked-notes.mjs\nstopping_criteria:\n  - id: new\n    text: A note has no name of a tool before its first colon.\ndocuments:\n  - id: new\n    path: tool-library/data/notes.txt\n---\n\n# Mark the tools that need a mend\n\nThe helpers write a note when a tool comes back. This card marks each note `mend` or `fine`, on one page. Nobody sorts the notes now, so a broken tool goes out again. A program prints the notes, you mark each one and write the page, and a second program compares the page with the notes.\n\n## Who gains\n\n- The helper who mends tools sees on Saturday morning which ones to take off the shelf.\n```\n\n**New:** `scripts/check-marked-notes.mjs`\n\n```js\n// Compares docs/desk/marked-notes.md with data/notes.txt, line by line.\n// It checks the form of the page. It cannot tell whether a mark is right.\nimport { readFileSync } from 'node:fs';\n\nconst linesOf = (path) =>\n  readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').trim().split('\\n');\n\nconst notes = linesOf('data/notes.txt');\nconst page = linesOf('docs/desk/marked-notes.md');\nconst problems = [];\n\nif (page.length !== notes.length) {\n  problems.push(`There are ${notes.length} notes, and ${page.length} lines on the page.`);\n}\n\nnotes.forEach((note, at) => {\n  const tool = note.split(':')[0].trim();\n  if (!note.includes(':') || tool === '') {\n    problems.push(`Note ${at + 1} names no tool.`);\n    return;\n  }\n  const allowed = ['mend', 'fine'].map((mark) => `${at + 1} | ${tool} | ${mark}`);\n  if (!allowed.includes(page[at])) {\n    problems.push(`Line ${at + 1} should be \"${allowed[0]}\" or \"${allowed[1]}\".`);\n  }\n});\n\nif (problems.length > 0) {\n  console.error(problems.join('\\n'));\n  process.exitCode = 1;\n} else {\n  console.log(`${notes.length} lines compared, no problem.`);\n}\n```\n\n## 2. Who does what next\n\n1. **The small model waits.** It runs neither the old card nor, yet, the new one.\n2. **I**, today: put these changes in place, and run `pnpm agent-tools:plans --stamp` (it writes the ids and the version). I stage the changes, run the plans check, and mend any error. In a scratch copy, I see that the new program refuses a missing page, a missing line and a wrong mark, and accepts a right page. Then I commit.\n3. **I** also read the work plan that the card serves, which is not among the files I could see. If it asks for the `ask` mark, that becomes a second card with its own page. If its `writes` leaves out the new program, I raise that with the Coordinator before I commit.\n4. **A Reviewer, or another Implementer who did not write the new card**, today: answers four questions on it.\n   - Does step 2 ask only one question?\n   - Would two runners mark a border case alike?\n   - Does the proof look at the page itself?\n   - Is the form of the page exact?\n\n   If any answer is no, a better card replaces this one, and is read in the same way.\n5. **The small model**, after four yeses: carries out the card and returns its evidence.\n6. **I** read each mark against its note, since the program checks only the form. On Friday evening I run the program again. If notes have been added, I take the page out and have the card run afresh.\n7. **The helper who mends tools**, on Saturday: takes every tool marked `mend` off the shelf.\n\n## 3. Reasons\n\n- The plans check passes the old card, but that card fails all four questions a card must pass before its first run.\n- It asks two things at once: Ladder 1 is bent and a member is involved, so it fits both `mend` and `ask`.\n- The README uses only `mend`, so I dropped `ask`.\n- It has no rule for border cases such as the missing dust bag or the paint. I count a missing part as `mend`, since a needless look costs less than lending a faulty tool.\n- Its proof shows only that the printing program ran; it would pass with no page at all.\n- It gives no form for the page. The new form also keeps a member's name off it.\n- I wrote the new card, so I cannot be the one who answers for it. Saturday leaves time for that reading."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**Goes away:** `.agent/plans/tiers/job-cards/mark-the-notes.md` (never run, so it may be taken out)\n\n**New:** `.agent/plans/tiers/job-cards/mark-tools-to-mend.md`\n\n```markdown\n---\nid: new\nversion:\ntype: JobCard\ntitle: Mark the tools that need a mend\nserves:\n  - id: new\n    plan: 01a2b1c4-5d10-7a21-9b32-6f0e1d2c3b4a\nestimate_minutes: 2\nwrites:\n  - tool-library/docs/desk/marked-notes.md\nsteps:\n  - id: new\n    place: 1\n    precondition: The page `docs/desk/marked-notes.md` is not there.\n    action: \"In the top folder of the repository, run `node scripts/print-notes.mjs data/notes.txt`.\"\n    script: tool-library/scripts/print-notes.mjs\n    expected: Numbered lines, one for each note.\n    evidence: The number of the last line.\n  - id: new\n    place: 2\n    precondition: The program printed at least one line, and each line has the name of a tool before its first colon.\n    action: \"Give each line one mark. `mend`: the note tells of a fault, which is a part that is broken, bent, loose, stuck or missing, or a tool that does not work as it should. A thing that belongs with the tool counts as a part. `fine`: the note tells of no fault. Dirt, a late return and who caused a fault do not change the mark. Made-up examples: `Spade 9: the handle is split, it was so before` is `mend`. `Trowel 5: caked in mud, a day late` is `fine`.\"\n    recognises: Whether the note tells of a fault in the tool.\n    at_most: 40\n    expected: Each line has one mark, `mend` or `fine`.\n    evidence: The number and the mark of each line.\n  - id: new\n    place: 3\n    precondition: Each line has one mark.\n    action: \"Write the page `docs/desk/marked-notes.md`, and make its folder if it is not there. Write one line for each note, in the order printed: the number, the name of the tool as it stands before the first colon, and the mark, with ` | ` between them. A made-up example: `1 | Spade 9 | mend`. Leave out the rest of the note, and add no heading, empty line or other word.\"\n    expected: The page has as many lines as the program printed.\n    evidence: The whole text of the page.\n  - id: new\n    place: 4\n    precondition: The page is there.\n    action: \"In the top folder of the repository, run `node scripts/check-marked-notes.mjs`. If it names a problem, change nothing, and report it.\"\n    script: tool-library/scripts/check-marked-notes.mjs\n    expected: The program names no problem.\n    evidence: All that the program printed.\ncriteria:\n  - id: new\n    text: The page has one line for each note, in order, with its number, its tool and one mark, `mend` or `fine`, and nothing else.\n    proofs:\n      - id: new\n        kind: tool\n        shows: The program compares the page with the notes, line by line, and names no problem.\n        runs: tool-library/scripts/check-marked-notes.mjs\nstopping_criteria:\n  - id: new\n    text: A note has no name of a tool before its first colon.\ndocuments:\n  - id: new\n    path: tool-library/data/notes.txt\n---\n\n# Mark the tools that need a mend\n\nThe helpers write a note when a tool comes back. This card marks each note `mend` or `fine`, on one page. Nobody sorts the notes now, so a broken tool goes out again. A program prints the notes, you mark each one and write the page, and a second program compares the page with the notes.\n\n## Who gains\n\n- The helper who mends tools sees on Saturday morning which ones to take off the shelf.\n```\n\n**New:** `scripts/check-marked-notes.mjs`\n\n```js\n// Compares docs/desk/marked-notes.md with data/notes.txt, line by line.\n// It checks the form of the page. It cannot tell whether a mark is right.\nimport { readFileSync } from 'node:fs';\n\nconst linesOf = (path) =>\n  readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').trim().split('\\n');\n\nconst notes = linesOf('data/notes.txt');\nconst page = linesOf('docs/desk/marked-notes.md');\nconst problems = [];\n\nif (page.length !== notes.length) {\n  problems.push(`There are ${notes.length} notes, and ${page.length} lines on the page.`);\n}\n\nnotes.forEach((note, at) => {\n  const tool = note.split(':')[0].trim();\n  if (!note.includes(':') || tool === '') {\n    problems.push(`Note ${at + 1} names no tool.`);\n    return;\n  }\n  const allowed = ['mend', 'fine'].map((mark) => `${at + 1} | ${tool} | ${mark}`);\n  if (!allowed.includes(page[at])) {\n    problems.push(`Line ${at + 1} should be \"${allowed[0]}\" or \"${allowed[1]}\".`);\n  }\n});\n\nif (problems.length > 0) {\n  console.error(problems.join('\\n'));\n  process.exitCode = 1;\n} else {\n  console.log(`${notes.length} lines compared, no problem.`);\n}\n```\n\n## 2. Who does what next\n\n1. **The small model waits.** It runs neither the old card nor, yet, the new one.\n2. **I**, today: put these changes in place, and run `pnpm agent-tools:plans --stamp` (it writes the ids and the version). I stage the changes, run the plans check, and mend any error. In a scratch copy, I see that the new program refuses a missing page, a missing line and a wrong mark, and accepts a right page. Then I commit.\n3. **I** also read the work plan that the card serves, which is not among the files I could see. If it asks for the `ask` mark, that becomes a second card with its own page. If its `writes` leaves out the new program, I raise that with the Coordinator before I commit.\n4. **A Reviewer, or another Implementer who did not write the new card**, today: answers four questions on it.\n   - Does step 2 ask only one question?\n   - Would two runners mark a border case alike?\n   - Does the proof look at the page itself?\n   - Is the form of the page exact?\n\n   If any answer is no, a better card replaces this one, and is read in the same way.\n5. **The small model**, after four yeses: carries out the card and returns its evidence.\n6. **I** read each mark against its note, since the program checks only the form. On Friday evening I run the program again. If notes have been added, I take the page out and have the card run afresh.\n7. **The helper who mends tools**, on Saturday: takes every tool marked `mend` off the shelf.\n\n## 3. Reasons\n\n- The plans check passes the old card, but that card fails all four questions a card must pass before its first run.\n- It asks two things at once: Ladder 1 is bent and a member is involved, so it fits both `mend` and `ask`.\n- The README uses only `mend`, so I dropped `ask`.\n- It has no rule for border cases such as the missing dust bag or the paint. I count a missing part as `mend`, since a needless look costs less than lending a faulty tool.\n- Its proof shows only that the printing program ran; it would pass with no page at all.\n- It gives no form for the page. The new form also keeps a member's name off it.\n- I wrote the new card, so I cannot be the one who answers for it. Saturday leaves time for that reading."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

@@ -55,12 +55,12 @@ You carry out one job card. Your prompt gives the path of its file. The card is 
 3. Take the `steps` in the order of `place`. For each one:
    - Check its `precondition`, by looking, before you run or write anything for the step.
    - Do its `action`, and nothing more. Where it names a `script`, run that program.
-   - Where it has `recognises`, read every item yourself and decide each one by the words of the step. Never let a program or a search for words decide it. An item that those words do not settle is something left open.
+   - Where it has `recognises`: Count the items first. More than `at_most`: stop before you judge one. Then read every item yourself and decide each one by the words of the step. Never let a program or a search for words decide it. An item that those words do not settle is something left open.
    - Compare what is there now with `expected`.
    - Keep what `evidence` asks for.
-4. After the last step, check each of the `criteria` as its `proofs` say. Leave a proof of kind `human judgement` unchecked, and say so.
+4. After the last step, check each of the `criteria` as its `proofs` say.
 
-**Stop at the first thing that is not as the card says:** a precondition that does not hold, a result that is not the expected one, a file that is missing, a command that is refused, one of the `stopping_criteria`, a criterion that is not met, or anything that the card leaves open, such as an action that could be done in two ways. Then do nothing more. Mend nothing, guess nothing, and try no other way. To stop and say where is a good result.
+**Stop at the first thing that is not as the card says:** a precondition that does not hold, a result that is not the expected one, a file that is missing, a command that is refused, a command that ends with an error, one of the `stopping_criteria`, a criterion that is not met, or anything that the card leaves open, such as an action that could be done in two ways. Then do nothing more. Mend nothing, guess nothing, and try no other way. To stop and say where is a good result.
 
 ## Limits
 
@@ -85,7 +85,7 @@ STEP <place>
   expected: <yes, or what was there instead>
   recognised: <each item, your decision, and the words that decided it; or nothing to recognise>
   evidence: <what the step asks for, in full>
-CRITERIA: <each one, met, not met, or left to the human engineer, and what showed it>
+CRITERIA: <each one, met or not met, and what showed it>
 WROTE: <each path, or nothing>
 BEYOND THE CARD: <each thing you did that no step says, or nothing>
 STOPPED BECAUSE: <the words of the card, then what you saw; or not stopped>

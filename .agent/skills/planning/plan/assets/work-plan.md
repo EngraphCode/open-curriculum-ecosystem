@@ -117,7 +117,7 @@ criteria:
     # A criterion has at least one of `proofs`, with its `id`, its `kind` and what it `shows`.
     proofs:
       - id: new
-        # The means of the proof.
+        # The means of the proof. On a job card it is one that a program gives: `test`, `lint` or `tool`.
         # The `kind` of a proof is one of: `test`, `lint`, `tool`, `observation`, `human judgement`.
         # `test`: A test of behaviour passes.
         # `lint`: A linter, a type checker or a formatter passes.

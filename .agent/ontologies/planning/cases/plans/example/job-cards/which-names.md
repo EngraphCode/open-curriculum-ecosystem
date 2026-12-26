@@ -1,6 +1,6 @@
 ---
-id: 01a2b279-c1e3-79a6-8bb2-b2946d87d6ae
-version: 01a2b279-c1e3-79a6-8bb2-b2946d87d6ae
+id: 01a2b2b4-6830-729e-8122-c3dfa194851c
+version: 01a2b2b4-6830-729e-8122-c3dfa194851c
 type: JobCard
 title: Find which tools have two names
 serves:
@@ -20,6 +20,7 @@ steps:
     precondition: The pairs are printed.
     action: Mark each pair that names one tool.
     recognises: Two names for one tool.
+    at_most: 12
     expected: Each pair has a mark or none.
     evidence: The marked pairs.
 criteria:

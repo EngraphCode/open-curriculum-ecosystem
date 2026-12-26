@@ -636,23 +636,6 @@
               "to": ""
             }
           ]
-        },
-        {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
-          "changes": [
-            {
-              "in": "example/job-cards/which-names.md",
-              "from": "        kind: tool\n",
-              "to": "        kind: human judgement\n"
-            },
-            {
-              "in": "example/job-cards/which-names.md",
-              "from": "        runs: example/scripts/pairs.ts\n",
-              "to": ""
-            }
-          ]
         }
       ],
       "twins": [
