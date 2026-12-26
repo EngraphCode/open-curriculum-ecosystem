@@ -133,18 +133,6 @@
       "refused": [
         {
           "at": [
-            "example/work-plans/list.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "{list-f}\n    path: example/docs/guide.md",
-              "to": "{list-f}\n    path: example/docs/old.md"
-            }
-          ]
-        },
-        {
-          "at": [
             "example/work-plans/list.md",
             "example/work-plans/sign.md"
           ],
@@ -238,20 +226,6 @@
         ],
         [
           {
-            "in": "example/work-plans/sign.md",
-            "from": "{sign-f}\n    path: example/docs/guide.md",
-            "to": "{sign-f}\n    path: example/shelf/list.md"
-          }
-        ],
-        [
-          {
-            "in": "example/work-plans/list.md",
-            "from": "{list-f}\n    path: example/docs/guide.md",
-            "to": "{list-f}\n    path: example/shelf/list.md"
-          }
-        ],
-        [
-          {
             "in": "example/work-plans/list.md",
             "from": "{{the title of the list}}",
             "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs\n"
@@ -267,6 +241,75 @@
             "in": "example/work-plans/list.md",
             "from": "{{the title of the list}}",
             "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/new/page.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{the title of the list}}",
+            "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/shelf/list.md\n"
+          }
+        ],
+        [
+          {
+            "copy": "example/delivery-plans/book.md",
+            "to": "example/delivery-plans/more-1.md",
+            "title": "More of it 1"
+          },
+          {
+            "copy": "example/work-plans/label.md",
+            "to": "example/work-plans/more-1.md",
+            "title": "The job of more-1"
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "state: named\nkind: new work\nplace: 2",
+            "to": "state: live\nkind: bug fix"
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "kind: bug fix\nserves:\n  - id: b0000009-0000-7000-8000-00000000002b\n    plan: {strat}\nadvances:\n  - id: b0000009-0000-7000-8000-00000000002c\n    criterion: {strat-c2}\n",
+            "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-00000000002b\n    criterion: {strat-c}\n"
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "after two open mornings.\n",
+            "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
+          },
+          {
+            "in": "example/work-plans/more-1.md",
+            "from": "plan: {shelf}",
+            "to": "plan: b0000009-0000-7000-8000-00000000002a"
+          },
+          {
+            "in": "example/work-plans/more-1.md",
+            "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/more-1.md\n  - example/docs/guide.md"
+          },
+          {
+            "in": "example/work-plans/more-1.md",
+            "from": "state: done",
+            "to": "state: open"
+          },
+          {
+            "in": "example/work-plans/more-1.md",
+            "from": "kind: new work",
+            "to": "kind: bug fix"
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "title: More of it 1\n",
+            "to": "title: More of it 1\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "state: live\nkind: bug fix",
+            "to": "state: written\nkind: bug fix"
+          },
+          {
+            "in": "example/work-plans/more-1.md",
+            "from": "title: The job of more-1\n",
+            "to": "title: The job of more-1\ndocuments:\n  - id: {new2}\n    path: example/shelf/list.md\n"
           }
         ]
       ]

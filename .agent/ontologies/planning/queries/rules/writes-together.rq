@@ -6,20 +6,21 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?subject a plan:WorkPlan ; plan:state ?now ; plan:writes ?place .
+  ?subject a plan:WorkPlan ; plan:state ?now ; plan:writes/^plan:placeName/plan:placeKey ?here .
   FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState }
   ?other a plan:WorkPlan ; plan:state ?then ; plan:writes ?where .
+  [] plan:placeName ?where ; plan:placeKey ?there .
   FILTER NOT EXISTS { ?then rdf:type/rdfs:subClassOf* plan:EndedState }
   FILTER(STR(?subject) < STR(?other))
-  FILTER(?place = ?where || (STRENDS(?place, "/") && STRSTARTS(?where, ?place)) || (STRENDS(?where, "/") && STRSTARTS(?place, ?where)))
+  FILTER(STRSTARTS(?here, ?there) || STRSTARTS(?there, ?here))
   OPTIONAL { ?subject plan:serves/plan:toPlan ?above }
   OPTIONAL { ?other plan:serves/plan:toPlan ?beside }
   FILTER(
     COALESCE(?above = ?beside, false)
     || ((!BOUND(?above) || EXISTS { ?above plan:state plan:live }) && (!BOUND(?beside) || EXISTS { ?beside plan:state plan:live }))
   )
-  FILTER NOT EXISTS { ?subject (plan:waitsFor|plan:conflictsWith)/plan:toPlan ?other }
-  FILTER NOT EXISTS { ?other (plan:waitsFor|plan:conflictsWith)/plan:toPlan ?subject }
+  FILTER NOT EXISTS { ?subject plan:conflictsWith/plan:toPlan ?other }
+  FILTER NOT EXISTS { ?other plan:conflictsWith/plan:toPlan ?subject }
   FILTER NOT EXISTS { ?subject (plan:waitsFor/plan:toPlan)+ ?other }
   FILTER NOT EXISTS { ?other (plan:waitsFor/plan:toPlan)+ ?subject }
   FILTER NOT EXISTS { ?subject plan:serves/plan:toPlan/(plan:waitsFor|plan:conflictsWith)/plan:toPlan/^plan:toPlan/^plan:serves ?other }

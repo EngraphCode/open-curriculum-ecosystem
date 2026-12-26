@@ -22,6 +22,11 @@ rule:one-relation-each a plan:Rule ;
   rdfs:comment "Counts the relationships that every two plans of a level state between them." ;
   sh:severity sh:Violation .
 
+rule:reads-first-what-is-there a plan:Rule ;
+  dcterms:identifier "01a2b070-e7d5-7388-8e47-b73d4b9cc6cd" ;
+  rdfs:comment "Looks for each place that a work plan reads first in the files of its repository and in what the plans that it waits for change, and compares it with the file of the work plan itself." ;
+  sh:severity sh:Violation .
+
 rule:update-after-within a plan:Rule ;
   dcterms:identifier "01a2aea3-130d-7a72-a27f-dab28b1c2cc8" ;
   rdfs:comment "Compares the places that a work plan updates after the work with those that it changes." ;

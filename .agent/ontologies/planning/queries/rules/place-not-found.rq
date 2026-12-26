@@ -1,4 +1,4 @@
-# Looks for each place that a plan names in the files of its repository, and in what this plan, the plans under it and the plans that it waits for change.
+# Looks for each place that a plan names, but for what a work plan reads first, in the files of its repository, and in what this plan, the plans under it and the plans that it waits for change.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -7,7 +7,7 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   ?subject plan:readFrom ?from ;
-    (plan:hasDocument|plan:findsFirst|plan:updatesAfter|(plan:hasCriterion/plan:hasProof)|plan:hasStep)? ?holder .
+    (plan:hasDocument|plan:updatesAfter|(plan:hasCriterion/plan:hasProof)|plan:hasStep)? ?holder .
   ?holder (plan:path|plan:runs|plan:script) ?where .
   FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
   BIND(STRBEFORE(?where, "/") AS ?repository)
@@ -16,7 +16,7 @@ WHERE {
   FILTER NOT EXISTS { ?place plan:foundAs ?found }
   FILTER NOT EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }
   FILTER NOT EXISTS {
-    ?subject ((plan:waitsFor/plan:toPlan)|(^plan:toPlan/^plan:serves))*/plan:writes ?made .
+    ?subject (plan:serves/plan:toPlan/plan:waitsFor/plan:toPlan)?/((plan:waitsFor/plan:toPlan)|(^plan:toPlan/^plan:serves))*/plan:writes ?made .
     FILTER(STRSTARTS(CONCAT(?where, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
   }
   BIND(sh:Violation AS ?severity)
