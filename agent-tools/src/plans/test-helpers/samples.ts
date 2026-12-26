@@ -156,6 +156,7 @@ plan:requestSettled rdfs:label "settled" .
 plan:requestForAllWork rdfs:label "holds for all work" .
 plan:readsRepository a owl:DatatypeProperty .
 plan:readsFilesOf a owl:DatatypeProperty .
+plan:readsRequestsOf a owl:DatatypeProperty .
 plan:RepositoryList a owl:Class .
 plan:listOf a owl:DatatypeProperty .
 plan:readWith a owl:DatatypeProperty .

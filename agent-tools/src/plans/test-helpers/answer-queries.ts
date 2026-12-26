@@ -10,6 +10,8 @@ export const answerQueries: Readonly<Record<string, string>> = {
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?repository ?standing (false AS ?isTaken) WHERE {
   ?request a plan:Request ; plan:readFrom ?repository ; plan:standing/rdfs:label ?standing }`,
+  'requests-not-looked-up.rq': `${PREFIX}
+SELECT ?plan ?title ?id WHERE { ?plan plan:title ?title ; plan:asksFor ?id }`,
   'candidates.rq': `${PREFIX}
 SELECT ?plan ?title WHERE { ?plan a plan:WorkPlan ; plan:title ?title }`,
   'blocked.rq': `${PREFIX}

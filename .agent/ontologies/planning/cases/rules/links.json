@@ -345,6 +345,85 @@
           }
         ]
       ]
+    },
+    {
+      "rule": "request-not-there",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "title: The loans book\n",
+              "to": "title: The loans book\nrequests:\n  - id: {new1}\n    request: {request}\n"
+            },
+            {
+              "in": "example/find-by-number.md",
+              "from": "replaced_by: {request}\n",
+              "to": ""
+            },
+            {
+              "remove": "example/find-by-name.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "title: Put up the sign\n",
+              "to": "title: Put up the sign\nrequests:\n  - id: {new3}\n    request: 99999999-9999-4999-8999-99999999999d\n"
+            }
+          ],
+          "also": [
+            "request-link-request at example/work-plans/sign.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          }
+        ],
+        [
+          {
+            "remove": "example/find-by-name.md"
+          },
+          {
+            "remove": "example/find-by-number.md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
+          }
+        ]
+      ]
     }
   ]
 }

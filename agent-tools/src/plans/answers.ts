@@ -17,6 +17,7 @@ import {
   readName,
   readRequest,
   readRows,
+  readUnknownRequest,
   readUnwrittenProof,
   type AnswerError,
   type BlockedRow,
@@ -25,12 +26,14 @@ import {
   type Origins,
   type PlanName,
   type RequestRow,
+  type UnknownRequest,
   type UnwrittenProof,
 } from './answer-rows.js';
 
 /** The rows of the answer queries. */
 export interface AnswerRows {
   readonly requests: readonly Row[];
+  readonly requestsNotLookedUp: readonly Row[];
   readonly candidates: readonly Row[];
   readonly blocked: readonly Row[];
   readonly livePlans: readonly Row[];
@@ -58,8 +61,13 @@ export interface MapNode {
   readonly under: readonly MapNode[];
 }
 
-export interface Answers {
+/** What stands of the requests, which is known also where a plan breaks a rule. */
+export interface RequestAnswers {
   readonly requests: readonly RequestRow[];
+  readonly requestsNotLookedUp: readonly UnknownRequest[];
+}
+
+export interface Answers extends RequestAnswers {
   readonly inProgress: readonly LivePlan[];
   /** In the order in which the work is to be taken up. */
   readonly ready: readonly PlanName[];
@@ -70,8 +78,7 @@ export interface Answers {
 }
 
 /** The rows, read. */
-interface ReadAnswers {
-  readonly requests: readonly RequestRow[];
+interface ReadAnswers extends RequestAnswers {
   readonly candidates: readonly PlanName[];
   readonly blocked: readonly BlockedRow[];
   readonly livePlans: readonly LivePlan[];
@@ -80,8 +87,21 @@ interface ReadAnswers {
   readonly map: readonly MapRow[];
 }
 
+/** Read the rows on the requests. */
+export function readRequestAnswers(
+  { requests, requestsNotLookedUp }: Pick<AnswerRows, keyof RequestAnswers>,
+  origins: Origins,
+): Result<RequestAnswers, AnswerError> {
+  const read = readRows(requests, origins, readRequest);
+  if (!read.ok) {
+    return read;
+  }
+  const unknown = readRows(requestsNotLookedUp, origins, readUnknownRequest);
+  return unknown.ok ? ok({ requests: read.value, requestsNotLookedUp: unknown.value }) : unknown;
+}
+
 function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, AnswerError> {
-  const requests = readRows(rows.requests, origins, readRequest);
+  const requests = readRequestAnswers(rows, origins);
   if (!requests.ok) {
     return requests;
   }
@@ -110,7 +130,7 @@ function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, Answer
   const map = readRows(rows.map, origins, readMapRow);
   return map.ok
     ? ok({
-        requests: requests.value,
+        ...requests.value,
         candidates: candidates.value,
         blocked: blocked.value,
         livePlans: livePlans.value,
@@ -181,6 +201,7 @@ export function answersOf(rows: AnswerRows, origins: Origins): Result<Answers, A
   const { ready, notReady } = judge(read.value.candidates, read.value.blocked);
   return ok({
     requests: read.value.requests,
+    requestsNotLookedUp: read.value.requestsNotLookedUp,
     inProgress: read.value.livePlans,
     ready,
     notReady,

@@ -183,7 +183,9 @@ request there the command reads its `id`; its `wordings`, each with an `id`, the
 `plan:Request`. One that was replaced is `settled` there, and has its `plan:replacedBy`. What else the file holds is not
 read. A register that is named and is not there, or cannot be read, stops the run.
 
-A public repository names no register where the requests are private. Its plans still name a request by its `id`.
+A public repository names no register where the requests are private. Its plans still name a request by its `id`. The
+program says as `plan:readsRequestsOf` of which repositories the register was read. Where one was, a plan that names a
+request which is in none is refused. Where none was, the print gives each `id` that could not be looked up, with its plan.
 
 The print says how many requests each register holds, and first how many of the open ones no plan takes, also where a plan
 breaks a rule. A plan that was dropped takes none.

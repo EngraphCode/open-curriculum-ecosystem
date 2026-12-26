@@ -109,6 +109,9 @@ export async function gather(
       repositories: all.map(({ repository }) => repository),
       plans: all.flatMap(({ plans }) => plans),
       records: [...records.value, ...all.flatMap(({ requests }) => requests)],
+      registers: all.flatMap(({ repository, lists: { lists } }) =>
+        lists.register_of_requests === undefined ? [] : [repository],
+      ),
       main: onMain.value,
     },
     places: placesIn(checkouts, fileSystem),

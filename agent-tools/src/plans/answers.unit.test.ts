@@ -66,6 +66,7 @@ describe('what is ready and what is not', () => {
   it('says none where there is nothing', () => {
     expect(print({})).toStrictEqual({
       requests: [],
+      requestsNotLookedUp: [],
       inProgress: ['In progress (0)', 'none'],
       ready: ['Ready (0)', 'none'],
       notReady: ['Not ready (0)', 'none'],

@@ -54,6 +54,14 @@ WHERE {
 }
 `;
 
+/** A rule that refuses each register that was read. */
+const REGISTERS_ASKED = `
+PREFIX plan: <${PLAN}>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+SELECT ?subject (sh:Violation AS ?severity) ?message
+WHERE { ?subject plan:readsRequestsOf ?message }
+`;
+
 /** Run over `alpha`, whose register has this text, or is not there. */
 async function runWith(
   register: string | undefined,
@@ -95,6 +103,20 @@ describe('the register of requests', () => {
       `${askedAt(30)}, holds for all work, 2026-01-01T09:00:00Z, Be kind. `,
       `${askedAt(40)}, settled, 2026-01-01T09:00:00Z, A sign. `,
     ]);
+  });
+
+  it.each([
+    ['named, also where no request stands in it', LISTS, ['- all plans: registers-asked: alpha']],
+    ['not named', NO_REGISTER, []],
+  ])('is said to have been read where it is %s', async (_, lists, said) => {
+    const { output } = await runWith(registerOf(), {
+      lists,
+      more: {
+        '/repo/.agent/ontologies/planning/queries/rules/registers-asked.rq': REGISTERS_ASKED,
+      },
+    });
+
+    expect(output.filter((line) => line.includes('registers-asked'))).toStrictEqual(said);
   });
 
   it('is told by its file, and by how many of the open requests no plan takes', async () => {

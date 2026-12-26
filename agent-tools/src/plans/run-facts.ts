@@ -56,9 +56,19 @@ export function partFacts(
   });
 }
 
-/** Say which repositories were read, and which have their files looked in. */
-export const runFacts = (repositories: readonly string[], places: PlaceFinder): readonly Quad[] => [
+/** Which repositories were read, and of which the register of requests was. */
+interface ReadRepositories {
+  readonly repositories: readonly string[];
+  readonly registers: readonly string[];
+}
+
+/** Say which repositories were read, which have their register read, and which their files looked in. */
+export const runFacts = (
+  { repositories, registers }: ReadRepositories,
+  places: PlaceFinder,
+): readonly Quad[] => [
   ...repositories.map((repository) => ofTheRun('readsRepository', repository)),
+  ...registers.map((repository) => ofTheRun('readsRequestsOf', repository)),
   ...places.repositories.map((repository) => ofTheRun('readsFilesOf', repository)),
 ];
 

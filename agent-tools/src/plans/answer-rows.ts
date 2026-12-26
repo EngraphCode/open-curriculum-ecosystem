@@ -67,6 +67,12 @@ export interface RequestRow {
   readonly isTaken: boolean;
 }
 
+/** A request that a plan names, where no register was read. */
+export interface UnknownRequest {
+  readonly plan: PlanName;
+  readonly id: string;
+}
+
 export interface MapRow {
   readonly plan: PlanName;
   /** What it stands under. A vision stands under nothing. */
@@ -168,6 +174,20 @@ export function readRequest(row: Row): Result<RequestRow, AnswerError> {
   return repository === undefined || standing === undefined || isTaken === undefined
     ? badRow('requests.rq', 'no ?repository, no ?standing or no ?isTaken')
     : ok({ repository, standing, isTaken: isTaken === 'true' });
+}
+
+export function readUnknownRequest(
+  row: Row,
+  origins: Origins,
+): Result<UnknownRequest, AnswerError> {
+  const plan = readName(row, origins, 'requests-not-looked-up.rq');
+  const id = textOf(row, 'id');
+  if (!plan.ok) {
+    return plan;
+  }
+  return id === undefined
+    ? badRow('requests-not-looked-up.rq', 'no ?id')
+    : ok({ plan: plan.value, id });
 }
 
 export function readMapRow(row: Row, origins: Origins): Result<MapRow, AnswerError> {

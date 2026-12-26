@@ -1,0 +1,12 @@
+# Each request that a plan names, where no register was read, so that nobody could see whether it is there. Where one was
+# read, the rule `request-not-there` refuses a request that is in none.
+PREFIX plan: <https://example.org/oce/planning#>
+
+SELECT DISTINCT ?plan ?title ?id
+WHERE {
+  ?plan plan:title ?title ;
+    plan:answersRequest/plan:toRequest ?request .
+  FILTER NOT EXISTS { ?run plan:readsRequestsOf ?repository }
+  BIND(STRAFTER(STR(?request), "/planning/") AS ?id)
+}
+ORDER BY ?title ?id

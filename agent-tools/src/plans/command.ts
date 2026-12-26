@@ -34,7 +34,7 @@ import { gather, type Gathered } from './gather.js';
 import { inOrder } from './in-order.js';
 import { repositoryLists } from './list-facts.js';
 import { planWordsOf } from './plan-words.js';
-import { printAnswers, requestsSection } from './print-answers.js';
+import { printAnswers, printRequests } from './print-answers.js';
 import { printAlone, printLists } from './print-lists.js';
 import { printMain } from './print-main.js';
 import { onOneLine, printCheck, printDerived } from './print.js';
@@ -73,16 +73,16 @@ async function answerLines(
   if (!answers.ok) {
     return answers;
   }
-  const { requests, map, inProgress, ready, notReady, nobodyActing, unwrittenProofs } =
-    printAnswers(answers.value);
+  const printed = printAnswers(answers.value);
   const sections = [
-    requests,
-    inProgress,
-    ready,
-    notReady,
-    nobodyActing,
-    unwrittenProofs,
-    ...(withMap ? [map] : []),
+    printed.requests,
+    printed.requestsNotLookedUp,
+    printed.inProgress,
+    printed.ready,
+    printed.notReady,
+    printed.nobodyActing,
+    printed.unwrittenProofs,
+    ...(withMap ? [printed.map] : []),
   ];
   return ok(apart(sections));
 }
@@ -94,7 +94,11 @@ async function requestLines(
 ): Promise<Result<readonly string[], CouldNotRunError>> {
   const queries = await readAnswerQueries(cwd, fileSystem);
   const requests = queries.ok ? askRequests(graph, queries.value) : queries;
-  return requests.ok ? ok(apart([requestsSection(requests.value)])) : requests;
+  if (!requests.ok) {
+    return requests;
+  }
+  const { requests: held, requestsNotLookedUp } = printRequests(requests.value);
+  return ok(apart([held, requestsNotLookedUp]));
 }
 
 /** What stands under the errors. With no graph nothing is known, and with an error the requests alone. */

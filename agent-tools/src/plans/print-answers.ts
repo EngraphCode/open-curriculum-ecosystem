@@ -5,7 +5,7 @@
  */
 
 import type { BlockedRow, LivePlan, PlanName, RequestRow, UnwrittenProof } from './answer-rows.js';
-import type { Answers, MapNode, NobodyActing, NotReady } from './answers.js';
+import type { Answers, MapNode, NobodyActing, NotReady, RequestAnswers } from './answers.js';
 import { inOrder } from './in-order.js';
 import { onOneLine, section } from './print.js';
 
@@ -71,7 +71,7 @@ function requestsLine(repository: string, requests: readonly RequestRow[]): stri
 }
 
 /** A line for each register. Where none has a request there is no section, since none may have been read. */
-export function requestsSection(requests: readonly RequestRow[]): readonly string[] {
+function requestsSection(requests: readonly RequestRow[]): readonly string[] {
   const repositories = [...new Set(requests.map(({ repository }) => repository))].toSorted(inOrder);
   const lines = repositories.map((name) =>
     requestsLine(
@@ -81,6 +81,20 @@ export function requestsSection(requests: readonly RequestRow[]): readonly strin
   );
   return lines.length === 0 ? [] : section('Requests', lines, String(requests.length));
 }
+
+const NOT_LOOKED_UP = 'Requests that could not be looked up, since no register was read';
+
+/** The sections on the requests, each empty where there is nothing to say. */
+export const printRequests = ({
+  requests,
+  requestsNotLookedUp: unknown,
+}: RequestAnswers): Record<keyof RequestAnswers, readonly string[]> => ({
+  requests: requestsSection(requests),
+  requestsNotLookedUp:
+    unknown.length === 0
+      ? []
+      : section(NOT_LOOKED_UP, unknown.map(({ plan, id }) => lineOf(plan, id)).toSorted(inOrder)),
+});
 
 /** A plan and all that stands under it, two spaces to a level. */
 function nodeLines({ plan, state, under }: MapNode, indent: string): readonly string[] {
@@ -92,6 +106,8 @@ function nodeLines({ plan, state, under }: MapNode, indent: string): readonly st
 export interface AnswerSections {
   /** Empty where no register has a request. */
   readonly requests: readonly string[];
+  /** Empty where each could be looked up. */
+  readonly requestsNotLookedUp: readonly string[];
   readonly inProgress: readonly string[];
   readonly ready: readonly string[];
   readonly notReady: readonly string[];
@@ -102,9 +118,18 @@ export interface AnswerSections {
 
 /** The answers, each section by itself. */
 export function printAnswers(answers: Answers): AnswerSections {
-  const { requests, inProgress, ready, notReady, nobodyActing, unwrittenProofs, map } = answers;
+  const {
+    requests,
+    requestsNotLookedUp,
+    inProgress,
+    ready,
+    notReady,
+    nobodyActing,
+    unwrittenProofs,
+    map,
+  } = answers;
   return {
-    requests: requestsSection(requests),
+    ...printRequests({ requests, requestsNotLookedUp }),
     inProgress: section('In progress', inProgress.map(progressLine).toSorted(inOrder)),
     ready: section('Ready', ready.map(headOf)),
     notReady: section('Not ready', notReady.flatMap(notReadyLines), String(notReady.length)),

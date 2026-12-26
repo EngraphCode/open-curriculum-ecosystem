@@ -50,6 +50,8 @@ export interface PlanSet {
   readonly repositories: readonly string[];
   readonly plans: readonly PlanText[];
   readonly records: readonly PlanText[];
+  /** The repositories whose register of requests was read. None where nothing is said of it. */
+  readonly registers?: readonly string[];
   /** What the plans of main say, for each repository. */
   readonly main: readonly FrontMatterGraph[];
 }

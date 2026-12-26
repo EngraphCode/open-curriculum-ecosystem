@@ -13,7 +13,7 @@ import { NO_LISTS, type RepositoryLists } from '../list-facts.js';
 import { withFile, type OntologyFiles } from '../read-ontology.js';
 import { stampedVersion } from '../stamp-ontology.js';
 import { withIds, type Change, type GroundFacts } from './case-form.js';
-import { listsOf } from './case-lists.js';
+import { listsOf, registersIn } from './case-lists.js';
 import { copyOf, MINT, replaceOnce, retitled } from './case-text.js';
 import {
   agreedPlan,
@@ -38,6 +38,8 @@ export interface LaidCase {
   readonly main: readonly PlanText[];
   readonly records: readonly PlanText[];
   readonly repositories: readonly string[];
+  /** Each repository with a request among the records. */
+  readonly registers: readonly string[];
   readonly lists: RepositoryLists;
   readonly places: PlaceFinder;
   readonly ontology: OntologyFiles;
@@ -237,6 +239,7 @@ export async function layCase(
     }),
     records: [...records].map(([file, text]) => ({ ...toPlanText(file, text), isRecord: true })),
     repositories: [...repositories],
+    registers: registersIn(records),
     lists: { today: listsOf(laying), onMain: laying.listsOnMain },
     places: {
       repositories: [...repositories].filter((repository) => !unread.has(repository)),

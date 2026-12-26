@@ -1260,6 +1260,13 @@ plan:readsFilesOf a owl:DatatypeProperty ;
   rdfs:domain owl:Ontology ;
   rdfs:range xsd:string .
 
+plan:readsRequestsOf a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b10b-6091-7316-8e1f-f39daa750a44" ;
+  rdfs:label "reads requests of"@en ;
+  skos:definition "The name of a repository whose register of requests this run read, also where no request stands in it."@en ;
+  rdfs:domain owl:Ontology ;
+  rdfs:range xsd:string .
+
 plan:RepositoryList a owl:Class ;
   dcterms:identifier "01a2b081-a9b9-741a-8c1a-749c46603ace" ;
   rdfs:label "Repository list"@en ;

@@ -369,6 +369,42 @@
           "- example: no plan takes 1 of the 1 open. Of the others, 0 hold for all work and 1 is settled"
         ]
       }
+    },
+    {
+      "says": "a plan names a request, and no register was read",
+      "changes": [
+        {
+          "remove": "example/find-by-name.md"
+        },
+        {
+          "remove": "example/find-by-number.md"
+        },
+        {
+          "in": "example/work-plans/list.md",
+          "from": "title: List the tools\n",
+          "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
+        }
+      ],
+      "sections": {
+        "requests": [],
+        "requestsNotLookedUp": [
+          "Requests that could not be looked up, since no register was read (1)",
+          "- List the tools (example/work-plans/list.md): b0000009-0000-7000-8000-0000000000ff"
+        ]
+      }
+    },
+    {
+      "says": "every request that a plan names is in the register",
+      "changes": [
+        {
+          "in": "example/work-plans/list.md",
+          "from": "title: List the tools\n",
+          "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
+        }
+      ],
+      "sections": {
+        "requestsNotLookedUp": []
+      }
     }
   ]
 }

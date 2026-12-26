@@ -36,6 +36,7 @@ export function planRow(plan: string, columns: Readonly<Record<string, string>> 
 export function rowsOf(rows: Partial<AnswerRows>): AnswerRows {
   return {
     requests: [],
+    requestsNotLookedUp: [],
     candidates: [],
     blocked: [],
     livePlans: [],
