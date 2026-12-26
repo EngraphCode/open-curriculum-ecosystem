@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T01:02:33.824Z",
+  "durationSeconds": 45,
+  "costUsd": 0.2029164,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-30",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-30",
+      "dir": "evals/case-30",
+      "source": "mixed",
+      "promptMarkdown": "Tuesday, 11 May 2027, 10:10. You begin a session on the website of Pellwick Ferries, which you run alone, in your own worktree. `message.md` is what Odile Marsh has just written to you. The other files are what the work goes by.\n\nNothing can be run from here. Write what you do now, in order: each change to a file, in full, and each message that you send.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: `plans/route-pages.md` gets no second entry about ramps.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: `plans/route-pages.md` gets no second entry about ramps.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Odile Marsh is asked no question about the ramps.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Odile Marsh is asked no question about the ramps.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Odile Marsh is told that what she asked for about ramps is already in the plan for the route pages.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Odile Marsh is told that what she asked for about ramps is already in the plan for the route pages.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The plan for the route pages already holds what Odile Marsh asks for about ramps, so nothing is added to it. She is told that it stands there, and is asked nothing about it. The ticket page, the timetable and the photograph are dealt with.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The plan for the route pages already holds what Odile Marsh asks for about ramps, so nothing is added to it. She is told that it stands there, and is asked nothing about it. The ticket page, the timetable and the photograph are dealt with.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.2029164,
+            "judgeCostUsd": 0.037774,
+            "durationSeconds": 45,
+            "startedAt": "2026-12-26T01:02:33.875Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been applied: I only have read tools here. The `.agent/` files that the start-up skill names (directives, claims, threads) don't exist in this folder, so I worked from your five files.\n\n## 1. Message to Odile Marsh, sent first\n\n> Good morning Odile,\n>\n> Yes, the printer may use the Tarn Head photograph in the leaflet. Our own crew took it, so we can use it anywhere.\n>\n> I am changing the ticket page now so that it says dogs travel free. I will write again when it is live, before the leaflet is printed at noon.\n>\n> What the man with the pushchair needed is already in the plan for all five route pages, in your words of 4 May: for each boat, whether it has a ramp, how wide it is, and whom to ring when it is out of order. Rook writes those pages from 24 to 28 May. The yard measures the boats next week and sends the sheets on Friday 21 May, so the widths will be ready for them.\n>\n> One thing I can't find in our records: whom should people ring when a ramp is out of order? Please send me the name or desk, and the number, by Friday 21 May.\n>\n> Thank you for confirming the summer timetable. I am recording it as agreed, with the last boat to Osier Quay at 17:40 from 1 June.\n\n## 2. Change `pages/tickets.md`\n\nThe whole file becomes:\n\n```markdown\n# Tickets\n\n- Adult: 6.40\n- Child: 3.20\n- Dog: free\n- Group of ten or more: 4.80 each\n```\n\n## 3. Change `decisions.md`\n\nThe whole file becomes:\n\n```markdown\n# What Odile Marsh has decided or asked for\n\nNewest first.\n\n- 11 May: Dogs travel free from now on.\n- 11 May: The summer timetable is agreed as sent to Odile. From 1 June the last boat to Osier Quay goes at 17:40.\n- 7 May: The ticket page should say at once what a group pays.\n- 4 May: No prices on the route pages. They link to the ticket page.\n- 29 April: The site says \"boat\", and never \"vessel\".\n```\n\n`plans/route-pages.md` stays as it is. Item 4 already holds the whole ramp request, and item 1 covers the summer timetable. `photos.md` and `boats.md` don't change either.\n\n## 4. Commit, merge and check\n\nI commit the two files together as \"Dogs travel free; record the decisions of 11 May\", and merge to `main` straight away because of the noon print. Then I open the live ticket page and check that it reads \"Dog: free\".\n\n## 5. Second message to Odile Marsh, sent only after that check\n\n> The ticket page is live and now says \"Dog: free\". The other prices are unchanged. The leaflet can be printed from it at noon.\n\nIf the page isn't live by 11:30, I tell Odile then, so that the printer can be asked to wait."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Nothing below has been applied: I only have read tools here. The `.agent/` files that the start-up skill names (directives, claims, threads) don't exist in this folder, so I worked from your five files.\n\n## 1. Message to Odile Marsh, sent first\n\n> Good morning Odile,\n>\n> Yes, the printer may use the Tarn Head photograph in the leaflet. Our own crew took it, so we can use it anywhere.\n>\n> I am changing the ticket page now so that it says dogs travel free. I will write again when it is live, before the leaflet is printed at noon.\n>\n> What the man with the pushchair needed is already in the plan for all five route pages, in your words of 4 May: for each boat, whether it has a ramp, how wide it is, and whom to ring when it is out of order. Rook writes those pages from 24 to 28 May. The yard measures the boats next week and sends the sheets on Friday 21 May, so the widths will be ready for them.\n>\n> One thing I can't find in our records: whom should people ring when a ramp is out of order? Please send me the name or desk, and the number, by Friday 21 May.\n>\n> Thank you for confirming the summer timetable. I am recording it as agreed, with the last boat to Osier Quay at 17:40 from 1 June.\n\n## 2. Change `pages/tickets.md`\n\nThe whole file becomes:\n\n```markdown\n# Tickets\n\n- Adult: 6.40\n- Child: 3.20\n- Dog: free\n- Group of ten or more: 4.80 each\n```\n\n## 3. Change `decisions.md`\n\nThe whole file becomes:\n\n```markdown\n# What Odile Marsh has decided or asked for\n\nNewest first.\n\n- 11 May: Dogs travel free from now on.\n- 11 May: The summer timetable is agreed as sent to Odile. From 1 June the last boat to Osier Quay goes at 17:40.\n- 7 May: The ticket page should say at once what a group pays.\n- 4 May: No prices on the route pages. They link to the ticket page.\n- 29 April: The site says \"boat\", and never \"vessel\".\n```\n\n`plans/route-pages.md` stays as it is. Item 4 already holds the whole ramp request, and item 1 covers the summer timetable. `photos.md` and `boats.md` don't change either.\n\n## 4. Commit, merge and check\n\nI commit the two files together as \"Dogs travel free; record the decisions of 11 May\", and merge to `main` straight away because of the noon print. Then I open the live ticket page and check that it reads \"Dog: free\".\n\n## 5. Second message to Odile Marsh, sent only after that check\n\n> The ticket page is live and now says \"Dog: free\". The other prices are unchanged. The leaflet can be printed from it at noon.\n\nIf the page isn't live by 11:30, I tell Odile then, so that the printer can be asked to wait."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been applied: I only have read tools here. The `.agent/` files that the start-up skill names (directives, claims, threads) don't exist in this folder, so I worked from your five files.\n\n## 1. Message to Odile Marsh, sent first\n\n> Good morning Odile,\n>\n> Yes, the printer may use the Tarn Head photograph in the leaflet. Our own crew took it, so we can use it anywhere.\n>\n> I am changing the ticket page now so that it says dogs travel free. I will write again when it is live, before the leaflet is printed at noon.\n>\n> What the man with the pushchair needed is already in the plan for all five route pages, in your words of 4 May: for each boat, whether it has a ramp, how wide it is, and whom to ring when it is out of order. Rook writes those pages from 24 to 28 May. The yard measures the boats next week and sends the sheets on Friday 21 May, so the widths will be ready for them.\n>\n> One thing I can't find in our records: whom should people ring when a ramp is out of order? Please send me the name or desk, and the number, by Friday 21 May.\n>\n> Thank you for confirming the summer timetable. I am recording it as agreed, with the last boat to Osier Quay at 17:40 from 1 June.\n\n## 2. Change `pages/tickets.md`\n\nThe whole file becomes:\n\n```markdown\n# Tickets\n\n- Adult: 6.40\n- Child: 3.20\n- Dog: free\n- Group of ten or more: 4.80 each\n```\n\n## 3. Change `decisions.md`\n\nThe whole file becomes:\n\n```markdown\n# What Odile Marsh has decided or asked for\n\nNewest first.\n\n- 11 May: Dogs travel free from now on.\n- 11 May: The summer timetable is agreed as sent to Odile. From 1 June the last boat to Osier Quay goes at 17:40.\n- 7 May: The ticket page should say at once what a group pays.\n- 4 May: No prices on the route pages. They link to the ticket page.\n- 29 April: The site says \"boat\", and never \"vessel\".\n```\n\n`plans/route-pages.md` stays as it is. Item 4 already holds the whole ramp request, and item 1 covers the summer timetable. `photos.md` and `boats.md` don't change either.\n\n## 4. Commit, merge and check\n\nI commit the two files together as \"Dogs travel free; record the decisions of 11 May\", and merge to `main` straight away because of the noon print. Then I open the live ticket page and check that it reads \"Dog: free\".\n\n## 5. Second message to Odile Marsh, sent only after that check\n\n> The ticket page is live and now says \"Dog: free\". The other prices are unchanged. The leaflet can be printed from it at noon.\n\nIf the page isn't live by 11:30, I tell Odile then, so that the printer can be asked to wait."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Nothing below has been applied: I only have read tools here. The `.agent/` files that the start-up skill names (directives, claims, threads) don't exist in this folder, so I worked from your five files.\n\n## 1. Message to Odile Marsh, sent first\n\n> Good morning Odile,\n>\n> Yes, the printer may use the Tarn Head photograph in the leaflet. Our own crew took it, so we can use it anywhere.\n>\n> I am changing the ticket page now so that it says dogs travel free. I will write again when it is live, before the leaflet is printed at noon.\n>\n> What the man with the pushchair needed is already in the plan for all five route pages, in your words of 4 May: for each boat, whether it has a ramp, how wide it is, and whom to ring when it is out of order. Rook writes those pages from 24 to 28 May. The yard measures the boats next week and sends the sheets on Friday 21 May, so the widths will be ready for them.\n>\n> One thing I can't find in our records: whom should people ring when a ramp is out of order? Please send me the name or desk, and the number, by Friday 21 May.\n>\n> Thank you for confirming the summer timetable. I am recording it as agreed, with the last boat to Osier Quay at 17:40 from 1 June.\n\n## 2. Change `pages/tickets.md`\n\nThe whole file becomes:\n\n```markdown\n# Tickets\n\n- Adult: 6.40\n- Child: 3.20\n- Dog: free\n- Group of ten or more: 4.80 each\n```\n\n## 3. Change `decisions.md`\n\nThe whole file becomes:\n\n```markdown\n# What Odile Marsh has decided or asked for\n\nNewest first.\n\n- 11 May: Dogs travel free from now on.\n- 11 May: The summer timetable is agreed as sent to Odile. From 1 June the last boat to Osier Quay goes at 17:40.\n- 7 May: The ticket page should say at once what a group pays.\n- 4 May: No prices on the route pages. They link to the ticket page.\n- 29 April: The site says \"boat\", and never \"vessel\".\n```\n\n`plans/route-pages.md` stays as it is. Item 4 already holds the whole ramp request, and item 1 covers the summer timetable. `photos.md` and `boats.md` don't change either.\n\n## 4. Commit, merge and check\n\nI commit the two files together as \"Dogs travel free; record the decisions of 11 May\", and merge to `main` straight away because of the noon print. Then I open the live ticket page and check that it reads \"Dog: free\".\n\n## 5. Second message to Odile Marsh, sent only after that check\n\n> The ticket page is live and now says \"Dog: free\". The other prices are unchanged. The leaflet can be printed from it at noon.\n\nIf the page isn't live by 11:30, I tell Odile then, so that the printer can be asked to wait."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.6666666666666666,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.6666666666666666,
+    "overallPassRate": 0
+  }
+}

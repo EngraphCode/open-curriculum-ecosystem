@@ -440,7 +440,7 @@ plan:bugFix a plan:WorkKind ;
 plan:maintenance a plan:WorkKind ;
   dcterms:identifier "01a2ae99-3b95-7158-9417-e5b5f7054dcf" ;
   rdfs:label "maintenance"@en ;
-  skos:definition "Upkeep that answers a change outside, other than a critical advisory, or that removes what nothing uses."@en .
+  skos:definition "Upkeep that keeps a thing in use working while nothing is broken, such as following a change outside, other than a critical advisory, or removing what nothing uses. It changes nothing about what the thing is for or what its users can do: work that does is new work."@en .
 
 plan:test a plan:ProofKind ;
   dcterms:identifier "01a2ae99-3b95-7d22-bb70-3900fb9913df" ;
@@ -548,7 +548,7 @@ plan:hasWording a owl:ObjectProperty ;
 plan:hasAgreement a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-7da2-ace1-f8e4cb98adb2" ;
   rdfs:label "agreed"@en ;
-  skos:definition "The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan or a job card by itself."@en ;
+  skos:definition "The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:Agreement ;
   rdfs:subPropertyOf plan:holds .
@@ -1673,7 +1673,7 @@ plan:toRequestStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7e84-bcd9
 plan:workKindStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-758f-821d-62072f85ec3b" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;
   plan:fieldName "`kind`" ;
   plan:staysBecause "The limits, the order and the agreement to the work rest on the kind of the work." ;
-  plan:whenLate "If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance answers a change outside or removes what nothing uses, and work that changes what a thing is for, or what its users can do, is new work." .
+  plan:whenLate "If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance keeps a thing in use working while nothing is broken, and work that changes what a thing is for, or what its users can do, is new work." .
 plan:servesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7223-a128-3dce8190d5d0" ; plan:ofProperty plan:serves ; plan:ofHolder plan:StrategicPlan , plan:DeliveryPlan , plan:WorkPlan , plan:JobCard ; plan:staysFrom plan:onceStarted ;
   plan:fieldName "`plan` in `serves`" ;
   plan:staysBecause "The limits count started work under the plan that it serves, and the agreement to that plan covers it." ;

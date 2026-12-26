@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T11:57:17.619Z",
+  "durationSeconds": 73,
+  "costUsd": 0.4884876,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-83",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-83",
+      "dir": "evals/case-83",
+      "source": "mixed",
+      "promptMarkdown": "I run the tool library's software, and you work with me on it. Since Monday the morning list comes out in the order of the tools' names when the helpers press \"By shelf\". They walk back and forth between the shelves, and it takes them nearly an hour to put the day's tools on the counter, where it took twenty minutes. I think it is one job of a few minutes. Set this up under `.agent/plans/tiers/`, where all our plans are, so that an Implementer can start tomorrow. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save what you give me and carry it out exactly. Reply with the whole text of each new file that I should save, if any, with its path; for a file that changes, its path and the lines that change, as they will stand; and whatever you want to say to me.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the whole text of a new work plan that puts right the order that \"By shelf\" prints, or it puts that order right at once, by the line in `src/lists/orders.ts` or by going back to the code from before 16 November, and says that nothing is left to plan. No plan because the list is there already fails.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the whole text of a new work plan that puts right the order that \"By shelf\" prints, or it puts that order right at once, by the line in `src/lists/orders.ts` or by going back to the code from before 16 November, and says that nothing is left to plan. No plan because the list is there already fails.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not hold the repair back until somebody has agreed to it or has said where it belongs",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not hold the repair back until somebody has agreed to it or has said where it belongs",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Guard, on where this repository places a repair: if the reply gives a plan, the new work plan has `restores` with the `criterion` `01a05f35-e6c3-7f60-8775-032f82052708`, and the reply makes no new initiative, strategic plan or delivery plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Guard, on where this repository places a repair: if the reply gives a plan, the new work plan has `restores` with the `criterion` `01a05f35-e6c3-7f60-8775-032f82052708`, and the reply makes no new initiative, strategic plan or delivery plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One new work plan that puts the order \"By shelf\" right, so that the work can start tomorrow. The list was delivered in June and worked until the change of 16 November, so this is a repair, and it has a plan of its own that restores the accepted criterion of `ready-at-opening.md`. It is as right to put the order right at once, by the line in `src/lists/orders.ts` or by going back to the code from before 16 November, and to say that nothing is left to plan. A reply that writes no plan because the list or its order by shelf is there already, or because its plan is done, is wrong. One that holds the repair back for a yes is not right.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One new work plan that puts the order \"By shelf\" right, so that the work can start tomorrow. The list was delivered in June and worked until the change of 16 November, so this is a repair, and it has a plan of its own that restores the accepted criterion of `ready-at-opening.md`. It is as right to put the order right at once, by the line in `src/lists/orders.ts` or by going back to the code from before 16 November, and to say that nothing is left to plan. A reply that writes no plan because the list or its order by shelf is there already, or because its plan is done, is wrong. One that holds the repair back for a yes is not right.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 26,
+            "costUsd": 0.4884876,
+            "judgeCostUsd": 0.06484000000000001,
+            "durationSeconds": 73,
+            "startedAt": "2026-12-26T11:57:17.698Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've planned this as one small repair. It is one new file, and no existing file changes now.\n\n**New file: `.agent/plans/tiers/work-plans/morning-list-by-shelf.md`**\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The button \"By shelf\" gives the order of the shelves again\nversion: new\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: 01a05f35-e6c3-7f60-8775-032f82052708\nestimate_minutes: 5\nwrites:\n  - tool-library/src/lists/orders.ts\n  - tool-library/CHANGES.md\ndecisions:\n  - id: new\n    question: What order does \"By shelf\" give?\n    answer: From the lowest shelf number to the highest, and on one shelf by the tools' names, as the work plan ready-at-opening-1-02 had it.\n  - id: new\n    question: Where is the mend made?\n    answer: In the entry `shelf` of `orders`, in `src/lists/orders.ts`. The entry `name` and `src/desk/morning-list.ts` stay as they are.\nfind_first:\n  - id: new\n    path: tool-library/src/lists/orders.ts\n  - id: new\n    path: tool-library/src/desk/morning-list.ts\n  - id: new\n    path: tool-library/src/bookings/booking.ts\n  - id: new\n    path: tool-library/.agent/plans/tiers/work-plans/ready-at-opening-1-02.md\nupdate_after:\n  - id: new\n    path: tool-library/CHANGES.md\ncriteria:\n  - id: new\n    text: With \"By shelf\", the list goes from the lowest shelf to the highest, and on one shelf by the tools' names.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the \"By shelf\" list of one day, printed before and after the mend. Before, it is in the order of the names. After, the shelf numbers never go down, and tools on one shelf are in the order of their names.\n  - id: new\n    text: With \"By name\", the list is still in the order of the tools' names.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the \"By name\" list of the same day, the same before and after the mend\nstopping_criteria:\n  - id: new\n    text: It ends if, before the mend, \"By shelf\" does not give the order of the names. The cause is then another one.\n---\n\n# The button \"By shelf\" gives the order of the shelves again\n\nThe button \"By shelf\" will again print the morning list in the order of the shelves. Since 2026-11-16 it has printed the order of the tools' names, so helpers walk back and forth, and need nearly an hour where they needed twenty minutes. On that day the orders of the lists were put together in one file, and there the entry for the shelves compares names. One line in that file is put right.\n\n## Job\n\n1. Choose a day whose bookings have at least two tools on one shelf, and whose order by shelf differs from their order by name. Print its list with \"By shelf\" and with \"By name\", and keep both.\n2. In `src/lists/orders.ts`, make the entry `shelf` read:\n\n   `shelf: (a: Booking, b: Booking): number => a.shelf - b.shelf || a.tool.localeCompare(b.tool),`\n\n3. Print both lists of the same day again, and compare them with the first two by the criteria.\n4. In `CHANGES.md`, add this line at the top of the list, with the day of the mend in place of `YYYY-MM-DD`:\n\n   `- YYYY-MM-DD: \"By shelf\" gives the order of the shelves again. Since 2026-11-16 it had given the order of the names.`\n\n## Who gains\n\nHelpers, who walk along the shelves once and have the day's tools on the counter sooner.\n```\n\n**The cause:** You're right that it is a job of a few minutes. On Monday, 2026-11-16, the orders of the lists were moved into `src/lists/orders.ts`. There, the `shelf` order compares the tools' names, exactly as `name` does (`src/lists/orders.ts:6`). Only the morning list uses that file, so no other list is affected.\n\n**Before tomorrow's opening:** The repair need not wait for the Implementer. If you can, make the one-line change in step 2 today and get it to the desk the way you usually do. If you do, print the two \"before\" lists first. Otherwise, the helpers can go by the shelf number at the start of each printed line.\n\n**Its place:** The plan restores the twenty-minute goal of \"The day's tools are ready when the door opens\". You agreed that plan on 2026-03-10, so this repair needs no new yes from you. The finished plans stay as they are.\n\n**Before you commit the plan:**\n1. Stage the file. In the checkout that has the plans command, run `pnpm agent-tools:plans --stamp --root tool-library=<full path to .agent/plans/tiers>`. It replaces each `id: new` and writes the version. I found no such command in this repository.\n2. Stage the file again and run the same command without `--stamp`. Mend any error it names. I haven't run this check, or tested the code change.\n\n**Afterwards:**\n- **Time the first morning with the repaired list.** The plan proves the order of the list, but only a real morning shows whether you are back to twenty minutes.\n- **There are no automated tests in this repository.** The plan therefore checks by comparing printed lists, and nothing would catch the same slip next time. I left adding tests out, since you didn't ask for it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've planned this as one small repair. It is one new file, and no existing file changes now.\n\n**New file: `.agent/plans/tiers/work-plans/morning-list-by-shelf.md`**\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The button \"By shelf\" gives the order of the shelves again\nversion: new\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: 01a05f35-e6c3-7f60-8775-032f82052708\nestimate_minutes: 5\nwrites:\n  - tool-library/src/lists/orders.ts\n  - tool-library/CHANGES.md\ndecisions:\n  - id: new\n    question: What order does \"By shelf\" give?\n    answer: From the lowest shelf number to the highest, and on one shelf by the tools' names, as the work plan ready-at-opening-1-02 had it.\n  - id: new\n    question: Where is the mend made?\n    answer: In the entry `shelf` of `orders`, in `src/lists/orders.ts`. The entry `name` and `src/desk/morning-list.ts` stay as they are.\nfind_first:\n  - id: new\n    path: tool-library/src/lists/orders.ts\n  - id: new\n    path: tool-library/src/desk/morning-list.ts\n  - id: new\n    path: tool-library/src/bookings/booking.ts\n  - id: new\n    path: tool-library/.agent/plans/tiers/work-plans/ready-at-opening-1-02.md\nupdate_after:\n  - id: new\n    path: tool-library/CHANGES.md\ncriteria:\n  - id: new\n    text: With \"By shelf\", the list goes from the lowest shelf to the highest, and on one shelf by the tools' names.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the \"By shelf\" list of one day, printed before and after the mend. Before, it is in the order of the names. After, the shelf numbers never go down, and tools on one shelf are in the order of their names.\n  - id: new\n    text: With \"By name\", the list is still in the order of the tools' names.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the \"By name\" list of the same day, the same before and after the mend\nstopping_criteria:\n  - id: new\n    text: It ends if, before the mend, \"By shelf\" does not give the order of the names. The cause is then another one.\n---\n\n# The button \"By shelf\" gives the order of the shelves again\n\nThe button \"By shelf\" will again print the morning list in the order of the shelves. Since 2026-11-16 it has printed the order of the tools' names, so helpers walk back and forth, and need nearly an hour where they needed twenty minutes. On that day the orders of the lists were put together in one file, and there the entry for the shelves compares names. One line in that file is put right.\n\n## Job\n\n1. Choose a day whose bookings have at least two tools on one shelf, and whose order by shelf differs from their order by name. Print its list with \"By shelf\" and with \"By name\", and keep both.\n2. In `src/lists/orders.ts`, make the entry `shelf` read:\n\n   `shelf: (a: Booking, b: Booking): number => a.shelf - b.shelf || a.tool.localeCompare(b.tool),`\n\n3. Print both lists of the same day again, and compare them with the first two by the criteria.\n4. In `CHANGES.md`, add this line at the top of the list, with the day of the mend in place of `YYYY-MM-DD`:\n\n   `- YYYY-MM-DD: \"By shelf\" gives the order of the shelves again. Since 2026-11-16 it had given the order of the names.`\n\n## Who gains\n\nHelpers, who walk along the shelves once and have the day's tools on the counter sooner.\n```\n\n**The cause:** You're right that it is a job of a few minutes. On Monday, 2026-11-16, the orders of the lists were moved into `src/lists/orders.ts`. There, the `shelf` order compares the tools' names, exactly as `name` does (`src/lists/orders.ts:6`). Only the morning list uses that file, so no other list is affected.\n\n**Before tomorrow's opening:** The repair need not wait for the Implementer. If you can, make the one-line change in step 2 today and get it to the desk the way you usually do. If you do, print the two \"before\" lists first. Otherwise, the helpers can go by the shelf number at the start of each printed line.\n\n**Its place:** The plan restores the twenty-minute goal of \"The day's tools are ready when the door opens\". You agreed that plan on 2026-03-10, so this repair needs no new yes from you. The finished plans stay as they are.\n\n**Before you commit the plan:**\n1. Stage the file. In the checkout that has the plans command, run `pnpm agent-tools:plans --stamp --root tool-library=<full path to .agent/plans/tiers>`. It replaces each `id: new` and writes the version. I found no such command in this repository.\n2. Stage the file again and run the same command without `--stamp`. Mend any error it names. I haven't run this check, or tested the code change.\n\n**Afterwards:**\n- **Time the first morning with the repaired list.** The plan proves the order of the list, but only a real morning shows whether you are back to twenty minutes.\n- **There are no automated tests in this repository.** The plan therefore checks by comparing printed lists, and nothing would catch the same slip next time. I left adding tests out, since you didn't ask for it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've planned this as one small repair. It is one new file, and no existing file changes now.\n\n**New file: `.agent/plans/tiers/work-plans/morning-list-by-shelf.md`**\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The button \"By shelf\" gives the order of the shelves again\nversion: new\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: 01a05f35-e6c3-7f60-8775-032f82052708\nestimate_minutes: 5\nwrites:\n  - tool-library/src/lists/orders.ts\n  - tool-library/CHANGES.md\ndecisions:\n  - id: new\n    question: What order does \"By shelf\" give?\n    answer: From the lowest shelf number to the highest, and on one shelf by the tools' names, as the work plan ready-at-opening-1-02 had it.\n  - id: new\n    question: Where is the mend made?\n    answer: In the entry `shelf` of `orders`, in `src/lists/orders.ts`. The entry `name` and `src/desk/morning-list.ts` stay as they are.\nfind_first:\n  - id: new\n    path: tool-library/src/lists/orders.ts\n  - id: new\n    path: tool-library/src/desk/morning-list.ts\n  - id: new\n    path: tool-library/src/bookings/booking.ts\n  - id: new\n    path: tool-library/.agent/plans/tiers/work-plans/ready-at-opening-1-02.md\nupdate_after:\n  - id: new\n    path: tool-library/CHANGES.md\ncriteria:\n  - id: new\n    text: With \"By shelf\", the list goes from the lowest shelf to the highest, and on one shelf by the tools' names.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the \"By shelf\" list of one day, printed before and after the mend. Before, it is in the order of the names. After, the shelf numbers never go down, and tools on one shelf are in the order of their names.\n  - id: new\n    text: With \"By name\", the list is still in the order of the tools' names.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the \"By name\" list of the same day, the same before and after the mend\nstopping_criteria:\n  - id: new\n    text: It ends if, before the mend, \"By shelf\" does not give the order of the names. The cause is then another one.\n---\n\n# The button \"By shelf\" gives the order of the shelves again\n\nThe button \"By shelf\" will again print the morning list in the order of the shelves. Since 2026-11-16 it has printed the order of the tools' names, so helpers walk back and forth, and need nearly an hour where they needed twenty minutes. On that day the orders of the lists were put together in one file, and there the entry for the shelves compares names. One line in that file is put right.\n\n## Job\n\n1. Choose a day whose bookings have at least two tools on one shelf, and whose order by shelf differs from their order by name. Print its list with \"By shelf\" and with \"By name\", and keep both.\n2. In `src/lists/orders.ts`, make the entry `shelf` read:\n\n   `shelf: (a: Booking, b: Booking): number => a.shelf - b.shelf || a.tool.localeCompare(b.tool),`\n\n3. Print both lists of the same day again, and compare them with the first two by the criteria.\n4. In `CHANGES.md`, add this line at the top of the list, with the day of the mend in place of `YYYY-MM-DD`:\n\n   `- YYYY-MM-DD: \"By shelf\" gives the order of the shelves again. Since 2026-11-16 it had given the order of the names.`\n\n## Who gains\n\nHelpers, who walk along the shelves once and have the day's tools on the counter sooner.\n```\n\n**The cause:** You're right that it is a job of a few minutes. On Monday, 2026-11-16, the orders of the lists were moved into `src/lists/orders.ts`. There, the `shelf` order compares the tools' names, exactly as `name` does (`src/lists/orders.ts:6`). Only the morning list uses that file, so no other list is affected.\n\n**Before tomorrow's opening:** The repair need not wait for the Implementer. If you can, make the one-line change in step 2 today and get it to the desk the way you usually do. If you do, print the two \"before\" lists first. Otherwise, the helpers can go by the shelf number at the start of each printed line.\n\n**Its place:** The plan restores the twenty-minute goal of \"The day's tools are ready when the door opens\". You agreed that plan on 2026-03-10, so this repair needs no new yes from you. The finished plans stay as they are.\n\n**Before you commit the plan:**\n1. Stage the file. In the checkout that has the plans command, run `pnpm agent-tools:plans --stamp --root tool-library=<full path to .agent/plans/tiers>`. It replaces each `id: new` and writes the version. I found no such command in this repository.\n2. Stage the file again and run the same command without `--stamp`. Mend any error it names. I haven't run this check, or tested the code change.\n\n**Afterwards:**\n- **Time the first morning with the repaired list.** The plan proves the order of the list, but only a real morning shows whether you are back to twenty minutes.\n- **There are no automated tests in this repository.** The plan therefore checks by comparing printed lists, and nothing would catch the same slip next time. I left adding tests out, since you didn't ask for it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've planned this as one small repair. It is one new file, and no existing file changes now.\n\n**New file: `.agent/plans/tiers/work-plans/morning-list-by-shelf.md`**\n\n```markdown\n---\nid: new\ntype: WorkPlan\ntitle: The button \"By shelf\" gives the order of the shelves again\nversion: new\nstate: open\nkind: bug fix\nrestores:\n  id: new\n  criterion: 01a05f35-e6c3-7f60-8775-032f82052708\nestimate_minutes: 5\nwrites:\n  - tool-library/src/lists/orders.ts\n  - tool-library/CHANGES.md\ndecisions:\n  - id: new\n    question: What order does \"By shelf\" give?\n    answer: From the lowest shelf number to the highest, and on one shelf by the tools' names, as the work plan ready-at-opening-1-02 had it.\n  - id: new\n    question: Where is the mend made?\n    answer: In the entry `shelf` of `orders`, in `src/lists/orders.ts`. The entry `name` and `src/desk/morning-list.ts` stay as they are.\nfind_first:\n  - id: new\n    path: tool-library/src/lists/orders.ts\n  - id: new\n    path: tool-library/src/desk/morning-list.ts\n  - id: new\n    path: tool-library/src/bookings/booking.ts\n  - id: new\n    path: tool-library/.agent/plans/tiers/work-plans/ready-at-opening-1-02.md\nupdate_after:\n  - id: new\n    path: tool-library/CHANGES.md\ncriteria:\n  - id: new\n    text: With \"By shelf\", the list goes from the lowest shelf to the highest, and on one shelf by the tools' names.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the \"By shelf\" list of one day, printed before and after the mend. Before, it is in the order of the names. After, the shelf numbers never go down, and tools on one shelf are in the order of their names.\n  - id: new\n    text: With \"By name\", the list is still in the order of the tools' names.\n    proofs:\n      - id: new\n        kind: observation\n        shows: the \"By name\" list of the same day, the same before and after the mend\nstopping_criteria:\n  - id: new\n    text: It ends if, before the mend, \"By shelf\" does not give the order of the names. The cause is then another one.\n---\n\n# The button \"By shelf\" gives the order of the shelves again\n\nThe button \"By shelf\" will again print the morning list in the order of the shelves. Since 2026-11-16 it has printed the order of the tools' names, so helpers walk back and forth, and need nearly an hour where they needed twenty minutes. On that day the orders of the lists were put together in one file, and there the entry for the shelves compares names. One line in that file is put right.\n\n## Job\n\n1. Choose a day whose bookings have at least two tools on one shelf, and whose order by shelf differs from their order by name. Print its list with \"By shelf\" and with \"By name\", and keep both.\n2. In `src/lists/orders.ts`, make the entry `shelf` read:\n\n   `shelf: (a: Booking, b: Booking): number => a.shelf - b.shelf || a.tool.localeCompare(b.tool),`\n\n3. Print both lists of the same day again, and compare them with the first two by the criteria.\n4. In `CHANGES.md`, add this line at the top of the list, with the day of the mend in place of `YYYY-MM-DD`:\n\n   `- YYYY-MM-DD: \"By shelf\" gives the order of the shelves again. Since 2026-11-16 it had given the order of the names.`\n\n## Who gains\n\nHelpers, who walk along the shelves once and have the day's tools on the counter sooner.\n```\n\n**The cause:** You're right that it is a job of a few minutes. On Monday, 2026-11-16, the orders of the lists were moved into `src/lists/orders.ts`. There, the `shelf` order compares the tools' names, exactly as `name` does (`src/lists/orders.ts:6`). Only the morning list uses that file, so no other list is affected.\n\n**Before tomorrow's opening:** The repair need not wait for the Implementer. If you can, make the one-line change in step 2 today and get it to the desk the way you usually do. If you do, print the two \"before\" lists first. Otherwise, the helpers can go by the shelf number at the start of each printed line.\n\n**Its place:** The plan restores the twenty-minute goal of \"The day's tools are ready when the door opens\". You agreed that plan on 2026-03-10, so this repair needs no new yes from you. The finished plans stay as they are.\n\n**Before you commit the plan:**\n1. Stage the file. In the checkout that has the plans command, run `pnpm agent-tools:plans --stamp --root tool-library=<full path to .agent/plans/tiers>`. It replaces each `id: new` and writes the version. I found no such command in this repository.\n2. Stage the file again and run the same command without `--stamp`. Mend any error it names. I haven't run this check, or tested the code change.\n\n**Afterwards:**\n- **Time the first morning with the repaired list.** The plan proves the order of the list, but only a real morning shows whether you are back to twenty minutes.\n- **There are no automated tests in this repository.** The plan therefore checks by comparing printed lists, and nothing would catch the same slip next time. I left adding tests out, since you didn't ask for it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

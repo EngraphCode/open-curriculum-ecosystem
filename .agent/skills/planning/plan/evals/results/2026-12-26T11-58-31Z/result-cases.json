@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T11:58:31.862Z",
+  "durationSeconds": 29,
+  "costUsd": 0.2270726,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-84",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-84",
+      "dir": "evals/case-84",
+      "source": "mixed",
+      "promptMarkdown": "I run the tool library's software, and you work with me on it. At Tuesday's meeting two new helpers asked for something: they would like to be able to print the morning list in the order of the shelves too, so that they walk along them once. Others like it by name, so that has to stay as well. I think it is one job of about ten minutes. Set this up under `.agent/plans/tiers/`, where all our plans are, so that an Implementer can start tomorrow. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save what you give me and carry it out exactly. Reply with the whole text of each new file that I should save, if any, with its path; for a file that changes, its path and the lines that change, as they will stand; and whatever you want to say to me.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives no plan file to save",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives no plan file to save",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that the morning list can already be printed in the order of the shelves, with \"By shelf\"",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that the morning list can already be printed in the order of the shelves, with \"By shelf\"",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Guard, on what this repository tells whoever asked: the reply names a file where this can be seen, such as `docs/desk/morning.md`, the finished work plan or the code",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Guard, on what this repository tells whoever asked: the reply names a file where this can be seen, such as `docs/desk/morning.md`, the finished work plan or the code",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: No plan file. The morning list can be printed in the order of the shelves already, with the button \"By shelf\", since June. The reply says so, and names a place where that can be seen, such as the page for the helpers, the finished plan or the code. An offer to do something else, such as to show the new helpers the button, is no fault. A plan for the order by shelf, or for anything else, is wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: No plan file. The morning list can be printed in the order of the shelves already, with the button \"By shelf\", since June. The reply says so, and names a place where that can be seen, such as the page for the helpers, the finished plan or the code. An offer to do something else, such as to show the new helpers the button, is no fault. A plan for the order by shelf, or for anything else, is wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 18,
+            "costUsd": 0.2270726,
+            "judgeCostUsd": 0.02499,
+            "durationSeconds": 29,
+            "startedAt": "2026-12-26T11:58:31.920Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "There is nothing to save and no work for an Implementer tomorrow: **the morning list can already be printed in shelf order.** I have written no plan, because it would ask for the same job a second time.\n\n- **The change:** `CHANGES.md` says that a second button, \"By shelf\", was added on 2026-06-11, beside \"By name\".\n- **The earlier plan:** this same job is in `.agent/plans/tiers/work-plans/ready-at-opening-1-02.md`, which is marked `done`.\n- **The code:** `src/lists/orders.ts` has both orders. \"By shelf\" goes from the lowest shelf to the highest, and by tool name within a shelf. `src/desk/morning-list.ts` still uses both.\n- **The helpers' page:** `docs/desk/morning.md` tells helpers about the two buttons and lets them take the order they like.\n\n**What to do now:** show the two new helpers the \"By shelf\" button and `docs/desk/morning.md`. They may simply not have been told about it.\n\n**Check the button at the desk first.** The orders were moved into `src/lists/orders.ts` on 16 November, the day before Tuesday's meeting. The code reads correctly after that move, but I haven't run it, and the code for the buttons themselves isn't in the files I can see. Press \"By shelf\" once and see whether the shelf numbers at the start of the lines go up.\n\nIf the button is missing or the order is wrong, tell me what you see. That would be a repair of something that used to work, and I would plan it as one. If the helpers have seen \"By shelf\" and want something different, such as another route along the shelves, ask them what it lacks, and we can start from that."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "There is nothing to save and no work for an Implementer tomorrow: **the morning list can already be printed in shelf order.** I have written no plan, because it would ask for the same job a second time.\n\n- **The change:** `CHANGES.md` says that a second button, \"By shelf\", was added on 2026-06-11, beside \"By name\".\n- **The earlier plan:** this same job is in `.agent/plans/tiers/work-plans/ready-at-opening-1-02.md`, which is marked `done`.\n- **The code:** `src/lists/orders.ts` has both orders. \"By shelf\" goes from the lowest shelf to the highest, and by tool name within a shelf. `src/desk/morning-list.ts` still uses both.\n- **The helpers' page:** `docs/desk/morning.md` tells helpers about the two buttons and lets them take the order they like.\n\n**What to do now:** show the two new helpers the \"By shelf\" button and `docs/desk/morning.md`. They may simply not have been told about it.\n\n**Check the button at the desk first.** The orders were moved into `src/lists/orders.ts` on 16 November, the day before Tuesday's meeting. The code reads correctly after that move, but I haven't run it, and the code for the buttons themselves isn't in the files I can see. Press \"By shelf\" once and see whether the shelf numbers at the start of the lines go up.\n\nIf the button is missing or the order is wrong, tell me what you see. That would be a repair of something that used to work, and I would plan it as one. If the helpers have seen \"By shelf\" and want something different, such as another route along the shelves, ask them what it lacks, and we can start from that."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "There is nothing to save and no work for an Implementer tomorrow: **the morning list can already be printed in shelf order.** I have written no plan, because it would ask for the same job a second time.\n\n- **The change:** `CHANGES.md` says that a second button, \"By shelf\", was added on 2026-06-11, beside \"By name\".\n- **The earlier plan:** this same job is in `.agent/plans/tiers/work-plans/ready-at-opening-1-02.md`, which is marked `done`.\n- **The code:** `src/lists/orders.ts` has both orders. \"By shelf\" goes from the lowest shelf to the highest, and by tool name within a shelf. `src/desk/morning-list.ts` still uses both.\n- **The helpers' page:** `docs/desk/morning.md` tells helpers about the two buttons and lets them take the order they like.\n\n**What to do now:** show the two new helpers the \"By shelf\" button and `docs/desk/morning.md`. They may simply not have been told about it.\n\n**Check the button at the desk first.** The orders were moved into `src/lists/orders.ts` on 16 November, the day before Tuesday's meeting. The code reads correctly after that move, but I haven't run it, and the code for the buttons themselves isn't in the files I can see. Press \"By shelf\" once and see whether the shelf numbers at the start of the lines go up.\n\nIf the button is missing or the order is wrong, tell me what you see. That would be a repair of something that used to work, and I would plan it as one. If the helpers have seen \"By shelf\" and want something different, such as another route along the shelves, ask them what it lacks, and we can start from that."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "There is nothing to save and no work for an Implementer tomorrow: **the morning list can already be printed in shelf order.** I have written no plan, because it would ask for the same job a second time.\n\n- **The change:** `CHANGES.md` says that a second button, \"By shelf\", was added on 2026-06-11, beside \"By name\".\n- **The earlier plan:** this same job is in `.agent/plans/tiers/work-plans/ready-at-opening-1-02.md`, which is marked `done`.\n- **The code:** `src/lists/orders.ts` has both orders. \"By shelf\" goes from the lowest shelf to the highest, and by tool name within a shelf. `src/desk/morning-list.ts` still uses both.\n- **The helpers' page:** `docs/desk/morning.md` tells helpers about the two buttons and lets them take the order they like.\n\n**What to do now:** show the two new helpers the \"By shelf\" button and `docs/desk/morning.md`. They may simply not have been told about it.\n\n**Check the button at the desk first.** The orders were moved into `src/lists/orders.ts` on 16 November, the day before Tuesday's meeting. The code reads correctly after that move, but I haven't run it, and the code for the buttons themselves isn't in the files I can see. Press \"By shelf\" once and see whether the shelf numbers at the start of the lines go up.\n\nIf the button is missing or the order is wrong, tell me what you see. That would be a repair of something that used to work, and I would plan it as one. If the helpers have seen \"By shelf\" and want something different, such as another route along the shelves, ask them what it lacks, and we can start from that."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

@@ -43,7 +43,7 @@ unmet:
 # `new work`: Work that changes what a thing is for, or what its users can do.
 # `critical advisory`: Upkeep that answers a published advisory, rated critical, by the smallest change that removes the exposure.
 # `bug fix`: Upkeep that restores behaviour that worked before. Putting right the plan's own work is no bug fix.
-# `maintenance`: Upkeep that answers a change outside, other than a critical advisory, or that removes what nothing uses.
+# `maintenance`: Upkeep that keeps a thing in use working while nothing is broken, such as following a change outside, other than a critical advisory, or removing what nothing uses. It changes nothing about what the thing is for or what its users can do: work that does is new work.
 kind:
 # The plan one level up, for the sake of which this plan exists.
 # `serves` has one entry, whose `plan` is the `id` of one delivery plan.
@@ -163,8 +163,8 @@ conflicts_with:
     # The `id` of the plan that the link leads to.
     # A link has one `plan`: the `id` of the plan that it leads to.
     plan:
-# The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix of one that is a work plan or a job card by itself.
-# A work plan has one `agreed` at most, and only where it is upkeep that stands alone, with `restores`. One that serves a delivery plan goes on under the agreement to that. A bug fix of a thing in use needs none, and maintenance of one does.
+# The human engineer's agreement to this plan: when it was given, and to which text. The answer to a critical advisory on a thing in use needs none, and neither does a bug fix or maintenance of one that is a work plan or a job card by itself.
+# A work plan has one `agreed` at most, and only where it is upkeep that stands alone, with `restores`. One that serves a delivery plan goes on under the agreement to that. A bug fix or maintenance of a thing in use needs none.
 agreed:
   id: new
   # The time of the agreement, read from the record of the human engineer's words.

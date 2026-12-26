@@ -25,7 +25,7 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 - **Whoever takes up a work plan puts its checks in place first:** each `test`, `lint` and `tool` of its criteria, in the file that it `runs`.
 - **A plan with a criterion missed is not `done`.** A merged pull request, a closed session or a green gate does not show that one is met.
 - **Upkeep goes to the owner** when it is bigger than one delivery plan, or when only wording decides whether it is upkeep. So does removing the cause, at the third repair of one thing; the repair itself goes ahead.
-- **Whoever runs the work keeps its limits:** four agents at once, and two fixes and reruns. A mend that ends harm to people never waits for the count.
+- **Whoever runs the work keeps its limit:** two fixes and reruns. A mend that ends harm to people never waits for the count.
 
 ## Before You Start
 
