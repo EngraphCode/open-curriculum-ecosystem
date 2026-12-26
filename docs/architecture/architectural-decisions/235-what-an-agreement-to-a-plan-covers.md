@@ -7,6 +7,11 @@
 [PDR-018](../../../.agent/practice-core/decision-records/PDR-018-planning-discipline.md) — planning discipline;
 [PDR-145](../../../.agent/practice-core/decision-records/PDR-145-schemas-and-ontologies-are-structured-data.md) — why the rules are data
 
+**Whose points these are**: the human engineer agreed to three. An agreement carries its time (23 December 2026). A
+small repair goes straight ahead with no place in a plan, and the Coordinator says what counts as one (24 December
+2026). Small maintenance goes ahead without asking them, and is listed (26 December 2026). Everything else here is the
+Practice's own.
+
 ## Context
 
 Agents write the plans under `.agent/plans/tiers/` and do the work. The human engineer decides which work is
@@ -27,14 +32,15 @@ beside them in `queries/rules/`. What they decide:
    Upkeep of a criterion rests on the agreement to the strategic plan that holds it. Upkeep that is one work plan by
    itself may have an agreement of its own instead. A job card can hold none.
 3. **The agreement is a time and a mark.** The mark is worked out from what the plan states, not from how its file
-   is typed. It covers everything but the `state` and the `requests`, and for an outline what point 5 says.
+   is typed. It covers everything but the `state` and the `requests`. For a delivery plan agreed as an outline,
+   it covers only what point 5 lists.
 4. **A changed text ends the agreement.** Either the old text is put back, or the human engineer agrees to the new
    one. A new agreement has a later time and an `id` of its own, and none moves to another plan.
 5. **An outline can be agreed.** A delivery plan that is only `named` may be agreed as it is. Once `main` has that
    agreement, the plan may be written out under it, as long as the outline stays the same: its title, its parent, its
    place, its intent and the criteria that it advances.
-6. **Some steps ask again, though the text is the same.** To stop an agreed plan, or to set it aside, takes a new
-   agreement. So does ending an initiative, or opening a strategic plan again that was done.
+6. **Some steps ask again, though the text is the same.** To stop an agreed plan, to set it aside, or to make it
+   a sketch again, takes a new agreement. So does ending an initiative, or opening a strategic plan again that was done.
 7. **The check refuses, and work stops.** It refuses started work with no agreement, finished work too, a text that
    does not fit its mark, and an agreement that was removed, altered or moved.
 
@@ -67,8 +73,11 @@ beside them in `queries/rules/`. What they decide:
 - The ontology can move to another address, and every agreement stands.
 - A changed definition of a term is not in the mark. Whoever reviews a change to the ontology looks for what it does
   to agreed plans.
+- Upkeep names a thing in use by its `id`, so a change to that thing's own file is not in the mark. Whoever reviews
+  such a change looks at the agreed upkeep that names the thing.
 - What is written out under an agreed outline is not compared with the agreement. Nor is the rest of what a `named` plan
-  has to state already, such as its kind, its summary and its own criteria. The check passes a change to these, so a
+  has to state already, such as its kind, its summary and its own criteria. The check passes a change to
+  the summary at any time, to the kind until the plan has started, and to its own criteria until it has ended, so a
   reader has to look for one.
 - The check sees a time and a mark. It cannot see who gave the agreement, or whether they saw this text. A reader
   compares it with the record of their words.
