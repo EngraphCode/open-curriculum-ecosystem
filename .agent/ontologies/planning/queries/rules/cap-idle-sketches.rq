@@ -18,5 +18,5 @@ WHERE {
   }
   FILTER(?count > 2)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("There are ", STR(?count), " sketches in an initiative that is not `active`, and the most is 2. Take one out.") AS ?message)
+  BIND(CONCAT("There are ", STR(?count), " sketches in an initiative that is not `active`, and the most is 2. Take one out. Before you mend this, look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides.") AS ?message)
 }

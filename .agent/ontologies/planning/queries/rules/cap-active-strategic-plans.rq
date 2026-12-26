@@ -15,5 +15,5 @@ WHERE {
   }
   FILTER(?count > 3)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("There are ", STR(?count), " active strategic plans over every repository read, and the most is 3. End one before another is taken up.") AS ?message)
+  BIND(CONCAT("There are ", STR(?count), " active strategic plans over every repository read, and the most is 3. End one before another is taken up. Before you mend this, look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides.") AS ?message)
 }

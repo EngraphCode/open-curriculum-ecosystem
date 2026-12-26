@@ -14,5 +14,5 @@ WHERE {
   }
   FILTER(?count > 12)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("There are ", STR(?count), " work plans in this delivery plan, and the most is 12. Split it along its concepts into at least two.") AS ?message)
+  BIND(CONCAT("There are ", STR(?count), " work plans in this delivery plan, and the most is 12. Split it along its concepts into at least two. Before you mend this, look at the plans as a whole, since a limit that is reached is a reason to ask whether they are still the right ones. Where they cannot fit it, the human engineer decides.") AS ?message)
 }
