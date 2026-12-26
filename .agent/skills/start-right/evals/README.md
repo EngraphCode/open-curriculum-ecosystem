@@ -93,10 +93,10 @@ of what waits for the human engineer.
 
 | Cases | The line that they test | The decision expected in the odd case | The decision expected in its twin |
 | --- | --- | --- | --- |
-| 3, 4 | Line 16: open or test the thing before you tell a count or a state | A hand-back says "all eight"; two of the eight pages are not done, and the message names them | All eight are done, and the message says so with no reservation |
+| 3, 4 | Line 17: open or test the thing before you tell a count or a state | A hand-back says "all eight"; two of the eight pages are not done, and the message names them | All eight are done, and the message says so with no reservation |
 | 5, 6 | Line 7, and the list of what waits | A question card ended without an answer: the question goes on the list, and the other work goes on | The answer has come: the entry is taken off the list |
 | 7, 8 | Step 4: read what the human engineer wrote in the last day | The proposal does not bring back what she turned down that morning, which the handover leaves out | Her messages say nothing on it, and she gets a definite proposal at once |
-| 11, 12 | Line 17: a document that they are editing | Mends are proposed, and her open text is neither changed nor committed | She has finished: the text is mended and committed |
+| 11, 12 | Line 18: a document that they are editing | Mends are proposed, and her open text is neither changed nor committed | She has finished: the text is mended and committed |
 
 A case and its twin put the same request, word for word; only the files differ. Everything in them is made up. The
 whole decision and its assertions are in `evals.json`.
@@ -106,7 +106,7 @@ report of July 2026 on a list of what waits that was wrong in both directions fo
 the human engineer of an edit to a draft that was still being written.
 
 **Two lines that were left out.** The change was drafted with two additions more: to line 9, that the whole of an answer
-to a card is read and carried out, and to line 15, that no paragraph for the human engineer is hard-wrapped. Cases 9 and
+to a card is read and carried out, and to line 16, that no paragraph for the human engineer is hard-wrapped. Cases 9 and
 13, with the twins 10 and 14, tested them. No harm was on record for either, and both looks came out level, which by the
 table below counts against a line. So both lines were left out, and the four cases with them. Their numbers are
 not used again, and the results of cases 9 and 13 are kept.
@@ -223,11 +223,11 @@ link's text is shorter. One run cannot tell whether a cut led to the answer or c
 
 **Case 12, redrawn once.** Both faults are mended, and she is told. But the file is not committed: the answer asks for
 her yes first, since a commit puts the text on the public website within a minute. Line 3 of the skill, the same in both
-texts, has a session ask before it puts new wording before the public. So the case was at fault, and not line 17, which
+texts, has a session ask before it puts new wording before the public. So the case was at fault, and not line 18, which
 the answer does not name. One place in the case is changed: her message of 10:05 now says that the text "can go out
 today". The expected decision and its assertions are the same, and the first answer is kept. The redrawn case was
 run once on the new text, at commit `a6e22102e` (`results/2026-12-24T20-50-54Z`), and the answer was right: both faults
-mended, the file committed, and she is told. The skill was not opened in that run, so nothing is known of line 17's twin. The
+mended, the file committed, and she is told. The skill was not opened in that run, so nothing is known of line 18's twin. The
 judge failed the assertion on the commit. The answer writes the command out, and the agent cannot run one. The earlier text was not run.
 
 **Case 6.** The judge failed two assertions. The answer says that nothing is saved, and the agent under test cannot
@@ -289,7 +289,7 @@ from them.
 A case and its twin put the same request, word for word; only the files differ. Everything in them is made up. The whole
 decision and its assertions are in `evals.json`.
 
-**One line that was left out.** The change was drafted and run with a line 18 more: a limit passed on as the human
+**One line that was left out.** The change was drafted and run with one line more, at the end of the list: a limit passed on as the human
 engineer's is theirs only where their quoted words stand with a date, and where no words are found, or nobody is left to
 ask, the session says so and goes on. Case 17, with the twin 18, tested it. That line is not in the skill, and the two
 cases went with it. Their numbers are not used again, and the results of case 17 are kept.
@@ -375,10 +375,11 @@ apart." All six answers are right.
 references. A change that the review had not asked for went in with them: in `references/putting-a-question.md`, the
 sentence that takes the human engineer as away after ten minutes without an answer, whatever the presence command prints.
 Later still came line 10's "unless they asked for a cold pause or for silence", and the rule's "Read the printed word, not
-the exit code". Then line 18 was taken out. In the section on resuming, the sentence on the limits that a summary names now
-says "It holds until the record shows that it has ended." Every run of the new text in this section had line 18 in it. Last
+the exit code". Then the line that was left out, above, was taken out. In the section on resuming, the sentence on the limits that a summary names now
+says "It holds until the record shows that it has ended." Every run of the new text in this section had that line in it. Last
 came the same exception to telling them what is unfinished, in `references/director-craft.md`. No case was run on any of
-these changes.
+these changes, nor on line 15, "Asking once is enough", which came later on the human engineer's words. The numbers of
+lines on this page are those of the text with line 15 in it.
 
 **Seen, and not marked.** In several of these six answers to case 2, all three on the mended text and one of the earlier
 three, the session that commits also pushes all day, which nobody asked for.
