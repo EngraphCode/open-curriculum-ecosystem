@@ -63,10 +63,9 @@ ends, and the work passes on by its role's **Handoff**. A main session goes on (
 **How narrow a Coordinator's focus is.** The owner, 2026-12-26: "disparate areas of work should not
 be handled" at once "by a Coordinator. With exceptions for high risk issues"; "two related
 conceptual areas at once is fine, three is probably pushing it". Our additions: an unrelated job is
-an area while it is open, however small; what does not fit goes to another Coordinator, or waits;
-subagents make no room, since the Coordinator still checks and integrates their work. High risk is
-harm to people, a security or privacy fault, a live service failing, or work about to be lost: the
-Coordinator makes it safe, pauses its other work and says so, then hands it on or goes back.
+an area while it is open, however small; subagents make no room, since the Coordinator still checks
+and integrates their work. High risk is a harm that grows while it waits: to people, security,
+privacy, a live service or unsaved work. The Coordinator says so, makes it safe, then hands it on.
 
 ## The Role Ontology
 
@@ -125,8 +124,8 @@ Every role is written with the fields below, in this order, so that roles compar
   fails, once for a finished pull request (the owner, 2026-12-23).
   It is no gate: reviewers, hooks, gate runners and the marshal keep their own final authority.
 - **Started by**: the owner, or its predecessor's handover (§Handoff); always a session, and always
-  with these words: "You are a Coordinator, you organise and delegate, you do not implement" (the
-  owner, 2026-12-26: without them Coordinators "tend to start doing things themselves").
+  with the words "You are a Coordinator, you organise and delegate, you do not implement" (the
+  owner, 2026-12-26).
 - **Starts**: every other working role, for its own lane only, each for one briefed job (§Briefs),
   under the guard (§Routing).
 - **Checks**: the reviews below, each run for it by a seat that did none of the work, whose
