@@ -306,19 +306,7 @@ rule:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
 });
 
 describe('the plans of its own repository', () => {
-  it.each([
-    ['no folder for them', {}],
-    ['only a page about them', { '/repo/.agent/plans/tiers/README.md': '# Plans' }],
-  ])('are none, and it says how to read those of another, where there is %s', async (_, files) => {
-    const { exitCode, output } = await runPlans({ ...ontologyTree, ...files });
-
-    expect(exitCode).toBe(0);
-    expect(output.join('\n')).toMatch(
-      /no plans in `\.agent\/plans\/tiers`.*another repository's.*--root <repository>=<whole path>/u,
-    );
-  });
-
-  it('are not said to be none where a file stands in the place of their folder', async () => {
+  it('are not read as none where a file stands in the place of their folder', async () => {
     const tree = treeOf(ontologyTree);
     const fileSystem: PlanFileSystem = {
       ...tree,

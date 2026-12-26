@@ -3,7 +3,8 @@
 ## Writing a plan
 
 **First, look for a vision.** Every plan leads up to the vision of its repository, so as long as there is no
-`.agent/plans/tiers/planning-vision.md` in it, no other plan passes the check. Until the owner asks for a vision, write
+`.agent/plans/tiers/planning-vision.md` in it, the check refuses the repository, and no other plan in it passes.
+Until the owner asks for a vision, write
 [an older node](../../skills/planning/plan/references/older-plans.md), and leave this page.
 
 You need nothing else on this page to write a plan. A plan is a Markdown file, and a program checks it.
