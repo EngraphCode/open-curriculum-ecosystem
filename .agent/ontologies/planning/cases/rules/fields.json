@@ -402,6 +402,12 @@
         ],
         [
           {
+            "remove": "example/find-by-name.md"
+          },
+          {
+            "remove": "example/find-by-number.md"
+          },
+          {
             "in": "example/work-plans/list.md",
             "from": "title: List the tools\n",
             "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {new2}\n"
