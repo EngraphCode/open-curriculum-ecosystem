@@ -10,6 +10,7 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import { ruleNames, toRuleQuery, type PlanningOntology } from '../build-graph.js';
 import type { CouldNotRunError } from '../command-result.js';
+import { madeBy, withDerivedPlaces } from '../derived-places.js';
 import type { TextFile } from '../file-system.js';
 import type { OntologyFiles } from '../read-ontology.js';
 import { readTurtle } from '../read-turtle.js';
@@ -34,9 +35,10 @@ interface ShapeFile {
   readonly quads: readonly Quad[];
 }
 
-/** Read each file of shapes by itself, so that a rule is known by its file. */
+/** Read each file of shapes by itself, so that a rule is known by its file, as the run has it. */
 function readShapeFiles(
   files: readonly TextFile[],
+  { terms, relations }: PlanningOntology,
 ): Result<readonly ShapeFile[], CouldNotRunError> {
   const read: ShapeFile[] = [];
   for (const file of files) {
@@ -44,7 +46,8 @@ function readShapeFiles(
     if (!quads.ok) {
       return quads;
     }
-    read.push({ path: file.path, quads: quads.value });
+    const placed = withDerivedPlaces(quads.value, terms, madeBy(relations));
+    read.push({ path: file.path, quads: placed });
   }
   return ok(read);
 }
@@ -71,7 +74,7 @@ export function readParts(
   ontology: PlanningOntology,
   only: readonly string[],
 ): Result<readonly RuleParts[], CouldNotRunError> {
-  const shapeFiles = readShapeFiles(files.shapes);
+  const shapeFiles = readShapeFiles(files.shapes, ontology);
   if (!shapeFiles.ok) {
     return shapeFiles;
   }

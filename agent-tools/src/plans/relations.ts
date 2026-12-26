@@ -9,13 +9,15 @@ import { posix } from 'node:path';
 
 import type { Quad } from '@oaknational/graph-core/term';
 import {
+  derive,
   readyRelations,
   type GraphError,
   type ReadyRelation,
   type Vocabulary,
 } from '@oaknational/graph-validate';
-import type { Result } from '@oaknational/result';
+import { err, type Result } from '@oaknational/result';
 
+import { madeBy } from './derived-places.js';
 import type { TextFile } from './file-system.js';
 import { RELATIONS } from './read-ontology.js';
 import { OWL_OBJECT_PROPERTY, PLAN, RDF_TYPE } from './vocabulary.js';
@@ -45,13 +47,60 @@ function vocabularyOf(terms: readonly Quad[]): Vocabulary {
   };
 }
 
-/** Read the relations among the files that the version of the ontology is of. */
+/**
+ * Refuse a relation that makes what a plan states by a word of its own: a rule could not tell the two
+ * apart, and what the plan says would no longer be what its author wrote.
+ */
+function refuseStatable(
+  relations: readonly ReadyRelation[],
+  words: ReadonlyMap<string, string>,
+): GraphError | undefined {
+  for (const { name, makes } of relations) {
+    for (const { predicate } of makes) {
+      const word = words.get(predicate);
+      if (word !== undefined) {
+        return {
+          name: 'bad-relation',
+          message: `The relation ${name}: It makes ${predicate}, which a plan states as \`${word}\`. Declare a property that no plan has a word for, and make that.`,
+        };
+      }
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Read the relations among the files that the version of the ontology is of.
+ *
+ * @param words - the word that a plan has for each property, by its address
+ */
 export function readRelations(
   versioned: readonly TextFile[],
   terms: readonly Quad[],
+  words: ReadonlyMap<string, string>,
 ): Result<readonly ReadyRelation[], GraphError> {
   const queries = versioned
     .filter(({ path }) => path.startsWith(`${RELATIONS}/`))
     .map(({ path, text }) => ({ name: posix.relative(RELATIONS, path), text }));
-  return readyRelations(queries, vocabularyOf(terms));
+  const relations = readyRelations(queries, vocabularyOf(terms));
+  if (!relations.ok) {
+    return relations;
+  }
+  const refusal = refuseStatable(relations.value, words);
+  return refusal === undefined ? relations : err(refusal);
+}
+
+/** The statements that the relations make of a graph, which may not state one of theirs itself. */
+export function deriveFrom(
+  stated: readonly Quad[],
+  relations: readonly ReadyRelation[],
+): Result<readonly Quad[], GraphError> {
+  const made = madeBy(relations);
+  const own = stated.find(({ predicate }) => made.has(predicate.value));
+  return own === undefined
+    ? derive(stated, relations)
+    : err({
+        name: 'bad-relation',
+        message: `It is stated that "${own.subject.value} ${own.predicate.value} ${own.object.value}", and only a relation makes that property. Take the statement out, and state what the relation reads.`,
+      });
 }

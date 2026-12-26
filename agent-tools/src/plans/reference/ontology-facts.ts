@@ -21,6 +21,7 @@ import { typeSafeEntries } from '@oaknational/type-helpers';
 import type { JsonObject } from '../../core/json.js';
 import { textOf } from '../answer-rows.js';
 import { ruleName, type PlanningOntology } from '../build-graph.js';
+import { madeBy } from '../derived-places.js';
 import { PLAN, RULE_BASE } from '../vocabulary.js';
 import { readListed, VALUES_QUESTION, type ListedValue } from './closed-lists.js';
 import { readContext, type ContextError } from './context-words.js';
@@ -177,7 +178,10 @@ function readTerm(row: Row): TermFacts {
 }
 
 /** Turn the rows of every question into what each is looked up by. */
-function readAnswers(rowsOf: (question: Question) => readonly Row[]): Omit<OntologyFacts, 'words'> {
+function readAnswers(
+  rowsOf: (question: Question) => readonly Row[],
+  made: ReadonlySet<string>,
+): Omit<OntologyFacts, 'words'> {
   const single = groupsOf(rowsOf('single'), 'rule', 'term');
   const listed = rowsOf('values').map(readListed);
   return {
@@ -186,7 +190,12 @@ function readAnswers(rowsOf: (question: Question) => readonly Row[]): Omit<Ontol
       note: textOf(row, 'note'),
       shape: textOf(row, 'shape'),
     })),
-    members: groupsOf(rowsOf('members'), 'shape', 'term'),
+    // No author writes what a relation makes.
+    members: groupsOf(
+      rowsOf('members').filter((row) => !made.has(givenIn(row, 'term'))),
+      'shape',
+      'term',
+    ),
     terms: new Map(rowsOf('terms').map((row) => [givenIn(row, 'term'), readTerm(row)])),
     rules: new Map(
       rowsOf('rules').map((row) => {
@@ -221,11 +230,10 @@ function askEach(graph: OpenGraph): Result<ReadonlyMap<Question, readonly Row[]>
  * @returns the answers; or the error of the context, or of the first question that the engine cannot
  *   answer; or everything that is said twice or with no words
  */
-export function askOntology({
-  context,
-  terms,
-  shapes,
-}: PlanningOntology): Result<OntologyFacts, readonly FactsError[]> {
+export function askOntology(
+  ontology: PlanningOntology,
+): Result<OntologyFacts, readonly FactsError[]> {
+  const { context, terms, shapes, relations } = ontology;
   const words = readContext(context);
   if (!words.ok) {
     return err([words.error]);
@@ -236,5 +244,7 @@ export function askOntology({
   }
   const rowsOf = (question: Question): readonly Row[] => answers.value.get(question) ?? [];
   const wrong = [...rowsOf('doubled').map(readDoubled), ...rowsOf('blank').map(readBlank)];
-  return wrong.length === 0 ? ok({ words: words.value, ...readAnswers(rowsOf) }) : err(wrong);
+  return wrong.length === 0
+    ? ok({ words: words.value, ...readAnswers(rowsOf, madeBy(relations)) })
+    : err(wrong);
 }

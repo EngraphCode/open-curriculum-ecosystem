@@ -12,14 +12,10 @@ import {
   type FrontMatterError,
   type PlanOrigin,
 } from '@oaknational/graph-ingest/front-matter';
-import {
-  derive,
-  type GraphError,
-  type ReadyRelation,
-  type RuleQuery,
-} from '@oaknational/graph-validate';
+import type { GraphError, ReadyRelation, RuleQuery } from '@oaknational/graph-validate';
 import { err, mapErr, ok, type Result } from '@oaknational/result';
 
+import { madeBy, withDerivedPlaces } from './derived-places.js';
 import type { TextFile } from './file-system.js';
 import type { PlaceFinder } from './find-places.js';
 import { markFacts, marksOf, markTermsOf, type MarkTerms } from './marks.js';
@@ -27,7 +23,7 @@ import { placeFacts } from './place-facts.js';
 import { QUERY_ENDING, type OntologyFiles } from './read-ontology.js';
 import type { PlanSet } from './read-roots.js';
 import { readThemes, readTurtle, type OntologyError } from './read-turtle.js';
-import { readRelations } from './relations.js';
+import { deriveFrom, readRelations } from './relations.js';
 import { markFact, ruleFacts, rulesInShapes } from './rule-facts.js';
 import { classesOfParts, heldFacts, partFacts, runFacts } from './run-facts.js';
 import {
@@ -54,6 +50,7 @@ export interface PlanningOntology {
   readonly headings: readonly string[];
   /** What is derived from the plans before the rules are run. */
   readonly relations: readonly ReadyRelation[];
+  /** Every shape, with the place of each derived property in the closed lists. */
   readonly shapes: readonly Quad[];
   readonly ruleQueries: readonly RuleQuery[];
 }
@@ -115,28 +112,29 @@ export function readOntology(
   if (!themes.ok) {
     return themes;
   }
-  const shapes = readTurtle(files.shapes);
-  if (!shapes.ok) {
-    return shapes;
+  const written = readTurtle(files.shapes);
+  if (!written.ok) {
+    return written;
   }
-  const relations = readRelations(files.versioned, terms.value);
+  const relations = readRelations(files.versioned, terms.value, wordsOf(files.context.text));
   if (!relations.ok) {
     return relations;
   }
+  const shapes = withDerivedPlaces(written.value, terms.value, madeBy(relations.value));
   const ruleQueries = files.ruleQueries.map((file) => toRuleQuery(file, RULE_BASE));
   return ok({
     context: files.context.text,
     terms: [
       ...terms.value,
       ...themes.value,
-      ...ruleFacts(shapes.value, ruleQueries),
+      ...ruleFacts(shapes, ruleQueries),
       markFact(files.versioned),
     ],
     classes: classesOfParts(terms.value),
     markTerms: markTermsOf(terms.value),
     headings: headingsOf(terms.value),
     relations: relations.value,
-    shapes: shapes.value,
+    shapes,
     ruleQueries,
   });
 }
@@ -166,7 +164,7 @@ export function withStated<T extends Omit<PlanningGraph, 'quads' | 'stated'>>(
   stated: readonly Quad[],
   relations: readonly ReadyRelation[],
 ): Result<T & Pick<PlanningGraph, 'quads' | 'stated'>, RelationError> {
-  const derived = derive(stated, relations);
+  const derived = deriveFrom(stated, relations);
   return derived.ok
     ? ok({ ...graph, stated, quads: [...stated, ...derived.value] })
     : err({ ...derived.error, name: 'bad-relation' });

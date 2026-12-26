@@ -59,6 +59,10 @@ that `planning.ttl` declares between two nodes. It is refused where it names a t
 an answer without a node, and where it asks for what a relation makes, itself among them: none sees what another gives,
 so their order changes nothing.
 
+What a relation makes, nothing else states. A relation is refused where it makes a property that `context.jsonld` has a
+word for, and so is a statement of its property in any file. The property has its `rdfs:domain` in `planning.ttl`, and
+the program gives it its place in the closed list of each class of that domain: write it in no shape.
+
 ## Running the cases
 
 `pnpm planning-ontology:check` runs every case, as CI does. While you work on some of the rules, run theirs alone:

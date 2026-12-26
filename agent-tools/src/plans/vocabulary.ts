@@ -30,7 +30,9 @@ const RDFS = 'http://www.w3.org/2000/01/rdf-schema#';
 
 export const RDF_TYPE = `${RDF}type`;
 export const RDF_FIRST = `${RDF}first`;
+export const RDF_NIL = `${RDF}nil`;
 export const RDF_REST = `${RDF}rest`;
+export const RDFS_DOMAIN = `${RDFS}domain`;
 export const RDFS_LABEL = `${RDFS}label`;
 export const RDFS_RANGE = `${RDFS}range`;
 export const RDFS_SUB_CLASS_OF = `${RDFS}subClassOf`;
@@ -41,5 +43,6 @@ export const SKOS = 'http://www.w3.org/2004/02/skos/core#';
 export const SHACL = 'http://www.w3.org/ns/shacl#';
 
 export const OWL_CLASS = 'http://www.w3.org/2002/07/owl#Class';
+export const OWL_UNION_OF = 'http://www.w3.org/2002/07/owl#unionOf';
 export const OWL_OBJECT_PROPERTY = 'http://www.w3.org/2002/07/owl#ObjectProperty';
 export const XSD_DATE_TIME = 'http://www.w3.org/2001/XMLSchema#dateTime';

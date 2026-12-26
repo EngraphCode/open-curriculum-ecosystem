@@ -8,7 +8,7 @@ import { gitOver } from './test-helpers/git.js';
 import { ONTOLOGY, ontologyTree } from './test-helpers/ontology-tree.js';
 import { deliveryPlanText, NOW, workPlanText } from './test-helpers/samples.js';
 import { treeOf } from './test-helpers/tree.js';
-import { PLAN } from './vocabulary.js';
+import { PLAN, RULE_BASE } from './vocabulary.js';
 
 const IN = `/repo/${ONTOLOGY}`;
 const PREFIX = `PREFIX plan: <${PLAN}>\n`;
@@ -20,12 +20,24 @@ SELECT ?subject (sh:Violation AS ?severity) ("it carries another" AS ?message)
 WHERE { ?subject plan:carries ?below }`;
 const DECLARED = `
 plan:serves a owl:ObjectProperty .
+plan:supports a owl:ObjectProperty .
 plan:carries a owl:ObjectProperty .
 plan:title a owl:DatatypeProperty .`;
 
+/** A delivery plan may have what the sample has, and nothing else. */
+const CLOSED = `
+@prefix plan: <${PLAN}> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rule: <${RULE_BASE}> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+rule:no-other a sh:NodeShape ; sh:targetClass plan:DeliveryPlan ; sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:title plan:summary plan:pageHeading plan:lineCount plan:characterCount
+    plan:frontMatterCount plan:contentMark plan:substanceMark plan:readFrom plan:filePath plan:intent ) ;
+  sh:message "it has another field" .`;
+
 const TERMS_FILE = `${IN}/planning.ttl`;
 
-const files = {
+const files: Readonly<Record<string, string>> = {
   ...ontologyTree,
   [TERMS_FILE]: (ontologyTree[TERMS_FILE] ?? '') + DECLARED,
   [`${IN}/queries/rules/carries-none.rq`]: CARRIES_NONE,
@@ -40,12 +52,13 @@ const files = {
 
 async function run(
   relations: Readonly<Record<string, string>>,
-  ...argv: readonly string[]
+  argv: readonly string[] = [],
+  more: Readonly<Record<string, string>> = {},
 ): Promise<CommandResult> {
   const own = Object.fromEntries(
     Object.entries(relations).map(([name, text]) => [`${IN}/queries/relations/${name}`, text]),
   );
-  const all = { ...files, ...own };
+  const all = { ...files, ...own, ...more };
   return runPlansCommand({
     argv: argv.length === 0 ? ['--root', 'alpha=/plans'] : argv,
     cwd: '/repo',
@@ -65,6 +78,44 @@ describe('a derived relation', () => {
     expect(output.join('\n')).toMatch(/alpha\/delivery-plan\.md.*it carries another/u);
   });
 
+  it.each([
+    ['a file of rules', `${IN}/rules/agreed.ttl`],
+    ['the file of terms', TERMS_FILE],
+  ])('is stated by nobody else: not in %s', async (_, file) => {
+    const stated = `${files[file] ?? ''}\nplan:WorkPlan plan:carries plan:DeliveryPlan .`;
+
+    expect((await run({}, [], { [file]: stated })).errors).toStrictEqual([]);
+
+    const { exitCode, errors } = await run({ 'carries.rq': RELATION }, [], { [file]: stated });
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(/^bad-relation: It is stated .*#carries/u);
+  });
+
+  it('has its place in the closed list of each class of its domain, and of no other', async () => {
+    const closing = {
+      [`${IN}/queries/rules/carries-none.rq`]: CARRIES_NONE.replace(
+        '?below }',
+        '?below . FILTER(false) }',
+      ),
+      [`${IN}/shapes/closed.ttl`]: CLOSED,
+    };
+    const terms = files[TERMS_FILE] ?? '';
+    const inDomain = async (domain: string): Promise<CommandResult> =>
+      run({ 'carries.rq': RELATION }, [], {
+        ...closing,
+        [TERMS_FILE]: `${terms}\nplan:carries rdfs:domain ${domain} .`,
+      });
+
+    expect((await inDomain('plan:DeliveryPlan')).errors.join()).toBe('');
+    expect((await inDomain('plan:WorkPlan')).output.join('\n')).toContain('it has another field');
+    expect((await inDomain('plan:Plan')).exitCode).toBe(0);
+    expect(
+      (await inDomain('[ a owl:Class ; owl:unionOf ( plan:WorkPlan plan:DeliveryPlan ) ]'))
+        .exitCode,
+    ).toBe(0);
+  });
+
   it('is part of what the version of the ontology is of', async () => {
     const some: readonly Readonly<Record<string, string>>[] = [
       {},
@@ -72,7 +123,7 @@ describe('a derived relation', () => {
       { 'carries.rq': `${RELATION} # changed` },
     ];
     const versions = await Promise.all(
-      some.map(async (relations) => (await run(relations, '--stamp-ontology')).output.join()),
+      some.map(async (relations) => (await run(relations, ['--stamp-ontology'])).output.join()),
     );
 
     expect(new Set(versions).size).toBe(3);
@@ -106,6 +157,16 @@ describe('a derived relation', () => {
         'carries.rq': RELATION,
       },
       /^relation-feeds-relation: The relation a\.rq /u,
+    ],
+    [
+      'makes what a plan states',
+      {
+        'supports.rq': RELATION.replace('plan:carries', 'plan:serves').replace(
+          'plan:serves ?a',
+          'plan:supports ?a',
+        ),
+      },
+      /^bad-relation: The relation supports\.rq: .*#serves.*`serves`/u,
     ],
     [
       'cannot be read',
