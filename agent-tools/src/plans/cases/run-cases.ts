@@ -53,7 +53,7 @@ async function checkSet(
     return err(ontology.error.message);
   }
   const checked = await checkPlans(
-    { plans, records, repositories },
+    { plans, records, repositories, main: [] },
     ontology.value,
     places,
     ground.facts.now,

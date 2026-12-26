@@ -114,6 +114,7 @@ export async function gather(
       repositories: inFolders.value.repositories,
       plans: all.flatMap(({ plans }) => plans),
       records: records.value,
+      main: all.map(({ main }) => main.graph),
     },
     places: placesIn(checkouts, fileSystem),
     lists: all.map(({ lists }) => lists),

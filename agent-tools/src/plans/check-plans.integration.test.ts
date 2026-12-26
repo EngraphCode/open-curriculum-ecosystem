@@ -14,7 +14,7 @@ describe('a check of plans', () => {
     const plans = plansOf().map((plan) => ({ ...plan, repository: 'al pha' }));
 
     const result = await checkPlans(
-      { repositories: ['al pha'], plans, records: [] },
+      { repositories: ['al pha'], plans, records: [], main: [] },
       ontology,
       NO_PLACES,
       NOW,

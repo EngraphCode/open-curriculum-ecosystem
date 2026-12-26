@@ -61,6 +61,10 @@ const withNoRule: Tree = {
   [`${IN}/queries/rules/.DS_Store`]: '',
 };
 
+/** What is said while the vocabulary of the samples has no terms for the marks. */
+const WAITS_FOR_TERMS =
+  'The ontology has no term yet for what was found out as Mark, agreementMark, markOf, textMark, so no rule can ask for it.';
+
 /** What is printed of a repository of which main had no lists yet. */
 const comparedWithMain = (repository: string): readonly string[] => [
   `${repository}: compared with main as it stood at base`,
@@ -109,6 +113,7 @@ describe('the check of plans', () => {
         'alpha = /plans',
         'alpha: read with alpha, beta',
         ...comparedWithMain('alpha'),
+        WAITS_FOR_TERMS,
         '',
         'Errors (1)',
         '- Write the terms (alpha/work-plan.md) at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]',
@@ -127,6 +132,7 @@ describe('the check of plans', () => {
         'alpha = /plans',
         'alpha: read with alpha, beta',
         ...comparedWithMain('alpha'),
+        WAITS_FOR_TERMS,
         '',
         'Errors (0)',
         'none',

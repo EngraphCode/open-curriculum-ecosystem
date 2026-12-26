@@ -17,7 +17,14 @@ import type { FrontMatterGraph, PageForms } from '@oaknational/graph-ingest/fron
 
 import { inOrder } from './in-order.js';
 import { partRelationships } from './run-facts.js';
-import { PLAN, PLANNING, RDF_TYPE, RDFS_LABEL, RDFS_SUB_PROPERTY_OF } from './vocabulary.js';
+import {
+  PLAN,
+  PLAN_BASE,
+  PLANNING,
+  RDF_TYPE,
+  RDFS_LABEL,
+  RDFS_SUB_PROPERTY_OF,
+} from './vocabulary.js';
 
 const DIGITS = 15;
 
@@ -214,10 +221,13 @@ export function marksOf(
   ]);
 }
 
-/** Say the marks, each set of them of a node beside the plan or the part, which has no field for them. */
+/**
+ * Say the marks, each set of them of a node beside the plan or the part, which has no field for them.
+ * The node is named by the id of what it marks, so it has one name today and on main.
+ */
 export function markFacts(marks: ReadonlyMap<string, Marks>): readonly Quad[] {
-  return [...marks].flatMap(([address, { text, agreement }], index) => {
-    const beside = namedNode(`${PLANNING}/mark/${String(index + 1)}`);
+  return [...marks].flatMap(([address, { text, agreement }]) => {
+    const beside = namedNode(`${PLANNING}/mark/${address.slice(PLAN_BASE.length)}`);
     const says = (property: string, mark: string): Quad =>
       quad(beside, namedNode(PLAN + property), literal(mark));
     return [

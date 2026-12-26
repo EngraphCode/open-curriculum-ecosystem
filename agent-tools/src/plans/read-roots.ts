@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 
-import type { PlanText } from '@oaknational/graph-ingest/front-matter';
+import type { FrontMatterGraph, PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { errorCodeOf } from '../core/error-code.js';
@@ -37,6 +37,8 @@ export interface PlanSet {
   readonly repositories: readonly string[];
   readonly plans: readonly PlanText[];
   readonly records: readonly PlanText[];
+  /** What the plans of main say, for each repository. */
+  readonly main: readonly FrontMatterGraph[];
 }
 
 /** Letters, digits, hyphens, dots and underscores, starting with a letter or a digit. */

@@ -95,7 +95,11 @@ async function graphOf(
   if (!ontology.ok) {
     return err(ontology.error.message);
   }
-  const graph = await buildGraph({ plans, records, repositories }, ontology.value, places);
+  const graph = await buildGraph(
+    { plans, records, repositories, main: [] },
+    ontology.value,
+    places,
+  );
   return graph.ok ? graph : err(graph.error.map(({ message }) => message).join(' '));
 }
 

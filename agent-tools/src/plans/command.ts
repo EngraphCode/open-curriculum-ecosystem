@@ -37,7 +37,7 @@ import { inOrder } from './in-order.js';
 import { planWordsOf } from './plan-words.js';
 import { printAnswers } from './print-answers.js';
 import { printLists } from './print-lists.js';
-import { printMain } from './print-main.js';
+import { printMain, printWithoutTerm } from './print-main.js';
 import { onOneLine, printCheck } from './print.js';
 import { OWN_ROOT, readFlags, USAGE, type Asked, type AskedRoot } from './read-flags.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
@@ -92,6 +92,7 @@ async function report(
     ...rootLines(roots),
     ...printLists(lists),
     ...printMain(main),
+    ...printWithoutTerm(graph?.withoutTerm ?? []),
     '',
     ...printCheck(checked, causes),
     ...answers.value,

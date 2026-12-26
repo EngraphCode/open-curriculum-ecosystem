@@ -85,6 +85,26 @@ describe('a derived relation', () => {
       /^term-not-declared: The relation carries\.rq: .*#servs/u,
     ],
     [
+      'asks for such a term of what main held',
+      {
+        'carries.rq': RELATION.replace(
+          '?below plan:serves ?above',
+          'GRAPH plan:onMain { ?below plan:servs ?above }',
+        ),
+      },
+      /^term-not-declared: .*#servs/u,
+    ],
+    [
+      'misspells the graph of what main held',
+      {
+        'carries.rq': RELATION.replace(
+          '?below plan:serves ?above',
+          'GRAPH plan:onMian { ?below plan:serves ?above }',
+        ),
+      },
+      /^term-not-declared: .*#onMian/u,
+    ],
+    [
       'asks for a term of another vocabulary that the ontology does not use',
       { 'carries.rq': RELATION.replace('plan:serves', '<https://example.org/serves>') },
       /^term-not-declared: .*example\.org\/serves/u,

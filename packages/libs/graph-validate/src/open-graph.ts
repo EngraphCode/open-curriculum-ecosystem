@@ -55,10 +55,10 @@ export function toEngineTerm(term: PlainTerm): NamedNode | BlankNode | Literal {
   return term.termType === 'NamedNode' ? namedNode(term.value) : blankNode(term.value);
 }
 
-/** Put a statement into the engine, in its one graph. */
-function addTo(store: Store, { subject, predicate, object }: Quad): GraphError | undefined {
+/** Put a statement into the engine, in the graph that it belongs to. */
+function addTo(store: Store, { subject, predicate, object, graph }: Quad): GraphError | undefined {
   try {
-    store.add(quad(subject, predicate, object));
+    store.add(quad(subject, predicate, object, graph));
     return undefined;
   } catch (error) {
     const place = `${predicate.value} on ${subject.value}`;
@@ -79,8 +79,8 @@ function fillGraph(store: Store, data: readonly Quad[]): Result<OpenGraph, Graph
 }
 
 /**
- * Make a graph ready to be queried, and hand it to `use`. All the graphs of the data are read
- * as one.
+ * Make a graph ready to be queried, and hand it to `use`. A statement that stands in a graph
+ * with a name is seen only by a query that asks for that graph, as `GRAPH <its name> { ... }`.
  *
  * The graph is there for `use` alone: when `use` ends its memory is given back, and a query of
  * it after that is an error.

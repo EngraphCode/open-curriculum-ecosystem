@@ -167,7 +167,7 @@ describe('the text of a template', () => {
     const text = renderTemplate({ ...GARDEN, headings: [intent] });
     const plans = [{ repository: 'alpha', path: 'garden.md', text }];
     const graph = await buildGraph(
-      { plans, records: [], repositories: ['alpha'] },
+      { plans, records: [], main: [], repositories: ['alpha'] },
       ontology,
       NO_PLACES,
     );

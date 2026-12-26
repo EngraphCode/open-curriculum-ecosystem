@@ -64,6 +64,16 @@ function linesOf({ repository, commit, hasLists, graph }: OnMain): readonly stri
   return lines.map((line) => onOneLine(`${repository}: ${line}`));
 }
 
+/** Name the terms that the ontology lacks, for what the program found out and no rule can ask for. */
+export const printWithoutTerm = (names: readonly string[]): readonly string[] =>
+  names.length === 0
+    ? []
+    : [
+        onOneLine(
+          `The ontology has no term yet for what was found out as ${names.toSorted(inOrder).join(', ')}, so no rule can ask for it.`,
+        ),
+      ];
+
 /** The lines of every repository, in the order of their names. */
 export const printMain = (read: readonly OnMain[]): readonly string[] =>
   read.toSorted((a, b) => inOrder(a.repository, b.repository)).flatMap(linesOf);

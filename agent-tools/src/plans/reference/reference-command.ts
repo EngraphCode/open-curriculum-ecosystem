@@ -81,7 +81,7 @@ async function otherFaults(
 ): Promise<readonly CouldNotRunError[]> {
   const plans = [{ repository: 'templates', path: file, text }];
   const graph = await buildGraph(
-    { plans, records: [], repositories: ['templates'] },
+    { plans, records: [], main: [], repositories: ['templates'] },
     ontology,
     NO_FILES,
   );

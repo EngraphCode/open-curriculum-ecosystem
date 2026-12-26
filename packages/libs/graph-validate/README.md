@@ -42,8 +42,12 @@ reads no file and prints nothing.
   the shapes are first read by a closed table of terms, and a statement that
   speaks of SHACL and is not in its place there is refused.
 - **A query reads the graph it is given, and answers the same way each time.**
-  `SERVICE`, `GRAPH`, `FROM`, `NOW()`, `RAND()`, `UUID()`, `STRUUID()` and
+  `SERVICE`, `FROM`, `NOW()`, `RAND()`, `UUID()`, `STRUUID()` and
   `BNODE()` are refused. The time is a value: `<urn:value:now>`.
+- **What stands in a graph with a name is seen only by a query that asks for it.** No shape checks
+  it, and no query finds it but inside `GRAPH <the name> { ... }`. Inside, nothing else is found.
+  `GRAPH` with a variable is refused, since it would read every such graph. A name that no
+  statement has finds nothing, and gives no error.
 - **Write each address in a query whole and without escapes**, and put a space
   after each "less than" sign. Where a `<` could be read in two ways the query is
   refused. A word with a character escape in it, such as `\u0053`, is refused too.
@@ -69,8 +73,7 @@ reads no file and prints nothing.
     each.
 - **With no shapes and no rule queries, `check` gives no findings** and no error.
 
-A graph comes in as an array of `graph-core` quads, and all its graphs are read
-as one.
+A graph comes in as an array of `graph-core` quads.
 
 ### What a shape may hold
 

@@ -113,13 +113,22 @@ describe('a query where it is unclear what a "less than" sign opens', () => {
 
 describe('a query that chooses among graphs', () => {
   it.each([
-    ['GRAPH', 'SELECT * { GRAPH ?g { ?s ?p ?o } }'],
-    ['GRAPH, with nothing around it', 'PREFIX : <urn:x:> SELECT * {{}graph:a{ ?s ?p ?o }}'],
+    ['GRAPH and a variable', 'SELECT * { GRAPH ?g { ?s ?p ?o } }'],
+    ['GRAPH and a variable, with nothing around them', 'SELECT * {{}graph?g{ ?s ?p ?o }}'],
+    ['GRAPH and a node with no address', 'SELECT * { GRAPH _:g { ?s ?p ?o } }'],
     ['FROM', 'SELECT * FROM <urn:g> { ?s ?p ?o }'],
     ['FROM NAMED', 'SELECT * FROM NAMED <urn:g> { ?s ?p ?o }'],
     ['FROM, with nothing around it', 'PREFIX : <urn:x:> SELECT *from:g WHERE { ?s ?p ?o }'],
   ])('is refused, by %s', (_, query) => {
     expect(outcomeOf(query)).toBe('graph-refused');
+  });
+
+  it.each([
+    ['an address', '{ GRAPH <urn:g> { ?s ?p ?o } }'],
+    ['a name', '{ graph#c\nex:g { ?s ?p ?o } }'],
+    ['a name, with nothing around it', '{{}graph:a{ ?s ?p ?o }}'],
+  ])('is accepted where it names the graph by %s', (_, body) => {
+    expect(outcome(body)).toBe('accepted');
   });
 });
 

@@ -135,7 +135,11 @@ describe('the marks of a text that has not changed', () => {
   it('are the same in the graph of today, which holds the class of each part, as from the loader', async () => {
     const plans = [OTHER, inAlpha(PLAN_TEXT)];
     const { quads } = unwrap(
-      await buildGraph({ repositories: ['alpha'], plans, records: [] }, ontology, NO_PLACES),
+      await buildGraph(
+        { repositories: ['alpha'], plans, records: [], main: [] },
+        ontology,
+        NO_PLACES,
+      ),
     );
     const said = (property: string): ReadonlyMap<string, string> =>
       new Map(

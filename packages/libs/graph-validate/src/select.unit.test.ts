@@ -60,13 +60,25 @@ describe('select', () => {
     );
   });
 
-  it('reads all the graphs of the data as one', () => {
-    const [a, b] = [namedNode(ex('a')), namedNode(ex('b'))];
-    const data = [quad(a, a, b, namedNode(ex('graph-1'))), quad(b, b, a)];
+  it('reads a graph of its own only where the query names it, and nothing else there', () => {
+    const [a, b, past] = [namedNode(ex('a')), namedNode(ex('b')), namedNode(ex('past'))];
+    const data = [quad(a, a, b), quad(a, a, a, past)];
 
-    expect(ask(data, 'SELECT (COUNT(*) AS ?count) { ?s ?p ?o }')).toStrictEqual(
-      ok([new Map([['count', literal('2', namedNode(`${XSD}integer`))]])]),
-    );
+    const row = (value: NamedNode): ReturnType<typeof ask> => ok([new Map([['o', value]])]);
+    expect(ask(data, 'SELECT ?o { ?s ?p ?o }')).toStrictEqual(row(b));
+    expect(ask(data, `SELECT ?o { GRAPH <${ex('past')}> { ?s ?p ?o } }`)).toStrictEqual(row(a));
+    expect(ask(data, `SELECT ?o { GRAPH <${ex('other')}> { ?s ?p ?o } }`)).toStrictEqual(ok([]));
+  });
+
+  it('compares what two graphs say of one node', () => {
+    const data = [
+      quad(namedNode(ex('a')), namedNode(ex('state')), literal('live')),
+      quad(namedNode(ex('a')), namedNode(ex('state')), literal('open'), namedNode(ex('past'))),
+    ];
+    const query = `PREFIX ex: <${ex('')}>
+      SELECT ?was { ?plan ex:state ?is GRAPH ex:past { ?plan ex:state ?was } FILTER(?is != ?was) }`;
+
+    expect(ask(data, query)).toStrictEqual(ok([new Map([['was', literal('open')]])]));
   });
 
   it('gives back a node with no address by the name it had', () => {

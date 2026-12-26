@@ -24,6 +24,7 @@ import { err, mapErr, ok, type Result } from '@oaknational/result';
 
 import type { TextFile } from './file-system.js';
 import type { PlaceFinder } from './find-places.js';
+import { mainFacts } from './main-facts.js';
 import { markFacts, marksOf, markTermsOf, type MarkTerms } from './marks.js';
 import { placeFacts } from './place-facts.js';
 import { QUERY_ENDING, type OntologyFiles } from './read-ontology.js';
@@ -76,6 +77,8 @@ export interface PlanningGraph {
   readonly quads: readonly Quad[];
   /** All of them but the relations that are derived. */
   readonly stated: readonly Quad[];
+  /** What main held, in the graph that the vocabulary has for it. No other statement here is in it. */
+  readonly onMain: readonly Quad[];
   /** The file of every plan and of every part of one, by its value. */
   readonly origins: ReadonlyMap<string, PlanOrigin>;
   /** The address of each file's own plan or record, and of none of its parts. */
@@ -193,7 +196,7 @@ export function withStated<T extends Omit<PlanningGraph, 'quads' | 'stated'>>(
   stated: readonly Quad[],
   relations: readonly ReadyRelation[],
 ): Result<T & Pick<PlanningGraph, 'quads' | 'stated'>, RelationError> {
-  const derived = derive(stated, relations);
+  const derived = derive([...stated, ...graph.onMain], relations);
   return derived.ok
     ? ok({ ...graph, stated, quads: [...stated, ...derived.value] })
     : err({ ...derived.error, name: 'bad-relation' });
@@ -207,7 +210,7 @@ export function withStated<T extends Omit<PlanningGraph, 'quads' | 'stated'>>(
  * every file. Nor is there one where a relation cannot be derived.
  */
 export async function buildGraph(
-  { plans, records, repositories }: PlanSet,
+  { plans, records, repositories, main }: PlanSet,
   ontology: PlanningOntology,
   places: PlaceFinder,
 ): Promise<Result<PlanningGraph, readonly (FrontMatterError | RelationError)[]>> {
@@ -225,6 +228,10 @@ export async function buildGraph(
     ...markFacts(marksOf(loaded.value, markTerms)),
   ];
   const { facts, withoutTerm } = heldFacts(found, terms);
+  const held = mainFacts(main, ontology);
+  if (!held.ok) {
+    return err([{ ...held.error, name: 'bad-relation' }]);
+  }
   const stated = [...terms, ...facts, ...quads, ...partFacts(quads, classes)];
   const graph = {
     origins,
@@ -234,7 +241,8 @@ export async function buildGraph(
         .map(({ subject }) => subject.value),
     ),
     words,
-    withoutTerm,
+    onMain: held.value.facts,
+    withoutTerm: [...new Set([...withoutTerm, ...held.value.withoutTerm])],
   };
   return mapErr(withStated(graph, stated, relations), (error) => [error]);
 }
