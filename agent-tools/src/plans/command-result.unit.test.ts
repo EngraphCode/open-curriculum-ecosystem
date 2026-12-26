@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { resultOf, type CommandInput, type CommandResult } from './command-result.js';
+import { couldNotRun, resultOf, type CommandInput, type CommandResult } from './command-result.js';
 import { treeOf } from './test-helpers/tree.js';
 
 const input: CommandInput = { argv: ['--one'], cwd: '/repo', fileSystem: treeOf({}) };
@@ -39,5 +39,28 @@ describe('the result of a command', () => {
     const { errors } = await resultOf(failWithCause, input);
 
     expect(errors.join('\n')).toContain('RangeError: what lay underneath');
+  });
+});
+
+describe('a command that could not do its work', () => {
+  it('says why, and what was reported underneath', () => {
+    const cause = new Error('Command failed: git merge-base\nfatal: bad revision');
+
+    expect(
+      couldNotRun({ name: 'main-not-read', message: 'git does not say.', cause }),
+    ).toStrictEqual({
+      exitCode: 2,
+      output: [],
+      errors: [
+        'main-not-read: git does not say.',
+        'Underneath: Command failed: git merge-base\nfatal: bad revision',
+      ],
+    });
+  });
+
+  it('says only why, where nothing was reported', () => {
+    expect(couldNotRun({ name: 'no-rule', message: 'There is none.' }).errors).toStrictEqual([
+      'no-rule: There is none.',
+    ]);
   });
 });

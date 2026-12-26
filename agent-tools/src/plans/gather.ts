@@ -43,14 +43,20 @@ interface Read {
   readonly main: OnMain;
 }
 
+/** Whether a run over these roots may find no plan: that of a repository over its own. */
+export const mayHaveNone = (roots: readonly Root[]): boolean =>
+  roots.every(({ inCheckout }) => inCheckout !== undefined);
+
 /** Read what main held of a repository, and give each plan the id that it had there. */
 async function withMain(
   found: PlansOfRepository,
   sources: Sources,
+  hasNoPlans: boolean,
 ): Promise<Result<Read, CouldNotRunError>> {
   const { repository, checkout, lists } = found;
   const texts = new Map(found.texts.map(({ path, text }) => [path, text]));
-  const main = await readMain({ repository, checkout, lists: lists.lists, texts }, sources);
+  const today = { repository, checkout, lists: lists.lists, texts, hasNoPlans };
+  const main = await readMain(today, sources);
   if (!main.ok) {
     return main;
   }
@@ -85,9 +91,11 @@ export async function gather(
   if (!records.ok) {
     return records;
   }
+  const hasNoPlans =
+    mayHaveNone(asked.roots) && found.value.every(({ plans }) => plans.length === 0);
   const all: Read[] = [];
   for (const one of found.value) {
-    const read = await withMain(one, sources);
+    const read = await withMain(one, sources, hasNoPlans);
     if (!read.ok) {
       return read;
     }

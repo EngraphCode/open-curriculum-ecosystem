@@ -30,7 +30,7 @@ import {
   type CommandResult,
   type CouldNotRunError,
 } from './command-result.js';
-import { gather, type Gathered } from './gather.js';
+import { gather, mayHaveNone, type Gathered } from './gather.js';
 import { inOrder } from './in-order.js';
 import { repositoryLists } from './list-facts.js';
 import { planWordsOf } from './plan-words.js';
@@ -180,8 +180,9 @@ async function runOver(asked: Asked, input: PlansCommandInput): Promise<CommandR
     return couldNotRun(gathered.error);
   }
   const { plans, lists, main } = gathered.value;
-  const mayHaveNone = asked.roots.every(({ inCheckout }) => inCheckout !== undefined);
-  return mayHaveNone && plans.plans.length === 0
+  // Plans that main had and that are all gone are held to the rules, as one that is gone is.
+  const isNoneOnMain = main.every(({ graph }) => graph.pages.size + graph.leftOut.length === 0);
+  return mayHaveNone(asked.roots) && plans.plans.length === 0 && isNoneOnMain
     ? {
         exitCode: 0,
         output: [NO_PLANS, ...printLists(lists), ...printAlone(lists), ...printMain(main)],

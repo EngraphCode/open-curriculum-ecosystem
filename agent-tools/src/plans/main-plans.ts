@@ -14,14 +14,8 @@ import type { CouldNotRunError } from './command-result.js';
 import { isMarkdown, tellPlan } from './find-plans.js';
 import { commitOfMain, type Compared } from './main-commit.js';
 import { pastOf, textsThen, type Past } from './main-files.js';
-import {
-  ANOTHER_COMMIT,
-  graphThen,
-  idsIn,
-  noKnownType,
-  NOTHING,
-  type PlansThen,
-} from './main-graph.js';
+import { ANOTHER_COMMIT, graphThen, idsIn, noKnownType, type PlansThen } from './main-graph.js';
+import { nothingOnMain, withoutPlans } from './no-plans.js';
 import { foldersNotRead, LIST_PATH, readPlanLists, type PlanLists } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import { onOneLine } from './print.js';
@@ -34,6 +28,8 @@ interface Today {
   readonly lists: PlanLists;
   /** The text of every Markdown file as it is now, by its path from the top. */
   readonly texts: ReadonlyMap<string, string>;
+  /** Whether the run is over its own repository, or others, and none of them holds a plan. */
+  readonly hasNoPlans: boolean;
 }
 
 /** What a file on main is known for a plan by, and read with. */
@@ -57,6 +53,8 @@ export interface OnMain {
   readonly ids: ReadonlyMap<string, string>;
   /** What its plans say, as far as today's form can hold it. */
   readonly graph: FrontMatterGraph;
+  /** Why nothing was compared, where no plan is here and no one commit of main could be told. */
+  readonly notCompared?: string;
 }
 
 /** The lists of main, and those by which its plans are found, which are today's where main had none. */
@@ -195,6 +193,25 @@ async function readPast(
   });
 }
 
+/** Whether main held a plan at a commit. */
+function heldPlans(
+  compared: Compared,
+  commit: string,
+  today: Today,
+  words: PlanWords,
+): Result<boolean, CouldNotRunError> {
+  const past = pastOf(compared, commit);
+  if (!past.ok) {
+    return past;
+  }
+  const lists = listsThen(past.value, today);
+  if (!lists.ok) {
+    return lists;
+  }
+  const plans = plansThen(past.value, today, foldersNotRead(lists.value.used), words);
+  return map(plans, ({ texts }) => texts.size > 0);
+}
+
 /** Read what main held of a repository, or say why it cannot be told. */
 export async function readMain(
   today: Today,
@@ -203,19 +220,13 @@ export async function readMain(
   const compared = { top: today.checkout.top, against, runGit };
   const found = commitOfMain(compared);
   if (!found.ok) {
-    return found;
+    const hadPlans = (commit: string): Result<boolean, CouldNotRunError> =>
+      heldPlans(compared, commit, today, reading.words);
+    return today.hasNoPlans ? withoutPlans(today.repository, found.error, hadPlans) : found;
   }
   const { commit, isMainItself } = found.value;
   if (commit === undefined) {
-    return ok({
-      repository: today.repository,
-      commit,
-      isMainItself,
-      lists: undefined,
-      leftToAnother: new Map(),
-      ids: new Map(),
-      graph: NOTHING,
-    });
+    return ok(nothingOnMain(today.repository, isMainItself));
   }
   const past = pastOf(compared, commit);
   if (!past.ok) {

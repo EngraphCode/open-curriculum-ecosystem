@@ -46,10 +46,16 @@ function leftOutLines(graph: OnMain['graph']): readonly string[] {
   });
 }
 
-function linesOf({ repository, commit, lists, graph }: OnMain): readonly string[] {
+function linesOf({
+  repository,
+  commit,
+  lists,
+  graph,
+  notCompared = 'compared with nothing, since main begins with the commit that is checked out',
+}: OnMain): readonly string[] {
   const lines =
     commit === undefined
-      ? ['compared with nothing, since main begins with the commit that is checked out']
+      ? [notCompared]
       : [
           `compared with main as it stood at ${commit}`,
           ...(lists !== undefined

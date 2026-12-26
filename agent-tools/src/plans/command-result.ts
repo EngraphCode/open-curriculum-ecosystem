@@ -29,13 +29,14 @@ export interface CommandResult {
 export interface CouldNotRunError {
   readonly name: string;
   readonly message: string;
-  /** What was thrown or reported underneath, where there is any. It is not printed. */
+  /** What was thrown or reported underneath, where there is any. It is printed under the message. */
   readonly cause?: Error;
 }
 
 /** A command that could not do its work. */
-export function couldNotRun({ name, message }: CouldNotRunError): CommandResult {
-  return { exitCode: 2, output: [], errors: [`${name}: ${message}`] };
+export function couldNotRun({ name, message, cause }: CouldNotRunError): CommandResult {
+  const underneath = cause === undefined ? [] : [`Underneath: ${cause.message.trimEnd()}`];
+  return { exitCode: 2, output: [], errors: [`${name}: ${message}`, ...underneath] };
 }
 
 /** Why a command that found no rule could not run: it would find nothing wrong. */

@@ -18,6 +18,12 @@ export interface Compared {
   readonly runGit: GitRunner;
 }
 
+/** Why no commit was found. */
+export interface NoCommit extends CouldNotRunError {
+  /** Each commit at which the branch left main, where there are several. */
+  readonly bases?: readonly string[];
+}
+
 const refuse = (name: string, message: string, cause?: Error): Result<never, CouldNotRunError> =>
   err(cause === undefined ? { name, message } : { name, message, cause });
 
@@ -68,11 +74,7 @@ function refuseShallow(compared: Compared): Result<undefined, CouldNotRunError> 
 const isNoneFound = (error: Error): boolean => 'status' in error && error.status === 1;
 
 /** The one commit at which the history of a checkout left that of main. */
-function mergeBase(
-  compared: Compared,
-  tip: string,
-  head: string,
-): Result<string, CouldNotRunError> {
+function mergeBase(compared: Compared, tip: string, head: string): Result<string, NoCommit> {
   const { top, against, runGit } = compared;
   const found = runGit(['merge-base', '--all', tip, head], top);
   if (!found.ok && !isNoneFound(found.error)) {
@@ -87,10 +89,11 @@ function mergeBase(
   }
   return others.length === 0
     ? ok(base)
-    : refuse(
-        'many-merge-bases',
-        `What is checked out in ${top} left ${against} at more than one commit, so it cannot be told what main held then. Merge ${against} into the branch, and run this again.`,
-      );
+    : err({
+        name: 'many-merge-bases',
+        message: `What is checked out in ${top} left ${against} at more than one commit, so it cannot be told what main held then. Merge ${against} into the branch, and run this again.`,
+        bases: [base, ...others],
+      });
 }
 
 /** The commit before the merge that main is at, or nothing where main begins there. */
@@ -182,7 +185,7 @@ export interface CommitOfMain {
  * with a commit of main checked out by its id, it is the commit before the merge. The commit that is
  * checked out is refused where it is what main is given as, by an id or a tag.
  */
-export function commitOfMain(compared: Compared): Result<CommitOfMain, CouldNotRunError> {
+export function commitOfMain(compared: Compared): Result<CommitOfMain, NoCommit> {
   const whole = refuseShallow(compared);
   if (!whole.ok) {
     return whole;

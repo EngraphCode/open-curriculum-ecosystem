@@ -492,7 +492,10 @@ describe('what the command writes', () => {
     expect(ended).toStrictEqual({
       exitCode: 2,
       output: [],
-      errors: [`unwritable: ${file}: It could not be written (EACCES), and is as it was.`],
+      errors: [
+        `unwritable: ${file}: It could not be written (EACCES), and is as it was.`,
+        'Underneath: permission denied',
+      ],
     });
   });
 
