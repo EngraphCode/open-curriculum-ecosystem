@@ -105,6 +105,10 @@ criteria:
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
+        # The whole command, as it is typed at the root of the card's own repository. A path in another repository starts with the name of that one.
+        # A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`. On a job card each proof has one, and needs no `runs`.
+        # Such as `node scripts/count-pairs.mjs docs/pairs.md`.
+        command:
 # What ends the work before its criteria are met. A delivery plan has at least one. In any other plan give one where something could show that the work is not worth finishing, and otherwise take the field out.
 # It has at least one of `stopping_criteria`, with its `id` and its `text`.
 # Such as `- text: ...`.

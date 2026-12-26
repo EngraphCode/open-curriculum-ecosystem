@@ -11,6 +11,16 @@ import type { PlanningOntology } from '../build-graph.js';
 import { fileOf } from '../places.js';
 import { stamp, withAgreementOpen } from '../stamp.js';
 
+/** What stands in a case for the id of the plan of a file. */
+const ID_OF = /\{id of ([^{}]+)\}/gu;
+
+/** Put the id of its plan in the place of each `{id of <file>}`, where one of the plans has that file. */
+export const putIdsOfFiles = (text: string, plans: readonly PlanText[]): string =>
+  text.replaceAll(ID_OF, (all, file: string) => {
+    const plan = plans.find(({ repository, path }) => `${repository}/${path}` === file);
+    return OWN_ID.exec(plan?.text ?? '')?.[1] ?? all;
+  });
+
 const ID_LINE = /^ *(?:- )?id: (\S+)$/gmu;
 /** The ids of a copy differ from those of its file in their first eight digits. */
 const COPY_DIGITS = 8;
@@ -57,7 +67,7 @@ export async function agreedAsItStands(
 }
 
 const VERSION_LINE = /^version: .*$/mu;
-const OWN_ID = /^id: .*$/mu;
+const OWN_ID = /^id: (.*)$/mu;
 
 /** A text with one of its lines as another text has it. */
 const withLineOf = (text: string, other: string, line: RegExp): string =>

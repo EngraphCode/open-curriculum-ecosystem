@@ -419,6 +419,44 @@
       ]
     },
     {
+      "rule": "proof-command",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: [node scripts/pairs.ts, node scripts/pairs.ts --count]\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: (cd shelf && node scripts/pairs.ts)\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        command: node scripts/pairs.ts --count shelf\n",
+            "to": "        command: node scripts/pairs.ts --cd shelf\n"
+          }
+        ]
+      ]
+    },
+    {
       "rule": "proof-no-other",
       "refused": [
         {
@@ -1124,6 +1162,11 @@
               "in": "example/job-cards/which-names.md",
               "from": "    script: example/scripts/pairs.ts\n",
               "to": "    script: [example/scripts/pairs.ts, example/tests/page.test.ts]\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node scripts/pairs.ts tests/page.test.ts\n"
             }
           ]
         }
@@ -1134,6 +1177,87 @@
             "in": "example/job-cards/which-names.md",
             "from": "    script: example/scripts/pairs.ts\n",
             "to": "    script: example/tests/page.test.ts\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    command: node scripts/pairs.ts\n",
+            "to": "    command: node tests/page.test.ts\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "step-command",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: [node scripts/pairs.ts, node scripts/pairs.ts --all]\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: cd shelf && node scripts/pairs.ts\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node scripts/pairs.ts; cd shelf\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    script: example/scripts/pairs.ts\n",
+            "to": ""
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    command: node scripts/pairs.ts\n",
+            "to": "    command: node scripts/pairs.ts --cd shelf\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    script: example/scripts/pairs.ts\n    command: node scripts/pairs.ts\n",
+            "to": ""
           }
         ]
       ]

@@ -27,6 +27,7 @@ import { markTermsOf, type MarkTerms } from './mark-terms.js';
 import { markFacts, marksOf } from './marks.js';
 import { refuseUnknownGraphsOfRules } from './named-graphs.js';
 import { placeFacts } from './place-facts.js';
+import { saidFacts } from './said-facts.js';
 import { QUERY_ENDING, type OntologyFiles } from './read-ontology.js';
 import type { PlanSet } from './read-roots.js';
 import { namesOnce } from './names-once.js';
@@ -155,7 +156,8 @@ export function readOntology(files: OntologyFiles): Result<PlanningOntology, Cou
 
 /**
  * What a file of plans is read with, on main as today. A request stands in a register, which not
- * every run reads, so a link to one may lead to nothing that was given.
+ * every run reads, so a link to one may lead to nothing that was given. Work that changes no file
+ * says so with an empty list, and a rule says which plan may.
  */
 export const formsOf = ({
   context,
@@ -164,12 +166,13 @@ export const formsOf = ({
   context,
   headings,
   base: PLAN_BASE,
-  mayLeadOutside: new Set(
-    [...wordsOf(context)].flatMap(([address, word]) =>
-      address === `${PLAN}toRequest` ? [word] : [],
-    ),
-  ),
+  mayLeadOutside: wordsFor(`${PLAN}toRequest`, context),
+  mayBeEmpty: wordsFor(`${PLAN}writes`, context),
 });
+
+/** The word that a plan has for a property, where the context has one. */
+const wordsFor = (property: string, context: string): ReadonlySet<string> =>
+  new Set([...wordsOf(context)].flatMap(([address, word]) => (address === property ? [word] : [])));
 
 /** Whether there is any rule, without which a check would find nothing wrong. */
 export function hasRules({ shapes, ruleQueries }: PlanningOntology): boolean {
@@ -215,6 +218,7 @@ export async function buildGraph(
     ...runFacts({ repositories, registers }, places),
     ...listFacts(lists.today),
     ...(await placeFacts(quads, { places, typed, origins, words })),
+    ...saidFacts(quads, origins),
     ...markFacts(marksOf(loaded.value, markTerms)),
   ];
   const facts = withTerms(found, terms);

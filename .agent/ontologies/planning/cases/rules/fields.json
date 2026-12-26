@@ -36,9 +36,7 @@
       "rule": "known-level",
       "refused": [
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -48,9 +46,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -60,9 +56,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
@@ -72,9 +66,7 @@
           ]
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -101,9 +93,7 @@
       "rule": "page-title",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -113,9 +103,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -144,9 +132,7 @@
       "rule": "ticked-box",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -156,9 +142,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -168,9 +152,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -180,9 +162,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -192,9 +172,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -204,9 +182,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -216,9 +192,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -228,9 +202,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -268,9 +240,7 @@
       "rule": "field-datatype",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -280,9 +250,7 @@
           ]
         },
         {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
@@ -290,14 +258,10 @@
               "to": "place: \"1\"\n"
             }
           ],
-          "also": [
-            "strategic-plan-place at example/strategic-plans/first-loans.md"
-          ]
+          "also": ["strategic-plan-place at example/strategic-plans/first-loans.md"]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -321,9 +285,7 @@
       "rule": "relationship-range",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -333,9 +295,7 @@
           ]
         },
         {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
+          "at": ["example/delivery-plans/shelf.md"],
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
@@ -343,14 +303,10 @@
               "to": "    criterion: {strat-p}\n"
             }
           ],
-          "also": [
-            "advances-parent at example/delivery-plans/shelf.md"
-          ]
+          "also": ["advances-parent at example/delivery-plans/shelf.md"]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -363,14 +319,10 @@
               "to": "title: Put up the sign\nthemes: [gardening]\n"
             }
           ],
-          "also": [
-            "theme-not-listed at example/work-plans/sign.md"
-          ]
+          "also": ["theme-not-listed at example/work-plans/sign.md"]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -380,9 +332,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -419,9 +369,7 @@
       "rule": "proof-names-run",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -434,9 +382,7 @@
           }
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -445,13 +391,11 @@
             }
           ],
           "says": {
-            "example/work-plans/list.md": "The criterion \"The page holds every tool.\" has a proof of kind `observation` with `runs`, and somebody makes that proof by looking, so no file is run for it. Take `runs` out, or where a program gives the answer, give the `kind` of that program: `test`, `lint` or `tool`."
+            "example/work-plans/list.md": "The criterion \"The page holds every tool.\" has a proof of kind `observation` with `runs`, and somebody makes that proof by looking, so nothing is run for it. Take that field out, or where a program gives the answer, give the `kind` of that program: `test`, `lint` or `tool`."
           }
         },
         {
-          "at": [
-            "example/initiatives/borrowing.md"
-          ],
+          "at": ["example/initiatives/borrowing.md"],
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
@@ -461,9 +405,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -473,21 +415,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
-          "changes": [
-            {
-              "in": "example/job-cards/which-names.md",
-              "from": "        runs: example/scripts/pairs.ts\n",
-              "to": ""
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/strategic-plans/first-loans.md"
-          ],
+          "at": ["example/strategic-plans/first-loans.md"],
           "changes": [
             {
               "do": "a test that names no file proves the first loans"
@@ -510,6 +438,35 @@
           "says": {
             "example/strategic-plans/first-loans.md": "The criterion \"A tool can be borrowed without asking its owner.\" has a proof of kind `test` with no `runs`, and this plan has ended with what it promised, so nobody can see what was run to show it. Give in `runs` the file that was run. Until there is one, leave the `state` as it was."
           }
+        },
+        {
+          "at": ["example/initiatives/borrowing.md"],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "        shows: The loans book names more than half of the households.\n",
+              "to": "        shows: The loans book names more than half of the households.\n        command: node scripts/pairs.ts\n"
+            }
+          ]
+        },
+        {
+          "at": ["example/work-plans/list.md"],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": ""
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        kind: tool\n",
+              "to": "        kind: observation\n"
+            }
+          ],
+          "says": {
+            "example/work-plans/list.md": "The criterion \"The page holds every tool.\" has a proof of kind `test` with no `runs`, so nobody can see which check has to be in place before the rest of the work. Give in `runs` the file that is run, and if it is still to be made, name it in `writes` too."
+          },
+          "also": ["job-card-proof-kind at example/job-cards/which-names.md"]
         }
       ],
       "twins": [
@@ -614,6 +571,13 @@
             "keep": "agreement",
             "of": "example/delivery-plans/shelf.md"
           }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        runs: example/scripts/pairs.ts\n",
+            "to": ""
+          }
         ]
       ]
     },
@@ -621,9 +585,7 @@
       "rule": "human-proof-below",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -652,9 +614,7 @@
       "rule": "comment-left",
       "refused": [
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -664,9 +624,7 @@
           ]
         },
         {
-          "at": [
-            "example/work-plans/list.md"
-          ],
+          "at": ["example/work-plans/list.md"],
           "changes": [
             {
               "in": "example/work-plans/list.md",
@@ -676,9 +634,7 @@
           ]
         },
         {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
+          "at": ["example/job-cards/which-names.md"],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",

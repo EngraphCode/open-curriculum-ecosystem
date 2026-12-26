@@ -3,7 +3,7 @@
     "a line of the guide is put back by one job card": [
       {
         "write": "example/job-cards/ladder-line.md",
-        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
+        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
       }
     ]
   },
@@ -472,6 +472,39 @@
       ]
     },
     {
+      "rule": "job-card-writes",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\nwrites: []\n",
+              "to": "estimate_minutes: 2\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "estimate_minutes: 2\nwrites: []\n",
+            "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    command: node scripts/pairs.ts\n",
+            "to": "    command: node scripts/pairs.ts\n"
+          }
+        ]
+      ]
+    },
+    {
       "rule": "job-card-steps",
       "refused": [
         {
@@ -481,7 +514,7 @@
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
-              "from": "steps:\n  - id: {card-1}\n    place: 1\n    precondition: The list of tools is there.\n    action: Run the program that prints the names in pairs.\n    script: example/scripts/pairs.ts\n    expected: Each pair stands on a line.\n    evidence: The number of lines.\n  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    at_most: 12\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n",
+              "from": "steps:\n  - id: {card-1}\n    place: 1\n    precondition: The list of tools is there.\n    action: Run the program that prints the names in pairs.\n    script: example/scripts/pairs.ts\n    command: node scripts/pairs.ts\n    expected: Each pair stands on a line.\n    evidence: The number of lines.\n  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    at_most: 12\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n",
               "to": ""
             }
           ]
@@ -543,7 +576,7 @@
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
-              "from": "criteria:\n  - id: {card-c}\n    text: Each pair is judged.\n    proofs:\n      - id: {card-p}\n        kind: tool\n        shows: The number of judged pairs is the number of pairs.\n        runs: example/scripts/pairs.ts\n",
+              "from": "criteria:\n  - id: {card-c}\n    text: Each pair is judged.\n    proofs:\n      - id: {card-p}\n        kind: tool\n        shows: The number of judged pairs is the number of pairs.\n        runs: example/scripts/pairs.ts\n        command: node scripts/pairs.ts --count shelf\n",
               "to": ""
             }
           ]
@@ -571,11 +604,6 @@
               "in": "example/job-cards/which-names.md",
               "from": "        kind: tool\n",
               "to": "        kind: observation\n"
-            },
-            {
-              "in": "example/job-cards/which-names.md",
-              "from": "        runs: example/scripts/pairs.ts\n",
-              "to": ""
             }
           ]
         },
@@ -588,11 +616,6 @@
               "in": "example/job-cards/which-names.md",
               "from": "        kind: tool\n",
               "to": "        kind: human judgement\n"
-            },
-            {
-              "in": "example/job-cards/which-names.md",
-              "from": "        runs: example/scripts/pairs.ts\n",
-              "to": ""
             }
           ]
         }
@@ -617,6 +640,44 @@
             "in": "example/job-cards/which-names.md",
             "from": "    text: Each pair is judged.\n",
             "to": "    text: Every pair is judged.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-proof-command",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node scripts/pairs.ts --count shelf\n  - id: {new1}\n    text: Each mark is one of two.\n    proofs:\n      - id: {new2}\n        kind: tool\n        shows: It is so.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        runs: example/scripts/pairs.ts\n",
+            "to": ""
           }
         ]
       ]

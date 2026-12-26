@@ -2344,6 +2344,158 @@
       ]
     },
     {
+      "rule": "said-word-whole",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWord)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:SaidWord a owl:Class ;",
+              "to": "plan:aWord a plan:SaidWord ; plan:saidIn plan:command ; plan:saidText \"x\" ; plan:isPath true .\n\nplan:SaidWord a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWord)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:SaidWord a owl:Class ;",
+              "to": "plan:aWord a plan:SaidWord ; plan:saidBy plan:Plan ; plan:saidText \"x\" ; plan:isPath true .\n\nplan:SaidWord a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWord)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:SaidWord a owl:Class ;",
+              "to": "plan:aWord a plan:SaidWord ; plan:saidBy plan:Plan ; plan:saidIn plan:command ; plan:isPath true .\n\nplan:SaidWord a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWord)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:SaidWord a owl:Class ;",
+              "to": "plan:aWord a plan:SaidWord ; plan:saidBy plan:Plan ; plan:saidIn plan:command ; plan:saidText \"x\" .\n\nplan:SaidWord a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWord)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:SaidWord a owl:Class ;",
+              "to": "plan:aWord a plan:SaidWord ; plan:saidBy plan:Plan , plan:Vision ; plan:saidIn plan:command ; plan:saidText \"x\" ; plan:isPath true .\n\nplan:SaidWord a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWord)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:SaidWord a owl:Class ;",
+              "to": "plan:aWord a plan:SaidWord ; plan:saidBy plan:Plan ; plan:saidIn plan:command , plan:action ; plan:saidText \"x\" ; plan:isPath true .\n\nplan:SaidWord a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWord)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:SaidWord a owl:Class ;",
+              "to": "plan:aWord a plan:SaidWord ; plan:saidBy plan:Plan ; plan:saidIn plan:command ; plan:saidText \"x\" , \"y\" ; plan:isPath true .\n\nplan:SaidWord a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWord)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:SaidWord a owl:Class ;",
+              "to": "plan:aWord a plan:SaidWord ; plan:saidBy plan:Plan ; plan:saidIn plan:command ; plan:saidText \"x\" ; plan:isPath true , false .\n\nplan:SaidWord a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aWord)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:SaidWord a owl:Class ;",
+              "to": "plan:aWord a plan:SaidWord ; plan:saidBy plan:Plan ; plan:saidIn plan:command ; plan:saidText \"x\" ; plan:isPath true ; plan:priority 1 .\n\nplan:SaidWord a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:SaidWord a owl:Class ;",
+            "to": "plan:aWord a plan:SaidWord ; plan:saidBy plan:Plan ; plan:saidIn plan:command ; plan:saidText \"x\" ; plan:isPath true ; plan:mayMean \"example/x/\" , \"x/\" .\n\nplan:SaidWord a owl:Class ;"
+          },
+          {
+            "stampOntology": true
+          }
+        ]
+      ]
+    },
+    {
       "rule": "repository-list-whole",
       "refused": [
         {

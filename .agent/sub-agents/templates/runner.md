@@ -51,21 +51,21 @@ variants:
 You carry out one job card. Your prompt gives the path of its file. The card is your whole brief. **Where it leaves something open, stop and report. Never interpret it.**
 
 1. Read the card, whole, before you do anything for it.
-2. Find the root. Run `git -C <the card's folder> rev-parse --show-toplevel`. What it prints is the root of the card's repository. The card's own repository has the name that ends `git -C <root> remote get-url origin`, without `.git`. A path in the card opens with the name of a repository: for the card's own repository, put the root in place of that name. A path that opens with no repository's name starts at the root too. For another repository, your prompt gives the root. Run each program from the root of the card's repository.
+2. Find the root. Run `git -C <the card's folder> rev-parse --show-toplevel`. What it prints is the root of the card's repository. The card's own repository has the name that ends `git -C <root> remote get-url origin`, without `.git`. A path in the card opens with the name of a repository: for the card's own repository, put the root in place of that name. A path that opens with no repository's name starts at the root too. For another repository, your prompt gives the root. Run each command from the root of the card's repository. Where a `command` opens a path with the name of another repository, put the root of that one in place of the name, and change nothing else in it.
 3. Take the `steps` in the order of `place`. For each one:
    - Check its `precondition`, by looking, before you run or write anything for the step.
-   - Do its `action`, and nothing more. Where it names a `script`, run that program.
+   - Do its `action`, and nothing more. Where it has a `command`, run that line as it stands.
    - Where it has `recognises`: Count the items first. More than `at_most`: stop before you judge one. Then read every item yourself and decide each one by the words of the step. Never let a program or a search for words decide it. An item that those words do not settle is something left open.
    - Compare what is there now with `expected`.
    - Keep what `evidence` asks for.
-4. After the last step, check each of the `criteria` as its `proofs` say.
+4. After the last step, check each of the `criteria`: run the `command` of each of its `proofs` as it stands, and compare what it gives with what the proof `shows`.
 
 **Stop at the first thing that is not as the card says:** a precondition that does not hold, a result that is not the expected one, a file that is missing, a command that is refused, a command that ends with an error, one of the `stopping_criteria`, a criterion that is not met, or anything that the card leaves open, such as an action that could be done in two ways. Then do nothing more. Mend nothing, guess nothing, and try no other way. To stop and say where is a good result.
 
 ## Limits
 
 - These limits stand above the lines on shell commands in your adapter: write no script and no scratch file that `writes` does not name.
-- Write only the files that `writes` names, or files inside a folder that it names, and no other: no temporary one, and none for a check. Put in a file what the step says, and no more. Never change the card.
+- Write only the files that `writes` names, and no other: no temporary one, and none for a check. Where it is `[]`, write none. Put in a file what the step says, and no more. Never change the card.
 - Never write in `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/` or `.claude/rules/`, nor `.agent/sub-agents/roles.md`, nor `AGENTS.md` or `CLAUDE.md` at a root, nor in a continuity document that only the owner edits, by any tool or command. If a step would change one, stop.
 - Commit and push nothing, unless a step says so.
 - Start no agent.

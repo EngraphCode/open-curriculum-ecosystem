@@ -65,7 +65,10 @@ const step = z.union([change, z.strictObject({ do: z.string() })]);
 export type Step = z.output<typeof step>;
 
 const refusal = z.strictObject({
-  /** Where the rule refuses: a file, `all plans`, or the address of a part of the ontology. */
+  /**
+   * Where the rule refuses: a file, `all plans`, or the address of a part of the ontology. For a
+   * plan that is gone, `{id of <file>}` stands for the id that it had, which a stamp may have made.
+   */
   at: z.array(z.string()).min(1),
   changes: z.array(step).min(1),
   /** What else is refused, as `<rule> at <place>`, since one fault can break two rules. */

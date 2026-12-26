@@ -210,6 +210,18 @@ and so has a path in another letter case. The key of what lies in a folder start
 the program, as a `plan:PlaceFault`, and refused by the one rule `path-form`, so no shape has a pattern for a path. A rule
 that looks for the place passes over a path that is wrong, so that a person is told the cause alone.
 
+## Which files a job card speaks of
+
+A command and the words of a step are text, and a query cannot tell a path in them. So the program reads each word that may be one, as a
+`plan:SaidWord`: `plan:saidBy` is the step or the proof, `plan:saidIn` the field, `plan:saidText` the word, and `plan:mayMean` each
+`plan:placeKey` that it could have, with the name of the card's own repository before it or as it stands. `plan:isPath` is true
+where the word is written as a path is: in a command, one with a slash, with no quotes, that is not the value of an option; in a step, one between backticks.
+`path-not-named` asks about those alone. The rules that look for a file in a command, `command-runs-script` and `proofs-cover-writes`,
+take every word.
+
+An empty list gives no statement, so `writes: []` could not be told from a field left out. For the field that may be empty the program says
+`plan:leftEmpty`, which nobody types.
+
 A fact of the program for which `planning.ttl` has no term stops the run, since no rule could ask for it.
 
 ## Which repositories are read together
