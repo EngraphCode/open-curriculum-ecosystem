@@ -789,9 +789,39 @@
             { "mainHeldThis": true },
             { "in": "example/initiatives/more.md", "from": "state: done\n", "to": "state: met\n" }
           ]
+        },
+        {
+          "at": ["example/initiatives/more.md"],
+          "changes": [
+            { "mainHeldThis": true },
+            { "do": "a second initiative, with nothing under it" },
+            { "in": "example/initiatives/more.md", "from": "{{another initiative agreed}}", "to": "" },
+            { "in": "example/initiatives/more.md", "from": "state: active\n", "to": "state: met\n" }
+          ]
+        },
+        {
+          "at": ["example/initiatives/more.md"],
+          "changes": [
+            { "mainHeldThis": true },
+            { "do": "a second initiative, with nothing under it" },
+            { "in": "example/initiatives/more.md", "from": "{{another initiative agreed}}", "to": "" },
+            { "in": "example/initiatives/more.md", "from": "state: active\n", "to": "state: retired\n{{why it was dropped}}" }
+          ]
         }
       ],
       "twins": [
+        [
+          { "mainHeldThis": true },
+          { "do": "a second initiative, with nothing under it" },
+          { "agree": "example/initiatives/more.md" },
+          { "in": "example/initiatives/more.md", "from": "state: active\n", "to": "state: met\n" }
+        ],
+        [
+          { "mainHeldThis": true },
+          { "do": "a second initiative, with nothing under it" },
+          { "in": "example/initiatives/more.md", "from": "{{another initiative agreed}}", "to": "" },
+          { "in": "example/initiatives/more.md", "from": "state: active\n", "to": "state: inactive\n" }
+        ],
         [
           { "do": "the book is agreed while it is only named" },
           { "mainHeldThis": true },
