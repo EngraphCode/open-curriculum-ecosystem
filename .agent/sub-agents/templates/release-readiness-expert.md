@@ -74,7 +74,7 @@ Before assessing release readiness, you MUST also read and internalise these dom
 | Document | Purpose |
 |----------|---------|
 | `.agent/directives/testing-strategy.md` | Test expectations and TDD/BDD discipline |
-| `.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md` | Quality gate sequence and pass criteria |
+| `package.json` | Quality gate sequence (the `check` script) |
 
 ## Core Philosophy
 

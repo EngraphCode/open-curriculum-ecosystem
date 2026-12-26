@@ -19,8 +19,9 @@ after a commit or push (owner, 2026-09-14, verbatim: "the commit triggers the
 gates, there is no point and a fair amount of cost running the gates separately
 as well, never, ever do that"). Running one test file while a change is red is
 development, not a gate run; the ban is on running the suites the hooks run. The
-[commit-and-push skill](../../../../.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md) unrolls `check` one
-leg per line; the host's list below names the commands outside `check`, for
+`check` script of the root `package.json` holds the legs, and the
+[commit-and-push skill](../../../../.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md)
+says how a refusal is mended; the host's list below names the commands outside `check`, for
 reading a failure and for curing one: a command marked "cure" mutates the tree
 and is run only when a hook has refused and named it, never as a gate. In a
 shared checkout, run a cure only while no live peer's file it covers is

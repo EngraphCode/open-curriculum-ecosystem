@@ -32,39 +32,47 @@ description: "Commit finished work, push it, and mend what a check refuses, on G
 2. **Make no commit of any kind on the default branch,** a merge and a cherry-pick included.
    - Keep commits that you find there with `git fetch origin`, then `git branch <name> main`. Land what is wanted from that
      branch by a pull request, merged with a merge commit. Then local `main` fast-forwards.
-   - Never push them from the default branch, and discard none without the human engineer's word.
-3. **Skip no hook, by any means, and never propose it.** Only the human engineer starts that, or a standing ruling of his in
-   its exact scope.
+   - Never push them from the default branch, and discard none that is not proved on the default branch without the human
+     engineer's word.
+3. **Skip no hook, by any means, and never propose it.** Only the human engineer starts that, and his word holds for that
+   one commit or push alone. A standing ruling of his holds only in its exact scope, and only by the means that it names
+   (`HUSKY=0`, never `--no-verify`).
    - Where a ruling lets hooks not run, every check that it names in their place blocks each commit.
    - If you cannot mend a refusal, report it, make no commit or push, and go on only with work that needs neither.
-4. **A change that you did not make is somebody else's.** Do not commit, unstage, undo or tidy it. There are two exceptions:
+4. **A change that you did not make is somebody else's.** Do not commit, unstage, undo or tidy it. There are three
+   exceptions:
    - Shared records, which [Only in this repository](#only-in-this-repository) names.
    - A fault that a check names in a file that nobody is changing now: mend it, and tell its owner. If that file also holds
      their uncommitted edits, mend it on disk and do not commit it.
+   - A file whose session, or the human engineer, has given a yes that you can quote. For a closed session, whoever was
+     handed its lane, by it, the Coordinator or him, speaks; where nobody was, ask him, and until then leave the file and
+     name it. First see that nobody is writing it now.
 5. **Do not touch git's lock file:** do not remove it or wait on it, and do nothing to the process that holds it.
    - If a process holds it, wait for that process to end. If none does, try once more.
    - If it is still locked, or the process hangs, take it to a person.
-   - Only the human engineer may allow its removal, once you have shown that no git process runs.
+   - Only the human engineer may allow its removal, asked anew for each lock, once you have shown that no git process runs.
 6. **What a check or a guard refuses is not done another way,** by hand included, unless the refusal itself names that way
    for your case.
    - Report it, and go on with what does not need it. The same holds if the tool that commits or pushes breaks.
    - A route that loses nothing, such as a merge in place of a rebase, is no way round.
    - No check is loosened or switched off to get through. Never propose to narrow a check to the staged files.
    - A command that mends the whole repository runs only while no live peer's file that it covers is uncommitted.
-7. **Stage no secret, key or bulk download,** and no `.env` file.
+7. **Stage no secret, key or bulk download,** and no `.env` file but `.env.example`.
 8. **In the acts of this skill, write nothing on GitHub under a person's name where a bot stands for us.** If the bot fails,
    stop and say so. On ChatGPT Work cloud, that host's page says whose sign-in is used.
 9. **Delete no remote branch by a push.**
-10. **When the human engineer says stop, pause, hold or freeze,** commit and push nothing.
+10. **When the human engineer says stop, pause, hold or freeze,** commit and push nothing until he lifts it. No timer and no
+    other agent does. `start-right`, line 10, says what else stops.
 11. **Mark no breaking change in the message:** not `BREAKING CHANGE` in any letter case, with a space or a hyphen, and no
-    `!` before the header's colon. A major version is a person's decision.
+    `!` before the header's colon. Describe such a change in the body, in other words. A major version is a person's
+    decision.
 
 ## Workflow
 
 1. **Choose the moment.** Commit each piece when it is whole and its own tests pass, before you begin the next. You need
    nobody's word for each commit.
-   - At a close or a handover, commit unfinished work too, and say in the message what is missing, but never a half-made
-     merge.
+   - At a close, a handover or a freeze that a Coordinator calls, commit unfinished work too, unless Invariant 10 holds, and
+     say in the message what is missing, but never a half-made merge.
    - At no other time commit an unfinished piece, not even because the host complains of uncommitted files.
 2. **Work in the worktree that holds your branch.** The primary checkout stays on the default branch.
    - If your change is there, make your part of it again in a worktree, and leave the original until the change has merged.
@@ -90,13 +98,17 @@ description: "Commit finished work, push it, and mend what a check refuses, on G
      the same.
    - So named, a file is taken whole from disk, whatever you staged.
    - After `git mv`, add the new path alone, and name both paths in the commit.
-   - **Only a merge, or a commit that stops tracking a file, names no file.** It takes all that is staged, whoever staged it.
-     So first read the whole staged list: it must hold nothing else.
+   - **Only a merge, a commit that stops tracking a file, or the patch in [When others' changes lie
+     here](references/when-others-changes-lie-here.md) names no file.** It takes all that is staged, whoever staged it. So
+     first read the whole staged list: it must hold nothing else.
    - For many files, write the list to a scratch file, read it, and give it to both commands with `--pathspec-from-file`.
 6. **Check whose names it carries.** Where a bot stands for us, the author is the person and the committer is the bot. If
-   `git var GIT_AUTHOR_IDENT` does not name the person, pass `--author`. Never make up an identity.
+   `git var GIT_AUTHOR_IDENT` does not name the person, pass `--author`, with the name and address that
+   `git config user.name` and `git config user.email` print, once you have seen that they are the person's. Never make up an
+   identity.
 7. **Let the hook check.** Never run the gates by hand, before the commit or push or beside it. Formatting and linting the
-   files you wrote, by name, as you write them, is not that, and nor is the message check.
+   files you wrote, by name, as you write them, is not that, nor is running the tests of your own piece, and nor is the
+   message check.
    - Do not edit in that worktree until the hook ends.
    - Make one commit in each command, and read its result before the next `git add`. After a refusal the files stay staged,
      and a later commit that names none takes them.
@@ -104,9 +116,10 @@ description: "Commit finished work, push it, and mend what a check refuses, on G
    or interruption, since it may have landed.
 9. **Push only what you have seen work.**
    - Commit unfinished work that does not run, and do not push it. Your report names the commit.
-   - Where only GitHub can show that it works, say beforehand which check will.
-   - Push the first commit at once, unless your brief holds the push. After that, push at a boundary of the work: a close, a
-     handover, a review round answered, or readiness to merge.
+   - Where only GitHub can show that one part works, see the rest work here, and say beforehand which check will show that
+     part. If nothing can show it, do not push.
+   - Push the first commit at once, unless your role or brief holds the push. After that, push at a boundary of the work: a
+     close, a handover, a review round answered, or readiness to merge.
    - Where GitHub runs the full check in place of your push hook, push again only after that check has passed or failed on
      your last head. A cancelled one gives no result. Never report a result for a head that has been replaced.
    - The tree is clean first.
@@ -121,9 +134,9 @@ Read the page whole, before you act at that point.
 
 | Read | When |
 | --- | --- |
-| [When a check refuses](references/when-a-check-refuses.md) | A commit, a push or the message check was refused or warned, or an ordinary check on GitHub is red |
+| [When a check refuses](references/when-a-check-refuses.md) | A commit, a push or the message check was refused or warned, or a check on GitHub is red |
 | [When others' changes lie here](references/when-others-changes-lie-here.md) | The status, the difference or the staged list shows a change that you did not make |
-| [Before a merge commit](references/before-a-merge-commit.md) | Before `git merge`, and before you commit one |
+| [Before a merge commit](references/before-a-merge-commit.md) | Before `git merge` or `git pull`, and before you commit a merge |
 | [When git gives no answer](references/when-git-gives-no-answer.md) | Git reports a lock; a commit or a push hangs or was cut off; or a commit landed with content or parents that you did not stage |
 | [When files move or go](references/when-files-move-or-go.md) | The change renames, deletes or stops tracking a file |
 | [On ChatGPT Work cloud](references/on-chatgpt-work-cloud.md) | The host is ChatGPT Work cloud, before anything else on this page |
@@ -134,7 +147,7 @@ Read the page whole, before you act at that point.
 
 - `git show --stat` lists the files of your piece and no other, and its hooks ran, or the ruling's checks did.
 - No finished piece of yours is outside a commit.
-- The remote branch is at your commit, unless your brief holds the push or the work does not run yet.
+- The remote branch is at your commit, unless your role or brief holds the push or the work does not run yet.
 
 ## Only in this repository
 
@@ -148,7 +161,8 @@ Read the page whole, before you act at that point.
   bot is it the person's own sign-in. A push of Markdown alone has a route of its own, in phase 1 of `pr-lifecycle`.
 - **The hooks' own files,** never run by hand: `.husky/`. **Bulk downloads** are in `bulk-downloads/`.
 - **Shared records,** under `.agent/memory/` and `.agent/state/`, anybody commits whole, by path, whoever wrote what is in
-  them. What `.gitignore` leaves out there is never committed. First see that nobody is writing the file now.
+  them. What `.gitignore` leaves out there is never committed. Before you commit another session's untracked file there,
+  first see that nobody is writing it now.
 - **When a skill's source has changed,** run `pnpm skills:generate`, and commit the copies with it.
 - **A change that makes the Practice more general** has the trailer `Practice-Generalisation: <element> — <what became more
   general, and why>` beside `Co-Authored-By`, in the commit that makes it and never later. Write `(received)` after the

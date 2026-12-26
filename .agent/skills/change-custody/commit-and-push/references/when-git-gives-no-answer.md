@@ -7,14 +7,16 @@ here too.
 ## What you never do here
 
 - **Do not touch git's lock file.** Do not remove it, and do not wait on it or watch it, in a loop or by hand. Do nothing to
-  the process that holds it. Only the human engineer may allow its removal, once you have shown that no git process runs.
+  the process that holds it. Only the human engineer may allow its removal, asked anew for each lock, once you have shown
+  that no git process runs.
 - **Do nothing that can lose work:** no stash, reset, restore, clean, rebase, amend or forced push, and no checkout of a
   path, whatever the purpose, pushed or not, and however safe it looks. Only the human engineer's express word for that one
   act changes this. That he wants the result is not that word, and no word opens an amend, or a forced push to the default
   branch.
 - **Skip no hook, by any means, and never propose it,** because it is slow or gave no answer. Only the human engineer starts
-  that, or a standing ruling of his in its exact scope, and then every check that it names in the hooks' place blocks each
-  commit.
+  that, and his word holds for that one commit or push alone. A standing ruling of his holds only in its exact scope, and
+  only by the means that it names (`HUSKY=0`, never `--no-verify`). Then every check that the ruling names in the hooks'
+  place blocks each commit.
 - **What a guard refuses is not done another way,** by hand included, unless the refusal itself names that way for your case.
 
 ## Git reports a lock

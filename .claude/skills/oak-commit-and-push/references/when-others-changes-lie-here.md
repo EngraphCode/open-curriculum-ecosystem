@@ -6,9 +6,13 @@ Read this when the status, the difference or the staged list shows a change that
 ## What you never do here
 
 - **A change that you did not make is somebody else's.** Do not commit, unstage, undo or tidy it, however old it looks.
-  There are two exceptions: shared records, which the main page names under "Only in this repository", and a fault that a
-  check names in a file that nobody is changing now. Mend that fault and tell its owner, but if the file also holds their
-  uncommitted edits, mend it on disk and do not commit it.
+  There are three exceptions:
+  - Shared records, which the main page names under "Only in this repository".
+  - A fault that a check names in a file that nobody is changing now: mend it, and tell its owner. If that file also holds
+    their uncommitted edits, mend it on disk and do not commit it.
+  - A file whose session, or the human engineer, has given a yes that you can quote. For a closed session, whoever was
+    handed its lane, by it, the Coordinator or him, speaks; where nobody was, ask him, and until then leave the file and
+    name it. First see that nobody is writing it now.
 - **Do nothing that can lose work:** no stash, reset, restore, clean, rebase, amend or forced push, and no checkout of a
   path, whatever the purpose, pushed or not, and however safe it looks. `git reset HEAD`, which only unstages, is banned
   too. Only the human engineer's express word for that one act changes this. That he wants the result is not that word, and

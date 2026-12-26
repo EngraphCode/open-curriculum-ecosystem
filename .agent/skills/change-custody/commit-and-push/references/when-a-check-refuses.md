@@ -1,13 +1,15 @@
 # Commit And Push: when a check refuses
 
-Read this when a commit, a push or the message check was refused or warned, or when an ordinary check on GitHub is red. It is
-part of [the skill `commit-and-push`](../SKILL-CANONICAL.md), whose Invariants bind here too.
+Read this when a commit, a push or the message check was refused or warned, or when a check on GitHub is red. It is part of
+[the skill `commit-and-push`](../SKILL-CANONICAL.md), whose Invariants bind here too.
 
 ## What never opens the way
 
-- **Skip no hook, by any means, and never propose it.** Only the human engineer starts that, or a standing ruling of his in
-  its exact scope, and then every check that the ruling names in the hooks' place blocks each commit. If you cannot mend a
-  refusal, report it with the hook's output, make no commit or push, and go on only with work that needs neither.
+- **Skip no hook, by any means, and never propose it.** Only the human engineer starts that, and his word holds for that one
+  commit or push alone. A standing ruling of his holds only in its exact scope, and only by the means that it names
+  (`HUSKY=0`, never `--no-verify`). Then every check that the ruling names in the hooks' place blocks each commit. If you
+  cannot mend a refusal, report it with the hook's output, make no commit or push, and go on only with work that needs
+  neither.
 - **What a check or a guard refuses is not done another way,** by hand included, unless the refusal itself names that way for
   your case. A route that loses nothing, such as a merge in place of a rebase, is no way round.
 - **No check is loosened or switched off to get through:** no `eslint-disable`, `@ts-ignore`, skipped test, type assertion
@@ -30,8 +32,9 @@ part of [the skill `commit-and-push`](../SKILL-CANONICAL.md), whose Invariants b
    - Mend a fault in a file that nobody is changing, and tell its owner. If the file also holds their uncommitted edits, mend
      it on disk and do not commit it.
    - If the check itself is wrong, mend the check, and do not go round it.
-3. **Add each mended file again by name, then commit or push again.** That run is the proof, and no other is made by hand.
-   The checks begin again from the start, and one that has passed can uncover the next.
+3. **Add each mended file again by name, then commit or push again.** That run is the proof that the checks pass, and you do
+   not run the gates by hand for it. Running the one test or browser suite that failed, to see your mend work, is not a gate
+   run. The checks begin again from the start, and one that has passed can uncover the next.
 
 **A failure larger than a mechanical repair** goes to the Coordinator before any other work, or to the human engineer where
 there is no Coordinator.
@@ -58,6 +61,9 @@ there is no Coordinator.
 - **A value that looks like a secret:** run `git cat-file -t <its first nine characters>`.
   - If it prints `commit`, it is a commit id. Write only those nine characters, or take it out of a permanent document.
   - If it prints anything else, or fails, treat it as a secret: take it out, add the file again and commit again.
+  - If the push was refused, a commit already holds the value, and a new commit does not take it out. Do not push that
+    branch. Take it to the Coordinator, or to the human engineer where there is none, and never write the value in your
+    report.
 - **`footer-leading-blank`:** a line of the body reads as a footer. It opens with one word and a colon, often only because
   the text was wrapped there, or it holds a form such as `PR #170`. Reword or wrap it anew, and look at the start of every
   line. A warning refuses here as an error does.
@@ -66,7 +72,9 @@ there is no Coordinator.
 
 ## On GitHub
 
-- **An ordinary red is mended as above,** from the log of the check on your last head.
+- **On an outside contributor's pull request, put no commit on its branch.**
+- **A red check is mended as above,** from the log of the check on your last head.
 - **A cause outside the repository,** such as a download that was down, is not answered with a change to the code. The check
   is run again once the cause has passed, by `pr-lifecycle`.
 - **A cancelled run is no result.** Push again only after the check has passed or failed on your last head.
+- **A check that is missing or stuck** is for `pr-lifecycle`.

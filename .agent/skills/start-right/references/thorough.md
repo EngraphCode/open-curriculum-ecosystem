@@ -194,9 +194,9 @@ gates on a pull request that changes only Markdown (ADR-121). Never run
 them by hand beside the hooks (owner, 2026-09-14, verbatim: "the commit
 triggers the gates, there is no point and a fair amount of cost running the
 gates separately as well, never, ever do that"). The sequence is the
-[commit-and-push skill](../../change-custody/commit-and-push/SKILL-CANONICAL.md): `pnpm check`
-unrolled one leg per line, then the host's gates outside it; read a failure
-there. Caching details are in @docs/engineering/build-system.md.
+`check` script of the root `package.json`. How a refusal is mended is in the
+[commit-and-push skill](../../change-custody/commit-and-push/SKILL-CANONICAL.md).
+Caching details are in @docs/engineering/build-system.md.
 
 Practice health, informational and never a gate:
 

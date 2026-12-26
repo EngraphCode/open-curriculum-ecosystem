@@ -1,7 +1,7 @@
 # Commit And Push: before a merge commit
 
-Read this before `git merge`, and before you commit a merge, in any checkout. It is part of
-[the skill `commit-and-push`](../SKILL-CANONICAL.md), whose Invariants bind here too.
+Read this before `git merge` or `git pull`, and before you commit a merge, in any checkout. It is part of [the skill
+`commit-and-push`](../SKILL-CANONICAL.md), whose Invariants bind here too.
 
 ## What you never do here
 
@@ -14,8 +14,9 @@ Read this before `git merge`, and before you commit a merge, in any checkout. It
   for that one act changes this. That he wants the result is not that word, and no word opens an amend, or a forced push to
   the default branch.
 - **Skip no hook, by any means, and never propose it.** Git refuses to commit part of a merge, and that refusal is no reason
-  to skip one. Only the human engineer starts that, or a standing ruling of his in its exact scope, and then every check
-  that it names in the hooks' place blocks the commit.
+  to skip one. Only the human engineer starts that, and his word holds for that one commit or push alone. A standing ruling
+  of his holds only in its exact scope, and only by the means that it names (`HUSKY=0`, never `--no-verify`). Then every
+  check that the ruling names in the hooks' place blocks the commit.
 - **Do not leave a merge half made** at a close or a handover, and do not commit one with a conflict unresolved.
 
 ## Why this commit names no file
@@ -40,12 +41,12 @@ goes in under your message. So two things must hold first:
 4. See that the merge is still under way: `git rev-parse -q --verify MERGE_HEAD` prints a commit. If it prints nothing, stop:
    a commit now would have one parent, and the merge would be lost from the history.
 5. Write the message to your own file, and run the message check on it.
-6. `git commit -F <message-file>`, with no path. Add `--author` if `git var GIT_AUTHOR_IDENT` does not name the person. The
-   hooks run as for any commit. Edit nothing until they end.
+6. `git commit -F <message-file>`, with no path. Add `--author`, as step 6 of the main page says, if
+   `git var GIT_AUTHOR_IDENT` does not name the person. The hooks run as for any commit. Edit nothing until they end.
 7. Prove the two parents: `git rev-list --parents -n 1 HEAD` prints three ids, the commit and its two parents.
 
 **If it landed with one parent,** undo nothing. The commit stays, and a further merge commit on top brings in the missing
 parent.
 
 The commit hook runs only the light checks. The push hook's full check is the verdict on the merge, so push before you build
-on it, unless your brief holds the push.
+on it, unless your role or brief holds the push.
