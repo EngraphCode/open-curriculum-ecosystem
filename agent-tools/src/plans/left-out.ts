@@ -9,7 +9,6 @@ import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
 import type { FrontMatterGraph, LeftOutField } from '@oaknational/graph-ingest/front-matter';
 
-import { fileOf } from './places.js';
 import { PLAN } from './vocabulary.js';
 
 /** The faults that change nothing of what the page is read as. */
@@ -36,18 +35,15 @@ export function leftOutFacts({
   origins,
   leftOut,
 }: Pick<FrontMatterGraph, 'quads' | 'origins' | 'leftOut'>): readonly Quad[] {
-  const plans = new Map(
-    quads
-      .filter(({ predicate }) => predicate.value === `${PLAN}readFrom`)
-      .flatMap(({ subject }) => {
-        const origin = origins.get(subject.value);
-        return origin === undefined ? [] : [[fileOf(origin), subject] as const];
-      }),
-  );
+  const plans = quads
+    .filter(({ predicate }) => predicate.value === `${PLAN}readFrom`)
+    .map(({ subject }) => ({ subject, origin: origins.get(subject.value) }));
   return leftOut
     .filter((field) => !isReadAsTyped(field))
     .flatMap((field) => {
-      const plan = plans.get(fileOf(field));
-      return plan === undefined ? [] : [factOf(plan, field)];
+      const plan = plans.find(
+        ({ origin }) => origin?.repository === field.repository && origin.path === field.path,
+      );
+      return plan === undefined ? [] : [factOf(plan.subject, field)];
     });
 }

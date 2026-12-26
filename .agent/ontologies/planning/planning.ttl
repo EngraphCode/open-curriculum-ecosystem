@@ -1188,15 +1188,15 @@ plan:onMain a sd:Graph ;
 plan:leftOut a owl:ObjectProperty ;
   dcterms:identifier "01a2aff2-8396-78ad-8781-32117aa2fefe" ;
   rdfs:label "left out"@en ;
-  skos:definition "A property that a plan of the main branch gave, there or in a part of it, in a form that cannot be read today. It stands in `plan:onMain` alone. What the plan said by it is not known, which is another thing than that it said nothing."@en ;
-  rdfs:domain plan:Plan ;
+  skos:definition "A property that a plan of the main branch gave, there or in a part of it, in a form that cannot be read today. It stands in `plan:onMain` alone, so no shape lets a plan of today have it. What the plan said by it is not known, which is another thing than that it said nothing."@en ;
+  rdfs:domain rdfs:Resource ;
   rdfs:range rdf:Property .
 
 plan:leftOutWord a owl:DatatypeProperty ;
   dcterms:identifier "01a2aff2-8396-7077-8764-7017572436ad" ;
   rdfs:label "left out word"@en ;
-  skos:definition "A field or a heading that a plan of the main branch had, and for which there is no property today, as it was typed, after the fields that it stood in, with a full stop between two. It stands in `plan:onMain` alone."@en ;
-  rdfs:domain plan:Plan ;
+  skos:definition "A field or a heading that a plan of the main branch had, and for which there is no property today, as it was typed, after the fields that it stood in, with a full stop between two. It stands in `plan:onMain` alone, so no shape lets a plan of today have it."@en ;
+  rdfs:domain rdfs:Resource ;
   rdfs:range xsd:string ;
   skos:example "judged_by" .
 

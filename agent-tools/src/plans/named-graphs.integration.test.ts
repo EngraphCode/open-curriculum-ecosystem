@@ -14,12 +14,12 @@ const asking = (graph: string): string =>
   `${PREFIXES}# Not GRAPH plan:title {\nSELECT ?plan WHERE { ?plan plan:title "GRAPH plan:title {" . ${graph}{ ?plan plan:title ?was } }`;
 
 const NO_GRAPH: readonly string[] = [
-  'GRAPH plan:title',
-  'graph # which\n plan:title ',
-  'GRAPHplan:title',
-  'graph:title',
-  `GRAPH<${PLAN}title>`,
-  'GRAPH plan:onMian',
+  'GRAPH plan:hasCriterion',
+  'graph # which\n plan:hasCriterion ',
+  'GRAPHplan:hasCriterion',
+  'graph:hasCriterion',
+  `GRAPH<${PLAN}hasCriterion>`,
+  'GRAPH <http://www.w3.org/2000/01/rdf-schema#label>',
 ];
 const A_GRAPH: readonly string[] = [
   'GRAPH plan:onMain',
@@ -49,6 +49,10 @@ describe('a rule that asks a graph', () => {
     expect(readRule(asking(graph))).toMatch(/^graph-not-declared: asks: .*sd:Graph/u);
   });
 
+  it('is left to the rule on undeclared terms where the ontology has no such name', () => {
+    expect(readRule(asking('GRAPH plan:onMian'))).toBe('read');
+  });
+
   it.each(A_GRAPH)('is read where it is declared, or where it asks none, as %j', (graph) => {
     expect(readRule(asking(graph))).toBe('read');
   });
@@ -56,7 +60,10 @@ describe('a rule that asks a graph', () => {
 
 describe('an answer query that asks a graph', () => {
   it('is refused where that is none that is declared, and is asked where it is', async () => {
-    expect(await ask(asking('GRAPH plan:title'))).toMatch(/^graph-not-declared: idle\.rq: /u);
+    expect(await ask(asking('GRAPH plan:hasCriterion'))).toMatch(
+      /^graph-not-declared: idle\.rq: /u,
+    );
+    expect(await ask(asking('GRAPH plan:onMian'))).toMatch(/^graph-not-declared: /u);
     expect(await ask(asking('GRAPH plan:onMain'))).toBe('read');
   });
 });

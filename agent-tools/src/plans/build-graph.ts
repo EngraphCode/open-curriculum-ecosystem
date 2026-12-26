@@ -28,7 +28,7 @@ import type { PlaceFinder } from './find-places.js';
 import { headingsOf } from './headings.js';
 import { mainFacts } from './main-facts.js';
 import { markFacts, marksOf, markTermsOf, type MarkTerms } from './marks.js';
-import { refuseUnknownGraphs } from './named-graphs.js';
+import { refuseUnknownGraphsOfRules } from './named-graphs.js';
 import { placeFacts } from './place-facts.js';
 import { QUERY_ENDING, type OntologyFiles } from './read-ontology.js';
 import type { PlanSet } from './read-roots.js';
@@ -127,7 +127,7 @@ export function readOntology(files: OntologyFiles): Result<PlanningOntology, Cou
   }
   const ruleQueries = files.ruleQueries.map((file) => toRuleQuery(file, RULE_BASE));
   const asked = new Map(ruleQueries.map(({ rule, text }) => [ruleName(rule), text]));
-  const known = refuseUnknownGraphs(asked, terms.value);
+  const known = refuseUnknownGraphsOfRules(asked, terms.value);
   if (!known.ok) {
     return known;
   }

@@ -11,7 +11,7 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
 import { namedInQuery } from './named-terms.js';
-import { RDF_TYPE } from './vocabulary.js';
+import { PLAN, RDF_TYPE } from './vocabulary.js';
 
 const IS_GRAPH = 'http://www.w3.org/ns/sparql-service-description#Graph';
 
@@ -39,10 +39,15 @@ function graphsIn(text: string): readonly string[] {
   });
 }
 
-/** Refuse the first of these queries, each by its name, that asks a graph which the terms do not declare as one. */
+/**
+ * Refuse the first of these queries, each by its name, that asks a graph which the terms do not declare as one.
+ *
+ * @param isRefusedElsewhere - whether another check refuses a query for this name, and says why
+ */
 export function refuseUnknownGraphs(
   queries: ReadonlyMap<string, string>,
   terms: readonly Quad[],
+  isRefusedElsewhere: (graph: string) => boolean = () => false,
 ): Result<undefined, CouldNotRunError> {
   const declared = new Set(
     terms
@@ -50,7 +55,9 @@ export function refuseUnknownGraphs(
       .map(({ subject }) => subject.value),
   );
   for (const [query, text] of queries) {
-    const unknown = graphsIn(text).find((graph) => !declared.has(graph));
+    const unknown = graphsIn(text).find(
+      (graph) => !declared.has(graph) && !isRefusedElsewhere(graph),
+    );
     if (unknown !== undefined) {
       return err({
         name: 'graph-not-declared',
@@ -59,4 +66,16 @@ export function refuseUnknownGraphs(
     }
   }
   return ok(undefined);
+}
+
+/**
+ * Refuse a rule that asks what is no graph. A name of the ontology's own that it does not declare at all
+ * is left to the rule on undeclared terms, which reads every name of every rule, and of no other query.
+ */
+export function refuseUnknownGraphsOfRules(
+  rules: ReadonlyMap<string, string>,
+  terms: readonly Quad[],
+): Result<undefined, CouldNotRunError> {
+  const known = new Set(terms.map(({ subject }) => subject.value));
+  return refuseUnknownGraphs(rules, terms, (graph) => graph.startsWith(PLAN) && !known.has(graph));
 }
