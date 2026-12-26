@@ -17,8 +17,8 @@ import { getJsonValue, isJsonObject } from '../core/json.js';
 const SETTINGS: ReadonlySet<string> = new Set(['@version', '@base']);
 /** What JSON-LD itself has a name for, and a word may stand for. */
 const OWN_NAMES: ReadonlySet<string> = new Set(['@id', '@type', '@nest']);
-/** What the definition of a word may hold. */
-const DEFINING: ReadonlySet<string> = new Set(['@id', '@type', '@container', '@context']);
+/** What the definition of a word may hold. No `@container`: with some, the loader drops the typed keys of a map in silence. */
+const DEFINING: ReadonlySet<string> = new Set(['@id', '@type', '@context']);
 
 /** One that ends in a mark that parts an address would be a prefix, after which an author could type any name. */
 const WHOLE_ADDRESS = /^[a-z][a-z0-9+.-]*:\/\/\S*[^\s:/?#[\]@]$/iu;
