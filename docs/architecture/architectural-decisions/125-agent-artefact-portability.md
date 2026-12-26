@@ -34,7 +34,8 @@ their skills).
 **Amended**: 2026-12-26 — the rules that every Claude Code session loads share one rendered
 file, `.claude/rules/_every-session.md`, with a line for each rule. A rule that declares globs
 keeps a path-scoped file of its own. The platform puts a heading above each file it loads, so
-one file for each rule cost every session and every started agent a heading a rule.
+one file for each rule cost every session and every started agent a heading a rule. Agreed by the
+human engineer, 2026-12-26.
 
 **Amended**: 2026-05-09 — vendor-agnostic two-surface skills contract per [PDR-051](../../../.agent/practice-core/decision-records/PDR-051-vendor-agnostic-skills-standardisation.md). Skill adapters are retired from `.cursor/skills/`, `.gemini/skills/`, `.codex/skills/`, and `.windsurf/skills/`; only `.agents/skills/` (cross-tool alias) and `.claude/skills/` (Claude-native) remain. Canonical skill body filename is `SKILL-CANONICAL.md` (non-discoverable). Custom command surfaces (`.agent/commands/`, `.cursor/commands/`, `.claude/commands/`, `.gemini/commands/`) are a transition target for retirement, but cleanup is not complete while those directories still exist in the repo. Canonical command behaviour is being subsumed into skills. The thin-wrapper contract, three-layer model, and rules/sub-agent surfaces are unchanged.
 **Amended**: 2026-05-10 — clarified that Gemini `review-*.toml` files are
@@ -455,7 +456,7 @@ easier to document and discover.
 
 ### Why principles.md is separate from activation triggers
 
-`principles.md` is the authoritative policy document — substantive content that defines what must be done. The generated trigger files are a platform-specific activation mechanism — metadata that controls when and how policies surface. These are different artefact types serving different purposes. A trigger may activate a rule from `principles.md`, a standalone directive, or a skill. Conflating them would either force all rules into individual files (losing the coherent policy document) or force all triggers into one file (losing granular activation control). Keeping them distinct preserves both values.
+`principles.md` is the authoritative policy document — substantive content that defines what must be done. The generated trigger files are a platform-specific activation mechanism — metadata that controls when and how policies surface. These are different artefact types serving different purposes. A trigger may activate a rule from `principles.md`, a standalone directive, or a skill. Conflating them would either force all rules into individual files (losing the coherent policy document) or force all triggers into one file (losing granular activation control). Claude's one list holds only the rules without globs, which every session loads anyway; a rule with globs keeps its own file, so that control is kept. Keeping them distinct preserves both values.
 
 ### Why `permissionMode: plan` for Claude Code reviewers
 
