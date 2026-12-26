@@ -121,9 +121,10 @@ source decision). A new rule is one authored file: the canonical
 `skill-naming-and-description-quality`; and for a situational rule its
 `trigger` and, where the trigger is a file-surface match, its `globs` (the
 closed shape is `agent-tools/src/rule-declarations/rule-declaration.ts`).
-`pnpm portability:fix` renders its `RULES_INDEX.md` row and its
-`.claude/rules/<name>.md` and
-`.agents/rules/<name>.md` adapters from the declaration, and
+`pnpm portability:fix` renders its `RULES_INDEX.md` row, its
+`.agents/rules/<name>.md` adapter and its Claude adapter from the declaration. The Claude
+adapter is a line of `.claude/rules/_every-session.md` or, for a rule with `globs`, the file
+`.claude/rules/<name>.md`.
 `pnpm portability:check` recomputes them byte for byte: none of the three is
 edited by hand, and a hand edit reads as drift (2026-09-09: one push refused for
 the two adapter pieces the seat had not authored; the generator retires that
