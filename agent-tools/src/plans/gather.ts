@@ -6,19 +6,18 @@
  * @packageDocumentation
  */
 
-import { posix } from 'node:path';
-
 import { ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
+import { findEveryPlan, type PlansOfRepository } from './every-plan.js';
 import { placesIn, type PlaceFinder } from './find-places.js';
 import { readMain, type OnMain, type Reading } from './main-plans.js';
 import { eachIdOnce } from './one-id-on-main.js';
 import type { ReadLists } from './print-lists.js';
 import type { Asked } from './read-flags.js';
-import { checkoutOf, readCheckout, type Sources as TodaysSources } from './read-lists.js';
+import type { Sources as TodaysSources } from './read-lists.js';
 import { readRecords } from './read-records.js';
-import { fromPlans, readRoots, type PlanSet, type Root } from './read-roots.js';
+import { fromPlans, type PlanSet, type Root } from './read-roots.js';
 
 /** What today's plans and those of main are read from. */
 type Sources = TodaysSources & Reading;
@@ -31,7 +30,7 @@ export interface Gathered {
   readonly main: readonly OnMain[];
 }
 
-/** A repository with its plans, those of its folder of plans and those that lie elsewhere. */
+/** A repository with its plans, and with what main held of it. */
 interface Read {
   readonly repository: string;
   readonly top: string;
@@ -40,45 +39,24 @@ interface Read {
   readonly main: OnMain;
 }
 
-/** Read what the checkout of a root holds beside the plans in its folder of plans, and put all its plans together. */
-async function readAround(
-  root: Root,
-  inFolder: PlanSet['plans'],
+/** Read what main held of a repository, and give each plan the id that it had there. */
+async function withMain(
+  found: PlansOfRepository,
   sources: Sources,
 ): Promise<Result<Read, CouldNotRunError>> {
-  const checkout = checkoutOf(root, sources);
-  if (!checkout.ok) {
-    return checkout;
-  }
-  const { top, plansFolder } = checkout.value;
-  const { repository } = root;
-  const ofFolder = inFolder.map(({ path, text }) => ({
-    path: posix.join(plansFolder, path),
-    text,
-  }));
-  const found = await readCheckout(root, checkout.value, ofFolder, sources);
-  if (!found.ok) {
-    return found;
-  }
-  const { lists, elsewhere, texts } = found.value;
-  const main = await readMain(
-    {
-      repository,
-      checkout: checkout.value,
-      lists: lists.lists,
-      texts: new Map([...ofFolder, ...texts].map(({ path, text }) => [path, text])),
-    },
-    sources,
-  );
+  const { repository, checkout, lists } = found;
+  const texts = new Map(found.texts.map(({ path, text }) => [path, text]));
+  const main = await readMain({ repository, checkout, lists: lists.lists, texts }, sources);
   if (!main.ok) {
     return main;
   }
   const { folders, ids } = main.value;
-  const plans = [...ofFolder, ...elsewhere].map(({ path, text }) => {
-    const plan = { repository, path: fromPlans(checkout.value, path), text };
+  const plans = found.plans.map(({ path, text }) => {
+    const plan = { repository, path: fromPlans(checkout, path), text };
     const idBefore = ids.get(plan.path);
     return idBefore === undefined ? plan : { ...plan, idBefore };
   });
+  const { top } = checkout;
   return ok({ repository, top, lists: { ...lists, onMain: folders }, plans, main: main.value });
 }
 
@@ -88,18 +66,17 @@ export async function gather(
   sources: Sources,
 ): Promise<Result<Gathered, CouldNotRunError>> {
   const { fileSystem } = sources;
-  const inFolders = await readRoots(asked.roots, fileSystem);
-  if (!inFolders.ok) {
-    return inFolders;
+  const found = await findEveryPlan(asked.roots, sources);
+  if (!found.ok) {
+    return found;
   }
   const records = await readRecords(asked.records, fileSystem);
   if (!records.ok) {
     return records;
   }
   const all: Read[] = [];
-  for (const root of asked.roots) {
-    const own = inFolders.value.plans.filter(({ repository }) => repository === root.repository);
-    const read = await readAround(root, own, sources);
+  for (const one of found.value) {
+    const read = await withMain(one, sources);
     if (!read.ok) {
       return read;
     }
@@ -115,7 +92,7 @@ export async function gather(
   ]);
   return ok({
     plans: {
-      repositories: inFolders.value.repositories,
+      repositories: all.map(({ repository }) => repository),
       plans: all.flatMap(({ plans }) => plans),
       records: records.value,
       main: onMain.value,

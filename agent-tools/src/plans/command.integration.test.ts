@@ -448,17 +448,16 @@ describe('what the command writes', () => {
     ]);
   });
 
-  it('stamps the folder alone where no checkout holds it, and says so', async () => {
-    const files = { ...ontologyTree, '/plans/a.md': '---\nid: new\n---\n' };
+  it('stamps nothing where no checkout holds the folder, as nothing is checked there', async () => {
+    const files = { ...ontologyTree, '/plans/a.md': '---\nid: new\ntype: WorkPlan\n---\n' };
     const run = await runWith(treeOf(files), () => err(new Error('no checkout')), [
       '--stamp',
       '--root',
       'alpha=/plans',
     ]);
 
-    expect(run.exitCode).toBe(0);
-    expect(run.output[0]).toMatch(/^alpha: only the plans in its folder were looked for, since /u);
-    expect(run.output).toContain('Stamped 1 of 1 plans');
+    expect(run).toMatchObject({ exitCode: 2, output: [], written: {} });
+    expect(run.errors.join('\n')).toMatch(/^no-checkout: \/plans is in no checkout of git/u);
   });
 
   it('stamps a plan in the README of the folder of plans, as the check asks', async () => {

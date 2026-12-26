@@ -100,7 +100,9 @@ function lay(): void {
 function layPlans(): void {
   put('plans/delivery-plan.md', deliveryPlanText);
   put('plans/work-plan.md', workPlanText({ proofKind: 'reading' }));
-  put('../new/plan.md', '---\nid: new\ntype: WorkPlan\n---\n');
+  put('../new/plans/plan.md', '---\nid: new\ntype: WorkPlan\n---\n');
+  put('../new/.agent/plans/repositories.json', JSON.stringify({ ...LISTS, not_real: [] }));
+  git('init', '--quiet', '../new');
   symlinkSync(join(root, 'plans'), join(base, 'linked-root'));
   put('../with-link/delivery-plan.md', deliveryPlanText);
   symlinkSync(join(root, 'plans', 'work-plan.md'), join(base, 'with-link', 'work-plan.md'));
@@ -130,7 +132,7 @@ function findFaults(): readonly string[] {
     ...judge('a link in a root', check('../with-link'), 2, 'link: '),
     ...judge(
       'the stamp',
-      run(PLANS, '--stamp', '--root', 'alpha=../new'),
+      run(PLANS, '--stamp', '--root', 'alpha=../new/plans'),
       0,
       'Stamped 1 of 1 plans',
     ),

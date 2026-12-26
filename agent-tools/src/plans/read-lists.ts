@@ -161,12 +161,12 @@ const lateFrontMatter = (repository: string, late: readonly string[]): CouldNotR
   ),
 });
 
-/** What a repository gives beside the plans in its folder of plans. */
+/** What the checkout of a repository holds. Each path is from its top. */
 export interface FromCheckout {
   readonly lists: Omit<ReadLists, 'onMain'>;
-  /** Every plan that lies elsewhere, by its path from the top of the checkout. */
-  readonly elsewhere: readonly TextFile[];
-  /** Every Markdown file that was not read from the folder of plans, a plan or not. */
+  /** Every plan, those of the folder of plans first. */
+  readonly plans: readonly TextFile[];
+  /** Every Markdown file, a plan or not. */
   readonly texts: readonly TextFile[];
 }
 
@@ -214,10 +214,9 @@ async function surveyOf(
 }
 
 /**
- * Read the lists of the repository of a root, and find every plan of its checkout that was not read
- * from its folder of plans.
+ * Read the lists of the repository of a root, and find every plan of its checkout.
  *
- * @param inFolder - each plan that was, by its path from the top
+ * @param inFolder - each plan that was read from its folder of plans, by its path from the top
  */
 export async function readCheckout(
   { repository }: Root,
@@ -236,5 +235,9 @@ export async function readCheckout(
     return found;
   }
   const { passedOver, elsewhere, texts } = found.value;
-  return ok({ lists: { ...read, passedOver }, elsewhere, texts });
+  return ok({
+    lists: { ...read, passedOver },
+    plans: [...inFolder, ...elsewhere],
+    texts: [...inFolder, ...texts],
+  });
 }
