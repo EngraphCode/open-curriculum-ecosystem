@@ -1,7 +1,7 @@
 # Start right: putting a question to the human engineer
 
 Part of [the `start-right` skill](../SKILL.md). Read this before you put a question or a
-choice to the human engineer. Lines 1 to 17 of the main page hold here too, and are not said again.
+choice to the human engineer. Lines 1 to 18 of the main page hold here too, and are not said again.
 
 ## Is it a question?
 

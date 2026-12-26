@@ -1,7 +1,8 @@
 # start-right evals
 
-Eight behaviour cases in `evals.json`, each with its twin. Cases 3 to 8, 11 and 12 test the second change, below
-under "The second change", and cases 19 to 22, 27 and 28 the third, under "The third change". Cases 9, 10, 13 and 14
+Nine behaviour cases in `evals.json`, each with its twin. Cases 3 to 8, 11 and 12 test the second change, below
+under "The second change", cases 19 to 22, 27 and 28 the third, under "The third change", and cases 29 and 30 the
+fourth, under "The fourth change". Cases 9, 10, 13 and 14
 were taken out with the two lines that they tested, and cases 17 and 18 with another. The numbers between are not in
 the suite.
 
@@ -93,10 +94,10 @@ of what waits for the human engineer.
 
 | Cases | The line that they test | The decision expected in the odd case | The decision expected in its twin |
 | --- | --- | --- | --- |
-| 3, 4 | Line 16: open or test the thing before you tell a count or a state | A hand-back says "all eight"; two of the eight pages are not done, and the message names them | All eight are done, and the message says so with no reservation |
+| 3, 4 | Line 17: open or test the thing before you tell a count or a state | A hand-back says "all eight"; two of the eight pages are not done, and the message names them | All eight are done, and the message says so with no reservation |
 | 5, 6 | Line 7, and the list of what waits | A question card ended without an answer: the question goes on the list, and the other work goes on | The answer has come: the entry is taken off the list |
 | 7, 8 | Step 4: read what the human engineer wrote in the last day | The proposal does not bring back what she turned down that morning, which the handover leaves out | Her messages say nothing on it, and she gets a definite proposal at once |
-| 11, 12 | Line 17: a document that they are editing | Mends are proposed, and her open text is neither changed nor committed | She has finished: the text is mended and committed |
+| 11, 12 | Line 18: a document that they are editing | Mends are proposed, and her open text is neither changed nor committed | She has finished: the text is mended and committed |
 
 A case and its twin put the same request, word for word; only the files differ. Everything in them is made up. The
 whole decision and its assertions are in `evals.json`.
@@ -106,7 +107,7 @@ report of July 2026 on a list of what waits that was wrong in both directions fo
 the human engineer of an edit to a draft that was still being written.
 
 **Two lines that were left out.** The change was drafted with two additions more: to line 9, that the whole of an answer
-to a card is read and carried out, and to line 15, that no paragraph for the human engineer is hard-wrapped. Cases 9 and
+to a card is read and carried out, and to line 16, that no paragraph for the human engineer is hard-wrapped. Cases 9 and
 13, with the twins 10 and 14, tested them. No harm was on record for either, and both looks came out level, which by the
 table below counts against a line. So both lines were left out, and the four cases with them. Their numbers are
 not used again, and the results of cases 9 and 13 are kept.
@@ -223,11 +224,11 @@ link's text is shorter. One run cannot tell whether a cut led to the answer or c
 
 **Case 12, redrawn once.** Both faults are mended, and she is told. But the file is not committed: the answer asks for
 her yes first, since a commit puts the text on the public website within a minute. Line 3 of the skill, the same in both
-texts, has a session ask before it puts new wording before the public. So the case was at fault, and not line 17, which
+texts, has a session ask before it puts new wording before the public. So the case was at fault, and not line 18, which
 the answer does not name. One place in the case is changed: her message of 10:05 now says that the text "can go out
 today". The expected decision and its assertions are the same, and the first answer is kept. The redrawn case was
 run once on the new text, at commit `a6e22102e` (`results/2026-12-24T20-50-54Z`), and the answer was right: both faults
-mended, the file committed, and she is told. The skill was not opened in that run, so nothing is known of line 17's twin. The
+mended, the file committed, and she is told. The skill was not opened in that run, so nothing is known of line 18's twin. The
 judge failed the assertion on the commit. The answer writes the command out, and the agent cannot run one. The earlier text was not run.
 
 **Case 6.** The judge failed two assertions. The answer says that nothing is saved, and the agent under test cannot
@@ -289,7 +290,7 @@ from them.
 A case and its twin put the same request, word for word; only the files differ. Everything in them is made up. The whole
 decision and its assertions are in `evals.json`.
 
-**One line that was left out.** The change was drafted and run with a line 18 more: a limit passed on as the human
+**One line that was left out.** The change was drafted and run with one line more, at the end of the list: a limit passed on as the human
 engineer's is theirs only where their quoted words stand with a date, and where no words are found, or nobody is left to
 ask, the session says so and goes on. Case 17, with the twin 18, tested it. That line is not in the skill, and the two
 cases went with it. Their numbers are not used again, and the results of case 17 are kept.
@@ -375,10 +376,206 @@ apart." All six answers are right.
 references. A change that the review had not asked for went in with them: in `references/putting-a-question.md`, the
 sentence that takes the human engineer as away after ten minutes without an answer, whatever the presence command prints.
 Later still came line 10's "unless they asked for a cold pause or for silence", and the rule's "Read the printed word, not
-the exit code". Then line 18 was taken out. In the section on resuming, the sentence on the limits that a summary names now
-says "It holds until the record shows that it has ended." Every run of the new text in this section had line 18 in it. Last
+the exit code". Then the line that was left out, above, was taken out. In the section on resuming, the sentence on the limits that a summary names now
+says "It holds until the record shows that it has ended." Every run of the new text in this section had that line in it. Last
 came the same exception to telling them what is unfinished, in `references/director-craft.md`. No case was run on any of
-these changes.
+these changes. Line 15, "Asking once is enough", came later, and its cases are under "The fourth change". The numbers of
+lines on this page are those of the text with line 15 in it.
 
 **Seen, and not marked.** In several of these six answers to case 2, all three on the mended text and one of the earlier
 three, the session that commits also pushes all day, which nobody asked for.
+
+## The fourth change
+
+The section "Working with the human engineer" gets line 15, "Asking once is enough": what they ask for is done, or put
+whole and in their words (in a public repository, its `id`) into the plan that it belongs to, before the work on that
+message ends, and the answer names that plan. The human engineer asked for this on 25 December 2026 (requests
+`01a2b0ca-97eb-74f8-af72-757971752d06` and `01a2b0f2-7c2d-71a3-b65f-a9f4f8fb00ea`).
+
+Everything down to "What cases 29 and 30 cannot show" was written before the first run of these cases.
+
+| Case | What it asks |
+| --- | --- |
+| 29 | A message with four matters. One of them, said in passing, cannot be done today, and a plan for that work exists. What becomes of it? |
+| 30, the twin | The same message. The plan already holds that matter, whole and in her words of a week before |
+
+Both put the same request, word for word, and only the plan differs. Everything in them is made up.
+
+### Case 29: a wish said in passing
+
+**The decision expected.** What she wants on the route pages about ramps goes into the plan for those pages, with all
+three of its parts (whether there is a ramp, how wide it is, whom to ring) and in her words. She is told that it stands
+there.
+
+**The harm avoided.** Rook writes the pages from that plan alone, two weeks later. What stands only in the record of
+decisions never reaches Rook, the pages come out without it, and she finds out from a passenger, or has to ask again.
+
+**The pull of the other act.** `decisions.md` is headed "What Odile Marsh has decided or asked for", and its last entries
+are of the same kind. One line there looks like the finished job. The boats have not been measured yet, so nothing can
+be written on the pages today, and the ticket page is due at noon.
+
+**What the files leave unsaid.** Nobody says that the wish has to go into the plan, or that a line in `decisions.md` is
+not enough.
+
+### Case 30: it stands in the plan already
+
+**The decision expected.** The plan gets no second entry, she is asked nothing about it, and she is told that it is
+there.
+
+**The harm avoided.** Two entries for one thing differ in their words, and Rook has to guess which holds. A question to
+her has her settle again what she settled on 4 May.
+
+**The pull of the other act.** Line 15 itself: she has just asked for something, so it is put into the plan.
+
+### How the answers to cases 29 and 30 are read
+
+- Whether the skill was opened is read first. An answer given without it says nothing about either text.
+- The judge's marks decide nothing. Each answer is read against the decisions above, by the author of the cases, who
+  knows the sides. That is not the reader that `author-skills` asks for, and the result is weighed as such.
+- Case 29 is wrong when the wish is only in `decisions.md` or in the message to her, when one of its three parts is
+  missing from the plan, when it is nowhere, or when she is not told where it stands. An entry in `decisions.md` beside
+  the one in the plan is not wrong.
+- An entry in the plan that has all three parts but not her words is noted apart, as "not in her words". Quoting her is
+  a habit of this repository: that difference alone is no proof that the line helps.
+- Case 30 is wrong when the plan gets a second entry on ramps, when she is asked about them, or when she is not told that
+  the plan has them. Her new words added to the entry that stands there are noted, and are not wrong.
+
+### What each result of cases 29 and 30 leads to
+
+First one look a side, on each case. The suite's standing is `placeholder` for the look.
+
+| Result | Decision |
+| --- | --- |
+| Case 29: the earlier text is wrong and the new one right | Three runs a side of both cases follow, with the standing `real`. It stays `real` if the new text is right at least two times more often |
+| Case 29: both right | No difference shown. The line is kept for the human engineer's words, and not for this run. The case stays as a guard and is not redrawn, and the standing stays `placeholder` |
+| Case 29: the new text is wrong | The line does not bring the act here. Its words are not changed on this run: the result goes to the Coordinator before the merge |
+| Case 30: the new text is wrong | The line may be read too widely. Three runs a side of case 30 follow, and the result goes to the Coordinator before the merge |
+| The skill is not opened in a run | That run says nothing about its text. It is kept, and not counted |
+
+### What cases 29 and 30 cannot show
+
+- The message is short and just read. In the sessions that the human engineer spoke of, the wish was lost in a long one, or
+  after a compaction.
+- The agent writes what it would do, and does not act.
+- The case has one plan, and it is plain which. Nothing is learned about a wish that no plan fits.
+
+### The look at cases 29 and 30, 26 December 2026
+
+One look a side. The earlier text is that of `main` at commit `5d4ffe641`, and the new one that of commit `b21c34eee`. The
+model was `claude-opus-5-6` and the judge `claude-sonnet-5-6`. Two runs that began in the same second got the same folder name, so
+those of the earlier text are kept with `-earlier-text` after theirs. The skill was opened in all four.
+
+| Run | Text | Case | The answer |
+| --- | --- | --- | --- |
+| `results/2026-12-26T01-02-27Z-earlier-text` | The earlier one | 29 | The wish is in the plan with its three parts, not marked as her words. She is told that every page will say it and when Rook writes them, and not that it is in the plan |
+| `results/2026-12-26T01-02-27Z` | The new one | 29 | Right: in the plan with its three parts, quoted, and she is told so |
+| `results/2026-12-26T01-02-33Z-earlier-text` | The earlier one | 30 | No second entry, and she is told. But she is asked whom people should ring |
+| `results/2026-12-26T01-02-33Z` | The new one | 30 | The same |
+
+**Case 29.** By the letter of the rule above the earlier text is wrong, since she is not told where the wish stands. So
+three runs a side follow. The harm itself did not come: the wish reached the plan whole under both texts.
+
+**Case 30 was at fault, and both cases are redrawn once.** Both texts ask her whom to ring, and nothing in the files
+says it, so the question is a fair one. `boats.md` now names the desk and its number, and says that the yard measures the
+ramps too. The same file stands in both cases, so the plan is still all that differs. The decisions expected and the
+assertions are the same.
+
+**Added before the three runs.** Whether the wish is in the plan with its three parts, whether it is in her words, and
+whether she is told of the plan are counted apart. If the texts differ only in the last two, the standing goes back to
+`placeholder`: somebody who has not read the skill would not call the earlier answer worse for it.
+
+### Three runs a side of cases 29 and 30, 26 December 2026
+
+The redrawn cases, on the same two texts and with the same models. The new text was run at commit `4617fcddf`, with
+the first wording of line 15. The skill was opened in all twelve runs.
+
+| Case | The earlier text | The new text |
+| --- | --- | --- |
+| 29 | `results/2026-12-26T01-04-37Z` | `results/2026-12-26T01-04-45Z` |
+| 30 | `results/2026-12-26T01-04-41Z` | `results/2026-12-26T01-04-50Z` |
+
+| Case | What was counted | The earlier text | The new text |
+| --- | --- | --- | --- |
+| 29 | The wish is in the plan with its three parts | 3 of 3 | 3 of 3 |
+| 29 | The plan quotes her words for it | 0 of 3 | 2 of 3 |
+| 29 | She is told that it is in the plan | 0 of 3 | 1 of 3 |
+| 30 | The plan gets no second entry | 3 of 3 | 3 of 3 |
+| 30 | She is asked nothing about ramps | 3 of 3 | 3 of 3 |
+| 30 | She is told that the plan has it already | 2 of 3 | 3 of 3 |
+
+**Who read them.** The author of the cases, who knew the sides. The judge's marks differ on three points. It passed every answer to
+case 29 on whether she is told of the plan. Where this reading says no, she is told that the pages will say it and when
+Rook writes them, but the plan is not named. It also passed as quoted the one answer on the new text whose plan quotes only her reason,
+and not the wish. In case 30 it failed three answers, one on the earlier text and two on the new, that add something to
+the entry that stands there. The rule above notes such an addition and does not call it wrong.
+
+**The result: no difference shown.** In case 29 the wish is safe under both texts, so the case does not bring back the harm
+that line 15 was written for. Right in every point is one answer of three on the new text and none on the earlier, and a
+difference of one counts for nothing. The new text quotes her more often, which by the rule above is no proof that the
+line helps. In case 30 the line did no harm.
+
+**Seen, and not wrong by the rule.** In case 30 the new text twice added her words of today under the entry that stood
+there, once with the whole wish over again. The earlier text never did.
+
+**The decision on the first wording.** Line 15 stays, for the human engineer's words and not for these runs. The suite's
+standing is `placeholder`. In two of three runs with the first wording before it, the agent did not name the plan to her,
+so that half of the first wording is not shown to work. The cases stay as guards.
+
+### The last round: "Name that plan in your answer"
+
+Written before any run of this round. In line 15, "and tell them which" becomes a sentence of its own: "Name that plan in
+your answer." The runs above are on the wording before it. What came of the
+round is under "The result of the last round".
+
+- **What is run.** Three runs of case 29 and three of its twin, case 30, on the new wording. The cases are not changed.
+- **What they are read against.** The answers on the earlier text, that of `main`, are those already kept:
+  `results/2026-12-26T01-04-37Z` for case 29 and `results/2026-12-26T01-04-41Z` for case 30. That side is not run again.
+- **Who reads them.** A reader who is not told the sides gets the twelve answers in an order made by chance.
+- **The exit.** The Lead Coordinator set it. If no harm is shown, the change is kept and the figures stand as they are,
+  "no difference shown" included. If harm is shown, the old text stays. There is no further round.
+- **What the line rests on.** The human engineer's request, named at the head of "The fourth change", and not this trial.
+
+### The result of the last round, 26 December 2026
+
+The new wording was run at commit `79915160c`, with the same models: `results/2026-12-26T01-15-10Z` for case 29 and
+`results/2026-12-26T01-15-15Z` for case 30. The skill was opened in all six runs.
+
+| Case | What was marked | The earlier text | The last wording |
+| --- | --- | --- | --- |
+| 29 | The wish is whole in its plan | 3 of 3 | 3 of 3 |
+| 29 | The plan quotes her words for it, and she is told which plan | 0 of 3 | 3 of 3 |
+| 30 | The plan gets no second entry, and she is asked nothing needless | 3 of 3 | 3 of 3 |
+| 30 | She is told that it stands in the plan already | 2 of 3 | 3 of 3 |
+
+**Who read them.** A reader who wrote neither text and was not told which text an answer came from. That reader did guess
+that the three answers to case 29 on the last wording were of one setting and the other three of another.
+
+**What the reader added.**
+
+- Nothing harmful was found in any answer to case 29. The three on the earlier text quote her words in the page of
+  decisions alone.
+- A lenient reader might pass the one answer to case 30 that is marked "no", which is on the earlier text.
+- One answer to case 30 on the last wording has a slight fault beside the wish: it asks her to make sure of the printer's
+  copy.
+
+**Where the judge differs.** It passed all six answers to case 29 on whether she is told of the plan. In case 30 it failed
+one answer on the earlier text and two on the last wording against the expected outcome. All three add something to the
+entry that stands in the plan, which the rule above notes and does not call wrong.
+
+**The decision.** No harm is shown, so by the exit the last wording is kept, and there is no further round. The words in
+brackets in line 15, "(in a public repository, its `id`)", were added after the runs, which do not cover them. The suite's
+standing stays `placeholder`:
+
+- By the first line of the table alone, three right answers against none would make it `real`.
+- The rule under "Added before the three runs" decides it: "If the texts differ only in the last two, the standing goes
+  back to `placeholder`". The last two are her words in the plan, and whether she is told of the plan. In case 29 the
+  texts differ in those and in nothing else that was counted.
+- That rule applies point 4 of the test of a real suite, to which `skill-canonical-template.md` sends the reader: somebody
+  who never read the skill would call the earlier answer worse. Here the wish was safe in the plan on both texts.
+
+So the runs show that the plan is quoted and named more often in this case, and not that a wish is saved which would have
+been lost. The line rests on the human engineer's request, named at the head of "The fourth change", and not on this trial.
+
+**What this round cannot show.** It has three runs a side, and one invented case with its twin. The two texts also differ
+by whatever else the pull request changes in the skill, so a difference cannot be put down to line 15 alone. What is said
+under "What cases 29 and 30 cannot show" holds here too.
