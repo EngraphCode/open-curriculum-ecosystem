@@ -84,7 +84,7 @@ lacks without saying so.
 
 Search here is a CLI and an SDK: there are no hosted API routes.
 
-## Authoritative Sources (MUST CONSULT)
+## Authoritative Sources
 
 Read the live page for the matter in hand before you judge or advise, never from memory: the
 platform changes. These are starting points; follow their links.
@@ -102,7 +102,7 @@ Where a fetch is refused, search the web instead. Mark a finding that rests on a
 could not read "not checked against the live docs", and do not call it a violation. A finding that
 rests on a decision record stands without it.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/flag-conflicts -->
 

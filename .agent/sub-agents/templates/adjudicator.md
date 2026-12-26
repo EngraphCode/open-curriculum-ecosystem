@@ -28,7 +28,7 @@ codex:
 
 # Adjudicator
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/flag-conflicts -->
 

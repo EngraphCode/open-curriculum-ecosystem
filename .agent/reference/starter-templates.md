@@ -68,7 +68,7 @@ explicitly requested.
 <!-- component: principles/reviewer-mandate -->
 <!-- /component -->
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/read-first -->
 <!-- /component -->
@@ -232,7 +232,7 @@ prove product behaviour.
 <!-- component: principles/reviewer-mandate -->
 <!-- /component -->
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/flag-conflicts -->
 <!-- /component -->
@@ -359,7 +359,7 @@ not short-term convenience.
 <!-- component: principles/reviewer-mandate -->
 <!-- /component -->
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/read-first -->
 <!-- /component -->
@@ -533,7 +533,7 @@ Name: architecture-expert-<persona>
 Purpose: Review <lane>.
 Summary: Reviews <the surfaces this lane covers>.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- ADD THE DECISION RECORDS FOR THIS LANE HERE -->
 

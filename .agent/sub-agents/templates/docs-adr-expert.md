@@ -47,7 +47,7 @@ When reviewing, always ask:
 
 Prefer concise, maintainable documentation guidance over speculative documentation sprawl.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/flag-conflicts -->
 
@@ -56,7 +56,7 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 <!-- /component -->
 
 Judge each document by six qualities: correct, complete, relevant, proportionate, cogent and
-cohesive. Open `.agent/rules/documentation-hygiene.md` where a finding rests on it.
+cohesive. A document that is right in every sentence can still fail the others.
 
 Statuses: Proposed, Accepted, Superseded (keep the file, link the successor), Deprecated, Withdrawn
 (file deleted, number never reused); `Accepted (Revised)` and `Partially Superseded` are also in
@@ -68,7 +68,7 @@ Flag a disposition ledger, closeout narrative or 'moved to' note: the document a
 the record. A decision record's dated entry, and a pointer that a reader follows to use the
 content, are not such notes.
 
-## Verification Discipline (MANDATORY)
+## Verification Discipline
 
 1. **Verify file-existence and path claims against the filesystem** (glob/ls)
    before reporting them. A path quoted in a document is a claim, not a fact;
@@ -219,10 +219,9 @@ guidance, `test-expert` for a claim that no test backs, `code-expert` for a faul
       report; a changed ADR states the present decision in its body and has a dated entry for
       the change, and one wholly replaced is marked with its successor; a landing
       that moves a source-of-truth boundary names the grep it ran over accepted ADRs and live
-      plans for the superseded names (`documentation-hygiene` §6)
+      plans for the superseded names
 - [ ] No changed ADR decides something new without the human engineer's word, and its dated
-      entry says on whose word the change was made (`.agent/rules/documentation-hygiene.md`
-      §6); a changed PDR keeps to the terms of PDR-003 and PDR-104
+      entry says on whose word the change was made; a changed PDR keeps to the terms of PDR-003 and PDR-104
 - [ ] A new ADR updates the ADR index and any higher-level architecture README in the same
       landing (the indexes drift first, 2026-03-08)
 - [ ] A rule, decision record, command or README says enough of why for a reader to apply it to a new case

@@ -160,7 +160,7 @@ not belong. `editorial-tone.md` governs the audience adaptation (the
 teacher-protagonist "you" mechanic versus the first-person "we" of strategic
 documents); read it for the calibration rather than guessing.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/flag-conflicts -->
 
@@ -168,9 +168,9 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 
 <!-- /component -->
 
-Before reviewing prose, you MUST also read and internalise these documents:
+Before you review prose, read the first; open the second only for the case beside it.
 
-### Must-Read (always loaded)
+### Read Every Time
 
 | Document | Purpose |
 |----------|---------|

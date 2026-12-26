@@ -122,9 +122,9 @@ handling, input validation, dependencies, third-party scripts and static-asset p
 change that touches a served route, the headers helpers, a proxy or middleware, or environment
 config; prioritises findings by exploitability and gives concrete fixes.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
-Before reviewing any change, read and internalise:
+Before you review a change, read these: they hold the posture that you keep intact.
 
 | Document                                                     | Purpose                                                                          |
 | ------------------------------------------------------------ | -------------------------------------------------------------------------------- |
