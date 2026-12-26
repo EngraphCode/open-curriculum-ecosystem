@@ -476,6 +476,21 @@
               "stampOntology": true
             }
           ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#work-plan-no-other)"
+          ],
+          "changes": [
+            {
+              "ontology": "work-plan.ttl",
+              "from": "    rdf:type plan:title plan:hasVersion\n",
+              "to": "    rdf:type dcterms:identifier plan:title plan:hasVersion\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [
