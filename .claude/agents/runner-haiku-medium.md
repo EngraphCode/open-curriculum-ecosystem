@@ -6,6 +6,7 @@ disallowedTools: Agent, Workflow, Skill
 permissionMode: default
 model: haiku
 effort: medium
+omitClaudeMd: true
 ---
 
 # Runner — Haiku, Medium Effort
