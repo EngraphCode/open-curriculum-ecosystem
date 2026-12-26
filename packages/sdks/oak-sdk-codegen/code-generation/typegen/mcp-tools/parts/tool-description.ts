@@ -103,6 +103,26 @@ const largePayloadNote = (narrowing: string): string => `
 NOTE: This tool can return a large payload at broad scope and may exceed a host's per-result token limit. ${narrowing}`;
 
 /**
+ * Notes for the two tools whose list the live API cuts off at its first page.
+ *
+ * The live API gives both operations a `limit` with a default of 20, while the
+ * cached spec (0.7.x) gives them no `offset` or `limit`. So the generated tools
+ * can neither ask for the next page nor carry the `pagination` field, and an
+ * agent would take a short list as the whole one. The number is written by
+ * hand because the cached spec does not hold it. Once a refreshed spec gives
+ * these operations `offset` and `limit`, the tools can page and the notes are
+ * wrong: the unit test on the schema cache then fails, and they are removed.
+ */
+export const SHORT_UNITS_LIST_NOTE = `
+
+NOTE: This tool returns at most the first 20 units, so the list may be incomplete, and the result does not say when it is. The full list comes from \`get-sequences-units\`, once for each year of the key stage and each \`sequenceSlug\` in \`get-subject-detail\` whose \`keyStages\` include it. Where a subject has a sequence for each exam board, each holds only that board's units, and one unit can be in several. For \`physical-education-primary\`, some units come with \`year\` set to \`all-years\`, and not with any single year.`;
+
+/** The assets counterpart of {@link SHORT_UNITS_LIST_NOTE}. */
+export const SHORT_ASSETS_LIST_NOTE = `
+
+NOTE: This tool returns the assets of at most the first 20 lessons. The result may be incomplete, even with fewer than 20 lessons, and does not say when it is. The rest come from \`get-programmes-assets\`, for each programme of the key stage, with a \`programme\` slug from \`get-subjects-programmes\`. While a result's \`pagination\` has \`hasMore\` true, its \`nextOffset\` is the \`offset\` of the next page.`;
+
+/**
  * Clarification appended to the programmes tools whose upstream descriptions use
  * a loose `y7` shorthand as the slug example. The slug the API actually returns
  * (and that `get-programmes/{programme}` consumes) is the full form, so an agent
@@ -133,10 +153,13 @@ export const TOOL_DESCRIPTION_ADDITIONS: ReadonlyMap<string, string> = new Map([
   ['get-keywords', `${GET_KEYWORDS_DISAMBIGUATION_NOTE}${GET_KEYWORDS_PAGINATION_NOTE}`],
   // Bounded: one lesson's assets. Asset-download guidance only.
   ['get-lessons-assets', ASSET_DOWNLOAD_NOTE],
-  // Whole key-stage + subject: compose the large-payload hint onto the asset note.
+  // Key-stage units: cut off at the first page; the sequence route gives the full list.
+  ['get-key-stages-subject-units', SHORT_UNITS_LIST_NOTE],
+  // Whole key-stage + subject: cut off at the first page, so compose the short-list
+  // note and the large-payload hint with the asset note.
   [
     'get-key-stages-subject-assets',
-    `${ASSET_DOWNLOAD_NOTE}${largePayloadNote(
+    `${SHORT_ASSETS_LIST_NOTE}${ASSET_DOWNLOAD_NOTE}${largePayloadNote(
       'Narrow with `unit` and/or `type` (asset type), or use `get-lessons-assets` for one lesson.',
     )}`,
   ],

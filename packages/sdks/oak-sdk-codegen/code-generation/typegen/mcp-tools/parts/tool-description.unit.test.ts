@@ -6,6 +6,8 @@ import { loadSchemaCachePaths } from '../test-helpers/schema-cache-reader.js';
 import {
   toToolDescription,
   appendToolEnhancements,
+  SHORT_ASSETS_LIST_NOTE,
+  SHORT_UNITS_LIST_NOTE,
   normaliseUpstreamDescription,
 } from './tool-description.js';
 
@@ -252,6 +254,36 @@ describe('appendToolEnhancements', () => {
       expect(result).toContain('`nextOffset`');
       expect(result).not.toContain(`limit: ${String(limit?.schema?.maximum)}`);
     });
+  });
+
+  describe('short-list notes for lists the API cuts off', () => {
+    it.each([
+      {
+        path: '/key-stages/{keyStage}/subject/{subject}/units',
+        toolName: 'get-key-stages-subject-units',
+        note: SHORT_UNITS_LIST_NOTE,
+      },
+      {
+        path: '/key-stages/{keyStage}/subject/{subject}/assets',
+        toolName: 'get-key-stages-subject-assets',
+        note: SHORT_ASSETS_LIST_NOTE,
+      },
+    ])(
+      'gives $toolName its short-list note only while the schema cache has no offset or limit for it, because a tool that can page makes the note wrong',
+      ({ path, toolName, note }) => {
+        // The expectation derives from the generation source, so this reddens
+        // when a refreshed spec lets the tool page: the cure is to remove the note,
+        // its constant and this case.
+        const operation = loadSchemaCachePaths()[path]?.get;
+        expect(operation, `${path} missing from schema cache`).toBeDefined();
+        const canPage = (operation?.parameters ?? []).some(
+          (param) => param.name === 'offset' || param.name === 'limit',
+        );
+
+        const result = appendToolEnhancements('Base description', toolName);
+        expect(result?.includes(note)).toBe(!canPage);
+      },
+    );
   });
 
   describe('large-payload scoping hints', () => {

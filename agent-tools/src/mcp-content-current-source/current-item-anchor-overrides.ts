@@ -61,6 +61,21 @@ export const CURRENT_ITEM_ANCHOR_OVERRIDES: AnchorOverrides = {
   ...CURRENT_SPEC_REFRESH_ITEM_ANCHOR_OVERRIDES,
   // MCP-353: C413 (the under-the-hood public-allowlist row) retired with the
   // deleted resource — no current anchor; the retirement rides the lineage.
+
+  // C461: the narrowing sentence re-anchors on its own words, because the map entry
+  // that holds it now also composes the short-list note; its text is unchanged.
+  C461: {
+    'packages/sdks/oak-sdk-codegen/code-generation/typegen/mcp-tools/parts/tool-description.ts': [
+      'Narrow with `unit` and/or `type` (asset type), or use `get-lessons-assets` for one lesson.',
+    ],
+  },
+  // C044: the units step of "Browse a subject curriculum" now says that its list
+  // is at most the first 20 units; every other step is unchanged.
+  C044: {
+    'packages/sdks/oak-curriculum-sdk/src/mcp/tool-guidance-workflows.ts': [
+      "  browseSubject: {\n    title: 'Browse a subject curriculum',\n    description: 'Explore what units and lessons are available for a subject.',\n    steps: [\n      {\n        step: 1,\n        action: 'List all subjects to find the one you want',\n        tool: 'get-subjects',\n        returns: 'List of subjects with key stage coverage',\n      },\n      {\n        step: 2,\n        action: 'Get units for a specific subject and key stage',\n        tool: 'get-key-stages-subject-units',\n        example: 'get-key-stages-subject-units({ keyStage: \"ks2\", subject: \"maths\" })',\n        returns:\n          'Units organised by year, at most the first 20; the tool description names the route to the rest',\n      },\n      {\n        step: 3,\n        action: 'Get lessons within a specific unit',\n        tool: 'get-key-stages-subject-lessons',\n        example:\n          'get-key-stages-subject-lessons({ keyStage: \"ks2\", subject: \"maths\", unit: \"comparing-fractions\" })',\n        returns: 'Lessons with summaries',\n      },\n    ],\n  } satisfies Workflow,",
+    ],
+  },
   // MCP-489: the widget address is one fixed published value, the same on
   // every build.
   C479: {
