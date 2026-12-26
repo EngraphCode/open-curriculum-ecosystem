@@ -126,6 +126,33 @@
         "from": "{{new work for the shelf}}",
         "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
       }
+    ],
+    "the ladder serves the second initiative": [
+      {
+        "in": "example/strategic-plans/yard.md",
+        "from": "plan: {init}",
+        "to": "plan: b0000009-0000-7000-8000-000000000004"
+      }
+    ],
+    "all the work under the first loans is done": [
+      {
+        "remove": "example/delivery-plans/book.md"
+      },
+      {
+        "in": "example/work-plans/list.md",
+        "from": "state: open\n",
+        "to": "state: done\n"
+      },
+      {
+        "in": "example/work-plans/sign.md",
+        "from": "state: open\n",
+        "to": "state: done\n"
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "state: live\n",
+        "to": "state: done\n"
+      }
     ]
   },
   "cases": [
@@ -314,17 +341,17 @@
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "state: live\n",
-              "to": "state: stopped\n{{why it was dropped}}"
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {shelf-n}\n    criterion: {shelf-c}\n"
             },
             {
               "in": "example/work-plans/list.md",
               "from": "state: open\n",
-              "to": "state: stopped\n{{why it was dropped}}"
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
             },
             {
               "in": "example/work-plans/sign.md",
               "from": "state: open\n",
-              "to": "state: stopped\n{{why it was dropped}}"
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
             }
           ]
         }
@@ -347,7 +374,7 @@
           {
             "in": "example/delivery-plans/book.md",
             "from": "state: named\n",
-            "to": "state: stopped\n{{why it was dropped}}"
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
           }
         ],
         [
@@ -623,6 +650,9 @@
               "from": "A tool that is lent can be found.",
               "to": "A tool that is lent is found on most days."
             }
+          ],
+          "also": [
+            "enters-with-nothing at example/strategic-plans/more.md"
           ]
         },
         {
@@ -883,22 +913,15 @@
         ],
         [
           {
-            "copy": "example/strategic-plans/first-loans.md",
-            "to": "example/strategic-plans/more.md",
-            "title": "More loans"
+            "do": "all the work under the first loans is done"
           },
           {
-            "in": "example/strategic-plans/more.md",
-            "from": "place: 1",
-            "to": "place: 2"
+            "agree": "example/strategic-plans/first-loans.md"
           },
           {
-            "agree": "example/strategic-plans/more.md"
-          },
-          {
-            "in": "example/strategic-plans/more.md",
-            "from": "state: active",
-            "to": "state: done"
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: done\n"
           }
         ],
         [
@@ -1517,7 +1540,7 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "state: named\n",
-              "to": "state: stopped\n{{why it was dropped}}"
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
             },
             {
               "agree": "example/delivery-plans/book.md"
@@ -1786,7 +1809,7 @@
           {
             "in": "example/delivery-plans/book.md",
             "from": "state: named\n",
-            "to": "state: stopped\n{{why it was dropped}}"
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
           },
           {
             "agree": "example/delivery-plans/book.md"
@@ -1842,7 +1865,7 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "state: named\n",
-              "to": "state: stopped\n{{why it was dropped}}"
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
             }
           ]
         },
@@ -1876,6 +1899,9 @@
               "do": "a second initiative, with nothing under it"
             },
             {
+              "do": "the ladder serves the second initiative"
+            },
+            {
               "agree": "example/initiatives/more.md"
             },
             {
@@ -1895,6 +1921,9 @@
           "changes": [
             {
               "do": "a second initiative, with nothing under it"
+            },
+            {
+              "do": "the ladder serves the second initiative"
             },
             {
               "in": "example/initiatives/more.md",
@@ -2083,6 +2112,9 @@
               "from": "state: active\n",
               "to": "state: met\n"
             }
+          ],
+          "also": [
+            "enters-with-nothing at example/initiatives/more.md"
           ]
         },
         {
@@ -2116,6 +2148,14 @@
           },
           {
             "do": "a second initiative, with nothing under it"
+          },
+          {
+            "do": "the ladder serves the second initiative"
+          },
+          {
+            "in": "example/strategic-plans/yard.md",
+            "from": "  - id: {yard-agreed}\n    at: 2026-01-05T10:00:00Z\n",
+            "to": "  - id: {new5}\n    at: 2026-02-05T10:00:00Z\n"
           },
           {
             "agree": "example/initiatives/more.md"
@@ -2159,7 +2199,7 @@
           {
             "in": "example/delivery-plans/book.md",
             "from": "state: named\n",
-            "to": "state: stopped\n{{why it was dropped}}"
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
           },
           {
             "agree": "example/delivery-plans/book.md"
@@ -2183,7 +2223,7 @@
           {
             "in": "example/strategic-plans/more.md",
             "from": "state: sketch\n",
-            "to": "state: stopped\n{{why it was dropped}}"
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {strat-n}\n    criterion: b0000009-0000-7000-8000-00000000000b\n"
           },
           {
             "agree": "example/strategic-plans/more.md"
@@ -2207,7 +2247,7 @@
           {
             "in": "example/work-plans/alone.md",
             "from": "state: open\n",
-            "to": "state: stopped\n{{why it was dropped}}"
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {list-n}\n    criterion: b0000009-0000-7000-8000-00000000003e\n"
           },
           {
             "agree": "example/work-plans/alone.md"
@@ -2242,6 +2282,9 @@
             "do": "a second initiative, with nothing under it"
           },
           {
+            "do": "the ladder serves the second initiative"
+          },
+          {
             "agree": "example/initiatives/more.md"
           },
           {
@@ -2264,6 +2307,9 @@
         [
           {
             "do": "a second initiative, with nothing under it"
+          },
+          {
+            "do": "the ladder serves the second initiative"
           },
           {
             "in": "example/initiatives/more.md",
@@ -2370,28 +2416,21 @@
           {
             "in": "example/delivery-plans/book.md",
             "from": "state: named\n",
-            "to": "state: stopped\n{{why it was dropped}}"
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
           }
         ],
         [
           {
-            "copy": "example/strategic-plans/first-loans.md",
-            "to": "example/strategic-plans/more.md",
-            "title": "More loans"
+            "do": "all the work under the first loans is done"
           },
           {
-            "in": "example/strategic-plans/more.md",
-            "from": "place: 1",
-            "to": "place: 2"
-          },
-          {
-            "agree": "example/strategic-plans/more.md"
+            "agree": "example/strategic-plans/first-loans.md"
           },
           {
             "mainHeldThis": true
           },
           {
-            "in": "example/strategic-plans/more.md",
+            "in": "example/strategic-plans/first-loans.md",
             "from": "state: active\n",
             "to": "state: done\n"
           }

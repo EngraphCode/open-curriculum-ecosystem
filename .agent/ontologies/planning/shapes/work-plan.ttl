@@ -169,7 +169,7 @@ rule:work-plan-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:title plan:hasVersion
-    plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasDecision plan:findsFirst plan:updatesAfter plan:hasCriterion plan:hasStoppingCriterion plan:waitsFor plan:sharesInterfaceWith plan:conflictsWith plan:hasAgreement plan:answersRequest plan:hasDecisionRecord plan:hasDocument
+    plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:leavesUnmet plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasDecision plan:findsFirst plan:updatesAfter plan:hasCriterion plan:hasStoppingCriterion plan:waitsFor plan:sharesInterfaceWith plan:conflictsWith plan:hasAgreement plan:answersRequest plan:hasDecisionRecord plan:hasDocument
     plan:job plan:whoGains
     plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
     plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath

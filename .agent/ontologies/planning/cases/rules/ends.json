@@ -1,6 +1,7 @@
 {
   "texts": {
-    "a second criterion": "  - id: {new5}\n    text: Each tool has a label.\n    proofs:\n      - id: {new6}\n        kind: observation\n        shows: Somebody reads the labels.\n"
+    "a second criterion": "  - id: {new5}\n    text: Each tool has a label.\n    proofs:\n      - id: {new6}\n        kind: observation\n        shows: Somebody reads the labels.\n",
+    "why it was dropped": "why: Nobody came.\nreconsider_when: Three households ask for it.\n"
   },
   "steps": {
     "all the work under the first loans is done": [
@@ -21,6 +22,47 @@
         "in": "example/delivery-plans/shelf.md",
         "from": "state: live\n",
         "to": "state: done\n"
+      }
+    ],
+    "no job of the shelf is done": [
+      {
+        "in": "example/work-plans/label.md",
+        "from": "state: done\n",
+        "to": "state: open\n"
+      }
+    ],
+    "a second initiative": [
+      {
+        "copy": "example/initiatives/borrowing.md",
+        "to": "example/initiatives/more.md",
+        "title": "More neighbours"
+      },
+      {
+        "in": "example/initiatives/more.md",
+        "from": "priority: 1",
+        "to": "priority: 2"
+      }
+    ],
+    "the ladder serves the second initiative": [
+      {
+        "in": "example/strategic-plans/yard.md",
+        "from": "plan: {init}",
+        "to": "plan: b0000009-0000-7000-8000-000000000004"
+      }
+    ],
+    "the second initiative is met": [
+      {
+        "in": "example/initiatives/more.md",
+        "from": "state: active\n",
+        "to": "state: met\n"
+      },
+      {
+        "in": "example/initiatives/more.md",
+        "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+        "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+      },
+      {
+        "agree": "example/initiatives/more.md"
       }
     ]
   },
@@ -535,7 +577,7 @@
           {
             "in": "example/work-plans/sign.md",
             "from": "state: open\n",
-            "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\n"
+            "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
           }
         ],
         [
@@ -599,6 +641,490 @@
           },
           {
             "agree": "example/delivery-plans/shelf.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "enters-with-nothing",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "do": "no job of the shelf is done"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: open\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {label-n}\n    criterion: {label-c}\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: done\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/shelf.md": "This plan ends as `done`, and no work plan that serves it is `done`, so nothing shows what brought that about. If the work is still to be done, leave the `state` as it was until a work plan under it is `done`. If it will not be done, make this plan `stopped`, with the reason. If a work plan that was `done` has been taken out, put its file back."
+          }
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/delivery-plans/book.md"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {shelf-n}\n    criterion: {shelf-c}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n",
+              "to": "  - id: {new3}\n    at: 2026-02-07T09:00:00Z\n"
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: done\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/strategic-plans/first-loans.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "remove": "example/delivery-plans/book.md"
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: done\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/strategic-plans/first-loans.md"
+            }
+          ],
+          "also": [
+            "ended-with-open at example/strategic-plans/first-loans.md"
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/more.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more.md",
+              "title": "More loans"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "place: 1",
+              "to": "place: 2"
+            },
+            {
+              "agree": "example/strategic-plans/more.md"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: active\n",
+              "to": "state: done\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/more.md"
+          ],
+          "changes": [
+            {
+              "do": "a second initiative"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the second initiative is met"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: done\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "all the work under the first loans is done"
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: done\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/strategic-plans/first-loans.md"
+          }
+        ],
+        [
+          {
+            "do": "a second initiative"
+          },
+          {
+            "do": "the ladder serves the second initiative"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "the second initiative is met"
+          }
+        ],
+        [
+          {
+            "do": "a second initiative"
+          },
+          {
+            "do": "the ladder serves the second initiative"
+          },
+          {
+            "do": "the second initiative is met"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "remove": "example/strategic-plans/yard.md"
+          },
+          {
+            "remove": "example/delivery-plans/ladder.md"
+          },
+          {
+            "remove": "example/work-plans/rail.md"
+          }
+        ],
+        [
+          {
+            "do": "no job of the shelf is done"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "state: open\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {label-n}\n    criterion: {label-c}\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {shelf-n}\n    criterion: {shelf-c}\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n",
+            "to": "  - id: {new3}\n    at: 2026-02-07T09:00:00Z\n"
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "stopped-names-unmet",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\n{{why it was dropped}}"
+            }
+          ],
+          "says": {
+            "example/work-plans/sign.md": "This plan is `stopped`, and it does not say which of its criteria are not met. Name each in `unmet`, with an `id` for the entry and the `id` of the criterion in `criterion`. If every criterion is met, the plan is `done`."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: named\n",
+              "to": "state: stopped\n{{why it was dropped}}"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "\ncriteria:\n",
+              "to": "\nagreed:\n  - id: {new4}\n    at: 2026-02-07T09:00:00Z\n    version: new\ncriteria:\n"
+            },
+            {
+              "agree": "example/delivery-plans/book.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "remove": "example/delivery-plans/book.md"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {shelf-n}\n    criterion: {shelf-c}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n",
+              "to": "  - id: {new3}\n    at: 2026-02-07T09:00:00Z\n"
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "state: active\n",
+              "to": "state: stopped\n{{why it was dropped}}"
+            },
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n",
+              "to": "  - id: {new2}\n    at: 2026-02-08T09:00:00Z\n"
+            },
+            {
+              "agree": "example/strategic-plans/first-loans.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {sign-n}\n    criterion: {list-c}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n  - id: {new5}\n    criterion: {list-c}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: open\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "state: named\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "\ncriteria:\n",
+            "to": "\nagreed:\n  - id: {new4}\n    at: 2026-02-07T09:00:00Z\n    version: new\ncriteria:\n"
+          },
+          {
+            "agree": "example/delivery-plans/book.md"
+          }
+        ],
+        [
+          {
+            "remove": "example/delivery-plans/book.md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {shelf-n}\n    criterion: {shelf-c}\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n",
+            "to": "  - id: {new3}\n    at: 2026-02-07T09:00:00Z\n"
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "state: active\n",
+            "to": "state: stopped\n{{why it was dropped}}unmet:\n  - id: {strat-n}\n    criterion: {strat-c}\n"
+          },
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n",
+            "to": "  - id: {new2}\n    at: 2026-02-08T09:00:00Z\n"
+          },
+          {
+            "agree": "example/strategic-plans/first-loans.md"
+          }
+        ],
+        [
+          {
+            "do": "a second initiative"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "state: active\n",
+            "to": "state: retired\n{{why it was dropped}}"
+          },
+          {
+            "in": "example/initiatives/more.md",
+            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "agree": "example/initiatives/more.md"
           }
         ]
       ]

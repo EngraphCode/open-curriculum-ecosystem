@@ -831,7 +831,7 @@
             {
               "in": "example/delivery-plans/more-1.md",
               "from": "state: named\nkind: new work\nplace: 2",
-              "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: The street has more tools than the shelf can hold.\nkind: new work\nplace: 3"
+              "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {book-n}\n    criterion: b0000009-0000-7000-8000-00000000002d\nkind: new work\nplace: 3"
             },
             {
               "in": "example/delivery-plans/more-1.md",
@@ -2197,7 +2197,7 @@
           {
             "in": "example/initiatives/more-3.md",
             "from": "state: active\npriority: 1",
-            "to": "state: met\npriority: 4"
+            "to": "state: retired\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\npriority: 4"
           }
         ]
       ]

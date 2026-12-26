@@ -36,7 +36,7 @@
       {
         "in": "example/work-plans/list.md",
         "from": "state: open\n",
-        "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\n"
+        "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
       }
     ]
   },
@@ -528,7 +528,7 @@
             {
               "in": "example/work-plans/list.md",
               "from": "state: open\n",
-              "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\n"
+              "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
             }
           ]
         },
@@ -565,12 +565,12 @@
           {
             "in": "example/work-plans/list.md",
             "from": "state: open\n",
-            "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\n"
+            "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
           },
           {
             "in": "example/work-plans/sign.md",
             "from": "state: open\n",
-            "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\n"
+            "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
           }
         ]
       ]

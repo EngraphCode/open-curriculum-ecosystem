@@ -353,7 +353,7 @@
             {
               "in": "another/initiatives/lending.md",
               "from": "state: active\n",
-              "to": "state: met\n"
+              "to": "state: retired\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\n"
             },
             {
               "in": "another/initiatives/lending.md",

@@ -677,6 +677,15 @@ plan:advances a owl:ObjectProperty ;
   rdfs:range plan:CriterionLink ;
   rdfs:subPropertyOf plan:holds .
 
+plan:leavesUnmet a owl:ObjectProperty ;
+  dcterms:identifier "01a2b139-29cd-75a9-89ee-7938c681d997" ;
+  rdfs:label "unmet"@en ;
+  skos:definition "Each criterion of this plan that is not met, in a plan that is stopped. Any other plan has none."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
+  rdfs:range plan:CriterionLink ;
+  rdfs:subPropertyOf plan:holds ;
+  skos:example "- criterion: ..." .
+
 plan:waitsFor a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b99-78d2-bced-e9a6966ee8d0" ;
   rdfs:label "waits for"@en ;
@@ -1205,6 +1214,7 @@ plan:hasStage plan:onlyInPlans true .
 plan:hasStep plan:onlyInPlans true .
 plan:restores plan:onlyInPlans true .
 plan:advances plan:onlyInPlans true .
+plan:leavesUnmet plan:onlyInPlans true .
 plan:waitsFor plan:onlyInPlans true .
 plan:sharesInterfaceWith plan:onlyInPlans true .
 plan:conflictsWith plan:onlyInPlans true .

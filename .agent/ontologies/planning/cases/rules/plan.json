@@ -98,7 +98,7 @@
             {
               "in": "example/work-plans/sign.md",
               "from": "state: open\n",
-              "to": "state: stopped\nreconsider_when: The street has more tools than the shelf can hold.\n"
+              "to": "state: stopped\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
             }
           ]
         },
@@ -120,7 +120,7 @@
           {
             "in": "example/work-plans/sign.md",
             "from": "state: open\n",
-            "to": "state: stopped\nwhy: Nobody asked for a sign.\nreconsider_when: The street has more tools than the shelf can hold.\n"
+            "to": "state: stopped\nwhy: Nobody asked for a sign.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
           }
         ]
       ]
@@ -136,7 +136,7 @@
             {
               "in": "example/work-plans/sign.md",
               "from": "state: open\n",
-              "to": "state: stopped\nwhy: Nobody asked for a sign.\n"
+              "to": "state: stopped\nwhy: Nobody asked for a sign.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
             }
           ]
         },

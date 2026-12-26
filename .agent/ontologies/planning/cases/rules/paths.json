@@ -230,7 +230,7 @@
           {
             "in": "example/work-plans/sign.md",
             "from": "state: open\n",
-            "to": "{{stopped, with the reason}}"
+            "to": "{{stopped, with the reason}}unmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
           }
         ],
         [
@@ -262,7 +262,7 @@
           {
             "in": "example/work-plans/list.md",
             "from": "state: open\n",
-            "to": "{{stopped, with the reason}}"
+            "to": "{{stopped, with the reason}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
           }
         ]
       ]
@@ -451,7 +451,7 @@
             {
               "in": "example/work-plans/list.md",
               "from": "state: open\n",
-              "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\n"
+              "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
             },
             {
               "in": "example/work-plans/sign.md",
@@ -587,6 +587,9 @@
           "changes": [
             {
               "do": "a test that is not there proves a second initiative"
+            },
+            {
+              "do": "the ladder serves the second initiative"
             },
             {
               "mainHeldThis": true
@@ -886,7 +889,7 @@
           {
             "in": "example/work-plans/sign.md",
             "from": "state: open\n",
-            "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\n"
+            "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
           },
           {
             "in": "example/work-plans/sign.md",
@@ -902,6 +905,9 @@
         [
           {
             "do": "a test that is not there proves a second initiative"
+          },
+          {
+            "do": "the ladder serves the second initiative"
           },
           {
             "place": "example/tests/loans.test.ts"
@@ -972,7 +978,19 @@
             "do": "a test that is not there proves the first loans"
           },
           {
-            "do": "the shelf and its open work are stopped"
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: done\n"
           },
           {
             "remove": "example/delivery-plans/book.md"
@@ -996,7 +1014,7 @@
           {
             "in": "example/work-plans/list.md",
             "from": "state: open\n",
-            "to": "{{stopped, with the reason}}"
+            "to": "{{stopped, with the reason}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
           },
           {
             "do": "the sign is stopped"
@@ -1016,6 +1034,9 @@
           },
           {
             "do": "a test that is not there proves a second initiative"
+          },
+          {
+            "do": "the ladder serves the second initiative"
           },
           {
             "mainHeldThis": true
@@ -1101,7 +1122,7 @@
           {
             "in": "example/work-plans/list.md",
             "from": "state: open\n",
-            "to": "{{stopped, with the reason}}"
+            "to": "{{stopped, with the reason}}unmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
           }
         ],
         [
@@ -1407,14 +1428,14 @@
       {
         "in": "example/work-plans/sign.md",
         "from": "state: open\n",
-        "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\n"
+        "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
       }
     ],
     "the shelf and its open work are stopped": [
       {
         "in": "example/delivery-plans/shelf.md",
         "from": "state: live\n",
-        "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\n"
+        "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {shelf-n}\n    criterion: {shelf-c}\n"
       },
       {
         "in": "example/delivery-plans/shelf.md",
@@ -1427,12 +1448,12 @@
       {
         "in": "example/work-plans/list.md",
         "from": "state: open\n",
-        "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\n"
+        "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
       },
       {
         "in": "example/work-plans/sign.md",
         "from": "state: open\n",
-        "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\n"
+        "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
       }
     ],
     "a test that is not there proves a second initiative": [
@@ -1453,6 +1474,13 @@
       },
       {
         "agree": "example/initiatives/more.md"
+      }
+    ],
+    "the ladder serves the second initiative": [
+      {
+        "in": "example/strategic-plans/yard.md",
+        "from": "plan: {init}",
+        "to": "plan: b0000009-0000-7000-8000-000000000004"
       }
     ]
   }

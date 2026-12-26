@@ -147,7 +147,7 @@
             {
               "in": "example/delivery-plans/book.md",
               "from": "state: named\n",
-              "to": "state: stopped\nwhy: The shelf was given away.\nreconsider_when: A new shelf is found.\n"
+              "to": "state: stopped\nwhy: The shelf was given away.\nreconsider_when: A new shelf is found.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
             },
             {
               "copy": "example/work-plans/list.md",
@@ -460,7 +460,7 @@
           {
             "in": "example/work-plans/alone.md",
             "from": "state: open\n",
-            "to": "state: stopped\nwhy: The shelf was given away.\nreconsider_when: A new shelf is found.\n"
+            "to": "state: stopped\nwhy: The shelf was given away.\nreconsider_when: A new shelf is found.\nunmet:\n  - id: {list-n}\n    criterion: b0000009-0000-7000-8000-00000000003e\n"
           }
         ],
         [
@@ -747,7 +747,7 @@
           {
             "in": "example/work-plans/alone.md",
             "from": "state: open\n",
-            "to": "state: stopped\nwhy: The initiative was paused.\nreconsider_when: It is taken up again.\n"
+            "to": "state: stopped\nwhy: The initiative was paused.\nreconsider_when: It is taken up again.\nunmet:\n  - id: {list-n}\n    criterion: b000000a-0000-7000-8000-00000000003e\n"
           }
         ],
         [
@@ -763,7 +763,7 @@
           {
             "in": "example/work-plans/alone.md",
             "from": "state: open\n",
-            "to": "state: stopped\nwhy: The initiative was paused.\nreconsider_when: It is taken up again.\n"
+            "to": "state: stopped\nwhy: The initiative was paused.\nreconsider_when: It is taken up again.\nunmet:\n  - id: {list-n}\n    criterion: b000000a-0000-7000-8000-00000000003e\n"
           }
         ]
       ]

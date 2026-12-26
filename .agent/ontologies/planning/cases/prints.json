@@ -360,7 +360,7 @@
         {
           "in": "example/delivery-plans/book.md",
           "from": "state: named\n",
-          "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\n"
+          "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
         }
       ],
       "sections": {

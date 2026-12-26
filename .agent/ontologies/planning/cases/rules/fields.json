@@ -597,7 +597,7 @@
           {
             "in": "example/strategic-plans/first-loans.md",
             "from": "state: active\n",
-            "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\n"
+            "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {strat-n}\n    criterion: {strat-c}\n"
           },
           {
             "in": "example/strategic-plans/first-loans.md",

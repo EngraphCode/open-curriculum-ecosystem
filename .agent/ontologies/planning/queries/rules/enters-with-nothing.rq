@@ -1,0 +1,30 @@
+# Looks, for each initiative, strategic plan and delivery plan that ends with what it promised, for a plan that serves it and has ended so too. It passes over one that the main branch has as ended already, since what served it may have left since.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  VALUES (?level ?below ?dropped) {
+    (plan:Initiative "strategic plan" "retired")
+    (plan:StrategicPlan "delivery plan" "stopped")
+    (plan:DeliveryPlan "work plan" "stopped")
+  }
+  ?subject a ?level ;
+    plan:state ?now .
+  ?now rdf:type/rdfs:subClassOf* plan:EndedState .
+  FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:DroppedState }
+  FILTER NOT EXISTS {
+    GRAPH plan:onMain { ?subject plan:state ?was }
+    ?was rdf:type/rdfs:subClassOf* plan:EndedState .
+  }
+  FILTER NOT EXISTS {
+    ?under plan:serves/plan:toPlan ?subject ;
+      plan:state ?then .
+    ?then rdf:type/rdfs:subClassOf* plan:EndedState .
+    FILTER NOT EXISTS { ?then rdf:type/rdfs:subClassOf* plan:DroppedState }
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("This plan ends as `", REPLACE(STR(?now), "^.*#", ""), "`, and no ", ?below, " that serves it is `done`, so nothing shows what brought that about. If the work is still to be done, leave the `state` as it was until a ", ?below, " under it is `done`. If it will not be done, make this plan `", ?dropped, "`, with the reason. If a ", ?below, " that was `done` has been taken out, put its file back.") AS ?message)
+}

@@ -86,6 +86,15 @@
       }
     },
     "advisory": "https://example.org/oce/planning#advisory",
+    "unmet": {
+      "@id": "https://example.org/oce/planning#leavesUnmet",
+      "@context": {
+        "criterion": {
+          "@id": "https://example.org/oce/planning#toCriterion",
+          "@type": "@id"
+        }
+      }
+    },
     "advances": {
       "@id": "https://example.org/oce/planning#advances",
       "@context": {

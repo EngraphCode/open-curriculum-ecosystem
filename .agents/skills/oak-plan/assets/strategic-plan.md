@@ -32,6 +32,13 @@ why:
 # A plan with `state: stopped` or `state: retired` has exactly one `reconsider_when`, and any other plan has none.
 # Such as `The service opens again.`.
 reconsider_when:
+# Each criterion of this plan that is not met, in a plan that is stopped. Any other plan has none.
+# Such as `- criterion: ...`.
+unmet:
+  - id: new
+    # The `id` of the criterion that the link leads to.
+    # A link has one `criterion`: the `id` of the criterion that it leads to.
+    criterion:
 # The position in the order of its parent, counted from 1.
 # `place` is one whole number from 1, without quotes.
 place:

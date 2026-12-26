@@ -14,9 +14,9 @@ A plan does not end while one that serves it is open: the command refuses it. An
 
 ## What the file says at its end
 
-- **Every criterion is met:** `state: done`, and for an initiative `met`.
-- **The work is dropped:** `state: stopped`, and for an initiative `retired`, with `why` and `reconsider_when`.
-- **`why`** says why the work was dropped, and which criteria are not met.
+- **Every criterion is met:** `state: done`, and for an initiative `met`. An initiative, a strategic plan or a delivery plan also has at least one plan under it that is `done`: a delivery plan whose jobs were all stopped is `stopped`.
+- **The work is dropped:** `state: stopped`, and for an initiative `retired`, with `why` and `reconsider_when`. A plan that is `stopped` also names in `unmet` each of its criteria that is not met.
+- **`why`** says why the work was dropped and, for an initiative, which criteria are not met.
 - **`reconsider_when`** names something that a reader could see has happened, such as "The supplier offers it at no charge.", and not "if needed".
 
 The day and the hands stand in git, and not in the plan.

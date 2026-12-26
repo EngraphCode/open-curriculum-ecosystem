@@ -47,7 +47,7 @@
             {
               "in": "example/work-plans/label.md",
               "from": "state: done\n",
-              "to": "state: stopped\nwhy: The shelf was given away.\nreconsider_when: A new shelf is found.\n"
+              "to": "state: stopped\nwhy: The shelf was given away.\nreconsider_when: A new shelf is found.\nunmet:\n  - id: {label-n}\n    criterion: {label-c}\n"
             }
           ],
           "also": [
@@ -157,7 +157,8 @@
             }
           ],
           "also": [
-            "ended-with-open at example/initiatives/borrowing.md"
+            "ended-with-open at example/initiatives/borrowing.md",
+            "enters-with-nothing at example/initiatives/borrowing.md"
           ]
         }
       ],
@@ -256,6 +257,9 @@
               "from": "state: active\n",
               "to": "state: done\n"
             }
+          ],
+          "also": [
+            "enters-with-nothing at example/strategic-plans/first-loans.md"
           ]
         }
       ],
@@ -307,7 +311,7 @@
             {
               "in": "example/work-plans/label.md",
               "from": "state: done\n",
-              "to": "state: stopped\nwhy: The shelf was given away.\nreconsider_when: A new shelf is found.\n"
+              "to": "state: stopped\nwhy: The shelf was given away.\nreconsider_when: A new shelf is found.\nunmet:\n  - id: {label-n}\n    criterion: {label-c}\n"
             }
           ],
           "also": [
@@ -429,14 +433,14 @@
             {
               "in": "example/work-plans/sign.md",
               "from": "state: open\n",
-              "to": "state: stopped\nwhy: The shelf was given away.\nreconsider_when: A new shelf is found.\n"
+              "to": "state: stopped\nwhy: The shelf was given away.\nreconsider_when: A new shelf is found.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
             },
             {
               "mainHeldThis": true
             },
             {
               "in": "example/work-plans/sign.md",
-              "from": "state: stopped\nwhy: The shelf was given away.\nreconsider_when: A new shelf is found.\n",
+              "from": "state: stopped\nwhy: The shelf was given away.\nreconsider_when: A new shelf is found.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n",
               "to": "state: open\n"
             }
           ]
