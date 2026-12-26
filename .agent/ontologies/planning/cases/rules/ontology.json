@@ -491,6 +491,21 @@
               "stampOntology": true
             }
           ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#state-step-no-other)"
+          ],
+          "changes": [
+            {
+              "ontology": "ontology.ttl",
+              "from": "plan:toState plan:asksFor\n",
+              "to": "plan:toState plan:asksFor plan:title\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [
