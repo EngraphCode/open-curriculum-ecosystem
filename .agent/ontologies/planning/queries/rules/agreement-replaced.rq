@@ -20,12 +20,12 @@ WHERE {
       GRAPH plan:onMain { ?subject plan:hasAgreement ?same . ?mark plan:textMark ?text }
       FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:leftOutWord ?word } FILTER(STRSTARTS(?word, "agreed")) }
     }
-    # A later one, with an id of its own.
+    # One with an id of its own, later than the latest moment that any time typed there can mean.
     FILTER NOT EXISTS {
       ?subject plan:hasAgreement ?new .
       ?new plan:agreedAt ?at .
       FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:hasAgreement ?new } }
-      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:hasAgreement/plan:agreedAt ?before } FILTER(?at <= ?before) }
+      FILTER NOT EXISTS { GRAPH plan:onMain { ?subject plan:agreedAtLatest ?before } FILTER(?at <= ?before) }
     }
     BIND("The main branch has an agreement of the human engineer to this plan. Here it is gone or changed, and no later one takes its place. An agreement stays exactly as it is until he agrees again. Put back `agreed` as the main branch has it. If the plan has to change, ask him to agree to it as it now stands. Then write that agreement in place of the old one, with `id: new`, the time of his words in `at`, which is later than the old time, and `version: new`, and run `pnpm agent-tools:plans --stamp`." AS ?message)
   } UNION {

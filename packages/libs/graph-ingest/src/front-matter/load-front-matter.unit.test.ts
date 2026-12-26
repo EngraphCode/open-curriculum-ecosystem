@@ -557,6 +557,22 @@ describe('loadFrontMatter, on files that are read as far as they go', () => {
     expect(said.filter((line) => line.startsWith('whoGains'))).toStrictEqual([]);
   });
 
+  it('gives all that was typed, with what is left out and what a second front matter has', async () => {
+    const whole = plan(ONE, 'closed: { as: done }', 'criteria:', '  - text: "First"');
+    const text = whole.text.replace('## Job', '---\ntaken_on: 2026-01-07\n---\n\n## Job');
+    const result = await readFar({ ...whole, text });
+    const lines = text.split('\n');
+    const lineOf = (typed: string): number => lines.findIndex((line) => line.includes(typed)) + 1;
+
+    expect(result.ok ? result.value.typed[0]?.values : []).toEqual(
+      expect.arrayContaining([
+        { key: 'as', under: ['closed'], value: 'done', line: lineOf('as: done') },
+        { key: 'text', under: ['criteria'], value: 'First', line: lineOf('First') },
+        { key: 'taken_on', under: [], value: '2026-01-07', line: lineOf('taken_on') },
+      ]),
+    );
+  });
+
   it('reads a page that Markdown shows and a plan may not have, and names what it is', async () => {
     const whole = plan(ONE);
     const result = await readFar({ ...whole, text: `${whole.text}\n<b>Now</b>\n` });

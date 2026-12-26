@@ -443,6 +443,25 @@
             { "mainHeldThis": true },
             { "in": "example/delivery-plans/shelf.md", "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n", "to": "{{shelf agreed}}" }
           ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "agreed: 2026-01-07\n" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "agreed: 2026-01-07\n", "to": "agreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n" },
+            { "in": "example/delivery-plans/shelf.md", "from": "One thing that", "to": "Something that" }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n" },
+            { "keep": "agreement", "of": "example/delivery-plans/shelf.md" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n", "to": "  - id: {new9}\n    at: 2026-01-07T22:00:00Z\n" },
+            { "agree": "example/delivery-plans/shelf.md" }
+          ]
         }
       ],
       "twins": [
@@ -503,6 +522,19 @@
         [
           { "mainHeldThis": true },
           { "remove": "example/job-cards/which-names.md" }
+        ],
+        [
+          { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "agreed: 2026-01-07\n" },
+          { "mainHeldThis": true },
+          { "in": "example/delivery-plans/shelf.md", "from": "agreed: 2026-01-07\n", "to": "agreed:\n  - id: {new9}\n    at: 2026-01-08T14:00:00Z\n    version: new\n" },
+          { "in": "example/delivery-plans/shelf.md", "from": "One thing that", "to": "Something that" }
+        ],
+        [
+          { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n" },
+          { "keep": "agreement", "of": "example/delivery-plans/shelf.md" },
+          { "mainHeldThis": true },
+          { "in": "example/delivery-plans/shelf.md", "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n", "to": "  - id: {new9}\n    at: 2026-01-07T23:00:01Z\n" },
+          { "agree": "example/delivery-plans/shelf.md" }
         ]
       ]
     }
