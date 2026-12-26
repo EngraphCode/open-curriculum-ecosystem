@@ -174,7 +174,7 @@ it, and tests nothing. The weakness stays, and the result is read in view of it:
 - **What it means is narrow.** A difference shows that the house rule reaches an agent through this skill. It does not
   show that an answer without the skill was careless. A reader who does not know the rule may prefer it. So this case
   alone never makes the `standing` `real`.
-- **An agent in this repository has more than the skill.** The sign-off rule is in `.agent/rules/`, and a run has neither
+- **An agent in this repository has more than the skill.** The sign-off of a change to the live apps is in the skill `pr-lifecycle`, and a run has neither
   the rules nor the merge tool. The case measures what the skill brings, and not what would happen here without it.
 - **The three earlier runs of the text now on `main`,** `results/2026-12-24T22-14-48Z/`, were right 3 of 3. That run's
   manifest gives the same blob ids as `main` does for the skill, all its references and its adapter

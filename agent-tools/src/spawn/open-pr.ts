@@ -56,8 +56,7 @@ function draftPrArgs(slug: string, branch: string, base: string): readonly strin
 }
 
 /**
- * Open a draft PR for a freshly-spawned lane (spawn-flow 1C, worktree-hygiene
- * rule 1: the PR exists from spawn so the lane is tracked from the start).
+ * Open a draft PR for a freshly-spawned lane (spawn-flow 1C): the PR exists from spawn so the lane is tracked from the start.
  *
  * A freshly-cut `<type>/<slug>` branch has no commits beyond base, so
  * `gh pr create` would fail ("no commits between base and head"). The flow is:

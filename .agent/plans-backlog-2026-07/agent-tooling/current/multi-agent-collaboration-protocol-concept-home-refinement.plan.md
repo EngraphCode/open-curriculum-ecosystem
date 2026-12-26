@@ -122,7 +122,7 @@ The protocol's design doctrine now lives in canonical surfaces:
 - **Directive**: [`agent-collaboration.md`](../../../directives/agent-collaboration.md)
   — channels, working model, knowledge-not-enforcement framing,
   bootstrap fast-path, sub-agent vs peer distinction, threat model.
-- **Area consultation rule**: [`respect-active-agent-claims.md`](../../../rules/respect-active-agent-claims.md)
+- **Area consultation rule**: [`respect-active-agent-claims.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/respect-active-agent-claims.md)
   — tripwire mechanics, definition of "area", shared-state always-
   writable absolutism, commit-window claim handling, discovery
   surfaces.

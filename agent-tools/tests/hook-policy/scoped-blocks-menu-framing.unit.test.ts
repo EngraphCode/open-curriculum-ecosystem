@@ -6,7 +6,7 @@ import type { ScopedContentBlockGroup } from '../../src/hook-policy/types.js';
 /**
  * B1 enforcement: menu-framing trip-list for architectural decisions.
  *
- * The cure is to reach the verdict: `principles.md`, §The Decision Lenses, and the page
+ * The cure is to reach the verdict: `principles.md`, §Decision Lenses, and the page
  * of the skill `start-right` on putting a question.
  * Surfacing (a)/(b)/(c) as a peer-option menu "for owner verdict" presupposes that the
  * owner is the right resolver — that framing is itself the failure.
@@ -14,7 +14,7 @@ import type { ScopedContentBlockGroup } from '../../src/hook-policy/types.js';
  * The scoped-block trip-list works at the Edit/Write hook layer
  * per `.agent/hooks/policy.json` `preToolUseContent.scoped_blocks`. The three canonical
  * menu-frame phrases (`for owner verdict` / `decision` / `ratification`) ship as patterns
- * of the `menu-framing` group, citing the rule. ("for owner approval" was considered
+ * of the `menu-framing` group, citing `principles.md`. ("for owner approval" was considered
  * and rejected at design time — too high a false-positive rate in legitimate governance
  * prose; see assumptions-expert finding 2026-05-25.) This test file exercises the
  * canonical group shape against findAddedScopedBlock — the helper that the hook script

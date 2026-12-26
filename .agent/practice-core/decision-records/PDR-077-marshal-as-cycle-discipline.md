@@ -248,7 +248,7 @@ causal-attribution analysis.
   is structurally bounded by Director context contention.
 - Role transitions MUST use the two-moments shape; cron/cadence
   artefacts MUST continue through Moment 1 and end at Moment 2.
-- Marshal-cycle authorship MUST honour stage-by-explicit-pathspec,
+- Marshal-cycle authorship MUST name each file in the add and the commit,
   the full host pre-commit gate-chain, and tree-green broadcast on
   landing.
 - Marshal mid-cycle retirement MUST fire both PDR-063 (per-cycle

@@ -204,7 +204,7 @@ Each is one pull request.
    threshold. Building the skills and the checks is work after the design, which this node
    does not authorise. Dated note, 2026-11-30: the owner authorised that work on this date
    and it is built, under the archived node `skill-and-rule-authoring-standards`. The skills
-   `author-skills` and `author-rules` state the standard for a skill and for a rule. The
+   `author-skills` and `author-rules` (since removed) state the standard for a skill and for a rule. The
    validator `validate-skill-form`, in `pnpm repo-validators:check`, fails the build on the
    form of a skill's name, description, `compatibility` field and `evals` entry. Part 5 of
    this design still states, as design, the checks that node did not build: the budgets
@@ -235,8 +235,8 @@ Each is one pull request.
    75 core descriptions total 17,731 characters against B2's 12,000 bytes.
    - Transfers as it is: generation compared byte for byte (built), the two platforms, this
      design.
-   - Transfers with a change: a rule template and a form check (the standard, `author-rules`,
-     sits among the skills under assessment, so no session loads it); size, where the binding
+   - Transfers with a change: a rule template and a form check (the standard, the skill
+     `author-rules`, was removed in December 2026 with the owner's yes); size, where the binding
      limit is the total every session carries and not a file's length; the use record, which
      can show a rule file opened and cannot show a rule followed.
    - Does not transfer: adapters carrying the whole text (972,585 characters at every start);
@@ -247,7 +247,7 @@ Each is one pull request.
    - The owner's to answer before any plan: whether "full text not pointers" reaches rules in
      this design's sense (a short instruction text in the adapter); whether the trial run is
      wanted; whether B2 moves or the number of always-present rules does; whether rules take
-     evals; whether `author-rules` returns to the active skills.
+     evals.
    Dated note, 2026-12-04, later: the owner answered the first of those and started the work.
    Verbatim: "on rules: yes the adapaters should be full text and not pointers. This means
    that the vast majority of our rules need replacing and all need reworking. I think the

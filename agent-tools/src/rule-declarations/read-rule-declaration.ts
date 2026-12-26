@@ -41,8 +41,8 @@ const DECLARATION_KEYS: ReadonlySet<string> = new Set([
  *
  * @example
  * ```ts
- * readRuleDeclaration('compute-dont-hope', '---\nclassification: core\ndescription: d\n---\n\n# …');
- * // { ok: true, value: { name: 'compute-dont-hope', classification: 'core', description: 'd' } }
+ * readRuleDeclaration('example-rule', '---\nclassification: core\ndescription: d\n---\n\n# …');
+ * // { ok: true, value: { name: 'example-rule', classification: 'core', description: 'd' } }
  * ```
  */
 export function readRuleDeclaration(name: string, text: string): Result<RuleDeclaration, string> {

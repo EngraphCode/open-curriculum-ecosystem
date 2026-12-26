@@ -204,9 +204,8 @@ token=$(pnpm --silent agent-tools merge-bot mint-token --scope pull-request-work
 ```
 
 **Assign the token first; never use the `GH_TOKEN=$(…) gh …` prefix form.**
-[`bot-identity-on-third-party-systems`](../rules/bot-identity-on-third-party-systems.md)
-§Action holds why (an empty `GH_TOKEN` falls back to the keyring and runs as
-the signed-in human) and the three tripwires that close the residual paths.
+An empty `GH_TOKEN` falls back to the keyring without a word, and runs as the signed-in human.
+[Three steps](#a-write-that-no-command-makes) close what that leaves open.
 
 Each minted token is scoped at mint time to this repository and to exactly
 the permissions of the `--scope` you name — least-privilege by construction,
@@ -373,10 +372,8 @@ routine bot act travels with the MCP-391 scope split.
 Creating and installing a GitHub App on an organisation repository requires
 admin rights on the organisation, so an organisation admin sets the bot up.
 Who needs the bot for a merge is said at the top of this page; an agent's
-writes to a pull request use it whatever the credential, apart from the
-exceptions in the rule
-[`bot-identity-on-third-party-systems`](../rules/bot-identity-on-third-party-systems.md)
-(§Agent actions run as the bot).
+writes to a pull request use it whatever the credential, apart from what
+[agent actions run as the bot](#agent-actions-run-as-the-bot--attribution-by-identity) names.
 
 1. `https://github.com/organizations/<org>/settings/apps/new` — name it,
    untick **Webhook → Active**.
@@ -441,6 +438,45 @@ The client ID / client secret on the app page belong to OAuth user flows
 and are **not used** by this path; you never need to generate the secret.
 
 ## Agent actions run as the bot — attribution by identity
+
+**Before each write to an outside service, ask whose name it will show.** Where a bot exists to represent us there, the write goes out as
+the bot, and never under a person's own sign-in unless the human engineer has explicitly allowed it, which he generally starts himself:
+"if we have a bot identity created to represent us on that system, then we MUST always use that identity". A comment, a label or a
+resolved thread counts as much as a merge, also where a guard runs.
+
+- **What he has allowed already:** a submitted review, and a request to Copilot where the bot's own does not register
+  ([asking for a review](../skills/change-custody/pr-lifecycle/references/asking-for-a-review.md)); and [the ChatGPT Work
+  cloud](../skills/references/cloud-environment-routing.md). [Who commits](../skills/set-up-worktree-lane/references/who-commits.md)
+  is the repository's own setting; a push goes out as the bot.
+- **Where the bot cannot do it,** that is a blocker: report it to your Coordinator, or to him at the moment of the act.
+- **Where the bot, a request for a review or the reviewers fail on a pull request,** first compare where the bot is installed with the pull
+  request's base and head. Your own head moves to a branch of that repository. An outside contributor's never does, since that would hand
+  it this repository's secrets: say that it is blocked.
+- **Where a service offers only the person's sign-in,** that is a gap, and no leave: name it to your Coordinator for a cure, and mark what
+  an agent wrote.
+- **A personal bot belongs to one person,** for their own agents. Work for the team uses the shared bot, and that you have no personal bot
+  is no leave to use a person's name. Name nobody's account in general text.
+
+### A write that no command makes
+
+The typed commands get the token themselves. Where none exists:
+
+1. **Run from a checkout that is built,** and look at `pwd` first: from an unbuilt one the mint prints nothing and exits 0.
+2. **Put the token in a variable, and stop** if that fails or it is shorter than 20 characters, as [above](#how-the-bot-works).
+3. **Prove the token before the first write,** by a read that only the bot is refused. Stop on any other answer:
+
+   ```bash
+   out=$(GH_TOKEN="$token" gh api -i user 2>/dev/null || true)
+   code=$(printf '%s\n' "$out" | awk 'NR==1{print $2}')
+   [ "$code" = 403 ] || exit 1
+   printf '%s' "$out" | grep -q 'Resource not accessible by integration' || exit 1
+   ```
+
+   A person's sign-in answers 200, and can answer 403 on a rate limit, so the text decides, and not the code alone.
+
+Afterwards the timeline shows who acted.
+
+### On a pull request
 
 Any PR mutation performed **by an agent** runs under the bot token, so the
 platform record itself says which actions were a human's and which were an
@@ -599,8 +635,7 @@ ruleset on the default branch binds the bot, as this repository's does,
 GitHub refuses a direct push either way. An unreadable default branch,
 or an `origin` that is not that one repository, fails the push (exit 1)
 rather than guessing. So does a checkout that changes branch while the
-target is settled: the branch and the commit are one snapshot of HEAD (see
-[`bot-identity-on-third-party-systems`](../rules/bot-identity-on-third-party-systems.md)).
+target is settled: the branch and the commit are one snapshot of HEAD.
 With `--branch`, the branch named must be the one HEAD is on: the push
 writes HEAD's commit under the name given, so another name is a typed
 refusal (exit 3) and nothing is minted or pushed. On 2026-10-28 a push named
@@ -709,8 +744,8 @@ pnpm agent-tools merge-bot retire --branch <name>
   no pull request.
 - It has no form for an unmerged branch. An explicitly abandoned one, the
   other circumstance in which an agent may delete a remote branch
-  (`worktree-hygiene` §6), is refused here and deleted singly, its tip
-  recorded and read again just before, as §6 says.
+  ([leaving a worktree](../skills/set-up-worktree-lane/references/leaving-a-worktree.md)), is refused
+  here and deleted singly, its tip recorded and read again just before.
 
 ## Running a gh command as the bot
 

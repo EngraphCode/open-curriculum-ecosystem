@@ -239,7 +239,6 @@ repeated blocks), live regions as native `<output>` where content is phrasing.
 
 Every PR review comment gets fixed in code or explicitly rejected with
 written rationale, and every thread resolved. Scanner findings resolve to
-a cure at source under the one-outcome rule in
-`.agent/rules/no-warning-toleration.md` — never bulk-accepted, never
+a cure at source — never bulk-accepted, never
 excluded to make a red check green. Check-scope changes
 of any kind are the owner's to authorise, ahead of time, every time.

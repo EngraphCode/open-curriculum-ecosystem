@@ -71,7 +71,7 @@ pass across every skill with new lines; this runbook is for one skill read whole
 4. `agent` — **Check each record's claim at its source.** A thread record, an opener or a
    plan that says what a rule or a skill requires is a previous seat's reading. Open the
    rule or skill it cites before the claim shapes the review or reaches the owner.
-5. `agent` — **Fix errors as found**, each as its own commit by the `commit` skill: a dead
+5. `agent` — **Fix errors as found**, each as its own commit by the `commit-and-push` skill: a dead
    pointer, a name that no longer exists, a statement its source contradicts. An
    improvement is not an error and waits for step 7.
 6. `agent` — **List the observations**, each with the sessions it rests on, counted as

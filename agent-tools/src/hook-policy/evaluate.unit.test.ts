@@ -57,12 +57,12 @@ describe('evaluateBashCommand', () => {
 
   it('carries the entry citation through to the decision', () => {
     const decision = evaluateBashCommand('git reset --hard HEAD~1', [
-      { pattern: 'git reset --hard', citation: 'never-use-git-to-remove-work' },
+      { pattern: 'git reset --hard', citation: 'commit-and-push' },
     ]);
 
     expect(decision.kind).toBe('deny-bash-pattern');
     if (decision.kind === 'deny-bash-pattern') {
-      expect(decision.entry.citation).toBe('never-use-git-to-remove-work');
+      expect(decision.entry.citation).toBe('commit-and-push');
     }
   });
 });

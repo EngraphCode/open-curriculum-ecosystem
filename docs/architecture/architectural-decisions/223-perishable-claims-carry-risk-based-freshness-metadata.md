@@ -108,7 +108,7 @@ The decision, stated as the estate's should-be:
    gate logs: it is an alarm clock firing at a decision moment, not a
    tombstone and not a tolerated warning — which is the difference
    between this decision and both the "no moving targets in permanent
-   docs" failure class and the no-warning-toleration rule it must
+   docs" failure class and the limit that no warning is tolerated, which it must
    coexist with.
 6. **Re-attestation is the maintenance loop**: re-verify against the
    live surface, bump `grounded_at` and the `pin` declaration, push `review_by`
@@ -132,7 +132,7 @@ The decision, stated as the estate's should-be:
 - **A non-blocking expiry notice inside the blocking gate run**: the
   first-draft shape, rejected in adversarial review as a tolerated
   warning and a vigilance mechanism — gate output that fails nothing is
-  read by no one, and the estate's no-warning-toleration rule exists
+  read by no one, and the estate's limit on warnings exists
   precisely because such channels rot.
 - **Undated prose** ("at time of writing"): the status quo this
   decision retires; it is how the motivating incident happened.

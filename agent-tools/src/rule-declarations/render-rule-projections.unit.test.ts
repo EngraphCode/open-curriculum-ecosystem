@@ -10,7 +10,7 @@ import {
 import type { RuleDeclaration } from './rule-declaration.js';
 
 const core: RuleDeclaration = {
-  name: 'compute-dont-hope',
+  name: 'example-rule',
   classification: 'core',
   description: 'Never keep a list by hand.',
 };
@@ -44,7 +44,7 @@ describe('renderClaudeRules', () => {
         text: [
           'Read and follow each of these:',
           '',
-          '- `.agent/rules/compute-dont-hope.md`',
+          '- `.agent/rules/example-rule.md`',
           '- `.agent/rules/ping-before-escalate.md`',
           '',
         ].join('\n'),
@@ -94,7 +94,7 @@ describe('renderRulesIndex', () => {
     expect(text.endsWith('\n')).toBe(true);
     const rows = text.split('\n').filter((line) => line.startsWith('| `.agent/rules/'));
     expect(rows).toEqual([
-      '| `.agent/rules/compute-dont-hope.md` | core | — |',
+      '| `.agent/rules/example-rule.md` | core | — |',
       '| `.agent/rules/no-type-shortcuts.md` | situational | `surface:**/*.ts,**/*.tsx` |',
       '| `.agent/rules/ping-before-escalate.md` | situational | `session:team` |',
     ]);
@@ -108,7 +108,7 @@ describe('renderRuleProjections', () => {
       'RULES_INDEX.md',
       '.claude/rules/_every-session.md',
       '.claude/rules/no-type-shortcuts.md',
-      '.agents/rules/compute-dont-hope.md',
+      '.agents/rules/example-rule.md',
       '.agents/rules/no-type-shortcuts.md',
     ]);
     expect(projections.every((projection) => projection.text.endsWith('\n'))).toBe(true);

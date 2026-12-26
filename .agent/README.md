@@ -17,7 +17,7 @@ the Practice tooling live.
 
 ```text
                     .agent/
-                    (canonical content — rules, skills, sub-agents)
+                    (canonical content — skills, sub-agents)
                       ↑                        ↑
         referenced by |                        | pointed to, via
                       |                        | directives/AGENT.md
@@ -30,9 +30,7 @@ the host renders                    platforms read or can use
 
 Adapters and entry points are independent platform-facing surfaces: each
 references `.agent/` directly, and no entry point consumes an adapter
-directory. A file in `.claude/rules/` or `.agents/rules/` only points back to the
-canonical rules in `.agent/rules/`: `.claude/rules/_every-session.md` lists the rules
-that every Claude session loads, and each other file is a one-line pointer to one rule.
+directory.
 Edit the canonical version; adapters are regenerated with `pnpm portability:fix` (`pnpm skills:generate`
 for a skill) and checked with `pnpm portability:check`, `pnpm subagents:check`
 and `pnpm skills:check`. The platforms a host renders, and what each has
@@ -41,12 +39,12 @@ wired, are in
 
 ## How information flows
 
-### Rules: directives → rules → platform adapters
+### Directives: what governs the work
 
 `directives/` holds the authoritative source documents — principles, the
 testing and validation strategies, the collaboration and continuity
-directives, and the host's own. `rules/` atomises those directives into
-individual canonical rules. Platform adapters point back to `rules/`.
+directives, and the host's own. There is no folder of rules: what an agent has to know
+for a piece of work stands in the skill or the page that is open while that work is done.
 
 ### Plans
 
@@ -81,7 +79,6 @@ are in §This host.
 | Directory                                | Purpose                                                                                                      |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `directives/`                            | Authoritative source documents and the operational entry point ([AGENT.md](directives/AGENT.md))             |
-| `rules/`                                 | Individual canonical rules referenced by platform adapters                                                   |
 | `practice-core/`                         | Portable Practice Core: the trinity files, `provenance.yml`, `protocol.json`, `schemas/`, `decision-records/` (PDRs) and the `incoming/` exchange box |
 | [`practice-index.md`](practice-index.md) | Bridge from the portable Practice Core to this repository's local artefacts                                  |
 

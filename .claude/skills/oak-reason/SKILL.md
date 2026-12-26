@@ -150,7 +150,7 @@ not a box to tick.
    states how many independent ones and against what comparison,
    and below three it is an observation;
    a warrant resting on an instrument's verdict states what the verdict is a reading of. One resting on
-   a statement of how things stand, whoever made it, is only as good as the thing itself: open that, by
+   a statement of how things stand, whoever made it, or on a mechanism of this project, is only as good as the thing itself: open that, by
    [`relying-on-a-claim`](../../../.agent/skills/cognition/reason/references/relying-on-a-claim.md), before you rely on it, record it or pass it on. Before you call anything missing, clean or complete, read
    [`when-nothing-was-found`](../../../.agent/skills/cognition/reason/references/when-nothing-was-found.md). The commonest warrant gap at
    doctrine-application time: a sound general rule applied by surface analogy — state the rule's

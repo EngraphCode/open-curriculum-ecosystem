@@ -8,7 +8,7 @@ status: proven
 discovered: 2026-05-22
 proven_in: "2026-05-22 → 2026-05-23 multi-agent gate-1a session (Foamy graph-view module split; Sparking binding-test deletion); promoted to proven 2026-06-28 by 5 further distinct cross-agent extractions of the max-lines-cap facet in the team-tooling session (Avocet, Ingot, Bandicoot, Quasar, Peregrine — the last on a test file)."
 proven_date: 2026-06-28
-adjacent: ".agent/rules/local-broken-code-never-leaves.md (the principle); .agent/rules/dont-break-build-without-fix-plan.md (the doctrine); both establish WHAT must hold — this pattern names the response shape WHEN those rules fire mid-authoring"
+adjacent: ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md, step 9 (the principle); .agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md (the doctrine); both establish WHAT must hold — this pattern names the response shape WHEN those rules fire mid-authoring"
 barrier:
   broadly_applicable: true
   proven_by_implementation: true
@@ -207,11 +207,11 @@ discipline it encodes, then absorb that discipline into the design.
 
 ## Adjacent rules + patterns
 
-- [`local-broken-code-never-leaves`](../../../rules/local-broken-code-never-leaves.md):
+- [`local-broken-code-never-leaves`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/local-broken-code-never-leaves.md):
   the rule establishing that broken local state must be cured before
   push. This pattern is the response-shape when the cure has more
   than one viable path.
-- [`dont-break-build-without-fix-plan`](../../../rules/dont-break-build-without-fix-plan.md):
+- [`dont-break-build-without-fix-plan`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/dont-break-build-without-fix-plan.md):
   the doctrine that all quality gates are blocking always. This
   pattern is how to respond to the gates without paying the
   band-aid debt later.

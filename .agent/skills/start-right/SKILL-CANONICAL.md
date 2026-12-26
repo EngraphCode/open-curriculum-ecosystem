@@ -30,8 +30,8 @@ description: "Ground a session before it works. Use at every session start, solo
    that every request passes through, or starts a major version or a rewrite; sets direction, priority
    or product scope; changes a rule of theirs, or, even in a tidy-up, a value that they set, such as a
    package's licence, name, description or author; puts new wording before the public; or involves
-   another person. A general "carry on" is no yes to a change
-   of these kinds in the live apps.
+   another person. No general yes or certainty covers these in the live apps, credentials, overspending,
+   what the hooks block, or reading or writing in another organisation.
 4. **Merge a green and clean pull request without waiting for them**, unless line 3 applies or they
    have held it. Clean means that every review comment is fixed or answered.
 5. **Ask with the question tool**, one decision at a time. Before you write it, read [putting-a-question](references/putting-a-question.md).
@@ -115,7 +115,8 @@ Where commands run and there is an `origin`, first run `git fetch origin`. If th
 behind the default branch, read each tracked page that your own branch has not changed from there with
 `git show`, and the rest from disk.
 
-Beyond these files, read in part or search; never load a corpus whole.
+Beyond these files, read in part or search; never load a corpus whole. Make the plan visible before
+the first edit.
 
 ### 1. Durable directives
 
@@ -126,12 +127,9 @@ Open each page below whole at its moment, before you act, and again after a comp
 
 - `tdd-as-design.md` and `testing-strategy.md`, in `.agent/directives/`: before you change what code
   does, or write, change, move, delete or judge a test.
-- `RULES_INDEX.md`, the rules and what calls for each: before a kind of act new to this
-  session.
 - `orientation.md`, beside those two: when you decide where a text belongs, or two pages disagree.
 - `.agent/skills/knowledge/graduate/references/step-8.md`: before you edit a file in
-  `.agent/directives/`, the Practice Core, a decision record of it or a rule. A directive is edited
-  only while less than 70 per cent of the session's context is used, as measured.
+  `.agent/directives/`, the Practice Core or a decision record of it. A directive is edited only while less than 70 per cent of the session's context is used, as measured.
 
 ### 2. ADRs for the workstream
 

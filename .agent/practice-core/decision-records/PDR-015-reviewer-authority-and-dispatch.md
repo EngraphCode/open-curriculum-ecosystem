@@ -83,7 +83,7 @@ against each other).
   gate merge:
 
   - **Include the full merge-gate criteria in the brief**: zero
-    failing gates, zero warnings (per `no-warning-toleration`), all
+    failing gates, zero warnings, all
     named merge conditions (Sonar zero, PR comments resolved,
     deployment passes, manual validation steps), and the underlying
     goal the work is instrumental to.

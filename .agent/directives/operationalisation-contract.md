@@ -25,7 +25,7 @@ has to climb upward to grasp the load-bearing claim.
 | Level | Surface | What lives here |
 | --- | --- | --- |
 | **1. Principles** | `.agent/directives/principles.md` | The generative WHY — short, load-bearing claims that generate everything below. |
-| **2. Operationalisation Mechanisms** | `.agent/rules/`, `.agent/hooks/`, `.agent/sub-agents/`, `.agent/skills/`, ESLint plugins, ADRs, PDRs, reference docs, patterns library | The HOW — focused per-mechanism files that enforce, encode, or elaborate one principle. |
+| **2. Operationalisation Mechanisms** | `.agent/hooks/`, `.agent/sub-agents/`, `.agent/skills/`, ESLint plugins, ADRs, PDRs, reference docs, patterns library | The HOW — focused per-mechanism files that enforce, encode, or elaborate one principle. |
 | **3. Worked Examples + Recipes** | Per-instance files indexed at the parent mechanism (e.g. patterns library entries, recipe pages under `.agent/reference/`) | The *what-it-looks-like* — small focused per-instance files. |
 
 A principle may have **zero or more** Level 2 mechanisms. Layered
@@ -42,7 +42,6 @@ Mechanisms by firing moment:
 
 | Mechanism | Surface | Firing moment |
 | --- | --- | --- |
-| Rules | `.agent/rules/*.md` | Passive, every session |
 | Hooks | `.agent/hooks/policy.json` | Write-time (innate immunity) |
 | Sub-agents / specialist reviewers | `.agent/sub-agents/`, rendered to the host's platform adapters (P1) | Review-time (adaptive immunity) |
 | ESLint custom plugins | the host's ESLint standards plugin (P19) | Lint-time |
@@ -112,7 +111,7 @@ Every level needs a small index file:
 - **Level 1 index**: `principles.md` (after extraction) is the
   principles index.
 - **Level 2 indexes**: each mechanism category has a README — e.g.
-  `RULES_INDEX.md` for rules, `decision-records/README.md` for PDRs,
+  `decision-records/README.md` for PDRs,
   `patterns/README.md` for patterns.
 - **Level 3 indexes**: the parent mechanism's README.
 

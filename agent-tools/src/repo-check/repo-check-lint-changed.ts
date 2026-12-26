@@ -173,7 +173,7 @@ const processTerminal: LintChangedTerminal = {
  * while planning is swallowed (its one-time telemetry notice included), and
  * is then read before the plan. Any line other than turbo's version banner and
  * telemetry notice is a diagnostic and fails the step whether or not the plan
- * holds a task, because a green gate prints no warning (no-warning-toleration)
+ * holds a task, because a green gate prints no warning
  * and a replayed one would otherwise still exit 0.
  *
  * @returns the lint run's exit code, or 0 when the plan holds no task.

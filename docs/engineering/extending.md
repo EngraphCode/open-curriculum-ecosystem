@@ -111,13 +111,11 @@ deliverables (ADR-125 §Skill classes and validation jurisdiction), built and
 released in [oaknational/oak-ai-plugins](https://github.com/oaknational/oak-ai-plugins).
 
 **Always create the canonical file first** under `.agent/`, then generate the
-platform adapters (`pnpm portability:fix` for a rule or a sub-agent,
+platform adapters (`pnpm portability:fix` for a sub-agent,
 `pnpm skills:generate` for a skill); the pre-push hook runs `pnpm portability:check` over the set.
 
 **No new rule is written.** What would have been one becomes a line in a skill, on a page or in a check: the skill
-[`author-skills`](../../.agent/skills/lever-authoring/author-skills/SKILL-CANONICAL.md) says which. A rule that still
-stands is corrected in `.agent/rules/<name>.md`, and `pnpm portability:fix` renders its row in `RULES_INDEX.md` and its
-adapters from the front matter; none of these is edited by hand.
+[`author-skills`](../../.agent/skills/lever-authoring/author-skills/SKILL-CANONICAL.md) says which.
 
 **Landing a new skill is a two-gate operation, and the second gate may be
 owner-keyed.** Gate one: the canonical file plus its generated platform adapters

@@ -33,7 +33,7 @@ doctrine carried forward in the parallel PDR-011 amendment)
   "handover commits are not necessary, and handover PRs are banned as a memetic pathogen".
   Mirrors the portable PDR-011 amendment
   ([PDR-011 §Amendment Log 2026-12-24](../../../.agent/practice-core/decision-records/PDR-011-continuity-surfaces-and-surprise-pipeline.md#amendment-log)).
-  Realised in the rule `continuity-surface-commits-as-orphans`, `continuity-practice.md` and the
+  Realised in the `commit-and-push` skill, `continuity-practice.md` and the
   `session-handoff` reference of `checkpoint`.
 - **2026-12-06 — §4 names the `start-right` skill.** The grounding §4 named
   became the core of the one `start-right` skill,

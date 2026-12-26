@@ -37,10 +37,8 @@ This repo uses a three-layer model:
 3. **`CLAUDE.md`, `AGENTS.md` and the other entry files** — entry points that
    platforms read
 
-The adapters exist so the same rules and capabilities work across different
-AI tooling. The files in `.claude/rules/` only point to the canonical rules in
-`.agent/rules/`: `_every-session.md` lists the rules that every session loads, and
-each other file is a one-line pointer to one rule.
+The adapters exist so the same skills and reviewers work across different
+AI tooling.
 
 ## Can I safely ignore this directory?
 
@@ -58,7 +56,7 @@ feedback. The Practice is the interconnected system that keeps that safe and
 self-improving, and it works through a few loops:
 
 - **Control loops keep quality up.** The gate aggregate (`pnpm check`, and
-  the gates outside it listed in the gates skill) is always blocking: there
+  the gates outside it listed in the skill `start-right`, on its page about quality gates) is always blocking: there
   is no "non-blocking warning" category. Specialist reviewer agents (a
   gateway `code-expert` that triages to architecture, test, type, security,
   config and documentation experts) review non-trivial changes inside the

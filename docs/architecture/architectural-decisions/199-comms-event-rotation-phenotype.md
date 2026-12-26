@@ -106,10 +106,11 @@ repo phenotype of PDR-094. The phenotype:
    citations is a git-tracked digest at **`.agent/reference/comms-cited-events.md`**
    (outside `.agent/state/`). A **pre-archive-move provenance check** (a script in
    the curator pass — rotation machinery, not a hook) scans ADRs / PDRs / patterns
-   / governance docs (rules + directives) for 8-hex event-id tokens and **refuses
+   / governance docs (directives, skills, reference pages, sub-agent definitions
+   and the pages of `docs/`) for 8-hex event-id tokens and **refuses
    to archive-move any cited event lacking inline or digest coverage** (PDR-094
    Invariant 3). The scope names governance docs because an adversarial sweep
-   found three events (`013de4d4`, `0f03f45c`, `a596f140`) cited only in rules —
+   found three events (`013de4d4`, `0f03f45c`, `a596f140`) cited only in governance docs —
    an "ADRs / PDRs / patterns" scope would have missed them. The executable check
    (the bin + digest) already covers this wider scope; this wording closes the
    prose gap.

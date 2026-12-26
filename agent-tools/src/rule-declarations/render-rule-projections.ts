@@ -1,8 +1,7 @@
 /**
  * Render the projections of rule declarations: the rules index and the two adapter
  * surfaces. Each projection is a pure function of the declarations, so `portability:fix`
- * writes what `portability:check` recomputes and neither is ever edited by hand
- * (`compute-dont-hope`).
+ * writes what `portability:check` recomputes and neither is ever edited by hand.
  *
  * The shapes follow each platform's documented contract (read 2026-09-13):
  *

@@ -2,8 +2,6 @@
 
 Read [AGENT.md](.agent/directives/AGENT.md)
 
-See [RULES_INDEX.md](RULES_INDEX.md) for the canonical rules list.
-
 ## For agents that work in this repository
 
 1. Before you act on, record or pass on a statement of how things stand, your own earlier note

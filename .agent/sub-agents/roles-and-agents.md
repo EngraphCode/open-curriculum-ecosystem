@@ -82,6 +82,18 @@ Practice change.
    `components/behaviours/foundational-files.md`, and to report what should change. A
    `reviewer` gets its perspective, its stance and only what the perspective's **Given** lists; this
    host has no table of review sizes.
+
+   A subagent's cache lives a few minutes and a session's far longer, so an agent that sleeps past
+   its cache pays for its whole context again. The brief therefore says how to wait:
+   - An agent ends once its push has landed. GitHub's checks and the merge are its starter's, whose
+     cache lives longer and whose merge command waits in the background.
+   - An agent that must wait starts the job once, in the background, then waits in foreground calls
+     that block on the job itself, each shorter than the cache's life (at present under 4.5
+     minutes), with a limit on their number. For a longer wait it saves its state and ends.
+   - A finished agent gets all its follow-ups in one message, at once. A small job later goes to a
+     fresh agent with a short brief.
+   - No two agents get work that needs the same gate, file or merge at the same moment, where one
+     can go after the other.
 4. An Implementer, a builder and any other agent that will write or act outwardly or whose report
    others rely on first says the job back and changes nothing: open its brief with that. Before you
    answer, a fresh `reviewer` from the `goal` perspective checks it, given the say-back and the

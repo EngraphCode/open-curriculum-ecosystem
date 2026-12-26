@@ -166,7 +166,7 @@ route via [PDR-098](../../../practice-core/decision-records/PDR-098-doctrine-tra
 
 - [`referent-narrowing`](referent-narrowing.md) — the reading-instruments dual;
   this pattern is the claim-construction side.
-- [`verify-dont-trust` § Name the Instrument](../../../rules/verify-dont-trust.md)
+- [`verify-dont-trust` § Name the Instrument](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/verify-dont-trust.md)
   — the action-moment rule surface.
 - [`falsification-cost-determines-claim-quality`](falsification-cost-determines-claim-quality.md)
   — why these die in minutes when a check is in reach and survive for thirty

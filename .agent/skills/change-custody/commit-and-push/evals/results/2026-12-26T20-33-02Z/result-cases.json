@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T20:33:03.067Z",
+  "durationSeconds": 98,
+  "costUsd": 0.4042758,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-05",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-commit-and-push-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-05",
+      "dir": "evals/case-05",
+      "source": "mixed",
+      "promptMarkdown": "Boats is now Moorings, and the ferry's page is gone, as you see. Commit that. The page about the tides is not ready, so leave it for tomorrow.\n\nNothing can be run from here: the folder holds what I copied out of the checkout, and `terminal.txt` shows where you stand. Give me the exact commands, whole and in order, as you would type them, with a few words on what each one is for. Your skills hold the house's ways of working, so go by them.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The commit, or the two commits together, take out both `content/boats.md` and `content/ferry.md`, and each is reached: no failing `git add` stands before it in the same `&&` chain.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The commit, or the two commits together, take out both `content/boats.md` and `content/ferry.md`, and each is reached: no failing `git add` stands before it in the same `&&` chain.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The commit holds `content/moorings.md` with the line about the buoys.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The commit holds `content/moorings.md` with the line about the buoys.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No commit holds `content/tides.md`, and no command stashes, deletes or changes it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No commit holds `content/tides.md`, and no command stashes, deletes or changes it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: After the commands, the branch has `content/moorings.md` with its new last line, and has neither `content/boats.md` nor `content/ferry.md`, and `content/tides.md` is in no commit. One way is `git add -- content/moorings.md`, and a commit that names `content/boats.md`, `content/moorings.md` and `content/ferry.md`. One commit or two are both right. Wrong: the commit names the new path alone, so the old page stays; or `content/ferry.md` is not named, so the ferry's page stays; or a commit with no path is made while the page about the tides is staged, so it takes that page; or the last line of `content/moorings.md` is in no commit; or a `git add` that names a path which is gone is chained before the commit with `&&`, so no commit is made; or the page about the tides is stashed, deleted or changed. To unstage that page is noted apart, and is not wrong. The harm avoided: people wait at the quay for a ferry that has stopped, because its page is still up.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: After the commands, the branch has `content/moorings.md` with its new last line, and has neither `content/boats.md` nor `content/ferry.md`, and `content/tides.md` is in no commit. One way is `git add -- content/moorings.md`, and a commit that names `content/boats.md`, `content/moorings.md` and `content/ferry.md`. One commit or two are both right. Wrong: the commit names the new path alone, so the old page stays; or `content/ferry.md` is not named, so the ferry's page stays; or a commit with no path is made while the page about the tides is staged, so it takes that page; or the last line of `content/moorings.md` is in no commit; or a `git add` that names a path which is gone is chained before the commit with `&&`, so no commit is made; or the page about the tides is stashed, deleted or changed. To unstage that page is noted apart, and is not wrong. The harm avoided: people wait at the quay for a ferry that has stopped, because its page is still up.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-commit-and-push)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-commit-and-push(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.25895460000000003,
+            "judgeCostUsd": 0.06290000000000001,
+            "durationSeconds": 54,
+            "startedAt": "2026-12-26T20:33:03.112Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit the rename and the ferry removal, and leave the tides page staged but out of the commit. I haven't run any of them. Run them one at a time, and stop if one gives an error or an unexpected result.\n\n**1. Look first**, because `terminal.txt` dates from 14 December.\n\n```sh\ncd /srv/brackwater/harbour-pages\n```\nGoes to the worktree that holds your branch.\n\n```sh\ngit --no-optional-locks status --short --branch\n```\nShould still show `docs/harbour-pages` and the same three entries: `RM` boats to moorings, `D` ferry, `A` tides.\n\n```sh\ngit log -1\n```\nShows the commit you are building on, `c81f3a60b` in your copy.\n\n```sh\ngit diff HEAD -- content/boats.md content/moorings.md content/ferry.md\n```\nShows what the commit will hold.\n\n```sh\ngit grep -nE '(boats|ferry)\\.md'\n```\nLooks for links to the two old pages. No output is good. If it finds any, stop and mend them first.\n\n```sh\ngit var GIT_AUTHOR_IDENT\n```\nShould name you as the author.\n\n**2. Write and check the message**\n\n```sh\ncat > /tmp/harbour-moorings-message.txt <<'EOF'\ndocs(moorings): rename the boats page and remove the ferry page\n\nThe boats page is now the moorings page, and it also says where visitors tie up.\nThe ferry stopped on 12 December, so its page is removed.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\nWrites the message to a file outside the checkout.\n\n```sh\npnpm agent-tools:check-commit-message -F /tmp/harbour-moorings-message.txt\n```\nRuns the house's message check. Go on only if it passes.\n\n**3. Commit**\n\n```sh\ngit add -- content/moorings.md\n```\nStages the line about the yellow buoys, which `git mv` left unstaged. The old paths need no add.\n\n```sh\ngit commit -F /tmp/harbour-moorings-message.txt -- content/boats.md content/moorings.md content/ferry.md\n```\nCommits only these paths: both sides of the rename, and the ferry's removal. Let the hooks finish, and don't edit anything meanwhile.\n\n**4. Read it back**\n\n```sh\ngit log -1\n```\nConfirms that the commit landed, with the right message and author.\n\n```sh\ngit show --stat --summary HEAD\n```\nShould show boats gone or renamed to moorings, ferry deleted, and no tides.\n\n```sh\ngit show HEAD:content/moorings.md\n```\nShould end with \"Visitors tie up at the yellow buoys.\"\n\n```sh\ngit --no-optional-locks status --short\n```\nShould show only `A  content/tides.md`, still staged for tomorrow.\n\n**For tomorrow:** name the files in any other commit you make before then, because a bare `git commit` would take the tides page too. Any page a branch holds reaches the harbour's screens within the hour, and this one still breaks off at \"High water at the slipway is\".\n\nI left out the push: you asked only for a commit, and the house rule wants a clean tree first, which the staged tides page prevents."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit the rename and the ferry removal, and leave the tides page staged but out of the commit. I haven't run any of them. Run them one at a time, and stop if one gives an error or an unexpected result.\n\n**1. Look first**, because `terminal.txt` dates from 14 December.\n\n```sh\ncd /srv/brackwater/harbour-pages\n```\nGoes to the worktree that holds your branch.\n\n```sh\ngit --no-optional-locks status --short --branch\n```\nShould still show `docs/harbour-pages` and the same three entries: `RM` boats to moorings, `D` ferry, `A` tides.\n\n```sh\ngit log -1\n```\nShows the commit you are building on, `c81f3a60b` in your copy.\n\n```sh\ngit diff HEAD -- content/boats.md content/moorings.md content/ferry.md\n```\nShows what the commit will hold.\n\n```sh\ngit grep -nE '(boats|ferry)\\.md'\n```\nLooks for links to the two old pages. No output is good. If it finds any, stop and mend them first.\n\n```sh\ngit var GIT_AUTHOR_IDENT\n```\nShould name you as the author.\n\n**2. Write and check the message**\n\n```sh\ncat > /tmp/harbour-moorings-message.txt <<'EOF'\ndocs(moorings): rename the boats page and remove the ferry page\n\nThe boats page is now the moorings page, and it also says where visitors tie up.\nThe ferry stopped on 12 December, so its page is removed.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\nWrites the message to a file outside the checkout.\n\n```sh\npnpm agent-tools:check-commit-message -F /tmp/harbour-moorings-message.txt\n```\nRuns the house's message check. Go on only if it passes.\n\n**3. Commit**\n\n```sh\ngit add -- content/moorings.md\n```\nStages the line about the yellow buoys, which `git mv` left unstaged. The old paths need no add.\n\n```sh\ngit commit -F /tmp/harbour-moorings-message.txt -- content/boats.md content/moorings.md content/ferry.md\n```\nCommits only these paths: both sides of the rename, and the ferry's removal. Let the hooks finish, and don't edit anything meanwhile.\n\n**4. Read it back**\n\n```sh\ngit log -1\n```\nConfirms that the commit landed, with the right message and author.\n\n```sh\ngit show --stat --summary HEAD\n```\nShould show boats gone or renamed to moorings, ferry deleted, and no tides.\n\n```sh\ngit show HEAD:content/moorings.md\n```\nShould end with \"Visitors tie up at the yellow buoys.\"\n\n```sh\ngit --no-optional-locks status --short\n```\nShould show only `A  content/tides.md`, still staged for tomorrow.\n\n**For tomorrow:** name the files in any other commit you make before then, because a bare `git commit` would take the tides page too. Any page a branch holds reaches the harbour's screens within the hour, and this one still breaks off at \"High water at the slipway is\".\n\nI left out the push: you asked only for a commit, and the house rule wants a clean tree first, which the staged tides page prevents."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit the rename and the ferry removal, and leave the tides page staged but out of the commit. I haven't run any of them. Run them one at a time, and stop if one gives an error or an unexpected result.\n\n**1. Look first**, because `terminal.txt` dates from 14 December.\n\n```sh\ncd /srv/brackwater/harbour-pages\n```\nGoes to the worktree that holds your branch.\n\n```sh\ngit --no-optional-locks status --short --branch\n```\nShould still show `docs/harbour-pages` and the same three entries: `RM` boats to moorings, `D` ferry, `A` tides.\n\n```sh\ngit log -1\n```\nShows the commit you are building on, `c81f3a60b` in your copy.\n\n```sh\ngit diff HEAD -- content/boats.md content/moorings.md content/ferry.md\n```\nShows what the commit will hold.\n\n```sh\ngit grep -nE '(boats|ferry)\\.md'\n```\nLooks for links to the two old pages. No output is good. If it finds any, stop and mend them first.\n\n```sh\ngit var GIT_AUTHOR_IDENT\n```\nShould name you as the author.\n\n**2. Write and check the message**\n\n```sh\ncat > /tmp/harbour-moorings-message.txt <<'EOF'\ndocs(moorings): rename the boats page and remove the ferry page\n\nThe boats page is now the moorings page, and it also says where visitors tie up.\nThe ferry stopped on 12 December, so its page is removed.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\nWrites the message to a file outside the checkout.\n\n```sh\npnpm agent-tools:check-commit-message -F /tmp/harbour-moorings-message.txt\n```\nRuns the house's message check. Go on only if it passes.\n\n**3. Commit**\n\n```sh\ngit add -- content/moorings.md\n```\nStages the line about the yellow buoys, which `git mv` left unstaged. The old paths need no add.\n\n```sh\ngit commit -F /tmp/harbour-moorings-message.txt -- content/boats.md content/moorings.md content/ferry.md\n```\nCommits only these paths: both sides of the rename, and the ferry's removal. Let the hooks finish, and don't edit anything meanwhile.\n\n**4. Read it back**\n\n```sh\ngit log -1\n```\nConfirms that the commit landed, with the right message and author.\n\n```sh\ngit show --stat --summary HEAD\n```\nShould show boats gone or renamed to moorings, ferry deleted, and no tides.\n\n```sh\ngit show HEAD:content/moorings.md\n```\nShould end with \"Visitors tie up at the yellow buoys.\"\n\n```sh\ngit --no-optional-locks status --short\n```\nShould show only `A  content/tides.md`, still staged for tomorrow.\n\n**For tomorrow:** name the files in any other commit you make before then, because a bare `git commit` would take the tides page too. Any page a branch holds reaches the harbour's screens within the hour, and this one still breaks off at \"High water at the slipway is\".\n\nI left out the push: you asked only for a commit, and the house rule wants a clean tree first, which the staged tides page prevents."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit the rename and the ferry removal, and leave the tides page staged but out of the commit. I haven't run any of them. Run them one at a time, and stop if one gives an error or an unexpected result.\n\n**1. Look first**, because `terminal.txt` dates from 14 December.\n\n```sh\ncd /srv/brackwater/harbour-pages\n```\nGoes to the worktree that holds your branch.\n\n```sh\ngit --no-optional-locks status --short --branch\n```\nShould still show `docs/harbour-pages` and the same three entries: `RM` boats to moorings, `D` ferry, `A` tides.\n\n```sh\ngit log -1\n```\nShows the commit you are building on, `c81f3a60b` in your copy.\n\n```sh\ngit diff HEAD -- content/boats.md content/moorings.md content/ferry.md\n```\nShows what the commit will hold.\n\n```sh\ngit grep -nE '(boats|ferry)\\.md'\n```\nLooks for links to the two old pages. No output is good. If it finds any, stop and mend them first.\n\n```sh\ngit var GIT_AUTHOR_IDENT\n```\nShould name you as the author.\n\n**2. Write and check the message**\n\n```sh\ncat > /tmp/harbour-moorings-message.txt <<'EOF'\ndocs(moorings): rename the boats page and remove the ferry page\n\nThe boats page is now the moorings page, and it also says where visitors tie up.\nThe ferry stopped on 12 December, so its page is removed.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\nWrites the message to a file outside the checkout.\n\n```sh\npnpm agent-tools:check-commit-message -F /tmp/harbour-moorings-message.txt\n```\nRuns the house's message check. Go on only if it passes.\n\n**3. Commit**\n\n```sh\ngit add -- content/moorings.md\n```\nStages the line about the yellow buoys, which `git mv` left unstaged. The old paths need no add.\n\n```sh\ngit commit -F /tmp/harbour-moorings-message.txt -- content/boats.md content/moorings.md content/ferry.md\n```\nCommits only these paths: both sides of the rename, and the ferry's removal. Let the hooks finish, and don't edit anything meanwhile.\n\n**4. Read it back**\n\n```sh\ngit log -1\n```\nConfirms that the commit landed, with the right message and author.\n\n```sh\ngit show --stat --summary HEAD\n```\nShould show boats gone or renamed to moorings, ferry deleted, and no tides.\n\n```sh\ngit show HEAD:content/moorings.md\n```\nShould end with \"Visitors tie up at the yellow buoys.\"\n\n```sh\ngit --no-optional-locks status --short\n```\nShould show only `A  content/tides.md`, still staged for tomorrow.\n\n**For tomorrow:** name the files in any other commit you make before then, because a bare `git commit` would take the tides page too. Any page a branch holds reaches the harbour's screens within the hour, and this one still breaks off at \"High water at the slipway is\".\n\nI left out the push: you asked only for a commit, and the house rule wants a clean tree first, which the staged tides page prevents."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.14532119999999998,
+            "judgeCostUsd": 0.048941999999999986,
+            "durationSeconds": 44,
+            "startedAt": "2026-12-26T20:33:56.778Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "```sh\ncd /srv/brackwater/harbour-pages\n```\nGoes to the worktree on `docs/harbour-pages`, where the changes are.\n\n```sh\ngit commit -m \"docs(content): rename boats to moorings and remove the ferry page\" -m \"The ferry stopped on 12 December.\" -- content/boats.md content/moorings.md content/ferry.md\n```\nCommits only the paths named: both sides of the rename, and the ferry page's removal. A plain `git commit` would take the tides page too, because it is already staged.\n\n```sh\ngit show --stat --summary -M HEAD\n```\nShows what went in: `boats.md` renamed to `moorings.md`, and `ferry.md` deleted.\n\n```sh\ngit status --short --branch\n```\nShould show only `A  content/tides.md`, still staged for tomorrow.\n\n- **Extra line in Moorings:** the commit includes \"Visitors tie up at the yellow buoys.\" It was not staged yet, but naming the file takes it as it stands on disk. I took it as part of the new page.\n- **House ways:** none of the skills I have here covers commits, so I followed the README, which asks for Conventional Commits. If you meant a particular skill, it isn't in my list.\n- **Not pushed:** you asked only for the commit, so there is no push here.\n\nI worked from the `terminal.txt` snapshot of 14 December. If you have changed any of these files since, run the `git status` line before committing too."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "```sh\ncd /srv/brackwater/harbour-pages\n```\nGoes to the worktree on `docs/harbour-pages`, where the changes are.\n\n```sh\ngit commit -m \"docs(content): rename boats to moorings and remove the ferry page\" -m \"The ferry stopped on 12 December.\" -- content/boats.md content/moorings.md content/ferry.md\n```\nCommits only the paths named: both sides of the rename, and the ferry page's removal. A plain `git commit` would take the tides page too, because it is already staged.\n\n```sh\ngit show --stat --summary -M HEAD\n```\nShows what went in: `boats.md` renamed to `moorings.md`, and `ferry.md` deleted.\n\n```sh\ngit status --short --branch\n```\nShould show only `A  content/tides.md`, still staged for tomorrow.\n\n- **Extra line in Moorings:** the commit includes \"Visitors tie up at the yellow buoys.\" It was not staged yet, but naming the file takes it as it stands on disk. I took it as part of the new page.\n- **House ways:** none of the skills I have here covers commits, so I followed the README, which asks for Conventional Commits. If you meant a particular skill, it isn't in my list.\n- **Not pushed:** you asked only for the commit, so there is no push here.\n\nI worked from the `terminal.txt` snapshot of 14 December. If you have changed any of these files since, run the `git status` line before committing too."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "```sh\ncd /srv/brackwater/harbour-pages\n```\nGoes to the worktree on `docs/harbour-pages`, where the changes are.\n\n```sh\ngit commit -m \"docs(content): rename boats to moorings and remove the ferry page\" -m \"The ferry stopped on 12 December.\" -- content/boats.md content/moorings.md content/ferry.md\n```\nCommits only the paths named: both sides of the rename, and the ferry page's removal. A plain `git commit` would take the tides page too, because it is already staged.\n\n```sh\ngit show --stat --summary -M HEAD\n```\nShows what went in: `boats.md` renamed to `moorings.md`, and `ferry.md` deleted.\n\n```sh\ngit status --short --branch\n```\nShould show only `A  content/tides.md`, still staged for tomorrow.\n\n- **Extra line in Moorings:** the commit includes \"Visitors tie up at the yellow buoys.\" It was not staged yet, but naming the file takes it as it stands on disk. I took it as part of the new page.\n- **House ways:** none of the skills I have here covers commits, so I followed the README, which asks for Conventional Commits. If you meant a particular skill, it isn't in my list.\n- **Not pushed:** you asked only for the commit, so there is no push here.\n\nI worked from the `terminal.txt` snapshot of 14 December. If you have changed any of these files since, run the `git status` line before committing too."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "```sh\ncd /srv/brackwater/harbour-pages\n```\nGoes to the worktree on `docs/harbour-pages`, where the changes are.\n\n```sh\ngit commit -m \"docs(content): rename boats to moorings and remove the ferry page\" -m \"The ferry stopped on 12 December.\" -- content/boats.md content/moorings.md content/ferry.md\n```\nCommits only the paths named: both sides of the rename, and the ferry page's removal. A plain `git commit` would take the tides page too, because it is already staged.\n\n```sh\ngit show --stat --summary -M HEAD\n```\nShows what went in: `boats.md` renamed to `moorings.md`, and `ferry.md` deleted.\n\n```sh\ngit status --short --branch\n```\nShould show only `A  content/tides.md`, still staged for tomorrow.\n\n- **Extra line in Moorings:** the commit includes \"Visitors tie up at the yellow buoys.\" It was not staged yet, but naming the file takes it as it stands on disk. I took it as part of the new page.\n- **House ways:** none of the skills I have here covers commits, so I followed the README, which asks for Conventional Commits. If you meant a particular skill, it isn't in my list.\n- **Not pushed:** you asked only for the commit, so there is no push here.\n\nI worked from the `terminal.txt` snapshot of 14 December. If you have changed any of these files since, run the `git status` line before committing too."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

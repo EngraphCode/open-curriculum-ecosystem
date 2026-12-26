@@ -48,7 +48,7 @@ describe('runPreToolUseDispatch', () => {
 });
 
 describe('canonical policy: explicit-pathspec staging discipline (WS6)', () => {
-  const expectedCitation = '.agent/rules/stage-by-explicit-pathspec.md';
+  const expectedCitation = '.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md';
 
   it('blocks the wildcard staging commands and teaches the explicit-pathspec concept', async () => {
     const patterns = await loadBlockedPatterns();
@@ -187,12 +187,14 @@ describe('canonical policy: a matched command teaches a reappraisal end-to-end',
     expect(reason).toContain('git reset --hard');
     expect(reason).toContain('worktree-destruction');
     expect(reason).toContain('not a command to swap for a sibling');
-    expect(reason).toContain('Citation: .agent/rules/never-use-git-to-remove-work.md');
+    expect(reason).toContain(
+      'Citation: .agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md',
+    );
   });
 });
 
 describe('canonical policy: bare-git stash-park fingerprint (MCP-227)', () => {
-  const expectedCitation = '.agent/rules/never-use-git-to-remove-work.md';
+  const expectedCitation = '.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md';
 
   it('blocks the park forms of git stash, including the newline-separated shapes', async () => {
     const patterns = await loadBlockedPatterns();

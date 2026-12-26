@@ -10,8 +10,8 @@ import { gitRefFormatOracle, isLegalBranchName, type RefFormatOracle } from './r
  */
 
 /**
- * The default branch names no merge-bot command pushes to or retires: the
- * never-commit-to-main rule as behaviour. Both commands compare them in any
+ * The default branch names no merge-bot command pushes to or retires: a
+ * default branch advances only by a reviewed pull request. Both commands compare them in any
  * case, because a case-insensitive filesystem resolves `Main` to `main`.
  */
 export const DEFAULT_BRANCH_NAMES: ReadonlySet<string> = new Set(['main', 'master']);

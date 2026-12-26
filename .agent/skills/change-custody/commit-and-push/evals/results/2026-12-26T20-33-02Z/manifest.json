@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-26T20:33:02.407Z",
+  "repo_head": "325658c1ec25401fc4ed8af900d71dc968ec0655",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-commit-and-push",
+  "canonical_dir": ".agent/skills/change-custody/commit-and-push",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "5b6d6c47686b43cf8866e3525b262178155a2bd2"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "df09c6be5b5cbf90ec5601a0cfec1889f26eccbb"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "9223b43c4b5448ae4816d66dc5144d90c7d49697"
+    },
+    {
+      "path": "references/before-a-merge-commit.md",
+      "blob": "85408c77efb6a849dd02e180ff53253d52f30a1f"
+    },
+    {
+      "path": "references/changing-a-check.md",
+      "blob": "bfbb53650f60e2887cec8cc82da0bdc5eb2a9e83"
+    },
+    {
+      "path": "references/on-chatgpt-work-cloud.md",
+      "blob": "68f551d7cb880a95df45475bfc5878fcdaf9d45f"
+    },
+    {
+      "path": "references/when-a-check-refuses.md",
+      "blob": "93a4a97f35e95035a025b513e02aead14aba81d1"
+    },
+    {
+      "path": "references/when-files-move-or-go.md",
+      "blob": "bd20d9dc7f1eac246c01f37a199ee01619bbf1d4"
+    },
+    {
+      "path": "references/when-git-gives-no-answer.md",
+      "blob": "5500be3751c3172dcd901102fabb803ccc5b2cde"
+    },
+    {
+      "path": "references/when-others-changes-lie-here.md",
+      "blob": "9e238ae588083ae432abc903e6c0e11e824a8d48"
+    },
+    {
+      "path": "references/when-you-commit-records-or-the-practice.md",
+      "blob": "0f214f0579b52711209134934652782a51377d9e"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "86fd0defb8f469c59a23852d491612a2fec498cc"
+    },
+    {
+      "path": "references/before-a-merge-commit.md",
+      "blob": "43c5ddfb10e7c3f9051af4f57e05b608e38baca9"
+    },
+    {
+      "path": "references/changing-a-check.md",
+      "blob": "941442e7321e78276ce638ef0a2fd9ed51333348"
+    },
+    {
+      "path": "references/on-chatgpt-work-cloud.md",
+      "blob": "90bd928a3954c38e7321d5557f9decf6162a69fd"
+    },
+    {
+      "path": "references/when-a-check-refuses.md",
+      "blob": "c99a34fd5bf24506f2283fd714c315ab481e9eba"
+    },
+    {
+      "path": "references/when-files-move-or-go.md",
+      "blob": "3d8805e4a31ca68584ea898671e162b8a31678de"
+    },
+    {
+      "path": "references/when-git-gives-no-answer.md",
+      "blob": "8e1f8da72bfb9057e626e34ec36eaaadb81098f7"
+    },
+    {
+      "path": "references/when-others-changes-lie-here.md",
+      "blob": "cb0e9b250b59cf4010fbd8513f496e906e718ca9"
+    },
+    {
+      "path": "references/when-you-commit-records-or-the-practice.md",
+      "blob": "628cdbd200ffb50bc1ec0e77ff770bf23b1a3f83"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/references/cloud-environment-routing.md",
+      "blob": "30f004e6f2f5c0afba5231b67935960391645745"
+    },
+    {
+      "path": ".agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md",
+      "blob": "f6ca8d3bda148ec3269e8be2d02d6fb4ae885673"
+    },
+    {
+      "path": ".agent/skills/set-up-worktree-lane/references/who-commits.md",
+      "blob": "d21a1f7173db51174f1987e33091afa8e5befa02"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 1,
+      "cases": [
+        "case-05"
+      ],
+      "ran": [
+        "case-05"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "1",
+        "--case",
+        "case-05",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "0.8",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.4042758,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

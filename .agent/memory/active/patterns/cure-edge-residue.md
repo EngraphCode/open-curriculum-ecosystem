@@ -55,7 +55,7 @@ Two mechanical steps, adopted as standing discipline at the source window:
 
 ## Composition
 
-- [`verify-dont-trust`](../../../rules/verify-dont-trust.md) — the
+- [`verify-dont-trust`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/verify-dont-trust.md) — the
   element-by-element compound-claim discipline this pattern applies at cure
   time.
 - `eager-rounding-off-on-partial-structures` — the same partial-structure

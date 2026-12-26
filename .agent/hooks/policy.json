@@ -8,283 +8,283 @@
           "pattern": "git push --force",
           "match": "invocation",
           "concept": "history-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "History here is append-only \u2014 never overwrite or rewrite it; integrate forward with new commits and reconcile branches without force-pushing or interactive rebase."
         },
         {
           "pattern": "git push -f",
           "match": "invocation",
           "concept": "history-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "History here is append-only \u2014 never overwrite or rewrite it; integrate forward with new commits and reconcile branches without force-pushing or interactive rebase."
         },
         {
           "pattern": "git push --force-with-lease",
           "match": "invocation",
           "concept": "history-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "This overwrites the remote branch, and commits on it are lost. Merge the remote branch into yours (`git fetch`, then `git merge`) and push plainly."
         },
         {
           "pattern": "git push +*",
           "match": "invocation",
           "concept": "history-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "A refspec that begins with a plus is a forced push of that branch. This overwrites the remote branch, and commits on it are lost. Merge the remote branch into yours (`git fetch`, then `git merge`) and push plainly."
         },
         {
           "pattern": "git push --mirror",
           "match": "invocation",
           "concept": "history-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "This overwrites or deletes every remote ref that differs from this clone. Push the one branch you mean, by name."
         },
         {
           "pattern": "git push --delete",
           "match": "invocation",
           "concept": "remote-branch-deletion",
-          "citation": ".agent/rules/worktree-hygiene.md",
-          "reappraisal": "An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; an explicitly abandoned branch follows worktree-hygiene §6; leave any other branch in place and report it."
+          "citation": ".agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md",
+          "reappraisal": "An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; an explicitly abandoned branch goes by one delete through the API, as the bot, its tip recorded first and read again just before; leave any other branch in place and report it."
         },
         {
           "pattern": "git push :*",
           "match": "invocation",
           "concept": "remote-branch-deletion",
-          "citation": ".agent/rules/worktree-hygiene.md",
-          "reappraisal": "A refspec that begins with a colon deletes that remote branch. An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; an explicitly abandoned branch follows worktree-hygiene §6; leave any other branch in place and report it."
+          "citation": ".agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md",
+          "reappraisal": "A refspec that begins with a colon deletes that remote branch. An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; an explicitly abandoned branch goes by one delete through the API, as the bot, its tip recorded first and read again just before; leave any other branch in place and report it."
         },
         {
           "pattern": "git push --prune",
           "match": "invocation",
           "concept": "remote-branch-deletion",
-          "citation": ".agent/rules/worktree-hygiene.md",
-          "reappraisal": "This deletes every remote branch that has no local branch of the same name. Push the one branch you mean, by name. An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; an explicitly abandoned branch follows worktree-hygiene §6; leave any other branch in place and report it. To drop stale remote-tracking refs from this clone, use `git fetch --prune`."
+          "citation": ".agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md",
+          "reappraisal": "This deletes every remote branch that has no local branch of the same name. Push the one branch you mean, by name. An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; an explicitly abandoned branch goes by one delete through the API, as the bot, its tip recorded first and read again just before; leave any other branch in place and report it. To drop stale remote-tracking refs from this clone, use `git fetch --prune`."
         },
         {
           "pattern": "<push a source that may be empty>",
           "match": "push-empty-source",
           "concept": "remote-branch-deletion",
-          "citation": ".agent/rules/worktree-hygiene.md",
+          "citation": ".agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md",
           "reappraisal": "If the source before the colon is empty, this push deletes the remote branch. Write `\"${SRC:?}:refs/heads/topic\"`, which stops the shell when SRC is empty, or, for a commit just made, `HEAD:refs/heads/topic`. Give the output of a command to a variable first."
         },
         {
           "pattern": "<push a variable that holds a deletion>",
           "match": "push-variable-deletion",
           "concept": "remote-branch-deletion",
-          "citation": ".agent/rules/worktree-hygiene.md",
-          "reappraisal": "This line gives the variable a value that begins with a colon, so the push deletes that remote branch. To push a commit, write `HEAD:refs/heads/topic`. An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; an explicitly abandoned branch follows worktree-hygiene §6; leave any other branch in place and report it."
+          "citation": ".agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md",
+          "reappraisal": "This line gives the variable a value that begins with a colon, so the push deletes that remote branch. To push a commit, write `HEAD:refs/heads/topic`. An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; an explicitly abandoned branch goes by one delete through the API, as the bot, its tip recorded first and read again just before; leave any other branch in place and report it."
         },
         {
           "pattern": "git send-pack",
           "match": "invocation",
           "concept": "gate-bypass",
-          "citation": ".agent/rules/no-verify-requires-fresh-authorisation.md",
-          "reappraisal": "This pushes and runs no hook, so nothing checks what it sends. Push with `pnpm agent-tools merge-bot push --branch <name>`. An agent deletes nothing by push: retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`; an explicitly abandoned branch follows worktree-hygiene §6."
+          "citation": ".agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md",
+          "reappraisal": "This pushes and runs no hook, so nothing checks what it sends. Push with `pnpm agent-tools merge-bot push --branch <name>`. An agent deletes nothing by push: retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`; an explicitly abandoned branch goes by one delete through the API, as the bot, its tip recorded first and read again just before."
         },
         {
           "pattern": "git rebase -i",
           "match": "invocation",
           "concept": "history-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "History here is append-only \u2014 never rewrite it with interactive rebase; layer corrections as new commits instead."
         },
         {
           "pattern": "git --no-verify",
           "concept": "gate-bypass",
-          "citation": ".agent/rules/no-verify-requires-fresh-authorisation.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md",
           "reappraisal": "Hooks are safety guardrails, not friction \u2014 never bypass them; understand and fix what they flag, and treat --no-verify as needing fresh per-commit owner authorisation."
         },
         {
           "pattern": "git commit --no-verify",
           "match": "invocation",
           "concept": "gate-bypass",
-          "citation": ".agent/rules/no-verify-requires-fresh-authorisation.md",
-          "reappraisal": "This commits without the pre-commit and commit-msg hooks; `-n` is the short form of `--no-verify`. Hooks are safety guardrails, not friction: read what the hook names, fix that, and commit again (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`). A push of Markdown alone has its own command, in `.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md`."
+          "citation": ".agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md",
+          "reappraisal": "This commits without the pre-commit and commit-msg hooks; `-n` is the short form of `--no-verify`. Hooks are safety guardrails, not friction: read what the hook names, fix that, and commit again (`.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md`). A push of Markdown alone has its own command, in `.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md`."
         },
         {
           "pattern": "git am --no-verify",
           "match": "invocation",
           "concept": "gate-bypass",
-          "citation": ".agent/rules/no-verify-requires-fresh-authorisation.md",
-          "reappraisal": "This applies patches without the applypatch-msg and pre-applypatch hooks; `-n` is the short form of `--no-verify`. Hooks are safety guardrails, not friction: read what the hook names, fix that, and run `git am --continue` (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`). A push of Markdown alone has its own command, in `.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md`."
+          "citation": ".agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md",
+          "reappraisal": "This applies patches without the applypatch-msg and pre-applypatch hooks; `-n` is the short form of `--no-verify`. Hooks are safety guardrails, not friction: read what the hook names, fix that, and run `git am --continue` (`.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md`). A push of Markdown alone has its own command, in `.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md`."
         },
         {
           "pattern": "<change core.hooksPath>",
           "match": "hooks-path-change",
           "concept": "gate-bypass",
-          "citation": ".agent/rules/no-verify-requires-fresh-authorisation.md",
-          "reappraisal": "This changes where git finds its hooks, so that the hooks of this repository do not run. Hooks are safety guardrails, not friction: read what the hook names, fix that, and commit again (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`). A push of Markdown alone has its own command, in `.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md`. Read the setting with `git config core.hooksPath`. The install sets it: where the hooks are missing, run `pnpm prepare`. A repository just made in a scratch folder has no hooks of its own, so leave the setting alone there too. Write a text that only names such a command with the file tool."
+          "citation": ".agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md",
+          "reappraisal": "This changes where git finds its hooks, so that the hooks of this repository do not run. Hooks are safety guardrails, not friction: read what the hook names, fix that, and commit again (`.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md`). A push of Markdown alone has its own command, in `.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md`. Read the setting with `git config core.hooksPath`. The install sets it: where the hooks are missing, run `pnpm prepare`. A repository just made in a scratch folder has no hooks of its own, so leave the setting alone there too. Write a text that only names such a command with the file tool."
         },
         {
           "pattern": "git --no-gpg-sign",
           "concept": "gate-bypass",
-          "citation": ".agent/rules/no-verify-requires-fresh-authorisation.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md",
           "reappraisal": "Commit signing is a safety guardrail, not friction \u2014 do not bypass it; resolve the signing setup rather than skipping the gate."
         },
         {
           "pattern": "git reset --hard",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "This silently discards uncommitted work \u2014 including parallel agents' edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
         },
         {
           "pattern": "git reset --merge",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "This discards staged changes, including those of parallel agents. Undo a commit with a new one (`git revert <commit>`). A file staged by mistake stays staged: commit your own paths by name where every change in those files is yours (`.agent/rules/stage-by-explicit-pathspec.md`), with `git commit -F <message file> -- <paths>`."
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
+          "reappraisal": "This discards staged changes, including those of parallel agents. Undo a commit with a new one (`git revert <commit>`). A file staged by mistake stays staged: commit your own paths by name where every change in those files is yours, with `git commit -F <message file> -- <paths>`."
         },
         {
           "pattern": "git reset --keep",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "This drops commits from the branch and rewrites the files they changed. Undo a commit with a new one (`git revert <commit>`). A file staged by mistake stays staged: commit your own paths by name where every change in those files is yours (`.agent/rules/stage-by-explicit-pathspec.md`), with `git commit -F <message file> -- <paths>`."
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
+          "reappraisal": "This drops commits from the branch and rewrites the files they changed. Undo a commit with a new one (`git revert <commit>`). A file staged by mistake stays staged: commit your own paths by name where every change in those files is yours, with `git commit -F <message file> -- <paths>`."
         },
         {
           "pattern": "git clean -fd",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "This deletes untracked files irrecoverably, including peers' in-flight work; never use git to remove work, make forward-going filesystem changes instead."
         },
         {
           "pattern": "git clean -f",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "This deletes untracked files irrecoverably, including peers' in-flight work. List them with `git clean -n`, then remove by name, with plain `rm`, only the files you made."
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
+          "reappraisal": "This deletes untracked files irrecoverably, including peers' in-flight work. List them with `git clean -n`. Remove by name only drafts that you made on purpose in this session; name any other and ask."
         },
         {
           "pattern": "git checkout --",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
         },
         {
           "pattern": "git checkout .",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
         },
         {
           "pattern": "git checkout .*",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
         },
         {
           "pattern": "git checkout :*",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
         },
         {
           "pattern": "git checkout /*",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
         },
         {
           "pattern": "git checkout * *",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
         },
         {
           "pattern": "git checkout --pathspec-from-file",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
         },
         {
           "pattern": "git checkout --patch",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "This writes another version over the parts of files that are chosen, and uncommitted edits there, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read the difference with `git diff`."
         },
         {
           "pattern": "git checkout --force",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "This throws away every uncommitted edit in the worktree, other agents' included, beyond recovery. Commit the edits first, then change branch plainly; git stops by itself where they would conflict."
         },
         {
           "pattern": "git switch --force",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "This throws away every uncommitted edit in the worktree, other agents' included, beyond recovery. Commit the edits first, then change branch plainly; git stops by itself where they would conflict."
         },
         {
           "pattern": "git switch --discard-changes",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "This throws away every uncommitted edit in the worktree, other agents' included, beyond recovery. Commit the edits first, then change branch plainly; git stops by itself where they would conflict."
         },
         {
           "pattern": "git restore",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "Restore overwrites or unstages in-flight work \u2014 including parallel agents' uncommitted edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead. A file staged by mistake stays staged: commit your own paths by name where every change in those files is yours (`.agent/rules/stage-by-explicit-pathspec.md`), with `git commit -F <message file> -- <paths>`."
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
+          "reappraisal": "Restore overwrites or unstages in-flight work \u2014 including parallel agents' uncommitted edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead. A file staged by mistake stays staged: commit your own paths by name where every change in those files is yours, with `git commit -F <message file> -- <paths>`."
         },
         {
           "pattern": "git stash drop",
           "concept": "stash-discard",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "Never use git stash to park, hide, or discard work; keep in-progress work as live working-tree edits."
         },
         {
           "pattern": "git stash clear",
           "concept": "stash-discard",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "Never use git stash to park, hide, or discard work; keep in-progress work as live working-tree edits."
         },
         {
           "pattern": "(?:^|[;&|\\n`]|\\$\\()\\s*git\\s+(?:-C\\s+\\S+\\s+)*stash\\b(?!\\s+(?:pop|apply|list|show|branch|create|drop|clear)\\b)",
           "match": "regex",
           "concept": "stash-park",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "Never stash to park, hide, or discard work - bare git stash silently reverts the working tree. Keep in-progress work as live working-tree edits; the recovery commands (git stash pop, git stash apply) remain permitted."
         },
         {
           "pattern": "git add -A",
           "match": "invocation",
           "concept": "wildcard-staging",
-          "citation": ".agent/rules/stage-by-explicit-pathspec.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "Stage by explicit pathspec so a commit never bundles parallel-thread or unrelated work; name the exact files."
         },
         {
           "pattern": "git add --all",
           "match": "invocation",
           "concept": "wildcard-staging",
-          "citation": ".agent/rules/stage-by-explicit-pathspec.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "Stage by explicit pathspec so a commit never bundles parallel-thread or unrelated work; name the exact files."
         },
         {
           "pattern": "git add .",
           "match": "invocation",
           "concept": "wildcard-staging",
-          "citation": ".agent/rules/stage-by-explicit-pathspec.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "Stage by explicit pathspec so a commit never bundles parallel-thread or unrelated work; name the exact files."
         },
         {
           "pattern": "git rm -rf",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "Force drops the check by which git keeps a file whose edits are not committed, so those edits are lost, parallel agents' included. Use `git rm -r` without force; where it stops at a file, that file holds uncommitted work: leave it until whoever made the edits has committed them. To take files out of the index alone, with `--cached`, leave out the force option."
         },
         {
@@ -298,35 +298,35 @@
           "pattern": "git worktree remove --force",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/worktree-hygiene.md",
+          "citation": ".agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md",
           "reappraisal": "The dirty-refusal of `git worktree remove` is a safety net: read the status, prove or move what it names, then remove plainly. Force discards in-flight work beyond recovery."
         },
         {
           "pattern": "git worktree remove -f",
           "match": "invocation",
           "concept": "worktree-destruction",
-          "citation": ".agent/rules/worktree-hygiene.md",
+          "citation": ".agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md",
           "reappraisal": "The dirty-refusal of `git worktree remove` is a safety net: read the status, prove or move what it names, then remove plainly. Force discards in-flight work beyond recovery."
         },
         {
           "pattern": "git branch -D",
           "match": "invocation",
           "concept": "branch-destruction",
-          "citation": ".agent/rules/worktree-hygiene.md",
+          "citation": ".agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md",
           "reappraisal": "This deletes a branch without proving its commits landed. Delete a merged branch with `git branch -d` or `pnpm agent-tools merge-bot retire --branch <name>`; when either refuses, read its reason; keep the branch and report it."
         },
         {
           "pattern": "<switch the branch of the primary checkout>",
           "match": "primary-branch-switch",
           "concept": "primary-checkout-branch-switch",
-          "citation": ".agent/rules/never-commit-to-main.md",
+          "citation": ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
           "reappraisal": "The clone's primary checkout stays on the default branch, because a switch there changes the files under every session that uses it, and `git checkout <path>` overwrites a file there. To undo an edit, edit the file. Work in a worktree of your own (the skill `set-up-worktree-lane`), or read another commit with `git show <commit>:<path>`. A return to the default branch, by its name, is allowed. If you are working in a linked worktree, name it in the command: `git -C <worktree> switch …`, or `cd <worktree> && gh pr checkout …`."
         },
         {
           "pattern": "gh <write>",
           "match": "gh-owner-write",
           "concept": "owner-credential-write",
-          "citation": ".agent/rules/bot-identity-on-third-party-systems.md",
+          "citation": ".agent/reference/merge-bot.md",
           "reappraisal": "This `gh` command is not a listed read and carries no token that counts, so what it writes to GitHub would appear under the name of the person signed in to `gh`. If it would print the stored credential, it is refused for that instead: `gh auth status` shows who is signed in without it. Of `gh auth`, only `status` and a `token` captured as a variable's whole value pass: any other is for the signed-in person to run. On a pull request of this clone's repository, run `pnpm agent-tools merge-bot pull-request <verb>` (open, comment, reply, resolve, ready, close, request-review); merge with `pnpm agent-tools merge-bot merge --pr <n>`; push with `pnpm agent-tools merge-bot push`. For any other write, such as editing a title or body, mint a token first, check it, then pass it: `token=$(pnpm --silent agent-tools merge-bot mint-token --scope <scope>) || exit 1; [ ${#token} -ge 20 ] || exit 1; GH_TOKEN=\"$token\" gh ...`, or export it with the value on the `export` itself, `export GH_TOKEN=\"$token\"`; add `--repo <owner>/<name>` to the mint for another repository. A token minted inside `GH_TOKEN=\"$(...)\"`, or minted into a variable whose length the line does not then check, does not count, since a failed mint leaves it empty. If the mint fails, stop and report it; never use the signed-in person's token instead. A real pull-request review needs no token; a comment is not a review. For a read, use a listed one, or write the GraphQL query on the command line, on one line if the command also runs a shell. `gh event listen` is refused because the subscription it makes outlives it on that person's account: wait with `gh pr checks <n> --watch`, or read `pnpm agent-tools pr state <n>` at a slow interval."
         },
         {
@@ -346,21 +346,21 @@
         {
           "pattern": "(?:for\\s*\\(\\s*;\\s*;\\s*\\)|while\\s*\\(\\s*1\\s*\\))\\s*(?:;|\\{(?:(?!\\b(?:break|return)\\b)[^{}]|\\{(?:(?!\\b(?:break|return)\\b)[^{}])*\\})*\\})|\\bdo\\s*\\{(?:(?!\\b(?:break|return)\\b)[^{}]|\\{(?:(?!\\b(?:break|return)\\b)[^{}])*\\})*\\}\\s*while\\s*\\(\\s*1\\s*\\)\\s*(?:[\"'`}]|$)",
           "concept": "host-dos-unbounded-load",
-          "citation": ".agent/rules/no-unbounded-host-load.md",
+          "citation": ".agent/reference/running-commands-writing-the-command.md",
           "reappraisal": "The host is a shared substrate — unbounded load is a denial of service against the owner and every session. Provoke effects in-process (an injected clock or scheduler, injected delays); if load is truly needed it must be timeout-bounded, niced, announced, and reaped with a verified census. Write source text that holds such a loop with the file tool.",
           "match": "regex"
         },
         {
           "pattern": ":(){ :|:&",
           "concept": "host-dos-forkbomb",
-          "citation": ".agent/rules/no-unbounded-host-load.md",
+          "citation": ".agent/reference/running-commands-writing-the-command.md",
           "reappraisal": "The host is a shared substrate — unbounded load is a denial of service against the owner and every session. Provoke effects in-process (an injected clock or scheduler, injected delays); if load is truly needed it must be timeout-bounded, niced, announced, and reaped with a verified census.",
           "match": "substring"
         },
         {
           "pattern": "stress-ng",
           "concept": "host-dos-unbounded-load",
-          "citation": ".agent/rules/no-unbounded-host-load.md",
+          "citation": ".agent/reference/running-commands-writing-the-command.md",
           "reappraisal": "The host is a shared substrate — unbounded load is a denial of service against the owner and every session. Provoke effects in-process (an injected clock or scheduler, injected delays); if load is truly needed it must be timeout-bounded, niced, announced, and reaped with a verified census.",
           "match": "substring"
         },
@@ -386,7 +386,7 @@
           "reappraisal": "This checkout's hooks are not installed, so git would run none of its checks on this command. Install them, in a command of its own: <install>. It installs the packages first where they are missing. Then run this command again. Where that install fails, mend the files it reads, on disk, and run it again: it needs no commit first. Where the mend is on another branch, bring it with `git merge --no-commit <branch>`, install, then commit. Where a merge is meant as a fast-forward, add `--ff-only`. Where no install can be made here, tell whoever started you."
         }
       ],
-      "description": "Block shell commands that destroy history, bypass safety gates, overwrite live working-tree edits, discard stashed work, or stage by wildcard. Each entry carries a `concept` (the pattern family it is a fingerprint of), a `citation` (the doctrinal anchor), and a `reappraisal` (the positive direction the firing signals) so the deny message TEACHES: it names a concept to reappraise and steers the agent away from reaching for a sibling destructive command, rather than only refusing (PDR-044 \u00a7Innate immunity, as amended; the doctrine that an enforcement surface must carry the advisory-response content, not only a refusal). The concepts: `history-destruction` (`git push --force` / `-f`, `git rebase -i`); `gate-bypass` (`git --no-verify` and its short form on `git commit` and `git am`, a change of `core.hooksPath`, `git --no-gpg-sign`); `hooks-cannot-run` (a commit or a push in a checkout whose hooks are not installed); `worktree-destruction` (`git reset --hard`, `git clean -fd`, a forced recursive `git rm`, checkout/restore variants \u2014 these silently throw away in-flight edits, including peer-agent edits in parallel sessions, and `git fsck --lost-found` cannot recover them); `stash-discard` (`git stash drop` / `clear`); `wildcard-staging` (`git add -A` / `--all` / `.`, blocked under the explicit-pathspec discipline so a commit cannot accidentally bundle parallel-thread or unrelated work); `host-dos-unbounded-load` / `host-dos-forkbomb` (inline busy-loops, fork bombs, load tools \u2014 the host is a shared substrate and unbounded load is a denial of service against the owner and every session; see `.agent/rules/no-unbounded-host-load.md`); `silent-output-mangling` (ripgrep's short replace flag \u2014 a clustered flag string starting with r parses as replace-with-remainder and silently rewrites match output; spell flags separately, or use the explicit long form when replacement is genuinely intended); `owner-credential-write` (a `gh` command that could write to GitHub and carries no token, so the write would appear under the signed-in person's name); `filesystem-destruction` (`rm -rf` / `rm -fr`, with the forced worktree removal under `worktree-destruction` — nothing in the estate is removed by force, and a forced removal that seems necessary is a routed request to the Director, never a prompt for an absent owner; see `.agent/reference/running-commands-writing-the-command.md`). We never use git to remove work; forward-going filesystem changes only. Entries may be bare strings (legacy) or objects; `concept` and `reappraisal` are optional at load time so a missing value never fails the guard closed (which would brick the worktree on a stale-dist/new-policy mismatch \u2014 a stale Bash guard blocks every command including the rebuild), and the `validate-policy-reappraisal` repo validator enforces their presence on object entries at push and in CI, through `pnpm check`. See `.agent/rules/never-use-git-to-remove-work.md`, `.agent/rules/no-verify-requires-fresh-authorisation.md`, and `.agent/rules/stage-by-explicit-pathspec.md`."
+      "description": "Block shell commands that destroy history, bypass safety gates, overwrite live working-tree edits, discard stashed work, or stage by wildcard. Each entry carries a `concept` (the pattern family it is a fingerprint of), a `citation` (the doctrinal anchor), and a `reappraisal` (the positive direction the firing signals) so the deny message TEACHES: it names a concept to reappraise and steers the agent away from reaching for a sibling destructive command, rather than only refusing (PDR-044 \u00a7Innate immunity, as amended; the doctrine that an enforcement surface must carry the advisory-response content, not only a refusal). The concepts: `history-destruction` (`git push --force` / `-f`, `git rebase -i`); `gate-bypass` (`git --no-verify` and its short form on `git commit` and `git am`, a change of `core.hooksPath`, `git --no-gpg-sign`); `hooks-cannot-run` (a commit or a push in a checkout whose hooks are not installed); `worktree-destruction` (`git reset --hard`, `git clean -fd`, a forced recursive `git rm`, checkout/restore variants \u2014 these silently throw away in-flight edits, including peer-agent edits in parallel sessions, and `git fsck --lost-found` cannot recover them); `stash-discard` (`git stash drop` / `clear`); `wildcard-staging` (`git add -A` / `--all` / `.`, blocked under the explicit-pathspec discipline so a commit cannot accidentally bundle parallel-thread or unrelated work); `host-dos-unbounded-load` / `host-dos-forkbomb` (inline busy-loops, fork bombs, load tools \u2014 the host is a shared substrate and unbounded load is a denial of service against the owner and every session; the cure is a time limit in the command, its id recorded, and a look at the end that none is left); `silent-output-mangling` (ripgrep's short replace flag \u2014 a clustered flag string starting with r parses as replace-with-remainder and silently rewrites match output; spell flags separately, or use the explicit long form when replacement is genuinely intended); `owner-credential-write` (a `gh` command that could write to GitHub and carries no token, so the write would appear under the signed-in person's name); `filesystem-destruction` (`rm -rf` / `rm -fr`, with the forced worktree removal under `worktree-destruction` — nothing in the estate is removed by force, and a forced removal that seems necessary is a routed request to the Director, never a prompt for an absent owner; see `.agent/reference/running-commands-writing-the-command.md`). We never use git to remove work; forward-going filesystem changes only. Entries may be bare strings (legacy) or objects; `concept` and `reappraisal` are optional at load time so a missing value never fails the guard closed (which would brick the worktree on a stale-dist/new-policy mismatch \u2014 a stale Bash guard blocks every command including the rebuild), and the `validate-policy-reappraisal` repo validator enforces their presence on object entries at push and in CI, through `pnpm check`. See the Invariants of `.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md`."
     },
     "preToolUseContent": {
       "protected_files": {
@@ -398,7 +398,9 @@
           ".agent/rules/",
           ".agent/sub-agents/roles.md",
           ".agent/reference/comms-watch-mechanism.md",
-          ".claude/rules/"
+          ".claude/rules/",
+          ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
+          ".agent/skills/change-custody/commit-and-push/references/"
         ],
         "message": "It is one of the texts that steer every agent, and only the Coordinator or, where none runs, a solo session with the owner's permission changes them, because a subagent sees one slice of the work. Leave the file as it is. If it is wrong, missing something or out of date, say so in your final report on a line of its own: `PRACTICE-CORE-FINDING: <what is wrong, and the words you propose>`. If your task needs this change, hand it to the Coordinator, who makes it in your worktree, and go on with the rest. Rendering and committing the Coordinator's own edit is allowed.",
         "citation": "PDR-003"
@@ -486,7 +488,9 @@
             ".agent/rules/",
             ".agent/memory/active/patterns/",
             "principles.md",
-            "testing-strategy.md"
+            "testing-strategy.md",
+            ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
+            ".agent/skills/change-custody/commit-and-push/references/"
           ],
           "exclude_paths": ["provenance.yml", "archive/", "fixtures/", "/tests/", ".test.ts"],
           "excludes_inline_code": true,
@@ -578,7 +582,7 @@
           "reappraisal": "Use a repo-root-relative path for in-repo targets, or a platform-provided variable / tilde form (~/...) for per-user surfaces. A user-home or machine-temp absolute path resolves only on one machine and often leaks a username (PII). Portable system paths (/usr/bin, /opt/homebrew/bin) are fine; placeholder forms (/Users/<user>/) are fine."
         }
       ],
-      "description": "Block agents from writing into Edit/Write content. Three surfaces: (protected_files) the files that no subagent creates, edits, deletes or moves, by a file tool or by a Bash command, each read from the top of the checkout that holds it. The file types that `agent-tools/src/hook-policy/search-reach.ts` reads are those of this list, so a new type is added there too; (blocked_patterns) the owner-approval marker, path-agnostic, which only the project owner may author; (scoped_blocks) path-scoped doctrine block GROUPS per PDR-044 \u00a7Innate immunity. Each group gathers the surface patterns for one concept and carries the doctrinal `citation` PLUS a `reappraisal` \u2014 the positive direction the firing signals \u2014 so a block teaches the agent to step back and re-assess the concept rather than to reword around the wall (PDR-044 \u00a7Innate immunity, as amended; the doctrine that an enforcement surface must carry the advisory-response content, not only a refusal). `kind` and the `excludes_*` options are group-level: every pattern in a group shares them. The six concepts: (literal) `expediency-hedging` \u2014 language that means 'I know the rule applies, but this situation is special' rejected on doctrine surfaces (PDRs, plans, ADRs, governance), with doctrine-defining surfaces excluded so principles.md, PDR-043/044/047 may catalogue the words they forbid; (literal) `acceptance-euphemism` \u2014 the owner-graduated acceptance-shaped euphemisms (labels that dress a known defect as handled without a routed fix or ratified policy), scoped to operational records (.agent/memory/operational/, .agent/reports/) in addition to doctrine surfaces because the graduating instances lived in continuity records, with the field notes out of scope as the first-capture observation buffer; (regex) `sha-in-permanent-doc` \u2014 7- to 40-character hex tokens with at least one a-f character on portable-permanent-doc paths (practice-core, rules, memory/active/patterns, principles.md, testing-strategy.md; ADRs are repo-bound and out of scope per PDR-079), with fenced code blocks, inline-code spans, and `(historical reference)` marker lines excluded; (regex) `indefinite-deferral` \u2014 deferral-to-nowhere vocabulary (owner-directed 2026-06-10) rejected on doctrine and operational-memory surfaces: work is a live deliverable with named gates or it is removed by owner decision, never left in an unagreed holding state; word-boundary regex so substrings inside names (e.g. agent display names containing 'Sparking') never false-positive; (literal) `menu-framing` \u2014 owner-decision phrasings rejected on architectural surfaces so that a choice which the writer could have ranked is not handed to the owner as a menu; (regex) `machine-local-path` — user-home and machine-temp absolute paths blocked EVERYWHERE (owner-directed invariant: the repo MUST NOT contain machine-local paths, ever; a user-home path also leaks a username = PII), with the pattern-defining surface (this policy file) excluded so that it may name the patterns (the teaching homes — principles.md §No machine-local paths and safety-and-security.md §Machine-local paths — carry the shapes defanged and need no exclusion); portable system paths and placeholder forms (slash-user-placeholder) are exempt by construction (the regex requires a concrete segment); the same invariant is enforced over all tracked files at push and in CI, through `pnpm check`, by the `validate-no-machine-local-paths` repo-validator, which single-sources its pattern set from this block. `reappraisal` is enforced present at push and in CI, through `pnpm check`, by the `validate-policy-reappraisal` repo validator; it is optional at load time so a missing value never fails the guard closed. PDR-044 names false positives as a design property of the innate layer."
+      "description": "Block agents from writing into Edit/Write content. Three surfaces: (protected_files) the files that no subagent creates, edits, deletes or moves, by a file tool or by a Bash command, each read from the top of the checkout that holds it. The file types that `agent-tools/src/hook-policy/search-reach.ts` reads are those of this list, so a new type is added there too; (blocked_patterns) the owner-approval marker, path-agnostic, which only the project owner may author; (scoped_blocks) path-scoped doctrine block GROUPS per PDR-044 \u00a7Innate immunity. Each group gathers the surface patterns for one concept and carries the doctrinal `citation` PLUS a `reappraisal` \u2014 the positive direction the firing signals \u2014 so a block teaches the agent to step back and re-assess the concept rather than to reword around the wall (PDR-044 \u00a7Innate immunity, as amended; the doctrine that an enforcement surface must carry the advisory-response content, not only a refusal). `kind` and the `excludes_*` options are group-level: every pattern in a group shares them. The six concepts: (literal) `expediency-hedging` \u2014 language that means 'I know the rule applies, but this situation is special' rejected on doctrine surfaces (PDRs, plans, ADRs, governance), with doctrine-defining surfaces excluded so principles.md, PDR-043/044/047 may catalogue the words they forbid; (literal) `acceptance-euphemism` \u2014 the owner-graduated acceptance-shaped euphemisms (labels that dress a known defect as handled without a routed fix or ratified policy), scoped to operational records (.agent/memory/operational/, .agent/reports/) in addition to doctrine surfaces because the graduating instances lived in continuity records, with the field notes out of scope as the first-capture observation buffer; (regex) `sha-in-permanent-doc` \u2014 7- to 40-character hex tokens with at least one a-f character on portable-permanent-doc paths (practice-core, rules, memory/active/patterns, principles.md, testing-strategy.md, and the main text and reference pages of the commit-and-push skill; ADRs are repo-bound and out of scope per PDR-079), with fenced code blocks, inline-code spans, and `(historical reference)` marker lines excluded; (regex) `indefinite-deferral` \u2014 deferral-to-nowhere vocabulary (owner-directed 2026-06-10) rejected on doctrine and operational-memory surfaces: work is a live deliverable with named gates or it is removed by owner decision, never left in an unagreed holding state; word-boundary regex so substrings inside names (e.g. agent display names containing 'Sparking') never false-positive; (literal) `menu-framing` \u2014 owner-decision phrasings rejected on architectural surfaces so that a choice which the writer could have ranked is not handed to the owner as a menu; (regex) `machine-local-path` — user-home and machine-temp absolute paths blocked EVERYWHERE (owner-directed invariant: the repo MUST NOT contain machine-local paths, ever; a user-home path also leaks a username = PII), with the pattern-defining surface (this policy file) excluded so that it may name the patterns (the teaching homes — principles.md §No machine-local paths and safety-and-security.md §Machine-local paths — carry the shapes defanged and need no exclusion); portable system paths and placeholder forms (slash-user-placeholder) are exempt by construction (the regex requires a concrete segment); the same invariant is enforced over all tracked files at push and in CI, through `pnpm check`, by the `validate-no-machine-local-paths` repo-validator, which single-sources its pattern set from this block. `reappraisal` is enforced present at push and in CI, through `pnpm check`, by the `validate-policy-reappraisal` repo validator; it is optional at load time so a missing value never fails the guard closed. PDR-044 names false positives as a design property of the innate layer."
     },
     "sessionStart": {
       "grounding_reminder": "Read .agent/directives/AGENT.md before starting work.",

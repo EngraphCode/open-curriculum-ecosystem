@@ -6,7 +6,7 @@
  * A cluster with fewer than 2 adjudicated voters (a dead agent) is NOT resolved — it
  * surfaces as `incompleteClusterIds`, never silently defaulted to a disposition, so a
  * resume re-spends only the tail. `dispositionFromVoters` is the sole place a disposition
- * is computed; a voter never emits one (`.agent/rules/validators-must-recompute-not-just-record.md`).
+ * is computed; a voter never emits one.
  *
  * @packageDocumentation
  */

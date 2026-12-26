@@ -29,14 +29,9 @@ const CANONICAL = [
   SOURCE_PROJECTION_END,
   '',
 ].join('\n');
-const BASE_AGENTS = [
-  '# AGENTS.md',
-  '',
-  'Read [AGENT.md](.agent/directives/AGENT.md)',
-  '',
-  'See [RULES_INDEX.md](RULES_INDEX.md) for the canonical rules list.',
-  '',
-].join('\n');
+const BASE_AGENTS = ['# AGENTS.md', '', 'Read [AGENT.md](.agent/directives/AGENT.md)', ''].join(
+  '\n',
+);
 const CURRENT_AGENTS = [
   BASE_AGENTS.trimEnd(),
   '',
