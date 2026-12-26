@@ -34,6 +34,12 @@ would mount; the specific mechanism is currently deferred — see
 the host's `practice-index.md` (substrate-
 implementation ADR(s) carrying the repo-specific phenotype of
 this PDR when the deferred mechanisms graduate).
+**Amended**: 2026-12-26 — Mode A below says that the foundation set is
+read in full. Since 2026-12-25 a full-grounding session reads in full
+what the host's session-start workflow loads, and every other page of
+that set at the moment that the workflow names. The human engineer
+agreed to the shorter start on 2026-12-25. The decision and its reasons
+stand as they were written.
 
 ## Context
 

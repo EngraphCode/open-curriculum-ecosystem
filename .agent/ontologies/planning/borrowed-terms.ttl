@@ -6,6 +6,7 @@
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Every term of another vocabulary that a query or a shape of this ontology may name, each with what it is there for.
 # A name that is not here is refused, since a wrong one finds nothing and says so to nobody. Look a new term up in its
@@ -66,3 +67,5 @@ sh:xone a plan:BorrowedTerm ; rdfs:comment "Shapes of which exactly one is met."
 skos:Concept a plan:BorrowedTerm ; rdfs:comment "The type of a theme." .
 skos:ConceptScheme a plan:BorrowedTerm ; rdfs:comment "The type of a list of themes." .
 skos:inScheme a plan:BorrowedTerm ; rdfs:comment "The list that a theme is on." .
+xsd:date a plan:BorrowedTerm ; rdfs:comment "The type of a day alone, told from a whole time." .
+xsd:dateTime a plan:BorrowedTerm ; rdfs:comment "The type of a whole time, in which the first or the last moment of a day is written to compare it." .

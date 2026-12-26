@@ -195,9 +195,7 @@ message via `pnpm agent-tools:check-commit-message` before `git commit`.
 
 Institutional memory lives in `.agent/memory/`:
 
-- distilled.md — refined cross-session
-  lessons conserved between capture and graduation
-- field-notes.md — current session observations
+- field-notes.md — what sessions observed, until it has a home
 - [patterns/](../memory/active/patterns/README.md) — reusable solutions and
   failure modes
 - [threads/](../memory/operational/threads/README.md) — thread convention,
@@ -233,7 +231,7 @@ Use these links by trigger:
   [Troubleshooting][troubleshooting], [Runbook Index][runbook-index] (operational
   procedures — ES index lifecycle, deploy, release, UAT, ingest; PDR-120)
 - Strategy and domain: [Strategy][strategy], [Curriculum Guidance][curriculum],
-  [Experience Recording](../experience/README.md)
+  [Letters and experience files](../skills/checkpoint/references/formation-letter.md)
 - Authoring outward copy: [Editorial Tone](./editorial-tone.md) — apply when
   writing the strategy or the public-facing parts of the README; never
   to plans or developer-facing docs

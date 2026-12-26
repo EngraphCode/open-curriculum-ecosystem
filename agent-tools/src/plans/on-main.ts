@@ -23,6 +23,4 @@ export interface OnMain {
   readonly ids: ReadonlyMap<string, string>;
   /** What its plans say, as far as today's form can hold it. */
   readonly graph: FrontMatterGraph;
-  /** Why nothing was compared, where no plan is here and no one commit of main could be told. */
-  readonly notCompared?: string;
 }

@@ -15,8 +15,8 @@ plane over the existing practice and documentation estate.
 - [graphify-oak-practice-analysis.md](../../../research/graphify-oak-practice-analysis.md)
 - [graphify-and-graph-memory-exploration.plan.md](../../../plans-backlog-2026-07/agentic-engineering-enhancements/future/graphify-and-graph-memory-exploration.plan.md)
 - [mcp_agent_guidance_provision.md](../../../research/mcp_agent_guidance_provision.md)
-- [2026-03-02-the-travelling-practice.md](../../../experience/2026-03-02-the-travelling-practice.md)
-- [2026-04-01-the-workflow-that-travels.md](../../../experience/2026-04-01-the-workflow-that-travels.md)
+- `2026-03-02-the-travelling-practice.md`
+- `2026-04-01-the-workflow-that-travels.md`
 
 ## Current Synthesis
 

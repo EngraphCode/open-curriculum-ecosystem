@@ -920,7 +920,7 @@ Run onboarding simulations against the current repository state for
 - Vision (`VISION.md`) (updated)
 - [docs/governance/README.md](../../../../docs/governance/README.md) (enhanced)
 - [.agent/README.md](../../README.md) (new)
-- [.agent/experience/HUMAN.md](../../../experience/HUMAN.md) (new)
+- `.agent/experience/HUMAN.md` (new)
 - [packages/sdks/oak-curriculum-sdk/README.md](../../../../packages/sdks/oak-curriculum-sdk/README.md) (restructured)
 - [apps/oak-curriculum-mcp-stdio/README.md] (`../../../apps/oak-curriculum-mcp-stdio/README.md`) (split)
 - [apps/oak-curriculum-mcp-streamable-http/README.md](../../../../apps/oak-curriculum-mcp-streamable-http/README.md) (split)

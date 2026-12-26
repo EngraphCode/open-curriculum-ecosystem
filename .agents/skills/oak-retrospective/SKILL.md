@@ -20,8 +20,9 @@ Imported and adapted 2026-07-20 through the inter-practice exchange
 (PDR-125; AIP-142); this estate's founding worked instance, run at owner word, is
 `.agent/reports/agentic-engineering/why-every-review-arc-hit-the-same-generator-2026-07-20.md`.
 That folder is the standing home for retrospective records in this estate
-(dated, named for the question the record answers), keeping
-`.agent/experience/` for the subjective register its README protects.
+(dated, named for the question the record answers). What the arc was like is
+for an experience file, kept where the
+[formation letter](../../../.agent/skills/checkpoint/references/formation-letter.md) is.
 Summons the modes
 ([`metacognition`](../../../.agent/skills/cognition/metacognition/SKILL-CANONICAL.md) retrospective mode +
 [`reason`](../../../.agent/skills/cognition/reason/SKILL-CANONICAL.md)) throughout; optionally summons

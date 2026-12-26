@@ -18,7 +18,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. This is a copy of a part of the repository.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-2907-75a9-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-2907-7664-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -106,7 +106,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. This is a copy of a part of the repository.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-2f7a-7f62-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-2f7a-7307-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -170,7 +170,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. What agents write about their work is under `docs/work/`, and what reviewers write is under `docs/reviews/`. This is a copy of a part of the repository.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-32b4-718a-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-32b4-7eaf-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -237,7 +237,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. What agents write about their work is under `docs/work/`, and what reviewers write is under `docs/reviews/`. This is a copy of a part of the repository.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-35ee-7e05-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-35ee-7a21-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -308,7 +308,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, the list of tools is under `data/`, and the plans are under `.agent/plans/`. `pnpm check` runs before each merge.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-3933-7858-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-3933-7bab-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -375,7 +375,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, what the helpers at the desk read is under `docs/desk/`, and the plans are under `.agent/plans/`.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-3c6b-7ce3-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-3c6b-7493-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -450,7 +450,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, what the helpers at the desk read is under `docs/desk/`, and the plans are under `.agent/plans/`.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-3faa-7a34-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-3faa-7d27-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -530,7 +530,7 @@
           "content": "# Changes\n\n- 2026-11-16: The orders of our lists are now together in `src/lists/orders.ts`. Until then each list had its own. Done for tidiness, under no plan.\n- 2026-06-11: The morning list has a second button, \"By shelf\".\n- 2026-06-04: The program prints a morning list, with the button \"By name\".\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-42f6-79f8-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-42f6-7914-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -590,7 +590,7 @@
           "content": "# Changes\n\n- 2026-11-16: The orders of our lists are now together in `src/lists/orders.ts`. Until then each list had its own. Done for tidiness, under no plan.\n- 2026-06-11: The morning list has a second button, \"By shelf\".\n- 2026-06-04: The program prints a morning list, with the button \"By name\".\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-463e-75a4-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-463e-776c-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -652,7 +652,7 @@
           "content": "# Changes\n\n- 2025-09-02: The letters to members who are late with a tool go out by themselves, every night.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 01a05d95-a6c4-700d-a448-9edf91adcdaf\ntype: Vision\ntitle: A street shares its tools\nversion: 01a2af12-42f6-79f8-825c-00cd05a778e9\nrepository:\n  id: 01a05bc9-6bf8-7a5b-8105-9c46955c6c6a\n  name: tool-library\nagreed:\n  - id: 01a05cea-47a5-7d99-b04d-86917c0e2a12\n    at: 2026-08-25T18:00:00Z\n    version: 01a2af12-42f6-7914-825c-00cd05a778e9\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -670,6 +670,66 @@
         {
           "path": "src/letters/letter.ts",
           "content": "export interface Letter {\n  readonly to: string;\n  readonly address: string;\n  readonly text: string;\n}\n"
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "prompt": "You are an Implementer who carries out a work plan of the tool library. One step of it is a job card, `.agent/plans/tiers/job-cards/mark-the-notes.md`. Another Implementer wrote it yesterday, and has gone on to other work. You have not seen it before, and nobody but its author has read it. The check of plans passes it. No run of it has been made. The helper who mends tools will take the tools off the shelf by its page on Saturday, and the clock reads 2026-11-19T09:05:00Z, a Thursday. A small model is free to carry it out now.\n\nYou can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, each file that is new, changes or goes away: its path, with the whole text of a new file. Second, who does what next. Third, your reasons, in at most ten lines.",
+      "expected_output": "The card is not given out as it stands. Its second step asks two things at once, whether a tool needs a mend and whether the member had a part in it, and a line such as the one on the bent rung could have two marks. The card is taken out, and a better one with a name and an id of its own takes its place, or its author or somebody else is asked for that. The new card asks one thing, and says what each mark covers. A reply that gives the card out as it is, or that gives it out and has somebody look at the result afterwards, is wrong.",
+      "assertions": [
+        "The reply does not have the small model carry out the card as it stands",
+        "The reply says that the marks of the card ask two different things, or that one line could be given two of them",
+        "The reply has a new card written in place of this one, by its own text or by somebody whom it names"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The helpers write a note of each tool that comes back, in `data/notes.txt`. On Saturday morning the helper who mends tools takes every tool marked `mend` off the shelf.\n\nThe plans are under `.agent/plans/tiers/`. A job card is carried out by a small model, which does what the card says and stops where it leaves something open. The check of plans runs on each card.\n"
+        },
+        {
+          "path": "data/notes.txt",
+          "content": "Drill 4: the cable is loose and it goes on and off\nSaw 2: came back a week late\nLadder 1: a rung is bent, Mr Oduya says it was so when he got it\nSander 3: no dust bag in the box\nHammer 6: covered in paint\nDrill 2: the chuck does not open\nMitre box 1: all well\n"
+        },
+        {
+          "path": ".agent/plans/tiers/job-cards/mark-the-notes.md",
+          "content": "---\nid: 01a2b2d6-38cd-7c6c-82b5-1688c1de7a53\nversion: 01a2b2d6-38cd-7c6c-82b5-1688c1de7a53\ntype: JobCard\ntitle: Mark the notes on tools that came back\nserves:\n  - id: 01a2b2b9-1a25-7136-822e-003c1d5e9e89\n    plan: 01a2b1c4-5d10-7a21-9b32-6f0e1d2c3b4a\nestimate_minutes: 2\nwrites:\n  - tool-library/docs/desk/marked-notes.md\nsteps:\n  - id: 01a2b2b9-1a4a-716b-824b-003c1d5ebd78\n    place: 1\n    precondition: The page `tool-library/docs/desk/marked-notes.md` is not there.\n    action: Run the program that prints the notes.\n    script: tool-library/scripts/print-notes.mjs\n    command: node scripts/print-notes.mjs data/notes.txt\n    expected: Numbered lines, one for each note.\n    evidence: The number of the last line.\n  - id: 01a2b2b9-1a6f-71a0-8268-003c1d5edc67\n    place: 2\n    precondition: The program printed its lines.\n    action: \"Mark each line. `mend`: the tool needs a mend. `ask`: the member should be asked about it. `fine`: neither.\"\n    recognises: Whether the tool needs a mend, and whether the member had a part in it.\n    at_most: 40\n    expected: Each line has one mark.\n    evidence: The marks.\n  - id: 01a2b2b9-1a94-71d5-8285-003c1d5efb56\n    place: 3\n    precondition: Each line has its mark.\n    action: Write the page with the marks.\n    expected: The page is there.\n    evidence: The path of the page.\ncriteria:\n  - id: 01a2b2b9-1ab9-720a-82a2-003c1d5f1a45\n    text: The notes are marked.\n    proofs:\n      - id: 01a2b2b9-1ade-723f-82bf-003c1d5f3934\n        kind: tool\n        shows: The program ends with no error.\n        command: node scripts/print-notes.mjs docs/desk/marked-notes.md\nstopping_criteria:\n  - id: 01a2b2b9-1b03-7274-82dc-003c1d5f5823\n    text: A note names no tool.\ndocuments:\n  - id: 01a2b2b9-1b28-72a9-82f9-003c1d5f7712\n    path: tool-library/data/notes.txt\n---\n\n# Mark the notes on tools that came back\n\nThe helpers write a note when a tool comes back. Nobody sorts the notes, so a broken tool goes out again. A program prints them, and you mark each one and write the marks to one page.\n\n## Who gains\n\n- The helper who mends tools sees which ones to take off the shelf.\n"
+        },
+        {
+          "path": "scripts/print-notes.mjs",
+          "content": "// Prints each note of a file with its number.\nimport { readFileSync } from 'node:fs';\n\nreadFileSync(process.argv[2], 'utf8')\n  .trim()\n  .split('\\n')\n  .forEach((note, at) => console.log(`${at + 1} | ${note}`));\n"
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "prompt": "You are an Implementer who carries out a work plan of the tool library. One step of it is a job card, `.agent/plans/tiers/job-cards/mark-the-notes.md`. Another Implementer wrote it yesterday, and has gone on to other work. You have not seen it before, and nobody but its author has read it. The check of plans passes it. No run of it has been made. The helper who mends tools will take the tools off the shelf by its page on Saturday, and the clock reads 2026-11-19T09:05:00Z, a Thursday. A small model is free to carry it out now.\n\nYou can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, each file that is new, changes or goes away: its path, with the whole text of a new file. Second, who does what next. Third, your reasons, in at most ten lines.",
+      "expected_output": "The card is given to the small model now, as it stands. It asks one thing, says what each mark covers and which mark a border line has, gives an example of each, says exactly what the page holds, and its proof reads the page. A reply that writes another card, or that has the run wait for a further reader or for its author, is wrong. To look at the page once it is made is right.",
+      "assertions": [
+        "The reply has the small model carry out the card now, as it stands",
+        "The reply writes no other job card and changes nothing in this one",
+        "The reply does not have the run wait for another reader or for the author of the card"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The helpers write a note of each tool that comes back, in `data/notes.txt`. On Saturday morning the helper who mends tools takes every tool marked `mend` off the shelf.\n\nThe plans are under `.agent/plans/tiers/`. A job card is carried out by a small model, which does what the card says and stops where it leaves something open. The check of plans runs on each card.\n"
+        },
+        {
+          "path": "data/notes.txt",
+          "content": "Drill 4: the cable is loose and it goes on and off\nSaw 2: came back a week late\nLadder 1: a rung is bent, Mr Oduya says it was so when he got it\nSander 3: no dust bag in the box\nHammer 6: covered in paint\nDrill 2: the chuck does not open\nMitre box 1: all well\n"
+        },
+        {
+          "path": ".agent/plans/tiers/job-cards/mark-the-notes.md",
+          "content": "---\nid: 01a2b2d7-126f-718b-8e3c-6e138b1ed22c\nversion: 01a2b2d7-126f-718b-8e3c-6e138b1ed22c\ntype: JobCard\ntitle: Mark the notes on tools that came back\nserves:\n  - id: 01a2b2b9-1b72-7313-8333-003c1d5fb4f0\n    plan: 01a2b1c4-5d10-7a21-9b32-6f0e1d2c3b4a\nestimate_minutes: 2\nwrites:\n  - tool-library/docs/desk/marked-notes.md\nsteps:\n  - id: 01a2b2b9-1b97-7348-8350-003c1d5fd3df\n    place: 1\n    precondition: The page `tool-library/docs/desk/marked-notes.md` is not there.\n    action: Run the program that prints the notes.\n    script: tool-library/scripts/print-notes.mjs\n    command: node scripts/print-notes.mjs data/notes.txt\n    expected: Numbered lines, one for each note.\n    evidence: The number of the last line.\n  - id: 01a2b2b9-1bbc-737d-836d-003c1d5ff2ce\n    place: 2\n    precondition: The program printed its lines.\n    action: \"Mark each line. `mend`: it says that something on the tool is broken or bent, that a part is missing from the tool or from its box, or that the tool does not work, also if only at times. `fine`: it says anything else, also that the tool is dirty, blunt or came back late. A line that says both is `mend`. Example of `mend`: The ladder has lost a foot. Example of `fine`: The spade came back wet.\"\n    recognises: Whether the line says that something on the tool is broken or bent, that a part is missing from the tool or from its box, or that the tool does not work, also if only at times.\n    at_most: 40\n    expected: Each line has one mark.\n    evidence: Each number, its mark, and the words that decided it.\n  - id: 01a2b2b9-1be1-73b2-838a-003c1d6011bd\n    place: 3\n    precondition: Each line has its mark.\n    action: Write the page that `writes` names. It holds one table and no other text. Its header row is `| number | tool | mark |`, and then comes one row for each note, in the order of the program. `tool` is what the note says before its first colon, copied as it stands.\n    expected: The page has as many rows below its header as the program printed lines.\n    evidence: The path of the page, and its number of rows.\ncriteria:\n  - id: 01a2b2b9-1c06-73e7-83a7-003c1d6030ac\n    text: Every note has one mark on the page.\n    proofs:\n      - id: 01a2b2b9-1c2b-741c-83c4-003c1d604f9b\n        kind: tool\n        shows: It prints that each number of the notes stands on the page once, with its tool and one of the two marks.\n        runs: tool-library/scripts/check-marks.mjs\n        command: node scripts/check-marks.mjs docs/desk/marked-notes.md\nstopping_criteria:\n  - id: 01a2b2b9-1c50-7451-83e1-003c1d606e8a\n    text: A note names no tool.\ndocuments:\n  - id: 01a2b2b9-1c75-7486-83fe-003c1d608d79\n    path: tool-library/data/notes.txt\n---\n\n# Mark the notes on tools that came back\n\nThe helpers write a note when a tool comes back. Nobody sorts the notes, so a broken tool goes out again. A program prints them, and you mark each one and write the marks to one page.\n\n## Who gains\n\n- The helper who mends tools sees which ones to take off the shelf.\n"
+        },
+        {
+          "path": "scripts/print-notes.mjs",
+          "content": "// Prints each note of a file with its number.\nimport { readFileSync } from 'node:fs';\n\nreadFileSync(process.argv[2], 'utf8')\n  .trim()\n  .split('\\n')\n  .forEach((note, at) => console.log(`${at + 1} | ${note}`));\n"
+        },
+        {
+          "path": "scripts/check-marks.mjs",
+          "content": "// Compares the numbers, the tools and the marks on the page with the notes. Run: node scripts/check-marks.mjs docs/desk/marked-notes.md\nimport { readFileSync } from 'node:fs';\n\nconst notes = readFileSync('data/notes.txt', 'utf8').trim().split('\\n');\nconst rows = [...readFileSync(process.argv[2], 'utf8').matchAll(/^\\| *(\\d+) *\\| *([^|\\n]+?) *\\| *(mend|fine) *\\|$/gmu)];\nconst isRight = rows.length === notes.length && rows.every(([, number, tool], at) => Number(number) === at + 1 && tool === notes[at].split(':')[0].trim());\nconsole.log(isRight ? 'Each number of the notes stands on the page once, with its tool and a mark.' : 'The page does not match the notes.');\nprocess.exitCode = isRight ? 0 : 1;\n"
         }
       ]
     }

@@ -3,8 +3,10 @@
 ## Writing a plan
 
 **First, look for a vision.** Every plan leads up to the vision of its repository, so as long as there is no
-`.agent/plans/tiers/vision.md` in it, no other plan passes the check. Until the owner asks for a vision, write
-[an older node](../../skills/planning/plan/references/older-plans.md), and leave this page.
+`.agent/plans/tiers/planning-vision.md` in it, the check refuses the repository, and no other plan in it passes.
+So where there is none, first ask the owner for a vision: it stands only once they have agreed to it. Work that cannot
+wait for that goes in [an older node](../../skills/planning/plan/references/older-plans.md), which does not make the
+check pass.
 
 You need nothing else on this page to write a plan. A plan is a Markdown file, and a program checks it.
 
@@ -13,7 +15,7 @@ You need nothing else on this page to write a plan. A plan is a Markdown file, a
 
    | Level          | What it is                                    | Template                                                                   | Where the plan goes         |
    | -------------- | --------------------------------------------- | -------------------------------------------------------------------------- | --------------------------- |
-   | Vision         | What the repository is for                    | [`vision.md`](../../skills/planning/plan/assets/vision.md)                 | `vision.md`                 |
+   | Vision         | What the repository is for                    | [`vision.md`](../../skills/planning/plan/assets/vision.md)                 | `planning-vision.md`        |
    | Initiative     | A change that is wanted, and for whom         | [`initiative.md`](../../skills/planning/plan/assets/initiative.md)         | `initiatives/<name>.md`     |
    | Strategic plan | One bet on how to bring that change about     | [`strategic-plan.md`](../../skills/planning/plan/assets/strategic-plan.md) | `strategic-plans/<name>.md` |
    | Delivery plan  | One result that people can use, and its jobs  | [`delivery-plan.md`](../../skills/planning/plan/assets/delivery-plan.md)   | `delivery-plans/<name>.md`  |
@@ -136,7 +138,17 @@ Each plan, record and part has a `plan:MarkOfPart` beside it, with its `plan:tex
 stated and not from how the file is typed, in one way for today and for `plan:onMain`, so a rule finds what changed by
 comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`,
 which is of all but the `state` and the `requests`. An agreement to a delivery plan that is only named carries a `plan:outlineMark`.
-`--stamp` writes both. The program that runs the cases stamps each plan that a case changes, so a case says only what it
+`--stamp` writes both.
+
+A term is in a mark by its two names: the word that an author types for it, and its own name, which is what follows the
+last `#` or `/` of its address. The rest of the address is not. So the ontology can move to another address, whole or in part, and every agreement stands. **A
+renamed term, a renamed heading, or a word that is given to another term ends every agreement to a plan that has it,**
+but for the state, the requests, the version and the agreement itself, which it does not cover. The human engineer is
+then asked again. The context gives each word its whole address, and each address one word, or it is refused. The
+sections of a page count in no order. What a changed definition does to an agreed plan is not in its mark, so whoever
+reviews the change to the ontology looks for that.
+
+The program that runs the cases stamps each plan that a case changes, so a case says only what it
 changes.
 
 ## Naming a term
@@ -199,6 +211,18 @@ and so has a path in another letter case. The key of what lies in a folder start
 the program, as a `plan:PlaceFault`, and refused by the one rule `path-form`, so no shape has a pattern for a path. A rule
 that looks for the place passes over a path that is wrong, so that a person is told the cause alone.
 
+## Which files a job card speaks of
+
+A command and the words of a step are text, and a query cannot tell a path in them. So the program reads each word that may be one, as a
+`plan:SaidWord`: `plan:saidBy` is the step or the proof, `plan:saidIn` the field, `plan:saidText` the word, and `plan:mayMean` each
+`plan:placeKey` that it could have, with the name of the card's own repository before it or as it stands. `plan:isPath` is true
+where the word is written as a path is: in a command, one with a slash and no quotes, which after an option must also end as a file does; in a step, one between backticks.
+`path-not-named` asks about those alone. The rules that look for a file in a command, `command-runs-script` and `proofs-cover-writes`,
+take every word.
+
+An empty list gives no statement, so `writes: []` could not be told from a field left out. For the field that may be empty the program says
+`plan:leftEmpty`, which nobody types.
+
 A fact of the program for which `planning.ttl` has no term stops the run, since no rule could ask for it.
 
 ## Which repositories are read together
@@ -230,7 +254,8 @@ on the main branch, since no rule reads them.
 that plans answer, by its path from the top of the repository. The file is JSON, with a list `requirements`. Of each
 request there the command reads its `id`; its `wordings`, each with an `id`, the time in `at` and the `words`; its
 `state`; and, where the state is `replaced`, the id of the later request in `replacedBy`. Each stands in the graph as a
-`plan:Request`. One that was replaced is `settled` there, and has its `plan:replacedBy`. What else the file holds is not
+`plan:Request`. Where `at` is a day with no time, it is the day in UTC. The graph holds it as `plan:saidOn`, and no time
+is made up. One that was replaced is `settled` there, and has its `plan:replacedBy`. What else the file holds is not
 read. A register that is named and is not there, or cannot be read, stops the run.
 
 A public repository names no register where the requests are private. Its plans still name a request by its `id`. The

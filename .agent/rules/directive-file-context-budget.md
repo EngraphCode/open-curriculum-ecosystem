@@ -52,9 +52,8 @@ A consolidation pass runs through capture surfaces in order:
 
 1. `field-notes.md` (capture)
 2. Other capture surfaces (comms events, plan bodies)
-3. `distilled.md` (refinement)
-4. `pending-graduations.md` (queue)
-5. **directives** (permanent doctrine) — gated on the 70% check
+3. `pending-graduations.md` (queue)
+4. **directives** (permanent doctrine) — gated on the 70% check
 
 Directive-file work is the final step. Earlier-stage work happens
 first; if the agent reaches the directive boundary at or above 70%

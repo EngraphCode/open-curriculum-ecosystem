@@ -22,7 +22,7 @@ still graduates to a permanent file here.
 Per [PDR-011 §The surprise-to-enforcement pipeline][pdr-011]: capture →
 distil → graduate → enforce. Collaboration-pattern instances
 follow the same path. Capture: napkin entry from a session that observed
-the pattern. Distil: cross-session entries refined into `distilled.md`.
+the pattern. Distil: a `graduate` pass states the lesson whole.
 Graduate: a stable pattern earns a permanent file in this directory. Enforce: governance via the
 [`agent-collaboration.md`](../../directives/agent-collaboration.md) directive
 or rule files in `.agent/rules/`.

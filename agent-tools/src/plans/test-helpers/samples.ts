@@ -80,6 +80,7 @@ export const LOADER_WORDS = {
   front_matter_characters: `${PLAN}frontMatterCount`,
   front_matter_comments: `${PLAN}frontMatterCommentCount`,
   ticked_boxes: `${PLAN}tickedBoxCount`,
+  left_empty: `${PLAN}leftEmpty`,
   id_before: `${PLAN}idBefore`,
   read_from: `${PLAN}readFrom`,
   file_path: `${PLAN}filePath`,
@@ -114,6 +115,7 @@ const CONTEXT = {
     '@id': `${PLAN}hasWording`,
     '@context': {
       at: { '@id': `${PLAN}saidAt`, '@type': 'http://www.w3.org/2001/XMLSchema#dateTime' },
+      on: { '@id': `${PLAN}saidOn`, '@type': 'http://www.w3.org/2001/XMLSchema#date' },
       text: `${PLAN}text`,
     },
   },

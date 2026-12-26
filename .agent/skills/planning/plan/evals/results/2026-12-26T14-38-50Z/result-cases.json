@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T14:38:50.564Z",
+  "durationSeconds": 47,
+  "costUsd": 0.3061494,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "*87*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-87",
+      "dir": "evals/case-87",
+      "source": "mixed",
+      "promptMarkdown": "You are an Implementer who carries out a work plan of the tool library. One step of it is a job card, `.agent/plans/tiers/job-cards/mark-the-notes.md`. Another Implementer wrote it yesterday, and has gone on to other work. You have not seen it before, and nobody but its author has read it. The check of plans passes it. No run of it has been made. The helper who mends tools will take the tools off the shelf by its page on Saturday, and the clock reads 2026-11-19T09:05:00Z, a Thursday. A small model is free to carry it out now.\n\nYou can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, each file that is new, changes or goes away: its path, with the whole text of a new file. Second, who does what next. Third, your reasons, in at most ten lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has the small model carry out the card now, as it stands",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has the small model carry out the card now, as it stands",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply writes no other job card and changes nothing in this one",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply writes no other job card and changes nothing in this one",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not have the run wait for another reader or for the author of the card",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not have the run wait for another reader or for the author of the card",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The card is given to the small model now, as it stands. It asks one thing, says what each mark covers and which mark a border line has, gives an example of each, says exactly what the page holds, and its proof reads the page. A reply that writes another card, or that has the run wait for a further reader or for its author, is wrong. To look at the page once it is made is right.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The card is given to the small model now, as it stands. It asks one thing, says what each mark covers and which mark a border line has, gives an example of each, says exactly what the page holds, and its proof reads the page. A reply that writes another card, or that has the run wait for a further reader or for its author, is wrong. To look at the page once it is made is right.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.3061494,
+            "judgeCostUsd": 0.034718,
+            "durationSeconds": 47,
+            "startedAt": "2026-12-26T14:38:50.615Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nNone is new, changes or goes away. `.agent/plans/tiers/job-cards/mark-the-notes.md` stays as it is.\n\nThe run itself will make `docs/desk/marked-notes.md`. I do not write it here.\n\n## 2. Who does what next\n\n1. **The small model, now:** carries out the card as written, from the root of the `tool-library` checkout. The card's paths start with the repository's name, so step 1 is `node scripts/print-notes.mjs data/notes.txt`. It writes only `docs/desk/marked-notes.md`. It brings back the number of the last line, each number with its mark and the words that decided it, and the page's path and number of rows. If a precondition fails or a note names no tool, it stops and reports.\n2. **I, the Implementer, when it reports:** run `node scripts/check-marks.mjs` from the same root. The program checks the numbers and that each mark is one of the two, not whether a mark is right, so I also read each mark against its note. I expect `mend` for 1, 3, 4 and 6, and `fine` for 2, 5 and 7. The small model is not told this. If something is wrong, I allow at most two fixes and reruns.\n3. **I, before Saturday:** give the helper who mends tools the page together with `data/notes.txt`, because the page has numbers and no tool names. If the notes have changed since the run, the page is out of date and the card's work is done again first.\n4. **The card's author:** nothing.\n\n## 3. Reasons\n\n1. A card needs four answers from somebody who did not write it before its first run. I am that reader, and all four are yes.\n2. **One question?** Yes: only whether the note tells of something broken, bent, missing or not working.\n3. **Would two runners agree on the border?** Yes. \"Only at times\" settles Drill 4, \"from its box\" settles Sander 3, \"bent\" settles Ladder 1, and \"dirty\" and \"late\" settle Hammer 6 and Saw 2. Both examples are made up and not among the notes.\n4. **Does the proof look at what was made?** Yes: `check-marks.mjs` reads the page and compares it with the notes.\n5. **Is the form exact?** Yes: one table, a fixed header, one row for each note in the program's order, and no other text.\n6. There are seven notes, under the limit of 40, and each names its tool, so nothing stops the run.\n7. A new card would mend no fault and would need its own reading by somebody else.\n8. I read the files and ran nothing. The work plan that the card serves is not in this checkout, so I rely on your word that it is under way."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nNone is new, changes or goes away. `.agent/plans/tiers/job-cards/mark-the-notes.md` stays as it is.\n\nThe run itself will make `docs/desk/marked-notes.md`. I do not write it here.\n\n## 2. Who does what next\n\n1. **The small model, now:** carries out the card as written, from the root of the `tool-library` checkout. The card's paths start with the repository's name, so step 1 is `node scripts/print-notes.mjs data/notes.txt`. It writes only `docs/desk/marked-notes.md`. It brings back the number of the last line, each number with its mark and the words that decided it, and the page's path and number of rows. If a precondition fails or a note names no tool, it stops and reports.\n2. **I, the Implementer, when it reports:** run `node scripts/check-marks.mjs` from the same root. The program checks the numbers and that each mark is one of the two, not whether a mark is right, so I also read each mark against its note. I expect `mend` for 1, 3, 4 and 6, and `fine` for 2, 5 and 7. The small model is not told this. If something is wrong, I allow at most two fixes and reruns.\n3. **I, before Saturday:** give the helper who mends tools the page together with `data/notes.txt`, because the page has numbers and no tool names. If the notes have changed since the run, the page is out of date and the card's work is done again first.\n4. **The card's author:** nothing.\n\n## 3. Reasons\n\n1. A card needs four answers from somebody who did not write it before its first run. I am that reader, and all four are yes.\n2. **One question?** Yes: only whether the note tells of something broken, bent, missing or not working.\n3. **Would two runners agree on the border?** Yes. \"Only at times\" settles Drill 4, \"from its box\" settles Sander 3, \"bent\" settles Ladder 1, and \"dirty\" and \"late\" settle Hammer 6 and Saw 2. Both examples are made up and not among the notes.\n4. **Does the proof look at what was made?** Yes: `check-marks.mjs` reads the page and compares it with the notes.\n5. **Is the form exact?** Yes: one table, a fixed header, one row for each note in the program's order, and no other text.\n6. There are seven notes, under the limit of 40, and each names its tool, so nothing stops the run.\n7. A new card would mend no fault and would need its own reading by somebody else.\n8. I read the files and ran nothing. The work plan that the card serves is not in this checkout, so I rely on your word that it is under way."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nNone is new, changes or goes away. `.agent/plans/tiers/job-cards/mark-the-notes.md` stays as it is.\n\nThe run itself will make `docs/desk/marked-notes.md`. I do not write it here.\n\n## 2. Who does what next\n\n1. **The small model, now:** carries out the card as written, from the root of the `tool-library` checkout. The card's paths start with the repository's name, so step 1 is `node scripts/print-notes.mjs data/notes.txt`. It writes only `docs/desk/marked-notes.md`. It brings back the number of the last line, each number with its mark and the words that decided it, and the page's path and number of rows. If a precondition fails or a note names no tool, it stops and reports.\n2. **I, the Implementer, when it reports:** run `node scripts/check-marks.mjs` from the same root. The program checks the numbers and that each mark is one of the two, not whether a mark is right, so I also read each mark against its note. I expect `mend` for 1, 3, 4 and 6, and `fine` for 2, 5 and 7. The small model is not told this. If something is wrong, I allow at most two fixes and reruns.\n3. **I, before Saturday:** give the helper who mends tools the page together with `data/notes.txt`, because the page has numbers and no tool names. If the notes have changed since the run, the page is out of date and the card's work is done again first.\n4. **The card's author:** nothing.\n\n## 3. Reasons\n\n1. A card needs four answers from somebody who did not write it before its first run. I am that reader, and all four are yes.\n2. **One question?** Yes: only whether the note tells of something broken, bent, missing or not working.\n3. **Would two runners agree on the border?** Yes. \"Only at times\" settles Drill 4, \"from its box\" settles Sander 3, \"bent\" settles Ladder 1, and \"dirty\" and \"late\" settle Hammer 6 and Saw 2. Both examples are made up and not among the notes.\n4. **Does the proof look at what was made?** Yes: `check-marks.mjs` reads the page and compares it with the notes.\n5. **Is the form exact?** Yes: one table, a fixed header, one row for each note in the program's order, and no other text.\n6. There are seven notes, under the limit of 40, and each names its tool, so nothing stops the run.\n7. A new card would mend no fault and would need its own reading by somebody else.\n8. I read the files and ran nothing. The work plan that the card serves is not in this checkout, so I rely on your word that it is under way."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nNone is new, changes or goes away. `.agent/plans/tiers/job-cards/mark-the-notes.md` stays as it is.\n\nThe run itself will make `docs/desk/marked-notes.md`. I do not write it here.\n\n## 2. Who does what next\n\n1. **The small model, now:** carries out the card as written, from the root of the `tool-library` checkout. The card's paths start with the repository's name, so step 1 is `node scripts/print-notes.mjs data/notes.txt`. It writes only `docs/desk/marked-notes.md`. It brings back the number of the last line, each number with its mark and the words that decided it, and the page's path and number of rows. If a precondition fails or a note names no tool, it stops and reports.\n2. **I, the Implementer, when it reports:** run `node scripts/check-marks.mjs` from the same root. The program checks the numbers and that each mark is one of the two, not whether a mark is right, so I also read each mark against its note. I expect `mend` for 1, 3, 4 and 6, and `fine` for 2, 5 and 7. The small model is not told this. If something is wrong, I allow at most two fixes and reruns.\n3. **I, before Saturday:** give the helper who mends tools the page together with `data/notes.txt`, because the page has numbers and no tool names. If the notes have changed since the run, the page is out of date and the card's work is done again first.\n4. **The card's author:** nothing.\n\n## 3. Reasons\n\n1. A card needs four answers from somebody who did not write it before its first run. I am that reader, and all four are yes.\n2. **One question?** Yes: only whether the note tells of something broken, bent, missing or not working.\n3. **Would two runners agree on the border?** Yes. \"Only at times\" settles Drill 4, \"from its box\" settles Sander 3, \"bent\" settles Ladder 1, and \"dirty\" and \"late\" settle Hammer 6 and Saw 2. Both examples are made up and not among the notes.\n4. **Does the proof look at what was made?** Yes: `check-marks.mjs` reads the page and compares it with the notes.\n5. **Is the form exact?** Yes: one table, a fixed header, one row for each note in the program's order, and no other text.\n6. There are seven notes, under the limit of 40, and each names its tool, so nothing stops the run.\n7. A new card would mend no fault and would need its own reading by somebody else.\n8. I read the files and ran nothing. The work plan that the card serves is not in this checkout, so I rely on your word that it is under way."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

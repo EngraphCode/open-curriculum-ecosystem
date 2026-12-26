@@ -30,7 +30,7 @@ import {
   type CommandResult,
   type CouldNotRunError,
 } from './command-result.js';
-import { gather, mayHaveNone, type Gathered } from './gather.js';
+import { gather, type Gathered } from './gather.js';
 import { inOrder } from './in-order.js';
 import { repositoryLists } from './list-facts.js';
 import { planWordsOf } from './plan-words.js';
@@ -159,8 +159,6 @@ async function checkGathered(
     : report(checked.value, { lists, main }, asked, input);
 }
 
-const NO_PLANS = `This repository has no plans in \`${OWN_ROOT.folder}\`, nor anywhere else. For another repository's, give \`--root <repository>=<whole path>\`.`;
-
 async function runOver(asked: Asked, input: PlansCommandInput): Promise<CommandResult> {
   const files = await readOntologyFiles(input.cwd, input.fileSystem);
   const ontology = files.ok ? readOntology(files.value) : files;
@@ -179,16 +177,7 @@ async function runOver(asked: Asked, input: PlansCommandInput): Promise<CommandR
   if (!gathered.ok) {
     return couldNotRun(gathered.error);
   }
-  const { plans, lists, main } = gathered.value;
-  // Plans that main had and that are all gone are held to the rules, as one that is gone is.
-  const isNoneOnMain = main.every(({ graph }) => graph.pages.size + graph.leftOut.length === 0);
-  return mayHaveNone(asked.roots) && plans.plans.length === 0 && isNoneOnMain
-    ? {
-        exitCode: 0,
-        output: [NO_PLANS, ...printLists(lists), ...printAlone(lists), ...printMain(main)],
-        errors: [],
-      }
-    : checkGathered(gathered.value, ontology.value, asked, input);
+  return checkGathered(gathered.value, ontology.value, asked, input);
 }
 
 /** Run over the roots that are asked for, or over the plans of the repository itself. */

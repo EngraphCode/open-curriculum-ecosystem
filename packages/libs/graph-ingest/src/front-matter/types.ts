@@ -45,6 +45,11 @@ export interface FrontMatterOptions {
    * gives. Such a link is no fault here, so whoever reads the graph has to say that it leads nowhere.
    */
   readonly mayLeadOutside?: ReadonlySet<string>;
+  /**
+   * The fields at the top of a file, by the word that is typed, that may be an empty list. A graph
+   * has no statement for one, so its word is given as `left_empty`. Any other empty list is a fault.
+   */
+  readonly mayBeEmpty?: ReadonlySet<string>;
 }
 
 /** Where a subject was written. */

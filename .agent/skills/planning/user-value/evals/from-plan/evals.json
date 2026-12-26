@@ -22,7 +22,7 @@
           "content": "# Bench workshops\n\nMembers of the woodwork club book a bench at an evening workshop and learn from a tutor. There are ten benches. Members book at the desk or on the website. The code of the website is not in this copy.\n\nThe person who runs the workshops decides what is done. The plans are under `.agent/plans/tiers/`, and `docs/` holds what else is written down.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 415a69da-f618-4a37-ae0a-873222b6aa52\ntype: Vision\ntitle: Anybody in town can learn to work with wood\nrepository: bench-workshops\nreviews:\n  - perspective: Do the words still say what the club is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# Anybody in town can learn to work with wood\n\nThe club has the benches, the tools and the tutors that few homes have.\n\n## The vision\n\nAnybody in town who wants to work with wood learns it here, from somebody who knows how.\n"
         },
         {
@@ -61,7 +61,7 @@
           "content": "# Bench workshops\n\nMembers of the woodwork club book a bench at an evening workshop and learn from a tutor. There are ten benches. Members book at the desk or on the website. The code of the website is not in this copy.\n\nThe person who runs the workshops decides what is done. The plans are under `.agent/plans/tiers/`, and `docs/` holds what else is written down.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: 415a69da-f618-4a37-ae0a-873222b6aa52\ntype: Vision\ntitle: Anybody in town can learn to work with wood\nrepository: bench-workshops\nreviews:\n  - perspective: Do the words still say what the club is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# Anybody in town can learn to work with wood\n\nThe club has the benches, the tools and the tutors that few homes have.\n\n## The vision\n\nAnybody in town who wants to work with wood learns it here, from somebody who knows how.\n"
         },
         {

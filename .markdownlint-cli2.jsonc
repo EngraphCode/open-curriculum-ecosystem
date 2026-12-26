@@ -30,7 +30,6 @@
     ".agent/analysis/**",
     ".agent/archive/**",
     ".agent/evaluations/**",
-    ".agent/experience/**",
     ".agent/hooks/**",
     ".agent/milestones/**",
     ".agent/proposals/**",

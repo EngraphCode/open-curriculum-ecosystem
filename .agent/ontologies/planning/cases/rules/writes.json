@@ -2,7 +2,7 @@
   "texts": {
     "the page that the list writes": "  - example/shelf/list.md\n",
     "the guide that a job writes": "  - example/docs/guide.md\n",
-    "how long the card takes": "estimate_minutes: 2\n"
+    "how long the card takes": "estimate_minutes: 2\nwrites: []\n"
   },
   "steps": {
     "the sign does not wait for the list, and stands in the same stage": [
@@ -569,6 +569,246 @@
       ]
     },
     {
+      "rule": "card-writes-files",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "place": "example/shelf/"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - example/shelf\n  - example/docs\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\nwrites: []\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - example/shelf\n  - example/docs\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\nwrites: []\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/docs/\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node scripts/pairs.ts --count docs/\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/job-cards/which-names.md",
+              "to": "example/job-cards/other.md",
+              "title": "Find which pages are lost"
+            },
+            {
+              "in": "example/job-cards/other.md",
+              "from": "estimate_minutes: 2\nwrites: []\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/docs/*/\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - example/shelf\n  - example/docs\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\nwrites: []\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/docs/\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node scripts/pairs.ts --count docs/\n"
+            }
+          ],
+          "also": [
+            "path-form at example/job-cards/other.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - example/shelf\n  - example/docs\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "estimate_minutes: 2\nwrites: []\n",
+            "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/labels.md\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "proofs-cover-writes",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\nwrites: []\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node scripts/pairs.ts --count\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - example/shelf\n  - example/docs\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\nwrites: []\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n  - example/docs/guide.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\nwrites: []\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node scripts/pairs.ts --count\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node scripts/pairs.ts shelf/list.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/job-cards/which-names.md",
+              "to": "example/job-cards/other.md",
+              "title": "Find which pages are lost"
+            },
+            {
+              "in": "example/job-cards/other.md",
+              "from": "estimate_minutes: 2\nwrites: []\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/docs/*\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - example/shelf\n  - example/docs\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\nwrites: []\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node scripts/pairs.ts --count\n"
+            }
+          ],
+          "also": [
+            "path-form at example/job-cards/other.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "estimate_minutes: 2\nwrites: []\n",
+            "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        command: node scripts/pairs.ts --count shelf\n",
+            "to": "        command: node scripts/pairs.ts --file=shelf/list.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - example/shelf\n  - example/docs\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "estimate_minutes: 2\nwrites: []\n",
+            "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n  - example/docs/guide.md\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        command: node scripts/pairs.ts --count shelf\n",
+            "to": "        command: node scripts/pairs.ts --count shelf\n      - id: {new1}\n        kind: tool\n        shows: The guide is whole.\n        command: node scripts/pairs.ts 'docs/guide.md'\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - example/shelf\n  - example/docs\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "estimate_minutes: 2\nwrites: []\n",
+            "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n  - example/docs/guide.md\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        command: node scripts/pairs.ts --count shelf\n",
+            "to": "        command: node scripts/pairs.ts .\n"
+          }
+        ]
+      ]
+    },
+    {
       "rule": "card-writes-within",
       "refused": [
         {
@@ -578,7 +818,7 @@
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
-              "from": "estimate_minutes: 2\n",
+              "from": "estimate_minutes: 2\nwrites: []\n",
               "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/labels.md\n"
             }
           ]
@@ -597,6 +837,11 @@
               "in": "example/job-cards/which-names.md",
               "from": "{{how long the card takes}}",
               "to": "estimate_minutes: 2\nwrites:\n  - example/shelfmark.md\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node scripts/pairs.ts --count shelfmark.md\n"
             }
           ]
         }
@@ -605,7 +850,7 @@
         [
           {
             "in": "example/job-cards/which-names.md",
-            "from": "estimate_minutes: 2\n",
+            "from": "estimate_minutes: 2\nwrites: []\n",
             "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
           }
         ],
@@ -628,12 +873,13 @@
       "refused": [
         {
           "at": [
-            "example/job-cards/which-names.md"
+            "example/job-cards/which-names.md",
+            "example/job-cards/other.md"
           ],
           "changes": [
             {
               "in": "example/job-cards/which-names.md",
-              "from": "estimate_minutes: 2\n",
+              "from": "estimate_minutes: 2\nwrites: []\n",
               "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
             },
             {
@@ -645,61 +891,8 @@
         },
         {
           "at": [
-            "example/job-cards/which-names.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "{{the page that the list writes}}",
-              "to": "  - example/shelf\n"
-            },
-            {
-              "in": "example/job-cards/which-names.md",
-              "from": "{{how long the card takes}}",
-              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
-            },
-            {
-              "copy": "example/job-cards/which-names.md",
-              "to": "example/job-cards/other.md",
-              "title": "Find which tools are broken"
-            },
-            {
-              "in": "example/job-cards/other.md",
-              "from": "  - example/shelf/list.md\n",
-              "to": "  - example/shelf\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "{{the page that the list writes}}",
-              "to": "  - example/shelf\n"
-            },
-            {
-              "in": "example/job-cards/which-names.md",
-              "from": "{{how long the card takes}}",
-              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf\n"
-            },
-            {
-              "copy": "example/job-cards/which-names.md",
-              "to": "example/job-cards/other.md",
-              "title": "Find which tools are lost"
-            },
-            {
-              "in": "example/job-cards/other.md",
-              "from": "  - example/shelf\n",
-              "to": "  - example/shelf/list.md\n"
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/job-cards/which-names.md"
+            "example/job-cards/which-names.md",
+            "example/job-cards/other.md"
           ],
           "changes": [
             {
@@ -710,7 +903,7 @@
             {
               "copy": "example/job-cards/which-names.md",
               "to": "example/job-cards/other.md",
-              "title": "Find which tools are lost"
+              "title": "Find which tools are wanted"
             },
             {
               "in": "example/job-cards/other.md",
@@ -724,8 +917,13 @@
         [
           {
             "in": "example/job-cards/which-names.md",
-            "from": "estimate_minutes: 2\n",
+            "from": "estimate_minutes: 2\nwrites: []\n",
             "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        command: node scripts/pairs.ts --count shelf\n",
+            "to": "        command: node scripts/pairs.ts --count shelf docs\n"
           },
           {
             "copy": "example/job-cards/which-names.md",
@@ -888,8 +1086,13 @@
             },
             {
               "in": "example/job-cards/other.md",
-              "from": "estimate_minutes: 2\n",
+              "from": "estimate_minutes: 2\nwrites: []\n",
               "to": "estimate_minutes: 2\nwrites:\n  - example/new/page.md\n"
+            },
+            {
+              "in": "example/job-cards/other.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node scripts/pairs.ts --count new\n"
             }
           ]
         },

@@ -451,16 +451,15 @@ command — is identical to the pre-PDR-007 flow.
 
 ### Graduation ladder under the new shape
 
-The knowledge-loop ladder (field notes → distilled → patterns / ADRs /
+The knowledge-loop ladder (field notes → patterns / ADRs /
 principles) gains one clarified step at the top:
 
 ```text
 field notes (ephemeral)
-  → distilled (settled, local)
-    → memory/patterns (repo-specific patterns)    [local pool]
-         → practice-core/patterns (universal)      [graduates on criterion]
-    → host ADRs (local architectural decisions)
-    → practice-core/decision-records (portable governance) [graduates via PDR]
+  → memory/patterns (repo-specific patterns)    [local pool]
+       → practice-core/patterns (universal)      [graduates on criterion]
+  → host ADRs (local architectural decisions)
+  → practice-core/decision-records (portable governance) [graduates via PDR]
 ```
 
 The move into `practice-core/patterns/` is the last step for patterns

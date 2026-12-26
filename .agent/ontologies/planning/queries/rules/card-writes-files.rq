@@ -1,0 +1,15 @@
+# Looks for a folder among the places that a job card changes.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:JobCard ;
+    plan:writes ?where .
+  ?place plan:placeName ?where .
+  FILTER NOT EXISTS { ?fault plan:faultOf ?subject ; plan:faultIn ?place }
+  OPTIONAL { ?place plan:foundAs ?found }
+  FILTER(STRENDS(COALESCE(?found, ?where), "/"))
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("`", ?where, "` is a folder, and a job card names each file that it changes. Name the files.") AS ?message)
+}

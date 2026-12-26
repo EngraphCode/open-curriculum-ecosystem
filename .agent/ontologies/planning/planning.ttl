@@ -36,7 +36,7 @@ plan:Vision a owl:Class ;
   rdfs:label "Vision"@en ;
   skos:definition "What a repository is for: standing inspiration and guidance, simple and bold. It holds no bets. It is clear and understandable, and it communicates well with the right audience in the right way."@en ;
   rdfs:subClassOf plan:Plan ;
-  plan:filePattern "^vision[.]md$" ;
+  plan:filePattern "^planning-vision[.]md$" ;
   plan:maxLines 30 ;
   plan:maxCharacters 1500 ;
   plan:maxFrontMatter 1000 .
@@ -86,7 +86,7 @@ plan:WorkPlan a owl:Class ;
 plan:JobCard a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7186-880b-cba9e776808b" ;
   rdfs:label "Job card"@en ;
-  skos:definition "A closed list of steps for near-deterministic work: something to recognise, and nothing to choose, so that whoever runs it needs no judgement of their own. It is decision complete and action complete: whoever runs it needs only the card and what it names, chooses nothing and starts nobody. Nothing in it is ever changed but its `state`, and it is replaced by another card."@en ;
+  skos:definition "A closed list of steps for near-deterministic work: one thing to recognise, and nothing to choose, so that whoever runs it needs no judgement of their own. It is decision complete and action complete: whoever runs it needs only the card and what it names, chooses nothing and starts nobody. Nothing in it is ever changed but its `state`, and it is replaced by another card."@en ;
   rdfs:subClassOf plan:Plan ;
   plan:filePattern "^job-cards/[^/]+[.]md$" ;
   plan:maxLines 60 ;
@@ -239,7 +239,7 @@ plan:Request a owl:Class ;
 plan:Wording a owl:Class ;
   dcterms:identifier "01a2b0de-6d9b-7947-8876-9b4671e40b25" ;
   rdfs:label "Wording"@en ;
-  skos:definition "One saying of a request, word for word, with its time."@en ;
+  skos:definition "One saying of a request, word for word, with its time, or with its day where no time is known."@en ;
   rdfs:subClassOf plan:Part .
 
 plan:Rule a owl:Class ;
@@ -557,7 +557,7 @@ plan:hasDecisionRecord a owl:ObjectProperty ;
   dcterms:identifier "01a2aea2-f82b-7fe8-a139-27b690f7e859" ;
   rdfs:label "decision records"@en ;
   skos:definition "A decision record that the plan relies on."@en ;
-  rdfs:domain plan:Plan ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:RecordLink ;
   rdfs:subPropertyOf plan:holds ;
   skos:example "- record: ..." .
@@ -817,7 +817,7 @@ plan:hasTheme a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b9a-7146-a5d4-f27476e71197" ;
   rdfs:label "themes"@en ;
   skos:definition "An area of concern that does not end, by its name on the list of themes of the plan's repository."@en ;
-  rdfs:domain plan:Plan ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range skos:Concept ;
   skos:example "- practice-and-estate" .
 
@@ -838,7 +838,7 @@ plan:workKind a owl:ObjectProperty ;
 plan:proofKind a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b9b-78a8-895b-d20b3f285d50" ;
   rdfs:label "kind of proof"@en ;
-  skos:definition "The means of the proof."@en ;
+  skos:definition "The means of the proof. On a job card it is one that a program gives: `test`, `lint` or `tool`."@en ;
   rdfs:domain plan:Proof ;
   rdfs:range plan:ProofKind .
 
@@ -913,7 +913,7 @@ plan:estimateMinutes a owl:DatatypeProperty ;
 plan:writes a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-7d20-aa30-20f0907e9e3b" ;
   rdfs:label "writes"@en ;
-  skos:definition "A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed."@en ;
+  skos:definition "A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed. A job card names files only, and says `writes: []` where it changes none."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range xsd:string ;
   skos:example "- open-curriculum-ecosystem/docs/guide.md" .
@@ -975,6 +975,14 @@ plan:saidAt a owl:DatatypeProperty ;
   rdfs:domain plan:Wording ;
   rdfs:range xsd:dateTime .
 
+plan:saidOn a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b321-db85-7c3b-8144-a90146760626" ;
+  rdfs:label "on"@en ;
+  skos:definition "The day on which it was said, where the record of the words gives no time."@en ;
+  skos:scopeNote "It is the day in UTC, with no zone. It takes the place of the time, which is not known. No time is made up for it, and no midnight."@en ;
+  rdfs:domain plan:Wording ;
+  rdfs:range xsd:date .
+
 plan:precondition a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9d-7d9f-807d-189585c57b96" ;
   rdfs:label "precondition"@en ;
@@ -1011,13 +1019,29 @@ plan:recognises a owl:DatatypeProperty ;
   rdfs:range xsd:string ;
   skos:example "A sentence that speaks of tests, in whatever words." .
 
+plan:atMost a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b2b3-e13f-7609-8b64-0c9c5382000d" ;
+  rdfs:label "at most"@en ;
+  skos:definition "The greatest number of things that the agent goes through in the step that recognises something, chosen by whoever writes the card. Where there are more, the run stops before one is judged."@en ;
+  rdfs:domain plan:Step ;
+  rdfs:range xsd:integer ;
+  skos:example "40" .
+
 plan:script a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9d-71ae-b25b-2c7b2527f115" ;
   rdfs:label "script"@en ;
-  skos:definition "The program that does the exact part of the step, as its repository and its path from there."@en ;
+  skos:definition "The program that does the exact part of the step, as its repository and its path from there. The step's `command` runs it."@en ;
   rdfs:domain plan:Step ;
   rdfs:range xsd:string ;
   skos:example "open-curriculum-ecosystem/agent-tools/src/bin/plans.ts" .
+
+plan:command a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b2c5-d84f-7fbd-8a07-4bebcde8f728" ;
+  rdfs:label "command"@en ;
+  skos:definition "The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Step plan:Proof ) ] ;
+  rdfs:range xsd:string ;
+  skos:example "node scripts/count-pairs.mjs notes/pairs.md" .
 
 # ---------------- the sections of a page
 
@@ -1144,7 +1168,7 @@ plan:markOf a owl:ObjectProperty ;
 plan:textMark a owl:DatatypeProperty ;
   dcterms:identifier "01a2b00e-29db-7523-8ac3-84dc857255ea" ;
   rdfs:label "text mark"@en ;
-  skos:definition "Fifteen hexadecimal digits of the SHA-256 of what is stated. For a plan its own `id`, `version` and `agreed` are left out, and its parts are in it. For a part its own `id` is left out, and a part that it holds is there by its id alone."@en ;
+  skos:definition "Fifteen hexadecimal digits of the SHA-256 of what is stated. For a plan its own `id`, `version` and `agreed` are left out, and its parts are in it. For a part its own `id` is left out, and a part that it holds is there by its id alone. A term is there by the word that an author types for it and by its own name in the ontology, without the rest of its address, so a term that only moves to another address changes no mark. The sections count in no order."@en ;
   rdfs:domain plan:MarkOfPart ;
   rdfs:range xsd:string .
 
@@ -1182,6 +1206,13 @@ plan:tickedBoxCount a owl:DatatypeProperty ;
   skos:definition "The number of boxes that the page shows as ticked, in a list, in a table or in any other text. One in code, or in the address of a link, is not shown as a box."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:integer .
+
+plan:leftEmpty a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b2c5-d84f-7225-88af-d90f6cc3e22e" ;
+  rdfs:label "left empty"@en ;
+  skos:definition "A field that the front matter gives as an empty list, by its word. Only `writes` may be one, for work that changes no file."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:WorkPlan plan:JobCard ) ] ;
+  rdfs:range xsd:string .
 
 plan:idBefore a owl:DatatypeProperty ;
   dcterms:identifier "01a2aea2-f830-7ddf-be66-8ae2cc960666" ;
@@ -1371,6 +1402,46 @@ plan:placeFault a owl:DatatypeProperty ;
   rdfs:label "place fault"@en ;
   skos:definition "On which line the wrong path is, what is wrong with it, and what to write."@en ;
   rdfs:domain plan:PlaceFault ;
+  rdfs:range xsd:string .
+
+plan:SaidWord a owl:Class ;
+  dcterms:identifier "01a2b2c5-d84f-794c-8607-1cc5cc122be5" ;
+  rdfs:label "Said word"@en ;
+  skos:definition "A word in a command, or between backticks in what a step says, that may speak of a file or a folder. The program says it."@en .
+
+plan:saidBy a owl:ObjectProperty ;
+  dcterms:identifier "01a2b2c5-d84f-7a55-9144-6cc719c836c1" ;
+  rdfs:label "said by"@en ;
+  skos:definition "The step or the proof that has the word."@en ;
+  rdfs:domain plan:SaidWord ;
+  rdfs:range owl:Thing .
+
+plan:saidIn a owl:ObjectProperty ;
+  dcterms:identifier "01a2b2c5-d84f-75ce-b924-ad3d88539975" ;
+  rdfs:label "said in"@en ;
+  skos:definition "The field that has the word."@en ;
+  rdfs:domain plan:SaidWord ;
+  rdfs:range rdf:Property .
+
+plan:saidText a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b2c5-d84f-7256-82ae-4e262cb7cbcd" ;
+  rdfs:label "said text"@en ;
+  skos:definition "The word, without its quotes."@en ;
+  rdfs:domain plan:SaidWord ;
+  rdfs:range xsd:string .
+
+plan:isPath a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b2c5-d84f-7875-bb10-69544b6b988f" ;
+  rdfs:label "is path"@en ;
+  skos:definition "Whether the word is written as a path is. Any other word may name a file too, such as the value of an option."@en ;
+  rdfs:domain plan:SaidWord ;
+  rdfs:range xsd:boolean .
+
+plan:mayMean a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b2c5-d84f-7066-b694-8438a752ac7f" ;
+  rdfs:label "may mean"@en ;
+  skos:definition "A place that the word may mean, in the form of a place key. A word that no card can name as a place has none."@en ;
+  rdfs:domain plan:SaidWord ;
   rdfs:range xsd:string .
 
 plan:onMain a sd:Graph ;
@@ -1713,6 +1784,10 @@ plan:runsStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7487-bcaf-3677
   plan:fieldName "`runs` of a proof" ;
   plan:staysBecause "The file was there when the plan was accepted." ;
   plan:whenLate "The path of a file that has moved or gone since stays too: git shows where it went. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
+plan:commandStays a plan:Staying ; dcterms:identifier "01a2b2ce-c411-7a99-b60a-0b4ac54b7d3d" ; plan:ofProperty plan:command ; plan:staysFrom plan:onceEnded ;
+  plan:fieldName "`command` of a proof" ;
+  plan:staysBecause "The plan was accepted by what this command gave." ;
+  plan:whenLate "A command that would not run now stays too. If the work misses what was promised, open the plan again where its `state` allows that. If something else is wanted now, write a new plan." .
 
 # Never. What another rule holds it to is said here.
 
@@ -1804,6 +1879,8 @@ plan:frontMatterCommentCountStays a plan:Staying ; dcterms:identifier "01a2b15f-
   plan:staysBecause "The program counts it." .
 plan:tickedBoxCountStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-743c-a955-03e086127bcd" ; plan:ofProperty plan:tickedBoxCount ; plan:staysFrom plan:never ;
   plan:staysBecause "The program counts it." .
+plan:leftEmptyStays a plan:Staying ; dcterms:identifier "01a2b2ce-c411-752b-aecb-b7b8712773eb" ; plan:ofProperty plan:leftEmpty ; plan:staysFrom plan:never ;
+  plan:staysBecause "The files that a job changes are found as it is done." .
 plan:idBeforeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7a8b-948e-a20b84ab77cc" ; plan:ofProperty plan:idBefore ; plan:staysFrom plan:never ;
   plan:staysBecause "The program finds it in git." .
 plan:readFromStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-718c-8861-9e30b1cf409f" ; plan:ofProperty plan:readFrom ; plan:staysFrom plan:never ;

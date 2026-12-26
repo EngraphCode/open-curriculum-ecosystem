@@ -105,7 +105,6 @@ to next session.
 ## Related
 
 - Captured in platform memory: `feedback_worktree_isolation_unreliable.md`.
-- Prior framing in [`distilled.md § Multi-agent collaboration`](../distilled.md#multi-agent-collaboration).
 - Subagent transcript recovery (when a worker has exhausted credits
   but still has a valid trace): platform memory
   `feedback_subagent_transcript_recovery.md`.

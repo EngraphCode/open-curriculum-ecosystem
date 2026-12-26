@@ -7,6 +7,7 @@ import { readOntology } from '../build-graph.js';
 import { ontologyFiles as samples } from '../test-helpers/samples.js';
 import { PLAN } from '../vocabulary.js';
 import type { Change } from './case-form.js';
+import { putIdsOfFiles } from './case-text.js';
 import { layCase, type LaidCase } from './lay-case.js';
 
 const AGREED_WORD = `"agreed":{"@id":"${PLAN}hasAgreement"}`;
@@ -193,5 +194,21 @@ describe('a case', () => {
     const laid = await layCase(ground, [change], readOntology);
 
     expect(!laid.ok && laid.error).toContain(said);
+  });
+});
+
+describe('the id of a file, as a case names it', () => {
+  const said = `at {id of ${A}}`;
+
+  it('is that of the plan that the file held on main, where the plan is gone today', async () => {
+    const { plans, main } = await lay({ mainHeldThis: true }, { remove: A });
+
+    expect(putIdsOfFiles(said, [...plans, ...main])).toBe(
+      'at 01900000-0000-7000-8000-00000000000a',
+    );
+  });
+
+  it('stays as it is typed where no plan has the file, so that the case fails by its name', () => {
+    expect(putIdsOfFiles(said, [])).toBe(said);
   });
 });

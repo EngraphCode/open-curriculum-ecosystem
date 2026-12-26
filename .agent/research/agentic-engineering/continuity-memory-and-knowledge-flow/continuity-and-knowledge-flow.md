@@ -17,9 +17,9 @@ doctrine moving across sessions and eventually into permanent surfaces.
 
 ## Reflective Sources
 
-- [2026-04-01-the-workflow-that-travels.md](../../../experience/2026-04-01-the-workflow-that-travels.md)
-- [2026-02-22-document-hierarchy-and-the-consolidation-practice.md](../../../experience/2026-02-22-document-hierarchy-and-the-consolidation-practice.md)
-- [2026-03-23-deep-practice-integration.md](../../../experience/2026-03-23-deep-practice-integration.md)
+- `2026-04-01-the-workflow-that-travels.md`
+- `2026-02-22-document-hierarchy-and-the-consolidation-practice.md`
+- `2026-03-23-deep-practice-integration.md`
 
 ## Staged and Planning Sources
 
