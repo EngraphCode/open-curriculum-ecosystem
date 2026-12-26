@@ -14,13 +14,14 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 | The work                                           | What it points to                                                                  |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | One repair, or the answer to one advisory          | A work plan that `restores`                                                        |
+| A repair of closed steps, of two minutes at most   | A job card that `restores`, with a `state`: `open`, then `done`                    |
 | A repair too large for one work plan               | A delivery plan that `restores`. Its work plans serve it                           |
 | Maintenance that a live plan's own work needs      | An ordinary work plan, which `serves` that delivery plan                           |
 | A batch of maintenance the size of a delivery plan | A delivery plan that `serves` the strategic plan that it keeps, while that is open |
 | Other maintenance of one thing                     | A work plan that `restores`                                                        |
 
 - **`restores` names one thing, by its `id`:** as `criterion`, one of a strategic plan that has been accepted, since the plan is `done` or a delivery plan that is `done` advanced the criterion; or as `thing`, a thing in use. A thing in use has a file of its own, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`.
-- **A job card** for a step of a work plan that `restores` serves that work plan.
+- **A job card** for a step of a work plan that `restores` serves that work plan. A card that is a repair by itself can hold no `agreed`, so it is no maintenance of a thing in use. The reviewer looks whether it hides new work, or is one job cut into several.
 - **A batch of maintenance** counts against the appetite of the strategic plan that it serves, with no recorded advance. It need not name a criterion in `advances`.
 - **Upkeep bigger than one delivery plan** goes to the owner. There is no standing initiative or plan for upkeep.
 

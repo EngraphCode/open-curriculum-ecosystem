@@ -212,14 +212,15 @@
           "changes": [
             {
               "ontology": "planning.ttl",
-              "from": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The critical advisory, by its number or its address on a public list of advisories.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;\n  rdfs:range xsd:string ;\n  skos:example \"https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\" .",
+              "from": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The critical advisory, by its number or its address on a public list of advisories.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;\n  rdfs:range xsd:string ;\n  skos:example \"https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\" .",
               "to": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The critical advisory, by its number or its address on a public list of advisories.\"@en ;\n  rdfs:range xsd:string ;\n  skos:example \"https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\" ."
             }
           ],
           "also": [
             "ontology-version at all plans",
             "closed-lists-match at in no plan (https://example.org/oce/planning-shapes#delivery-plan-no-other)",
-            "closed-lists-match at in no plan (https://example.org/oce/planning-shapes#work-plan-no-other)"
+            "closed-lists-match at in no plan (https://example.org/oce/planning-shapes#work-plan-no-other)",
+            "closed-lists-match at in no plan (https://example.org/oce/planning-shapes#job-card-no-other)"
           ]
         },
         {
@@ -229,8 +230,8 @@
           "changes": [
             {
               "ontology": "planning.ttl",
-              "from": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The critical advisory, by its number or its address on a public list of advisories.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;\n  rdfs:range xsd:string ;\n  skos:example \"https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\" .",
-              "to": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The critical advisory, by its number or its address on a public list of advisories.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;\n  rdfs:comment \"None\" ;\n  skos:example \"https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\" ."
+              "from": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The critical advisory, by its number or its address on a public list of advisories.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;\n  rdfs:range xsd:string ;\n  skos:example \"https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\" .",
+              "to": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The critical advisory, by its number or its address on a public list of advisories.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;\n  rdfs:comment \"None\" ;\n  skos:example \"https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\" ."
             }
           ],
           "also": [
@@ -598,8 +599,8 @@
           "changes": [
             {
               "ontology": "job-card.ttl",
-              "from": "plan:hasTheme plan:serves plan:estimateMinutes plan:writes plan:hasStep",
-              "to": "plan:hasTheme plan:serves plan:estimateMinutes plan:hasStep"
+              "from": "plan:hasTheme plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasStep",
+              "to": "plan:hasTheme plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:hasStep"
             },
             {
               "stampOntology": true
@@ -613,8 +614,8 @@
           "changes": [
             {
               "ontology": "job-card.ttl",
-              "from": "plan:hasTheme plan:serves plan:estimateMinutes plan:writes plan:hasStep",
-              "to": "plan:serves plan:estimateMinutes plan:writes plan:hasStep"
+              "from": "plan:hasTheme plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasStep",
+              "to": "plan:state plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasStep"
             },
             {
               "stampOntology": true
@@ -1135,8 +1136,7 @@
       "refused": [
         {
           "at": [
-            "all plans",
-            "in no plan (https://example.org/oce/planning#open)"
+            "all plans"
           ],
           "changes": [
             {
@@ -1232,8 +1232,8 @@
           "changes": [
             {
               "ontology": "planning.ttl",
-              "from": "plan:open a plan:WorkPlanState ;\n",
-              "to": "plan:paused a plan:State ;\n  dcterms:identifier \"01a2afb0-1f3e-7c55-9a41-6d2b8e07c913\" ;\n  rdfs:label \"paused\"@en ;\n  skos:definition \"Put aside for a while.\"@en .\n\nplan:open a plan:WorkPlanState ;\n"
+              "from": "plan:open a plan:WorkPlanState , plan:JobCardState ;\n",
+              "to": "plan:paused a plan:State ;\n  dcterms:identifier \"01a2afb0-1f3e-7c55-9a41-6d2b8e07c913\" ;\n  rdfs:label \"paused\"@en ;\n  skos:definition \"Put aside for a while.\"@en .\n\nplan:open a plan:WorkPlanState , plan:JobCardState ;\n"
             },
             {
               "stampOntology": true
@@ -1245,8 +1245,8 @@
         [
           {
             "ontology": "planning.ttl",
-            "from": "plan:open a plan:WorkPlanState ;\n",
-            "to": "plan:paused a plan:WorkPlanState , plan:StartedState ;\n  dcterms:identifier \"01a2afb0-1f3e-7c55-9a41-6d2b8e07c913\" ;\n  rdfs:label \"paused\"@en ;\n  skos:definition \"Put aside for a while.\"@en .\n\nplan:open a plan:WorkPlanState ;\n"
+            "from": "plan:open a plan:WorkPlanState , plan:JobCardState ;\n",
+            "to": "plan:paused a plan:WorkPlanState , plan:StartedState ;\n  dcterms:identifier \"01a2afb0-1f3e-7c55-9a41-6d2b8e07c913\" ;\n  rdfs:label \"paused\"@en ;\n  skos:definition \"Put aside for a while.\"@en .\n\nplan:open a plan:WorkPlanState , plan:JobCardState ;\n"
           },
           {
             "ontology": "planning.ttl",

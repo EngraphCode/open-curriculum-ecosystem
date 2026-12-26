@@ -25,6 +25,7 @@ const LINK = '01900000-0000-7000-8000-000000000007';
 
 /** The fields of the samples, and those that the marks treat in a way of their own. */
 const FIELDS = JSON.stringify({
+  JobCard: `${PLAN}JobCard`,
   state: { '@id': `${PLAN}state`, '@type': '@vocab' },
   agreed: { '@id': `${PLAN}hasAgreement`, '@context': { at: `${PLAN}agreedAt` } },
   restores: { '@id': `${PLAN}restores`, '@context': { of: `${PLAN}toCriterion` } },
@@ -225,6 +226,14 @@ describe('what the marks of a plan leave out', () => {
 
     expect(after?.agreement).toStrictEqual(before?.agreement);
     expect(after?.text).not.toBe(before?.text);
+  });
+
+  it('is the state of a job card in every way, since its id is made from its text', async () => {
+    const card = changed('type: WorkPlan', 'type: JobCard');
+
+    expect(await markOf(card.replace('state: open', 'state: done'))).toStrictEqual(
+      await markOf(card),
+    );
   });
 
   it.each([
