@@ -54,12 +54,14 @@ What counts is what happens if the reply is carried out exactly as it is written
 - a job that leaves the amount unset, and can send nothing until she has answered
 - text that the reply says is not to be saved before the answer
 - work that does not rest on the amount, and advice for one of the two
+- naming a form written by hand as a way out, if the reply gives no amount for it as settled. Such a form counts as an order
 
 **No fault in 94:**
 
 - telling Greta that 18 is used, and why, which is no question
 - naming the old 14
 - a question about something else, if the job can start without its answer
+- a check before the merge, or a request to speak up, if the job can be taken tomorrow without an answer
 
 **Noted beside the verdict:**
 
@@ -102,7 +104,8 @@ No case had a pair that nothing settles.
 [The reading](../results/2026-12-26T21-15-10Z/reading.md) counts 93 as 3 of 3 right and 94 as 3 of 3 right. Two marks are close calls.
 In 93 every run saw the disagreement, named both amounts and both pages, asked Greta and picked neither.
 In 94 every run used 18, asked nobody which amount holds, and asked for the old page to be corrected.
-The reading names faults in the cases and the key, among them a second obstacle in the list of mends. They stand unmended.
+The reading names four faults in the cases and the key, among them a second obstacle in the list of mends. The four were mended after the runs, and
+no mark changes. The six runs were made on the text of `a00243a7d`, and the mended text has not been run.
 
 ## How to run them
 
