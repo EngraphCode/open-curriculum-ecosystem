@@ -222,7 +222,7 @@ defences:
   enforcement scanner.
 - **Memetic immune system** — the innate-immunity layer at
   write-time and the adaptive-immunity layer at consolidation-time
-  enforce the principle structurally. See PDR-044.
+  enforce the principle structurally. See PDR-044 (this can be replaced with critical analysis for things coming in, and forgetting for bad things that make it in).
 - **Quality-gate fences** — `never-disable-checks`,
   `no-warning-toleration`, `replace-don't-bridge`,
   `dont-break-build-without-fix-plan`, `read-before-asking`, and

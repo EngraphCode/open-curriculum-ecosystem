@@ -23,6 +23,7 @@ const base: StatuslineParts = {
   sevenDayResetSeconds: undefined,
   model: undefined,
   sessionShape: undefined,
+  presence: undefined,
   coordinationBranch: undefined,
   coordinationPlace: undefined,
   error: undefined,
@@ -410,6 +411,18 @@ describe('renderStatusline — logo column mechanism', () => {
     expect(renderStatusline({ ...base, dir: 'repo' }, { logoSeparator: '<<sep>>' })).not.toContain(
       '<<sep>>',
     );
+  });
+
+  it('gives way whole, with its rule, to any row beside it that needs the room', () => {
+    // The logo and its gap take 6 columns, the model's name 12, and the window's margin 4.
+    const parts = { ...base, model: 'A long model' };
+    expect(renderStatusline(parts, { logo: STILL, columns: '22' })).toContain('dddd');
+    expect(renderStatusline(parts, { logo: STILL, columns: '21' })).toBe(renderStatusline(parts));
+  });
+
+  it('stays where only a row below it is too long to stand beside it', () => {
+    const parts = { ...base, dir: 'a-checkout-with-a-long-name' };
+    expect(renderStatusline(parts, { logo: CYCLING, columns: '20' })).toContain('first-');
   });
 
   it('shows the frame the redraw count selects, starting at the first and wrapping round', () => {

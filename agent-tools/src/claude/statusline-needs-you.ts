@@ -17,12 +17,7 @@
  */
 
 import { type ClaudeSession } from './claude-session-file.js';
-import {
-  readClaudeSessions,
-  type ProcessTable,
-  type SessionFolder,
-  type SessionsReading,
-} from './claude-sessions.js';
+import { type SessionsReading } from './claude-sessions.js';
 import { BOLD, RESET, YELLOW } from './statusline-ansi.js';
 import { printable } from './statusline-printable.js';
 import { cutTo, roomFor, widthOf } from './statusline-width.js';
@@ -35,12 +30,8 @@ const ID_PREFIX_LENGTH = 6;
 
 /** What the line is made from. */
 export interface NeedsYouInputs {
-  readonly folder: SessionFolder;
-  readonly processes: ProcessTable;
-  /** The session whose statusline is drawn. */
-  readonly ownSessionId: string | undefined;
-  /** The time of the redraw, in Unix milliseconds. */
-  readonly now: number;
+  /** Reads the sessions, asked by the session whose statusline is drawn. */
+  readonly sessions: () => SessionsReading;
   /** The window's width as the `COLUMNS` variable gives it. */
   readonly columns: string | undefined;
 }
@@ -53,11 +44,7 @@ export interface NeedsYouInputs {
  */
 export function needsYouLine(inputs: NeedsYouInputs): string | undefined {
   try {
-    const { folder, processes, ownSessionId, now, columns } = inputs;
-    return formatNeedsYou(
-      readClaudeSessions(folder, processes, ownSessionId, now),
-      roomFor(columns) - LABEL.length - 1,
-    );
+    return formatNeedsYou(inputs.sessions(), roomFor(inputs.columns) - LABEL.length - 1);
   } catch {
     return paint(CANNOT_TELL);
   }
