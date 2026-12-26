@@ -524,8 +524,8 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **`apt` fetching Google's chrome-stable index returned "Hash Sum mismatch" at
   the Playwright install step** — three consecutive `browser-tests` reds in
   sixteen minutes (2026-09-09): an external-mirror class; re-run after it
-  settles, never a push to fix; the OS-deps step is the surface to make resilient
-  if it recurs.
+  settles, never a push to fix. The proper fix is to make the OS-deps step resilient,
+  and it waits for no further failure.
 - **The statusline log path resolves relative to the session's persistent cwd**
   (2026-09-09): after a `cd … && sed` left the cwd under `.agent/skills/cognition`,
   the log wrote `.agent/skills/cognition/.logs/statusline.log` every ten seconds

@@ -80,7 +80,7 @@ shaped**.
   sibling failure mode: more words arranged to appear answer-shaped
   without containing the answer; citation-as-reasoning is a
   compressed form of the same shape.
-- This pattern now carries the live trigger: a second observed instance, or
-  owner direction, promotes this to either a formal rule or a PDR with
-  `pdr_kind: pattern`. The duplicate pending-register body was drained on
+- This pattern now carries the live trigger: a clear answer from the decision
+  lenses, or owner direction, moves the cure to the skill, check or record that
+  is open when it matters. It waits for no second instance. The duplicate pending-register body was drained on
   2026-05-24 after this home was verified.

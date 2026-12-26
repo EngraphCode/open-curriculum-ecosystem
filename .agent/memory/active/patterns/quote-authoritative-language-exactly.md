@@ -38,8 +38,9 @@ doubt whether a source is authoritative, treat it as authoritative and quote it.
 ## Related
 
 - [`no-hedging-vocabulary`](../../../rules/no-hedging-vocabulary.md) — sibling discipline: specific
-  wording carries load; this is its fidelity-of-quotation counterpart. (Candidate to graduate to a
-  rule clause if a second instance recurs, per `new-rule-vs-pdr-clause`.)
+  wording carries load; this is its fidelity-of-quotation counterpart. (Candidate to graduate when
+  the decision lenses give a clear answer, per `new-rule-vs-pdr-clause`; it waits for no second
+  instance.)
 - [`three-levels-of-reference-quality.md`](three-levels-of-reference-quality.md) — adjacent: that
   governs pointer quality; this governs quotation fidelity.
 - [`fluency-is-a-failure-vector.md`](fluency-is-a-failure-vector.md) — "this reads better" is the

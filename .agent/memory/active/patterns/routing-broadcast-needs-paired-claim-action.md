@@ -83,7 +83,7 @@ not go out.
 - `.agent/rules/register-active-areas-at-session-open.md` —
   upstream discipline; this pattern is the down-stream pairing
   when ownership transfers mid-session.
-- This pattern now carries the live trigger: a second instance of routing
-  preceding release without explicit claim action promotes the substance to a
-  rule or PDR. The duplicate pending-register body was drained on 2026-05-24
+- This pattern now carries the live trigger: a clear answer from the decision
+  lenses, or owner direction, moves the cure to the skill, check or record that
+  is open when it matters. It waits for no second instance. The duplicate pending-register body was drained on 2026-05-24
   after this home was verified.
