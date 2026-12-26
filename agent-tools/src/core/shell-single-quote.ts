@@ -4,7 +4,7 @@ const SHELL_SINGLE_QUOTE_ESCAPE = String.raw`'\''`;
  * Single-quote a value for safe pasting into a POSIX shell, so a value
  * containing spaces or other shell metacharacters stays a single argument.
  * Shared by the Claude `SessionStart` env-file export lines and the spawn
- * launch-command render (consolidate-at-second-consumer).
+ * launch-command render.
  *
  * @remarks
  * The contract is shell-ARGUMENT safety, not line safety: an interior

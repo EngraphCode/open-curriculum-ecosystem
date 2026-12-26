@@ -38,8 +38,7 @@ inside a test: an integration test calls the handler or middleware under test
 directly, with literal request and response values; an E2E check boots the
 built app as a separate process and drives it over its protocol channel. An app
 bootstrapper that reads configuration or the clock is never imported into a
-test ([`test-immediate-fails`](../../.agent/rules/test-immediate-fails.md)
-item 1). In-process tests use and create no IO
+test. In-process tests use and create no IO
 ([testing-strategy.md](../../.agent/directives/testing-strategy.md) §Philosophy),
 and a listener is a socket, so the listener lives in the separately running
 system. The suites that call `request(app)` on an imported app break that
@@ -311,7 +310,7 @@ tests. When adding a testability seam to a protective surface, review it
 as product attack surface: can the seam disable the protection in
 production invocations, and does the test still prove the gate fires with
 the seam present? Inject configuration explicitly (DI) rather than adding
-ambient overrides — see `no-global-state-in-tests`.
+ambient overrides.
 
 ## Test Configuration Gotchas
 

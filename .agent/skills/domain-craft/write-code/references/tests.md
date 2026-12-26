@@ -1,0 +1,50 @@
+# Tests: no IO, no conditions, and the cure in the product
+
+Part of [the `write-code` skill](../SKILL-CANONICAL.md). Read this before you write, change or review a test, a fixture or a
+test helper.
+
+## Nothing from outside the process
+
+- **Pass everything in.** No file, network, socket (loopback included), child process, clock, runtime timer or start of an
+  SDK; no `process.env`, no `process.cwd()` and no `.env` file. A fixture comes in as a module or a literal, a path as a
+  literal, the time as an injected clock.
+- **Import the unit under test alone,** never a factory or a loader that reads settings or does IO. Its parsing is proven as a
+  pure function.
+- **Never pass in a real object that does IO.** Pass a harmless real one only where the asserted result depends on it.
+- **Judge by the process and not by the file's name.** A test is out of process when it drives a separately running test
+  instance of ours over its protocol. That one may use IO, and fakes too. Only its harness starts the system. Only its entry
+  point reads the environment, which it checks, passes in and does not change.
+- **Prove what needs the network out of process,** in a check that CI, the deploy pipeline or an operator runs.
+- **Take no leave from older code.** That a test there reads a file is a fault to mend.
+
+## When a test is hard to write
+
+A test that wants a condition or a clever fake shows a fault in the product, or in how the tests are built. Change that, and
+put no guard round the assertion.
+
+| What you meet | What you change |
+| --- | --- |
+| The unit cannot be reached without its surroundings | Open a seam, take out a pure function, or split a wide dependency. If it takes a dependency already, pass it, and do not reach past it |
+| The product has several modes | Make one unit for each, and test each |
+| Settings are read at run time | Read them once at the entry point, and pass them in |
+| An outside resource may be missing | Use a check out of process, which fails fast and says why |
+| The surface under test is unsteady | Use a steady fake, or a check out of process |
+| The ambiguity is meant | Settle the design before you add any test |
+
+- **A unit test gets constants, and no fake.** An integration test gets simple fakes. One whose answer depends on its input
+  meets the five conditions in the testing strategy.
+- **Use no complex helper that the test does not own,** and write none.
+- **Prove something about the product:** not the scaffolding, not types alone, not that a name equals itself, and not that a
+  fake returns what it was told to.
+- **Class a test by the boundary that it crosses, then cure it,** and make its name match. A suffix never decides the kind.
+- **Clear every one of these faults from a suite before you call it sound.**
+
+## The same result everywhere
+
+- **Every assertion runs on every machine.** No `if` round an assertion or a registration, and no `try` and `catch` that
+  swallows one: the test then passes because nothing was checked.
+- **To narrow a value, first lift the result out or parse it at the boundary.** Where a guard is still needed, it is an
+  `expect` that carries a message, before the narrowed assertions. It fails where an `if` skips. It is not a throw.
+- **Assert no one computer's spelling or ability,** such as a POSIX path or a symbolic link. Assert what holds on each, or name
+  the host that the test forces.
+- **Share no state between tests,** so that each passes alone and in any order.

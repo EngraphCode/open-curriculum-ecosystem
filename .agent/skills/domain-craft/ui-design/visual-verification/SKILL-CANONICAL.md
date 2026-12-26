@@ -12,9 +12,11 @@ description: "Produce and read rendered proof (screenshots, focus renders, DOM f
 
 Produce and read rendered proof (screenshots, focus-state renders, DOM-fact echoes) for any verdict on visual work — layout, rendering, theming, or interaction behaviour. Use before claiming a visual surface renders correctly, before and after curing a visual defect, after placement or order changes, and before telling the owner a visual deliverable is done. Runs the design-showcase visual probe.
 
-Rendered proof for design verdicts: how to produce, read, and pair the
-artefacts that PDR-138 and the `visual-verdicts-require-rendered-proof`
-rule demand. The design register's decision is DDR-011.
+The human engineer, 13 August 2026: "verdicts on visual design work without
+visual validation or proof are at best insufficient, at worst, utterly and
+avoidably incorrect, without value and actively misleading". With no
+rendered picture there is no verdict: say what is proven and what is not.
+The decisions are PDR-138 and, in the design register, DDR-011.
 
 ## When this skill fires
 
@@ -24,6 +26,26 @@ rule demand. The design register's decision is DDR-011.
 - You changed anything that owns placement or order (grid areas, region
   markers, order-affecting CSS) — full-page render afterwards.
 - You are about to tell the owner a visual deliverable is done.
+- You begin, or review, work that is to match something: a page against a
+  design export, a component against a mock.
+
+## Work that is to match something
+
+1. **Render the thing itself and look at it before you build.** Its
+   description and its source read like the thing and are not it: a whole
+   window was once built, with every gate green, beside a finished product
+   that nobody had opened.
+2. **Capture both at the canonical widths,** and at no other, with
+   Playwright as the usual instrument (OCE: DDR-009, and
+   `demos/oak-design-showcase/tools/measurement-widths.ts`).
+3. **Compare from the first piece of work that can be built,** not only at
+   the end.
+4. **Always look at the two images side by side.** Markup and computed
+   values only help to find the place: they once agreed almost wholly
+   while the pictures did not.
+5. **Cite the capture in each claim that it matches.** Without one the
+   claim counts as not made, in review too. Each pair has a reference or a
+   stated exemption.
 
 ## The instrument
 
@@ -75,6 +97,12 @@ pnpm --filter @oaknational/oak-design-showcase tool:visual-probe \
 4. **Proof is regenerated, never archived** (PDR-138): artefacts stay in
    scratch space. What persists is the instrument, the record, and any
    suite cell that now guards the invariant.
+
+## An artifact page on Claude.ai
+
+Open it in full screen first, then walk the page. The small viewer inside
+the conversation passes on no scrolling and no keys, so a check there stops
+at the first screen. Mermaid labels lose their `<br/>` there: write spaces.
 
 ## Worked instance
 

@@ -18,7 +18,9 @@ workspaces that import this SDK.
 ## What it provides
 
 The `eef-strands` module is the typed raw-data foundation over
-`EEF_TOOLKIT_DATA`, the fixed `as const` corpus snapshot:
+`EEF_TOOLKIT_DATA`, the fixed `as const` corpus snapshot. Before you write a claim about
+it, read [Data Sources, part 3](../../../docs/governance/DATA-SOURCES.md#3-eef-teaching-and-learning-toolkit):
+each claim names its path in the data or is marked as reasoning.
 
 - **Strand identity and lookup** — `EefStrand`, `EefStrandId`,
   `EefStrandById`, `strandById`, and the single boundary predicate

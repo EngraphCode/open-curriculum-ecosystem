@@ -57,7 +57,7 @@ ruleTester.run('no-agent-substrate-access', noAgentSubstrateAccessRule, {
     // Prose that names a substrate path: a message, a report's text, a comment.
     {
       filename: APP_PRODUCT_FILE,
-      code: `throw new Error('Inject a fake instead. See .agent/rules/test-immediate-fails.md');`,
+      code: `throw new Error('Inject a fake instead. See .agent/directives/testing-strategy.md');`,
     },
     {
       filename: APP_PRODUCT_FILE,

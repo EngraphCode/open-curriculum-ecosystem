@@ -125,7 +125,7 @@ export async function runScopedSearch(
     return ok({ lessons, units, threads, meta: buildMeta(lessonsRes, unitsRes, threadsRes) });
   } catch (error: unknown) {
     // Translate a thrown ES/transport error into a Result at this single
-    // boundary (use-result-pattern / ADR-088: wrap the library that throws).
+    // boundary (ADR-088: wrap the library that throws).
     return err({
       kind: 'failed',
       message: error instanceof Error ? error.message : String(error),

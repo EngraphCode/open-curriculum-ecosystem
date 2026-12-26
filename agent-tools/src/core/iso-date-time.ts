@@ -7,8 +7,8 @@ const ISO_DATE_TIME_PATTERN =
  * Require a complete, calendar-valid ISO date-time string, as a `Result` —
  * `Date.parse` alone is permissive (non-ISO forms, normalised invalid
  * dates) and would let a mistyped timestamp read as a different valid
- * instant. Shared by `pr-throughput` and `session-cost`
- * (`consolidate-at-second-consumer`); the single home of the error literal.
+ * instant. Shared by `pr-throughput` and `session-cost`;
+ * the single home of the error literal.
  */
 export function requireIsoDateTimeResult(value: string, fieldName: string): Result<string, Error> {
   if (!hasValidIsoDateTimeShape(value) || !Number.isFinite(Date.parse(value))) {

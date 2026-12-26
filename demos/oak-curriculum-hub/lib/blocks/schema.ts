@@ -11,7 +11,7 @@
 import { z } from 'zod';
 
 /**
- * Asset-path boundary (strict-validation-at-boundary): the views render `href`/`src` as
+ * Asset-path boundary: the views render `href`/`src` as
  * `/${value}`, so each must be a RELATIVE path — no leading slash, no URI scheme. An absolute or
  * protocol value in a fresh export fails validation loud, naming the field and value, instead of
  * silently becoming a broken or protocol-relative URL in the app.

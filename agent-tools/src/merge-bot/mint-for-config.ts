@@ -17,7 +17,7 @@ import { TOKEN_SCOPES, type TokenScopeName } from './token-scopes.js';
  * The whole mint pipeline for a resolved identity + scope: read the key,
  * sign the app JWT, resolve the installation, mint the installation token.
  * Split from `cli.ts` when the `merge` action became the second consumer
- * (`consolidate-at-second-consumer`) — one mint implementation, every
+ * — one mint implementation, every
  * action a caller.
  */
 

@@ -5,8 +5,8 @@
  * Both files are read back from disk and parsed here, so this is the boundary
  * where producer drift must fail visibly: a field added, renamed or dropped by
  * the audit machinery or the projection builder refuses the read rather than
- * being silently ignored by a rendering that never learns of it
- * (`strict-validation-at-boundary`). The projection schema is the producer's
+ * being silently ignored by a rendering that never learns of it.
+ * The projection schema is the producer's
  * own ({@link currentSourceTruthSetSchema}), narrowed here by the one invariant
  * the workspace adds: an item added after the baseline must classify itself.
  *

@@ -80,7 +80,7 @@ export interface IdentityPackTierEntry {
 /** The tier's home, exported as the single canonical owner: the filesystem
  *  reader (`scripts/validate-boundaries.ts`) resolves the SAME path this
  *  policy reports, so the two cannot drift into inspecting one location
- *  while naming another (`consolidate-at-second-consumer`). */
+ *  while naming another. */
 export const TIER_PATH = 'packages/design/identities';
 
 /**

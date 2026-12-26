@@ -18,7 +18,7 @@ async function loadLiveBlocks(): Promise<readonly ScopedContentBlockGroup[]> {
  * SSOT proof: the comms concept gate reads the SAME trip-list and regex
  * definitions the Edit/Write hook enforces — `.agent/hooks/policy.json` is
  * the single source of truth and this module never restates a list
- * (consolidate-at-second-consumer: comms is the second consumer of the
+ * (comms is the second consumer of the
  * scoped-block machinery). These tests load the LIVE policy file, so a
  * policy edit (adding or removing a phrase) propagates to the comms gate
  * with no code change — and a break here means the policy shape moved.

@@ -1,7 +1,6 @@
 /**
  * Canonical derivation of the verified actor's userId from validated auth
- * context (the `consolidate-at-second-consumer` cut for the auth-identity
- * shape).
+ * context: the one owner of the auth-identity shape.
  *
  * @remarks
  * Empty string collapses to `undefined`, agreeing with the product-analytics

@@ -16,8 +16,7 @@ import { standingSchema, wordsNamingSkill } from './standing.js';
  * handoff, the skills it expects to reach) and `trigger-validation.json` (queries that should, or
  * should not, make the skill fire). These schemas are that contract; the
  * types flow from them. A fixture that does not conform is refused with the
- * boundary named, never projected into a suite that would run on a guess
- * (`strict-validation-at-boundary`).
+ * boundary named, never projected into a suite that would run on a guess.
  *
  * @packageDocumentation
  */

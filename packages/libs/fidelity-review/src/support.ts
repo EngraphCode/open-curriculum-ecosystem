@@ -3,7 +3,7 @@
  * (replacing the backtracking-prone regex-trim idioms, Sonar S8786 — previously
  * duplicated across capture-live-demo.ts and measure-320.ts), thrown-value
  * formatting, and the single process boundary every tool funnels its failure
- * Result through (use-result-pattern / ADR-088 — the tools do not throw).
+ * Result through (ADR-088 — the tools do not throw).
  */
 // Explicit module import, never the ambient global (lib boundary rule):
 // runTool IS the process boundary — the one place the package touches

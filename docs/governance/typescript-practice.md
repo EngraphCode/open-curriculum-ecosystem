@@ -59,7 +59,7 @@ Operationalises
   signals to the exact expected shape at the boundary. Official SDKs
   count as validation; use Zod where appropriate. Once validated, use
   the validated type throughout the trusted zone. See
-  `.agent/rules/strict-validation-at-boundary.md`.
+  `.agent/directives/validation-strategy.md`.
 - **Type imports must be labelled with `type`** — use
   `import type { Type } from 'package'` or
   `import { type Type } from 'package'`.

@@ -7,7 +7,7 @@
  * Every consumer that reads the projection back from disk parses through this
  * schema. It is strict at every level: a field the producer adds, renames or
  * drops fails the read loudly instead of being ignored by a renderer that
- * never learns of it (`strict-validation-at-boundary`).
+ * never learns of it.
  *
  * @packageDocumentation
  */

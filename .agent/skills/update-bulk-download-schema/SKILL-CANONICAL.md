@@ -33,6 +33,11 @@ phases; the ADR owns the authority ordering and phase transition.
 
 ## Procedure
 
+**Fetch curriculum content, files and data only through the published API or its SDK,** never straight from the image host
+or another origin without the owner's fresh yes, even where the API itself gave you the address: only the API filters out
+what is not cleared for use
+([Curriculum content sourcing](../../../docs/governance/safety-and-security.md#curriculum-content-sourcing--tpc-filtering-is-the-safety-boundary)).
+
 Run each command at the repository root, in a built worktree.
 
 1. **Refresh and date the bundle first**, from a clean tree, because the

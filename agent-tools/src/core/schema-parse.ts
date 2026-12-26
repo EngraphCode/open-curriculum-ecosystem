@@ -9,8 +9,8 @@ import { z } from 'zod';
  * with a prettified error on failure — a parse failure is a typed value the
  * call site inspects, never an invisible throw (ADR-088 / the Result
  * discipline). Hoisted from `corpus-analysis/judgment-schemas.ts` when the
- * refounding modules became the second consumer
- * (`consolidate-at-second-consumer`); every consumer imports it directly from
+ * refounding modules became the second consumer;
+ * every consumer imports it directly from
  * this owning home.
  *
  * @packageDocumentation

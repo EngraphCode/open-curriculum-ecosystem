@@ -60,8 +60,7 @@ const CriterionSlugSchema = z.enum([
 ]);
 
 /* strictObject throughout: the register JSON is owner-edited, so a silently
- * stripped unknown key (a typo'd field name) would be silent data loss —
- * strict-validation-at-boundary applies at full strength here. */
+ * stripped unknown key (a typo'd field name) would be silent data loss. */
 const CriterionResultSchema = z
   .strictObject({
     verdict: VerdictSchema,
