@@ -13,17 +13,23 @@ describe('the paths of a command', () => {
     ['what it is sent to', 'node a/b.mjs>c/d.md', ['a/b.mjs', 'c/d.md']],
     ['a file after two dashes', 'git diff -- docs/a.md', ['docs/a.md']],
     ['a file after an option with its value', 'tool --max=3 docs/a.md', ['docs/a.md']],
+    ['a file that an option rewrites', 'prettier --write docs/a.md', ['docs/a.md']],
+    ['a file after a short option', 'tee -a docs/a.md', ['docs/a.md']],
+    ['the file of an option', 'tool --out x/y.md --config lib/x.json', ['x/y.md', 'lib/x.json']],
+    ['the file in an option', 'tool --out=x/y.md', ['x/y.md']],
+    ['a test after an option', 'node --test tests/a.test.ts', ['tests/a.test.ts']],
   ])('has %s', (_what, command, paths) => {
     expect(pathsOf(wordsOfCommand(command))).toStrictEqual(paths);
   });
 
   it.each([
-    ['the value of an option', 'pnpm --filter @scope/tool run --config lib/x.json test'],
+    ['the value of an option', 'pnpm --filter @scope/tool run --kind a/b --mode=c/d test'],
     ['a pattern in quotes', "grep -c 'and/or' notes"],
     ['a glob', 'prettier docs/*.md'],
     ['a web address', 'curl https://example.org/a.md'],
     ['a package', 'pnpm exec @scope/tool'],
     ['a variable', 'MODE=a/b tool'],
+    ['what is thrown away', 'tool 2>/dev/null'],
   ])('has none for %s', (_what, command) => {
     expect(pathsOf(wordsOfCommand(command))).toStrictEqual([]);
   });
@@ -32,8 +38,8 @@ describe('the paths of a command', () => {
 describe('the words that may name a file', () => {
   it.each([
     ['in quotes', 'prettier "docs/two words.md"', 'docs/two words.md'],
-    ['after an option', 'prettier --check docs/a.md', 'docs/a.md'],
-    ['in an option', 'tool --file=docs/a.md', 'docs/a.md'],
+    ['after an option', 'tool --count docs', 'docs'],
+    ['in an option', 'tool --folder=docs/new', 'docs/new'],
     ['with no folder', 'prettier a.md', 'a.md'],
   ])('hold one %s', (_what, command, text) => {
     expect(wordsOfCommand(command)).toContainEqual({ text, isPath: false });
@@ -47,6 +53,7 @@ describe('the paths between backticks', () => {
     ['no field', 'Copy `title` and `estimate_minutes`.', []],
     ['no glob', 'It reads `docs/*.md`.', []],
     ['no search pattern', 'Find `^a/b$`.', []],
+    ['nothing between two pairs', 'Mark it `needs mend`/`all fine`.', []],
     ['no path outside of backticks', 'Mark it yes and/or no in docs/a.md.', []],
   ])('are read: %s', (_what, text, paths) => {
     expect(pathsOf(pathsInBackticks(text))).toStrictEqual(paths);

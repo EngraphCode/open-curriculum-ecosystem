@@ -143,7 +143,7 @@ rule:proof-command a sh:PropertyShape ;
   dcterms:identifier "01a2b2c5-d850-79b9-84e5-bd3bbb95491e" ;
   rdfs:comment "Counts `command` of each proof, and looks for a change of folder in it." ;
   sh:targetClass plan:Proof ;
-  sh:path plan:command ; sh:maxCount 1 ; sh:not [ sh:pattern "(^|[;&|(])\\s*cd(\\s|$)" ] ;
+  sh:path plan:command ; sh:maxCount 1 ; sh:not [ sh:pattern "^(([^'\"]|'[^']*'|\"[^\"]*\")*[;&|({\\n])?\\s*cd(\\s|$)" ] ;
   sh:severity sh:Violation ;
   sh:message "A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`. On a job card each proof has one, and needs no `runs`." .
 
@@ -369,7 +369,7 @@ rule:step-command a sh:NodeShape ;
   dcterms:identifier "01a2b2c5-d850-70a2-9458-4a48d0394f6c" ;
   rdfs:comment "Counts `command` of each step, looks for a change of folder in it, and compares whether there is one with whether there is a script." ;
   sh:targetClass plan:Step ;
-  sh:node [ sh:property [ sh:path plan:command ; sh:maxCount 1 ; sh:not [ sh:pattern "(^|[;&|(])\\s*cd(\\s|$)" ] ] ] ;
+  sh:node [ sh:property [ sh:path plan:command ; sh:maxCount 1 ; sh:not [ sh:pattern "^(([^'\"]|'[^']*'|\"[^\"]*\")*[;&|({\\n])?\\s*cd(\\s|$)" ] ] ] ;
   sh:or (
     [ sh:property [ sh:path plan:script ; sh:maxCount 0 ] ]
     [ sh:property [ sh:path plan:command ; sh:minCount 1 ] ]

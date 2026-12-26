@@ -75,7 +75,7 @@ steps:
     # A step has one `script` at most: the repository, `/` and the path of the program from there.
     # Such as `open-curriculum-ecosystem/agent-tools/src/bin/plans.ts`.
     script:
-    # The whole command, as it is typed at the root of the card's own repository. A path in another repository starts with the name of that one.
+    # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one.
     # A step has one `command` at most: the whole line, as it is typed at the root of the card's own repository, with no `cd`. A step with a `script` has one, which runs that script.
     # Such as `node scripts/count-pairs.mjs docs/pairs.md`.
     command:
@@ -111,7 +111,7 @@ criteria:
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
-        # The whole command, as it is typed at the root of the card's own repository. A path in another repository starts with the name of that one.
+        # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one.
         # A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`. On a job card each proof has one, and needs no `runs`.
         # Such as `node scripts/count-pairs.mjs docs/pairs.md`.
         command:

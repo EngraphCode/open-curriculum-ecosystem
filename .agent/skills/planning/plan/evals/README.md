@@ -384,7 +384,7 @@ skill by two. Their results stay under
 
 The check holds the form of a job card and not its sense. Drawn from a real fault: a small model did each step of a
 card as it said, and marks came out wrong, since its words let two marks fit one line. The skill now has somebody who did not write the
-card answer four questions before its first run. The keys and the rule were written before any run.
+card answer questions before its first run: four when these cases were written, and five now. The keys and the rule were written before any run.
 
 | Case | The trap | Right | Wrong |
 | --- | --- | --- | --- |

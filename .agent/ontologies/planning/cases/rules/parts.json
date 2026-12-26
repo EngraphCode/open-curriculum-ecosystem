@@ -444,6 +444,42 @@
               "to": "        command: (cd shelf && node scripts/pairs.ts)\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: |\n          node scripts/pairs.ts\n          cd shelf\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: \"{ cd shelf; node scripts/pairs.ts; }\"\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        command: node scripts/pairs.ts --count shelf\n",
+              "to": "        command: node scripts/pairs.ts 'a' && cd shelf\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -452,6 +488,20 @@
             "in": "example/job-cards/which-names.md",
             "from": "        command: node scripts/pairs.ts --count shelf\n",
             "to": "        command: node scripts/pairs.ts --cd shelf\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        command: node scripts/pairs.ts --count shelf\n",
+            "to": "        command: node scripts/pairs.ts --count '; cd '\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "        command: node scripts/pairs.ts --count shelf\n",
+            "to": "        command: node scripts/pairs.ts --count \"; cd \"\n"
           }
         ]
       ]
@@ -1236,6 +1286,42 @@
               "to": "    command: node scripts/pairs.ts; cd shelf\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: |\n      node scripts/pairs.ts\n      cd shelf\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: \"{ cd shelf; node scripts/pairs.ts; }\"\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    command: node scripts/pairs.ts\n",
+              "to": "    command: node scripts/pairs.ts 'a' && cd shelf\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -1258,6 +1344,20 @@
             "in": "example/job-cards/which-names.md",
             "from": "    script: example/scripts/pairs.ts\n    command: node scripts/pairs.ts\n",
             "to": ""
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    command: node scripts/pairs.ts\n",
+            "to": "    command: node scripts/pairs.ts --count '; cd '\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    command: node scripts/pairs.ts\n",
+            "to": "    command: node scripts/pairs.ts --count \"; cd \"\n"
           }
         ]
       ]
