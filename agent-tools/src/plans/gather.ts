@@ -13,7 +13,7 @@ import { ok, type Result } from '@oaknational/result';
 import type { CouldNotRunError } from './command-result.js';
 import { placesIn, type PlaceFinder } from './find-places.js';
 import { readMain, type OnMain, type Reading } from './main-plans.js';
-import { refuseOneIdTwice } from './one-id-on-main.js';
+import { eachIdOnce } from './one-id-on-main.js';
 import type { ReadLists } from './print-lists.js';
 import type { Asked } from './read-flags.js';
 import { checkoutOf, readCheckout, type Sources as TodaysSources } from './read-lists.js';
@@ -106,9 +106,9 @@ export async function gather(
     }
     all.push(read.value);
   }
-  const apart = refuseOneIdTwice(all.map(({ main }) => main));
-  if (!apart.ok) {
-    return apart;
+  const onMain = await eachIdOnce(all, sources.forms);
+  if (!onMain.ok) {
+    return onMain;
   }
   const checkouts = new Map([
     ...all.map(({ repository, top }) => [repository, top] as const),
@@ -119,7 +119,7 @@ export async function gather(
       repositories: inFolders.value.repositories,
       plans: all.flatMap(({ plans }) => plans),
       records: records.value,
-      main: all.map(({ main }) => main.graph),
+      main: onMain.value,
     },
     places: placesIn(checkouts, fileSystem),
     lists: all.map(({ lists }) => lists),

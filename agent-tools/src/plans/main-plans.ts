@@ -47,6 +47,8 @@ export interface OnMain {
   readonly repository: string;
   /** The commit of main that was read, or nothing where main begins with the one that is checked out. */
   readonly commit: string | undefined;
+  /** Whether main itself is checked out, so that this is what it held before its last merge. */
+  readonly isMainItself: boolean;
   /** False where main had no lists there, and those of today are used. */
   readonly hasLists: boolean;
   /** Every folder that its lists named. */
@@ -135,7 +137,7 @@ async function readPast(
   past: Past,
   today: Today,
   { words, forms }: Pick<Reading, 'words' | 'forms'>,
-): Promise<Result<OnMain, CouldNotRunError>> {
+): Promise<Result<Omit<OnMain, 'isMainItself'>, CouldNotRunError>> {
   const lists = listsThen(past, today);
   if (!lists.ok) {
     return lists;
@@ -174,20 +176,26 @@ export async function readMain(
   { against, runGit, ...reading }: Reading,
 ): Promise<Result<OnMain, CouldNotRunError>> {
   const compared = { top: today.checkout.top, against, runGit };
-  const commit = commitOfMain(compared);
-  if (!commit.ok) {
-    return commit;
+  const found = commitOfMain(compared);
+  if (!found.ok) {
+    return found;
   }
-  if (commit.value === undefined) {
+  const { commit, isMainItself } = found.value;
+  if (commit === undefined) {
     return ok({
       repository: today.repository,
-      commit: undefined,
+      commit,
+      isMainItself,
       hasLists: false,
       folders: new Set(),
       ids: new Map(),
       graph: NOTHING,
     });
   }
-  const past = pastOf(compared, commit.value);
-  return past.ok ? readPast(past.value, today, reading) : past;
+  const past = pastOf(compared, commit);
+  if (!past.ok) {
+    return past;
+  }
+  const held = await readPast(past.value, today, reading);
+  return held.ok ? ok({ ...held.value, isMainItself }) : held;
 }

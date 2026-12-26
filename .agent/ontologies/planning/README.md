@@ -4,18 +4,18 @@ The six levels of plan, what each holds, how they relate, and every rule that a 
 anything here, follow
 [changing the framework](../../skills/planning/plan/references/changing-the-framework.md).
 
-| File or folder     | What it holds                                                                        |
-| ------------------ | ------------------------------------------------------------------------------------ |
-| `planning.ttl`     | The terms, in OWL: classes, properties, listed values and sizes                      |
-| `context.jsonld`   | The word that an author types for each term                                          |
-| `shapes/`          | The rules that are shapes, in SHACL, a file for each level, and what is said of each |
-| `queries/rules/`   | The rules that are queries, in SPARQL, a file for each rule                          |
+| File or folder       | What it holds                                                                                       |
+| -------------------- | --------------------------------------------------------------------------------------------------- |
+| `planning.ttl`       | The terms, in OWL: classes, properties, listed values and sizes                                     |
+| `context.jsonld`     | The word that an author types for each term                                                         |
+| `shapes/`            | The rules that are shapes, in SHACL, a file for each level, and what is said of each                |
+| `queries/rules/`     | The rules that are queries, in SPARQL, a file for each rule                                         |
 | `queries/relations/` | The relations that are derived before the rules run, a `CONSTRUCT` for each. No relation, no folder |
-| `rules/`           | What each rule of `queries/rules/` calculates, a file for each family                |
-| `queries/answers/` | The queries that the command prints the answers of                                   |
-| `themes.ttl`       | The themes of this repository                                                        |
-| `version.ttl`      | The version, of the text of every file above but the answers and the themes          |
-| `cases/`           | For each rule, sets of plans that it refuses, and near twins that pass               |
+| `rules/`             | What each rule of `queries/rules/` calculates, a file for each family                               |
+| `queries/answers/`   | The queries that the command prints the answers of                                                  |
+| `themes.ttl`         | The themes of this repository                                                                       |
+| `version.ttl`        | The version, of the text of every file above but the answers and the themes                         |
+| `cases/`             | For each rule, sets of plans that it refuses, and near twins that pass                              |
 
 ## The families of rules
 
@@ -61,8 +61,25 @@ derived relations of them, and not the ontology or the places: what is asked of 
 
 A plan there may have an older form. What of it cannot be read is left out, and is said of the plan:
 `GRAPH plan:onMain { ?plan plan:leftOut plan:hasAgreement }` finds a plan whose agreement was there and could not be read,
-and `plan:leftOutWord` gives the word of a field that has no property today. So a rule that asks whether something was
-taken out asks for both: that main had it, or that it was left out.
+and `plan:leftOutWord` gives the word of a field that has no property today.
+
+So a rule on something that was taken out asks three things of main: that it had it, that `plan:leftOut` names its
+property, and that there is any `plan:leftOutWord`. The word cannot be told to be another thing's: a field that was
+renamed since gives only its old word, and a second front matter only "something under no field". This finds each plan
+that had an agreement on main, or may have had one, and has none today:
+
+```sparql
+PREFIX plan: <https://example.org/oce/planning#>
+SELECT ?plan WHERE {
+  GRAPH plan:onMain {
+    { ?plan plan:hasAgreement ?agreement }
+    UNION { ?plan plan:leftOut plan:hasAgreement }
+    UNION { ?plan plan:leftOutWord ?word }
+  }
+  ?plan a ?level .
+  FILTER NOT EXISTS { ?plan plan:hasAgreement ?now }
+}
+```
 
 In a case, main held nothing until a change says `"mainHeldThis": true`. It then held the plans as the changes before that
 one leave them, and the changes after it are today's.

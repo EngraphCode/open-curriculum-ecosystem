@@ -73,6 +73,25 @@ describe('a rule that asks what was left out of a plan of main', () => {
     expect(await refusedBy(yesTakenOut, plansWith(now), plansWith(before))).toStrictEqual(refused);
   });
 
+  /** The example of the ontology's README. */
+  const mayHaveBeenTakenOut = `GRAPH plan:onMain {
+      { ?subject plan:hasAgreement ?was }
+      UNION { ?subject plan:leftOut plan:hasAgreement }
+      UNION { ?subject plan:leftOutWord ?word } }
+    ?subject a ?level . FILTER NOT EXISTS { ?subject plan:hasAgreement ?is }`;
+
+  it.each<[string, string, string, readonly string[]]>([
+    ['was read there', YES, '', WORK],
+    ['is known there by its property alone', 'agreed: 2026-01-01\n', '', WORK],
+    ['had another word there', 'yes_given: 2026-01-01\n', '', WORK],
+    ['stands today', 'yes_given: 2026-01-01\n', YES, []],
+    ['was never there', '', '', []],
+  ])('finds, by all three ways to ask, a yes that %s', async (_, before, now, found) => {
+    const refused = await refusedBy(mayHaveBeenTakenOut, plansWith(now), plansWith(before));
+
+    expect([...new Set(refused)]).toStrictEqual(found);
+  });
+
   const timeChanged = `GRAPH plan:onMain { ?subject plan:leftOut plan:at }
     ?subject plan:hasAgreement/plan:at ?is`;
 
