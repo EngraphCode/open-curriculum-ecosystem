@@ -16,6 +16,11 @@ WHERE {
       plan:state plan:live ;
       plan:serves/plan:toPlan ?above .
   }
+  # One that conflicts with a live plan cannot take the place.
+  FILTER NOT EXISTS {
+    ?subject (plan:conflictsWith/plan:toPlan)|(^plan:toPlan/^plan:conflictsWith) ?against .
+    ?against plan:state plan:live .
+  }
   # What took the place may be in a repository that this run did not read. The print says so.
   FILTER EXISTS { ?run plan:readsRepository ?read , ?another . FILTER(?read != ?another) }
   BIND(sh:Violation AS ?severity)

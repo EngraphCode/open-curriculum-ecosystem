@@ -14,6 +14,7 @@ import { type Result } from '@oaknational/result';
 
 import { errorCodeOf } from '../core/error-code.js';
 import { decidePresence, type PresenceReadings } from '../presence/decide-presence.js';
+import { COULD_NOT_BE_RUN } from '../presence/run-briefly.js';
 import {
   readClaudeSessions,
   type ProcessTable,
@@ -36,12 +37,17 @@ export type TimedReadings = Omit<PresenceReadings, 'sessions'> & {
   readonly sessions: () => TimedSessions;
 };
 
+/** The shape of an error's code, such as `ETIMEDOUT`. */
+const ERROR_CODE = /^[A-Z][A-Z0-9_]*$/u;
+
 /**
- * How `runBriefly` names a program that could not be started, or was stopped at its limit: by the
- * error's code. One that ended badly, or printed what cannot be read, gave an answer of a kind, and
- * its message is a sentence.
+ * Whether `runBriefly` failed because the program could not be started, or was stopped at its limit.
+ * It then gives the error's code. One that ended badly, or printed what cannot be read, gave an
+ * answer of a kind, and its message is a sentence.
  */
-const NOT_RUN = /^(?:[A-Z][A-Z0-9_]*|it could not be run)$/u;
+function gaveNoAnswer({ message }: Error): boolean {
+  return message === COULD_NOT_BE_RUN || ERROR_CODE.test(message);
+}
 
 /** Read the sessions, as {@link readClaudeSessions} does. */
 export function readTimedSessions(
@@ -72,7 +78,7 @@ export function presenceShown(readings: TimedReadings): PresenceShown {
   let unanswered = false;
   const noting = <T>(reading: () => Result<T, Error>): Result<T, Error> => {
     const result = reading();
-    unanswered ||= !result.ok && NOT_RUN.test(result.error.message);
+    unanswered ||= !result.ok && gaveNoAnswer(result.error);
     return result;
   };
   try {

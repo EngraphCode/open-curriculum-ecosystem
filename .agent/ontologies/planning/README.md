@@ -199,7 +199,8 @@ plan that was dropped, since it never starts, so a chain ends there. A plan of a
 
 It does not say:
 
-- **what meets it.** A wait is met by `done` alone, and the boundary between two stages by a job that was stopped too;
+- **what meets it.** A wait is met by `done` alone, and the boundary between two stages by a job that was stopped too.
+  `starts-too-early` holds this, for each step that a change makes and `main` does not hold yet;
 - **whether a plan is named, or follows from its delivery plan or a stage.** `waits-for-dropped` and
   `one-relation-each` ask for what is named, so they read `waits_for` and `measured_by` themselves;
 - **the order by `place`** of delivery plans, or of the pull requests of one stage. `wait-cycle` compares it with both.

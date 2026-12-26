@@ -125,6 +125,9 @@
             },
             {
               "agree": "example/delivery-plans/shelf.md"
+            },
+            {
+              "mainHeldThis": true
             }
           ],
           "makes": [

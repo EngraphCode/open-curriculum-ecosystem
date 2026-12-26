@@ -1,4 +1,5 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix plan: <https://example.org/oce/planning#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rule: <https://example.org/oce/planning-shapes#> .
@@ -25,3 +26,16 @@ rule:waits-for-dropped a plan:Rule ;
   dcterms:identifier "01a2aea3-130d-7d44-afe6-b7cb14b33b03" ;
   rdfs:comment "Reads the state of each plan that a plan which has not ended waits for." ;
   sh:severity sh:Violation .
+
+rule:starts-too-early a plan:Rule ;
+  dcterms:identifier "01a2b379-5d9d-75cd-8ae7-affb63778c1c" ;
+  rdfs:comment "Finds each delivery plan that this change starts, and each plan that it calls done, and reads the states of what must end before it." ;
+  sh:severity sh:Violation .
+
+rule:conflicting-both-live a plan:Rule ;
+  dcterms:identifier "01a2b379-5d9d-7f81-8a5b-858a29e2b02b" ;
+  rdfs:comment "Finds each delivery plan that this change makes live while one that it conflicts with is live." ;
+  plan:meansState plan:live ;
+  sh:severity sh:Violation .
+[] a owl:Axiom ; owl:annotatedSource rule:conflicting-both-live ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
+  plan:meansStateBecause "Only a plan that is `live` has work that can run now. One that has yielded waits." .
