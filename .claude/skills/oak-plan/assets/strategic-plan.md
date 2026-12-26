@@ -78,8 +78,8 @@ stopping_criteria:
     # The words of the criterion.
     # A stopping criterion has one `text`: what ends the work early.
     text:
-# The human engineer's agreement to this plan. Work goes on only under an agreed strategic plan or delivery plan. A work plan has it only where it restores a thing in use by itself.
-# A plan has one `agreed` at most: the time of the agreement, and the version of what was agreed.
+# The human engineer's agreement to this plan: when he gave it, and to which text.
+# A strategic plan has one `agreed` at most. Work goes on under a strategic plan that he has agreed, and its delivery plans need no agreement of their own.
 agreed:
   id: new
   # The time at which he agreed, read from the record of his words.

@@ -489,7 +489,7 @@ plan:hasProof a owl:ObjectProperty ;
 plan:hasAgreement a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-7da2-ace1-f8e4cb98adb2" ;
   rdfs:label "agreed"@en ;
-  skos:definition "The human engineer's agreement to this plan. Work goes on only under an agreed strategic plan or delivery plan. A work plan has it only where it restores a thing in use by itself."@en ;
+  skos:definition "The human engineer's agreement to this plan: when he gave it, and to which text."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:Agreement ;
   rdfs:subPropertyOf plan:holds .

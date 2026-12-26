@@ -1,4 +1,4 @@
-# Follows the path up from each delivery plan that is live or has yielded, and from each open work plan that stands by itself, and looks for an agreement to it or to a delivery plan or strategic plan above it. A critical advisory on a thing in use needs none.
+# Follows the path up from each delivery plan that has started or that has a work plan that is done, and from each work plan that stands by itself, ended or not, but for one that was dropped, and looks for an agreement to it or to a delivery plan or strategic plan above it. An agreement to a vision or an initiative does not count. A critical advisory on a thing in use needs none.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -7,13 +7,16 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   {
-    ?subject a plan:DeliveryPlan ; plan:state ?now .
+    # A delivery plan that has started, by its own state or by that of one of its jobs.
+    ?subject a plan:DeliveryPlan .
+    ?work (plan:serves/plan:toPlan)? ?subject ;
+      plan:state ?now .
     ?now rdf:type/rdfs:subClassOf* plan:StartedState .
-    FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState }
   } UNION {
     ?subject a plan:WorkPlan ; plan:state ?now ; plan:restores ?restored .
-    FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:EndedState }
   }
+  # A plan that was dropped may never have started, so its state alone does not show that work was done.
+  FILTER NOT EXISTS { ?now rdf:type/rdfs:subClassOf* plan:DroppedState }
   FILTER NOT EXISTS {
     VALUES ?level { plan:WorkPlan plan:DeliveryPlan plan:StrategicPlan }
     ?subject ((plan:serves/plan:toPlan)|(plan:restores/plan:toCriterion/^plan:hasCriterion))* ?above .
@@ -25,5 +28,5 @@ WHERE {
       plan:restores/plan:toThing ?thing .
   }
   BIND(sh:Violation AS ?severity)
-  BIND("Work goes on only under a delivery plan or a strategic plan that the human engineer has agreed. Upkeep of a thing in use that is no critical advisory needs his agreement to itself. Ask him, and write the time in `agreed` of the plan that he agreed." AS ?message)
+  BIND("The human engineer has agreed neither to this work nor to a delivery plan or a strategic plan above it. Work needs that before it starts, and work that is done needed it too. An agreement to the vision or to an initiative starts no work. Only the answer to a critical advisory on a thing in use may start without one. Stop the work and ask him. When he has agreed, write that in `agreed` of the plan that he agreed to, with `id: new`, the time of his words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`." AS ?message)
 }

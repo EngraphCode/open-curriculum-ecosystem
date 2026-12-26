@@ -70,11 +70,52 @@
             { "in": "example/work-plans/alone.md", "from": "{{new work for the shelf}}", "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    criterion: {strat-c}" },
             { "in": "example/strategic-plans/first-loans.md", "from": "{{strategic plan agreed}}", "to": "" }
           ]
+        },
+        {
+          "at": ["example/work-plans/alone.md"],
+          "changes": [
+            { "do": "a second work plan like that of the list" },
+            { "in": "example/work-plans/alone.md", "from": "{{new work for the shelf}}", "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}" },
+            { "in": "example/work-plans/alone.md", "from": "state: open", "to": "state: done" }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "" },
+            { "in": "example/strategic-plans/first-loans.md", "from": "{{strategic plan agreed}}", "to": "" },
+            { "in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": "state: done\n" },
+            { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: done\n" },
+            { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: done\n" }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "" },
+            { "in": "example/strategic-plans/first-loans.md", "from": "{{strategic plan agreed}}", "to": "" },
+            { "in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": "state: stopped\n{{why it was dropped}}" },
+            { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: stopped\n{{why it was dropped}}" },
+            { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\n{{why it was dropped}}" }
+          ]
         }
       ],
       "twins": [
         [
           { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "" }
+        ],
+        [
+          { "do": "a second work plan like that of the list" },
+          { "in": "example/work-plans/alone.md", "from": "{{new work for the shelf}}", "to": "kind: maintenance\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}" },
+          { "in": "example/work-plans/alone.md", "from": "state: open", "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Somebody asks." }
+        ],
+        [
+          { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}", "to": "" },
+          { "in": "example/strategic-plans/first-loans.md", "from": "{{strategic plan agreed}}", "to": "" },
+          { "in": "example/delivery-plans/shelf.md", "from": "state: live\n", "to": "state: stopped\n{{why it was dropped}}" },
+          { "in": "example/work-plans/list.md", "from": "state: open\n", "to": "state: stopped\n{{why it was dropped}}" },
+          { "in": "example/work-plans/sign.md", "from": "state: open\n", "to": "state: stopped\n{{why it was dropped}}" },
+          { "in": "example/work-plans/label.md", "from": "state: done\n", "to": "state: stopped\n{{why it was dropped}}" }
         ],
         [
           { "in": "example/strategic-plans/first-loans.md", "from": "{{strategic plan agreed}}", "to": "" }
