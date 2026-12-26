@@ -20,11 +20,14 @@
  * worktree row (name and branch) when the session sits in a linked worktree.
  * Without a logo these render as plain lines after the summary; with a logo they
  * sit to the right of the logo's rows, and a location row beyond the logo's last
- * row renders as a bare line so it is never dropped. The logo itself is passed in
+ * row renders as a bare line so it is never dropped. In a window too narrow for
+ * both, the logo gives way to the text. The logo itself is passed in
  * as data (`logo.ts`); this file knows none by name.
  *
  * @packageDocumentation
  */
+
+import { stripVTControlCharacters } from 'node:util';
 
 import { frameAt, paintRow, rowWidth, type Logo, type LogoFrame } from './logo.js';
 import { DIM, RESET } from './statusline-ansi.js';
@@ -34,7 +37,7 @@ import {
   type Segments,
   type StatuslineParts,
 } from './statusline-segments.js';
-import { roomFor } from './statusline-width.js';
+import { roomFor, widthOf } from './statusline-width.js';
 
 export type { StatuslineParts } from './statusline-segments.js';
 
@@ -49,7 +52,7 @@ export interface StatuslineRenderOptions {
   readonly needsYou?: string;
   /** The window's width as the `COLUMNS` variable gives it. Without one, nothing is cut short. */
   readonly columns?: string;
-  /** The logo to draw in a column on the left. Without one, there is no column. */
+  /** The logo to draw in a column on the left, where it takes nothing from the text beside it. */
   readonly logo?: Logo;
   /** The session's redraw count, which selects the logo's frame; defaults to 0. */
   readonly logoFrame?: number;
@@ -81,11 +84,12 @@ export interface StatuslineRenderOptions {
  *   usedPercentage: 12,
  *   model: 'Opus 4.7',
  *   sessionShape: undefined,
+ *   presence: 'here',
  *   coordinationBranch: 'coordination/worktree-pilot',
  *   coordinationPlace: 'oak-open-curriculum-ecosystem',
  *   error: undefined,
  * });
- * // → identity row, "Opus 4.7 · ctx:12%" row, then the plain primary name,
+ * // → identity row with the icon, "Opus 4.7 · ctx:12%" row, then the plain primary name,
  * //   its "primary:" branch, and the worktree's name-and-branch row.
  * ```
  */
@@ -93,16 +97,22 @@ export function renderStatusline(
   parts: StatuslineParts,
   options: StatuslineRenderOptions = {},
 ): string {
-  const seg = buildSegments(parts, roomFor(options.columns) - logoColumnWidth(options));
+  const room = roomFor(options.columns);
   const rows =
-    options.logo === undefined ? renderNoLogo(seg) : renderWithLogo(seg, options.logo, options);
+    renderWithLogo(buildSegments(parts, Number.POSITIVE_INFINITY), room, options) ??
+    renderNoLogo(buildSegments(parts, room));
   return options.needsYou === undefined ? rows : `${options.needsYou}\n${rows}`;
 }
 
-/** The columns that the logo and its gap take from each row; none without a logo. */
-function logoColumnWidth({ logo, logoFrame }: StatuslineRenderOptions): number {
-  const firstRow = logo === undefined ? undefined : frameAt(logo, logoFrame ?? 0)[0];
-  return firstRow === undefined ? 0 : rowWidth(firstRow) + LOGO_GAP.length;
+/**
+ * Whether the logo, its gap and the widest text beside it all fit. A row below the
+ * logo's last one is not beside it.
+ */
+function logoFits(frame: LogoFrame, rowTexts: readonly string[], room: number): boolean {
+  const logoWidth = Math.max(0, ...frame.map((row) => rowWidth(row)));
+  const beside = rowTexts.slice(0, frame.length);
+  const textWidth = Math.max(0, ...beside.map((row) => widthOf(stripVTControlCharacters(row))));
+  return logoWidth + LOGO_GAP.length + textWidth <= room;
 }
 
 /**
@@ -132,14 +142,28 @@ function modelRowWithUsage(seg: Segments): string {
 /**
  * Logo layout: one rowText per segment-bearing row, zipped with the logo rows by
  * {@link composeWithLogo}. A loud error leads the block in any layout.
+ *
+ * @param seg - The segments, uncut.
+ * @param room - The columns that a row may take.
+ * @returns The rows, or `undefined` where there is no logo or no room for it.
  */
-function renderWithLogo(seg: Segments, logo: Logo, options: StatuslineRenderOptions): string {
+function renderWithLogo(
+  seg: Segments,
+  room: number,
+  options: StatuslineRenderOptions,
+): string | undefined {
+  if (options.logo === undefined) {
+    return undefined;
+  }
   const rowTexts = [
     joinPresent([seg.identity, seg.marks, seg.indicators, seg.attention]),
     modelRowWithUsage(seg),
     ...seg.locationRows,
   ];
-  const frame = frameAt(logo, options.logoFrame ?? 0);
+  const frame = frameAt(options.logo, options.logoFrame ?? 0);
+  if (!logoFits(frame, rowTexts, room)) {
+    return undefined;
+  }
   const content = composeWithLogo(frame, rowTexts);
   const separatorRow = buildLogoSeparator(options.logoSeparator, frame);
   const block = separatorRow === undefined ? content : `${content}\n${separatorRow}`;

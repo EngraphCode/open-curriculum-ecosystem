@@ -21,7 +21,7 @@ import { hermeticGitEnv } from './hermetic-git-env';
  * with a payload on stdin, in a throwaway repository with one linked worktree.
  *
  * It shows what only the real programs can: the name is the one `agent-identity`
- * gives, git's facts reach the rows, a redraw writes nothing to the index that
+ * gives, git's facts reach the rows, what the person said of being away is shown, a redraw writes nothing to the index that
  * people and agents commit from, and a statusline that is not built, or throws,
  * prints nothing.
  */
@@ -91,6 +91,12 @@ try {
   assert.ok(shown(primary).includes(identityOf()));
   assert.equal(identityOf(override), 'Quiet Lantern');
   assert.ok(shown(primary, override).includes('Quiet Lantern'));
+
+  // This answer comes before any reading of the computer, so it is the same on each.
+  const saidAway = join(root, '.local/state/practice-presence/said-away');
+  mkdirSync(dirname(saidAway), { recursive: true });
+  writeFileSync(saidAway, '');
+  assert.ok(shown(primary).includes('\u{1F6B6}'), 'the statusline does not say away');
 
   // The file is as git knows it, and only its time has moved: a `git status`
   // that is free to write would write the new time to the index.
