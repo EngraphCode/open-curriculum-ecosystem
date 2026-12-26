@@ -24,7 +24,7 @@ import { deliveryPlanText, workPlanText } from '../src/plans/test-helpers/sample
  * In a throwaway repository of git it puts the sample ontology with its base set and one case, and
  * a folder of plans of which one has a proof of a kind that the rule refuses. Then: the case is
  * accepted; a case that is no fault is refused; and the `plans` command prints the one line of the
- * fault, and stamps a plan.
+ * fault, and stamps a plan. The links stand beside the repository, since none is allowed in one.
  */
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -32,10 +32,18 @@ const DIST = join(HERE, '..', 'dist', 'src');
 const PLANS = join(DIST, 'bin', 'plans.js');
 const CASES = join(DIST, 'validators', 'planning-ontology', 'validate-planning-ontology.js');
 const FAULT =
-  '- alpha/work-plan.md at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]';
+  '- Write the terms (alpha/work-plan.md) at 01900000-0000-7000-8000-000000000004: proof-kind: the kind of a proof is test [kind]';
 const CASE_FILE = '.agent/ontologies/planning/cases/rules/proofs.json';
 
-const root = mkdtempSync(join(tmpdir(), 'plans-cli-smoke-'));
+const LISTS = {
+  read_with: ['alpha', 'open-curriculum-ecosystem'],
+  left_to_another_check: [],
+  not_real: [{ folder: '.agent/ontologies/planning/cases/', reason: 'the cases of the rules' }],
+};
+
+const base = mkdtempSync(join(tmpdir(), 'plans-cli-smoke-'));
+/** The repository, with room beside it for what is in none. */
+const root = join(base, 'repository');
 
 function put(file: string, text: string): void {
   const target = join(root, file);
@@ -83,15 +91,19 @@ function lay(): void {
   for (const [file, text] of typeSafeEntries({ ...ontologyTree, ...caseFiles })) {
     put(file.replace(/^\/repo\//u, ''), text);
   }
-  put('plans/delivery-plan.md', deliveryPlanText);
-  put('plans/work-plan.md', workPlanText({ proofKind: 'reading' }));
-  put('new/plan.md', '---\nid: new\n---\n');
-  symlinkSync(join(root, 'plans'), join(root, 'linked-root'));
-  put('with-link/delivery-plan.md', deliveryPlanText);
-  symlinkSync(join(root, 'plans', 'work-plan.md'), join(root, 'with-link', 'work-plan.md'));
+  put('.agent/plans/repositories.json', JSON.stringify(LISTS));
   git('init', '--quiet');
   const author = ['-c', 'user.name=smoke', '-c', 'user.email=smoke@example.org'];
   git(...author, 'commit', '--quiet', '--allow-empty', '--no-gpg-sign', '--message', 'none');
+}
+
+function layPlans(): void {
+  put('plans/delivery-plan.md', deliveryPlanText);
+  put('plans/work-plan.md', workPlanText({ proofKind: 'reading' }));
+  put('../new/plan.md', '---\nid: new\n---\n');
+  symlinkSync(join(root, 'plans'), join(base, 'linked-root'));
+  put('../with-link/delivery-plan.md', deliveryPlanText);
+  symlinkSync(join(root, 'plans', 'work-plan.md'), join(base, 'with-link', 'work-plan.md'));
 }
 
 /** The plans command over one root, whose plans had no ids in the one commit that there is. */
@@ -104,6 +116,8 @@ function findFaults(): readonly string[] {
     : ['the built plans command does not start with its shebang'];
   accessSync(PLANS, constants.X_OK);
   lay();
+  const withNoPlans = run(PLANS, '--against', 'HEAD');
+  layPlans();
   const accepted = run(CASES, '--rule', 'proof-kind');
   putCase(TWIN);
   const refused = run(CASES, '--rule', 'proof-kind');
@@ -112,10 +126,15 @@ function findFaults(): readonly string[] {
     ...judge('a right case', accepted, 0, 'cases: OK (1 rules, 3 sets of plans)'),
     ...judge('a wrong case', refused, 1, 'is not refused by proof-kind at alpha/work-plan.md'),
     ...judge('the plans command', check('plans'), 1, `Errors (1)\n${FAULT}\n`),
-    ...judge('a root that is a link', check('linked-root'), 1, FAULT),
-    ...judge('a link in a root', check('with-link'), 2, 'link: '),
-    ...judge('the stamp', run(PLANS, '--stamp', '--root', 'alpha=new'), 0, 'Stamped 1 of 1 plans'),
-    ...judge('the plans command with no plans', run(PLANS), 0, 'This repository has no plans in '),
+    ...judge('a root that is a link', check('../linked-root'), 1, FAULT),
+    ...judge('a link in a root', check('../with-link'), 2, 'link: '),
+    ...judge(
+      'the stamp',
+      run(PLANS, '--stamp', '--root', 'alpha=../new'),
+      0,
+      'Stamped 1 of 1 plans',
+    ),
+    ...judge('the plans command with no plans', withNoPlans, 0, 'This repository has no plans in '),
     ...[PLANS, CASES].flatMap((artefact) => [
       ...judge(`${artefact} --help`, run(artefact, '--help'), 0, 'Usage: '),
       ...judge(`${artefact} --bogus`, run(artefact, '--bogus'), 2, 'Usage: '),
@@ -133,5 +152,5 @@ try {
   }
   process.exitCode = faults.length === 0 ? 0 : 1;
 } finally {
-  rmSync(root, { recursive: true });
+  rmSync(base, { recursive: true });
 }
