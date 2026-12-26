@@ -12,7 +12,7 @@ anything here, follow
 | `context.jsonld`     | The word that an author types for each term                                                         |
 | `shapes/`            | The rules that are shapes, in SHACL, a file for each level, and what is said of each                |
 | `queries/rules/`     | The rules that are queries, in SPARQL, a file for each rule                                         |
-| `queries/relations/` | The relations that are derived before the rules run, a `CONSTRUCT` for each. No relation, no folder |
+| `queries/relations/` | The relations that are derived before the rules run, a `CONSTRUCT` for each                         |
 | `rules/`             | What each rule of `queries/rules/` calculates, a file for each family                               |
 | `queries/answers/`   | The queries that the command prints the answers of                                                  |
 | `themes.ttl`         | The themes of this repository                                                                       |
@@ -91,6 +91,26 @@ of an id that is not there or of a property that it does not make, is refused, s
 So is a set that breaks a rule.
 `pnpm agent-tools:plans:parts --relation <name>` names each part of it that no set misses. The `plans` command prints how
 many facts each relation made.
+
+## What must end before what
+
+`plan:mustEndBefore` reads from the earlier plan to the later: `?earlier plan:mustEndBefore ?later` says that the first
+has to end before the second can start. It is derived once, by `queries/relations/must-end-before.rq`, from four things:
+
+- what a plan names in `waits_for`, and in the `measured_by` of a decision, which is a wait with no `waits_for` written;
+- a wait of a delivery plan, which holds for each work plan under it and its job cards;
+- a wait for a delivery plan, which is one for each of its work plans too;
+- the stages: each job of a stage waits for every job of the stages before it.
+
+It is one step. A query that asks for all that must end first follows it on, as `plan:mustEndBefore+`. Nothing leads to a
+plan that was dropped, since it never starts, so a chain ends there. A plan of any repository in the run is in it.
+
+It does not say:
+
+- **what meets it.** A wait is met by `done` alone, and the boundary between two stages by a job that was stopped too;
+- **whether a plan is named, or follows from its delivery plan or a stage.** `waits-for-dropped` and
+  `one-relation-each` ask for what is named, so they read `waits_for` and `measured_by` themselves;
+- **the order by `place`** of delivery plans, or of the pull requests of one stage. `wait-cycle` compares it with both.
 
 ## Comparing two places
 

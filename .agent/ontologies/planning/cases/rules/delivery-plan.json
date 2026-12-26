@@ -542,7 +542,8 @@
           ],
           "also": [
             "carried-once at example/work-plans/sign.md",
-            "pull-request-checkpoint at example/delivery-plans/shelf.md"
+            "pull-request-checkpoint at example/delivery-plans/shelf.md",
+            "wait-cycle at example/work-plans/sign.md"
           ]
         },
         {

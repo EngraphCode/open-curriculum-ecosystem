@@ -77,6 +77,14 @@ rule:decision-measured-by a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "A decision has one `measured_by` at most: the work plan whose measurement settles it." .
 
+rule:decision-measured-by-work-plan a sh:PropertyShape ;
+  dcterms:identifier "01a2b090-fc1a-79c8-8333-eb9a64c6f1fe" ;
+  rdfs:comment "Reads the level of the plan that `measured_by` leads to." ;
+  sh:targetClass plan:Decision ;
+  sh:path ( plan:measuredBy plan:toPlan ) ; sh:class plan:WorkPlan ;
+  sh:severity sh:Violation ;
+  sh:message "The `plan` of `measured_by` is the `id` of a work plan, the one whose measurement settles the decision." .
+
 rule:decision-no-other a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5f-7d09-bf7e-dbbb8ffc9c30" ;
   rdfs:comment "Compares each field and heading of the decision with the ones that it may have." ;

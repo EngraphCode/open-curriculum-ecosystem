@@ -214,6 +214,28 @@
           "also": [
             "path-form at example/work-plans/sign.md"
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "title: Put up the sign\n",
+              "to": "title: Put up the sign\ndocuments:\n  - id: {new1}\n    path: example/shelf/list.md\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -310,6 +332,45 @@
             "in": "example/work-plans/more-1.md",
             "from": "title: The job of more-1\n",
             "to": "title: The job of more-1\ndocuments:\n  - id: {new2}\n    path: example/shelf/list.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "title: Put up the sign\n",
+            "to": "title: Put up the sign\ndocuments:\n  - id: {new1}\n    path: example/shelf/list.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "title: The shelf and its list\n",
+            "to": "title: The shelf and its list\ndocuments:\n  - id: {new1}\n    path: example/shelf/list.md\n"
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "plan: {list}",
+            "to": "plan: {sign}"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    script: example/scripts/pairs.ts\n",
+            "to": "    script: example/shelf/list.md\n"
           }
         ]
       ]

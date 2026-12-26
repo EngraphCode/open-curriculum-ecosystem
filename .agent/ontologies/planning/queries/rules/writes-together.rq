@@ -21,10 +21,10 @@ WHERE {
   )
   FILTER NOT EXISTS { ?subject plan:conflictsWith/plan:toPlan ?other }
   FILTER NOT EXISTS { ?other plan:conflictsWith/plan:toPlan ?subject }
-  FILTER NOT EXISTS { ?subject (plan:waitsFor/plan:toPlan)+ ?other }
-  FILTER NOT EXISTS { ?other (plan:waitsFor/plan:toPlan)+ ?subject }
-  FILTER NOT EXISTS { ?subject plan:serves/plan:toPlan/(plan:waitsFor|plan:conflictsWith)/plan:toPlan/^plan:toPlan/^plan:serves ?other }
-  FILTER NOT EXISTS { ?other plan:serves/plan:toPlan/(plan:waitsFor|plan:conflictsWith)/plan:toPlan/^plan:toPlan/^plan:serves ?subject }
+  FILTER NOT EXISTS { ?subject plan:mustEndBefore+ ?other }
+  FILTER NOT EXISTS { ?other plan:mustEndBefore+ ?subject }
+  FILTER NOT EXISTS { ?subject plan:serves/plan:toPlan/plan:conflictsWith/plan:toPlan/^plan:toPlan/^plan:serves ?other }
+  FILTER NOT EXISTS { ?other plan:serves/plan:toPlan/plan:conflictsWith/plan:toPlan/^plan:toPlan/^plan:serves ?subject }
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("Another open work plan, ", STR(?other), ", changes `", ?where, "` too, and neither says how they relate. State `waits_for` or `conflicts_with` in one of them.") AS ?message)
 }

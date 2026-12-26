@@ -9,12 +9,17 @@ WHERE {
     (plan:waitsFor plan:conflictsWith)
     (plan:sharesInterfaceWith plan:conflictsWith)
   }
-  ?subject ?one ?link .
+  {
+    ?subject ?one ?link .
+  } UNION {
+    ?subject plan:hasDecision/plan:measuredBy ?link .
+    BIND(plan:waitsFor AS ?one)
+  }
   ?link plan:toPlan ?other .
   FILTER(
     EXISTS { ?subject ?two ?second . ?second plan:toPlan ?other }
     || EXISTS { ?other ?two ?second . ?second plan:toPlan ?subject }
   )
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("This plan and ", STR(?other), " state two relationships between them, and each rules the other out. Keep one of `waits_for`, `shares_interface_with` and `conflicts_with`.") AS ?message)
+  BIND(CONCAT("This plan and ", STR(?other), " state two relationships between them, and each rules the other out. A `measured_by` is a wait. Keep one of `waits_for`, `shares_interface_with` and `conflicts_with`.") AS ?message)
 }

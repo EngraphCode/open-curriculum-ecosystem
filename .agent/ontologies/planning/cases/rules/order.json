@@ -1,4 +1,45 @@
 {
+  "steps": {
+    "the sign and the list stand in one stage, in two pull requests": [
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+        "to": "      - id: {pr2}\n        place: 2\n"
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "    when: midpoint\n",
+        "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
+      },
+      {
+        "agree": "example/delivery-plans/shelf.md"
+      }
+    ],
+    "a repair by itself waits for the sign": [
+      {
+        "copy": "example/work-plans/sign.md",
+        "to": "example/work-plans/alone.md",
+        "title": "Mend the sign"
+      },
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-00000000003f\n    plan: {shelf}",
+        "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-00000000003f\n    thing: {thing}\nadvisory: https://example.org/advisories/1"
+      },
+      {
+        "in": "example/work-plans/alone.md",
+        "from": "plan: {list}",
+        "to": "plan: {sign}"
+      }
+    ],
+    "the list was stopped": [
+      {
+        "in": "example/work-plans/list.md",
+        "from": "state: open\n",
+        "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\n"
+      }
+    ]
+  },
   "cases": [
     {
       "rule": "place-taken-twice",
@@ -184,6 +225,179 @@
               "to": "    plan: {list}\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md",
+            "example/work-plans/sign.md",
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "do": "a repair by itself waits for the sign"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    plan: {label}\n",
+              "to": "    plan: b0000009-0000-7000-8000-000000000028\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md",
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    plan: {label}\n",
+              "to": "    plan: {sign}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: By name.\n    measured_by:\n      id: {new8}\n      plan: {list}\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "title: The loans book\n",
+              "to": "title: The loans book\nwaits_for:\n  - id: {new2}\n    plan: {shelf}\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "place: 2\n",
+              "to": "place: 1\n"
+            }
+          ],
+          "also": [
+            "place-taken-twice at example/delivery-plans/book.md",
+            "place-taken-twice at example/delivery-plans/shelf.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/label.md",
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "waits_for:\n  - id: {list-w}\n    plan: {label}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: By name.\n    measured_by:\n      id: {new8}\n      plan: {label}\n"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "title: Label the shelf\n",
+              "to": "title: Label the shelf\nwaits_for:\n  - id: {new1}\n    plan: {list}\n"
+            }
+          ],
+          "also": [
+            "first-work-plan-first at example/delivery-plans/shelf.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md",
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "title: The shelf and its list\n",
+              "to": "title: The shelf and its list\nwaits_for:\n  - id: {new1}\n    plan: {book}\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "title: The loans book\n",
+              "to": "title: The loans book\nwaits_for:\n  - id: {new2}\n    plan: {shelf}\n"
+            }
+          ],
+          "also": [
+            "first-work-plan-first at example/delivery-plans/shelf.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "title: The shelf and its list\n",
+              "to": "title: The shelf and its list\nwaits_for:\n  - id: {new1}\n    plan: {book}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "do": "the sign and the list stand in one stage, in two pull requests"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    plan: {label}\n",
+              "to": "    plan: {sign}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "do": "the sign and the list stand in one stage, in two pull requests"
+            },
+            {
+              "do": "a repair by itself waits for the sign"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    plan: {label}\n",
+              "to": "    plan: b0000009-0000-7000-8000-000000000028\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -192,6 +406,58 @@
             "in": "example/work-plans/label.md",
             "from": "title: Label the shelf\n",
             "to": "title: Label the shelf\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "title: The loans book\n",
+            "to": "title: The loans book\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"
+          }
+        ],
+        [
+          {
+            "copy": "example/work-plans/sign.md",
+            "to": "example/work-plans/alone.md",
+            "title": "Mend the sign"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-00000000003f\n    plan: {shelf}",
+            "to": "kind: critical advisory\nrestores:\n  - id: b0000009-0000-7000-8000-00000000003f\n    thing: {thing}\nadvisory: https://example.org/advisories/1"
+          },
+          {
+            "in": "example/work-plans/alone.md",
+            "from": "plan: {list}",
+            "to": "plan: {label}"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    plan: {label}\n",
+            "to": "    plan: b0000009-0000-7000-8000-000000000028\n"
+          }
+        ],
+        [
+          {
+            "do": "a repair by itself waits for the sign"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    plan: {label}\n",
+            "to": "    plan: b0000009-0000-7000-8000-000000000028\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
+          },
+          {
+            "do": "the list was stopped"
+          }
+        ],
+        [
+          {
+            "do": "the sign and the list stand in one stage, in two pull requests"
           }
         ]
       ]
@@ -208,6 +474,26 @@
               "in": "example/work-plans/list.md",
               "from": "state: open\n",
               "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "do": "the list was stopped"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: By name.\n    measured_by:\n      id: {new8}\n      plan: {list}\n"
             }
           ]
         }
@@ -230,75 +516,6 @@
             "in": "example/work-plans/sign.md",
             "from": "state: open\n",
             "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\n"
-          }
-        ]
-      ]
-    },
-    {
-      "rule": "waits-against-order",
-      "refused": [
-        {
-          "at": [
-            "example/work-plans/list.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/list.md",
-              "from": "    plan: {label}\n",
-              "to": "    plan: {sign}\n"
-            },
-            {
-              "in": "example/work-plans/sign.md",
-              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-              "to": ""
-            }
-          ]
-        },
-        {
-          "at": [
-            "example/delivery-plans/shelf.md"
-          ],
-          "changes": [
-            {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "title: The shelf and its list\n",
-              "to": "title: The shelf and its list\nwaits_for:\n  - id: {new1}\n    plan: {book}\n"
-            }
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "title: The loans book\n",
-            "to": "title: The loans book\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"
-          }
-        ]
-      ]
-    },
-    {
-      "rule": "decision-measured-first",
-      "refused": [
-        {
-          "at": [
-            "example/work-plans/sign.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/sign.md",
-              "from": "    answer: By name.\n",
-              "to": "    answer: By name.\n    measured_by:\n      id: {new1}\n      plan: {label}\n"
-            }
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "in": "example/work-plans/sign.md",
-            "from": "    answer: By name.\n",
-            "to": "    answer: By name.\n    measured_by:\n      id: {new1}\n      plan: {list}\n"
           }
         ]
       ]

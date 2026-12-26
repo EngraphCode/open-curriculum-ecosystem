@@ -531,7 +531,7 @@ plan:updatesAfter a owl:ObjectProperty ;
 plan:measuredBy a owl:ObjectProperty ;
   dcterms:identifier "01a2aea2-f82c-7fa2-93ac-3522a480bdc3" ;
   rdfs:label "measured by"@en ;
-  skos:definition "The work plan whose measurement settles the decision, where one does. This work plan waits for it."@en ;
+  skos:definition "The work plan whose measurement settles the decision, where one does. This work plan waits for it, with no `waits_for` written."@en ;
   rdfs:domain plan:Decision ;
   rdfs:range plan:PlanLink ;
   rdfs:subPropertyOf plan:holds ;
@@ -1303,6 +1303,15 @@ plan:leftOutWord a owl:DatatypeProperty ;
   rdfs:domain rdfs:Resource ;
   rdfs:range xsd:string ;
   skos:example "judged_by" .
+
+# ---------------- what is derived before the rules run
+
+plan:mustEndBefore a owl:ObjectProperty ;
+  dcterms:identifier "01a2b090-fc1a-7c40-83d6-add451ac8f99" ;
+  rdfs:label "must end before"@en ;
+  skos:definition "The plan has to end before the other can start. It is derived, by `queries/relations/must-end-before.rq`, from the waits, the measurements that settle decisions and the stages, and no plan states it. It is one step: a query follows it on, as `plan:mustEndBefore+`."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;
+  rdfs:range [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] .
 
 # ---------------- what is said of a rule
 

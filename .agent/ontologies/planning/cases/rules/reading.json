@@ -272,6 +272,42 @@
               "to": "<<: 8\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nmust_end_before:\n  - id: {new1}\n    plan: {sign}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nmustEndBefore:\n  - id: {new1}\n    plan: {sign}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nplan:mustEndBefore:\n  - id: {new1}\n    plan: {sign}\n"
+            }
+          ]
         }
       ],
       "twins": [

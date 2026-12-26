@@ -17,7 +17,8 @@ Each of the three names a plan of the same level, by its `id`. What a delivery p
 - **Name nothing that is only near it.** A wait for an earlier work plan, because that one has a file, is met too soon: the command then prints the work as ready while what it needs is not there.
 - **Stopped work never meets a wait,** and the command refuses one for it. Whatever waited needs another plan to wait for, or a decision on whether it is still wanted.
 - **Two open work plans that write one place** say how they stand to each other, or the command refuses them.
-- **A decision that a measurement settles** names the work plan that measures in `measured_by`, and waits for it.
+- **A decision that a measurement settles** names the work plan that measures in `measured_by`. That is a wait by itself, with no `waits_for`.
+- **A job of the second stage** waits for every job of the first, with no `waits_for`.
 
 ## Work that waits for something with no plan
 

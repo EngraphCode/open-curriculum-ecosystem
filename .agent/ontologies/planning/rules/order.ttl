@@ -6,11 +6,6 @@
 
 # What comes before what: waits and places in an order.
 
-rule:decision-measured-first a plan:Rule ;
-  dcterms:identifier "01a2aea3-130a-7984-a50b-b6f4be6cf455" ;
-  rdfs:comment "Compares the work plan whose measurement settles a decision with those that this one waits for." ;
-  sh:severity sh:Violation .
-
 rule:place-left-out a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa72-7e57-8ca8-372db50d0297" ;
   rdfs:comment "Compares the place of each stage, pull request and step with the number of them." ;
@@ -23,12 +18,7 @@ rule:place-taken-twice a plan:Rule ;
 
 rule:wait-cycle a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a" ;
-  rdfs:comment "Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again." ;
-  sh:severity sh:Violation .
-
-rule:waits-against-order a plan:Rule ;
-  dcterms:identifier "01a2aea3-130d-7c63-87e3-2d2b0b7544ce" ;
-  rdfs:comment "Compares the place of what a plan waits for with its own, in the order of the parent of both." ;
+  rdfs:comment "Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it." ;
   sh:severity sh:Violation .
 
 rule:waits-for-dropped a plan:Rule ;

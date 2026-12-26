@@ -1,15 +1,38 @@
-# Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.
+# Follows what must end before each plan, and looks for the same plan again, or for one that its parent puts after it.
+# Where a delivery plan is in a ring, each of its work plans is too, so only the delivery plans are named.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?subject plan:waitsFor/plan:toPlan ?first .
-  ?first (
-    (plan:waitsFor/plan:toPlan)
-    |(plan:serves/plan:toPlan/plan:waitsFor/plan:toPlan)
-    |(^plan:toPlan/^plan:serves)
-  )* ?subject .
+  {
+    SELECT ?subject (GROUP_CONCAT(?one) AS ?ring)
+    WHERE {
+      SELECT DISTINCT ?subject (CONCAT(STR(?member), ";") AS ?one)
+      WHERE {
+        ?subject plan:mustEndBefore+ ?subject .
+        FILTER NOT EXISTS { ?subject plan:serves/plan:toPlan ?above . ?above plan:mustEndBefore+ ?above }
+        ?subject a ?level ; plan:mustEndBefore+ ?member .
+        ?member a ?level ; plan:mustEndBefore+ ?subject .
+      }
+      ORDER BY ?one
+    }
+    GROUP BY ?subject
+  } UNION {
+    ?other plan:mustEndBefore+ ?subject .
+    FILTER(EXISTS {
+      ?subject plan:serves/plan:toPlan ?above ; plan:place ?own .
+      ?other plan:serves/plan:toPlan ?above ; plan:place ?place .
+      FILTER(?place > ?own)
+    } || EXISTS {
+      ?stage plan:hasPullRequest ?change , ?later .
+      ?change plan:place ?first ; plan:carries/plan:toPlan ?subject .
+      ?later plan:place ?second ; plan:carries/plan:toPlan ?other .
+      FILTER(?second > ?first)
+    })
+  }
   BIND(sh:Violation AS ?severity)
-  BIND("This plan waits, in the end, for itself, so it can never start. Take out one of the `waits_for` on the way round." AS ?message)
+  BIND(IF(BOUND(?ring),
+    CONCAT("This plan can never start, since in the end it waits for itself. These wait for each other in a ring: ", ?ring, " and so on round. A plan waits for what its `waits_for` and `measured_by` name, for what its delivery plan waits for, and for every job of the stages before its own. Take out one of these waits, or move a job to another stage."),
+    CONCAT("This plan has to wait for ", STR(?other), ", which comes later in the order of their parent. Take out a wait on the way from the one to the other, or change a `place`.")) AS ?message)
 }
