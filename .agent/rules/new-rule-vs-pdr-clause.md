@@ -126,7 +126,7 @@ only be recalled is the weak form.
 
 The 2026-05-26 pre-pose viability check graduated from
 `pending-graduations.md` to an existing rule
-(`.agent/rules/present-verdicts-not-menus.md`) as an amendment clause, not
+(`present-verdicts-not-menus`) as an amendment clause, not
 a new rule and not a new PDR. The substance refined an already-rule-shaped
 discipline (verdict-not-menu before AskUserQuestion); the matching home
 was an additional clause in the existing rule's Action section, plus a

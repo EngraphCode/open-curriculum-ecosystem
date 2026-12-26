@@ -52,7 +52,7 @@ This rule fires at **two** structural moments, and both are load-bearing:
 
 Catching it only at the second moment is too late: a leaf issue that needs two PRs
 is already mis-scoped by then, and splitting under review pressure is the expensive
-path (see [`design-work-for-small-prs`](design-work-for-small-prs.md), whose bands
+path (see `design-work-for-small-prs`, whose bands
 this rule sits beside rather than inside).
 
 ## Action
@@ -138,7 +138,7 @@ request told it nothing.
 
 ## Why this is a rule, not a clause
 
-It was considered as a clause on [`design-work-for-small-prs`](design-work-for-small-prs.md)
+It was considered as a clause on `design-work-for-small-prs`
 and rejected. That rule governs changeset **size** (file-count bands) at work-shaping
 time; this one governs issue↔PR **cardinality and closure**, and half of it fires at
 PR-body-authoring time, which that rule explicitly disclaims ("It does not first fire
@@ -166,7 +166,7 @@ twice, the cardinality claim is too strong and wants the same proof-shaped excep
 
 ## Related Surfaces
 
-- [`design-work-for-small-prs`](design-work-for-small-prs.md) — the sizing sibling.
+- `design-work-for-small-prs` — the sizing sibling.
 - [`ticket-management`](../skills/planning/ticket-management/SKILL-CANONICAL.md) — one story
   per ticket; the scoping home this rule's clause 1 makes binding.
 - [`pr-lifecycle`](../skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md) — where the PR body is

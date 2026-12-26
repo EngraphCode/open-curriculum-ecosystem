@@ -109,7 +109,7 @@ the agent who owns the retirement-detection decision.
   pre-broadcast cross-check discipline.
 - The `agent-tools` comms-event heartbeat substrate — the repo-bound
   phenotype that operationalises PDR-078.
-- [`use-built-agent-tools-cli`](use-built-agent-tools-cli.md) —
+- `use-built-agent-tools-cli` —
   governs the CLI surfaces the cross-check uses
   (`comms direct`, `claims show`, and equivalents).
 

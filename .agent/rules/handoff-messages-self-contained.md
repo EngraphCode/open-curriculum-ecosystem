@@ -113,7 +113,7 @@ self-contained, it carries four form disciplines:
 1. **Write as present-truth plus destination.** An opener written as a
    remediation-recap trains the next agent to think in remediation terms; one
    written as "here is what the system *is* and where it is going" trains
-   present-truth thinking (the [`no-tombstones-for-removed-ideas`](no-tombstones-for-removed-ideas.md)
+   present-truth thinking (the `no-tombstones-for-removed-ideas`
    shape, applied to the opener genre). Opener staleness is structural, not
    merely an authoring defect: a strong opener self-instructs cheap
    re-derivation from git and the live surfaces, so the receiver verifies

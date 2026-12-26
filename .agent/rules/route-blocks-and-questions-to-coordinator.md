@@ -149,7 +149,7 @@ intervention trains the next seat to stage one.
   carve-out.
 - [`ping-before-escalate.md`](ping-before-escalate.md) — the
   cross-check-before-broadcast sibling for retirement detection.
-- [`present-verdicts-not-menus.md`](present-verdicts-not-menus.md) — the
+- `present-verdicts-not-menus.md` — the
   form a surviving escalation takes when it does reach the owner.
 - [`owner-attention-at-action-moments.md`](owner-attention-at-action-moments.md)
   — owner attention is spent at sanction moments, not session mechanics.

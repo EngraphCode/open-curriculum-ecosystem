@@ -311,12 +311,12 @@ that artefact.
 
 ## Cross-references
 
-- Composes with [`present-verdicts-not-menus.md`](present-verdicts-not-menus.md)
+- Composes with `present-verdicts-not-menus.md`
   — when an action-moment AskUserQuestion is appropriate, the options are
   verdicts-with-rationale, not opinion menus.
 - Composes with [`agent-state-observable.md`](agent-state-observable.md)
   — owner observability at action-moments is one application of the
   broader "agent state that affects others must be observable" principle.
-- Composes with [`present-verdicts-not-menus.md`](present-verdicts-not-menus.md)
+- Composes with `present-verdicts-not-menus.md`
   — agents analyse and present verdicts at action-moments, never pass
   analysis responsibility back to the owner via reasoning-moment questions.

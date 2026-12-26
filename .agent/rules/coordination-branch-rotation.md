@@ -152,7 +152,7 @@ routine.
   narrow (genuine shared coordination-home state only).
 - [`continuity-surface-commits-as-orphans`](continuity-surface-commits-as-orphans.md)
   — continuity mechanics across the rotation boundary.
-- [`design-work-for-small-prs`](design-work-for-small-prs.md) — the same
+- `design-work-for-small-prs` — the same
   small-surface economics, applied to the coordination estate.
 
 ## Enforcement

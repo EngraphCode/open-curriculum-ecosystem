@@ -176,7 +176,7 @@ while the procedure's substance homes in the skill.
   a "current" pointer, an in-force marker). Restate it
   status-independent, or bind the dependence to the surface that
   owns the status
-  ([no-moving-targets-in-permanent-docs](no-moving-targets-in-permanent-docs.md)).
+  (no-moving-targets-in-permanent-docs).
 - **Consumer with element**: every organisational element the
   landing introduces (a directory shape, an annotation, an index
   entry) lands WITH its mechanical consumer in the same motion —

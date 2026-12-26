@@ -116,7 +116,7 @@ their own sweeps under
   check broadcast.
 - [`use-agent-comms-log`](use-agent-comms-log.md) — the broadcast
   is a standard comms event; no new transport.
-- [`monitor-branch-touched-files`](monitor-branch-touched-files.md) —
+- `monitor-branch-touched-files` —
   peers observe the comms stream; the singleton convention rides on
   the existing watcher discipline.
 

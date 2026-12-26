@@ -19,7 +19,7 @@ and every later reader inherits the fix.
 An exception does the reverse. It freezes the misfit into the rule and states
 the rule by where it stops holding, so a rule with an exception has stopped
 being improved. It also carries the shape
-[`no-tombstones-for-removed-ideas`](no-tombstones-for-removed-ideas.md) warns
+`no-tombstones-for-removed-ideas` warns
 against — a live instruction defined by what it is not. An exception is a
 tombstone for the case the author could not yet fit.
 
@@ -110,7 +110,7 @@ work once; an exception is less work paid for forever.
 
 ## Related
 
-- [`no-tombstones-for-removed-ideas`](no-tombstones-for-removed-ideas.md) — an
+- `no-tombstones-for-removed-ideas` — an
   exception states a rule by what it is not; the same negation pattern, at the
   level of rule-authoring.
 - [`new-rule-vs-pdr-clause`](new-rule-vs-pdr-clause.md) — whether an improvement

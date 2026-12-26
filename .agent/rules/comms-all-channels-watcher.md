@@ -652,7 +652,7 @@ thin pointer naming the rule (First Moves move 1,
   — comms-events as failure-mode capture channel.
 - The `agent-tools` comms-event tag-namespace substrate (`failure-mode`,
   `behaviour-note`, `heartbeat`).
-- [`use-built-agent-tools-cli`](use-built-agent-tools-cli.md) — governs
+- `use-built-agent-tools-cli` — governs
   the CLI surface this rule invokes.
 - [`use-monitor-for-event-driven-wake` §A File-Emitting Watcher Is
   Half-Armed Without a Read Path](use-monitor-for-event-driven-wake.md#a-file-emitting-watcher-is-half-armed-without-a-read-path)

@@ -153,7 +153,7 @@ does not depend on agent recall.
   when executive-memory drift surfaces, the corrective capture
   may seed both per-user memory AND field notes; this rule names the
   flow from one to the other.
-- [`consolidate-at-second-consumer`](consolidate-at-second-consumer.md) —
+- `consolidate-at-second-consumer` —
   when the same substance appears in a second per-user memory
   on another platform, the consolidation trigger fires and
   the substance graduates.

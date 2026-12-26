@@ -113,10 +113,10 @@ patch to the cleaner quorum-floor, and the matrix *retracted* a cost/rigour
 
 - [`verify-dont-trust`](verify-dont-trust.md) — a claim is true only when its
   proving surface is checked; this rule is its authority dual.
-- [`no-tombstones-for-removed-ideas`](no-tombstones-for-removed-ideas.md) — a
+- `no-tombstones-for-removed-ideas` — a
   `graduated` or `duplicate` entry leaves only after its home is confirmed; the
   label is precedence, the home-check is the authority.
-- [`present-verdicts-not-menus`](present-verdicts-not-menus.md) — do not treat a
+- `present-verdicts-not-menus` — do not treat a
   prior annotation as the owner having decided; conversely, once the authority is
   located and the verdict is forced, present it rather than passing it back.
 - [`owner-attention-at-action-moments`](owner-attention-at-action-moments.md) —

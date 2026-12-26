@@ -6,7 +6,7 @@ description: Before approach and before declaring done, restate the goal and der
 # Scope From the Goal Before Approach
 
 Operationalises [PDR-103](../practice-core/decision-records/PDR-103-scope-from-goal-before-approach.md).
-Sibling to [`re-apply-first-question-at-elaboration-boundaries`](re-apply-first-question-at-elaboration-boundaries.md):
+Sibling to `re-apply-first-question-at-elaboration-boundaries`:
 that rule re-asks the **pruning** question ("could it be simpler?"); this one re-asks
 the **scoping** question ("what is the goal, and what is the full relevant set?").
 
