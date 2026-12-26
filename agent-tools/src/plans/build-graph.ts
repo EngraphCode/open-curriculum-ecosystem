@@ -19,7 +19,7 @@ import type {
   ReadyRelation,
   RuleQuery,
 } from '@oaknational/graph-validate';
-import { err, mapErr, ok, type Result } from '@oaknational/result';
+import { err, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
 import { madeBy, withDerivedPlaces } from './derived-places.js';
@@ -184,26 +184,6 @@ export function ruleNames({ shapes, ruleQueries }: PlanningOntology): readonly s
   );
 }
 
-/** What of a graph hangs on what is stated. */
-type Derived = 'quads' | 'stated' | 'derived';
-
-/** A graph with other statements in it, and the relations derived from them again. */
-export function withStated<T extends Omit<PlanningGraph, Derived>>(
-  graph: T,
-  stated: readonly Quad[],
-  relations: readonly ReadyRelation[],
-): Result<T & Pick<PlanningGraph, Derived>, RelationError> {
-  const derived = deriveFrom(stated, graph.onMain, relations);
-  return derived.ok
-    ? ok({
-        ...graph,
-        stated,
-        derived: derived.value,
-        quads: [...stated, ...derived.value.flatMap(({ quads }) => quads)],
-      })
-    : err({ ...derived.error, name: 'bad-relation' });
-}
-
 /**
  * Make one graph of the plans, the decision records, the terms of the ontology, what the
  * program finds out about the run, and the relations that are derived from all of these.
@@ -235,7 +215,14 @@ export async function buildGraph(
     return err([{ ...held.error, name: 'bad-relation' }]);
   }
   const stated = [...terms, ...facts, ...quads, ...partFacts(quads, classes)];
-  const graph = {
+  const derived = deriveFrom(stated, held.value.facts, relations);
+  if (!derived.ok) {
+    return err([{ ...derived.error, name: 'bad-relation' }]);
+  }
+  return ok({
+    stated,
+    derived: derived.value,
+    quads: [...stated, ...derived.value.flatMap(({ quads: made }) => made)],
     origins,
     wholes: new Set(
       quads
@@ -245,6 +232,5 @@ export async function buildGraph(
     words,
     onMain: held.value.facts,
     withoutTerm: [...new Set([...withoutTerm, ...held.value.withoutTerm])],
-  };
-  return mapErr(withStated(graph, stated, relations), (error) => [error]);
+  });
 }

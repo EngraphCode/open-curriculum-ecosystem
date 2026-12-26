@@ -5,10 +5,10 @@
  */
 
 import type { PlanningGraph } from './build-graph.js';
-import type { Causes } from './causes.js';
 import type { PlanCheck, PlanFault } from './check-plans.js';
 import { inOrder } from './in-order.js';
 import { placeName } from './places.js';
+import { inPrintOrder } from './print-order.js';
 
 /** What breaks a line, moves the cursor, or turns the text after it round. */
 const NOT_PRINTED = /[\p{Cc}\p{Zl}\p{Zp}\u202a-\u202e\u2066-\u2069]/gu;
@@ -59,25 +59,6 @@ export function section(
 const byPlace = (a: PlanFault, b: PlanFault): number =>
   inOrder(a.place, b.place) || inOrder(faultLine(a), faultLine(b));
 
-/** Each fault that follows from nothing, the one with the most that follow first, and those under it. */
-function faultLines(faults: readonly PlanFault[], causes: Causes): readonly string[] {
-  const under = (cause: PlanFault): readonly PlanFault[] =>
-    faults.filter((fault) => causes.get(fault) === cause).toSorted(byPlace);
-  return faults
-    .filter((fault) => !causes.has(fault))
-    .map((cause) => ({ cause, following: under(cause) }))
-    .toSorted((a, b) => b.following.length - a.following.length || byPlace(a.cause, b.cause))
-    .flatMap(({ cause, following }) => [
-      faultLine(cause),
-      ...(following.length === 0
-        ? []
-        : [
-            `  Mend that first. What follows from it, and ends with it (${String(following.length)}):`,
-          ]),
-      ...following.map((fault) => `  ${faultLine(fault)}`),
-    ]);
-}
-
 /** How many facts each relation made, also where it is none, so that one which has stopped is seen. */
 export const printDerived = (derived: PlanningGraph['derived']): readonly string[] =>
   derived
@@ -90,11 +71,10 @@ export const printDerived = (derived: PlanningGraph['derived']): readonly string
 
 const NO_RULE_RUN = 'No rule was run, and which work is ready is not known.';
 
-/** The errors of a check, under a heading with their count. */
-export function printCheck(
-  { rulesRan, faults }: PlanCheck,
-  causes: Causes = new Map(),
-): readonly string[] {
-  const errors = section('Errors', faultLines(faults, causes), String(faults.length));
+/** The errors of a check, under a heading with their count. With no graph no plan is known to be above another. */
+export function printCheck({ rulesRan, faults, graph }: PlanCheck): readonly string[] {
+  const sorted =
+    graph === undefined ? faults.toSorted(byPlace) : inPrintOrder(faults, graph, faultLine);
+  const errors = section('Errors', sorted.map(faultLine));
   return rulesRan ? errors : [...errors, '', NO_RULE_RUN];
 }

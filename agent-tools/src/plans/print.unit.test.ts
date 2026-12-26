@@ -38,21 +38,6 @@ describe('printCheck', () => {
     );
   });
 
-  it('puts a cause with what follows from it before what stands alone, and counts them all', () => {
-    const cause = { ...fault, place: 'beta/z.md', rule: 'level', message: 'it has no level' };
-    const follows = { ...fault, place: 'all plans', rule: 'one-vision', message: 'there is none' };
-
-    expect(
-      printCheck({ rulesRan: true, faults: [follows, fault, cause] }, new Map([[follows, cause]])),
-    ).toStrictEqual([
-      'Errors (3)',
-      '- beta/z.md: level: it has no level [kind]',
-      '  Mend that first. What follows from it, and ends with it (1):',
-      '  - all plans: one-vision: there is none [kind]',
-      '- beta/a.md: proof-kind: the kind is on the list [kind]',
-    ]);
-  });
-
   it('names a thing of the ontology by its words, and not by its address', () => {
     const place = 'in no plan (https://example.org/oce/theme/soil)';
     const faults = [{ ...fault, place, inWords: 'in no plan (soil)' }];

@@ -94,9 +94,8 @@ pnpm agent-tools --log-json agent-identity --seed example-session-id-001
 
 `pnpm agent-tools:plans` checks plan files against the rules of the planning
 ontology. It prints which folder each repository's plans are read from, and what
-is wrong. Where another level for a plan, or another plan for it to serve, would end several
-faults and start none, the fault of that plan stands first, and the others stand under it as
-what follows from it. Then it prints which delivery plans are in progress; which work plans are
+is wrong, from the vision down: a plan stands before those that it is above, and what is wrong in
+its own fields before what follows from its links. So mend the first fault first. Then it prints which delivery plans are in progress; which work plans are
 ready, in the order in which to take them up; what each of the others waits for;
 and what is stated with nobody acting on it. `--map` adds what serves
 what. By itself it reads this repository's own plans. For another repository's,
