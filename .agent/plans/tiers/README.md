@@ -1,13 +1,12 @@
 # This repository's plans
 
-Every plan here leads up to a vision, the file `vision.md` beside this page. As
-long as there is no `vision.md` here, no other plan passes the check: until the
-owner asks for a vision, write
-[an older node](../../skills/planning/plan/references/older-plans.md) instead.
+Every plan here leads up to the vision of this repository,
+[`planning-vision.md`](planning-vision.md). The check refuses this repository
+without it.
 
 One file for each plan: the vision, the initiatives, the strategic plans, the
 delivery plans, the work plans and the job cards. Each kind has one folder here,
-but for the vision, which is `vision.md` beside this page;
+but for the vision, which is `planning-vision.md` beside this page;
 [`planning.ttl`](../../ontologies/planning/planning.ttl) holds the folders, and
 how long a plan of each kind may be.
 

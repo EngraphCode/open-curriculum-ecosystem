@@ -5,7 +5,7 @@
         "repository": "another"
       },
       {
-        "write": "another/vision.md",
+        "write": "another/planning-vision.md",
         "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
       },
       {

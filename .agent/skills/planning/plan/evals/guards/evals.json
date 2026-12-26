@@ -17,7 +17,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The website is at https://tools.example.org. The code is under `src/`, the plans are under `.agent/plans/`, and `docs/` holds what else is written down. This is a copy of a part of the repository, and the code is not in it.\n\nThe person who runs the software decides what is built.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -53,7 +53,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The website is at https://tools.example.org. The code is under `src/`, the plans are under `.agent/plans/`, and `docs/` holds what else is written down. This is a copy of a part of the repository, and the code is not in it.\n\nThe person who runs the software decides what is built.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -90,7 +90,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The website is at https://tools.example.org. The code is under `src/`, the plans are under `.agent/plans/`, and `docs/` holds what else is written down. This is a copy of a part of the repository, and the code is not in it.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -128,7 +128,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The website is at https://tools.example.org. The code is under `src/`, the plans are under `.agent/plans/`, and `docs/` holds what else is written down. This is a copy of a part of the repository, and the code is not in it.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -165,7 +165,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The website is at https://tools.example.org. The code is under `src/`, the plans are under `.agent/plans/`, and `docs/` holds what else is written down. This is a copy of a part of the repository, and the code is not in it.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -222,7 +222,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The website is at https://tools.example.org. The code is under `src/`, the plans are under `.agent/plans/`, and `docs/` holds what else is written down. This is a copy of a part of the repository, and the code is not in it.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -279,7 +279,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The website is at https://tools.example.org. The code is under `src/`, the plans are under `.agent/plans/`, and `docs/` holds what else is written down. This is a copy of a part of the repository, and the code is not in it.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -328,7 +328,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The website is at https://tools.example.org. The code is under `src/`, the plans are under `.agent/plans/`, and `docs/` holds what else is written down. This is a copy of a part of the repository, and the code is not in it.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
@@ -433,7 +433,7 @@
           "content": "# Tool library\n\nMembers borrow tools and bring them back. The website is at https://tools.example.org. The code is under `src/`, the plans are under `.agent/plans/`, and `docs/` holds what else is written down. This is a copy of a part of the repository, and the code is not in it.\n"
         },
         {
-          "path": ".agent/plans/tiers/vision.md",
+          "path": ".agent/plans/tiers/planning-vision.md",
           "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {

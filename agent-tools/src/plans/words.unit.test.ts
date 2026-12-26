@@ -11,7 +11,6 @@ const context = {
   id: '@id',
   criteria: {
     '@id': `${TERM}hasCriterion`,
-    '@container': '@list',
     '@context': {
       '@base': 'https://example.test/base/',
       heading: `${TERM}title`,
@@ -67,6 +66,10 @@ describe('a context', () => {
     ['a vocabulary that gives each word an address', { '@vocab': TERM }],
     ['another context, by its address', { '@import': 'https://example.test/more.jsonld' }],
     ['a list of contexts', { part: { '@id': `${TERM}part`, '@context': [{ a: `${TERM}a` }] } }],
+    [
+      'a map whose keys the loader drops',
+      { urgency: { '@id': `${TERM}u`, '@container': '@index' } },
+    ],
   ])('is refused where a word stands for %s', (_what, more) => {
     const text = JSON.stringify({ '@context': { priority: `${TERM}priority`, ...more } });
     const inPart = { part: { '@id': `${TERM}holds`, '@context': more } };
