@@ -1224,8 +1224,8 @@ plan:meansState a owl:ObjectProperty ;
 plan:meansStateBecause a owl:DatatypeProperty ;
   dcterms:identifier "01a2aff3-2868-73e6-abe9-402cdfd7278f" ;
   rdfs:label "means state because"@en ;
-  skos:definition "Why a rule, an answer or a relation asks for the states that it is said to mean, and for no kind of state."@en ;
-  rdfs:domain rdfs:Resource ;
+  skos:definition "Why one rule, answer or relation asks for one state, and for no kind of state. It is said of the one statement that the state is meant, as an annotation of it."@en ;
+  rdfs:domain owl:Axiom ;
   rdfs:range xsd:string .
 
 # ---------------- the steps from one state to another

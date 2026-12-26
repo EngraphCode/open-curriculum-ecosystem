@@ -1,4 +1,5 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix plan: <https://example.org/oce/planning#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rule: <https://example.org/oce/planning-shapes#> .
@@ -20,8 +21,9 @@ rule:named-with-work-plans a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa70-79f8-9eb1-2b8fc46387e6" ;
   rdfs:comment "Reads the state of the delivery plan that each work plan serves." ;
   plan:meansState plan:named ;
-  plan:meansStateBecause "Of the states that have not started, only `written` may have work plans." ;
   sh:severity sh:Violation .
+[] a owl:Axiom ; owl:annotatedSource rule:named-with-work-plans ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:named ;
+  plan:meansStateBecause "Of the states that have not started, only `written` may have work plans." .
 
 rule:sketch-with-delivery-plans a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa76-79a7-b040-d1436521b8e4" ;
@@ -32,5 +34,6 @@ rule:written-and-started a plan:Rule ;
   dcterms:identifier "01a2aeed-37c4-74d9-800c-35b5b669dd2b" ;
   rdfs:comment "Compares the state of each written delivery plan with the states of its work plans." ;
   plan:meansState plan:written ;
-  plan:meansStateBecause "A plan that is only named may have no work plan at all, which is a rule of its own." ;
   sh:severity sh:Violation .
+[] a owl:Axiom ; owl:annotatedSource rule:written-and-started ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:written ;
+  plan:meansStateBecause "A plan that is only named may have no work plan at all, which is a rule of its own." .

@@ -51,8 +51,9 @@ the class `StartedState`, `EndedState` or `DroppedState`, and not for the states
 state is started and not ended.
 
 Where a rule means one state and no kind, as a cap that counts live plans does, `plan:meansState` says which: for a
-rule that is a query in `rules/<family>.ttl`, and for a shape, an answer or a relation in `states-meant.ttl`. Beside it
-`plan:meansStateBecause` says why. The rule `state-by-hand` refuses any other, and one with no reason.
+rule that is a query in `rules/<family>.ttl`, and for a shape, an answer or a relation in `states-meant.ttl`. Below it
+an `owl:Axiom`, which is how OWL annotates one statement, says why with `plan:meansStateBecause`. Each reason is for one
+rule and one state, so a state that is added needs a reason too. The rule `state-by-hand` refuses any other.
 
 ## Naming a term
 

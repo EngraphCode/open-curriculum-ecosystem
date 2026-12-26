@@ -12,6 +12,9 @@
 # own vocabulary, and then add it here with its reason.
 
 dcterms:identifier a plan:BorrowedTerm ; rdfs:comment "The UUID of each part of the ontology." .
+owl:annotatedProperty a plan:BorrowedTerm ; rdfs:comment "The property of the statement that an annotation is of, such as that a rule means a state." .
+owl:annotatedSource a plan:BorrowedTerm ; rdfs:comment "What the statement that an annotation is of is said of, such as a rule." .
+owl:annotatedTarget a plan:BorrowedTerm ; rdfs:comment "What the statement that an annotation is of says, such as the state that a rule means." .
 owl:Class a plan:BorrowedTerm ; rdfs:comment "The type of a class." .
 owl:DatatypeProperty a plan:BorrowedTerm ; rdfs:comment "The type of a property whose value is a text, a number or a time." .
 owl:ObjectProperty a plan:BorrowedTerm ; rdfs:comment "The type of a property whose value is a node." .
