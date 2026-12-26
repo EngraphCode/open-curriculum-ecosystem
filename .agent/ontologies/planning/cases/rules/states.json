@@ -963,8 +963,16 @@
           },
           {
             "in": "example/strategic-plans/more.md",
+            "from": "  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
             "from": "state: sketch\n",
             "to": "state: active\n"
+          },
+          {
+            "agree": "example/strategic-plans/more.md"
           }
         ],
         [
