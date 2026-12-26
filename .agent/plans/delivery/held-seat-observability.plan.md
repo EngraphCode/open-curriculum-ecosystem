@@ -14,7 +14,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 ---
 
 # The statusline shows whether the human engineer is here, and which sessions need them
@@ -184,11 +184,13 @@ was last used here.
 rule 4 stops matching after the same 15 minutes.
 
 **On a computer that is not a Mac** the answer is `unknown`, unless
-they said that they are away: no icon and no sound. `unknown` means only that.
+they said that they are away: the icon is `❔`, and there is no sound. `unknown`
+means only that.
 A Mac whose reading fails is `away`, by rule 5.
 
-**Who asks it:** the hook that plays the sound, in the local settings file; and
-every session before it opens a question card.
+**Who asks it:** the hook that plays the sound, in the local settings file; every
+session before it opens a question card; and the statusline at each redraw, by the
+same rules.
 
 **The sound** is one hook, on Claude Code's `Notification` event of the type
 `permission_prompt`. Tried on 2026-12-24, it fired once for a question card and
@@ -200,9 +202,13 @@ the exact lines and asks before it writes them.
 
 ### Step 1c: the icon
 
+**Done on 2026-12-26.** The human engineer has still to read the icons in their
+terminal.
+
 **The icon.** `💻` for here and `🚶` for away, in the place of the team icon and
-beside the feather. If either fails in the human engineer's terminal, the words
-`here` and `away` take their place.
+beside the feather. `❔` shows for `unknown`, and where a reading did not come in
+time. If one of them fails in the human engineer's terminal, the words `here`,
+`away` and `?` take the place of all three.
 
 **The five icons go.** The team shape, the Director's mark, the reading of the
 session's own role and the registry read that only they use are deleted, with
@@ -287,8 +293,8 @@ Step 1b:
 Step 1c:
 
 8. **The icon follows the command, and the five icons are gone.** `repo-safe`:
-   render tests for here, away and unknown, in which the feather and the bell
-   still render. `owner-held`: the human engineer reads both icons in their
+   render tests for here, away and no answer, in which the feather and the bell
+   still render. `owner-held`: the human engineer reads the icons in their
    terminal.
 
 ## Todos
@@ -299,7 +305,7 @@ Each is one pull request, with a budget of two review rounds.
 | ------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------- |
 | 1a. The "needs you" line                    | The names of the sessions that need them, in every window                          | Nothing                                 |
 | 1b. The command, and the sound that asks it | The sound plays only when they are here, and no card is raised while they are away | 1a, for its reader of the session files |
-| 1c. The icon, and the five icons gone       | `💻` or `🚶` in every window                                                       | 1b                                      |
+| 1c. The icon, and the five icons gone       | `💻`, `🚶` or `❔` in every window                                                 | 1b                                      |
 
 **Observed for 1b on 2026-12-24.** `waiting` ended within a second of a prompt's
 approval, while the approved command ran for a minute more, and within two
