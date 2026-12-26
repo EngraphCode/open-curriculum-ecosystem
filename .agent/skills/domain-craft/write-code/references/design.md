@@ -1,7 +1,8 @@
 # Design: the need, one owner, no bridge, and definitions as data
 
 Part of [the `write-code` skill](../SKILL-CANONICAL.md). Read this when you settle the shape of something new, when you
-make a type, a field or a flag optional or general, when a second place needs what one place has, when you move code into a library, when you replace something, or when you define a vocabulary, entities or the shape of a record.
+make a type, a field or a flag optional or general, when a second place needs what one place has, when you move code into a
+library, when you replace something, or when you define a vocabulary, entities or the shape of a record.
 
 ## Design from the need
 
@@ -15,7 +16,8 @@ Design from the effect that is wanted. That something exists is no reason to kee
 - **When you write or fold a design, look for the words that give it away** ("keep", "preserve", "the existing two", "combine
   the best of"), and design that part again. A sound building block, or a real requirement by its name, is no fault.
 - **Do not guard the human engineer's past decisions against them.** Where a frame is wrong, reshape it openly, with their yes
-  where it is theirs. A stopgap that they agreed to is valid until the proper form replaces it.
+  where it is theirs. A simpler first form is allowed only where they have given their word for that very case. It
+  is then replaced whole, and never runs beside its successor.
 
 ## Does the data support it
 
@@ -24,8 +26,9 @@ the plan supports it. Months went into tools on an axis that the data did not ha
 
 - **Walk the user's way step by step,** and ask at each "does the data support this?", not "can we build this?".
 - **A cheap scan of the real source comes before code.** Scan the source itself, not something made from it, before you call a
-  thing missing too: a page, an index or a generated file can have lost what the source holds. If the scan refutes the premise, mend the shape at its source, with no
-  optional field, fallback or glue. A premise that the human engineer had approved goes back to them first.
+  thing missing too: a page, an index or a generated file can have lost what the source holds. If
+  the scan refutes the premise, mend the shape at its source, with no optional field, fallback or glue. A premise that the
+  human engineer had approved goes back to them first.
 - **Each contract, tool, resource, prompt, field and reviewer's condition cites** the plan, decision, schema or fact that
   assigns it. If the reason must be made up, strike it.
 - **A key that is present on every record is not thereby an identity:** does the source guarantee it unique? Place and

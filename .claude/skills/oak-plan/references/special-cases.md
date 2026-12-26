@@ -38,7 +38,7 @@ Cut the work into small pull requests when you shape it, in the plan, the ticket
 - **The size excuses no triage and no review round,** and these do not excuse the size. Generated files and moves to an archive do not count. A script that writes files is a story apart from code that only renders.
 - **No part says as true what only a later part will make true.** A new ruling of the owner's goes in a pull request of its own, the day it is given. List what came in as concepts, their rulings first.
 - **Count the authored files** when you take up a branch, after a merge of the default branch, before you widen the work, and before a large commit or a handoff: `pnpm agent-tools:branch-touched-files`. It only counts and stops nothing, and itself warns only at 50, 100 and 150.
-- **Above 10, write down** where the work stands, what it is for, the shortest way there and what can be split off. **At 20, stop widening,** save, and give a split plan to the Coordinator.
+- **Above 10, write down** where the work stands, what it is for, the shortest way there and what can be split off. **At 20, stop widening,** save, and give a split plan to the Coordinator, or to whoever started you.
 - **Keep one bounded piece of work to a worktree,** and retire one with no work in progress. A branch that builds ahead on another of your own lives no longer than that one's landing and its own. Look at any branch older than a working day, whoever holds it. Where the number of open pull requests stays at the limit for more than a working day, tell your Coordinator.
 
 ## Ask again of what is left
@@ -51,7 +51,6 @@ At each boundary ask of every item that is left what it serves, who uses it, wha
 - **A change of scope is written in the plan,** never made in silence: a new plan in place of the old under `tiers/`, a dated amendment in an older `*.plan.md`.
 - **A follow-up is said in one sentence and left,** unless you can name the proven problem that it would cure. When a small change meets friction, drop the change, and do not take the friction to the owner as a question.
 - **Where a principle is sharpened while work is in hand, or a plan has come to break one, the principle wins.** Reshape the work, and never offer to carry on with the old shape or to stretch it.
-
 - **Before you spend on a fleet, a ceremony or a mechanism,** write in one sentence the end that the owner wants, and ask whether the work still serves it.
 
 ### "Later" is no state
@@ -61,7 +60,7 @@ Each finding, and each row of a register, is fixed, deleted or, rarely, given a 
 - **A row may also be** folded into another that is named, stated anew, or closed because it is done already or was never work. One that is rejected goes with its reason.
 - **Work is live, with a gate that the owner agreed, or is removed by their decision.** Their yes to a bundle is no yes to a clause in it that puts work on hold.
 - **Write "B blocks A",** and not "A is acceptable until B". An honest wait names what ends it, and that is an event that somebody or something reads.
-- **No stopgap.** Work may land in stages when each state that lands is right by itself.
+- **No stopgap.** Work may land in stages when each state that lands is right by itself. A simpler first form needs the owner's word for that very case, and is then replaced whole.
 - **No test asserts a known defect as intended,** since every later reader takes it as settled.
 - **A document's status is never a wait for the owner.** A real gate of theirs is named at the step that it holds.
 

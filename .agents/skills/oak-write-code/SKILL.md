@@ -62,7 +62,7 @@ under.
    - Hold a table that is looked up by input text as a `Map`. A plain object also answers to `toString`.
    - Let the reader parse and the judge apply the policy. A reader that refuses what the policy should judge hides the
      news.
-6. **Return a failure as `Result<T, E>`,** and handle each case by name where you call it.
+6. **Return a failure as `Result<T, E>`, never as a throw,** and handle each case by name where you call it.
    - We cannot control how somebody else's code fails, and do not try. Where a vendor's contract makes our code throw,
      wrap the call. If we do not need the callback, delete it. Add no further layers.
    - Where an error must leave a boundary, or a caught one is expressed anew, attach the cause. If the check of that is
