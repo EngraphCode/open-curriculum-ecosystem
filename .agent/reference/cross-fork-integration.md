@@ -277,9 +277,8 @@ list and never from the reviews:
 - upstream's own retraction list, read from FETCHED HISTORY only — its thread
   record, ADR amendments, changelog and commit messages name the wording it
   withdrew; an upstream pull request's body or review is a repository-service
-  read that the downstream-checkout rule gates behind fresh owner permission
-  for each read, so it is consulted only with that permission and never
-  required by this step;
+  read, so it is consulted only while the entry page (`CLAUDE.md` or
+  `AGENTS.md`) leaves that read open, and is never required by this step;
 - the new facts the diff introduces (a version, a shape, a served field, a
   count);
 - the old facts those replace (the negations: "unordered", "published on no

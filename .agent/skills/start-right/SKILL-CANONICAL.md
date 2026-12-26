@@ -159,10 +159,10 @@ In `.agent/memory/operational/`:
 Then always, in `.agent/state/collaboration/`: `active-claims.json`, `shared-comms-log.md`, and what
 is open for your thread or area in `conversations/*.json` and `escalations/*.json`.
 
-**Write nothing to Oak's repositories, and neither read nor write its other systems (its tracker,
-documents and chat among them),** until the human engineer lifts that ban: work goes to the Engraph
-fork. Reading Oak's GitHub and its public web pages is open. Before you touch anything else of Oak's,
-read `.agent/skills/inter-practice-collaboration/references/upstream-repository.md`.
+**Before you write to a repository or system that is somebody else's, ask the human engineer.** The
+limits in force now are in the entry page, `CLAUDE.md` or `AGENTS.md`. Before you touch anything of
+the repository that this one was forked from, or of its organisation, read
+`.agent/skills/inter-practice-collaboration/references/upstream-repository.md`.
 
 **Before each write to an outside service, ask whose name it will show.** Where a bot stands for us
 there, it goes out as the bot; if the bot cannot do it, stop and report it. How, and the few
