@@ -32,7 +32,8 @@ const COMMITS = { 'origin/main^{commit}': ok('tip\n'), 'HEAD^{commit}': ok('head
 const OF_A_BRANCH = {
   ...COMMITS,
   '--is-shallow-repository': ok('false\n'),
-  '--symbolic-full-name': ok('refs/heads/work\n'),
+  HEAD: ok('refs/heads/work\n'),
+  'origin/main': ok('refs/remotes/origin/main\n'),
   'merge-base': ok('base\n'),
   'rev-list': ok('head first second\n'),
 } as const;

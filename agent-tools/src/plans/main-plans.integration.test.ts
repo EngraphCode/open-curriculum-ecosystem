@@ -45,6 +45,7 @@ const inAlpha = (tree: Tree): Tree =>
   Object.fromEntries(Object.entries(tree).map(([file, text]) => [`/alpha/${file}`, text]));
 
 interface Setting extends Pick<GitTree, 'moved' | 'says'> {
+  readonly against?: string;
   readonly today?: Tree;
   readonly onMain?: Tree;
   readonly watch?: (args: readonly string[]) => void;
@@ -59,6 +60,7 @@ async function run({
   today = asOnMain,
   onMain = asOnMain,
   watch = () => undefined,
+  against = 'origin/main',
   ...git
 }: Setting): Promise<CommandResult> {
   const files = { ...ontologyTree, [`${SHAPES}/had-id.ttl`]: TELLS_ID, ...inAlpha(today) };
@@ -68,7 +70,7 @@ async function run({
     return runs(args, cwd, input);
   };
   const result = await runPlansCommand({
-    argv: ['--root', `alpha=/alpha/${TIERS}`],
+    argv: ['--root', `alpha=/alpha/${TIERS}`, '--against', against],
     cwd: '/repo',
     mint: { now: Date.parse(NOW), digits: (count) => '0'.repeat(count) },
     fileSystem: { ...treeOf(files), writeFile: async () => undefined },
@@ -78,10 +80,11 @@ async function run({
 }
 
 /** The commit whose files are read as those of main. */
-async function comparedWith(says: Setting['says']): Promise<readonly string[]> {
+async function comparedWith(says: Setting['says'], against?: string): Promise<readonly string[]> {
   const commits: string[] = [];
   const { errors } = await run({
     says,
+    ...(against !== undefined && { against }),
     watch: (args) => {
       if (args[0] === 'ls-tree') {
         commits.push(args.at(-1) ?? '');
@@ -93,13 +96,17 @@ async function comparedWith(says: Setting['says']): Promise<readonly string[]> {
 }
 
 const AT_MAIN = { 'merge-base': ok('head\n') };
-const ON_MAIN = { ...AT_MAIN, '--symbolic-full-name': ok('refs/heads/main\n') };
-const DETACHED = { ...AT_MAIN, '--symbolic-full-name': ok('HEAD\n') };
+const ON_MAIN = { ...AT_MAIN, 'origin/main^{commit}': ok('head\n'), HEAD: ok('refs/heads/main\n') };
+const DETACHED = { ...ON_MAIN, HEAD: ok('HEAD\n') };
 
 describe('the commit of main that plans are compared with', () => {
   it.each<[string, Setting['says'], string]>([
     ['on a branch, where it left main', {}, 'base'],
-    ['on a branch with no commit yet, the one it was cut from', AT_MAIN, 'head'],
+    [
+      'on a branch with no commit yet, the one it was cut from, since its files may differ from that',
+      AT_MAIN,
+      'head',
+    ],
     ['on main itself, the one before the merge', ON_MAIN, 'first'],
     ['with a commit of main checked out, the one before that', DETACHED, 'first'],
     [
@@ -110,6 +117,45 @@ describe('the commit of main that plans are compared with', () => {
   ])('is, %s', async (_, says, commit) => {
     expect(await comparedWith(says)).toStrictEqual([commit]);
   });
+
+  it.each<[string, string, string]>([
+    ['refs/remotes/origin/main', 'refs/remotes/origin/main\n', 'first'],
+    ['remotes/origin/main', 'refs/remotes/origin/main\n', 'first'],
+    ['refs/heads/main', 'refs/heads/main\n', 'first'],
+    ['main', 'refs/heads/main\n', 'first'],
+    ['HEAD', 'refs/heads/main\n', 'first'],
+    ['origin/feature/main', 'refs/remotes/origin/feature/main\n', 'head'],
+  ])(
+    'is the one before the merge where %s names the branch that is checked out, since that branch is main itself',
+    async (against, fullName, commit) => {
+      const named = { [`${against}^{commit}`]: ok('head\n'), [against]: ok(fullName) };
+
+      expect(
+        await comparedWith({ ...AT_MAIN, HEAD: ok('refs/heads/main\n'), ...named }, against),
+      ).toStrictEqual([commit]);
+    },
+  );
+
+  it.each<[string, string]>([
+    ['an id', '\n'],
+    ['a tag', 'refs/tags/v1\n'],
+  ])(
+    'is refused where %s names the commit that is checked out, since that compares it with itself',
+    async (_, fullName) => {
+      const says = {
+        ...AT_MAIN,
+        HEAD: ok('refs/heads/work\n'),
+        'abc^{commit}': ok('head\n'),
+        abc: ok(fullName),
+      };
+      const { exitCode, errors } = await run({ says, against: 'abc' });
+
+      expect(exitCode).toBe(2);
+      expect(errors.join('\n')).toMatch(
+        /^compared-with-itself: abc names the commit that is checked out in .*with itself.*--against.*cut from.*before the merge/u,
+      );
+    },
+  );
 
   it('is none where main begins with the commit that is checked out', async () => {
     expect(await comparedWith({ ...ON_MAIN, 'rev-list': ok('head\n') })).toStrictEqual([]);
