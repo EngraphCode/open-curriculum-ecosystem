@@ -1033,7 +1033,7 @@ plan:command a owl:DatatypeProperty ;
   skos:definition "The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Step plan:Proof ) ] ;
   rdfs:range xsd:string ;
-  skos:example "node scripts/count-pairs.mjs docs/pairs.md" .
+  skos:example "node scripts/count-pairs.mjs notes/pairs.md" .
 
 # ---------------- the sections of a page
 
