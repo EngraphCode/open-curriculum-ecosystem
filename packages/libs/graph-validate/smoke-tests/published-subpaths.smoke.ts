@@ -12,12 +12,12 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 
 import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
-import { check, derive, openGraph, readyRelations, select } from '@oaknational/graph-validate';
+import { check, derive, readyRelations, select, withGraph } from '@oaknational/graph-validate';
 
 import manifest from '../package.json' with { type: 'json' };
 
 const published = {
-  '.': { check, derive, openGraph, readyRelations, select },
+  '.': { check, derive, readyRelations, select, withGraph },
 };
 
 const missing: string[] = [];
@@ -60,11 +60,9 @@ assert.deepEqual(
   ],
 );
 
-const graph = published['.'].openGraph(data);
-assert.ok(graph.ok);
-const rows = published['.'].select(graph.value, 'SELECT ?o { <urn:value:it> ?p ?o }', {
-  it: subject,
-});
+const rows = published['.'].withGraph(data, (graph) =>
+  published['.'].select(graph, 'SELECT ?o { <urn:value:it> ?p ?o }', { it: subject }),
+);
 assert.ok(rows.ok);
 assert.deepEqual(rows.value, [new Map([['o', literal('b')]])]);
 

@@ -6,7 +6,7 @@ import { namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
 import { err, ok, type Result } from '@oaknational/result';
 
-import { openGraph, type OpenGraph } from './open-graph.js';
+import { withGraph, type OpenGraph } from './open-graph.js';
 import { readRelationText, type RelationText } from './relation-text.js';
 import { columnsOf, prepareSelect, runSelect, type Row } from './select.js';
 import type { GraphError } from './types.js';
@@ -165,17 +165,15 @@ export function derive(
   if (relations.length === 0) {
     return ok([]);
   }
-  const graph = openGraph(data);
-  if (!graph.ok) {
-    return graph;
-  }
-  const made: Quad[] = [];
-  for (const relation of relations) {
-    const statements = runRelation(graph.value, relation);
-    if (!statements.ok) {
-      return err(ofRelation(relation.name, statements.error));
+  return withGraph(data, (graph) => {
+    const made: Quad[] = [];
+    for (const relation of relations) {
+      const statements = runRelation(graph, relation);
+      if (!statements.ok) {
+        return err(ofRelation(relation.name, statements.error));
+      }
+      made.push(...statements.value);
     }
-    made.push(...statements.value);
-  }
-  return ok(made);
+    return ok(made);
+  });
 }

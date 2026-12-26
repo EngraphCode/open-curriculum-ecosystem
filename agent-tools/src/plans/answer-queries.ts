@@ -6,7 +6,7 @@
 
 import path from 'node:path';
 
-import { openGraph, select, type Row } from '@oaknational/graph-validate';
+import { select, withGraph, type OpenGraph, type Row } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { answersOf, type Answers } from './answers.js';
@@ -65,25 +65,34 @@ export async function readAnswerQueries(
   return ok(queries);
 }
 
-/** Ask every answer query of the plans of one run, and join what they say. */
-export function askAnswers(
-  { quads, origins }: PlanningGraph,
+type RowsOfQueries = ReadonlyMap<QueryName, readonly Row[]>;
+
+function askEach(
+  graph: OpenGraph,
   queries: AnswerQueries,
-): Result<Answers, CouldNotRunError> {
-  const graph = openGraph(quads);
-  if (!graph.ok) {
-    return graph;
-  }
+): Result<RowsOfQueries, CouldNotRunError> {
   const rows = new Map<QueryName, readonly Row[]>();
   for (const [name, query] of queries) {
-    const found = select(graph.value, query, {});
+    const found = select(graph, query, {});
     if (!found.ok) {
       const { name: error, message } = found.error;
       return err({ name: error, message: `${name}.rq: ${message}`, cause: found.error });
     }
     rows.set(name, found.value);
   }
-  const rowsOf = (name: QueryName): readonly Row[] => rows.get(name) ?? [];
+  return ok(rows);
+}
+
+/** Ask every answer query of the plans of one run, and join what they say. */
+export function askAnswers(
+  { quads, origins }: PlanningGraph,
+  queries: AnswerQueries,
+): Result<Answers, CouldNotRunError> {
+  const rows = withGraph(quads, (graph) => askEach(graph, queries));
+  if (!rows.ok) {
+    return rows;
+  }
+  const rowsOf = (name: QueryName): readonly Row[] => rows.value.get(name) ?? [];
   return answersOf(
     {
       candidates: rowsOf('candidates'),

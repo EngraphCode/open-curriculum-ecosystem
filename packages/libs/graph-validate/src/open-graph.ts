@@ -2,25 +2,26 @@
  * A graph that is ready to be queried.
  */
 
+import { quad } from '@oaknational/graph-core/data-factory';
 import type { Literal as TextTerm, Quad } from '@oaknational/graph-core/term';
 import { err, ok, type Result } from '@oaknational/result';
 import {
   blankNode,
   literal,
   namedNode,
-  quad as engineQuad,
-  Store,
   type BlankNode,
   type Literal,
   type NamedNode,
+  type Store,
 } from 'oxigraph';
 
 import { engineFailure } from './engine-failure.js';
+import { withStore } from './engine-store.js';
 import { isPlainTerm, unsupportedObject, type PlainTerm } from './terms.js';
 import type { GraphError } from './types.js';
 
 /**
- * A graph that {@link openGraph} has made ready.
+ * A graph that {@link withGraph} has made ready.
  *
  * It holds the engine and does not give it: a graph can only be passed to
  * `select`. Filling the engine is the slow part, so one graph serves any number
@@ -54,38 +55,49 @@ export function toEngineTerm(term: PlainTerm): NamedNode | BlankNode | Literal {
   return term.termType === 'NamedNode' ? namedNode(term.value) : blankNode(term.value);
 }
 
+/** Put a statement into the engine, in its one graph. */
+function addTo(store: Store, { subject, predicate, object }: Quad): GraphError | undefined {
+  try {
+    store.add(quad(subject, predicate, object));
+    return undefined;
+  } catch (error) {
+    const place = `${predicate.value} on ${subject.value}`;
+    return engineFailure(error, `The statement of ${place} cannot be held`, 'bad-term');
+  }
+}
+
 function fillGraph(store: Store, data: readonly Quad[]): Result<OpenGraph, GraphError> {
-  for (const quad of data) {
-    if (!isPlainTerm(quad.object)) {
-      return err(unsupportedObject(quad));
-    }
-    try {
-      const { subject, predicate, object } = quad;
-      const start = subject.termType === 'NamedNode' ? namedNode : blankNode;
-      store.add(engineQuad(start(subject.value), namedNode(predicate.value), toEngineTerm(object)));
-    } catch (error) {
-      const place = `${quad.predicate.value} on ${quad.subject.value}`;
-      return err(engineFailure(error, `The statement of ${place} cannot be held`, 'bad-term'));
+  for (const statement of data) {
+    const refusal = isPlainTerm(statement.object)
+      ? addTo(store, statement)
+      : unsupportedObject(statement);
+    if (refusal !== undefined) {
+      return err(refusal);
     }
   }
   return ok(new OpenGraph(store));
 }
 
 /**
- * Make a graph ready to be queried. All the graphs of the data are read as one.
+ * Make a graph ready to be queried, and hand it to `use`. All the graphs of the data are read
+ * as one.
+ *
+ * The graph is there for `use` alone: when `use` ends its memory is given back, and a query of
+ * it after that is an error.
  *
  * @example
  * ```typescript
- * const graph = openGraph(quads);
- * if (graph.ok) {
- *   const rows = select(graph.value, 'SELECT ?s { ?s ?p <urn:value:it> }', { it });
- * }
+ * const rows = withGraph(quads, (graph) =>
+ *   select(graph, 'SELECT ?s { ?s ?p <urn:value:it> }', { it }),
+ * );
  * ```
  */
-export function openGraph(data: readonly Quad[]): Result<OpenGraph, GraphError> {
-  try {
-    return fillGraph(new Store(), data);
-  } catch (error) {
-    return err(engineFailure(error, 'The graph could not be opened'));
-  }
+export function withGraph<T, E>(
+  data: readonly Quad[],
+  use: (graph: OpenGraph) => Result<T, E>,
+): Result<T, E | GraphError> {
+  return withStore<T, E | GraphError>((store) => {
+    const graph = fillGraph(store, data);
+    return graph.ok ? use(graph.value) : graph;
+  });
 }

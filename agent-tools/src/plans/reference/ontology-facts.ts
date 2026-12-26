@@ -8,7 +8,13 @@
  * @packageDocumentation
  */
 
-import { openGraph, select, type GraphError, type Row } from '@oaknational/graph-validate';
+import {
+  select,
+  withGraph,
+  type GraphError,
+  type OpenGraph,
+  type Row,
+} from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
@@ -197,6 +203,18 @@ function readAnswers(rowsOf: (question: Question) => readonly Row[]): Omit<Ontol
   };
 }
 
+function askEach(graph: OpenGraph): Result<ReadonlyMap<Question, readonly Row[]>, GraphError> {
+  const answers = new Map<Question, readonly Row[]>();
+  for (const [question, query] of typeSafeEntries(QUESTIONS)) {
+    const rows = select(graph, `${PREFIXES}${query}`, {});
+    if (!rows.ok) {
+      return rows;
+    }
+    answers.set(question, rows.value);
+  }
+  return ok(answers);
+}
+
 /**
  * Ask the ontology everything that its templates need.
  *
@@ -212,19 +230,11 @@ export function askOntology({
   if (!words.ok) {
     return err([words.error]);
   }
-  const graph = openGraph([...terms, ...shapes]);
-  if (!graph.ok) {
-    return err([graph.error]);
+  const answers = withGraph([...terms, ...shapes], askEach);
+  if (!answers.ok) {
+    return err([answers.error]);
   }
-  const answers = new Map<Question, readonly Row[]>();
-  for (const [question, query] of typeSafeEntries(QUESTIONS)) {
-    const rows = select(graph.value, `${PREFIXES}${query}`, {});
-    if (!rows.ok) {
-      return err([rows.error]);
-    }
-    answers.set(question, rows.value);
-  }
-  const rowsOf = (question: Question): readonly Row[] => answers.get(question) ?? [];
+  const rowsOf = (question: Question): readonly Row[] => answers.value.get(question) ?? [];
   const wrong = [...rowsOf('doubled').map(readDoubled), ...rowsOf('blank').map(readBlank)];
   return wrong.length === 0 ? ok({ words: words.value, ...readAnswers(rowsOf) }) : err(wrong);
 }
