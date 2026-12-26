@@ -7,36 +7,18 @@
 import { err, ok, type Result } from '@oaknational/result';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
-import { readOntology, type PlanningOntology } from '../build-graph.js';
 import { askAnswers, type AnswerQueries } from '../answer-queries.js';
 import { checkPlans, type PlanCheck, type PlanFault } from '../check-plans.js';
 import type { CouldNotRunError } from '../command-result.js';
 import { inOrder } from '../in-order.js';
 import { printAnswers } from '../print-answers.js';
-import type { OntologyFiles } from '../read-ontology.js';
 import type { Change, PrintCase, RelationCases, RuleCases } from './case-form.js';
 import { chooseCases, familiesOf, type Choice, type PlacedCases } from './choose-cases.js';
 import { layCase, type Ground } from './lay-case.js';
+import { Ontologies } from './ontologies.js';
 import { readMain } from './read-main.js';
 import { judgeRelations } from './relation-cases.js';
 import type { CasesRun, Judged, Share } from './share-cases.js';
-
-/** What the rules are read from, kept from one case to the next where no case changes them. */
-class Ontologies {
-  readonly #read = new Map<OntologyFiles, PlanningOntology>();
-
-  of(files: OntologyFiles): Result<PlanningOntology, CouldNotRunError> {
-    const known = this.#read.get(files);
-    if (known !== undefined) {
-      return ok(known);
-    }
-    const ontology = readOntology(files);
-    if (ontology.ok) {
-      this.#read.set(files, ontology.value);
-    }
-    return ontology;
-  }
-}
 
 const nameOf = ({ rule, place }: PlanFault): string => `${rule} at ${place}`;
 
@@ -213,7 +195,7 @@ export async function runCases(
   choice: Choice,
   share: Share,
 ): Promise<Result<CasesRun, CouldNotRunError>> {
-  const ontologies = new Ontologies();
+  const ontologies = new Ontologies(ground.ontology);
   const ontology = ontologies.of(ground.ontology);
   if (!ontology.ok) {
     return ontology;
