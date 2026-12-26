@@ -10,7 +10,15 @@ import { err, ok, type Result } from '@oaknational/result';
 import type { GitRunner } from '../coordination/git.js';
 import type { CouldNotRunError } from './command-result.js';
 import type { PlanFileSystem, TextFile } from './file-system.js';
-import { filesOf, readMarkdown, tellPlan, type Untold } from './find-plans.js';
+import {
+  filesOf,
+  findLate,
+  readMarkdown,
+  tellInFolder,
+  tellPlan,
+  type Late,
+  type Untold,
+} from './find-plans.js';
 import { badLists, foldersNotRead, LIST_PATH, listsOf } from './plan-lists.js';
 import type { PlanWords } from './plan-words.js';
 import type { ReadLists } from './print-lists.js';
@@ -53,14 +61,16 @@ function whyEmpty(folder: string, files: readonly string[]): string {
   return `${folder} ${what}, so its entry leaves out nothing now, and would hide a plan later. Correct the folder, or take the entry out.`;
 }
 
-/** What the files of a checkout hold beside the plans that were read from its folder of plans. */
+/** What the files of a checkout are. */
 interface Survey {
-  /** Every plan that is to be read, by its path from the top. */
+  /** Every plan that is to be read and lies outside the folder of plans, or in a README there, by its path from the top. */
   readonly elsewhere: readonly TextFile[];
   /** How many plans lie in each folder that is not read, by the folder. */
   readonly passedOver: ReadonlyMap<string, number>;
-  /** Each file that may be a plan under a type that nobody knows, in words. */
+  /** Each file that is taken for a plan and has no type of one, in words. */
   readonly untold: readonly string[];
+  /** Each file with a front matter that something stands before, in words. */
+  readonly late: readonly string[];
 }
 
 /** The same, with every file that it was made from. */
@@ -68,31 +78,70 @@ interface Surveyed extends Survey {
   readonly texts: readonly TextFile[];
 }
 
-function inWords(file: string, { field, types }: Untold): string {
-  const typed = types.length === 0 ? 'no type' : `the type "${types.join('", "')}"`;
-  return `${file} (\`${field}\`, with ${typed})`;
+const inQuotes = (types: readonly string[]): string => `"${types.join('", "')}"`;
+
+function untoldInWords(file: string, { field, types }: Untold): string {
+  const typed = types.length === 0 ? 'no type' : `the type ${inQuotes(types)}`;
+  const known = field === undefined ? 'in the folder of plans' : `\`${field}\``;
+  return `${file} (${known}, with ${typed})`;
 }
 
-/** Sort the files that were not read from the folder of plans. */
-function survey(files: readonly TextFile[], notRead: readonly string[], words: PlanWords): Survey {
-  const elsewhere: TextFile[] = [];
+const lateInWords = (file: string, { line, types }: Late): string =>
+  `${file} (line ${String(line)}, ${inQuotes(types)})`;
+
+/** The files of a checkout: those that were read from its folder of plans, and all others. */
+interface Files {
+  readonly inFolder: readonly TextFile[];
+  readonly others: readonly TextFile[];
+}
+
+/** What a file that is read is refused for, in words, or whether it is a plan. */
+interface Judged {
+  readonly late?: string;
+  readonly untold?: string;
+  readonly isPlan: boolean;
+}
+
+function judge({ path }: TextFile, told: ReturnType<typeof tellPlan>, late?: Late): Judged {
+  if (late !== undefined) {
+    return { late: lateInWords(path, late), isPlan: false };
+  }
+  return told === undefined || told === 'plan'
+    ? { isPlan: told === 'plan' }
+    : { untold: untoldInWords(path, told), isPlan: false };
+}
+
+/** Say of each file what it is. */
+function survey(
+  { inFolder, others }: Files,
+  plansFolder: string,
+  notRead: readonly string[],
+  words: PlanWords,
+): Survey {
   const passedOver = new Map<string, number>();
-  const untold: string[] = [];
-  for (const file of files) {
-    const told = tellPlan(file.text, words);
+  const isRead = new Set(inFolder);
+  const judged: (readonly [TextFile, Judged])[] = [];
+  for (const file of [...inFolder, ...others]) {
+    const isHere = file.path.startsWith(plansFolder);
+    const told = isHere
+      ? tellInFolder(file.text, isRead.has(file), words)
+      : tellPlan(file.text, words);
     const folder = notRead.find((one) => file.path.startsWith(one));
-    if (told !== undefined && folder !== undefined) {
-      passedOver.set(folder, (passedOver.get(folder) ?? 0) + 1);
-    } else if (told === 'plan') {
-      elsewhere.push(file);
-    } else if (told !== undefined) {
-      untold.push(inWords(file.path, told));
+    if (folder === undefined) {
+      judged.push([file, judge(file, told, findLate(file.text, words, isHere))]);
+    } else {
+      passedOver.set(folder, (passedOver.get(folder) ?? 0) + Number(told !== undefined));
     }
   }
-  return { elsewhere, passedOver, untold };
+  return {
+    passedOver,
+    elsewhere: judged.flatMap(([file, { isPlan }]) => (isPlan && !isRead.has(file) ? [file] : [])),
+    late: judged.flatMap(([, { late }]) => late ?? []),
+    untold: judged.flatMap(([, { untold }]) => untold ?? []),
+  };
 }
 
-/** Say of files that may be plans what to do with each. */
+/** Say of files that are taken for plans what to do with each. */
 const noKnownType = (
   repository: string,
   untold: readonly string[],
@@ -100,7 +149,15 @@ const noKnownType = (
 ): CouldNotRunError => ({
   name: 'no-known-type',
   message: onOneLine(
-    `${repository}: these files have a field that only a plan has, and no \`type\` that is known: ${untold.join('; ')}. In a plan, write one of these as the \`type\`: ${[...levels].join(', ')}. In a page that is no plan, give the field another name. Where the plans are not real, name their folder in \`not_real\` of ${LIST_PATH}.`,
+    `${repository}: these files have a field that only a plan has, or lie in the folder of plans, and have no \`type\` that is known there: ${untold.join('; ')}. In a plan, write one of these as the \`type\`: ${[...levels].join(', ')}. In a page that is no plan, give the field another name, or move the page out of the folder. Where the plans are not real, name their folder in \`not_real\` of ${LIST_PATH}.`,
+  ),
+});
+
+/** Say of front matter that comes late where it has to stand. */
+const lateFrontMatter = (repository: string, late: readonly string[]): CouldNotRunError => ({
+  name: 'late-front-matter',
+  message: onOneLine(
+    `${repository}: something stands before the front matter of these files, so nothing would read the plan: ${late.join('; ')}. In a plan, make its \`---\` the first line of the file. In a page that shows an example, put the example in a code fence.`,
   ),
 });
 
@@ -116,8 +173,8 @@ export interface FromCheckout {
 /** Survey the files of a checkout, and refuse those of which it cannot be told whether they are plans. */
 async function surveyOf(
   { repository, lists }: Pick<ReadLists, 'repository' | 'lists'>,
-  { top }: Checkout,
-  isRead: ReadonlySet<string>,
+  { top, plansFolder }: Checkout,
+  inFolder: readonly TextFile[],
   { fileSystem, runGit, words }: Sources,
 ): Promise<Result<Surveyed, CouldNotRunError>> {
   const files = filesOf(top, runGit);
@@ -134,6 +191,7 @@ async function surveyOf(
   if (!links.ok) {
     return links;
   }
+  const isRead = new Set(inFolder.map((file) => file.path));
   const texts = await readMarkdown(
     top,
     files.value.filter((file) => !isRead.has(file)),
@@ -142,10 +200,13 @@ async function surveyOf(
   if (!texts.ok) {
     return texts;
   }
-  const found = survey(texts.value, notRead, words);
-  const empty = notRead.find((folder) => !found.passedOver.has(folder));
+  const found = survey({ inFolder, others: texts.value }, plansFolder, notRead, words);
+  const empty = notRead.find((folder) => (found.passedOver.get(folder) ?? 0) === 0);
   if (empty !== undefined) {
     return err(badLists(repository, whyEmpty(empty, files.value)));
+  }
+  if (found.late.length > 0) {
+    return err(lateFrontMatter(repository, found.late));
   }
   return found.untold.length === 0
     ? ok({ ...found, texts: texts.value })
@@ -156,12 +217,12 @@ async function surveyOf(
  * Read the lists of the repository of a root, and find every plan of its checkout that was not read
  * from its folder of plans.
  *
- * @param isRead - the path, from the top, of each plan that was
+ * @param inFolder - each plan that was, by its path from the top
  */
 export async function readCheckout(
   { repository }: Root,
   checkout: Checkout,
-  isRead: ReadonlySet<string>,
+  inFolder: readonly TextFile[],
   sources: Sources,
 ): Promise<Result<FromCheckout, CouldNotRunError>> {
   const whose = { repository, checkout: checkout.top, plansFolder: checkout.plansFolder };
@@ -170,7 +231,7 @@ export async function readCheckout(
     return lists;
   }
   const read = { repository, lists: lists.value };
-  const found = await surveyOf(read, checkout, isRead, sources);
+  const found = await surveyOf(read, checkout, inFolder, sources);
   if (!found.ok) {
     return found;
   }

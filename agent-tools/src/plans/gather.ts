@@ -52,16 +52,15 @@ async function readAround(
   }
   const { top, plansFolder } = checkout.value;
   const { repository } = root;
-  const isRead = new Set(inFolder.map(({ path }) => posix.join(plansFolder, path)));
-  const found = await readCheckout(root, checkout.value, isRead, sources);
-  if (!found.ok) {
-    return found;
-  }
-  const { lists, elsewhere, texts } = found.value;
   const ofFolder = inFolder.map(({ path, text }) => ({
     path: posix.join(plansFolder, path),
     text,
   }));
+  const found = await readCheckout(root, checkout.value, ofFolder, sources);
+  if (!found.ok) {
+    return found;
+  }
+  const { lists, elsewhere, texts } = found.value;
   const main = await readMain(
     {
       repository,

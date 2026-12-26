@@ -83,23 +83,6 @@ async function errorsOf(...plans: readonly string[]): Promise<readonly string[]>
 }
 
 describe('the faults that follow from another', () => {
-  it('stand under it, though they stand in files that come first, and what does not stands apart', async () => {
-    const errors = await errorsOf(
-      planOf(1, 'WorkPlan', 'Odd', 2),
-      planOf(2, 'WorkPlan', 'Two', 3),
-      planOf(3, 'DeliverPlan', 'Three'),
-    );
-
-    expect(errors).toStrictEqual([
-      'Errors (4)',
-      '- Three (alpha/2.md): known: The `type` is none',
-      '  Mend that first. What follows from it, and ends with it (2):',
-      '  - Odd (alpha/0.md): leads-up: It leads nowhere',
-      '  - Two (alpha/1.md): leads-up: It leads nowhere',
-      '- Odd (alpha/0.md): odd: It is odd',
-    ]);
-  });
-
   it('are found where a plan serves nothing, through the plan under it', async () => {
     const errors = await errorsOf(
       planOf(1, 'WorkPlan', 'One', 2),

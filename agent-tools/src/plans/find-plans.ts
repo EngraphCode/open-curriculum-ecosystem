@@ -5,7 +5,7 @@
  * @packageDocumentation
  */
 
-import { splitFile } from '@oaknational/graph-ingest/front-matter';
+import { lateFrontMatters, splitFile } from '@oaknational/graph-ingest/front-matter';
 import { mapErr, ok, type Result } from '@oaknational/result';
 import { isAlias, isMap, isScalar, isSeq, parseAllDocuments } from 'yaml';
 
@@ -25,27 +25,45 @@ interface Field {
   readonly value: unknown;
 }
 
+/** The fields at the top of a front matter, and whether all of it is good YAML. */
+interface Read {
+  readonly fields: readonly Field[];
+  readonly isGood: boolean;
+}
+
 /** What an editor may leave before the first line, which would hide the front matter after it. */
 const BEFORE_THE_MARK = /^\uFEFF?(?:[ \t]*\r?\n)*/u;
+
+/** The text without what hides a front matter: that, and the null after each letter of a file in UTF-16. */
+const laidBare = (text: string): string => text.replaceAll('\0', '').replace(BEFORE_THE_MARK, '');
+
+/** The fields of some YAML, as far as they can be read. */
+function readYaml(source: string): Read {
+  const documents = [...parseAllDocuments(source, { uniqueKeys: false })];
+  return {
+    isGood: documents.every(({ errors }) => errors.length === 0),
+    fields: documents.flatMap((document) =>
+      isMap(document.contents)
+        ? document.contents.items.map(({ key, value }) => ({
+            key,
+            value: isAlias(value) ? value.resolve(document) : value,
+          }))
+        : [],
+    ),
+  };
+}
 
 /**
  * The fields at the top of a front matter, as far as they can be read. One that is not closed, or
  * that is no good YAML, is read too: a plan with a fault in it is still a plan.
  */
-function fieldsIn(text: string): readonly Field[] {
-  const { isOpened, end, lines, typed } = splitFile(text.replace(BEFORE_THE_MARK, ''));
+function readTop(text: string): Read {
+  const { isOpened, end, lines, typed } = splitFile(laidBare(text));
   if (!isOpened) {
-    return [];
+    return { fields: [], isGood: false };
   }
-  const source = (end === -1 ? lines.slice(1) : typed).join('\n');
-  return [...parseAllDocuments(source, { uniqueKeys: false })].flatMap((document) =>
-    isMap(document.contents)
-      ? document.contents.items.map(({ key, value }) => ({
-          key,
-          value: isAlias(value) ? value.resolve(document) : value,
-        }))
-      : [],
-  );
+  const { fields, isGood } = readYaml((end === -1 ? lines.slice(1) : typed).join('\n'));
+  return { fields, isGood: isGood && end !== -1 };
 }
 
 /** The words of the `type` of a file, each without the address that may stand before it. */
@@ -53,7 +71,7 @@ function typesIn(fields: readonly Field[]): readonly string[] {
   return fields
     .filter(({ key }) => isScalar(key) && key.value === 'type')
     .flatMap(({ value }) => (isSeq(value) ? value.items : [value]))
-    .flatMap((value) => (isScalar(value) && typeof value.value === 'string' ? [value.value] : []))
+    .flatMap((value) => (isScalar(value) && value.value !== null ? [value.source ?? ''] : []))
     .map((word) => word.slice(Math.max(word.lastIndexOf('#'), word.lastIndexOf('/')) + 1));
 }
 
@@ -62,11 +80,12 @@ const isOfType = (fields: readonly Field[], words: ReadonlySet<string>): boolean
   typesIn(fields).some((word) => words.has(word));
 
 /** Whether a text is a decision record or a thing in use, by its `type`. */
-export const isRecordText = (text: string): boolean => isOfType(fieldsIn(text), RECORDS);
+export const isRecordText = (text: string): boolean => isOfType(readTop(text).fields, RECORDS);
 
-/** A text that has a field of a plan, and a `type` that nobody knows, or none. */
+/** A text that is taken for a plan, by a field or by its folder, and that has another `type`, or none. */
 export interface Untold {
-  readonly field: string;
+  /** The field that only a plan has, where that is what it is known by. */
+  readonly field?: string;
   readonly types: readonly string[];
 }
 
@@ -75,7 +94,7 @@ export function tellPlan(
   text: string,
   { levels, onlyInPlans }: PlanWords,
 ): 'plan' | Untold | undefined {
-  const fields = fieldsIn(text);
+  const { fields } = readTop(text);
   if (isOfType(fields, levels)) {
     return 'plan';
   }
@@ -85,6 +104,47 @@ export function tellPlan(
   return field === undefined || isOfType(fields, RECORDS)
     ? undefined
     : { field, types: typesIn(fields) };
+}
+
+/**
+ * Tell what a file in the folder of plans is, where each file is a plan and a page about them gives
+ * no `type`. One whose front matter cannot be read is a plan, and its reader says what is wrong.
+ */
+export function tellInFolder(
+  text: string,
+  isPlan: boolean,
+  words: PlanWords,
+): 'plan' | Untold | undefined {
+  const { fields, isGood } = readTop(text);
+  const types = typesIn(fields);
+  if (types.some((type) => !words.levels.has(type)) || (isPlan && isGood && types.length === 0)) {
+    return { types };
+  }
+  return isPlan ? 'plan' : tellPlan(text, words);
+}
+
+/** A front matter that something stands before, so that nothing would read it. */
+export interface Late {
+  readonly line: number;
+  readonly types: readonly string[];
+}
+
+/** Find a front matter that comes late and gives a level of plan or, where any type is refused, a type. */
+export function findLate(
+  text: string,
+  { levels }: PlanWords,
+  isAnyRefused: boolean,
+): Late | undefined {
+  const bare = laidBare(text);
+  if (!isAnyRefused && ![...levels].some((level) => bare.includes(level))) {
+    return undefined;
+  }
+  const above = text.replaceAll('\0', '').split('\n').length - bare.split('\n').length;
+  return lateFrontMatters(bare)
+    .map(({ line, typed }) => ({ line: line + above, types: typesIn(readYaml(typed).fields) }))
+    .find(({ types }) =>
+      isAnyRefused ? types.length > 0 : types.some((type) => levels.has(type)),
+    );
 }
 
 export const isMarkdown = (file: string): boolean => MARKDOWN.test(file);

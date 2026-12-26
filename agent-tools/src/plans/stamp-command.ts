@@ -51,10 +51,11 @@ async function findElsewhere(
     const line = `${repository}: only the plans in its folder were looked for, since it is in no checkout of git.`;
     return ok({ plans: [], lines: [onOneLine(line)] });
   }
-  const isRead = new Set(
-    inFolder.map((plan) => path.posix.join(checkout.value.plansFolder, plan.path)),
-  );
-  const found = await readCheckout(root, checkout.value, isRead, sources);
+  const ofFolder = inFolder.map((plan) => ({
+    path: path.posix.join(checkout.value.plansFolder, plan.path),
+    text: plan.text,
+  }));
+  const found = await readCheckout(root, checkout.value, ofFolder, sources);
   if (!found.ok) {
     return found;
   }

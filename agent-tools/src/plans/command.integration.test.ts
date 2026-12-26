@@ -388,9 +388,9 @@ describe('what the command writes', () => {
   it('names each plan that it cannot stamp, with the cause and the line, and ends with 1', async () => {
     const files = {
       ...ontologyTree,
-      '/plans/a.md': '---\nid: new\n---\n',
+      '/plans/a.md': '---\nid: new\ntype: WorkPlan\n---\n',
       '/plans/b.md': '---\nid: new\ntitle: "One\n---\n',
-      '/plans/c.md': '---\nid: new\ncolour: red\n---\n',
+      '/plans/c.md': '---\nid: new\ntype: WorkPlan\ncolour: red\n---\n',
     };
 
     const { exitCode, output, written } = await runPlans(
@@ -411,7 +411,7 @@ describe('what the command writes', () => {
       '',
       'Not stamped (2)',
       expect.stringMatching(/^- alpha\/b\.md: bad-front-matter: .*line 3/iu),
-      '- alpha/c.md: unknown-key: Line 3: colour is not a field here.',
+      '- alpha/c.md: unknown-key: Line 4: colour is not a field here.',
     ]);
   });
 
@@ -459,6 +459,14 @@ describe('what the command writes', () => {
     expect(run.exitCode).toBe(0);
     expect(run.output[0]).toMatch(/^alpha: only the plans in its folder were looked for, since /u);
     expect(run.output).toContain('Stamped 1 of 1 plans');
+  });
+
+  it('stamps a plan in the README of the folder of plans, as the check asks', async () => {
+    const files = { ...ontologyTree, '/plans/README.md': '---\nid: new\ntype: WorkPlan\n---\n' };
+    const { output, written } = await runPlans(files, '--stamp', '--root', 'alpha=/plans');
+
+    expect(output).toContain('Stamped 1 of 1 plans');
+    expect(Object.keys(written)).toStrictEqual(['/plans/README.md']);
   });
 
   it('writes the version of the ontology into its own file, the same for the same text', async () => {

@@ -100,7 +100,7 @@ function lay(): void {
 function layPlans(): void {
   put('plans/delivery-plan.md', deliveryPlanText);
   put('plans/work-plan.md', workPlanText({ proofKind: 'reading' }));
-  put('../new/plan.md', '---\nid: new\n---\n');
+  put('../new/plan.md', '---\nid: new\ntype: WorkPlan\n---\n');
   symlinkSync(join(root, 'plans'), join(base, 'linked-root'));
   put('../with-link/delivery-plan.md', deliveryPlanText);
   symlinkSync(join(root, 'plans', 'work-plan.md'), join(base, 'with-link', 'work-plan.md'));

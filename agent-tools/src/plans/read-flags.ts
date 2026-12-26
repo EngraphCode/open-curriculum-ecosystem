@@ -29,9 +29,10 @@ which work plans are ready, in the order in which to take them up; what each of 
 for; and what is stated with nobody acting on it.
 A root is a folder of plans. A plan is a file in it, at any depth, whose name ends in .md. A
 README.md that is no plan is passed over, and so is a .DS_Store. Any other file in a root is
-refused. A Markdown file elsewhere in the same checkout is a plan too where its \`type\` is a level of
-plan. One with a field that only a plan has, and with no type that is known, is refused, and so is a
-symbolic link that could lead to a plan.
+refused, and so is any \`type\` there that is no level of plan. A Markdown file elsewhere in the same
+checkout is a plan too where its \`type\` is a level of plan. One with a field that only a plan has,
+and with no type that is known, is refused. So is a front matter with something before it, outside a
+code fence, that gives a level of plan, and a symbolic link that could lead to a plan.
 Each repository says in .agent/plans/repositories.json which repositories its plans are read with,
 which folders are left to another check, and which hold plans that are not real, such as templates.
 The print names each of those folders, with how many plans it holds.
