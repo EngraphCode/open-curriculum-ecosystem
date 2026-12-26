@@ -2,7 +2,7 @@
 
 **Status**: Accepted. 2026-12-24: one mention of the commit queue taken out, since the queue is withdrawn (PDR-026, note of 2026-12-24); no decision changes.
 **Date**: 2026-02-22
-**Related**: [Vision](../../../VISION.md), [ADR-114 (Layered Sub-agent Prompt Composition)](114-layered-sub-agent-prompt-composition-architecture.md), [ADR-117 (Plan Templates and Components)](117-plan-templates-and-components.md), [ADR-124 (Practice Propagation Model)](124-practice-propagation-model.md), [How the Agentic Engineering System Works](../../foundation/agentic-engineering-system.md) (human-readable engineering narrative)
+**Related**: [ADR-114 (Layered Sub-agent Prompt Composition)](114-layered-sub-agent-prompt-composition-architecture.md), [ADR-117 (Plan Templates and Components)](117-plan-templates-and-components.md), [ADR-124 (Practice Propagation Model)](124-practice-propagation-model.md), [How the Agentic Engineering System Works](../../foundation/agentic-engineering-system.md) (human-readable engineering narrative)
 
 ## Context
 
@@ -26,7 +26,7 @@ search) but the environment in which that code is produced and
 maintained. That environment needs a name, a boundary, and a map.
 
 The repository-level purpose and impact framing is defined in
-[VISION.md](../../../VISION.md). This ADR defines one specific part of that
+the [strategy corpus](../../strategy/README.md). This ADR defines one specific part of that
 framing: the naming, boundary, and operating model of the agentic engineering
 practice.
 

@@ -85,7 +85,7 @@ Primary homes:
 
 - [`service-authority-and-operating-contexts.semantic-model.md`](service-authority-and-operating-contexts.semantic-model.md)
 - [`context-preservation-and-intent-map.semantic-model.md`](context-preservation-and-intent-map.semantic-model.md)
-- [`VISION.md`](../../../../VISION.md)
+- `VISION.md`
 
 ### Repo, Linear, and GitHub authority split
 
@@ -140,7 +140,7 @@ engineering framework becoming accidentally dominant.
 
 Primary homes:
 
-- [`VISION.md`](../../../../VISION.md)
+- `VISION.md`
 - [`vision-strategy-and-plan-estate.plan.md`](../vision-strategy-and-plan-estate.plan.md)
 - [`governed-repo-document-graph.semantic-model.md`](governed-repo-document-graph.semantic-model.md)
 

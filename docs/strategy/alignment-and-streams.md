@@ -3,15 +3,13 @@ title: 'Strategy — How we align with Oak, and the streams as a system'
 type: strategy
 status: active
 last_updated: 2026-09-03
-derives_from:
-  - VISION.md
 governed_by:
   - docs/strategy/README.md
 ---
 
 # How we align with Oak — and how the streams form a system
 
-_Part of the [Strategy corpus](README.md); derives from the [vision](../../VISION.md)._
+_Part of the [Strategy corpus](README.md)._
 
 ## How we align with Oak (we align, we don't fulfil)
 

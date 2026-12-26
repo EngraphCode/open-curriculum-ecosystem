@@ -41,7 +41,7 @@ re-express them in a wholly new strategy-aligned corpus, losing no valuable idea
 The repo's intent becomes a **living knowledge-graph of ideas** — the ideas that express what this
 repository is for and why — with the human-navigable documents as their co-equal embodiment. This idea
 knowledge-graph is the **first** of a family of repo knowledge-graphs (§Future state). This section is the
-canonical statement of the value; `VISION.md`, the strategy corpus, and the governing plans link here
+canonical statement of the value; the strategy corpus and the governing plans link here
 rather than restate it.
 
 **Substrate value — what the rewrite itself delivers (the interim completion milestone).** When the idea
@@ -434,10 +434,10 @@ direction this architecture is chosen to enable.
   design says which shapes it shares with `graph-corpus-sdk`. For a shape that must evolve together in both,
   the idea-graph SDK is the second consumer, and one owner for that shape is due with this build. Any other
   part may be factored out on its design merits. `architecture-expert` confirms the boundary at WS2/WS4.
-- **Harvest-source breadth — RESOLVED (owner, 2026-06-22).** The harvest ingests `VISION.md` +
+- **Harvest-source breadth — RESOLVED (owner, 2026-06-22).** The harvest ingests
   `docs/strategy/` in addition to everything under `.agent/plans/` — the graph spans all altitudes
-  (those are the highest-altitude idea-projections) and the no-loss audit is complete end-to-end.
-  `VISION.md` + the strategy corpus are **already-authored documents that stand** (tweaks at most); the
+  (the strategy holds the highest-altitude idea-projections) and the no-loss audit is complete end-to-end.
+  The strategy corpus is a set of **already-authored documents that stand** (tweaks at most); the
   harvest extracts their ideas, it does not re-author them.
 - **Authoring model — RESOLVED (owner, 2026-06-22).** The new `stream → thread → plan` corpus is
   **co-authored (human + agent)** — the human owns higher-altitude shaping, agents draft plan-level

@@ -3,15 +3,13 @@ title: 'Strategy — Stream: the MCP app (teachers)'
 type: strategy
 status: active
 last_updated: 2026-09-03
-derives_from:
-  - VISION.md
 governed_by:
   - docs/strategy/README.md
 ---
 
 # Stream — the MCP app (teachers)
 
-_Part of the [Strategy corpus](README.md); derives from the [vision](../../VISION.md).
+_Part of the [Strategy corpus](README.md).
 Serves Oak's **teachers** goal._
 
 **Two co-equal, complementary channels.** Teachers reach Oak through the web and through
@@ -26,8 +24,7 @@ support the major assistants even-handedly and never partner with one over anoth
 four are the **required minimum** we support, not the limit: accessibility includes the
 teacher's choice of platform, so support extends to any popular assistant, even-handedly.
 
-> _Dated note, 2026-09-03 (the same note sits beside the vision's sentence this paragraph
-> derives from): the decision that the MCP app is built in its own public repository,
+> _Dated note, 2026-09-03: the decision that the MCP app is built in its own public repository,
 > `oaknational/oak-open-curriculum-mcp`, from packages published here is recorded in
 > [ADR-227](../architecture/architectural-decisions/227-oak-product-in-its-own-repository.md). Once it executes, the app is
 > delivered from that repository as thin workspaces over published packages; this repository

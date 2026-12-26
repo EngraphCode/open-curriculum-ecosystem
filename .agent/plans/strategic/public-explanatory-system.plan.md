@@ -43,7 +43,7 @@ the README at all is unverified.
 - **Chief technology officers**: whether it can be built on, from the architecture, the security
   policy and an honest account of what is published.
 - **Developers**: a start that works from a fresh clone.
-- **Connected assistants**: the orientation skill routes them to the README and the vision, so
+- **Connected assistants**: the orientation skill routes them to the README and the strategy, so
   those pages are an input to the product.
 
 ## The bet

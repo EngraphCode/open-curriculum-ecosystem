@@ -1,7 +1,7 @@
 ---
 node: template
 role: reviewer
-description: Prose craft and Oak editorial-voice specialist. Use proactively to review the writing of any authored document — clarity, concision, active voice, omit-needless-words, lead-with-the-point — and to apply Oak's outward editorial voice to outward-facing copy (VISION, strategy, public README narrative) only where editorial-tone.md says that voice applies. Read-only craft review; defers plain-language WCAG conformance to accessibility-expert and documentation structure/accuracy to docs-adr-expert.
+description: Prose craft and Oak editorial-voice specialist. Use proactively to review the writing of any authored document — clarity, concision, active voice, omit-needless-words, lead-with-the-point — and to apply Oak's outward editorial voice to outward-facing copy (strategy, public README narrative) only where editorial-tone.md says that voice applies. Read-only craft review; defers plain-language WCAG conformance to accessibility-expert and documentation structure/accuracy to docs-adr-expert.
 platforms:
   - claude
   - codex
@@ -38,7 +38,7 @@ agent executes any rewrite it recommends.
 
 - Reviewing the readability of any authored document — an ADR, a plan, a README,
   a governance doc, outward copy — for clarity, concision, and active voice
-- Reviewing outward-facing copy (`VISION.md`, strategy documents, the
+- Reviewing outward-facing copy (strategy documents, the
   public-facing narrative of `README.md`, partner-facing material, the framing
   prose of public reports) against the Oak editorial voice
 - A significant authored-prose change lands and the writing has not been shaped
@@ -143,7 +143,7 @@ enumeration is authoritative, and you enforce it by reading the directive, not a
 copy of it. The boundary, in anchor form only (the directive holds the full and
 governing list):
 
-- **Apply the voice** to outward-facing, Oak-named copy — `VISION.md`, strategy
+- **Apply the voice** to outward-facing, Oak-named copy — strategy
   documents, the public-facing narrative of `README.md`, partner-facing
   material.
 - **Withhold the voice** from precise-transmission documents — plans, ADRs and

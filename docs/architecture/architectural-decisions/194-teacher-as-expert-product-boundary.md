@@ -18,9 +18,9 @@ that EEF surfaces present options and trade-offs, never recommendations);
 [ADR-058](058-context-grounding-for-ai-agents.md)
 (context grounding — the interpretation-resource scaffold that lets the agent
 reason well over deterministic facts);
-[Vision](../../../VISION.md)
-(Non-Goals — the learner-facing and "not a replacement for Oak's teacher-facing
-product" boundaries this principle sits alongside);
+[Strategy — the MCP app](../../strategy/stream-mcp-app.md)
+(the boundaries this principle sits alongside: nothing in the app is aimed at
+students, and the app complements Oak's teacher-facing website);
 the EEF evidence integration strategy's **R7 — Professional Judgement Framing**
 in `evidence-integration-strategy.md`
 (the latent product-requirement statement this ADR promotes to a repo-wide
@@ -37,8 +37,9 @@ The answer is settled in practice but had no durable home. It lives scattered:
 - as **R7 (Professional Judgement Framing)** in the EEF integration strategy —
   "evidence-informed teaching means teachers use evidence to inform decisions, not
   that algorithms make decisions for them";
-- as a [VISION](../../../VISION.md) Non-Goal — the system is not a
-  learner-facing surface and not a replacement for Oak's teacher-facing product;
+- as a boundary of the [MCP app's strategy](../../strategy/stream-mcp-app.md) — the
+  system is not a learner-facing surface and not a replacement for Oak's
+  teacher-facing product;
 - and, for the server only, as
   [ADR-191](191-deterministic-data-surface-agent-reasons.md) (the agent is the
   only reasoner; no server-side ranking, scoring, recommendation, or
@@ -138,7 +139,7 @@ and offer options; none makes the teacher's decision or instructs them.
 - **The consuming agent's own runtime reasoning** (ranking, weighing, composing
   options for the teacher in conversation) is governed by ADR-191 and is allowed —
   the agent reasons transparently over deterministic facts and the teacher decides.
-- **The learner-facing safeguarding boundary** (VISION Non-Goals — the system is
+- **The learner-facing safeguarding boundary** (the MCP app's strategy, K2 — the system is
   not a surface children interact with directly) is a separate, unchanged
   decision.
 - **A durable, authored data crosswalk** (e.g. EEF-strand↔curriculum-content
