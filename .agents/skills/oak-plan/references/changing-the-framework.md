@@ -17,7 +17,8 @@ Green checks do not show that pages, messages and other repositories' plans stil
 3. **List every place that states the word or the number.** Change every one of them in this pull request, or say in it
    why one stays.
    - In `.agent/ontologies/planning/`: `planning.ttl` (definitions, sizes), `context.jsonld` (the words that authors
-     type), `shapes/`, `queries/` and `rules.ttl` (rules, messages), and `cases/`.
+     type), `shapes/`, `queries/` and `rules/` (rules, messages), and `cases/`. Its `README.md` says what each file
+     holds, and how two lanes are joined.
    - In the `plan` skill: its core, `SKILL-CANONICAL.md`; the page that explains the rules,
      `references/planning-ontology.md`, with the pages beside it; `assets/`; and `evals/`, whose plans no check
      holds to the rules.

@@ -1,0 +1,193 @@
+{
+  "cases": [
+    {
+      "rule": "wrong-place",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/list.md"
+          ],
+          "changes": [
+            {
+              "move": "example/work-plans/list.md",
+              "to": "example/strategic-plans/list.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/shelf/list.md"
+          ],
+          "changes": [
+            {
+              "move": "example/work-plans/list.md",
+              "to": "example/work-plans/shelf/list.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "move": "example/work-plans/list.md",
+            "to": "example/work-plans/tools.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "repository-not-read",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md",
+            "example/work-plans/sign.md",
+            "example/job-cards/which-names.md",
+            "example/opening-hours.md"
+          ],
+          "changes": [
+            {
+              "unread": "example"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - example/shelf/list.md\n",
+              "to": "  - another/shelf/list.md\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - example/shelf/list.md\n",
+            "to": "  - another/shelf/list.md\n"
+          },
+          {
+            "repository": "another"
+          },
+          {
+            "write": "another/vision.md",
+            "text": "---\nid: {new1}\nversion: 01a2aeb0-8239-7bcd-849c-6291930e6bf7\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\n  name: another\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2aec2-81ba-7319-849c-6291930e6bf7\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+          }
+        ],
+        [
+          {
+            "unread": "example"
+          },
+          {
+            "remove": "example/opening-hours.md"
+          },
+          {
+            "remove": "example/job-cards/which-names.md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "place-not-found",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-f}\n    path: example/docs/guide.md",
+              "to": "{list-f}\n    path: example/docs/old.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md",
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "noPlace": "example/tests/page.test.ts"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    script: example/scripts/pairs.ts\n",
+              "to": "    script: example/scripts/none.ts\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/opening-hours.md"
+          ],
+          "changes": [
+            {
+              "in": "example/opening-hours.md",
+              "from": "path: example/docs/guide.md",
+              "to": "path: example/docs/gone.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "{sign-f}\n    path: example/docs/guide.md",
+            "to": "{sign-f}\n    path: example/shelf/list.md"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{list-f}\n    path: example/docs/guide.md",
+            "to": "{list-f}\n    path: example/shelf/list.md"
+          }
+        ]
+      ]
+    }
+  ]
+}

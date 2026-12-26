@@ -1,0 +1,22 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What an agreement covers, and what needs one.
+
+rule:agreed-ahead a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6c-7b36-ae39-a64efef07a96" ;
+  rdfs:comment "Compares the time of each agreement with the present." ;
+  sh:severity sh:Violation .
+
+rule:agreed-text a plan:Rule ;
+  dcterms:identifier "01a2aea3-130a-75e2-8552-f257782ca91a" ;
+  rdfs:comment "Compares the mark in the version that was agreed with the marks of the plan as it stands and of its outline, for each plan that has not ended. For a strategic plan, `state` is in the mark." ;
+  sh:severity sh:Violation .
+
+rule:not-agreed a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa71-75bd-8aac-bfed8c91c78f" ;
+  rdfs:comment "Follows the path up from each delivery plan that is live or has yielded, and from each open work plan that stands by itself, and looks for an agreement to it or to a delivery plan or strategic plan above it. A critical advisory on a thing in use needs none." ;
+  sh:severity sh:Violation .

@@ -32,10 +32,8 @@ export const RDF_TYPE = `${RDF}type`;
 export const RDF_FIRST = `${RDF}first`;
 export const RDF_REST = `${RDF}rest`;
 export const RDFS_LABEL = `${RDFS}label`;
-export const RDFS_COMMENT = `${RDFS}comment`;
 export const RDFS_RANGE = `${RDFS}range`;
 export const RDFS_SUB_PROPERTY_OF = `${RDFS}subPropertyOf`;
-export const DCTERMS_IDENTIFIER = 'http://purl.org/dc/terms/identifier';
 /** What every term of SHACL starts with. */
 export const SHACL = 'http://www.w3.org/ns/shacl#';
 

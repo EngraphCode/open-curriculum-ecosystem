@@ -1,0 +1,47 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What one plan says: its level, its values, its proofs and its page.
+
+rule:field-datatype a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6f-7fe3-a634-1c7a316b4a93" ;
+  rdfs:comment "Compares the type of the value of each field with the one that the ontology gives it." ;
+  sh:severity sh:Violation .
+
+rule:human-proof-below a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6f-7a2a-9f71-9fff0f2e9f63" ;
+  rdfs:comment "Reads the kind of each proof of a work plan or a job card." ;
+  sh:severity sh:Violation .
+
+rule:known-level a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa70-7143-bb58-df236f503c55" ;
+  rdfs:comment "Counts the levels of each file, from its `type`, against the six levels of the ontology and the decision record." ;
+  sh:severity sh:Violation .
+
+rule:page-title a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa72-7870-be7e-6e3802ed9520" ;
+  rdfs:comment "Compares the heading at the top of the page with the title." ;
+  sh:severity sh:Violation .
+
+rule:proof-first-own a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa73-7b37-8015-c38d875bd59b" ;
+  rdfs:comment "Compares the proofs that a work plan puts in place first with its own." ;
+  sh:severity sh:Violation .
+
+rule:proof-names-run a plan:Rule ;
+  dcterms:identifier "01a2aeb0-bc14-7884-891a-2c43f492197c" ;
+  rdfs:comment "Compares the kind of each proof with whether it names the file that is run." ;
+  sh:severity sh:Violation .
+
+rule:relationship-range a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa73-7222-b036-4a69a83419f9" ;
+  rdfs:comment "Compares the class of what each relationship leads to with the range that the ontology gives it, but for a theme, which theme-not-listed compares with its list." ;
+  sh:severity sh:Violation .
+
+rule:ticked-box a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa77-7938-a555-749309e0d945" ;
+  rdfs:comment "Looks in every section of the page for a box that is ticked." ;
+  sh:severity sh:Violation .

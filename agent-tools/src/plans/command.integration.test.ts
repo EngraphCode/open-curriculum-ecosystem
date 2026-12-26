@@ -332,6 +332,10 @@ describe('a check that cannot be made', () => {
   });
 });
 
+/** What the command says of the version that it writes into this ontology. */
+const versionIn = async (files: Tree): Promise<string> =>
+  (await runPlans(files, '--stamp-ontology')).output.join();
+
 describe('what the command writes', () => {
   it('puts ids and a version into a new plan, and leaves one alone that has its version', async () => {
     const first = await runPlans(
@@ -349,13 +353,30 @@ describe('what the command writes', () => {
     expect(second).toMatchObject({ output: ['Stamped 0 of 1 plans'], written: {} });
   });
 
-  it('writes the version of the ontology into its terms, the same for the same text', async () => {
-    const file = `${IN}/planning.ttl`;
+  it('writes the version of the ontology into its own file, the same for the same text', async () => {
+    const file = `${IN}/version.ttl`;
     const first = await runPlans(ontologyTree, '--stamp-ontology');
     const second = await runPlans({ ...ontologyTree, ...first.written }, '--stamp-ontology');
 
     expect(first.written[file]).toMatch(/owl:versionIRI <[^>]*\/version\/[0-9a-f-]{36}>/u);
     expect(second.written).toStrictEqual(first.written);
+  });
+
+  it.each([
+    'context.jsonld',
+    'planning.ttl',
+    'version.ttl',
+    'rules/agreed.ttl',
+    'rules/new/family.ttl',
+    'shapes/parts/proofs.ttl',
+    'queries/rules/agreed-later.rq',
+  ])('writes another version once %s says something else', async (name) => {
+    const file = `${IN}/${name}`;
+    // A word of the version in it hides no change, on that line or another.
+    const changed = { ...ontologyTree, [file]: `${ontologyTree[file] ?? ''} # owl:versionIRI` };
+
+    expect(await versionIn(changed)).toMatch(/version\/[0-9a-f-]{36}$/u);
+    expect(await versionIn(changed)).not.toBe(await versionIn(ontologyTree));
   });
 
   it('prints as many new ids as it is asked for', async () => {

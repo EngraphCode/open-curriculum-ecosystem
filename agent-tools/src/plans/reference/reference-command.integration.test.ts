@@ -55,7 +55,8 @@ plan:whyGrow rdfs:label "${label}" ; rdfs:subPropertyOf plan:section ; skos:defi
 const ontology: Tree = {
   [`${ONTOLOGY}/context.jsonld`]: JSON.stringify({ '@context': WORDS }),
   [TERMS]: termsWith(),
-  [`${ONTOLOGY}/rules.ttl`]: '',
+  [`${ONTOLOGY}/version.ttl`]: '',
+  [`${ONTOLOGY}/rules/.DS_Store`]: '',
   [`${ONTOLOGY}/themes.ttl`]: '',
   [SHAPES]: `${PREFIXES}
 rule:garden-plan-no-other sh:targetClass plan:GardenPlan ; sh:closed true ;

@@ -1,6 +1,7 @@
 /**
  * What the ontology says of itself, as statements that its own rules can ask for:
- * each rule, whether it is a shape or a query, and a mark of the text of its files.
+ * each rule, whether it is a shape or a query, all that the shapes say, and a mark of the text
+ * of its files.
  *
  * @packageDocumentation
  */
@@ -11,16 +12,10 @@ import { markOfText } from '@oaknational/graph-ingest/front-matter';
 import type { RuleQuery } from '@oaknational/graph-validate';
 
 import type { TextFile } from './file-system.js';
-import { DCTERMS_IDENTIFIER, PLAN, PLANNING, RDF_TYPE, RDFS_COMMENT, SHACL } from './vocabulary.js';
+import { VERSION_FILE } from './read-ontology.js';
+import { PLAN, PLANNING, RDF_TYPE, SHACL } from './vocabulary.js';
 
 const IS_RULE = `${PLAN}Rule`;
-
-/** What a shape says of itself, and not of the plans. */
-const OF_ITSELF: ReadonlySet<string> = new Set([
-  DCTERMS_IDENTIFIER,
-  RDFS_COMMENT,
-  `${SHACL}severity`,
-]);
 
 /** The address of each shape that has an address and a message, and so is a rule. */
 export function rulesInShapes(shapes: readonly Quad[]): ReadonlySet<string> {
@@ -33,27 +28,31 @@ export function rulesInShapes(shapes: readonly Quad[]): ReadonlySet<string> {
   );
 }
 
-/** Say of each rule that it is one, and of each shape what it says of itself. */
+/** Say of each rule that it is one, and put what the shapes say beside it, their closed lists included. */
 export function ruleFacts(
   shapes: readonly Quad[],
   ruleQueries: readonly RuleQuery[],
 ): readonly Quad[] {
-  const inShapes = rulesInShapes(shapes);
-  const rules = [...inShapes, ...ruleQueries.map(({ rule }) => rule)];
+  const rules = [...rulesInShapes(shapes), ...ruleQueries.map(({ rule }) => rule)];
   return [
     ...rules.map((rule) => quad(namedNode(rule), namedNode(RDF_TYPE), namedNode(IS_RULE))),
-    ...shapes.filter(
-      ({ subject, predicate }) => inShapes.has(subject.value) && OF_ITSELF.has(predicate.value),
-    ),
+    ...shapes,
   ];
 }
 
-/** The line that says which version the files are, and is no part of what they say. */
-const VERSION_LINE = /^.*versionIRI.*$/gmu;
+/** What says which version the files are, and is no part of what they say. */
+export const VERSION = /(owl:versionIRI\s+<)[^>]*(>)/u;
 
-/** The mark of the text of the ontology's files, whose names are no part of it. */
+/**
+ * The mark of the text of the ontology's files, whose names are no part of it. Only the
+ * version is left out, and only of its own file, so that nothing else can change unseen.
+ */
 export function ontologyMark(files: readonly TextFile[]): string {
-  return markOfText(files.map(({ text }) => text.replaceAll(VERSION_LINE, '')).join('\n'));
+  return markOfText(
+    files
+      .map(({ path, text }) => (path === VERSION_FILE ? text.replace(VERSION, '$1$2') : text))
+      .join('\n'),
+  );
 }
 
 export function markFact(files: readonly TextFile[]): Quad {
