@@ -1,5 +1,7 @@
 # Next-session brief (Codex) - consolidation repair and full docs curation
 
+A record of 2026-05-31; not to be run.
+
 Place this immediately after `/goal`:
 
 ```text

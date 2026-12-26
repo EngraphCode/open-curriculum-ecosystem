@@ -24,6 +24,9 @@ pdr_kind: governance
 **Amended**: 2026-12-24 — the row on PDR-010 no longer names a triplet,
 because that record no longer requires a companion skill. The human
 engineer approved this change on 2026-12-24.
+**Amended**: 2026-12-25 — the row "Refinement surface" goes, because
+PDR-011 withdraws that surface. The human engineer approved its removal
+on 2026-12-25.
 
 ## Context
 
@@ -55,7 +58,7 @@ silently misdirect the next agent.
 
 **Repo → Core (feedback).** The session's learning must reach the
 Practice, or the Practice stagnates. This is the knowledge loop
-(field notes → distilled → graduated to PDRs / patterns / trinity
+(field notes → graduated to PDRs / patterns / trinity
 amendments), the upstream review (session learning contradicts or
 refines existing Core substance), and the practice exchange (incoming
 plasmids from other repos in the network). Without feedback
@@ -159,7 +162,6 @@ these, the Practice stagnates.
 | Surface | Role |
 |---|---|
 | **Capture surface** | Session-local observation storage (field notes or equivalent) — where surprises, corrections, and Practice/tooling feedback land at the moment they occur |
-| **Refinement surface** | Settled rules distilled from captures (distilled.md or equivalent) — read at session start |
 | **Graduation workflow** | `graduate` or equivalent — the workflow that moves substance from ephemeral to permanent surfaces (PDRs, patterns, trinity amendments) |
 | **Upstream Core review** | The `graduate` step that reads existing Core content against current practice and surfaces refinement candidates (contradictions, extensions, refinements, supersessions, drift) |
 | **Practice Box (inbound)** | The Core's `incoming/` directory — transient receiver for inbound Core packages from other repos in the network |

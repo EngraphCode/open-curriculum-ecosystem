@@ -43,7 +43,7 @@ techniques are **adopted or adapted** from outside the repository
 other Practice-bearing repos, etc.), attribution MUST be explicit and
 include a direct link to the upstream source. The rule applies
 wherever the adoption is recorded — TSDoc, README sections, ADRs,
-PDRs, plan bodies, rule files, distilled entries — anywhere the
+PDRs, plan bodies, rule files, field notes — anywhere the
 adopted concept is named or applied.
 
 The minimum form is a single sentence + a working URL. Preferred form
@@ -91,7 +91,7 @@ contributors are not listed: the work is a group effort (the owner,
 2026-11-15). **Personal contact data (email addresses) belongs in exactly
 one place — the `contributors` field of the relevant `package.json`** — and
 MUST NOT be copied into prose, READMEs, ADRs, PDRs, plan bodies, rule files,
-distilled entries, or any other versioned document. Scattering a personal
+field notes, or any other versioned document. Scattering a personal
 email across docs is a documentation defect of the same class as a missing
 citation. The canonical attribution surface is
 [`ATTRIBUTION.md`](../../ATTRIBUTION.md) (required citations + public

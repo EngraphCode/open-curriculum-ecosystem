@@ -4,7 +4,9 @@
 `*-expert` final naming. Amended 2026-12-10 to give the count of
 classifications as three, the number of values the decision defines.
 Amended 2026-12-24, as the human engineer approved on that date, to name a
-specialist agent without the retired triplet (ADR-129).
+specialist agent without the retired triplet (ADR-129). Amended 2026-12-25:
+the short lessons page is withdrawn (PDR-011, entry of 2026-12-25, on the human
+engineer's word), so this record no longer names it; no other decision changes.
 **Date**: 2026-03-12
 **Related**: [ADR-114 (Layered Sub-agent Prompt Composition)](114-layered-sub-agent-prompt-composition-architecture.md), [ADR-119 (Agentic Engineering Practice)](119-agentic-engineering-practice.md), [ADR-125 (Agent Artefact Portability)](125-agent-artefact-portability.md), [ADR-129 (Domain Specialist Capability Pattern)](129-domain-specialist-capability-pattern.md), [ADR-131 (Self-Reinforcing Improvement Loop)](131-self-reinforcing-improvement-loop.md)
 
@@ -49,7 +51,7 @@ The distinction between broad and deep is captured in the agent's description an
 
 Process executors drive workflows that produce or maintain Practice artefacts. They know _how to do_ something, not just _how to assess_ it. They run infrequently but have outsized impact on future outcomes.
 
-Examples: `subagent-architect` (scaffolds new specialist agents), a knowledge-loop executor (drives field notes → distilled → permanent graduation), an agent scaffolder (creates new capability following ADR-129).
+Examples: `subagent-architect` (scaffolds new specialist agents), a knowledge-loop executor (drives field notes → permanent graduation), an agent scaffolder (creates new capability following ADR-129).
 
 #### specialist
 

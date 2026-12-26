@@ -20,8 +20,6 @@ rotation.
 **Contents**:
 
 - [`active/field-notes.md`](active/field-notes.md) — ephemeral capture; ~500-line rotation threshold.
-- [`active/distilled.md`](active/distilled.md) — refined cross-session
-  lessons; fitness targets live in the file frontmatter.
 - [`active/patterns/`](active/patterns/) — ecosystem-grounded pattern instances.
 - `active/unconsolidated/` — rotated field notes whose lessons have not yet been
   consolidated; empty when the knowledge loop is current, and absent until the
@@ -84,7 +82,7 @@ three tiers, and **only local state is git-ignored**:
 
 | Tier | What it is | Tracked? | Examples |
 | --- | --- | --- | --- |
-| **memory** | Knowledge — learning and doctrine; portable across sessions (and, for Practice Core, across repos) | tracked | `active/` (field notes, distilled, patterns), the knowledge registers (pending-graduations, open-questions), `executive/` contracts, Practice Core |
+| **memory** | Knowledge — learning and doctrine; portable across sessions (and, for Practice Core, across repos) | tracked | `active/` (field notes, patterns), the knowledge registers (pending-graduations, open-questions), `executive/` contracts, Practice Core |
 | **repo state** | Work-in-progress state — repo-specific but **checkout-portable** (the same content applies on any clone of this repo) | tracked | `operational/` continuity: `repo-continuity.md`, `threads/*.next-session.md`, `director-handoff.md` |
 | **local state** | Checkout/machine/session-specific — true only for this checkout right now | **git-ignored** | `.agent/state/`: `active-claims.json`, comms events, the rendered shared-comms log |
 

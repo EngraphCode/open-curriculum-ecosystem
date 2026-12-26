@@ -34,7 +34,7 @@ accumulation signal so both surfaces stay scan-reliable).
 A Practice-bearing repo typically organises agent memory into
 distinguishable modes. A three-mode arrangement is:
 
-- **Active memory** — knowledge loop (field notes / distilled /
+- **Active memory** — knowledge loop (field notes /
   patterns): continuous capture during sessions, fitness-governed
   rotation.
 - **Operational memory** — continuity / session-resume state:

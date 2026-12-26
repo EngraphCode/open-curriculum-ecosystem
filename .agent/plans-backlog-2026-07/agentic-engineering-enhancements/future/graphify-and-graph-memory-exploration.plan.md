@@ -22,7 +22,7 @@ document.
 
 The repo already has canonical memory surfaces such as
 [`field-notes.md`](../../../memory/active/field-notes.md),
-[`distilled.md`](../../../memory/active/distilled.md), patterns, plans, ADRs, and
+`distilled.md`, patterns, plans, ADRs, and
 implementation code. It also already has graph-shaped SDK and MCP work.
 
 What it does not yet have is a derived graph layer for path/query/explain

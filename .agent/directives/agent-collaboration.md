@@ -125,7 +125,7 @@ chain clears.
 ### Coordination Surface Discipline
 
 **Shared memory/state files are writable and committable by any agent, at any
-time, unconditionally.** The field notes, `distilled.md`, continuity surfaces,
+time, unconditionally.** The field notes, continuity surfaces,
 thread records, claims, comms events, and every other shared record of
 knowledge or coordination state accept writes from anyone — a
 memory-preservation or closeout write is never blocked by a claim, a

@@ -155,7 +155,7 @@ complete before telling the owner it is done. A single-file edit is not
 "removed from the record" when the same content was mirrored into other
 homes (a common shape: a field note mirrored into a comms event for
 untracked-tier visibility, or a lesson copied into both a pattern file and
-a distilled entry).
+a skill).
 
 ## No swearing on the public surface
 
