@@ -57,7 +57,7 @@ rule:wording-at a sh:PropertyShape ;
   sh:targetClass plan:Wording ;
   sh:path plan:saidAt ; sh:minCount 1 ; sh:maxCount 1 ;
   sh:severity sh:Violation ;
-  sh:message "A wording has one `at`: the time of the words, with its zone, such as 2026-12-23T13:06:05Z. Words that were said twice are two wordings." .
+  sh:message "A wording has one `at`: the time of the words, with its zone, such as 2001-02-03T04:05:06Z. Words that were said twice are two wordings." .
 
 rule:wording-no-other a sh:NodeShape ;
   dcterms:identifier "01a2b0de-6d9b-7475-85a9-23a40038f949" ;

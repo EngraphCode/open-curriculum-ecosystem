@@ -9,7 +9,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 3. **Did it work before?** For a bug fix, find the earlier commit or day when it did, and show that it now fails. What never worked is new work: go back to step 1 of the skill.
 4. **Did a plan that is still running break it?** Then it is a fix inside that plan, which counts against that plan's cap on fixes, and gets no plan of its own. A break comes from outside only if it also fails on the commit that the plan started from. Where that is doubtful, it is a fix.
 5. **Is it upkeep at all?** Use the test in the next section.
-6. **Place it** by the table.
+6. **Place it** by the table. As long as the repository has no `.agent/plans/tiers/vision.md`, nothing in the table passes the check, and a repair that needs a file is [an older node](older-plans.md).
 
 | The work                                           | What it points to                                                                  |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -20,10 +20,10 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 | A batch of maintenance the size of a delivery plan | A delivery plan that `serves` the strategic plan that it keeps, while that is open |
 | Other maintenance of one thing                     | A work plan that `restores`                                                        |
 
-- **`restores` names one thing, by its `id`:** as `criterion`, one of a strategic plan that has been accepted, since the plan is `done` or a delivery plan that is `done` advanced the criterion; or as `thing`, a thing in use. A thing in use has a file of its own, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`.
+- **`restores` names one thing, by its `id`:** as `criterion`, one of a strategic plan that has been accepted, since the plan is `done` or a delivery plan that is `done` advanced the criterion; or as `thing`, a thing in use. A thing in use has a file of its own, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`. In this repository CI gives the command no such folder, and so refuses each plan that restores a `thing`, with `links-nowhere`. As long as that is so, such a repair is an older node too.
 - **A job card** for a step of a work plan that `restores` serves that work plan. A card that is a repair by itself can hold no `agreed`, so it is no maintenance of a thing in use. The reviewer looks whether it hides new work, or is one job cut into several.
 - **A batch of maintenance** counts against the appetite of the strategic plan that it serves, with no recorded advance. It need not name a criterion in `advances`.
-- **Upkeep bigger than one delivery plan** goes to the owner. There is no standing initiative or plan for upkeep.
+- **Upkeep bigger than one delivery plan** goes to the owner. Under `tiers/` there is no standing initiative or plan for upkeep. This repository has one among its older nodes, `.agent/plans/strategic/maintenance.plan.md`, and it holds: to fix what a code analyser finds serves it.
 
 ## What is upkeep, and what is new work
 

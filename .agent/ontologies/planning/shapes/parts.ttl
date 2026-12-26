@@ -156,7 +156,7 @@ rule:agreement-at a sh:PropertyShape ;
   sh:targetClass plan:Agreement ;
   sh:path plan:agreedAt ; sh:minCount 1 ; sh:maxCount 1 ;
   sh:severity sh:Violation ;
-  sh:message "`agreed` has one `at`, a time with its zone, such as 2026-12-23T13:06:05Z." .
+  sh:message "`agreed` has one `at`, a time with its zone, such as 2001-02-03T04:05:06Z." .
 
 rule:agreement-version a sh:PropertyShape ;
   dcterms:identifier "01a2aea3-12ff-71a4-88ca-49e0c1f37acf" ;

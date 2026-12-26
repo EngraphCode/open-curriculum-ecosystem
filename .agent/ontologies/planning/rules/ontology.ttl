@@ -13,7 +13,7 @@ rule:closed-lists-match a plan:Rule ;
 
 rule:ontology-ids a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa71-7aab-9adf-97a096b6e192" ;
-  rdfs:comment "Reads the identifier of each class, property, listed value, rule, graph, theme and list of themes, and compares it with all the others." ;
+  rdfs:comment "Reads the identifier of each class, property, listed value, rule, shape, graph, theme and list of themes, and of each step, moment, beginning, agreement and staying that the ontology names, and compares it with all the others." ;
   sh:severity sh:Violation .
 
 rule:ontology-levels a plan:Rule ;

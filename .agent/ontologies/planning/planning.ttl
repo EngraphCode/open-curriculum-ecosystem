@@ -86,7 +86,7 @@ plan:WorkPlan a owl:Class ;
 plan:JobCard a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7186-880b-cba9e776808b" ;
   rdfs:label "Job card"@en ;
-  skos:definition "A closed list of steps for near-deterministic work: something to recognise, and nothing to choose, so that a model of the Haiku class can run it. It is decision complete and action complete: whoever runs it needs only the card and what it names, chooses nothing and starts nobody. Nothing in it is ever changed but its `state`, and it is replaced by another card."@en ;
+  skos:definition "A closed list of steps for near-deterministic work: something to recognise, and nothing to choose, so that whoever runs it needs no judgement of their own. It is decision complete and action complete: whoever runs it needs only the card and what it names, chooses nothing and starts nobody. Nothing in it is ever changed but its `state`, and it is replaced by another card."@en ;
   rdfs:subClassOf plan:Plan ;
   plan:filePattern "^job-cards/[^/]+[.]md$" ;
   plan:maxLines 60 ;
@@ -1673,7 +1673,7 @@ plan:toRequestStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7e84-bcd9
 plan:workKindStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-758f-821d-62072f85ec3b" ; plan:ofProperty plan:workKind ; plan:staysFrom plan:onceStarted ;
   plan:fieldName "`kind`" ;
   plan:staysBecause "The limits, the order and the agreement to the work rest on the kind of the work." ;
-  plan:whenLate "If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. The Coordinator decides which kind is right." .
+  plan:whenLate "If what the main branch has was wrong from the start, and the plan is still under way, make it `stopped`, with the reason, and write a new plan, with an `id` of its own. Where the human engineer agreed to the plan, ask them before you stop it. A job card, and a plan that has ended, stay as they are. A bug fix restores behaviour that worked before, maintenance answers a change outside or removes what nothing uses, and work that changes what a thing is for, or what its users can do, is new work." .
 plan:servesStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7223-a128-3dce8190d5d0" ; plan:ofProperty plan:serves ; plan:ofHolder plan:StrategicPlan , plan:DeliveryPlan , plan:WorkPlan , plan:JobCard ; plan:staysFrom plan:onceStarted ;
   plan:fieldName "`plan` in `serves`" ;
   plan:staysBecause "The limits count started work under the plan that it serves, and the agreement to that plan covers it." ;

@@ -37,4 +37,4 @@ answer:live-plans plan:meansState plan:live , plan:open , plan:reopened , plan:d
 
 answer:yielded plan:meansState plan:yielded .
 [] a owl:Axiom ; owl:annotatedSource answer:yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;
-  plan:meansStateBecause "The print has a line for each plan that has `yielded`, since which of the live plans should have is judged by a reader." .
+  plan:meansStateBecause "The print has a line for each plan that has `yielded`, since no rule can tell which of the live plans should have." .

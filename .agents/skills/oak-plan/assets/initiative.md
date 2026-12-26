@@ -79,7 +79,7 @@ stopping_criteria:
 agreed:
   id: new
   # The time of the agreement, read from the record of the human engineer's words.
-  # `agreed` has one `at`, a time with its zone, such as 2026-12-23T13:06:05Z.
+  # `agreed` has one `at`, a time with its zone, such as 2001-02-03T04:05:06Z.
   at:
   # The version of what was agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
   # `agreed` has one `version`: that of what was agreed to.

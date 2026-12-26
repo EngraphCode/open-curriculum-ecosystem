@@ -2,6 +2,10 @@
 
 ## Writing a plan
 
+**First, look for a vision.** Every plan leads up to the vision of its repository, so as long as there is no
+`.agent/plans/tiers/vision.md` in it, no other plan passes the check. Until the owner asks for a vision, write
+[an older node](../../skills/planning/plan/references/older-plans.md), and leave this page.
+
 You need nothing else on this page to write a plan. A plan is a Markdown file, and a program checks it.
 
 1. **Choose the level, and copy its template** into the folder of that level, under a file name of your own. The
@@ -22,8 +26,8 @@ You need nothing else on this page to write a plan. A plan is a Markdown file, a
 4. **Check it:** `pnpm agent-tools:plans` names each thing that is wrong, and how to mend it. With nothing wrong, it
    prints which work is ready.
 
-The commands are run from the root of this repository. For the plans of another repository, add
-`--root <its name>=<whole path of its folder of plans>` to both.
+The commands are run from the root of this repository, and need `pnpm agent-tools:build` first, and again after a pull.
+For the plans of another repository, add `--root <its name>=<whole path of its folder of plans>` to both.
 
 **A new repository first needs three things,** before the first stamp: a git checkout, as `git init -b main` makes; the
 list of the repositories that its plans are read with, in `.agent/plans/repositories.json`, which for a repository by
@@ -52,7 +56,10 @@ anything here, follow
 | `version.ttl`        | The version, of the text of every file above but the answers and the themes                         |
 | `cases/`             | For each rule, sets of plans that it refuses, and near twins that pass                              |
 
-All that a plan or the ontology names has a UUIDv7; what the program works out in a run, such as a place, a fault or a mark, is a result and has none.
+All that a plan names, and each term, rule, shape and theme that the ontology names, has a UUIDv7, and the rule
+`ontology-ids` refuses one of the ontology's without it. A term borrowed from another vocabulary keeps its own name, and a note on an
+axiom is no entity, so neither has one. What the program works out in a run, such as a place, a fault or a mark, is a
+result, and has none.
 
 ## The families of rules
 
@@ -204,8 +211,8 @@ main branch, ties one of them to another, since every limit would count its plan
 
 A plan may yield its live place to upkeep in another repository, which a run that reads one repository alone cannot see.
 So `cap-yielded` and `yielded-with-a-place-free` refuse only in a run that reads more than one, and a run that reads one
-says so of each plan that has yielded. The print names each plan that has yielded in a run over several too, since which
-of the live plans should have yielded is judged by a reader.
+says so of each plan that has yielded. The print names each plan that has yielded in a run over several too, since no
+rule can tell which of the live plans should have yielded.
 
 Each list is a `plan:RepositoryList`, with a `plan:listOf`, a `plan:readWith` for each name and a `plan:leavesFolder` for
 each folder in `left_to_another_check`, today and in `plan:onMain`. A name leaves a list in a run that still reads that repository, and finds no

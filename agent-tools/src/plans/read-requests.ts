@@ -26,7 +26,7 @@ const request = z.object({
         id,
         at: z.iso.datetime({
           offset: true,
-          error: 'give the whole time of the words with its zone, such as 2026-12-20T13:21:47Z',
+          error: 'give the whole time of the words with its zone, such as 2001-02-03T04:05:06Z',
         }),
         words: z.string(),
       }),

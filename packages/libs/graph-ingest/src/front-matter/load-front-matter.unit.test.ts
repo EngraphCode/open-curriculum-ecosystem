@@ -174,13 +174,13 @@ describe('loadFrontMatter, on files with no fault', () => {
     ['a day of a leap year', 'taken_on: 2028-02-29', 'takenOn 2028-02-29'],
     [
       'a time with a zone and a part of a second',
-      'taken_at: 2026-12-20T13:21:47.5+01:00',
-      /^takenAt 2026-12-20T13:21:47\.5\+01:00$/u,
+      'taken_at: 2001-02-03T04:05:06.5+01:00',
+      /^takenAt 2001-02-03T04:05:06\.5\+01:00$/u,
     ],
     [
       'a time with nine digits after the point',
-      'taken_at: 2026-12-20T13:21:47.123456789Z',
-      'takenAt 2026-12-20T13:21:47.123456789Z',
+      'taken_at: 2001-02-03T04:05:06.123456789Z',
+      'takenAt 2001-02-03T04:05:06.123456789Z',
     ],
     ['a list that the context keeps as a list, and that is empty', 'themes: []', /^themes .*nil$/u],
   ])('leaves %s to the rules', async (_name, field, statement) => {
@@ -245,7 +245,7 @@ describe('loadFrontMatter, on files with a fault', () => {
     ['a word that the processor drops', 'state: "@foo"', 'bad-value', 'state'],
     ['a day that no month has', 'taken_on: 2026-02-30', 'bad-value', 'taken_on'],
     ['a month that no year has', 'taken_at: 2026-13-01T10:00:00Z', 'bad-value', 'taken_at'],
-    ['an hour that no day has', 'taken_at: 2026-12-20T25:00:00Z', 'bad-value', 'taken_at'],
+    ['an hour that no day has', 'taken_at: 2001-02-03T25:00:00Z', 'bad-value', 'taken_at'],
     ['a text where a group belongs', 'taken_by: Implementer', 'bad-value', 'taken_by'],
     ['a number where a group belongs', 'closed: 5', 'bad-value', 'closed'],
     ['a boolean where a group belongs', 'closed: true', 'bad-value', 'closed'],
@@ -306,14 +306,14 @@ describe('loadFrontMatter, on files with a fault', () => {
   it.each([
     ['a word that the processor drops', 'state: "@foo"', 'state "@foo" is on no list'],
     ['a day that no month has', 'taken_on: 2026-02-30', 'taken_on "2026-02-30" is not a real'],
-    ['a time without a zone', 'taken_at: 2026-12-20T13:21:47', 'write the zone, such as Z'],
+    ['a time without a zone', 'taken_at: 2001-02-03T04:05:06', 'write the zone, such as Z'],
     [
       'a time with ten digits after the point',
-      'taken_at: 2026-12-20T13:21:47.1234567890Z',
-      'taken_at "2026-12-20T13:21:47.1234567890Z" has more than nine digits after the point',
+      'taken_at: 2001-02-03T04:05:06.1234567890Z',
+      'taken_at "2001-02-03T04:05:06.1234567890Z" has more than nine digits after the point',
     ],
     ['an empty list', 'closed: []', 'write at least one entry, or leave the field out where'],
-    ['a day typed for a time', 'taken_at: 2026-12-20', '"2026-12-20" is not a real date and time'],
+    ['a day typed for a time', 'taken_at: 2001-02-03', '"2001-02-03" is not a real date and time'],
   ])('names the value, and says what is wrong with it, for %s', async (_name, field, said) => {
     const result = await loadFrontMatter([plan(ONE, field)], OPTIONS);
 

@@ -1,4 +1,4 @@
-# Reads the identifier of each class, property, listed value, rule, graph, theme and list of themes, and compares it with all the others.
+# Reads the identifier of each class, property, listed value, rule, shape, graph, theme and list of themes, and of each step, moment, beginning, agreement and staying that the ontology names, and compares it with all the others.
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX plan: <https://example.org/oce/planning#>
@@ -11,7 +11,7 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   {
-    VALUES ?class { owl:Ontology owl:Class owl:ObjectProperty owl:DatatypeProperty plan:Rule sd:Graph skos:Concept skos:ConceptScheme }
+    VALUES ?class { owl:Ontology owl:Class owl:ObjectProperty owl:DatatypeProperty plan:Rule sh:NodeShape sh:PropertyShape plan:Staying plan:AllowedStep plan:Moment plan:Beginning plan:AgreementAsked sd:Graph skos:Concept skos:ConceptScheme }
     ?subject a ?class .
   } UNION {
     ?subject rdf:type/rdfs:subClassOf+ plan:ListedValue .
