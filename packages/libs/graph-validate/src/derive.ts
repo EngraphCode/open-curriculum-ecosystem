@@ -7,6 +7,8 @@ import type { Quad } from '@oaknational/graph-core/term';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { withGraph, type OpenGraph } from './open-graph.js';
+import { readQuery } from './query-text.js';
+import { refuseNamedGraph } from './refused-queries.js';
 import { readRelationText, type RelationText } from './relation-text.js';
 import { columnsOf, prepareSelect, runSelect, type Row } from './select.js';
 import type { GraphError } from './types.js';
@@ -65,7 +67,7 @@ function readyOne(text: string, vocabulary: Vocabulary): Result<RelationText, Gr
   if (!query.ok) {
     return query;
   }
-  const refusal = refuseTerms(relation.value, vocabulary);
+  const refusal = refuseNamedGraph(readQuery(text)) ?? refuseTerms(relation.value, vocabulary);
   if (refusal !== undefined) {
     return err(refusal);
   }
@@ -94,7 +96,7 @@ function refuseFeeding(relations: readonly ReadyRelation[]): GraphError | undefi
  * Read every relation, before any of them runs.
  *
  * One is refused when it names an address that the vocabulary does not have, when it
- * asks for what a relation makes, or when it is no `CONSTRUCT` of statements between
+ * asks for what a relation makes, when it asks a graph with a name, or when it is no `CONSTRUCT` of statements between
  * two variables. What `select` refuses in a query is refused here too, and a value
  * such as the time is not to be had.
  */

@@ -89,7 +89,11 @@ export function otherForm(word: string): GraphError {
  * does `SERVICEex:a {`. A name whose prefix holds the word is a name, unless
  * what can only come after the keyword follows it.
  */
-function holds(refused: RefusedWord, text: string, after: string): boolean {
+function holds(
+  refused: Pick<RefusedWord, 'word' | 'takesName' | 'mayPrecede'>,
+  text: string,
+  after: string,
+): boolean {
   const { word, takesName, mayPrecede } = refused;
   const [start = '', ...rest] = text.split(':');
   const isName = rest.length > 0;
@@ -97,6 +101,25 @@ function holds(refused: RefusedWord, text: string, after: string): boolean {
     return false;
   }
   return word.test(start) && (!isName || (takesName && /^(\{|where|from)/i.test(after)));
+}
+
+const NAMED_GRAPH: Pick<RefusedWord, 'word' | 'takesName'> = { word: /graph/i, takesName: true };
+
+/**
+ * Refuse a query for a relation that asks a graph with a name. What it makes stands in no such
+ * graph, so what another graph holds would come out as if it were said of the data itself.
+ */
+export function refuseNamedGraph(parts: readonly QueryPart[]): GraphError | undefined {
+  const code = parts.filter(({ kind }) => kind !== 'aside');
+  return code.some(
+    ({ kind, text }, index) =>
+      kind === 'word' && holds(NAMED_GRAPH, text, code[index + 1]?.text ?? ''),
+  )
+    ? {
+        name: 'graph-refused',
+        message: `It asks a graph with a name, by GRAPH, and what it makes would stand among the data as if it came from there. Ask for what the data itself holds. ${NAME_ADVICE}`,
+      }
+    : undefined;
 }
 
 function refuseWord(text: string, after: string): GraphError | undefined {

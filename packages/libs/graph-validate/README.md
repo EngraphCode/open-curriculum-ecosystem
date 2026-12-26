@@ -21,6 +21,8 @@ reads no file and prints nothing.
   - A relation makes statements between two variables, and nothing else.
   - One that names an address that the vocabulary does not have is refused, and so is one that
     gives an answer with a node missing. Neither ever makes nothing in silence.
+  - One that asks a graph with a name, by `GRAPH`, is refused, since what it makes would stand
+    among the data as if it came from there.
   - Every relation is asked of the graph as it was handed over, so their order changes
     nothing. One that asks for what a relation makes, itself among them, is refused.
     Under a variable in the place of a property it finds what was handed over, and

@@ -46,9 +46,10 @@ A new file in `rules/` makes a new family, and is read with no other change.
 
 Each query in `queries/relations/` is asked of the graph as the plans, the terms and the program make it, and what it
 gives stands beside that when the rules and the answers read it. It makes statements between two variables, of properties
-that `planning.ttl` declares between two nodes. It is refused where it names a term that the ontology does not have, where it gives
-an answer without a node, and where it asks for what a relation makes, itself among them: none sees what another gives,
-so their order changes nothing.
+that `planning.ttl` declares between two nodes. It is refused where it names a term that the ontology does not have,
+where it says `GRAPH`, since what main held would then stand among the facts of today, where it gives an answer without
+a node, and where it asks for what a relation makes, itself among them: none sees what another gives, so their order
+changes nothing.
 
 ## What main held
 

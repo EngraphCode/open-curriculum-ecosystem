@@ -196,7 +196,7 @@ export function withStated<T extends Omit<PlanningGraph, 'quads' | 'stated'>>(
   stated: readonly Quad[],
   relations: readonly ReadyRelation[],
 ): Result<T & Pick<PlanningGraph, 'quads' | 'stated'>, RelationError> {
-  const derived = derive([...stated, ...graph.onMain], relations);
+  const derived = derive(stated, relations);
   return derived.ok
     ? ok({ ...graph, stated, quads: [...stated, ...derived.value] })
     : err({ ...derived.error, name: 'bad-relation' });
