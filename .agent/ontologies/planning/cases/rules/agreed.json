@@ -1271,6 +1271,31 @@
       "rule": "agreement-replaced",
       "refused": [
         {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "---\n---\n{{shelf agreed}}---\n" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "---\n---\n{{shelf agreed}}---\n", "to": "---\n" }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "---\n---\n{{shelf agreed}}---\n" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "---\n---\n{{shelf agreed}}---\n", "to": "---\n" },
+            { "in": "example/delivery-plans/shelf.md", "from": "One thing that", "to": "Something that" }
+          ]
+        },
+        {
+          "at": ["example/delivery-plans/shelf.md"],
+          "changes": [
+            { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "---\n---\n{{shelf agreed}}---\n" },
+            { "mainHeldThis": true },
+            { "in": "example/delivery-plans/shelf.md", "from": "---\n---\n{{shelf agreed}}---\n", "to": "{{agreed again}}---\n" }
+          ]
+        },
+        {
           "at": [
             "example/delivery-plans/shelf.md"
           ],
@@ -1844,6 +1869,12 @@
         }
       ],
       "twins": [
+        [
+          { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n", "to": "{{shelf agreed}}---\n---\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n---\n" },
+          { "mainHeldThis": true },
+          { "in": "example/delivery-plans/shelf.md", "from": "{{shelf agreed}}---\n---\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n---\n", "to": "{{agreed again}}---\n" },
+          { "in": "example/delivery-plans/shelf.md", "from": "One thing that", "to": "Something that" }
+        ],
         [
           {
             "mainHeldThis": true
