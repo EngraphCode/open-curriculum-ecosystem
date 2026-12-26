@@ -10,12 +10,12 @@ import { isAlias, isNode, isScalar, Lexer, Parser, type Scalar } from 'yaml';
 const MARK_LOST =
   'starts with a mark that YAML takes for itself (&, * or !): put the text in quotes, or leave the mark out';
 const COMMENT_LOST =
-  'would lose what follows "#", which YAML takes for a comment: put the text in quotes, or the comment on a line of its own';
-const NOTE_BESIDE = 'has a comment on its line: move the comment to a line of its own';
+  'would lose what follows "#", which YAML takes for a comment: put the text in quotes, or take the comment out';
+const NOTE_BESIDE = 'has a comment on its line: take the comment out';
 
 /** Said of the field before a comment that reads as text, such as `#12`. */
 export const HASH_TEXT_LOST =
-  'would lose the text that starts with "#" here, which YAML takes for a comment: put the whole value in quotes, or, if it is a comment, give it a line of its own and a space after its "#"';
+  'would lose the text that starts with "#" here, which YAML takes for a comment: put the whole value in quotes, or, if it is a comment, take it out';
 
 /** A `#` with text hard against it is more often a number or a name than a comment. */
 const HASH_TEXT = /^#[^\s#]/u;

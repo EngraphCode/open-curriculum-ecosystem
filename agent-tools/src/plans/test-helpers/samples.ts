@@ -78,6 +78,8 @@ export const LOADER_WORDS = {
   page_heading: `${PLAN}pageHeading`,
   page_summary: `${PLAN}summary`,
   front_matter_characters: `${PLAN}frontMatterCount`,
+  front_matter_comments: `${PLAN}frontMatterCommentCount`,
+  ticked_boxes: `${PLAN}tickedBoxCount`,
   id_before: `${PLAN}idBefore`,
   read_from: `${PLAN}readFrom`,
   file_path: `${PLAN}filePath`,
@@ -132,7 +134,24 @@ plan:DeliveryPlan a owl:Class ; rdfs:subClassOf plan:Plan .
 plan:WorkPlan a owl:Class ; rdfs:subClassOf plan:Plan .
 plan:readsRepository a owl:DatatypeProperty .
 plan:readsFilesOf a owl:DatatypeProperty .
-plan:findsPlace a owl:DatatypeProperty .
+plan:RepositoryList a owl:Class .
+plan:listOf a owl:DatatypeProperty .
+plan:readWith a owl:DatatypeProperty .
+plan:Place a owl:Class .
+plan:placeName a owl:DatatypeProperty .
+plan:placeKey a owl:DatatypeProperty .
+plan:foundAs a owl:DatatypeProperty .
+plan:PlaceFault a owl:Class .
+plan:faultOf a owl:ObjectProperty .
+plan:faultIn a owl:ObjectProperty .
+plan:placeFault a owl:DatatypeProperty .
+plan:MarkOfPart a owl:Class .
+plan:markOf a owl:ObjectProperty .
+plan:textMark a owl:DatatypeProperty .
+plan:agreementMark a owl:DatatypeProperty .
+plan:outlineMark a owl:DatatypeProperty .
+plan:leftOut a owl:ObjectProperty .
+plan:leftOutWord a owl:DatatypeProperty .
 plan:onMain a sd:Graph .
 plan:intent rdfs:label "Intent"@en ; rdfs:subPropertyOf plan:section .
 plan:hasCriterion plan:onlyInPlans true ; rdfs:subPropertyOf plan:holds ; rdfs:range plan:Criterion .

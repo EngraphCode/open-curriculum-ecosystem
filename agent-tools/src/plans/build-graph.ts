@@ -13,12 +13,7 @@ import {
   type FrontMatterOptions,
   type PlanOrigin,
 } from '@oaknational/graph-ingest/front-matter';
-import type {
-  DerivedRelation,
-  GraphError,
-  ReadyRelation,
-  RuleQuery,
-} from '@oaknational/graph-validate';
+import type { DerivedRelation, ReadyRelation, RuleQuery } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { CouldNotRunError } from './command-result.js';
@@ -26,7 +21,8 @@ import { madeBy, withDerivedPlaces } from './derived-places.js';
 import type { TextFile } from './file-system.js';
 import type { PlaceFinder } from './find-places.js';
 import { headingsOf } from './headings.js';
-import { mainFacts } from './main-facts.js';
+import { listFacts, type RepositoryLists } from './list-facts.js';
+import { mainFacts, type RelationError } from './main-facts.js';
 import { markFacts, marksOf, markTermsOf, type MarkTerms } from './marks.js';
 import { refuseUnknownGraphsOfRules } from './named-graphs.js';
 import { placeFacts } from './place-facts.js';
@@ -36,7 +32,7 @@ import { namesOnce } from './names-once.js';
 import { readThemes, readTurtle } from './read-turtle.js';
 import { deriveFrom, readRelations, relationFiles } from './relations.js';
 import { markFact, ruleFacts, rulesInShapes } from './rule-facts.js';
-import { classesOfParts, heldFacts, partFacts, runFacts } from './run-facts.js';
+import { classesOfParts, partFacts, runFacts, withTerms, type NoTermError } from './run-facts.js';
 import { ANSWER_BASE, PLAN, PLAN_BASE, RELATION_BASE, RULE_BASE, SHACL } from './vocabulary.js';
 import { wordsOf } from './words.js';
 
@@ -59,9 +55,9 @@ export interface PlanningOntology {
   readonly ruleQueries: readonly RuleQuery[];
 }
 
-/** A relation that could not be derived. The fault is in the ontology, or in the engine, and in no plan. */
-export interface RelationError extends Omit<GraphError, 'name'> {
-  readonly name: 'bad-relation';
+/** All that one run is made over: the plans, and with which others those of each repository are read. */
+export interface RunSet extends PlanSet {
+  readonly lists: RepositoryLists;
 }
 
 /** The plans of one run as one graph, with the terms of the ontology in it. */
@@ -79,11 +75,6 @@ export interface PlanningGraph {
   readonly wholes: ReadonlySet<string>;
   /** The word that a plan has for a property, by the property's address. */
   readonly words: ReadonlyMap<string, string>;
-  /**
-   * The terms that the ontology does not have yet, by name. What the program found out in these
-   * terms is not in the graph, and no rule can ask for it.
-   */
-  readonly withoutTerm: readonly string[];
 }
 
 /** A rule that is a query has the name of its file, after what the addresses of its rules start with. */
@@ -189,13 +180,14 @@ export function ruleNames({ shapes, ruleQueries }: PlanningOntology): readonly s
  * program finds out about the run, and the relations that are derived from all of these.
  *
  * While any file cannot be read there is no graph: the error is every fault of
- * every file. Nor is there one where a relation cannot be derived.
+ * every file. Nor is there one where a relation cannot be derived, or where the ontology has no term
+ * for something that the program found out.
  */
 export async function buildGraph(
-  { plans, records, repositories, main }: PlanSet,
+  { plans, records, repositories, main, lists }: RunSet,
   ontology: PlanningOntology,
   places: PlaceFinder,
-): Promise<Result<PlanningGraph, readonly (FrontMatterError | RelationError)[]>> {
+): Promise<Result<PlanningGraph, readonly (FrontMatterError | RelationError | NoTermError)[]>> {
   const { classes, context, markTerms, relations, terms } = ontology;
   const files = [...plans, ...records];
   const loaded = await loadFrontMatter(files, formsOf(ontology));
@@ -206,16 +198,20 @@ export async function buildGraph(
   const words = wordsOf(context);
   const found = [
     ...runFacts(repositories, places),
+    ...listFacts(lists.today),
     ...(await placeFacts(quads, { places, typed, origins, words })),
     ...markFacts(marksOf(loaded.value, markTerms)),
   ];
-  const { facts, withoutTerm } = heldFacts(found, terms);
-  const held = mainFacts(main, ontology);
-  if (!held.ok) {
-    return err([{ ...held.error, name: 'bad-relation' }]);
+  const facts = withTerms(found, terms);
+  if (!facts.ok) {
+    return err([facts.error]);
   }
-  const stated = [...terms, ...facts, ...quads, ...partFacts(quads, classes)];
-  const derived = deriveFrom(stated, held.value.facts, relations);
+  const held = mainFacts(main, lists.onMain, ontology);
+  if (!held.ok) {
+    return err([held.error]);
+  }
+  const stated = [...terms, ...facts.value, ...quads, ...partFacts(quads, classes)];
+  const derived = deriveFrom(stated, held.value, relations);
   if (!derived.ok) {
     return err([{ ...derived.error, name: 'bad-relation' }]);
   }
@@ -230,7 +226,6 @@ export async function buildGraph(
         .map(({ subject }) => subject.value),
     ),
     words,
-    onMain: held.value.facts,
-    withoutTerm: [...new Set([...withoutTerm, ...held.value.withoutTerm])],
+    onMain: held.value,
   });
 }

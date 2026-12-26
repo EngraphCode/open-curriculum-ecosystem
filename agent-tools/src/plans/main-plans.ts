@@ -49,8 +49,8 @@ export interface OnMain {
   readonly commit: string | undefined;
   /** Whether main itself is checked out, so that this is what it held before its last merge. */
   readonly isMainItself: boolean;
-  /** False where main had no lists there, and those of today are used. */
-  readonly hasLists: boolean;
+  /** The repositories that its list named, or nothing where main had no lists there, and those of today are used. */
+  readonly readWith: readonly string[] | undefined;
   /** Every folder that its lists named. */
   readonly folders: ReadonlySet<string>;
   /** The id that a file had there, by its path now from the folder of plans, also where it was moved. */
@@ -66,9 +66,9 @@ export interface OnMain {
 function listsThen(
   past: Past,
   { repository, lists }: Today,
-): Result<{ readonly lists: PlanLists } & Pick<OnMain, 'folders' | 'hasLists'>, CouldNotRunError> {
+): Result<{ readonly lists: PlanLists } & Pick<OnMain, 'folders' | 'readWith'>, CouldNotRunError> {
   if (!past.files.has(LIST_PATH)) {
-    return ok({ lists, folders: new Set(), hasLists: false });
+    return ok({ lists, folders: new Set(), readWith: undefined });
   }
   const read = textsThen(past, [LIST_PATH]);
   if (!read.ok) {
@@ -76,7 +76,11 @@ function listsThen(
   }
   const then = readPlanLists(`${repository}/${LIST_PATH}`, read.value.get(LIST_PATH) ?? '');
   return then.ok
-    ? ok({ lists: then.value, folders: new Set(foldersNotRead(then.value)), hasLists: true })
+    ? ok({
+        lists: then.value,
+        folders: new Set(foldersNotRead(then.value)),
+        readWith: then.value.read_with,
+      })
     : err({
         name: 'bad-lists-on-main',
         message: `${then.error.message}. That is how it stood on main at ${past.commit}, so it cannot be told which plans main had. ${ANOTHER_COMMIT}`,
@@ -159,11 +163,11 @@ async function readPast(
     const id = ids.get(before);
     return id === undefined ? [] : [[now, id] as const];
   });
-  const { folders, hasLists } = lists.value;
+  const { folders, readWith } = lists.value;
   return ok({
     repository: today.repository,
     commit: past.commit,
-    hasLists,
+    readWith,
     folders,
     ids: new Map([...ids, ...moves]),
     graph: graph.value,
@@ -186,7 +190,7 @@ export async function readMain(
       repository: today.repository,
       commit,
       isMainItself,
-      hasLists: false,
+      readWith: undefined,
       folders: new Set(),
       ids: new Map(),
       graph: NOTHING,

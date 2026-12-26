@@ -1,0 +1,17 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# Which repositories a run reads together.
+
+rule:repository-missing a plan:Rule ;
+  dcterms:identifier "01a2b081-a9b9-7d9c-8a63-80062f38b006" ;
+  rdfs:comment "Compares the repositories that each list names with those whose plans were read." ;
+  sh:severity sh:Violation .
+
+rule:read-with-lost a plan:Rule ;
+  dcterms:identifier "01a2b081-a9b9-702e-8414-4bd26cde08f1" ;
+  rdfs:comment "Compares each list with the one that the main branch has, and looks, for each name that is gone, whether that repository was read and has no plan under way." ;
+  sh:severity sh:Violation .

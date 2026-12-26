@@ -108,11 +108,11 @@ rule:work-plan-estimate-minutes a sh:PropertyShape ;
 
 rule:work-plan-writes a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5b-75ad-9988-1d2247027e81" ;
-  rdfs:comment "Counts the places that the work changes, and reads the form of each." ;
+  rdfs:comment "Counts the places that the work changes." ;
   sh:targetClass plan:WorkPlan ;
-  sh:path plan:writes ; sh:minCount 1 ; sh:pattern "^[A-Za-z0-9][A-Za-z0-9._-]*/(?!/)(?!.*//)(?![.]{1,2}(?:/|$))(?!.*/[.]{1,2}(?:/|$))[^\\s*?]*$" ;
+  sh:path plan:writes ; sh:minCount 1 ;
   sh:severity sh:Violation ;
-  sh:message "`writes` names each file or folder that the work changes, as the repository, `/` and the path from there, with no pattern in it. A folder ends in `/`." .
+  sh:message "`writes` names each file or folder that the work changes, as the repository, `/` and the path from there." .
 
 rule:work-plan-waits-for a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5c-7376-b02b-bbfb56c5012f" ;
@@ -183,7 +183,8 @@ rule:work-plan-no-other a sh:NodeShape ;
     rdf:type plan:title plan:hasVersion
     plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasDecision plan:findsFirst plan:putsInPlaceFirst plan:updatesAfter plan:hasCriterion plan:hasStoppingCriterion plan:waitsFor plan:sharesInterfaceWith plan:conflictsWith plan:hasAgreement plan:hasDecisionRecord plan:hasDocument
     plan:job plan:whoGains
-    plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount plan:idBefore plan:readFrom plan:filePath
+    plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
+    plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath
   ) ;
   sh:severity sh:Violation ;
   sh:message "This work plan has a field or a heading that belongs to another level. The template of its level has all that it may hold. Take the rest out, or put it in the plan that it belongs to." .

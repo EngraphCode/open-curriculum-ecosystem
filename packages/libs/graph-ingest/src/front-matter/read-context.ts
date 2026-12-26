@@ -38,6 +38,7 @@ export async function readContext(
     origin: { repository: 'none', path: 'none' },
     page,
     frontMatterCharacters: 0,
+    frontMatterComments: 0,
     idBefore: 'none',
     isRecord: false,
   });

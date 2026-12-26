@@ -92,35 +92,6 @@
       ]
     },
     {
-      "rule": "job-card-writes",
-      "refused": [
-        {
-          "at": [
-            "example/job-cards/which-names.md"
-          ],
-          "changes": [
-            {
-              "in": "example/job-cards/which-names.md",
-              "from": "title: Find which tools have two names\n",
-              "to": "title: Find which tools have two names\nwrites:\n  - \"example/shelf/*.md\"\n"
-            }
-          ],
-          "also": [
-            "card-writes-within at example/job-cards/which-names.md"
-          ]
-        }
-      ],
-      "twins": [
-        [
-          {
-            "in": "example/job-cards/which-names.md",
-            "from": "title: Find which tools have two names\n",
-            "to": "title: Find which tools have two names\nwrites:\n  - example/shelf/list.md\n"
-          }
-        ]
-      ]
-    },
-    {
       "rule": "job-card-steps",
       "refused": [
         {

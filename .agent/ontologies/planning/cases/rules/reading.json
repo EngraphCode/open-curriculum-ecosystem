@@ -543,6 +543,18 @@
               "to": "## The job\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains",
+              "to": "Progress\n--------\n\nHalf is done.\n\n## Who gains"
+            }
+          ]
         }
       ],
       "twins": [
@@ -567,6 +579,18 @@
               "in": "example/work-plans/list.md",
               "from": "## Who gains",
               "to": "## Job\n\nAgain.\n\n## Who gains"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains",
+              "to": "# Progress\n\nHalf is done.\n\n## Who gains"
             }
           ]
         }
@@ -681,6 +705,30 @@
               "in": "example/work-plans/list.md",
               "from": "## Who gains",
               "to": "<?log done?>\n\n## Who gains"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains",
+              "to": "<h2>Progress</h2>\n\n## Who gains"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains",
+              "to": "<div>\n\nHalf is done.\n\n</div>\n\n## Who gains"
             }
           ]
         }

@@ -134,6 +134,42 @@
               "to": "It is made from the list of tools.\n\n* [X] The list is there."
             }
           ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "Write the page from the list of tools, by name.\n\n1. [x] by name"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "Write the page from the list of tools, by name.\n\n-  [x] by name"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "Write the page from the list of tools, by name.\n\n> - [x] by name"
+            }
+          ]
         }
       ],
       "twins": [
@@ -142,6 +178,20 @@
             "in": "example/work-plans/list.md",
             "from": "Write the page from the list of tools, by name.",
             "to": "Write the page from the list of tools:\n\n- [ ] by name\n- [ ] by size"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "Write the page from the list of tools, by name.",
+            "to": "Write the page from the list of tools, by name.\n\n```text\n- [x] by name\n```"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "Write the page from the list of tools, by name.",
+            "to": "Write the page from the list of tools, by name. <!-- Ask for the list. -->"
           }
         ]
       ]
@@ -387,6 +437,63 @@
             "in": "example/delivery-plans/shelf.md",
             "from": "        kind: observation\n",
             "to": "        kind: human judgement\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "comment-left",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "# The list was begun on Monday.\ntitle: List the tools\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "writes:\n  - example/shelf/list.md\n",
+              "to": "writes:\n  - example/shelf/list.md\n  # The guide is done.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\n",
+              "to": "# Two names are done.\nestimate_minutes: 2\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "Write the page from the list of tools, by name.",
+            "to": "Write the page from the list of tools, by name.\n\n<!-- Ask for the list. -->"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    answer: By name.\n",
+            "to": "    answer: \"By name, as list # 2 has it.\"\n"
           }
         ]
       ]

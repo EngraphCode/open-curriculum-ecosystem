@@ -22,13 +22,15 @@ const change = z.union([
   z.strictObject({ agree: z.string() }),
   /** Say which id the file had on the main branch. */
   z.strictObject({ before: z.string(), id: z.string() }),
-  /** Let main have held the plans as they stand after the changes before this one. Without it, main held none. */
+  /** Let main have held the plans, and the lists of the repositories, as they stand after the changes before this one. Without it, main held none. */
   z.strictObject({ mainHeldThis: z.literal(true) }),
   /** Say that a place is there, or that none of a repository's files were looked in. */
   z.strictObject({ place: z.string() }),
   z.strictObject({ noPlace: z.string() }),
   z.strictObject({ unread: z.string() }),
   z.strictObject({ repository: z.string() }),
+  /** Say with which others the plans of a repository are read. Without it, they are read by themselves. */
+  z.strictObject({ listOf: z.string(), readWith: z.array(z.string()) }),
   /** Change a file of the ontology itself. */
   z.strictObject({ ontology: z.string(), from: z.string(), to: z.string() }),
   /** Give the ontology the version of its files as they stand after the changes before this one. */

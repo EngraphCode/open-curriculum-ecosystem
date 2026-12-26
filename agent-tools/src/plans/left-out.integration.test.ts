@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 
 import { buildGraph, formsOf, readOntology } from './build-graph.js';
 import { findFaults } from './check-plans.js';
+import { NO_LISTS } from './list-facts.js';
 import { NO_PLACES, NOW, ontologyFiles, plansOf } from './test-helpers/samples.js';
 import { PLAN } from './vocabulary.js';
 
@@ -21,18 +22,6 @@ const context = {
 "state":{"@id":"${PLAN}state","@type":"@vocab","@context":{"written":"${PLAN}written","live":"${PLAN}live"}},"Intent":`,
   ),
 };
-const terms = [
-  ...ontologyFiles.terms,
-  {
-    path: 'more.ttl',
-    text: `@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix plan: <${PLAN}> .
-plan:leftOut a owl:ObjectProperty .
-plan:leftOutWord a owl:DatatypeProperty .
-`,
-  },
-];
-
 /** The work plan with more fields, beside the delivery plan that it serves. */
 const plansWith = (more: string): readonly PlanText[] =>
   plansOf().map((plan) => ({
@@ -49,10 +38,10 @@ async function refusedBy(
   const text = `PREFIX plan: <${PLAN}> PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT ?subject (sh:Violation AS ?severity) ("found" AS ?message) WHERE { ${body} }`;
   const ontology = unwrap(
-    readOntology({ ...ontologyFiles, context, terms, ruleQueries: [{ path: 'asked.rq', text }] }),
+    readOntology({ ...ontologyFiles, context, ruleQueries: [{ path: 'asked.rq', text }] }),
   );
   const held = unwrap(await loadFrontMatter(main, { ...formsOf(ontology), asFarAsItGoes: true }));
-  const set = { repositories: ['alpha'], plans, records: [], main: [held] };
+  const set = { repositories: ['alpha'], plans, records: [], main: [held], lists: NO_LISTS };
   const graph = unwrap(await buildGraph(set, ontology, NO_PLACES));
   return unwrap(await findFaults(graph, ontology, NOW)).map(({ place }) => place);
 }

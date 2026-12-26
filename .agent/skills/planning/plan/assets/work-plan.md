@@ -61,8 +61,8 @@ advisory:
 # How long the work is expected to take, from the agent's start until its own proofs pass.
 # `estimate_minutes` is one whole number from 1 to 10, without quotes. Work that takes longer is split along its concepts into at least two work plans.
 estimate_minutes:
-# A file or a folder that the work changes, as its repository and its path from there. A folder ends in `/`. What is not named is not changed.
-# `writes` names each file or folder that the work changes, as the repository, `/` and the path from there, with no pattern in it. A folder ends in `/`.
+# A file or a folder that the work changes, as its repository and its path from there, with no pattern in it. What is not named is not changed.
+# `writes` names each file or folder that the work changes, as the repository, `/` and the path from there.
 # Such as `- open-curriculum-ecosystem/docs/guide.md`.
 writes:
   -
@@ -88,8 +88,8 @@ decisions:
 # `find_first` lists each document that is read before the work starts, with its `id` and its `path`.
 find_first:
   - id: new
-    # A file or a folder, as its repository and its path from there. A folder ends in `/`.
-    # A link has one `path`: the repository, `/` and the path from there, with no pattern in it. A folder ends in `/`.
+    # A file or a folder, as its repository and its path from there, with no pattern in it.
+    # A link has one `path`: the repository, `/` and the path from there.
     path:
 # A proof of this same plan that is put in place before the rest of the work.
 # A work plan names in `proof_first` at least one of its proofs, the one that is put in place before the rest of the work.
@@ -102,8 +102,8 @@ proof_first:
 # Work that changes how something works lists in `update_after` each file that is brought up to date once it is done. Only a bug fix and a critical advisory may leave it out.
 update_after:
   - id: new
-    # A file or a folder, as its repository and its path from there. A folder ends in `/`.
-    # A link has one `path`: the repository, `/` and the path from there, with no pattern in it. A folder ends in `/`.
+    # A file or a folder, as its repository and its path from there, with no pattern in it.
+    # A link has one `path`: the repository, `/` and the path from there.
     path:
 # What is true once the plan is complete.
 # It has at least one of `criteria`, with its `id`, its `text` and its `proofs`.
@@ -183,8 +183,8 @@ decision_records:
 # Such as `- path: open-curriculum-ecosystem/docs/guide.md`.
 documents:
   - id: new
-    # A file or a folder, as its repository and its path from there. A folder ends in `/`.
-    # A link has one `path`: the repository, `/` and the path from there, with no pattern in it. A folder ends in `/`.
+    # A file or a folder, as its repository and its path from there, with no pattern in it.
+    # A link has one `path`: the repository, `/` and the path from there.
     path:
 ---
 

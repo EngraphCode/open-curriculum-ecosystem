@@ -9,9 +9,11 @@ import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlaceFinder } from '../find-places.js';
+import { NO_LISTS, type RepositoryLists } from '../list-facts.js';
 import { withFile, type OntologyFiles } from '../read-ontology.js';
 import { stampedVersion } from '../stamp-ontology.js';
 import { withIds, type Change, type GroundFacts } from './case-form.js';
+import { listsOf } from './case-lists.js';
 import { copyOf, MINT, replaceOnce, retitled } from './case-text.js';
 import {
   agreedPlan,
@@ -36,6 +38,7 @@ export interface LaidCase {
   readonly main: readonly PlanText[];
   readonly records: readonly PlanText[];
   readonly repositories: readonly string[];
+  readonly lists: RepositoryLists;
   readonly places: PlaceFinder;
   readonly ontology: OntologyFiles;
 }
@@ -47,8 +50,10 @@ interface Laying {
   readonly places: Set<string>;
   readonly unread: Set<string>;
   readonly repositories: Set<string>;
+  readonly readWith: Map<string, readonly string[]>;
   readonly kept: Set<string>;
   main: readonly PlanText[];
+  listsOnMain: RepositoryLists['onMain'];
   ontology: OntologyFiles;
 }
 
@@ -123,6 +128,8 @@ function aboutRun(laying: Laying, change: Change): void {
     laying.unread.add(change.unread);
   } else if ('repository' in change) {
     laying.repositories.add(change.repository);
+  } else if ('listOf' in change) {
+    laying.readWith.set(change.listOf, change.readWith);
   } else if ('before' in change) {
     laying.before.set(change.before, change.id);
   } else if ('keep' in change) {
@@ -173,7 +180,9 @@ function layingOver({ plans, records, ontology, facts }: Ground): Laying {
     unread: new Set(),
     repositories: new Set([...plans.keys()].map(repositoryOf)),
     kept: new Set(),
+    readWith: new Map(),
     main: [],
+    listsOnMain: NO_LISTS.onMain,
     ontology,
   };
 }
@@ -203,6 +212,7 @@ export async function layCase(
         return held;
       }
       laying.main = held.value;
+      laying.listsOnMain = listsOf(laying);
       continue;
     }
     const made =
@@ -226,6 +236,7 @@ export async function layCase(
     }),
     records: [...records].map(([file, text]) => ({ ...toPlanText(file, text), isRecord: true })),
     repositories: [...repositories],
+    lists: { today: listsOf(laying), onMain: laying.listsOnMain },
     places: {
       repositories: [...repositories].filter((repository) => !unread.has(repository)),
       isThere: async (place) => places.has(place),

@@ -99,8 +99,8 @@ decision_records:
 # Such as `- path: open-curriculum-ecosystem/docs/guide.md`.
 documents:
   - id: new
-    # A file or a folder, as its repository and its path from there. A folder ends in `/`.
-    # A link has one `path`: the repository, `/` and the path from there, with no pattern in it. A folder ends in `/`.
+    # A file or a folder, as its repository and its path from there, with no pattern in it.
+    # A link has one `path`: the repository, `/` and the path from there.
     path:
 ---
 

@@ -7,6 +7,7 @@
 
 import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
+import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlaceFinder } from './find-places.js';
 import { PLAN, PLANNING, RDF_TYPE, RDFS_RANGE, RDFS_SUB_PROPERTY_OF } from './vocabulary.js';
@@ -61,30 +62,36 @@ export const runFacts = (repositories: readonly string[], places: PlaceFinder): 
   ...places.repositories.map((repository) => ofTheRun('readsFilesOf', repository)),
 ];
 
-/** What the program found out, held against the terms of the ontology. */
-export interface HeldFacts {
-  readonly facts: readonly Quad[];
-  /** The name of each property and class that has no term yet, once, in the order of the facts. */
-  readonly withoutTerm: readonly string[];
+/** What the program found out in a term that the ontology does not have. The ontology is at fault, and no plan. */
+export interface NoTermError {
+  readonly name: 'no-term';
+  readonly message: string;
 }
 
+/** Refuse a run whose facts need terms that are not there, by the names of the terms. */
+export const noTerm = (terms: readonly string[]): NoTermError => ({
+  name: 'no-term',
+  message: `The ontology has no term for what the program found out as ${terms
+    .map((term) => `\`${term.replace(PLAN, '')}\``)
+    .join(', ')}, so no rule could ask for it. Declare each in \`planning.ttl\`.`,
+});
+
 /**
- * Keep the facts that the ontology has a term for, and name the terms that the others wait for.
- *
- * A rule can ask only for what the ontology describes, so a fact without a term is no part of the
- * graph until its term is there.
+ * Give the facts, where the ontology has a term for each of them. A rule can ask only for what the
+ * ontology describes, so a fact without a term would be left out of every rule in silence.
  */
-export function heldFacts(facts: readonly Quad[], terms: readonly Quad[]): HeldFacts {
+export function withTerms(
+  facts: readonly Quad[],
+  terms: readonly Quad[],
+): Result<readonly Quad[], NoTermError> {
   const described = new Set(
     terms
       .filter(({ predicate }) => predicate.value === RDF_TYPE)
       .map(({ subject }) => subject.value),
   );
-  const termOf = ({ predicate, object }: Quad): string =>
-    predicate.value === RDF_TYPE ? object.value : predicate.value;
-  const missing = facts.map(termOf).filter((term) => !described.has(term));
-  return {
-    facts: facts.filter((fact) => described.has(termOf(fact))),
-    withoutTerm: [...new Set(missing)].map((term) => term.replace(PLAN, '')),
-  };
+  const named = facts.map(({ predicate, object }) =>
+    predicate.value === RDF_TYPE ? object.value : predicate.value,
+  );
+  const missing = [...new Set(named)].filter((term) => !described.has(term));
+  return missing.length === 0 ? ok(facts) : err(noTerm(missing));
 }

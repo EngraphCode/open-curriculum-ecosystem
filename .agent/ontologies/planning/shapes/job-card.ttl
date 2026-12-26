@@ -25,14 +25,6 @@ rule:job-card-estimate-minutes a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "`estimate_minutes` is one whole number from 1 to 2, without quotes. A longer job is split into more cards." .
 
-rule:job-card-writes a sh:PropertyShape ;
-  dcterms:identifier "01a2ae9d-fa5d-7ddf-a120-0608e584c14b" ;
-  rdfs:comment "Reads the form of each place that the card changes." ;
-  sh:targetClass plan:JobCard ;
-  sh:path plan:writes ; sh:pattern "^[A-Za-z0-9][A-Za-z0-9._-]*/(?!/)(?!.*//)(?![.]{1,2}(?:/|$))(?!.*/[.]{1,2}(?:/|$))[^\\s*?]*$" ;
-  sh:severity sh:Violation ;
-  sh:message "`writes` names each file or folder that the card changes, as the repository, `/` and the path from there, with no pattern in it. A folder ends in `/`. A card that changes nothing leaves it out." .
-
 rule:job-card-steps a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa5d-78fb-b261-facd030b2842" ;
   rdfs:comment "Counts the steps, and those in which something is recognised." ;
@@ -68,7 +60,8 @@ rule:job-card-no-other a sh:NodeShape ;
     rdf:type plan:title plan:hasVersion
     plan:hasTheme plan:serves plan:estimateMinutes plan:writes plan:hasStep plan:hasCriterion plan:hasStoppingCriterion plan:hasDecisionRecord plan:hasDocument
     plan:whoGains
-    plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount plan:idBefore plan:readFrom plan:filePath
+    plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount
+    plan:frontMatterCommentCount plan:tickedBoxCount plan:idBefore plan:readFrom plan:filePath
   ) ;
   sh:severity sh:Violation ;
   sh:message "This job card has a field or a heading that belongs to another level. The template of its level has all that it may hold. Take the rest out, or put it in the plan that it belongs to." .

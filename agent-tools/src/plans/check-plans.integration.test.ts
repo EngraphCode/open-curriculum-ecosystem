@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import { readOntology } from './build-graph.js';
 import { checkPlans } from './check-plans.js';
+import { NO_LISTS } from './list-facts.js';
 import { NO_PLACES, NOW, ontologyFiles, plansOf } from './test-helpers/samples.js';
 
 const ontology = unwrapOrThrow(readOntology(ontologyFiles));
@@ -14,7 +15,7 @@ describe('a check of plans', () => {
     const plans = plansOf().map((plan) => ({ ...plan, repository: 'al pha' }));
 
     const result = await checkPlans(
-      { repositories: ['al pha'], plans, records: [], main: [] },
+      { repositories: ['al pha'], plans, records: [], main: [], lists: NO_LISTS },
       ontology,
       NO_PLACES,
       NOW,

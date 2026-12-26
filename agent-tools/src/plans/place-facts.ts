@@ -21,8 +21,8 @@ const REPOSITORY = /^[A-Za-z0-9][A-Za-z0-9._-]*$/u;
 /** What stands for other names in a pattern, and the stroke that Windows has for `/`. */
 const PATTERN = /[*?\\]/u;
 const PERCENT_CODE = /%[0-9A-Fa-f]{2}/u;
-/** What a pattern may hold, and the name of a file may too. */
-const BRACKET = /[[\]{}]/u;
+/** What a pattern may hold, and the name of a file may too. Square brackets are plain characters in a name. */
+const BRACE = /[{}]/u;
 /** Characters that nobody sees, and white space that is no plain space. */
 const UNSEEN = /[\p{Default_Ignorable_Code_Point}\p{C}\p{Zl}\p{Zp}\u2800]|(?! )\p{Zs}/u;
 
@@ -100,11 +100,11 @@ interface Named {
 async function lookAt(text: string, places: PlaceFinder): Promise<Named> {
   const found = await foundAs(text, places);
   const isLookedFor = places.repositories.some((repository) => text.startsWith(`${repository}/`));
-  const bracket =
-    found === undefined && isLookedFor && BRACKET.test(text)
-      ? 'holds brackets or braces, and there is nothing of that name. Name each file, or their folder'
+  const brace =
+    found === undefined && isLookedFor && BRACE.test(text)
+      ? 'holds braces, and there is nothing of that name, so it is a pattern. Name each file, or their folder'
       : undefined;
-  return { text, found, fault: faultOfText(text) ?? bracket };
+  return { text, found, fault: faultOfText(text) ?? brace };
 }
 
 /** Say what is wrong with a name in the field that it stands in. */
@@ -175,7 +175,6 @@ export async function placeFacts(
       factOf(place, 'placeName', text),
       factOf(place, 'placeKey', keyOf(text)),
       ...(named.found === undefined ? [] : [factOf(place, 'foundAs', named.found)]),
-      ...(named.found === text ? [factOf(PLANNING, 'findsPlace', text)] : []),
     );
     for (const [turn, statement] of statements.entries()) {
       const fault = faultIn(statement.predicate.value, named);
@@ -184,6 +183,7 @@ export async function placeFacts(
         facts.push(
           typeOf(node, 'PlaceFault'),
           quad(namedNode(node), namedNode(`${PLAN}faultOf`), statement.subject),
+          quad(namedNode(node), namedNode(`${PLAN}faultIn`), namedNode(place)),
           factOf(node, 'placeFault', `${whereIn(statement, reading)}\`${text}\` ${fault}.`),
         );
       }

@@ -1,0 +1,25 @@
+# Compares each list with the one that the main branch has, and looks, for each name that is gone, whether that repository was read and has no plan under way.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  GRAPH plan:onMain { ?list plan:readWith ?other }
+  ?list plan:listOf ?repository .
+  FILTER NOT EXISTS { ?list plan:readWith ?other }
+  {
+    GRAPH plan:onMain { ?list plan:readWith ?other }
+    FILTER NOT EXISTS { ?run plan:readsRepository ?other }
+    BIND(CONCAT("this run did not read `", ?other, "`, so nobody can see whether work is under way there. Put the name back, or run the command again, and add `--root ", ?other, "=<the whole path of its folder of plans>`") AS ?why)
+  } UNION {
+    ?plan plan:readFrom ?other ;
+      plan:state/rdf:type/rdfs:subClassOf* plan:StartedState .
+    FILTER NOT EXISTS { ?plan plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+    BIND(CONCAT("this plan there is under way: ", STR(?plan), ". The limits would no longer count it. Put the name back, and take it out when that plan has ended") AS ?why)
+  }
+  BIND(<https://example.org/oce/planning> AS ?subject)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("`", ?repository, "/.agent/plans/repositories.json` no longer names `", ?other, "` in `read_with`, as the main branch does, and ", ?why, ".") AS ?message)
+}

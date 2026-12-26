@@ -21,6 +21,7 @@ import {
 } from '../command-result.js';
 import type { PlanFileSystem } from '../file-system.js';
 import type { PlaceFinder } from '../find-places.js';
+import { NO_LISTS } from '../list-facts.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from '../read-ontology.js';
 import { renderTemplate } from './render-template.js';
 import { templateEntries, type TierEntries } from './template-entries.js';
@@ -81,7 +82,7 @@ async function otherFaults(
 ): Promise<readonly CouldNotRunError[]> {
   const plans = [{ repository: 'templates', path: file, text }];
   const graph = await buildGraph(
-    { plans, records: [], main: [], repositories: ['templates'] },
+    { plans, records: [], main: [], lists: NO_LISTS, repositories: ['templates'] },
     ontology,
     NO_FILES,
   );

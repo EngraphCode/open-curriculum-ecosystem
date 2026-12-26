@@ -172,7 +172,7 @@ describe('the parts of a shape', () => {
       `sh:closed true ; sh:ignoredProperties (
          rdf:type plan:title plan:hasVersion plan:serves plan:hasCriterion plan:agreedAt plan:lineCount
          plan:characterCount plan:pageHeading plan:summary
-         plan:frontMatterCount plan:readFrom plan:filePath )`,
+         plan:frontMatterCount plan:frontMatterCommentCount plan:tickedBoxCount plan:readFrom plan:filePath )`,
       [ONE_MORE_SECTION],
       [],
     ],

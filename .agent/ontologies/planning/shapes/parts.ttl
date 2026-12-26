@@ -125,9 +125,9 @@ rule:proof-shows a sh:PropertyShape ;
 
 rule:proof-runs a sh:PropertyShape ;
   dcterms:identifier "01a2aea3-12ff-7e69-bea8-58e9c3b58a67" ;
-  rdfs:comment "Reads `runs` of each proof." ;
+  rdfs:comment "Counts `runs` of each proof." ;
   sh:targetClass plan:Proof ;
-  sh:path plan:runs ; sh:maxCount 1 ; sh:pattern "^[A-Za-z0-9][A-Za-z0-9._-]*/(?!/)(?!.*//)(?![.]{1,2}(?:/|$))(?!.*/[.]{1,2}(?:/|$))[^\\s*?]*$" ;
+  sh:path plan:runs ; sh:maxCount 1 ;
   sh:severity sh:Violation ;
   sh:message "A proof has one `runs` at most: the repository, `/` and the path of the file from there." .
 
@@ -328,9 +328,9 @@ rule:step-recognises a sh:PropertyShape ;
 
 rule:step-script a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa64-7f23-af12-6f83a3ae509e" ;
-  rdfs:comment "Reads `script` of each step." ;
+  rdfs:comment "Counts `script` of each step." ;
   sh:targetClass plan:Step ;
-  sh:path plan:script ; sh:maxCount 1 ; sh:pattern "^[A-Za-z0-9][A-Za-z0-9._-]*/(?!/)(?!.*//)(?![.]{1,2}(?:/|$))(?!.*/[.]{1,2}(?:/|$))[^\\s*?]*$" ;
+  sh:path plan:script ; sh:maxCount 1 ;
   sh:severity sh:Violation ;
   sh:message "A step has one `script` at most: the repository, `/` and the path of the program from there." .
 
@@ -499,11 +499,11 @@ rule:record-link-no-other a sh:NodeShape ;
 
 rule:file-link-path a sh:PropertyShape ;
   dcterms:identifier "01a2aea3-1301-7a9a-a20e-a42ebb3133a3" ;
-  rdfs:comment "Reads `path` of each file link." ;
+  rdfs:comment "Counts `path` of each file link." ;
   sh:targetClass plan:FileLink ;
-  sh:path plan:path ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[A-Za-z0-9][A-Za-z0-9._-]*/(?!/)(?!.*//)(?![.]{1,2}(?:/|$))(?!.*/[.]{1,2}(?:/|$))[^\\s*?]*$" ;
+  sh:path plan:path ; sh:minCount 1 ; sh:maxCount 1 ;
   sh:severity sh:Violation ;
-  sh:message "A link has one `path`: the repository, `/` and the path from there, with no pattern in it. A folder ends in `/`." .
+  sh:message "A link has one `path`: the repository, `/` and the path from there." .
 
 rule:file-link-no-other a sh:NodeShape ;
   dcterms:identifier "01a2aea3-1301-7ae4-9c42-b9635fde73b2" ;
