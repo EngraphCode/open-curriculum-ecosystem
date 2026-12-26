@@ -1,0 +1,70 @@
+# Commit And Push: when a check refuses
+
+Read this when a commit, a push or the message check was refused or warned, or when an ordinary check on GitHub is red. It is
+part of [the skill `commit-and-push`](../SKILL.md), whose Invariants bind here too.
+
+## What never opens the way
+
+- **Skip no hook, by any means, and never propose it.** Only the human engineer starts that, or a standing ruling of his in
+  its exact scope, and then every check that the ruling names in the hooks' place blocks each commit. If you cannot mend a
+  refusal, report it with the hook's output, make no commit or push, and go on only with work that needs neither.
+- **What a check or a guard refuses is not done another way,** by hand included, unless the refusal itself names that way for
+  your case. A route that loses nothing, such as a merge in place of a rebase, is no way round.
+- **No check is loosened or switched off to get through:** no `eslint-disable`, `@ts-ignore`, skipped test, type assertion
+  (`as`, `any`, `!`) or ignored error.
+- **Never propose to narrow a check to the staged files,** and add no layer that only makes it pass. The worst faults show
+  outside the files that changed.
+- **Never amend, reset, stash or restore to get out of a refusal.** The files are still there, and still staged. Only the
+  human engineer's express word for that one act changes this, and no word opens an amend.
+
+## The steps
+
+1. **Ask which check spoke, and whether it blocks or only advises.** Read its own log to the end, and not a rerun. The hooks,
+   the message check and GitHub's required checks block. `pnpm agent-tools:check-commit-skill-advisories` only advises, but
+   for the message check that it runs last.
+2. **Mend every fault that it names, wherever it is and whoever made it.** Mend the cause.
+   - Leave a file that somebody is changing now to them, and tell them. In a checkout that you share, push your own commits
+     from a clean worktree.
+   - Mend a fault in a file that nobody is changing, and tell its owner. If the file also holds their uncommitted edits, mend
+     it on disk and do not commit it.
+   - If the check itself is wrong, mend the check, and do not go round it.
+3. **Add each mended file again by name, then commit or push again.** That run is the proof, and no other is made by hand. The
+   checks begin again from the start, and one that has passed can uncover the next.
+
+**A failure larger than a mechanical repair** goes to the Coordinator before any other work, or to the human engineer where there
+is no Coordinator.
+
+## Commands that mend
+
+- **One that mends the whole repository** (`pnpm fix`, `pnpm fix:docs`, `pnpm lint:fix`, `pnpm format:root`,
+  `pnpm markdownlint:root`) is only for mending what was refused, and proves nothing. It runs only while no live peer's file that
+  it covers is uncommitted.
+- **Otherwise mend the settled files by name:** `pnpm exec prettier --write --ignore-unknown -- <files>` and
+  `pnpm exec markdownlint-cli2 --fix --no-globs -- <files>`.
+- **Before `pnpm markdownlint:root`, `pnpm format:root`, `pnpm fix` or `pnpm fix:docs`,** reword each line of prose that begins with `+`,
+  `-`, `*`, `1.` or `#` and a space. They can make it a list item or a heading.
+- **Before you add a mended file,** read its difference: the add takes everything in it, somebody else's edits too.
+
+## Refusals that are easily misread
+
+- **An advisory finding blocks nothing.** Mend what your change brought in. Record the rest, never dismiss it, and never answer it by
+  skipping a hook.
+- **`HELD` from the review-cost gate is a decision to make, and not a fault.** Decide whether another round is worth its cost.
+  If it is, write that in the form that the refusal gives, one line for each push past the budget, in the worktree that
+  pushes, and push again.
+- **`gitleaks` is missing, or the scan did not pass and gave no list:** mend that first.
+- **A value that looks like a secret:** run `git cat-file -t <its first nine characters>`.
+  - If it prints `commit`, it is a commit id. Write only those nine characters, or take it out of a permanent document.
+  - If it prints anything else, or fails, treat it as a secret: take it out, add the file again and commit again.
+- **`footer-leading-blank`:** a line of the body reads as a footer. It opens with one word and a colon, often only because the
+  text was wrapped there, or it holds a form such as `PR #170`. Reword or wrap it anew, and look at the start of every line. A
+  warning refuses here as an error does.
+- **The message check printed nothing, or only its usage:** do not test the checker with a bad message. Run it once more with
+  `-F <file>`. The `commit-msg` hook reads every message too.
+
+## On GitHub
+
+- **An ordinary red is mended as above,** from the log of the check on your last head.
+- **A cause outside the repository,** such as a download that was down, is not answered with a change to the code. The check is
+  run again once the cause has passed, by `pr-lifecycle`.
+- **A cancelled run is no result.** Push again only after the check has passed or failed on your last head.
