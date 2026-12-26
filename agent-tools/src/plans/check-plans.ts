@@ -6,6 +6,7 @@
  */
 
 import { literal, namedNode } from '@oaknational/graph-core/data-factory';
+import type { Literal } from '@oaknational/graph-core/term';
 import type { FrontMatterError } from '@oaknational/graph-ingest/front-matter';
 import { check, type Finding, type GraphError } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
@@ -22,6 +23,7 @@ import type { PlaceFinder } from './find-places.js';
 import { inWords } from './in-words.js';
 import { fileOf, placesOf, type Place } from './places.js';
 import type { NoTermError } from './run-facts.js';
+import { beginningOfId } from './uuid-v7.js';
 import { XSD_DATE_TIME } from './vocabulary.js';
 
 /** One place where a plan breaks a rule, or cannot be read. */
@@ -93,6 +95,12 @@ function toRuleFaults(finding: Finding, graph: PlanningGraph): readonly PlanFaul
   }));
 }
 
+/** What a rule may ask of the time: the time itself, and how an id begins that is made then. */
+export const valuesOfTime = (now: string): Readonly<Record<'now' | 'newestId', Literal>> => ({
+  now: literal(now, namedNode(XSD_DATE_TIME)),
+  newestId: literal(beginningOfId(Date.parse(now))),
+});
+
 /** Run the rules over a graph. */
 export async function findFaults(
   graph: PlanningGraph,
@@ -103,7 +111,7 @@ export async function findFaults(
     data: dataOf(graph),
     shapes,
     ruleQueries,
-    values: now === undefined ? {} : { now: literal(now, namedNode(XSD_DATE_TIME)) },
+    values: now === undefined ? {} : valuesOfTime(now),
   });
   return found.ok ? ok(found.value.flatMap((finding) => toRuleFaults(finding, graph))) : found;
 }

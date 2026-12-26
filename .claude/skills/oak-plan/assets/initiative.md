@@ -67,8 +67,8 @@ criteria:
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
-# The human engineer's agreement to this plan. Work goes on only under an agreed strategic plan or delivery plan. A work plan has it only where it restores a thing in use by itself.
-# A plan has one `agreed` at most: the time of the agreement, and the version of what was agreed.
+# The human engineer's agreement to this plan: when he gave it, and to which text.
+# An initiative has one `agreed` at most. His agreement to it starts no work: that needs his agreement to a strategic plan or a delivery plan under it.
 agreed:
   id: new
   # The time at which he agreed, read from the record of his words.

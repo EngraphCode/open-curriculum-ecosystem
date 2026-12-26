@@ -1,13 +1,33 @@
-# Compares the id of each file with the id that the same file, or the one that it was moved from, had on the main branch.
+# Compares the id of each plan with the id that the same file, or the one that it was moved from, had on the main branch, and with the id of each plan of the same level that main has, that is gone, and whose title or a part of which, but for the link to the parent, this plan has.
 PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?subject plan:idBefore ?before .
+  {
+    ?subject plan:idBefore ?before .
+  } UNION {
+    # A plan that was moved, to another repository too, and reworded so much that git sees no move.
+    GRAPH plan:onMain { ?was a ?level ; plan:title ?title }
+    FILTER NOT EXISTS { ?was a ?still }
+    ?subject a ?level ; plan:title ?now .
+    FILTER NOT EXISTS { GRAPH plan:onMain { ?subject a ?then } }
+    FILTER(
+      ?now = ?title
+      || EXISTS {
+        ?held rdfs:subPropertyOf plan:holds .
+        ?subject ?held ?part .
+        FILTER(?held != plan:serves)
+        ?mark plan:markOf ?part .
+        GRAPH plan:onMain { ?was ?holds ?part }
+      }
+    )
+    BIND(STRAFTER(STR(?was), "/planning/") AS ?before)
+  }
   FILTER NOT EXISTS { ?subject a plan:JobCard }
   FILTER(REGEX(?before, "^[0-9a-f]{8}-[0-9a-f]{4}-7"))
   FILTER(?before != STRAFTER(STR(?subject), "/planning/"))
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("This file had the `id` ", ?before, ", and a plan keeps its id when it is changed or moved. Put it back.") AS ?message)
+  BIND(CONCAT("On the main branch this plan has the `id` ", ?before, ", and here it has another. A plan keeps its `id` when it is changed or moved. Put the old one back. If this is another plan, give it a title of its own, in a file where the main branch has no plan, and give each of its parts an `id` of its own.") AS ?message)
 }

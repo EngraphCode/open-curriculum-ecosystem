@@ -1,0 +1,22 @@
+# Compares the time in the id of each plan, part and term with the first moment of 2025 and with the present.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    ?subject a ?class .
+    BIND(STRAFTER(STR(?subject), "/planning/") AS ?id)
+    BIND("Write `id: new` in its place and run `pnpm agent-tools:plans --stamp` with the same roots, then name the new `id` wherever the old one is named." AS ?mend)
+  } UNION {
+    ?subject dcterms:identifier ?id .
+    BIND("Give it a newly made one. The ontology is at fault, and no plan." AS ?mend)
+  }
+  FILTER(REGEX(?id, "^[0-9a-f]{8}-[0-9a-f]{4}-7"))
+  BIND(SUBSTR(?id, 1, 13) AS ?made)
+  # The first is the first moment of 2025, as an id has it.
+  FILTER(?made < "01941f29-7c00" || ?made > <urn:value:newestId>)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("The `id` ", ?id, " says that it was made before 2025, or at a time that is still to come. An `id` begins with the time at which it was made, so it is made by the program and never typed by hand. ", ?mend) AS ?message)
+}

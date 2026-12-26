@@ -23,16 +23,16 @@ repository:
 # Such as `- practice-and-estate`.
 themes:
   -
-# The human engineer's agreement to this plan. Work goes on only under an agreed strategic plan or delivery plan. A work plan has it only where it restores a thing in use by itself.
-# A vision stands only by the word of the human engineer. Give the time at which he agreed to it, in `agreed`.
+# The human engineer's agreement to this plan: when he gave it, and to which text.
+# A vision stands only by the word of the human engineer. Give the time at which he agreed to it, once, in `agreed`.
 agreed:
-  - id: new
-    # The time at which he agreed, read from the record of his words.
-    # `agreed` has one `at`, a time with its zone, such as 2026-12-23T13:06:05Z.
-    at:
-    # The version of what he agreed to: the plan as it stood, without its `state`. Write `new` when he has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
-    # `agreed` has one `version`: that of what he agreed to.
-    version:
+  id: new
+  # The time at which he agreed, read from the record of his words.
+  # `agreed` has one `at`, a time with its zone, such as 2026-12-23T13:06:05Z.
+  at:
+  # The version of what he agreed to: the plan as it stood, without its `state`. Write `new` when he has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
+  # `agreed` has one `version`: that of what he agreed to.
+  version:
 # A decision record that the plan relies on.
 # Such as `- record: ...`.
 decision_records:

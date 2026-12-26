@@ -7,16 +7,16 @@
  * @packageDocumentation
  */
 
-import { blankNode, literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
+import { blankNode, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
 import { check } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { PlanningGraph } from '../build-graph.js';
+import { valuesOfTime } from '../check-plans.js';
 import { inWords } from '../in-words.js';
 import { dataOf } from '../main-facts.js';
 import { placesOf } from '../places.js';
-import { XSD_DATE_TIME } from '../vocabulary.js';
 import type { RuleText } from './part.js';
 
 /** For each place that a rule refuses, what it says there. */
@@ -55,7 +55,7 @@ export async function refusedByEach(
     data: dataOf(graph),
     shapes: all.flatMap(({ shapes }) => shapes),
     ruleQueries: all.flatMap(({ ruleQueries }) => ruleQueries),
-    values: { now: literal(now, namedNode(XSD_DATE_TIME)) },
+    values: valuesOfTime(now),
   });
   if (!found.ok) {
     return err(found.error.message);

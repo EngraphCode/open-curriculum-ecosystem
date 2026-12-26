@@ -7,5 +7,5 @@ WHERE {
   ?subject plan:tickedBoxCount ?count .
   FILTER(?count > 0)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("Boxes that are ticked on the page: ", STR(?count), ". A plan says what is intended, and holds no progress. Leave each box as `- [ ]`.") AS ?message)
+  BIND(CONCAT("Boxes that are ticked on the page: ", STR(?count), ". A plan says what is intended, and holds no progress. Leave each box as `- [ ]`, take a sign such as `[x]` or ☑ out of a table or a sentence, and write one that is an example in code.") AS ?message)
 }

@@ -19,6 +19,8 @@ anything here, follow
 | `version.ttl`        | The version, of the text of every file above but the answers and the themes                         |
 | `cases/`             | For each rule, sets of plans that it refuses, and near twins that pass                              |
 
+All that a plan or the ontology names has a UUIDv7; what the program works out in a run, such as a place, a fault or a mark, is a result and has none.
+
 ## The families of rules
 
 Each rule that is a query is in one family: what is said of it is in `rules/<family>.ttl`, and its
@@ -83,6 +85,10 @@ changes nothing.
 What a relation makes, nothing else states. A relation is refused where it makes a property that `context.jsonld` has a
 word for, and so is a statement of its property in any file. The property has its `rdfs:domain` in `planning.ttl`, and
 the program gives it its place in the closed list of each class of that domain: write it in no shape.
+
+A relation leads from one plan to another, so a query that follows any property at all from a plan, as `?plan ?any ?part`,
+finds other plans among its parts. For the parts alone, ask for a property that is under `plan:holds`:
+`?any rdfs:subPropertyOf plan:holds`.
 
 A relation that finds nothing breaks no rule, so each relation has cases of its own, in `cases/relations.json`: sets of
 plans, with statements that it has to make of them (`makes`) and that it may not (`makesNot`), each as
@@ -185,6 +191,9 @@ A refusal is compared by its rule and its place alone. Where a part of the rule 
 gives for a place the message of the rule there, word for word. The program that takes out parts compares it too.
 
 ## Running the cases
+
+The time of every case is the `now` of `cases/ground.json`. It is far ahead, so that the ids that a case makes up are of a
+time that is past.
 
 `pnpm planning-ontology:check` runs every case, as CI does. While you work on some of the rules, run theirs alone:
 

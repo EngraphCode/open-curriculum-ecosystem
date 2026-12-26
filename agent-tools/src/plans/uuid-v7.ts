@@ -21,10 +21,15 @@ const TIME_DIGITS = 12;
 /** The mark, in the digits of an id after its fourth hyphen and after the one digit that is fixed. */
 const MARK = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-8([0-9a-f]{3})-([0-9a-f]{12})$/u;
 
+/** How each id begins that is made at a time. The beginnings are in the order of the times. */
+export function beginningOfId(now: number): string {
+  const time = now.toString(16).padStart(TIME_DIGITS, '0');
+  return `${time.slice(0, 8)}-${time.slice(8)}`;
+}
+
 /** A version of a text, from the mark of the text. */
 export function versionOf(mark: string, { now, digits }: Mint): string {
-  const time = now.toString(16).padStart(TIME_DIGITS, '0');
-  return `${time.slice(0, 8)}-${time.slice(8)}-7${digits(3)}-8${mark.slice(0, 3)}-${mark.slice(3)}`;
+  return `${beginningOfId(now)}-7${digits(3)}-8${mark.slice(0, 3)}-${mark.slice(3)}`;
 }
 
 /** A new id. */

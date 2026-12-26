@@ -489,7 +489,7 @@ plan:hasProof a owl:ObjectProperty ;
 plan:hasAgreement a owl:ObjectProperty ;
   dcterms:identifier "01a2ae99-3b97-7da2-ace1-f8e4cb98adb2" ;
   rdfs:label "agreed"@en ;
-  skos:definition "The human engineer's agreement to this plan. Work goes on only under an agreed strategic plan or delivery plan. A work plan has it only where it restores a thing in use by itself."@en ;
+  skos:definition "The human engineer's agreement to this plan: when he gave it, and to which text."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:Agreement ;
   rdfs:subPropertyOf plan:holds .
@@ -1096,7 +1096,7 @@ plan:frontMatterCommentCount a owl:DatatypeProperty ;
 plan:tickedBoxCount a owl:DatatypeProperty ;
   dcterms:identifier "01a2b074-ebe8-7d4a-ac78-244b5c5c7c29" ;
   rdfs:label "ticked box count"@en ;
-  skos:definition "The number of boxes that the page shows as ticked, in a list of any kind."@en ;
+  skos:definition "The number of boxes that the page shows as ticked, in a list, in a table or in any other text. One in code, or in the address of a link, is not shown as a box."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:integer .
 
@@ -1433,6 +1433,7 @@ plan:strategicPlanActiveToStopped a plan:AllowedStep ; dcterms:identifier "01a2a
 plan:strategicPlanDoneToActive a plan:AllowedStep ; dcterms:identifier "01a2afb3-6163-7eef-b15e-b624fed22ccf" ; plan:ofLevel plan:StrategicPlan ; plan:fromState plan:done ; plan:toState plan:active .
 
 plan:strategicPlanSketchToStopped plan:asksFor plan:hisYesAgain .
+plan:strategicPlanActiveToSketch plan:asksFor plan:hisYesAgain .
 plan:strategicPlanActiveToStopped plan:asksFor plan:hisYesAgain .
 plan:strategicPlanDoneToActive plan:asksFor plan:hisYes .
 

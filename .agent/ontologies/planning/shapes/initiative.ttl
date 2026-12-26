@@ -25,6 +25,14 @@ rule:initiative-state a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "The `state` is one of: `active`, `inactive`, `met`, `retired`." .
 
+rule:initiative-agreed a sh:PropertyShape ;
+  dcterms:identifier "01a2b069-1257-7c12-aeb2-c028f6e248f9" ;
+  rdfs:comment "Counts the agreements to the plan." ;
+  sh:targetClass plan:Initiative ;
+  sh:path plan:hasAgreement ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "An initiative has one `agreed` at most. His agreement to it starts no work: that needs his agreement to a strategic plan or a delivery plan under it." .
+
 rule:initiative-criteria a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa55-751e-84a9-024c388f414a" ;
   rdfs:comment "Counts the criteria of the plan." ;

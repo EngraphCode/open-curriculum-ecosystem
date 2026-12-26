@@ -49,6 +49,32 @@
       ]
     },
     {
+      "rule": "initiative-agreed",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "    at: 2026-01-05T09:00:00Z\n",
+              "to": "    at: 2026-01-05T09:00:00Z\n    version: {new9}\n  - id: {new1}\n    at: 2026-01-08T09:00:00Z\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "    at: 2026-01-05T09:00:00Z\n",
+            "to": "    at: 2026-01-08T09:00:00Z\n"
+          }
+        ]
+      ]
+    },
+    {
       "rule": "initiative-state",
       "refused": [
         {

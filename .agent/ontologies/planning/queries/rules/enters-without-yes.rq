@@ -1,0 +1,39 @@
+# Finds the step that each plan has made from the state that the main branch has for it, and looks for a new agreement where the step asks for one.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a ?level ;
+    plan:state ?now .
+  ?step plan:ofLevel ?level ;
+    plan:toState ?now ;
+    plan:asksFor ?yes .
+  {
+    ?step plan:fromState ?from .
+    GRAPH plan:onMain { ?subject plan:state ?from }
+  } UNION {
+    ?step plan:fromState plan:new .
+    FILTER NOT EXISTS { GRAPH plan:onMain { ?subject a ?any } }
+  } UNION {
+    # The main branch has the plan with a state that is none of those of its level.
+    GRAPH plan:onMain { ?subject a ?level }
+    FILTER NOT EXISTS {
+      GRAPH plan:onMain { ?subject plan:state ?known }
+      ?other plan:ofLevel ?level ;
+        plan:toState ?known .
+    }
+  }
+  FILTER(?yes = plan:hisYes || EXISTS { GRAPH plan:onMain { ?subject plan:hasAgreement ?before } })
+  FILTER NOT EXISTS {
+    ?subject plan:hasAgreement ?new .
+    FILTER NOT EXISTS { GRAPH plan:onMain { ?holder plan:hasAgreement ?new } }
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(
+    IF(EXISTS { ?step plan:asksFor plan:hisYesAgain }, "A plan that he agreed is stopped, set aside or made a sketch again only when he agrees again.",
+      IF(EXISTS { ?step plan:ofLevel plan:Initiative }, "An initiative is met or retired only by his word.",
+        "A strategic plan that was `done` is opened again only by his word, since the work that he agreed to is finished."))
+    AS ?because)
+  BIND(CONCAT("This plan is now `", REPLACE(STR(?now), "^.*#", ""), "`, and there is no new agreement of the human engineer to that. ", ?because, " An agreement that the main branch already has does not count. Ask him. Until he answers, keep the `state` that the main branch has, or keep a new plan off that branch, start no more work under the plan, and halt what should not go on. When he has agreed, write that in `agreed`, in place of any agreement that is there, with `id: new`, the time of his words in `at`, and `version: new`, and run `pnpm agent-tools:plans --stamp`.") AS ?message)
+}

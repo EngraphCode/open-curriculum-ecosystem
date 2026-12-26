@@ -128,6 +128,8 @@ describe('a wrong path', () => {
     ['an invisible character', 'alpha/lab/o\u200Bne.md', 'holds the character U+200B'],
     ['a space that is no plain one', 'alpha/lab/two\u00A0words.md', 'holds the character U+00A0'],
     ['a space at the end of a name', 'alpha/lab /one.md', 'has a space where a name in it'],
+    ['a heading of a file', 'alpha/lab/one.md#signs', 'holds `#` or `:`, which leads to a place'],
+    ['a line of a file', 'alpha/lab/one.md:12', 'holds `#` or `:`, which leads to a place'],
     ['a way up', 'alpha/lab/../one.md', 'goes up, stays in place'],
     ['two slashes', 'alpha//one.md', 'goes up, stays in place'],
   ])('is told with its line: %s', async (_what, path, why) => {

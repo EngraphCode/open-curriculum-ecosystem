@@ -23,6 +23,14 @@ rule:delivery-plan-kind a sh:PropertyShape ;
   sh:severity sh:Violation ;
   sh:message "The `kind` is one of: `new work`, `critical advisory`, `bug fix`, `maintenance`." .
 
+rule:delivery-plan-agreed a sh:PropertyShape ;
+  dcterms:identifier "01a2b069-1257-72c5-a6c9-d6d5020ac8ee" ;
+  rdfs:comment "Counts the agreements to the plan." ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path plan:hasAgreement ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A delivery plan has one `agreed` at most. Work goes on under a delivery plan that he has agreed, or whose strategic plan he has agreed." .
+
 rule:delivery-plan-parent a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa58-74a0-b3b9-04188dda36a6" ;
   rdfs:comment "Compares the kind of the work with whether the plan serves or restores." ;

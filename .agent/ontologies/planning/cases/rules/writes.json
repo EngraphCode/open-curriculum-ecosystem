@@ -792,36 +792,6 @@
         },
         {
           "at": [
-            "example/work-plans/sign.md"
-          ],
-          "changes": [
-            {
-              "in": "example/work-plans/sign.md",
-              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
-              "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\n"
-            },
-            {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
-              "to": "      - id: {pr2}\n        place: 2\n"
-            },
-            {
-              "in": "example/delivery-plans/shelf.md",
-              "from": "    when: midpoint\n",
-              "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
-            },
-            {
-              "agree": "example/delivery-plans/shelf.md"
-            },
-            {
-              "in": "example/work-plans/sign.md",
-              "from": "{sign-f}\n    path: example/docs/guide.md",
-              "to": "{sign-f}\n    path: example/shelf/list.md"
-            }
-          ]
-        },
-        {
-          "at": [
             "example/work-plans/list.md"
           ],
           "changes": [
@@ -858,6 +828,102 @@
           ],
           "also": [
             "repository-not-read at example/work-plans/sign.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "  - example/shelf/labels.md\n",
+              "to": "  - example/new\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-f}\n    path: example/docs/guide.md",
+              "to": "{list-f}\n    path: example/new/page.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "  - example/shelf/labels.md\n",
+              "to": "  - example/new\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-f}\n    path: example/docs/guide.md",
+              "to": "{list-f}\n    path: example/new/page.md"
+            },
+            {
+              "copy": "example/job-cards/which-names.md",
+              "to": "example/job-cards/other.md",
+              "title": "Find which labels are lost"
+            },
+            {
+              "in": "example/job-cards/other.md",
+              "from": "plan: {list}",
+              "to": "plan: {label}"
+            },
+            {
+              "in": "example/job-cards/other.md",
+              "from": "estimate_minutes: 2\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/new/page.md\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - example/new\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{sign-f}\n    path: example/docs/guide.md",
+              "to": "{sign-f}\n    path: example/newer/page.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {st2}\n    place: 2\n    pull_requests:\n      - id: {pr2}\n        place: 1\n",
+              "to": "      - id: {pr2}\n        place: 2\n"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    when: midpoint\n",
+              "to": "    when: midpoint\n    after:\n      id: {new9}\n      plan: {list}\n"
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "{sign-f}\n    path: example/docs/guide.md",
+              "to": "{sign-f}\n    path: example/shelf/list.md"
+            }
           ]
         },
         {
@@ -903,14 +969,14 @@
         ],
         [
           {
-            "in": "example/work-plans/label.md",
-            "from": "  - example/shelf/labels.md\n",
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
             "to": "  - example/new\n"
           },
           {
-            "in": "example/work-plans/list.md",
-            "from": "{list-f}\n    path: example/docs/guide.md",
-            "to": "{list-f}\n    path: example/new/page.md"
+            "in": "example/work-plans/sign.md",
+            "from": "{sign-f}\n    path: example/docs/guide.md",
+            "to": "{sign-f}\n    path: example/new/page.md"
           }
         ],
         [
