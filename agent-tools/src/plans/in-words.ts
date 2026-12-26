@@ -37,7 +37,7 @@ function planInWords(address: string, graph: Known): string | undefined {
  * What an address stands for: a plan or a part of one, a rule, a word that a plan writes, or a thing with a
  * label. Any other is not known here, and may be what somebody wrote in a plan.
  */
-export function addressInWords(address: string, graph: Known): string | undefined {
+function addressInWords(address: string, graph: Known): string | undefined {
   return (
     planInWords(address, graph) ??
     (address.startsWith(RULE_BASE) ? ruleName(address) : undefined) ??
