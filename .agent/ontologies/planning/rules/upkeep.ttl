@@ -6,6 +6,11 @@
 
 # What upkeep puts right or keeps, and when it may start.
 
+rule:repair-of-paused a plan:Rule ;
+  dcterms:identifier "01a2b103-3ebc-7a5a-802e-06ad1f6f1ae3" ;
+  rdfs:comment "Looks, for each repair of a criterion that is to be carried out, is under way or was carried out in this change, whether the initiative above the criterion is one that is not pursued now and has not ended." ;
+  sh:severity sh:Violation .
+
 rule:restores-accepted a plan:Rule ;
   dcterms:identifier "01a2b0f1-8755-746c-8afa-58379bb04b3e" ;
   rdfs:comment "Looks, for each criterion of a strategic plan that something restores, whether that plan is done, or whether a delivery plan that is done advanced the criterion. A repair that was dropped, or that had ended on the main branch already, is passed over." ;
