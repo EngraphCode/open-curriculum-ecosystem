@@ -407,9 +407,8 @@ Each line is a lesson from the review of a test that had passed its gates.
   the boundary (2026-09-29).
 - **One property test for a class of leak.** A renderer meant to print by allowlist is tested
   with a nonce at every position and shape of its input: no character of it appears unless its
-  token is in the closed vocabulary. Six leaks found one per review round were one class; the
-  second instance of a class is the signal to write the structural test before the third cure
-  (2026-09-27).
+  token is in the closed vocabulary. Six leaks found one per review round were one class
+  (2026-09-27): write the structural test with the cure of the first leak, and wait for no second.
 - **A test that fails under load is a measurement first.** Read the host's load and run what
   the test measures before widening its bound: a watcher smoke's ten-second exit failed under
   host load and passed on one retry after two load readings (2026-09-24). A bound widened to

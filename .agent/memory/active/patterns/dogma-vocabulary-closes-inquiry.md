@@ -5,7 +5,7 @@ category: process
 layer: general
 status: provisional
 discovered: 2026-05-21
-proven_in: "Single owner-flagged instance 2026-05-21 during a dispatch-shape verdict: *preferred*, *forbidden*, *required*, *established* used as load-bearing structure carriers when the underlying substance had not been re-derived. Owner correction: 'it moves into the language of dogma rather than reason, and that has its own issues'. Adjacent to but distinct from the ban on hedging vocabulary (which targets weak vocabulary that softens claims); this anti-pattern targets strong vocabulary that closes inquiry. Second instance would strengthen the pattern; second instance plus owner direction would graduate beside the ban on hedging, in the skill reason."
+proven_in: "Single owner-flagged instance 2026-05-21 during a dispatch-shape verdict: *preferred*, *forbidden*, *required*, *established* used as load-bearing structure carriers when the underlying substance had not been re-derived. The owner's correction was that such words speak as dogma and no longer as reason, which is a fault of its own. Adjacent to but distinct from the ban on hedging vocabulary (which targets weak vocabulary that softens claims); this anti-pattern targets strong vocabulary that closes inquiry. A clear answer from the decision lenses, or owner direction, moves the cure to where it is open when it matters (likely the skill reason, beside the ban on hedging, so that it works both ways); it waits for no second instance."
 ---
 
 > **POLARITY: ANTI-PATTERN.** Strong vocabulary that silently performs authority work the agent has not actually done.
@@ -79,7 +79,9 @@ authority vocabulary:
   closely related: dogma-vocabulary often arrives in the same
   utterance as citation-as-reasoning. The two compress past the
   active reasoning step from different angles.
-- This pattern now carries the live trigger: a second instance, or owner
-  direction, takes this into the skill `reason`, beside "A Word in Defence". The
+- This pattern now carries the live trigger: a clear answer from the decision
+  lenses, or owner direction, moves the cure to where it is open when it matters
+  (likely the skill `reason`, beside "A Word in Defence", so that it works
+  both ways). It waits for no second instance. The
   duplicate pending-register body was drained on 2026-05-24 after this home
   was verified.
