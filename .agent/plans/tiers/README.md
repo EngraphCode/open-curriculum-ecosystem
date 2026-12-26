@@ -12,6 +12,10 @@ says what each kind of plan is for, and the shapes and rule queries in
 hold. `pnpm agent-tools:plans` checks them and prints what is in progress, what
 is ready and what blocks the rest.
 
-Every Markdown file in this folder, at any depth, is read as a plan, except one
-named `README.md`. So a page that is no plan has no place here or in the folder
-of a tier, but for a README: notes go elsewhere.
+Every Markdown file in this folder, at any depth, is read as a plan, except a
+`README.md` that is none. So a page that is no plan has no place here or in the
+folder of a tier, but for a README: notes go elsewhere.
+
+A Markdown file elsewhere in the repository is a plan too, where its `type` is one
+of the six kinds, and it is refused for its place. The plans that are not real, such
+as templates, are named by folder in [`repositories.json`](../repositories.json).

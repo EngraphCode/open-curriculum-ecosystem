@@ -1,9 +1,9 @@
 /** Proves, from source and with both engines, which faults the print puts under the one that they follow from. */
 
-import { ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { runPlansCommand } from './command.js';
+import { gitOver } from './test-helpers/git.js';
 import { ONTOLOGY, ontologyTree } from './test-helpers/ontology-tree.js';
 import { NOW } from './test-helpers/samples.js';
 import { treeOf } from './test-helpers/tree.js';
@@ -60,6 +60,11 @@ const withLinks = JSON.stringify([context, {}])
 async function errorsOf(...plans: readonly string[]): Promise<readonly string[]> {
   const files = {
     ...ontologyTree,
+    '/.agent/plans/repositories.json': JSON.stringify({
+      read_with: ['alpha'],
+      left_to_another_check: [],
+      not_real: [],
+    }),
     [CONTEXT_FILE]: withLinks,
     [TERMS_FILE]: (ontologyTree[TERMS_FILE] ?? '') + LEVELS,
     ...Object.fromEntries(
@@ -71,10 +76,10 @@ async function errorsOf(...plans: readonly string[]): Promise<readonly string[]>
     argv: ['--root', 'alpha=/plans'],
     cwd: '/repo',
     mint: { now: Date.parse(NOW), digits: (count) => '0'.repeat(count) },
-    runGit: () => ok(''),
+    runGit: gitOver({ tops: ['/', '/repo/'], files }),
     fileSystem: { ...treeOf(files), writeFile: async () => undefined },
   });
-  return output.slice(2);
+  return output.slice(3);
 }
 
 describe('the faults that follow from another', () => {

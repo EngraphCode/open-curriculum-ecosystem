@@ -23,11 +23,13 @@ import { err, mapErr, ok, type Result } from '@oaknational/result';
 
 import type { TextFile } from './file-system.js';
 import type { PlaceFinder } from './find-places.js';
+import { markFacts, marksOf, markTermsOf, type MarkTerms } from './marks.js';
+import { placeFacts } from './place-facts.js';
 import { QUERY_ENDING, type OntologyFiles } from './read-ontology.js';
 import type { PlanSet } from './read-roots.js';
 import { readRelations } from './relations.js';
 import { markFact, ruleFacts, rulesInShapes } from './rule-facts.js';
-import { classesOfParts, partFacts, runFacts } from './run-facts.js';
+import { classesOfParts, heldFacts, partFacts, runFacts } from './run-facts.js';
 import {
   PLAN,
   PLAN_BASE,
@@ -46,6 +48,8 @@ export interface PlanningOntology {
   readonly terms: readonly Quad[];
   /** The class of what stands under each relationship by which a plan holds a part. */
   readonly classes: ReadonlyMap<string, string>;
+  /** What the marks of a plan and of its parts are made by. */
+  readonly markTerms: MarkTerms;
   /** Every level-two heading that a page of any level may have. */
   readonly headings: readonly string[];
   /** What is derived from the plans before the rules are run. */
@@ -77,6 +81,11 @@ export interface PlanningGraph {
   readonly wholes: ReadonlySet<string>;
   /** The word that a plan has for a property, by the property's address. */
   readonly words: ReadonlyMap<string, string>;
+  /**
+   * The terms that the ontology does not have yet, by name. What the program found out in these
+   * terms is not in the graph, and no rule can ask for it.
+   */
+  readonly withoutTerm: readonly string[];
 }
 
 /** Read each file by itself, as Turtle, and put their statements together. The first that is not Turtle is the error. */
@@ -140,6 +149,7 @@ export function readOntology(
     context: files.context.text,
     terms: [...terms.value, ...ruleFacts(shapes.value, ruleQueries), markFact(files.versioned)],
     classes: classesOfParts(terms.value),
+    markTerms: markTermsOf(terms.value),
     headings: headingsOf(terms.value),
     relations: relations.value,
     shapes: shapes.value,
@@ -187,7 +197,7 @@ export function withStated<T extends Omit<PlanningGraph, 'quads' | 'stated'>>(
  */
 export async function buildGraph(
   { plans, records, repositories }: PlanSet,
-  { classes, context, headings, relations, terms }: PlanningOntology,
+  { classes, context, headings, markTerms, relations, terms }: PlanningOntology,
   places: PlaceFinder,
 ): Promise<Result<PlanningGraph, readonly (FrontMatterError | RelationError)[]>> {
   const files = [...plans, ...records];
@@ -195,13 +205,15 @@ export async function buildGraph(
   if (!loaded.ok) {
     return loaded;
   }
-  const { quads, origins } = loaded.value;
-  const stated = [
-    ...terms,
-    ...(await runFacts(quads, repositories, places)),
-    ...quads,
-    ...partFacts(quads, classes),
+  const { quads, origins, typed } = loaded.value;
+  const words = wordsOf(context);
+  const found = [
+    ...runFacts(repositories, places),
+    ...(await placeFacts(quads, { places, typed, origins, words })),
+    ...markFacts(marksOf(loaded.value, markTerms)),
   ];
+  const { facts, withoutTerm } = heldFacts(found, terms);
+  const stated = [...terms, ...facts, ...quads, ...partFacts(quads, classes)];
   const graph = {
     origins,
     wholes: new Set(
@@ -209,7 +221,8 @@ export async function buildGraph(
         .filter(({ predicate }) => predicate.value === `${PLAN}readFrom`)
         .map(({ subject }) => subject.value),
     ),
-    words: wordsOf(context),
+    words,
+    withoutTerm,
   };
   return mapErr(withStated(graph, stated, relations), (error) => [error]);
 }

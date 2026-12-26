@@ -1,10 +1,10 @@
 /** Proves, from source and over a tree in memory, that a derived relation reaches the rules, and which one ends the command. */
 
-import { ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
+import { gitOver } from './test-helpers/git.js';
 import { ONTOLOGY, ontologyTree } from './test-helpers/ontology-tree.js';
 import { deliveryPlanText, NOW, workPlanText } from './test-helpers/samples.js';
 import { treeOf } from './test-helpers/tree.js';
@@ -29,6 +29,11 @@ const files = {
   ...ontologyTree,
   [TERMS_FILE]: (ontologyTree[TERMS_FILE] ?? '') + DECLARED,
   [`${IN}/queries/rules/carries-none.rq`]: CARRIES_NONE,
+  '/.agent/plans/repositories.json': JSON.stringify({
+    read_with: ['alpha'],
+    left_to_another_check: [],
+    not_real: [],
+  }),
   '/plans/delivery-plan.md': deliveryPlanText,
   '/plans/work-plan.md': workPlanText(),
 };
@@ -40,12 +45,13 @@ async function run(
   const own = Object.fromEntries(
     Object.entries(relations).map(([name, text]) => [`${IN}/queries/relations/${name}`, text]),
   );
+  const all = { ...files, ...own };
   return runPlansCommand({
     argv: argv.length === 0 ? ['--root', 'alpha=/plans'] : argv,
     cwd: '/repo',
     mint: { now: Date.parse(NOW), digits: (count) => '0'.repeat(count) },
-    runGit: () => ok(''),
-    fileSystem: { ...treeOf({ ...files, ...own }), writeFile: async () => undefined },
+    runGit: gitOver({ tops: ['/', '/repo/'], files: all }),
+    fileSystem: { ...treeOf(all), writeFile: async () => undefined },
   });
 }
 

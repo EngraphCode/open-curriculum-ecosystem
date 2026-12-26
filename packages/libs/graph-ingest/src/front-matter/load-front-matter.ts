@@ -93,5 +93,11 @@ function joinPlans(plans: readonly LoadedPlan[]): FrontMatterGraph {
       origins.set(subject, origin);
     }
   }
-  return { quads: plans.flatMap(({ quads }) => quads), origins };
+  const pages = new Map(plans.map(({ address, forms }) => [address, forms]));
+  return {
+    quads: plans.flatMap(({ quads }) => quads),
+    origins,
+    pages,
+    typed: plans.map(({ origin, values }) => ({ ...origin, values })),
+  };
 }

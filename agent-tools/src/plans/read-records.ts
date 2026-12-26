@@ -9,15 +9,13 @@ import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { ok, type Result } from '@oaknational/result';
 
 import { readTree, type PlanFileSystem, type ReadError } from './file-system.js';
+import { isMarkdown, isRecordText } from './find-plans.js';
 import type { Root } from './read-roots.js';
 
-/** A front matter that says that its file is a decision record, or a thing in use. */
-const IS_RECORD =
-  /^---\r?\n(?:(?!---\r?\n).*\r?\n)*?type:\s*(?:DecisionRecord|ThingInUse)\s*\r?\n/u;
-
 /**
- * Read every decision record and thing in use under each folder: each `.md` file, at any depth,
- * whose front matter gives one of the two as its `type`. Any other file is passed over, and a plan that links to it is refused.
+ * Read every decision record and thing in use under each folder: each Markdown file, at any depth,
+ * whose front matter gives one of the two as its `type`. Any other file is passed over here, and a
+ * plan that links to it is refused. A plan among them is found with the other plans of its checkout.
  */
 export async function readRecords(
   roots: readonly Root[],
@@ -25,13 +23,13 @@ export async function readRecords(
 ): Promise<Result<readonly PlanText[], ReadError>> {
   const records: PlanText[] = [];
   for (const { repository, folder } of roots) {
-    const files = await readTree(fileSystem, folder, (name) => name.endsWith('.md'));
+    const files = await readTree(fileSystem, folder, isMarkdown);
     if (!files.ok) {
       return files;
     }
     records.push(
       ...files.value
-        .filter(({ text }) => IS_RECORD.test(text))
+        .filter(({ text }) => isRecordText(text))
         .map((file) => ({ repository, ...file, isRecord: true })),
     );
   }

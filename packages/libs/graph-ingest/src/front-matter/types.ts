@@ -7,6 +7,8 @@
 
 import type { Quad } from '@oaknational/graph-core/term';
 
+import type { PageForms } from './page-form.js';
+
 /** One file, as its caller read it. */
 export interface PlanText {
   /** The name given to the root that the file was read from. */
@@ -35,12 +37,29 @@ export interface PlanOrigin {
   readonly path: string;
 }
 
+/** A single value of the front matter, under the field that it is typed in. */
+export interface TypedValue {
+  readonly key: string;
+  readonly value: string;
+  /** The line of the file on which the value starts, counted from 1. */
+  readonly line: number;
+}
+
+/** The values of one file. */
+export interface TypedFile extends PlanOrigin {
+  readonly values: readonly TypedValue[];
+}
+
 export interface FrontMatterGraph {
   readonly quads: readonly Quad[];
   /**
    * The file of every subject, by its address.
    */
   readonly origins: ReadonlyMap<string, PlanOrigin>;
+  /** What a reader sees of the page of every plan, by the plan's address. */
+  readonly pages: ReadonlyMap<string, PageForms>;
+  /** What each file gives in its front matter, and on which lines. */
+  readonly typed: readonly TypedFile[];
 }
 
 /**
