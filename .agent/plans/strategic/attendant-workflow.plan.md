@@ -146,8 +146,8 @@ recall:
 - **A skill** supplies a procedure and a fresh context once something else has decided to run
   it; its description cannot be relied on to fire it among seventy-eight tracked ones.
 - **`AGENT.md` and the always-on rules** put a name in context. In this repository an always-on
-  rule loads as a one-line pointer, and in the one trial run the rule behind the pointer was
-  never opened.
+  rule loads as one line of a list of pointers, and in the one trial run the rule behind the
+  pointer was never opened.
 
 As input to the mechanism step, whose implementer writes its own node and decides: the moments
 in the findings divide into those that have a file or a place in a script, which something
