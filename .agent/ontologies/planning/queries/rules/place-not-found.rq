@@ -6,6 +6,16 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
+  # The few places that can be at fault are found first, since what follows is slow to ask of every place.
+  {
+    SELECT ?place ?where ?repository
+    WHERE {
+      ?place plan:placeName ?where .
+      BIND(STRBEFORE(?where, "/") AS ?repository)
+      FILTER EXISTS { ?run plan:readsFilesOf ?repository }
+      FILTER NOT EXISTS { ?place plan:foundAs ?found }
+    }
+  }
   ?subject plan:readFrom ?from ;
     (plan:hasDocument|plan:updatesAfter|(plan:hasCriterion/plan:hasProof)|plan:hasStep)? ?holder .
   ?holder (plan:path|plan:runs|plan:script) ?where .
@@ -38,10 +48,6 @@ WHERE {
       ?job plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState .
     }
   ))
-  BIND(STRBEFORE(?where, "/") AS ?repository)
-  ?run plan:readsFilesOf ?repository .
-  ?place plan:placeName ?where .
-  FILTER NOT EXISTS { ?place plan:foundAs ?found }
   FILTER NOT EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }
   FILTER(?endsNow || NOT EXISTS {
     {
@@ -51,7 +57,9 @@ WHERE {
     }
     ?maker plan:writes ?made .
     # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
-    FILTER NOT EXISTS { ?maker (plan:serves/plan:toPlan)?/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+    # Two questions, since one with `(plan:serves/plan:toPlan)?` in it can be asked of every node there is.
+    FILTER NOT EXISTS { ?maker plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+    FILTER NOT EXISTS { ?maker plan:serves/plan:toPlan/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
     FILTER(STRSTARTS(CONCAT(?where, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
   })
   BIND(sh:Violation AS ?severity)

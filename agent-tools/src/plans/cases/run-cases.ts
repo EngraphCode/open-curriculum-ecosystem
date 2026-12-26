@@ -7,35 +7,18 @@
 import { err, ok, type Result } from '@oaknational/result';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
-import { readOntology, type PlanningOntology } from '../build-graph.js';
 import { askAnswers, type AnswerQueries } from '../answer-queries.js';
 import { checkPlans, type PlanCheck, type PlanFault } from '../check-plans.js';
 import type { CouldNotRunError } from '../command-result.js';
 import { inOrder } from '../in-order.js';
 import { printAnswers } from '../print-answers.js';
-import type { OntologyFiles } from '../read-ontology.js';
 import type { Change, PrintCase, RelationCases, RuleCases } from './case-form.js';
 import { chooseCases, familiesOf, type Choice, type PlacedCases } from './choose-cases.js';
 import { layCase, type Ground } from './lay-case.js';
+import { Ontologies } from './ontologies.js';
 import { readMain } from './read-main.js';
 import { judgeRelations } from './relation-cases.js';
-
-/** What the rules are read from, kept from one case to the next where no case changes them. */
-class Ontologies {
-  readonly #read = new Map<OntologyFiles, PlanningOntology>();
-
-  of(files: OntologyFiles): Result<PlanningOntology, CouldNotRunError> {
-    const known = this.#read.get(files);
-    if (known !== undefined) {
-      return ok(known);
-    }
-    const ontology = readOntology(files);
-    if (ontology.ok) {
-      this.#read.set(files, ontology.value);
-    }
-    return ontology;
-  }
-}
+import type { CasesRun, Judged, Share } from './share-cases.js';
 
 const nameOf = ({ rule, place }: PlanFault): string => `${rule} at ${place}`;
 
@@ -110,28 +93,31 @@ async function judge(
   return wrong.map((line) => `${name} ${line}`);
 }
 
-async function runRule(
+/** Judges one set, and says as lines what is wrong with it. */
+type Judge = () => Promise<readonly string[]>;
+
+function judgesOfRule(
   { rule, refused, twins }: RuleCases,
   ground: Ground,
   ontologies: Ontologies,
-): Promise<readonly string[]> {
-  const wrong: string[] = [];
-  for (const [index, { at, changes, also, says }] of refused.entries()) {
-    const nameAt = (place: string): string => `${rule} at ${place}`;
-    const wanted = {
-      faults: [...at.map(nameAt), ...also],
-      says: Object.fromEntries(
-        typeSafeEntries(says).map(([place, message]) => [nameAt(place), message]),
-      ),
-    };
-    const name = `${rule}, refused ${String(index + 1)},`;
-    wrong.push(...(await judge(name, changes, wanted, ground, ontologies)));
-  }
-  for (const [index, changes] of twins.entries()) {
-    const name = `${rule}, twin ${String(index + 1)},`;
-    wrong.push(...(await judge(name, changes, NOTHING, ground, ontologies)));
-  }
-  return wrong;
+): readonly Judge[] {
+  const nameAt = (place: string): string => `${rule} at ${place}`;
+  return [
+    ...refused.map(({ at, changes, also, says }, index): Judge => {
+      const wanted = {
+        faults: [...at.map(nameAt), ...also],
+        says: Object.fromEntries(
+          typeSafeEntries(says).map(([place, message]) => [nameAt(place), message]),
+        ),
+      };
+      const name = `${rule}, refused ${String(index + 1)},`;
+      return async () => judge(name, changes, wanted, ground, ontologies);
+    }),
+    ...twins.map((changes, index): Judge => {
+      const name = `${rule}, twin ${String(index + 1)},`;
+      return async () => judge(name, changes, NOTHING, ground, ontologies);
+    }),
+  ];
 }
 
 /** Say how what is printed of a set differs from what the case says. */
@@ -172,41 +158,44 @@ export interface AllCases {
   readonly queries: AnswerQueries;
 }
 
-export interface CasesRun {
-  /** How many sets were judged. */
-  readonly sets: number;
-  readonly rules: number;
-  /** What is wrong, each as a line. */
-  readonly wrong: readonly string[];
-}
-
-/** Judge the base set, then the sets of each rule, and then what is printed of some. */
-async function judgeAll(
+/** The judges of the base set, then of the sets of each rule, and then of what is printed of some. */
+const judgesOf = (
   { rules, prints, queries }: AllCases,
   ground: Ground,
   ontologies: Ontologies,
-): Promise<readonly string[]> {
-  const wrong = [...(await judge('The base set', [], NOTHING, ground, ontologies))];
-  for (const one of rules) {
-    wrong.push(...(await runRule(one, ground, ontologies)));
+): readonly Judge[] => [
+  async () => judge('The base set', [], NOTHING, ground, ontologies),
+  ...rules.flatMap((one) => judgesOfRule(one, ground, ontologies)),
+  ...prints.map((print) => async () => runPrint(print, ground, queries, ontologies)),
+];
+
+/** Run the judges of one share, each with its place among them all. */
+async function judgeShare(
+  judges: readonly Judge[],
+  { at, of }: Share,
+): Promise<CasesRun['judged']> {
+  const judged: Judged[] = [];
+  for (const [place, judgeOne] of judges.entries()) {
+    if (place % of === at) {
+      judged.push({ place, wrong: await judgeOne() });
+    }
   }
-  for (const print of prints) {
-    wrong.push(...(await runPrint(print, ground, queries, ontologies)));
-  }
-  return wrong;
+  return judged;
 }
 
 /**
  * Run the cases over the base set, which itself has to break no rule.
  *
  * @param choice - the rules and the families whose cases are run, in place of all the cases
+ * @param share - the part of the sets that is judged here
  */
 export async function runCases(
   all: AllCases,
   ground: Ground,
   choice: Choice,
+  share: Share,
 ): Promise<Result<CasesRun, CouldNotRunError>> {
-  const ontologies = new Ontologies();
+  const ontologies = new Ontologies(ground.ontology);
   const ontology = ontologies.of(ground.ontology);
   if (!ontology.ok) {
     return ontology;
@@ -220,17 +209,20 @@ export async function runCases(
   const relations = isAll ? all.relations : [];
   const chosen = { ...all, rules: cases, prints: isAll ? all.prints : [], relations };
   const ofRules = cases.reduce((sum, { refused, twins }) => sum + refused.length + twins.length, 0);
+  const judges = [
+    async () => wrong,
+    ...judgesOf(chosen, ground, ontologies),
+    async () =>
+      isAll
+        ? judgeRelations(relations, ontology.value, ground.facts.ids, async (changes) =>
+            checkSet(ground, changes, ontologies),
+          )
+        : [],
+  ];
   return ok({
     sets: 1 + ofRules + chosen.prints.length + relations.flatMap(({ sets }) => sets).length,
     rules: cases.length,
-    wrong: [
-      ...wrong,
-      ...(await judgeAll(chosen, ground, ontologies)),
-      ...(isAll
-        ? await judgeRelations(relations, ontology.value, ground.facts.ids, async (changes) =>
-            checkSet(ground, changes, ontologies),
-          )
-        : []),
-    ],
+    judges: judges.length,
+    judged: await judgeShare(judges, share),
   });
 }

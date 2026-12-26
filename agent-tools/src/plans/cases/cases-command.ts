@@ -32,9 +32,11 @@ import {
   type GroundFacts,
   type RelationCases,
 } from './case-form.js';
+import { casesUsage } from './cases-usage.js';
 import type { Choice, PlacedCases } from './choose-cases.js';
 import type { Ground } from './lay-case.js';
 import { runCases, type AllCases } from './run-cases.js';
+import { joinShares, runHere, type CasesRun, type RunShares, type Share } from './share-cases.js';
 import { withBlocks } from './shared-blocks.js';
 
 /** Where the cases are, from the repository's root. */
@@ -44,23 +46,7 @@ const BASE_THEMES = `${CASES_FOLDER}/themes.ttl`;
 /** How the name of a file of cases ends, after the name of its family. */
 const CASES_ENDING = '.json';
 
-const USAGE = `Usage: pnpm --filter @oaknational/agent-tools validate-planning-ontology [--rule <name>]... [--family <name>]...
-
-Runs every case in ${CASES_FOLDER}: for each rule, sets of plans that it has to
-refuse, and near twins of them that no rule may refuse. It fails too where a rule has no case, or has
-its cases in another file than <family>.json, and where a relation does not make of its
-own sets, in relations.json beside them, what they say. What the plans command prints of some of the sets
-is compared, word for word. Then it compares the list of themes with its page.
-
-With --rule or --family, only the cases that they choose are run, over the base set, and nothing printed is compared.
-
-Options:
-  --rule <name>    Run the cases of this rule. May be given more than once.
-  --family <name>  Run the cases of the rules of this family, which has the name of their file in rules/ or
-                   shapes/, or is reading, for the faults of a page. May be given more than once.
-  --help           Print this.
-
-Exit codes: 0 with every case as it says, 1 with one that is not or a name that is no rule's or family's, 2 when the check could not be made.`;
+const USAGE = casesUsage(CASES_FOLDER);
 
 const toMap = (files: readonly TextFile[]): ReadonlyMap<string, string> =>
   new Map(files.map((file) => [file.path, file.text]));
@@ -188,16 +174,28 @@ export async function readCases(
     : queries;
 }
 
+/** Read the cases, and judge one share of them. */
+export async function runShare(
+  { cwd, fileSystem }: Pick<CommandInput, 'cwd' | 'fileSystem'>,
+  choice: Choice,
+  share: Share,
+): Promise<Result<CasesRun, CouldNotRunError>> {
+  const ground = await readGround(cwd, fileSystem);
+  if (!ground.ok) {
+    return ground;
+  }
+  const cases = await readCases(cwd, fileSystem);
+  return cases.ok ? runCases(cases.value, ground.value, choice, share) : cases;
+}
+
 async function checkCases(
   { cwd, fileSystem }: CommandInput,
   choice: Choice,
+  runShares: RunShares,
 ): Promise<CommandResult> {
-  const ground = await readGround(cwd, fileSystem);
-  if (!ground.ok) {
-    return couldNotRun(ground.error);
-  }
-  const cases = await readCases(cwd, fileSystem);
-  const run = cases.ok ? await runCases(cases.value, ground.value, choice) : cases;
+  const run = joinShares(
+    await runShares(choice, async (asked, share) => runShare({ cwd, fileSystem }, asked, share)),
+  );
   if (!run.ok) {
     return couldNotRun(run.error);
   }
@@ -211,8 +209,15 @@ async function checkCases(
     : { exitCode: 1, output: [], errors: wrong.map(onOneLine) };
 }
 
-/** Run the check. */
-export async function runCasesCommand(input: CommandInput): Promise<CommandResult> {
+/**
+ * Run the check.
+ *
+ * @param runShares - How the cases are run: here, one after the other, unless the caller has threads for them.
+ */
+export async function runCasesCommand(
+  input: CommandInput,
+  runShares: RunShares = runHere,
+): Promise<CommandResult> {
   const flags = parseFlags({
     args: [...input.argv],
     options: {
@@ -228,7 +233,7 @@ export async function runCasesCommand(input: CommandInput): Promise<CommandResul
     return { exitCode: 0, output: [USAGE], errors: [] };
   }
   const { rule: rules = [], family: families = [] } = flags.value;
-  const cases = await checkCases(input, { rules, families });
+  const cases = await checkCases(input, { rules, families }, runShares);
   if (cases.exitCode === 2) {
     return cases;
   }
