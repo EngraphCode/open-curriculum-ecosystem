@@ -276,25 +276,9 @@ After a successful lifecycle migration:
 4. If a reviewer invocation fails (timeout, tool error, empty output), retry
    once; then escalate with written evidence. Do not skip reviewer coverage.
 5. Propagate ADR/docs updates.
-6. Run full quality gate sequence from repo root with restart-on-fix:
-
-```bash
-pnpm secrets:scan:all
-pnpm clean
-pnpm sdk-codegen
-pnpm build
-pnpm type-check
-pnpm format:root
-pnpm markdownlint:root
-pnpm subagents:check
-pnpm portability:check
-pnpm lint:fix
-pnpm test
-pnpm test:e2e
-pnpm test:ui
-```
-
-If any gate fails, fix and restart the sequence from `pnpm secrets:scan:all`.
+6. Run `pnpm secrets:scan:all`, the one check of this step that neither the
+   hooks nor CI run. Commit and push: the hooks and CI run the gates. Cure every
+   refusal at its cause, then commit or push again.
 
 Migration completion gate:
 

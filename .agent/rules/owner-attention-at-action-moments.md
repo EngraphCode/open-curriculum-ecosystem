@@ -264,9 +264,9 @@ as cards, always") fix the mechanics:
   the decision lenses or is constitutively the owner's; "irreversible" is not
   a survival criterion, because the safety rules demand conservation proof
   before the analysis and then the disposition is forced. The decision matrix
-  is the lenses of `principles.md` §Decision Lenses run with at least the
-  `metacognition` and `reason` skills active (owner, 2026-12-21, relayed by
-  the Director: "running them through the decision lenses with at least the
+  is defined in `principles.md` §The Decision Matrix; for a question to the
+  owner it is run with at least the `metacognition` and `reason` skills active
+  (owner, 2026-12-21, relayed by the Director: "running them through the decision lenses with at least the
   metacognition and reason skills active"). **A question to the owner carries
   its matrix result** (owner-agreed, 2026-12-21): the lens that left it open,
   or why it is constitutively the owner's, and what in the records and the
