@@ -16,7 +16,7 @@
       },
       {
         "in": "example/strategic-plans/more.md",
-        "from": "    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
+        "from": "    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0\n",
         "to": ""
       },
       {
@@ -40,7 +40,7 @@
         "repository": "other"
       },
       {
-        "write": "other/vision.md",
+        "write": "other/planning-vision.md",
         "text": "---\nid: {new4}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new5}\nagreed:\n  - id: {new6}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
       },
       {
@@ -63,7 +63,7 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "version: 01a2b014-6a93-77f4-8dd4-d6185c6c4206\n",
+              "from": "version: 01a2b279-c1e3-7905-8703-bdb00e52e3a2\n",
               "to": "version: draft\n"
             },
             {
@@ -82,7 +82,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "from": "    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
               "to": "    version: 7\n"
             },
             {
@@ -103,7 +103,7 @@
         [
           {
             "in": "example/work-plans/list.md",
-            "from": "version: 01a2b014-6a93-77f4-8dd4-d6185c6c4206\n",
+            "from": "version: 01a2b279-c1e3-7905-8703-bdb00e52e3a2\n",
             "to": "version: draft\n"
           }
         ]
@@ -161,8 +161,8 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "version: 01a2b014-6a93-77f4-8dd4-d6185c6c4206\n",
-              "to": "version: 01a2b014-6a93-724c-83bd-386e2c620104\n"
+              "from": "version: 01a2b279-c1e3-7905-8703-bdb00e52e3a2\n",
+              "to": "version: 01a2b279-c1e3-7f49-89a6-8935f65f1680\n"
             },
             {
               "keep": "version",
@@ -178,8 +178,8 @@
         [
           {
             "in": "example/work-plans/list.md",
-            "from": "version: 01a2b014-6a93-77f4-8dd4-d6185c6c4206\n",
-            "to": "version: 01a2b014-6a93-724c-83bd-386e2c620104\n"
+            "from": "version: 01a2b279-c1e3-7905-8703-bdb00e52e3a2\n",
+            "to": "version: 01a2b279-c1e3-7f49-89a6-8935f65f1680\n"
           }
         ]
       ]
@@ -474,7 +474,7 @@
           },
           {
             "in": "example/delivery-plans/shelf.md",
-            "from": "  - id: 01a2b000-0000-7000-8000-000000000029\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+            "from": "  - id: 01a2b000-0000-7000-8000-000000000029\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
             "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
           }
         ]
@@ -859,7 +859,7 @@
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]
@@ -894,7 +894,7 @@
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "from": "  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]

@@ -5,8 +5,8 @@
         "repository": "another"
       },
       {
-        "write": "another/vision.md",
-        "text": "---\nid: {new1}\nversion: 01a2b014-6a93-7e3b-8241-2f9b3a6b762a\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8241-2f9b3a6b762a\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+        "write": "another/planning-vision.md",
+        "text": "---\nid: {new1}\nversion: 01a2b279-c1e3-779b-8753-641b72cad47b\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b279-c1e3-7349-8753-641b72cad47b\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
       }
     ],
     "a third repository is read": [
@@ -14,7 +14,7 @@
         "repository": "third"
       },
       {
-        "write": "third/vision.md",
+        "write": "third/planning-vision.md",
         "text": "---\nid: {new6}\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new7}\nagreed:\n  - id: {new8}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
       }
     ],
@@ -93,7 +93,7 @@
         "repository": "fourth"
       },
       {
-        "write": "fourth/vision.md",
+        "write": "fourth/planning-vision.md",
         "text": "---\nid: e0000001-0000-7000-8000-000000000001\nversion: 01a2b014-6a93-7e3b-8da6-dbeae72a9d6c\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: e0000001-0000-7000-8000-000000000002\nagreed:\n  - id: e0000001-0000-7000-8000-000000000003\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8da6-dbeae72a9d6c\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
       }
     ]
@@ -464,7 +464,7 @@
             },
             {
               "in": "another/initiatives/lending.md",
-              "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-7561-8280-7c3443f9d747\n",
+              "from": "  - id: b000000a-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b279-c1e3-7628-82e7-aa0718281acf\n",
               "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
             }
           ]
@@ -742,7 +742,7 @@
         },
         {
           "at": [
-            "another/vision.md"
+            "another/planning-vision.md"
           ],
           "changes": [
             {
@@ -756,7 +756,7 @@
               ]
             },
             {
-              "in": "another/vision.md",
+              "in": "another/planning-vision.md",
               "from": "title: The vision of the tool library\n",
               "to": "title: The vision of the tool library\ndecision_records:\n  - id: {new4}\n    record: {record}\n"
             }

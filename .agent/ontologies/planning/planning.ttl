@@ -36,7 +36,7 @@ plan:Vision a owl:Class ;
   rdfs:label "Vision"@en ;
   skos:definition "What a repository is for: standing inspiration and guidance, simple and bold. It holds no bets. It is clear and understandable, and it communicates well with the right audience in the right way."@en ;
   rdfs:subClassOf plan:Plan ;
-  plan:filePattern "^vision[.]md$" ;
+  plan:filePattern "^planning-vision[.]md$" ;
   plan:maxLines 30 ;
   plan:maxCharacters 1500 ;
   plan:maxFrontMatter 1000 .
@@ -1144,7 +1144,7 @@ plan:markOf a owl:ObjectProperty ;
 plan:textMark a owl:DatatypeProperty ;
   dcterms:identifier "01a2b00e-29db-7523-8ac3-84dc857255ea" ;
   rdfs:label "text mark"@en ;
-  skos:definition "Fifteen hexadecimal digits of the SHA-256 of what is stated. For a plan its own `id`, `version` and `agreed` are left out, and its parts are in it. For a part its own `id` is left out, and a part that it holds is there by its id alone."@en ;
+  skos:definition "Fifteen hexadecimal digits of the SHA-256 of what is stated. For a plan its own `id`, `version` and `agreed` are left out, and its parts are in it. For a part its own `id` is left out, and a part that it holds is there by its id alone. A term is there by the word that an author types for it and by its own name in the ontology, without the rest of its address, so a term that only moves to another address changes no mark. The sections count in no order."@en ;
   rdfs:domain plan:MarkOfPart ;
   rdfs:range xsd:string .
 

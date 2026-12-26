@@ -1,6 +1,6 @@
 ---
 id: 01a2b000-0000-7000-8000-000000000009
-version: 01a2b014-6a93-741c-8a84-ae5e081a52c3
+version: 01a2b279-c1e3-7c4f-8e95-f143258325e7
 type: StrategicPlan
 title: The first loans
 state: active
@@ -25,7 +25,7 @@ criteria:
 agreed:
   - id: 01a2b000-0000-7000-8000-00000000000f
     at: 2026-01-06T09:00:00Z
-    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9
+    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0
 ---
 
 # The first loans

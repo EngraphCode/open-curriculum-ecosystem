@@ -14,5 +14,6 @@ WHERE {
   }
   FILTER(?visions != 1)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("The repository `", ?repository, "` has ", STR(?visions), " visions, and a repository has exactly one, in `vision.md`.") AS ?message)
+  BIND(IF(?visions = 0, " The file goes in the folder of plans, and is made from the template `.agent/skills/planning/plan/assets/vision.md`. It stands only once the human engineer has agreed to it, so ask them for it first.", "") AS ?next)
+  BIND(CONCAT("The repository `", ?repository, "` has ", STR(?visions), " visions, and a repository has exactly one, in `planning-vision.md`.", ?next) AS ?message)
 }

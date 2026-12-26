@@ -1,11 +1,11 @@
 {
   "texts": {
-    "shelf agreed": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
-    "strategic plan agreed": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
+    "shelf agreed": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
+    "strategic plan agreed": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0\n",
     "new work for the shelf": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
     "agreed again": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n",
-    "another initiative agreed": "agreed:\n  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-7561-8280-7c3443f9d747\n",
-    "the initiative agreed": "agreed:\n  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-7561-8280-7c3443f9d747\n",
+    "another initiative agreed": "agreed:\n  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b279-c1e3-7628-82e7-aa0718281acf\n",
+    "the initiative agreed": "agreed:\n  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b279-c1e3-7628-82e7-aa0718281acf\n",
     "stages of the book": "checkpoints:\n  - id: {new1}\n    when: after first work plan\n    after:\n      id: {new2}\n      plan: b0000009-0000-7000-8000-000000000018\n  - id: {new3}\n    when: tripwire\n    limit:\n      id: {new4}\n      stopping_criterion: {book-s}\n  - id: {new5}\n    when: before pull request\n    before:\n      id: {new6}\n      pull_request: {new7}\nstages:\n  - id: {new8}\n    place: 1\n    pull_requests:\n      - id: {new7}\n        place: 1\n        work_plans:\n          - id: 01a2b000-0000-7000-8000-00000000fff1\n            plan: b0000009-0000-7000-8000-000000000018\n",
     "why it was dropped": "why: Nobody came.\nreconsider_when: Somebody asks.\n"
   },
@@ -997,7 +997,7 @@
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
+              "from": "    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0\n",
               "to": "    version: 01a2b014-6a93-71e1-8a84-ae5e081a52c3\n"
             },
             {
@@ -1045,33 +1045,33 @@
         },
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
-              "from": "723b-8241-2f9b3a6b762a",
+              "in": "example/planning-vision.md",
+              "from": "7349-8753-641b72cad47b",
               "to": "723b-8e8a-a07c9d880e34"
             },
             {
               "keep": "agreement",
-              "of": "example/vision.md"
+              "of": "example/planning-vision.md"
             }
           ]
         },
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
-              "from": "723b-8241-2f9b3a6b762a",
+              "in": "example/planning-vision.md",
+              "from": "7349-8753-641b72cad47b",
               "to": "723b-8e8a-a07c9d880e34"
             },
             {
               "keep": "agreement",
-              "of": "example/vision.md"
+              "of": "example/planning-vision.md"
             },
             {
               "mainHeldThis": true
@@ -1085,7 +1085,7 @@
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
-              "from": "7561-8280-7c3443f9d747",
+              "from": "7628-82e7-aa0718281acf",
               "to": "7561-856c-924088b2e623"
             },
             {
@@ -1101,7 +1101,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "7fb3-8fe9-83630e3f490b",
+              "from": "7334-82ec-2e7eb86b5631",
               "to": "7fb3-848d-38bbbf6f023d"
             },
             {
@@ -1202,6 +1202,30 @@
               "in": "example/delivery-plans/book.md",
               "from": "{{stages of the book}}",
               "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "ontology": "context.jsonld",
+              "from": "\"priority\": ",
+              "to": "\"urgency\": "
+            },
+            {
+              "stampOntology": true
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "priority: 1\n",
+              "to": "urgency: 1\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/initiatives/borrowing.md"
             }
           ]
         }
@@ -1397,6 +1421,36 @@
             "from": "{{stages of the book}}",
             "to": ""
           }
+        ],
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:forWhom a owl:DatatypeProperty ;",
+            "to": "<https://example.org/ways#forWhom> a owl:DatatypeProperty ;"
+          },
+          {
+            "ontology": "planning.ttl",
+            "from": "plan:ofProperty plan:forWhom ;",
+            "to": "plan:ofProperty <https://example.org/ways#forWhom> ;"
+          },
+          {
+            "ontology": "initiative.ttl",
+            "from": "sh:path plan:forWhom ;",
+            "to": "sh:path <https://example.org/ways#forWhom> ;"
+          },
+          {
+            "ontology": "initiative.ttl",
+            "from": "plan:theChangeWanted plan:forWhom plan:howSeen",
+            "to": "plan:theChangeWanted <https://example.org/ways#forWhom> plan:howSeen"
+          },
+          {
+            "ontology": "context.jsonld",
+            "from": "https://example.org/oce/planning#forWhom",
+            "to": "https://example.org/ways#forWhom"
+          },
+          {
+            "stampOntology": true
+          }
         ]
       ]
     },
@@ -1520,7 +1574,7 @@
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "{{shelf agreed}}",
-              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-09T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-09T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n"
             }
           ]
         },
@@ -1535,7 +1589,7 @@
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "{{shelf agreed}}",
-              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-09T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-09T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n"
             },
             {
               "keep": "agreement",
@@ -1569,7 +1623,7 @@
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "{{shelf agreed}}",
-              "to": "agreed:\n  - id: {new9}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+              "to": "agreed:\n  - id: {new9}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n"
             },
             {
               "in": "example/delivery-plans/shelf.md",
@@ -1589,7 +1643,7 @@
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "{{shelf agreed}}",
-              "to": "agreed:\n  - id: {new9}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+              "to": "agreed:\n  - id: {new9}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n"
             },
             {
               "in": "example/delivery-plans/shelf.md",
@@ -1801,14 +1855,14 @@
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "{{shelf agreed}}",
-              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n"
             },
             {
               "mainHeldThis": true
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
               "to": "{{agreed again}}"
             }
           ]
@@ -1821,14 +1875,14 @@
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "{{shelf agreed}}",
-              "to": "agreed:\n  - id: {shelf-agreed}\n    at: early in January\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n"
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: early in January\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n"
             },
             {
               "mainHeldThis": true
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: early in January\n    version: 01a2b014-6a93-7fb3-8fe9-83630e3f490b\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: early in January\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
               "to": "{{agreed again}}"
             }
           ]
@@ -1886,16 +1940,16 @@
               "mainHeldThis": true
             },
             {
-              "copy": "example/vision.md",
+              "copy": "example/planning-vision.md",
               "to": "example/anew.md",
               "title": "Another vision of the library"
             },
             {
-              "remove": "example/vision.md"
+              "remove": "example/planning-vision.md"
             },
             {
               "move": "example/anew.md",
-              "to": "example/vision.md"
+              "to": "example/planning-vision.md"
             },
             {
               "in": "example/initiatives/borrowing.md",
@@ -2245,7 +2299,7 @@
           },
           {
             "in": "example/strategic-plans/more.md",
-            "from": "    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
+            "from": "    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0\n",
             "to": ""
           },
           {
@@ -2271,7 +2325,7 @@
           },
           {
             "in": "example/strategic-plans/more.md",
-            "from": "agreed:\n  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b014-6a93-71e1-8aa7-53c0d261d2e9\n",
+            "from": "agreed:\n  - id: b0000009-0000-7000-8000-00000000000f\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b279-c1e3-71c2-8827-ec0468e9b3b0\n",
             "to": ""
           },
           {

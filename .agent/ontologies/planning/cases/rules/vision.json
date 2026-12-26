@@ -5,11 +5,11 @@
       "refused": [
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
+              "in": "example/planning-vision.md",
               "from": "repository:\n  id: {repo}\n",
               "to": ""
             }
@@ -17,11 +17,11 @@
         },
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
+              "in": "example/planning-vision.md",
               "from": "repository:\n  id: {repo}\n",
               "to": "repository:\n  - id: {repo}\n  - id: {new1}\n"
             }
@@ -31,7 +31,7 @@
       "twins": [
         [
           {
-            "in": "example/vision.md",
+            "in": "example/planning-vision.md",
             "from": "  id: {repo}\n",
             "to": "  id: {new1}\n"
           }
@@ -43,23 +43,23 @@
       "refused": [
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
-              "from": "agreed:\n  - id: {vision-agreed}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b014-6a93-723b-8241-2f9b3a6b762a\n",
+              "in": "example/planning-vision.md",
+              "from": "agreed:\n  - id: {vision-agreed}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b279-c1e3-7349-8753-641b72cad47b\n",
               "to": ""
             }
           ]
         },
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
+              "in": "example/planning-vision.md",
               "from": "    at: 2026-01-05T09:00:00Z\n",
               "to": "    at: 2026-01-05T09:00:00Z\n    version: {new9}\n  - id: {new1}\n    at: 2026-01-08T09:00:00Z\n"
             }
@@ -69,7 +69,7 @@
       "twins": [
         [
           {
-            "in": "example/vision.md",
+            "in": "example/planning-vision.md",
             "from": "    at: 2026-01-05T09:00:00Z\n",
             "to": "    at: 2026-01-04T09:00:00Z\n"
           }
@@ -81,11 +81,11 @@
       "refused": [
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
+              "in": "example/planning-vision.md",
               "from": "## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n",
               "to": ""
             }
@@ -93,11 +93,11 @@
         },
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
+              "in": "example/planning-vision.md",
               "from": "## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n",
               "to": "## The vision\n\n"
             }
@@ -105,11 +105,11 @@
         },
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
+              "in": "example/planning-vision.md",
               "from": "## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n",
               "to": "## The vision\n\n<!-- to be written -->\n\n"
             }
@@ -119,7 +119,7 @@
       "twins": [
         [
           {
-            "in": "example/vision.md",
+            "in": "example/planning-vision.md",
             "from": "Every household on the street",
             "to": "Each household on the street"
           }
@@ -131,11 +131,11 @@
       "refused": [
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
+              "in": "example/planning-vision.md",
               "from": "title: The vision of the tool library\n",
               "to": "title: The vision of the tool library\npriority: 1\n"
             }
@@ -143,11 +143,11 @@
         },
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
+              "in": "example/planning-vision.md",
               "from": "title: The vision of the tool library\n",
               "to": "title: The vision of the tool library\nkind: new work\n"
             }
@@ -155,11 +155,11 @@
         },
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
+              "in": "example/planning-vision.md",
               "from": "title: The vision of the tool library\n",
               "to": "title: The vision of the tool library\ncriteria:\n  - id: {new1}\n    text: All borrow.\n    proofs:\n      - id: {new2}\n        kind: observation\n        shows: All borrow.\n"
             }
@@ -167,11 +167,11 @@
         },
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
+              "in": "example/planning-vision.md",
               "from": "## The vision",
               "to": "## Who gains\n\nAll.\n\n## The vision"
             }
@@ -179,11 +179,11 @@
         },
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
+              "in": "example/planning-vision.md",
               "from": "title: The vision of the tool library\n",
               "to": "title: The vision of the tool library\nstopping_criteria:\n  - id: {new1}\n    text: Nobody borrows for a year.\n"
             }
@@ -191,11 +191,11 @@
         },
         {
           "at": [
-            "example/vision.md"
+            "example/planning-vision.md"
           ],
           "changes": [
             {
-              "in": "example/vision.md",
+              "in": "example/planning-vision.md",
               "from": "title: The vision of the tool library\n",
               "to": "title: The vision of the tool library\nrequests:\n  - id: {new1}\n    request: {request}\n"
             }
@@ -205,7 +205,7 @@
       "twins": [
         [
           {
-            "in": "example/vision.md",
+            "in": "example/planning-vision.md",
             "from": "title: The vision of the tool library\n",
             "to": "title: The vision of the tool library\nthemes: [lending]\n"
           }

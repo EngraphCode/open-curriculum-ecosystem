@@ -3,8 +3,10 @@
 ## Writing a plan
 
 **First, look for a vision.** Every plan leads up to the vision of its repository, so as long as there is no
-`.agent/plans/tiers/vision.md` in it, no other plan passes the check. Until the owner asks for a vision, write
-[an older node](../../skills/planning/plan/references/older-plans.md), and leave this page.
+`.agent/plans/tiers/planning-vision.md` in it, the check refuses the repository, and no other plan in it passes.
+So where there is none, first ask the owner for a vision: it stands only once they have agreed to it. Work that cannot
+wait for that goes in [an older node](../../skills/planning/plan/references/older-plans.md), which does not make the
+check pass.
 
 You need nothing else on this page to write a plan. A plan is a Markdown file, and a program checks it.
 
@@ -13,7 +15,7 @@ You need nothing else on this page to write a plan. A plan is a Markdown file, a
 
    | Level          | What it is                                    | Template                                                                   | Where the plan goes         |
    | -------------- | --------------------------------------------- | -------------------------------------------------------------------------- | --------------------------- |
-   | Vision         | What the repository is for                    | [`vision.md`](../../skills/planning/plan/assets/vision.md)                 | `vision.md`                 |
+   | Vision         | What the repository is for                    | [`vision.md`](../../skills/planning/plan/assets/vision.md)                 | `planning-vision.md`        |
    | Initiative     | A change that is wanted, and for whom         | [`initiative.md`](../../skills/planning/plan/assets/initiative.md)         | `initiatives/<name>.md`     |
    | Strategic plan | One bet on how to bring that change about     | [`strategic-plan.md`](../../skills/planning/plan/assets/strategic-plan.md) | `strategic-plans/<name>.md` |
    | Delivery plan  | One result that people can use, and its jobs  | [`delivery-plan.md`](../../skills/planning/plan/assets/delivery-plan.md)   | `delivery-plans/<name>.md`  |
@@ -136,7 +138,17 @@ Each plan, record and part has a `plan:MarkOfPart` beside it, with its `plan:tex
 stated and not from how the file is typed, in one way for today and for `plan:onMain`, so a rule finds what changed by
 comparing the two. The version of a plan carries its text mark, and an agreement carries a `plan:agreementMark`,
 which is of all but the `state` and the `requests`. An agreement to a delivery plan that is only named carries a `plan:outlineMark`.
-`--stamp` writes both. The program that runs the cases stamps each plan that a case changes, so a case says only what it
+`--stamp` writes both.
+
+A term is in a mark by its two names: the word that an author types for it, and its own name, which is what follows the
+last `#` or `/` of its address. The rest of the address is not. So the ontology can move to another address, whole or in part, and every agreement stands. **A
+renamed term, a renamed heading, or a word that is given to another term ends every agreement to a plan that has it,**
+but for the state, the requests, the version and the agreement itself, which it does not cover. The human engineer is
+then asked again. The context gives each word its whole address, and each address one word, or it is refused. The
+sections of a page count in no order. What a changed definition does to an agreed plan is not in its mark, so whoever
+reviews the change to the ontology looks for that.
+
+The program that runs the cases stamps each plan that a case changes, so a case says only what it
 changes.
 
 ## Naming a term

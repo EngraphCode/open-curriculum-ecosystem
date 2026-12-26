@@ -156,7 +156,6 @@ function findFaults(): readonly string[] {
     : ['the built plans command does not start with its shebang'];
   accessSync(PLANS, constants.X_OK);
   lay();
-  const withNoPlans = run(PLANS, '--against', 'HEAD');
   layPlans();
   const accepted = run(CASES, '--rule', 'proof-kind');
   putCase(TWIN);
@@ -169,7 +168,6 @@ function findFaults(): readonly string[] {
     ...judge('a root that is a link', check('../linked-root'), 1, FAULT),
     ...judge('a link in a root', check('../with-link'), 2, 'link: '),
     ...stampBeside(),
-    ...judge('the plans command with no plans', withNoPlans, 0, 'This repository has no plans in '),
     ...[PLANS, CASES].flatMap((artefact) => [
       ...judge(`${artefact} --help`, run(artefact, '--help'), 0, 'Usage: '),
       ...judge(`${artefact} --bogus`, run(artefact, '--bogus'), 2, 'Usage: '),

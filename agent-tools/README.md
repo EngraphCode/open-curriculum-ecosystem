@@ -115,8 +115,8 @@ otherwise load the graph engines for every topic. It reads the rules from
 `pnpm agent-tools:build` first. `--help` has the rest.
 
 `pnpm repo-validators:check` runs the same command from source over this
-repository's own plans, in `.agent/plans/tiers`. An error in one fails the check. While that folder holds no plan, it
-says so and passes.
+repository's own plans, in `.agent/plans/tiers`. An error in one fails the check. Without a vision
+there, `planning-vision.md`, it is refused.
 
 The template of each tier of plan, in `.agent/skills/planning/plan/assets`, is
 made from the planning ontology and is not edited by hand: to change its words,
