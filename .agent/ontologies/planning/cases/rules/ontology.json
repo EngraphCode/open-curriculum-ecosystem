@@ -585,7 +585,7 @@
             {
               "ontology": "planning.ttl",
               "from": "# ---------------- the sections of a page\n",
-              "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\n# ---------------- the sections of a page\n"
+              "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
             },
             {
               "stampOntology": true
@@ -713,7 +713,7 @@
           {
             "ontology": "planning.ttl",
             "from": "# ---------------- the sections of a page\n",
-            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\n# ---------------- the sections of a page\n"
+            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
           },
           {
             "ontology": "vision.ttl",
@@ -1068,7 +1068,7 @@
           {
             "ontology": "planning.ttl",
             "from": "# ---------------- the sections of a page\n",
-            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\n# ---------------- the sections of a page\n"
+            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\nplan:colourStays a plan:Staying ; dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089053\" ; plan:ofProperty plan:colour ; plan:staysFrom plan:never ;\n  plan:staysBecause \"It says nothing of what was promised.\" .\n\n# ---------------- the sections of a page\n"
           },
           {
             "ontology": "vision.ttl",
