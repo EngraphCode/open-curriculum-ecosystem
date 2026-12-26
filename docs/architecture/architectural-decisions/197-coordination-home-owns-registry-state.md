@@ -11,7 +11,7 @@ polarity is unchanged here);
 [ADR-177](177-asymmetric-cure-enforcement-in-staging.md) — asymmetric-cure enforcement for
 staging; the per-commit bundle-boundary discipline that this ADR extends to the branch level
 (a feature branch, like a staged bundle, carries exactly its authored content);
-the [commit-skill canonical](../../../.agent/skills/change-custody/commit/SKILL-CANONICAL.md) — in June 2026 its four
+the commit skill, now [commit-and-push](../../../.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md) — in June 2026 its four
 operational moves wrote the shared registries on every commit, and the "collaboration-state
 commit residue exception" it formerly carried is the single-checkout precursor of this decision;
 [PDR-064](../../../.agent/practice-core/decision-records/PDR-064-coordinator-handoff-two-moments.md)
