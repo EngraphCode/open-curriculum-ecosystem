@@ -4,8 +4,6 @@
  * @packageDocumentation
  */
 
-import { setImmediate } from 'node:timers/promises';
-
 import { err, ok, type Result } from '@oaknational/result';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
@@ -71,13 +69,7 @@ function differences(found: ReadonlySet<string>, wanted: ReadonlySet<string>): r
   ].toSorted(inOrder);
 }
 
-/**
- * Lay one set and say, under its name, how what is refused differs from what is wanted.
- *
- * @remarks The query engine gives back the memory of a graph that nothing holds only when the
- * program turns to its next task, and one engine cannot hold the graphs of every set at once. So
- * each set is judged in a task of its own.
- */
+/** Lay one set and say, under its name, how what is refused differs from what is wanted. */
 async function judge(
   name: string,
   changes: readonly Change[],
@@ -85,7 +77,6 @@ async function judge(
   ground: Ground,
   ontologies: Ontologies,
 ): Promise<readonly string[]> {
-  await setImmediate();
   const checked = await checkSet(ground, changes, ontologies);
   const wrong = checked.ok
     ? differences(new Set(checked.value.faults.map(nameOf)), new Set(wanted))

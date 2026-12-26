@@ -1,7 +1,8 @@
 /** Proves that whatever the loader accepts for an address in a plan, the query engine can hold. */
 
 import { loadFrontMatter } from '@oaknational/graph-ingest/front-matter';
-import { openGraph } from '@oaknational/graph-validate';
+import { withGraph } from '@oaknational/graph-validate';
+import { ok, type Result } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { LOADER_WORDS } from './test-helpers/samples.js';
@@ -26,8 +27,8 @@ async function outcomeOf(field: string, value: string): Promise<string> {
   if (!loaded.ok) {
     return 'refused';
   }
-  const graph = openGraph(loaded.value.quads);
-  return graph.ok ? 'held' : graph.error.message;
+  const graph = withGraph(loaded.value.quads, (): Result<string, never> => ok('held'));
+  return graph.ok ? graph.value : graph.error.message;
 }
 
 describe('an address that a plan holds', () => {

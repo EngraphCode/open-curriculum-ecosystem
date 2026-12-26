@@ -13,7 +13,7 @@ export {
   type RelationQuery,
   type Vocabulary,
 } from './derive.js';
-export { openGraph, type OpenGraph } from './open-graph.js';
+export { withGraph, type OpenGraph } from './open-graph.js';
 export { readQuery, type QueryPart } from './query-text.js';
 export type { RuleQuery } from './rule-queries.js';
 export { select, type Row } from './select.js';
