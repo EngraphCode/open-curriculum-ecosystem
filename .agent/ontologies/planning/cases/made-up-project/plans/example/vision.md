@@ -1,19 +1,19 @@
 ---
-id: 01a2b1d5-c527-7f5b-8af7-abb56a1e1be1
-version: 01a2b1d7-4108-7826-85ad-a873fb1f4083
+id: 01a2b1d5-c527-7019-8a76-6f7188f931bd
+version: 01a2b1e1-5100-70df-8c3d-20c884f695b4
 type: Vision
-title: The vision of Twentyways
+title: The vision of Minuteabouts
 repository:
-  id: 01a2b1d5-c527-7490-8608-77e32728584c
+  id: 01a2b1d5-c527-701e-8e7f-800ebf3fd1c7
 agreed:
-  - id: 01a2b1d5-c527-7019-8a76-6f7188f931bd
+  - id: 01a2b1d5-c527-704f-8165-97a80781fb74
     at: 2026-01-05T09:00:00Z
-    version: 01a2b1d7-4108-7d3a-85ad-a873fb1f4083
+    version: 01a2b1e1-5100-74af-8c3d-20c884f695b4
 ---
 
-# The vision of Twentyways
+# The vision of Minuteabouts
 
-Twentyways is a map that shows people what they could enjoy within the time that they want to spend on the way, however they travel. Most maps ask how far a place is, and so hide what a short walk and one bus can reach. This one joins places to go with the open timetables of buses and trains, and shows each place by its minutes. It sells no tickets, plans no long journeys and keeps no record of where anybody went.
+Minuteabouts is a map that shows people what they could enjoy within the time that they want to spend on the way, however they travel. Most maps ask where you are going, and so hide what a short walk and one bus can reach. This one joins places to go with the open timetables of buses and trains, and shows each place by its minutes. It sells no tickets, plans no long journeys and keeps no record of where anybody went.
 
 ## The vision
 
