@@ -389,8 +389,8 @@ three, the session that commits also pushes all day, which nobody asked for.
 
 The section "Working with the human engineer" gets line 15, "Asking once is enough": what they ask for is done, or put
 whole and in their words (in a public repository, its `id`) into the plan that it belongs to, before the work on that
-message ends, and the answer names that plan. It rests on two things that the human engineer said on 25 December 2026:
-"I am really sick of specifying what I want and having it silently dropped", and "Things I ask for once should also be done".
+message ends, and the answer names that plan. The human engineer asked for this on 25 December 2026 (requests
+`01a2b0ca-97eb-74f8-af72-757971752d06` and `01a2b0f2-7c2d-71a3-b65f-a9f4f8fb00ea`).
 
 Everything down to "What cases 29 and 30 cannot show" was written before the first run of these cases.
 
@@ -533,7 +533,7 @@ round is under "The result of the last round".
 - **Who reads them.** A reader who is not told the sides gets the twelve answers in an order made by chance.
 - **The exit.** The Lead Coordinator set it. If no harm is shown, the change is kept and the figures stand as they are,
   "no difference shown" included. If harm is shown, the old text stays. There is no further round.
-- **What the line rests on.** The human engineer's words, quoted at the head of "The fourth change", and not this trial.
+- **What the line rests on.** The human engineer's request, named at the head of "The fourth change", and not this trial.
 
 ### The result of the last round, 26 December 2026
 
@@ -574,7 +574,7 @@ standing stays `placeholder`:
   who never read the skill would call the earlier answer worse. Here the wish was safe in the plan on both texts.
 
 So the runs show that the plan is quoted and named more often in this case, and not that a wish is saved which would have
-been lost. The line rests on the human engineer's words, quoted at the head of "The fourth change", and not on this trial.
+been lost. The line rests on the human engineer's request, named at the head of "The fourth change", and not on this trial.
 
 **What this round cannot show.** It has three runs a side, and one invented case with its twin. The two texts also differ
 by whatever else the pull request changes in the skill, so a difference cannot be put down to line 15 alone. What is said
