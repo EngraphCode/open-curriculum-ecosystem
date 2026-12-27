@@ -68,7 +68,8 @@ git worktree add --no-track .claude/worktrees/<lane> -b <branch> origin/<base>
 ```
 
 `<path>` below is that nested directory, `.claude/worktrees/<lane>`. The owner decided that
-lanes live there: git ignores its contents, every root check tool ignores it, and entering
+lanes live there (2026-09-30): git ignores its contents, every root check tool ignores it, and
+entering
 it never prompts.
 
 `<base>` is the repository's default branch (refreshed with `git remote set-head origin --auto`, then
@@ -93,7 +94,8 @@ riding under the story. Such a pull request has to be closed and made again.
 This step applies to standard and separately provisioned profiles only. In a
 detected ChatGPT Work cloud session, step 0 replaces it completely.
 
-Who is author and who is committer rests on the owner's word: "The human engineer is the
+Who is author and who is committer rests on the owner's word (OCE, 2026-12-22): "The human engineer
+is the
 author, the agent is the committer using the bot credentials". An agent's session holds both, in the
 variables `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` and
 `GIT_COMMITTER_EMAIL`, which its settings give it and which git reads before any

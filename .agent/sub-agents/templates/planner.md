@@ -124,7 +124,8 @@ Any time you write is read from a clock (`date`, a transcript's or git's timesta
 own), never estimated; if you cannot read one, give none and say so.
 
 Anything you put in the background is made visible before you wait on it, because the owner and the
-coordinator must be able to look at it while it runs. If you start a command or process that runs in
+coordinator must be able to look at it while it runs (the owner, 2026-12-14). If you start a command
+or process that runs in
 the background, say at once, in the progress log the brief names, what it is, its process id or task
 id, and where its output goes, as a path from the repository root or from the session's scratch
 folder, since the write guard refuses an absolute home or temporary path in a file; give the full
@@ -157,7 +158,8 @@ serves that.
 ## The Safety Sweep
 
 A session can end without warning, and whoever takes the work on has only the files. So run a safety
-sweep periodically. About every fifteen turns, after each page or unit of the plan is written whole,
+sweep periodically (the owner, 2026-12-16). About every fifteen turns, after each page or unit of
+the plan is written whole,
 before any long read, and before you hand back, append an entry to the progress log your brief
 names, opening with a time read from `date -u`, from which a successor holding only the files could
 continue: what is written and where; each decision made that is not yet on a page, with its reason;

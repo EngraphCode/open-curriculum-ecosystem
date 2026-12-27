@@ -3,7 +3,7 @@
 Read this when the check in step 2 shows a wrong name, or when a session is given its identity for the first time. Part of [the
 `set-up-worktree-lane` skill](../SKILL-CANONICAL.md).
 
-The human engineer's rule: "The human engineer is the author, the agent is the committer using the bot credentials. If I
+The human engineer's rule (22 December 2026): "The human engineer is the author, the agent is the committer using the bot credentials. If I
 run a git command it should use my credentials, agent commands should use the bot credentials". So an agent's commit names the
 person on whose authority the work was done as its author, and the bot as its committer. A person's own commit names that person as
 both. The trailer `Co-Authored-By` names the model.

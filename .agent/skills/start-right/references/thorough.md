@@ -178,11 +178,11 @@ After a change that is not trivial, have it reviewed: `code-expert` first, which
 
 ## Quality Gates
 
-The hooks run the gates, by the owner's decision: light commit, full push. The
+The hooks run the gates, by the owner's decision (2026-10-04): light commit, full push. The
 commit hook runs the light gate, the push hook the full aggregate `pnpm check`,
 the host's product legs inside it, and CI the same legs, or only the Markdown
 gates on a pull request that changes only Markdown (ADR-121). Never run them by
-hand beside the hooks. In the owner's words: "the commit triggers the gates,
+hand beside the hooks. In the owner's words (2026-09-14): "the commit triggers the gates,
 there is no point and a fair amount of cost running the gates separately as well,
 never, ever do that". The sequence is the
 `check` script of the root `package.json`. How a refusal is mended is in the

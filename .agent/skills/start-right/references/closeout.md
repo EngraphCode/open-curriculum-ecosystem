@@ -28,7 +28,7 @@ no checkpoint loses what only its context held.
 
 **A Coordinator's closeout runs before its last records merge**
 ([PDR-064](../../../practice-core/decision-records/PDR-064-coordinator-handoff-two-moments.md)
-§Director-session closeout obligations; owner-standing). At every
+§Director-session closeout obligations; owner-standing, 2026-06-12). At every
 closeout the Coordinator runs `checkpoint` with its full session handoff
 and `graduate`, and runs both before merging the pull request that carries its
 lane's last records, so their writes ride that pull request and do not force a further one.
@@ -38,7 +38,8 @@ other edit (`.agent/sub-agents/roles.md`, Coordinator). This
 adds an ordering and an unconditional `graduate` for the Coordinator; it removes
 nothing from the seats in the table above.
 
-**When a Coordinator may close.** The owner's words: "A Coordinator can close their own lane,
+**When a Coordinator may close.** The owner's words (2026-12-24): "A Coordinator can close their own
+lane,
 but if there is a Lead Coordinator then the closing Coordinator needs sign off from the Lead after
 critical review by the Lead". So, where there is a Lead Coordinator, a Coordinator's session closes
 only when the Lead has reviewed the closeout critically and signed it off. The rest of this

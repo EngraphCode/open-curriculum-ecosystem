@@ -25,7 +25,8 @@ Part of [the `set-up-worktree-lane` skill](../SKILL-CANONICAL.md). Read this whe
   creates a second store and rebinds every tree it installs into. Every default-env pnpm run in
   such a tree then demands a destructive modules purge
   (`ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`).
-  - **Do not auto-confirm that purge with `CI=true`:** the owner has ruled that it is a bypass.
+  - **Do not auto-confirm that purge with `CI=true`:** the owner has ruled that it is a bypass
+    (2026-08-04).
   - **Read `pnpm store path` in the new tree and in the primary,** and surface a difference before
     any purge. The same error can appear with `PNPM_HOME` correct, in a worktree that another seat
     installed. The cause of that is still open: the bypass clears the error, and is not its cure.

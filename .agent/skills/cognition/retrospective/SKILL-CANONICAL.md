@@ -56,7 +56,8 @@ seat-scoped conservation.
    the field-notes archives and the corpus-analysis records, and read how it
    went: the way that seems to follow from the prompt's words may be one that
    already failed. Do not read huge, old notes files whole, one after another,
-   since that can use up your entire context window before the analysis starts.
+   since that can use up your entire context window before the analysis starts (the owner,
+   2026-09-02).
    Read in windows, and write the analysis to a ledger on disk as each window
    is read.
 3. **Build the causal stack, ordered by depth.** Technical root, process

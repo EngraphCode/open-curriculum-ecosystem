@@ -49,7 +49,8 @@ two boards stay cut off from each other.
 
 ## The graph is something we make
 
-The owner's words: *"we need better scoping and better relationships between tickets, that is a
+The owner's words (2026-07-27): *"we need better scoping and better relationships between tickets,
+that is a
 thing we do, not a thing that happens to us."* So give the ticket graph the care that you give to
 code: scoped stories, explicit edges, named homes, and regular curation, so that someone who did
 not write it can find their way.
@@ -73,15 +74,17 @@ not write it can find their way.
   building. Otherwise it is half done, and nobody can see which half.
 - **Milestone homes are proposed to the owner and agreed with them.** Do suggest changes: what is
   ruled out is setting or changing a milestone without their agreement, or leaving a ticket
-  dangling. The owner's words: "Milestones are not mine only, they require my agreement, you can
+  dangling. The owner's words (2026-07-26): "Milestones are not mine only, they require my
+  agreement, you can
   suggest changes".
 - **Put the proposal on a card that says in words what each ticket is about.** A number alone tells
   the owner nothing: "I don't know what MCP-121 is about … you need to complement ticket numbers
   with actual prose".
 - **Work may leave a window only for a named milestone that has a date and carriers.** "Later" is a
-  place and never a state: "we never leave work dangling, never".
+  place and never a state: "we never leave work dangling, never" (the owner, 2026-07-26).
 - **Control surfaces, such as allowlists and gates, are living capabilities and never freezes:** "we
-  want that ability to turn things on and off, not feature freeze, this isn't a CAB". Read milestone
+  want that ability to turn things on and off, not feature freeze, this isn't a CAB" (the owner,
+  2026-07-26). Read milestone
   names and descriptions for the vocabulary of a freeze, and propose better words.
 - **A milestone is simple and can be completed, and reflects a change that is visible outside the
   team.** The owner's words: "milestones should be simple and completable, and they should reflect
@@ -89,7 +92,8 @@ not write it can find their way.
 
 ## The repo holds the knowledge; the ticket holds the work
 
-By the owner's ruling, all information that matters in the long term is recorded in the repo, and not
+By the owner's ruling (2026-07-31), all information that matters in the long term is recorded in the
+repo, and not
 only in tickets, and general work and knowledge stay in the repo. The owner said of one Linear project,
 when submissions were near, that it should hold only what was relevant to them. We read the same for the
 project of any submission.
@@ -118,7 +122,8 @@ still be found.
 ## Relationships — edges are authored, not implied
 
 - **Sequencing lives in blockedBy edges, not in description prose.** Deferred work is legitimate
-  ONLY as an explicit chain. By the owner's ruling, deferrals need "explicit tickets and explicit
+  ONLY as an explicit chain. By the owner's ruling (2026-07-26), deferrals need "explicit tickets
+  and explicit
   sequencing for pick up": for example, the ticket that builds a thing blocks the ticket that
   serves it. "Later" without an edge and a carrier is ignoring, not sequencing.
 - **Every edge answers a question a picker-upper would ask**: what must be true before this
@@ -128,7 +133,8 @@ still be found.
   ticket at the moment of routing, with the thread reference in the ticket and the ticket
   reference in the closed thread — the pair is the audit trail.
 
-Work that spans two projects carries a linked ticket in each, by the owner's ruling: the edge is
+Work that spans two projects carries a linked ticket in each, by the owner's ruling (2026-07-29):
+the edge is
 authored in both, so neither project's board hides the other half.
 
 ## Curation — the standing sweep

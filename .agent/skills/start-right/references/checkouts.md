@@ -11,7 +11,7 @@ command is needed because an install whose lock file has not moved builds
 nothing; `pnpm run postinstall` rebuilds each stale package that agent-tools
 uses, and then agent-tools.
 
-The primary holds the default branch, by the human engineer's decision; a seat
+The primary holds the default branch, by the human engineer's decision (2026-12-11); a seat
 never switches it.
 
 You may find an uncommitted change to a tracked configuration file in the

@@ -29,7 +29,7 @@ Regrounding has TWO legs, and the second is the one skipped.
 
 A proposal reasoned from a summary and memory fragments re-opens decisions
 already made: what looks like a backlog to clear may have been frozen on
-purpose. In the owner's words: "I think you need to spend more time
+purpose. In the owner's words (2026-07-24): "I think you need to spend more time
 understanding the history rather than trying to make sensible guesses about next
 steps". Before any scope proposal or card, cite the governing document read THIS
 session that grounds it; no citation, not ready to propose. And read inherited

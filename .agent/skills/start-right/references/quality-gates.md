@@ -4,7 +4,7 @@ Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this before the f
 
 ## Quality Gates
 
-The hooks are the gates, by the owner's decision: light commit, full push.
+The hooks are the gates, by the owner's decision (2026-10-04): light commit, full push.
 
 - **The pre-commit hook runs the light gate:** the secret scan of what is
   staged, the staged formatting and markdown checks, then the lint of the
@@ -19,7 +19,7 @@ The hooks are the gates, by the owner's decision: light commit, full push.
   type-check, no workspace lint, no product build and no product test.
 
 So commit and push, and let the hooks do the checking. Never run these gates
-before, beside or after a commit or push. In the owner's words: "the commit
+before, beside or after a commit or push. In the owner's words (2026-09-14): "the commit
 triggers the gates, there is no point and a fair amount of cost running the
 gates separately as well, never, ever do that". Running one test file while a
 change is red is development, not a gate run; the ban is on running the suites

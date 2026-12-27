@@ -5,10 +5,11 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
 
 ## The bound on a fold
 
-A fold past ten minutes is a finding, never read as normal. The owner's
-bound: "an HOUR is a ridiculous typical time for a fold,
+A fold past ten minutes is a finding, never read as normal. The owner, 2026-10-10, verbatim: "an
+HOUR is a ridiculous typical time for a fold,
 ridiculous, and a clear signal of a process and engineering failure. 20
-minutes would be somewhat excessive, 10 minutes would be acceptable."
+minutes would be somewhat excessive, 10 minutes would be acceptable. We have a problem with our PR
+approaches and mechanisms".
 
 Know where the time goes. In the folds that were measured, a records-only push
 reached CI two to four minutes after its commit, each vendor review round took
@@ -78,8 +79,8 @@ minutes with nothing done wrong: write down which part took the time. So:
    half the owner's ten-minute bound before the ready-mark. It is bounded
    to the fold's own diff
    (`git diff origin/<default>...HEAD --stat`), and its
-   slips are cured in one push before the ready-mark (the owner's decision, on the
-   proposal for this shape of the pass). Brief it with the finding
+   slips are cured in one push before the ready-mark (the owner's decision of 2026-10-10). Brief it
+   with the finding
    classes of the last three folds, from the reviews on their pull requests, and
    with these seven:
    - stale state that a successor would act on;

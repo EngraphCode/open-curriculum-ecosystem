@@ -113,7 +113,8 @@ obstacle, the end), each line opening with a time read from `date -u`, and commi
 before each push and before you hand back.
 
 Anything you put in the background is logged before you wait on it, because the owner and the
-coordinator must be able to look at it while it runs. When you start a command or process that runs
+coordinator must be able to look at it while it runs (the owner, 2026-12-14). When you start a
+command or process that runs
 in the background (a push, a gate, a watch on checks, a monitor), write one log line at once with
 what it is, its process id or task id, and where its output goes, as a path from the repository root
 or from the session's scratch folder, since the write guard refuses an absolute home or temporary
@@ -178,7 +179,8 @@ spots: the coordinator starts each check you ask for in your report.
 ## The Safety Sweep
 
 A session can end without warning, and whoever takes the work on has only the files. So where the
-brief says the job is long or that others rely on its output, run a safety sweep periodically. About
+brief says the job is long or that others rely on its output, run a safety sweep periodically (the
+owner, 2026-12-16). About
 every fifteen turns, after each page or unit of work is written whole, before any long read, and
 before you hand back, append an entry to your progress log, opening with a time read from `date -u`,
 from which a successor holding only the files could continue: what is written and where; each

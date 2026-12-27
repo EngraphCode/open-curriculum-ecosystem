@@ -11,10 +11,10 @@ description: "Fold the coordination branch to main, or cut one by its minted nam
 
 ## Applicability
 
-Fold the live coordination branch to main — the full ceremony: ownership-aware dirty-file sweep, merge main in with a stale-capture probe, bot fold PR carrying the product-gravity line and the fold entry, full-condition merge, retirement of the folded branch, word to every other live seat, and a checkpoint-not-closeout loss scan. No successor is cut at the fold: the next branch is cut, in a worktree, when a session has records and no branch of work to put them on (the owner's decision). Invoked when the 72-hour trigger is reached and folding now makes sense, at owner word ("fold", "converge the coordination branch"), or before any boundary that needs the coordination record durable on main.
+Fold the live coordination branch to main — the full ceremony: ownership-aware dirty-file sweep, merge main in with a stale-capture probe, bot fold PR carrying the product-gravity line and the fold entry, full-condition merge, retirement of the folded branch, word to every other live seat, and a checkpoint-not-closeout loss scan. No successor is cut at the fold: the next branch is cut, in a worktree, when a session has records and no branch of work to put them on (the owner, 2026-12-23). Invoked when the 72-hour trigger is reached and folding now makes sense, at owner word ("fold", "converge the coordination branch"), or before any boundary that needs the coordination record durable on main.
 
 **When to fold.** Seventy-two hours after the cut, decide whether to fold now, and say on the message stream which. It is a trigger and no
-deadline (the owner: "that is just a trigger, it can rotate earlier if that makes sense, later if that would enable more
+deadline (the owner, 2026-12-01: "that is just a trigger, it can rotate earlier if that makes sense, later if that would enable more
 important work to be prioritised").
 
 - **Earlier,** where the branch carries much work or its records are needed on the default branch. **Later,** where more important work
@@ -56,7 +56,7 @@ dirty at that moment, as [precondition 2](references/fold-start.md) says.
 **Code never goes straight onto this branch,** however small it is and however sure you are. It enters only on another branch, by a pull
 request in which somebody else reviews it before the merge. Code is source, workflows, hooks, settings kept as code, changed versions
 of dependencies, and anything that runs or affects the checks. The test is "is this code?", and never "am I confident?": an author's
-own check is not a review. The owner's rule: "Do not allow code into this repo without a first hand review, not ever".
+own check is not a review. The owner's rule (2026-07-25): "Do not allow code into this repo without a first hand review, not ever".
 Code found there already is taken out at once by `git revert`, and comes back by a pull request of its own.
 
 **The branch carries shared coordination-home state only** — fleet state, doctrine and

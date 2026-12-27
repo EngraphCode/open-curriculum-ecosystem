@@ -71,7 +71,7 @@ push. When a foreign index lock appears in the coordination worktree, read
     contexts the door reads, each vendor round, the merge, every interval in
     minutes from the ready-mark). A sense of how long the push gate took can be
     wrong by a factor of three. The owner's bound
-    on a fold is ten minutes of wall time: where the fold
+    on a fold is ten minutes of wall time (the owner, 2026-10-10): where the fold
     passed it, put the line in the field notes with what held the fold up, in
     the seat's next records, on the branch of its work. A
     broadcast filled from a template by substitution is re-read whole

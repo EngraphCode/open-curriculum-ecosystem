@@ -92,7 +92,7 @@ watcher, where the team arms one, and the state of that working tree and its `HE
 lock file. It acts on what it sees, or does nothing.
 Every other commit is made by a lane in its own worktree.
 
-That seat also owns **coordination-substrate hygiene** (owner direction):
+That seat also owns **coordination-substrate hygiene** (owner direction, 2026-05-23):
 tracked memory-state files not under another agent's open claim
 are committed opportunistically when tree-green permits and no
 higher-priority cycle waits. They have no other owner; without that

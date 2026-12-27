@@ -2,7 +2,7 @@
 
 Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this in the cases that step 7 of the reading order names, before the first edit.
 
-A goal that is stated can be finished. In the owner's words: "you are working on
+A goal that is stated can be finished. In the owner's words (2026-10-02): "you are working on
 a bounded task, not open ended, we must always understand the goal so that we
 are able to finish". So every seat, the Coordinator included, states the landing
 target and the finish condition in its first message, arms processes only for
@@ -11,7 +11,7 @@ the gates on that path and stops them at the finish.
 Before a lane starts, it carries its completion criterion, its sizing (files,
 commits, pushes, hours) and the ratified decision or owner word it serves. One
 that lacks any of the three is routed to the Coordinator with the gap named. The
-owner asks for this of all work: "NOTHING should be worked on without clear
+owner asks for this of all work (2026-10-02): "NOTHING should be worked on without clear
 completion criteria, sizing, and an unambiguous and provable statement of how it
 provides ratified value. Run a fully Cricket suite". The Cricket panel runs on
 the seat's plan at seating and after each re-plan (`cricket` §When to call the
@@ -95,7 +95,7 @@ Before new work starts, read the work-in-progress count:
 [the work-in-progress limit](../../change-custody/pr-lifecycle/references/phase-7-merge-ready.md), the bullet **The work-in-progress limit**.
 
 Research holds a **protected floor** under this ordering (the owner's standing
-guidance, "with some flex"): speculative research comes
+guidance, 2026-07-25, "with some flex"): speculative research comes
 after bugs and features, but practice/meta research — the
 improve-how-we-improve loop — keeps a protected minimum share of
 attention, because a pure strict ordering starves the meta-level

@@ -32,7 +32,7 @@ summary too. A guess that is copied from text to text without its mark soon read
 - **Take the likely state as given, then make one light check** of the fact that matters most. Full proof is for what is new, risky or
   cannot be undone.
 - **What an agent that you started reports is checked in full:** "The work and claims of all subagents MUST be verified by you,
-  yourself" (the human engineer). Read each figure, `file:line` and state again at its source before it enters a
+  yourself" (the human engineer, 29 September 2026). Read each figure, `file:line` and state again at its source before it enters a
   record or a message, and mark the rest `[unverified]`.
 - **A fetch comes before any word about the remote.**
 - **Tell the human engineer a fact only after you have seen it yourself.** Before a ruling, a routing, an archiving, the closing of a

@@ -46,7 +46,7 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
   violation the gate must catch, watch it go red, restore byte-exact.
 - **A wave of several PRs**: base every pull request on the default branch,
   since the merge tool cannot merge a stack. That is a Director's ruling, later
-  than the owner's sanction of stacks "where appropriate"; follow it until the
+  than the owner's sanction of stacks "where appropriate" (2026-08-11); follow it until the
   owner has settled the two. The pull requests merge one at a time. Where the
   next one then needs the default branch, merge it in, never rebase: its tip
   moves, so settle and count it again before it merges.

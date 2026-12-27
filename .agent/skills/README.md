@@ -1,7 +1,7 @@
 # The Practice Skills Corpus
 
-`.agent/skills/` is the Practice skills corpus, by the human engineer's
-decision: skills about creating this repository, its contents and
+`.agent/skills/` is the Practice skills corpus, by the human engineer's decision (2026-08-02):
+skills about creating this repository, its contents and
 mechanisms, and enabling future mechanisms — not about the host's
 product content (in OCE, pedagogy and curriculum content). "Practice
 skills corpus" is its name in our texts; the path stays `.agent/skills`.
@@ -46,7 +46,7 @@ concern — cognition, change-custody, knowledge, orientation, planning,
 specification, domain-craft, and so on);
 the generated platform adapters stay flat. Grouping helps the people and
 agents who look for a skill here, and flat listings suit the adapters and
-the runtime. The human engineer has decided this: "I want
+the runtime. The human engineer has decided this (2026-08-07): "I want
 skills grouped by concern, at least in the core skills definitions, the
 vendor specific projections can remain flat. That is a user decision and I
 have made it, no debate required".
@@ -72,7 +72,7 @@ corpus it means. Three share the word and nothing else, and a mix-up gives a
 sweep, a review or a set of evals the wrong scope:
 
 - **The Practice skills,** here in `.agent/skills`. The human engineer said of
-  the work on them: "the current skills lane is ONLY about the Practice skills,
+  the work on them (2026-08-17): "the current skills lane is ONLY about the Practice skills,
   it is not about the user facing skills". We read "finish the skill work" and
   "all Practice skills have evals" the same way: they range over
   `.agent/skills` alone.
@@ -81,7 +81,7 @@ sweep, a review or a set of evals the wrong scope:
   package, built and released from oaknational/oak-ai-plugins. Their earlier
   history is in this repository, up to release v1.186.0. The Claude plugin is
   for any Claude host, so never call it "the Claude Code plugin": the human
-  engineer decided this too.
+  engineer decided this too (2026-09-17).
 - **Third-party skills that a vendor manages,** installed by the host's
   vendored-skills installer (OCE's `skills` script) into `.agents/skills`, after
   the security review that `author-skills` asks for.

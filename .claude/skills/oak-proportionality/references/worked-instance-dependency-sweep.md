@@ -20,9 +20,11 @@ an update into a security engagement that nobody asked for:
 
 - **At the ask.** The work ends when the dependencies are updated.
 - **At the product's own threat model.** The product puts free educational material in the hands of
-  teachers. An update of its dependencies is no overhaul of settled architecture.
+  teachers. An update of its dependencies is no overhaul of settled architecture (the owner,
+  2026-07-25).
 - **With one sentence for each alarming find,** sent to its home and never opened as a lane. One
   that does harm now is told at once, as the skill says.
 
 The same measure holds once a landing is in reach. A further edit to its records earns a cycle only
-if it changes what a successor would do: a wrong fact does, a pointer or a heading's date does not.
+if it changes what a successor would do: a wrong fact does, a pointer or a heading's date does not
+(the owner, 2026-09-02).

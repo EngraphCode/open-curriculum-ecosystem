@@ -28,7 +28,8 @@ malformed question sizes the wrong thing.
 
 ## Loop Dynamics
 
-These principles, which the owner ratified, lie beneath every iterative loop this estate runs:
+These principles, which the owner ratified (2026-07-27), lie beneath every iterative loop this
+estate runs:
 exploration movements, review rounds, cure cycles.
 
 - **State and dynamics are separate disciplines.** An artefact's correctness is a state question;

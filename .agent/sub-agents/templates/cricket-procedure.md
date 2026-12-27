@@ -152,7 +152,7 @@ this sweep is skipped.
 
 **Step 3b — Frame audit.** The four questions judge the work inside the frame; this step
 judges the frame, since work can be faultless inside a frame that has dropped half of the goal.
-In the owner's words: "Crickets judge in the frame provided, we need them to also judge the frame itself".
+In the owner's words (2026-09-24): "Crickets judge in the frame provided, we need them to also judge the frame itself".
 Using only the `SOURCES:` block, the Step-2 SOURCES list and the `READING:` block:
 
 - **No sources**: if no `SOURCES:` block is supplied, or it quotes nothing, write

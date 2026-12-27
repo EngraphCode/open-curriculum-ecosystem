@@ -65,7 +65,7 @@ either survives the change or is named as removed, with the reason; a check surv
 change is rejected (Step 3). What the system already does, somebody may rely on, and a proposal
 that leaves it out in silence takes it away without anybody choosing that. So an omission bears the
 burden of proof: ask the proposal to show why the capability can go, and never leave it to others to
-show why it should stay.
+show why it should stay (the owner, 2026-07-29).
 
 For production the owner has already answered (29 July 2026): "Sentry, Posthog, Elasticsearch and
 all third party integrations need to keep working in the production instance". We read this so: a

@@ -23,7 +23,8 @@ reviewers and first-hand reads, never at the panel.
 Every seat returns two verdicts: one on the work inside the frame (ON-TRACK, DRIFTING or
 WRONG-PRIORITY) and one on the frame itself (SOUND, NARROWED or CONTRADICTED). A frame the
 invoker writes carries the invoker's model of the goal, and a panel that judges only inside
-it cannot see a goal read in the wrong direction. In the owner's words: "Crickets judge in the
+it cannot see a goal read in the wrong direction. In the owner's words (2026-09-24): "Crickets judge
+in the
 frame provided, we need them to also judge the frame itself". If you work on one direction of a
 two-way goal and your frame names only that one, most work verdicts can be ON-TRACK, and a
 DRIFTING may only reorder the work inside your frame. Asking more often does not help; the frame
@@ -44,7 +45,8 @@ The standing active-seat trigger is a real cycle or action boundary. Run both st
   `ON-TRACK` if the refutation fails; likewise try to refute that the frame carries its
   sources, then concede `SOUND`.
 
-The full panel runs on the seat's plan at seating and after each re-plan. The owner's standard is
+The full panel runs on the seat's plan at seating and after each re-plan. The owner's standard
+(2026-10-02) is
 "NOTHING should be worked on without clear completion criteria, sizing, and an unambiguous and
 provable statement of how it provides ratified value."
 
@@ -75,7 +77,7 @@ Do not call Cricket when:
 Role names describe the method and effort, not a vendor or an invented specialism — a role
 name is a deliberately lossy label. The full binding is the per-platform mapping below:
 base template + model + effort. The mapping is the authority for interpreting any recorded
-run (the owner's ruling: while the experiment is measuring and reflecting, clarity
+run (the owner's ruling, 2026-08-01: while the experiment is measuring and reflecting, clarity
 beats an evocative name); verify it against the platform adapter files (`.claude/agents/`,
 `.codex/agents/`) when amending either side. The judgement roles execute
 the same canonical judgement template; the smallest model executes the compiled procedure.
@@ -143,13 +145,14 @@ On Claude, run the four registered Cricket roles as a panel:
    file into scratch and cites the scratch path: a role with only `Read` cannot resolve a ref,
    and may read the older working-tree copy and call a true citation false.
 
-Label every dispatch and every tally row by the dual scale (the owner's ruling), so a reader sees
+Label every dispatch and every tally row by the dual scale (the owner's ruling, 2026-09-13), so a
+reader sees
 model power beside effort: `Cricket judgement: highest power, low effort, <stance> frame`
 (opus), `highest power, medium effort` (opus), `mid power, high effort` (sonnet), and `Cricket
 procedure: lowest power, xhigh effort, compiled procedure, <stance> frame` (haiku).
 
 A return that has not arrived by one cadence is UNDELIVERED. Never report it as in progress or
-"still running": whoever reads that waits for a verdict that may never come.
+"still running": whoever reads that waits for a verdict that may never come (the owner, 2026-09-07).
 
 ## Codex dispatch
 
@@ -190,12 +193,13 @@ shared-runtime admission failure. Never silently replace it with Sol, Terra, or 
 - Adopt only findings that are correct, relevant to the current story, and proportionate.
   Route adjacent valid work instead of expanding the current loop.
 - Two legs that agree are a verdict; on any opposite pair from a reduced suite, the remaining
-  legs of the full suite run before either verdict is acted on. In the owner's words: "when
+  legs of the full suite run before either verdict is acted on. In the owner's words (2026-10-04):
+  "when
   we run a reduced Cricket suite and they give opposite results, follow up with the remainder
   of the full Cricket suite".
 - A question that survives the lenses goes to the owner through your Coordinator where there is
   one, and through the Lead Coordinator where one runs, as a card and, when they may be away, as
-  a push notification of one line.
+  a push notification of one line (the owner, 2026-10-04).
 - In a team session, send a split panel to your Coordinator with the complete verdicts and
   evidence. In a standalone session, surface the split to the user at the decision boundary.
 - Finish with a concise synthesis: convergence, divergence, accepted redirection, rejected

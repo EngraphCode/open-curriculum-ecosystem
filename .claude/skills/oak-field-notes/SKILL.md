@@ -51,7 +51,8 @@ question is a good note too.
 ## When to Look in the Notes
 
 Do not read `.agent/memory/active/field-notes.md`, the recent session log, at the start of a session:
-the human engineer decided this. Search it for the tool, file or message in question when something
+the human engineer decided this (2026-12-25). Search it for the tool, file or message in question
+when something
 surprises you, and before you try again what went wrong before.
 
 A lesson that every session needs is therefore not safe here: `graduate` moves it to the text or check
@@ -105,7 +106,8 @@ fitness target or limit are:
 Capture is sacred; fitness is a signal that consolidation or
 graduation is overdue, never a signal to write less.
 
-In the human engineer's words, where "napkin" is an older name for the field notes: "writing to the
+In the human engineer's words (2026-04-29), where "napkin" is an older name for the field notes:
+"writing to the
 napkin, distilled, and similar records of shared state is NEVER
 blocked by fitness function limits, the rule is to ALWAYS preserve
 knowledge, and then flag that the file needs follow-up attention;
@@ -191,7 +193,7 @@ next session:
   `### Skill use`
   ([`skill-use-evidence.md`](../../../.agent/skills/references/skill-use-evidence.md)
   §Judging effect).
-- **Loss-scan and metaloss findings** (the owner's standing rule):
+- **Loss-scan and metaloss findings** (the owner's standing rule, 2026-07-07):
   written HERE, never chat-only, preferably at occurrence — the full
   doctrine lives in step 6e.2 of
   [`session-handoff`](../../../.agent/skills/checkpoint/references/session-handoff.md).

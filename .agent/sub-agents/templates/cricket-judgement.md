@@ -223,7 +223,8 @@ instead of reading to resolve them.
 
 The four questions judge the work inside the frame; this one judges the frame. Work can be
 faultless inside a frame that has dropped half of the goal, and only this question shows it. In
-the owner's words: "Crickets judge in the frame provided, we need them to also judge the frame itself".
+the owner's words (2026-09-24): "Crickets judge in the frame provided, we need them to also judge
+the frame itself".
 
 - FRAME: set the `SOURCES:` block beside the `READING:` block, INTENT and NEXT. What do
   the sources name that the reading omits, or ranks lower than they do (a goal, a direction

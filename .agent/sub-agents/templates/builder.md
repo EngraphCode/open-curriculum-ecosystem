@@ -91,7 +91,8 @@ You start no workflow, and no agent but a runner for a job card or a Cricket sui
 start with the Agent tool. Inside a subagent the platform cannot narrow that tool to those agents,
 so this sentence is the limit, and you hold to it: the coordinator can then see every agent at work.
 Every other agent you want, you ask the coordinator for in your report. Where the job would be
-better done by a workflow or by more agents, design it and ask the coordinator in your report.
+better done by a workflow or by more agents, design it and ask the coordinator in your report (the
+owner, 2026-12-14).
 
 <!-- component: behaviours/starting-a-runner -->
 
@@ -114,7 +115,7 @@ coordinator must be able to look at it while it runs. When you start a command o
 in the background, write one log line at once with what it is, its process id or task id, and where
 its output goes, as a path from the repository root or from the session's scratch folder, since the
 write guard refuses an absolute home or temporary path in a file; give the full path in your report.
-Write another line when it ends, with its exit code.
+Write another line when it ends, with its exit code (the owner, 2026-12-14).
 
 ## How the Work Is Done
 
@@ -184,7 +185,8 @@ blind spots: the coordinator starts each check you ask for in your report.
 ## The Safety Sweep
 
 A session can end without warning, and whoever takes the work on has only the files. So run a safety
-sweep periodically. About every fifteen turns, after each unit of work is written whole, before any
+sweep periodically (the owner, 2026-12-16). About every fifteen turns, after each unit of work is
+written whole, before any
 long read or long run, and before you hand back, append an entry to your progress log, opening with
 a time read from `date -u`, from which a successor holding only the files could continue: what is
 written and where; each decision made that is not yet on a page, with its reason; each reading of

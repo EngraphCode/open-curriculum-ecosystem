@@ -38,8 +38,8 @@ below keep the fast lanes from hollowing out the record.
 | Canonical STATE, which the stream announces but never stores: an active work claim (the claims CLI → `active-claims.json`, with a stream announcement where required), a structured async decision (`conversations/`), an unresolved owner-facing case (conversation + `escalations/`) | **The state surface + a stream event** |
 | Cross-session narrative continuity, a durable multi-session hand-off, structured evidence for a decision, specialist review, or a question only the owner can answer | **Not a delivery lane** — route per the [canonical card](../../../.agent/memory/executive/agent-collaboration-channels.md): thread record, decision thread/sidebar, reviewer dispatch, or an owner card |
 
-The test that separates the first row from the next two, in the owner's words
-("for quick questions it makes sense to use the native inter-agent communication, for anything
+The test that separates the first row from the next two, in the owner's words (2026-09-03: "for
+quick questions it makes sense to use the native inter-agent communication, for anything
 that might eventually be or lead to institutional knowledge, the comms and ARC systems are
 appropriate"): ask whether the content could become, or lead to, institutional knowledge. A
 quick question, an ack, a nudge that a record has landed — s2s. A boundary, a split, a
@@ -51,7 +51,7 @@ When in doubt the content is knowledge-bearing. Prediction (PDR-130): with this 
 SHA-bearing fact or ruling relay travels s2s-only within the review window; if a later seat has
 to reconstruct one from a peer's transcript, the test is not biting and the s2s row narrows.
 
-The cost side of the same choice, in the owner's words ("native s2s comms are
+The cost side of the same choice, in the owner's words (2026-09-13: "native s2s comms are
 much, much faster and cheaper and efficient that Practice comms for communication, Practice
 comms on the other hand preserve history and knowledge and institutional understanding which
 is bought with expensive ceremony, Arc channel comms are in-between but really only have the
@@ -109,7 +109,7 @@ When two live seats share a first name, everybody writes the full display name o
 
 1. **Sanctioned s2s uses** — unblocking pings, short questions and
    acks, stream/ARC nudges, between live Claude seats. Encouraged,
-   by the owner's word. Dialogue between two live Claude seats goes
+   by the owner's word (2026-08-11). Dialogue between two live Claude seats goes
    here too.
 2. **The mirroring obligation.** Any s2s content carrying a decision,
    ruling, routing, or claim another agent may act on is mirrored to
@@ -148,7 +148,7 @@ When two live seats share a first name, everybody writes the full display name o
 
 The test for a peer message is usefulness to the receiver: it changes what they
 would do, or tells them something the artefact does not already show. In the
-owner's words: "do you really need to spend time and tokens informing
+owner's words (2026-09-24): "do you really need to spend time and tokens informing
 another agent that a file got bigger? … tools like git don't need 'telling'",
 and "it is also reasonable to send information to a fellow agent, sometimes
 that is important and is neither a question not a request, but it should be

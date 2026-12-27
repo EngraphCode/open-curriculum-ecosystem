@@ -36,7 +36,7 @@ Any of:
 
 Read-only looks at such an estate — mining, verification sweeps,
 estate-state checks that write and register nothing — do not fire
-this skill (the owner's ruling: the protocols are for
+this skill (the owner's ruling, 2026-07-08: the protocols are for
 collaboration, an enhancement, never a blocker on reading files). The
 moment a read-only session decides to write, register, or claim, the
 ceremony fires before that first action.

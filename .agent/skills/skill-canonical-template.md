@@ -228,8 +228,8 @@ placeholder that is edited, or rerun to support a change, is replaced and not
 patched.
 
 Correcting only a typing slip or a broken link, where nothing the skill tells
-an agent to do changes, needs no run and no new evals: the human engineer decided
-this. A renamed file or a wrong fact about a tool counts as such a fix only
+an agent to do changes, needs no run and no new evals: the human engineer decided this (24 December
+2026). A renamed file or a wrong fact about a tool counts as such a fix only
 where no act changes; that part is our reading of their answer. The pull request
 says that nothing an agent does has changed, and the reviewer checks it by
 comparing the two texts.

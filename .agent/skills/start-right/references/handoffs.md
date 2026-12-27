@@ -19,7 +19,7 @@ plus claim adoption; an at-rest lane hands over tracked-surfaces-only
 with no claim to adopt.
 
 **Context readings never stop a seat** (PDR-063 §Context readings
-never stop a seat, which governs; the owner's word to every seat).
+never stop a seat, which governs; the owner's word to every seat, 2026-09-25).
 A seat works through every threshold with its records
 current. An owner-called compaction gets the drill and resumes on the
 owner's word; a platform compaction gets no drill, and the seat

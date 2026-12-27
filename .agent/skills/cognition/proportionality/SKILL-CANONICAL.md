@@ -56,7 +56,8 @@ records pass) are meta-work: the instrument axis reads them as too heavy for the
 
 ### Step back and be sensible
 
-The owner's own phrasing of the instrument axis is "please remember: step back and be sensible."
+The owner's own phrasing of the instrument axis (2026-07-19) is "please remember: step back and be
+sensible."
 Checking can grow heavier than the thing it checks, and what was asked for then gets less care
 than the apparatus around it. Standing mandates and effort flags license scale; they never
 require it.
@@ -150,13 +151,15 @@ names as a real defect.
   [PDR-132](../../../practice-core/decision-records/PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md)
   owns the round budget and binds it at authoring time.
 - **Absorbing adjacent findings** — `pr-lifecycle`'s two-class disposition ruling,
-  which the owner ratified, owns the in-flight recovery: CLASS F cures in the PR, CLASS P
+  which the owner ratified (2026-07-25), owns the in-flight recovery: CLASS F cures in the PR, CLASS
+  P
   is replied to with its owning ticket (on the Engraph fork, the dated row
   [`ticket-management`](../../planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
   gives in its place) and resolved without growing the diff. Its general
   form is
   [`concept-exploration`](../concept-exploration/SKILL-CANONICAL.md) §Loop Dynamics,
-  also ratified by the owner, which binds every iterative loop: work the current story does
+  also ratified by the owner (2026-07-27), which binds every iterative loop: work the current story
+  does
   not require is routed to a named home, never absorbed, and **individual validity is not
   sufficiency** — correct, relevant, and proportionate are separate conjuncts, tested
   separately.
@@ -174,7 +177,7 @@ names as a real defect.
   public service gets it, a private instrument does not. An editor for one person's own use needs
   only to let them read a text and change it; holding it to a public service's accessibility
   requirements wastes their time, their money and your attention. When they say a thing is SIMPLE,
-  the measure is what they must attend to, never the estate's doctrine.
+  the measure is what they must attend to, never the estate's doctrine (the owner, 2026-10-08).
 
 **When a domain instance exists, run it, and check that it is really running.** This skill does not
 substitute for the mechanical instrument; it is the reason to reach for one, and the fallback when

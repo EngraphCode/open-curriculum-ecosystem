@@ -168,7 +168,7 @@ n=2 owner-visible mode, explicit owner opt-in aside), and the right move is
 to propose dissolving it yourself rather than waiting for the owner to make
 the call. The trigger is the WORK SHAPE, not the calendar: when the
 remaining work serialises onto one seat, the other proposes its own
-dissolution before the owner has to, because by then, in the owner's words,
+dissolution before the owner has to, because by then, in the owner's words (2026-09-03),
 "the overhead of coordinating two agents is greater than the benefit".
 
 If multiple viable routes remain, use a bounded proposal:

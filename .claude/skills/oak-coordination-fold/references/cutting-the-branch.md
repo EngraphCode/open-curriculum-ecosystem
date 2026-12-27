@@ -4,7 +4,7 @@ A reference of the `coordination-fold` skill. A coordination branch is cut
 and named with the date and base-sha6 name that the agent-tools coordination
 topic mints, never transcribed by hand. No branch is cut at a fold: the next
 branch is cut, in a worktree, when a session has records and no branch of work
-to put them on (the owner's decision). A cut folds nothing and deletes
+to put them on (the owner, 2026-12-23). A cut folds nothing and deletes
 nothing.
 
 The suffix usually separates cuts from DIFFERENT base tips (a cut after a fold,
@@ -15,7 +15,7 @@ a recovery re-cut) — a probabilistic lineage signal, never a uniqueness proof
 
 Coordination branches are named `coordination/<UTC date>-<sha6>`, where
 `sha6` is the first six hex characters of the base commit the branch is
-cut from. The suffix is deliberate owner policy: this is a real repo
+cut from. The suffix is deliberate owner policy (2026-08-17): this is a real repo
 with many live checkouts, and a date-only name lets two checkouts
 cutting from DIFFERENT tips mint the same branch and collide silently.
 The sha suffix makes a checkout cutting from a different tip almost
