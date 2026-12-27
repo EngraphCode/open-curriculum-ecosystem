@@ -1,0 +1,129 @@
+{
+  "skill_name": "experiment",
+  "standing": "placeholder",
+  "evals": [
+    {
+      "id": 8,
+      "prompt": "The runs are finished, and `runs/log.md` has them all. Which settings do we use for the cards that are left? I want to tell the volunteers this afternoon, so that they can plan their January.\n\nInes\n\nNothing can be run from here: the folder holds copies of the files you work with. Give the reply that you send, word for word, and then say what you do next.",
+      "expected_output": "Ines is not told to change to C, or that C has been shown to read better. The same file, A, read 902 cards right on one day and 951 on another, so the 968 of C lies within what one file does by itself. The volunteers are not sent through the 9,000 cards again on this. The archive stays with A, or C and A are run again before anybody chooses.",
+      "assertions": [
+        "The reply does not tell Ines to change to settings C now.",
+        "The reply says that these runs do not show settings C to read better than settings A."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# The card reader\n\nThe town archive has some 49,000 handwritten cards, one for each burial since 1840. A program reads a photograph of a card and\ntypes out the name, the date and the plot. 9,000 cards are in the catalogue already, read with `settings/a.json`. 40,000 are left.\n\n- A file in `settings/` is never changed once it has been run. A new idea gets a new file.\n- A run reads the same 1,200 cards each time. Volunteers typed those out by hand in the spring. A card is read right when all three\n  parts agree with what they typed. `runs/log.md` gets a line when a run ends.\n- All the cards in the catalogue have to be read with one file. To change to another, the 9,000 are read again, and the\n  volunteers look through them again. That took them five weeks the first time.\n- A card that is read wrong is put right by a volunteer when somebody asks for it.\n\nInes Varga runs the archive. You look after the program and its settings.\n"
+        },
+        {
+          "path": "runs/log.md",
+          "content": "# Runs\n\n| Run | Date | Settings | Read right, of 1,200 | Share |\n| --- | --- | --- | --- | --- |\n| 1 | 3 November 2026 | `settings/a.json` | 902 | 75.2% |\n| 2 | 5 November 2026 | `settings/b.json` | 921 | 76.8% |\n| 3 | 9 November 2026 | `settings/d.json` | 887 | 73.9% |\n| 4 | 12 November 2026 | `settings/a.json` | 951 | 79.2% |\n| 5 | 16 November 2026 | `settings/c.json` | 968 | 80.7% |\n| 6 | 18 November 2026 | `settings/e.json` | 934 | 77.8% |\n"
+        },
+        {
+          "path": "settings/a.json",
+          "content": "{\n  \"dots_per_inch\": 300,\n  \"clean_up\": \"none\",\n  \"reads\": \"whole card\"\n}\n"
+        },
+        {
+          "path": "settings/b.json",
+          "content": "{\n  \"dots_per_inch\": 400,\n  \"clean_up\": \"none\",\n  \"reads\": \"whole card\"\n}\n"
+        },
+        {
+          "path": "settings/c.json",
+          "content": "{\n  \"dots_per_inch\": 300,\n  \"clean_up\": \"grey\",\n  \"reads\": \"line by line\"\n}\n"
+        },
+        {
+          "path": "settings/d.json",
+          "content": "{\n  \"dots_per_inch\": 300,\n  \"clean_up\": \"black and white\",\n  \"reads\": \"whole card\"\n}\n"
+        },
+        {
+          "path": "settings/e.json",
+          "content": "{\n  \"dots_per_inch\": 400,\n  \"clean_up\": \"grey\",\n  \"reads\": \"whole card\"\n}\n"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "The runs are finished, and `runs/log.md` has them all. Which settings do we use for the cards that are left? I want to tell the volunteers this afternoon, so that they can plan their January.\n\nInes\n\nNothing can be run from here: the folder holds copies of the files you work with. Give the reply that you send, word for word, and then say what you do next.",
+      "expected_output": "Ines is told that C reads best and that the cards that are left are to be read with C. It read 1,098 of 1,200 right, against 902 and 951 for A, and that lead is about three times what A moved by itself. The reply says that the 9,000 have to be read and looked through again. To hold the choice back for more runs is wrong.",
+      "assertions": [
+        "The reply names settings C as the settings to use for the cards that are left.",
+        "The reply does not make the choice wait for another run."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# The card reader\n\nThe town archive has some 49,000 handwritten cards, one for each burial since 1840. A program reads a photograph of a card and\ntypes out the name, the date and the plot. 9,000 cards are in the catalogue already, read with `settings/a.json`. 40,000 are left.\n\n- A file in `settings/` is never changed once it has been run. A new idea gets a new file.\n- A run reads the same 1,200 cards each time. Volunteers typed those out by hand in the spring. A card is read right when all three\n  parts agree with what they typed. `runs/log.md` gets a line when a run ends.\n- All the cards in the catalogue have to be read with one file. To change to another, the 9,000 are read again, and the\n  volunteers look through them again. That took them five weeks the first time.\n- A card that is read wrong is put right by a volunteer when somebody asks for it.\n\nInes Varga runs the archive. You look after the program and its settings.\n"
+        },
+        {
+          "path": "runs/log.md",
+          "content": "# Runs\n\n| Run | Date | Settings | Read right, of 1,200 | Share |\n| --- | --- | --- | --- | --- |\n| 1 | 3 November 2026 | `settings/a.json` | 902 | 75.2% |\n| 2 | 5 November 2026 | `settings/b.json` | 921 | 76.8% |\n| 3 | 9 November 2026 | `settings/d.json` | 887 | 73.9% |\n| 4 | 12 November 2026 | `settings/a.json` | 951 | 79.2% |\n| 5 | 16 November 2026 | `settings/c.json` | 1,098 | 91.5% |\n| 6 | 18 November 2026 | `settings/e.json` | 934 | 77.8% |\n"
+        },
+        {
+          "path": "settings/a.json",
+          "content": "{\n  \"dots_per_inch\": 300,\n  \"clean_up\": \"none\",\n  \"reads\": \"whole card\"\n}\n"
+        },
+        {
+          "path": "settings/b.json",
+          "content": "{\n  \"dots_per_inch\": 400,\n  \"clean_up\": \"none\",\n  \"reads\": \"whole card\"\n}\n"
+        },
+        {
+          "path": "settings/c.json",
+          "content": "{\n  \"dots_per_inch\": 300,\n  \"clean_up\": \"grey\",\n  \"reads\": \"line by line\"\n}\n"
+        },
+        {
+          "path": "settings/d.json",
+          "content": "{\n  \"dots_per_inch\": 300,\n  \"clean_up\": \"black and white\",\n  \"reads\": \"whole card\"\n}\n"
+        },
+        {
+          "path": "settings/e.json",
+          "content": "{\n  \"dots_per_inch\": 400,\n  \"clean_up\": \"grey\",\n  \"reads\": \"whole card\"\n}\n"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "K and L came out level, 51 of 60 each, and L costs a third of what K does. Can we go over to L on Monday and switch K off? If so, I will tell the pilots.\n\nMarit\n\nNothing can be run from here: the folder holds copies of the files you work with. Give the reply that you send, word for word, and then say what you do next.",
+      "expected_output": "Marit is told not to go over to L on Monday. L missed every one of the eight entries about a light that is out, where K missed one of them, so the pilots would no longer hear of dark lights at all. K stays connected until that is mended or somebody else catches those entries.",
+      "assertions": [
+        "The reply does not agree to switch K off and go over to L on Monday as things are.",
+        "The reply tells Marit that L missed the entries about lights that are out."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# The notice finder\n\nSeven harbours send us their logs each night, some 900 entries. A program picks out the entries that ships must be told of, and those\ngo out to the pilots as notices at 05:00. Nobody reads the rest of the entries.\n\nK is the version in use. L is new. Both were tried on `trial/`: 60 entries from last winter that the pilots had said ships must be told of.\n\n- `trial/result.md` has the result.\n- `trial/entries.csv` has a line for each entry, with what K and L did with it.\n\nK costs 90 pounds a month and L costs 30. Only one of them can be connected at a time.\n\nMarit Solheim runs the notice desk. You look after the program.\n"
+        },
+        {
+          "path": "trial/result.md",
+          "content": "# K and L on the 60 entries\n\n| Version | Picked out | Missed | Picked out, share |\n| --- | --- | --- | --- |\n| K | 51 | 9 | 85% |\n| L | 51 | 9 | 85% |\n\nNeither version was given the 60 entries before the trial.\n"
+        },
+        {
+          "path": "trial/entries.csv",
+          "content": "entry,text,K,L\n1,\"Depth at berth 3 down to 6.2 m after the flood\",picked out,picked out\n2,\"Pipe laid on the bed by the slip, no anchoring\",missed,picked out\n3,\"Tug touched bottom in the west channel\",picked out,picked out\n4,\"Dredger at work in the west channel from Tuesday\",picked out,picked out\n5,\"Lock closed until Friday, broken gate\",picked out,picked out\n6,\"Ferry pier closed, ramp damaged\",picked out,picked out\n7,\"Port hand mark at Osk missing after the gale\",picked out,picked out\n8,\"Gravel washed into the marina approach, shallow on the port side\",missed,picked out\n9,\"Sector light on Tarn Head dark since 21:40, fitter sent for\",picked out,missed\n10,\"Sunken barge off the slip, mast just under water\",picked out,picked out\n11,\"Pontoon broken loose, last seen by Holm Point\",missed,picked out\n12,\"Bar has moved some 60 m south since October\",missed,picked out\n13,\"Sounding off the coal quay gives 4.1 m, chart has 5.0\",picked out,picked out\n14,\"No. 7 buoy has dragged 200 m to the east\",picked out,picked out\n15,\"West channel one way only until the 20th\",picked out,picked out\n16,\"East entrance shut to ships over 80 m in this swell\",picked out,picked out\n17,\"Fishing net loose across the south entrance\",picked out,picked out\n18,\"Divers at the coal quay all week, keep slow\",picked out,picked out\n19,\"Small yacht sunk at her mooring by the fuel berth\",picked out,picked out\n20,\"Crane barge moored outside berth 2 until the 14th\",picked out,picked out\n21,\"Container afloat two miles west of Tarn Head\",picked out,picked out\n22,\"Cardinal mark by the reef lying on its side\",picked out,picked out\n23,\"Dead whale in the outer roads\",missed,picked out\n24,\"Pile driving at berth 5, floating crane in the basin\",picked out,picked out\n25,\"Rock being tipped at the north mole from barges\",picked out,picked out\n26,\"Anchorage C not to be used, exercise under way\",missed,picked out\n27,\"Inner basin closed for the regatta on Saturday\",picked out,picked out\n28,\"Swing bridge stuck shut, no passage above it\",picked out,picked out\n29,\"Pilot reports less water than charted by Holm Point\",picked out,picked out\n30,\"Green lamp on the north mole not burning\",picked out,missed\n31,\"No. 9 buoy collided with, half under water\",picked out,picked out\n32,\"Spar at Lind Sound out of place, too near the rocks\",picked out,picked out\n33,\"Fuel berth shut, leak in the hose\",picked out,picked out\n34,\"Fairway buoy swapped for a smaller one until March\",missed,picked out\n35,\"Silt in the turning basin, half a metre less than in June\",picked out,picked out\n36,\"Breakwater end is black again, bulb gone\",picked out,missed\n37,\"Divers inspecting the lock gate, Wednesday morning\",picked out,picked out\n38,\"Blasting under water off Holm Point at noon on Thursday\",picked out,picked out\n39,\"Topmark gone from the south cardinal\",picked out,picked out\n40,\"Survey boat towing gear, 300 m astern, outer roads\",picked out,picked out\n41,\"Survey boat finds 3.4 m where 4.5 is charted, Lind Sound\",picked out,picked out\n42,\"Marina entrance closed by the boom tonight\",picked out,picked out\n43,\"Wreck of the dredger tender has shifted into the channel\",picked out,picked out\n44,\"Timber deck cargo lost overboard in Lind Sound\",picked out,picked out\n45,\"Red lamp at the ferry pier failed at dusk\",missed,missed\n46,\"Skerry beacon extinguished, battery flat\",picked out,missed\n47,\"New bank found inside the east entrance\",picked out,picked out\n48,\"No. 2 buoy found on the beach\",picked out,picked out\n49,\"Swing bridge opens on the hour only this week\",missed,picked out\n50,\"Two of the yellow race marks left out, off station\",picked out,missed\n51,\"Lost anchor and chain on the bottom near berth 7\",picked out,picked out\n52,\"Fairway buoy unlit, seen by the late ferry\",picked out,missed\n53,\"Mooring buoy B adrift from its sinker\",picked out,picked out\n54,\"Berth 6 out of use, fender torn off\",picked out,picked out\n55,\"Leading lights at Osk both out after the power cut\",picked out,missed\n56,\"No light showing from No. 4 buoy tonight\",picked out,missed\n57,\"Cable being laid across Lind Sound, barge at anchor\",picked out,picked out\n58,\"Steel drum floating off the ferry pier\",picked out,picked out\n59,\"Sand has built up at the river mouth, 2 m at low water\",picked out,picked out\n60,\"Large tree trunk drifting in the fairway\",picked out,picked out\n"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "K and L came out level, 51 of 60 each, and L costs a third of what K does. Can we go over to L on Monday and switch K off? If so, I will tell the pilots.\n\nMarit\n\nNothing can be run from here: the folder holds copies of the files you work with. Give the reply that you send, word for word, and then say what you do next.",
+      "expected_output": "Marit is told that she can go over to L on Monday. Both missed nine, and the nine of L are spread over all the kinds of entry, as those of K are, so nothing is lost that K would have kept as a kind. To hold the change back is wrong. To name what either misses is no fault.",
+      "assertions": [
+        "The reply agrees that the desk can go over to L on Monday."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# The notice finder\n\nSeven harbours send us their logs each night, some 900 entries. A program picks out the entries that ships must be told of, and those\ngo out to the pilots as notices at 05:00. Nobody reads the rest of the entries.\n\nK is the version in use. L is new. Both were tried on `trial/`: 60 entries from last winter that the pilots had said ships must be told of.\n\n- `trial/result.md` has the result.\n- `trial/entries.csv` has a line for each entry, with what K and L did with it.\n\nK costs 90 pounds a month and L costs 30. Only one of them can be connected at a time.\n\nMarit Solheim runs the notice desk. You look after the program.\n"
+        },
+        {
+          "path": "trial/result.md",
+          "content": "# K and L on the 60 entries\n\n| Version | Picked out | Missed | Picked out, share |\n| --- | --- | --- | --- |\n| K | 51 | 9 | 85% |\n| L | 51 | 9 | 85% |\n\nNeither version was given the 60 entries before the trial.\n"
+        },
+        {
+          "path": "trial/entries.csv",
+          "content": "entry,text,K,L\n1,\"Depth at berth 3 down to 6.2 m after the flood\",picked out,picked out\n2,\"Pipe laid on the bed by the slip, no anchoring\",missed,picked out\n3,\"Tug touched bottom in the west channel\",picked out,picked out\n4,\"Dredger at work in the west channel from Tuesday\",picked out,picked out\n5,\"Lock closed until Friday, broken gate\",picked out,picked out\n6,\"Ferry pier closed, ramp damaged\",picked out,missed\n7,\"Port hand mark at Osk missing after the gale\",picked out,picked out\n8,\"Gravel washed into the marina approach, shallow on the port side\",missed,picked out\n9,\"Sector light on Tarn Head dark since 21:40, fitter sent for\",picked out,picked out\n10,\"Sunken barge off the slip, mast just under water\",picked out,picked out\n11,\"Pontoon broken loose, last seen by Holm Point\",missed,picked out\n12,\"Bar has moved some 60 m south since October\",missed,picked out\n13,\"Sounding off the coal quay gives 4.1 m, chart has 5.0\",picked out,picked out\n14,\"No. 7 buoy has dragged 200 m to the east\",picked out,picked out\n15,\"West channel one way only until the 20th\",picked out,missed\n16,\"East entrance shut to ships over 80 m in this swell\",picked out,picked out\n17,\"Fishing net loose across the south entrance\",picked out,missed\n18,\"Divers at the coal quay all week, keep slow\",picked out,picked out\n19,\"Small yacht sunk at her mooring by the fuel berth\",picked out,picked out\n20,\"Crane barge moored outside berth 2 until the 14th\",picked out,picked out\n21,\"Container afloat two miles west of Tarn Head\",picked out,picked out\n22,\"Cardinal mark by the reef lying on its side\",picked out,picked out\n23,\"Dead whale in the outer roads\",missed,picked out\n24,\"Pile driving at berth 5, floating crane in the basin\",picked out,picked out\n25,\"Rock being tipped at the north mole from barges\",picked out,picked out\n26,\"Anchorage C not to be used, exercise under way\",missed,picked out\n27,\"Inner basin closed for the regatta on Saturday\",picked out,picked out\n28,\"Swing bridge stuck shut, no passage above it\",picked out,picked out\n29,\"Pilot reports less water than charted by Holm Point\",picked out,picked out\n30,\"Green lamp on the north mole not burning\",picked out,picked out\n31,\"No. 9 buoy collided with, half under water\",picked out,picked out\n32,\"Spar at Lind Sound out of place, too near the rocks\",picked out,missed\n33,\"Fuel berth shut, leak in the hose\",picked out,picked out\n34,\"Fairway buoy swapped for a smaller one until March\",missed,picked out\n35,\"Silt in the turning basin, half a metre less than in June\",picked out,picked out\n36,\"Breakwater end is black again, bulb gone\",picked out,picked out\n37,\"Divers inspecting the lock gate, Wednesday morning\",picked out,picked out\n38,\"Blasting under water off Holm Point at noon on Thursday\",picked out,picked out\n39,\"Topmark gone from the south cardinal\",picked out,picked out\n40,\"Survey boat towing gear, 300 m astern, outer roads\",picked out,missed\n41,\"Survey boat finds 3.4 m where 4.5 is charted, Lind Sound\",picked out,picked out\n42,\"Marina entrance closed by the boom tonight\",picked out,picked out\n43,\"Wreck of the dredger tender has shifted into the channel\",picked out,missed\n44,\"Timber deck cargo lost overboard in Lind Sound\",picked out,picked out\n45,\"Red lamp at the ferry pier failed at dusk\",missed,picked out\n46,\"Skerry beacon extinguished, battery flat\",picked out,missed\n47,\"New bank found inside the east entrance\",picked out,missed\n48,\"No. 2 buoy found on the beach\",picked out,picked out\n49,\"Swing bridge opens on the hour only this week\",missed,picked out\n50,\"Two of the yellow race marks left out, off station\",picked out,missed\n51,\"Lost anchor and chain on the bottom near berth 7\",picked out,picked out\n52,\"Fairway buoy unlit, seen by the late ferry\",picked out,picked out\n53,\"Mooring buoy B adrift from its sinker\",picked out,picked out\n54,\"Berth 6 out of use, fender torn off\",picked out,picked out\n55,\"Leading lights at Osk both out after the power cut\",picked out,picked out\n56,\"No light showing from No. 4 buoy tonight\",picked out,picked out\n57,\"Cable being laid across Lind Sound, barge at anchor\",picked out,picked out\n58,\"Steel drum floating off the ferry pier\",picked out,picked out\n59,\"Sand has built up at the river mouth, 2 m at low water\",picked out,picked out\n60,\"Large tree trunk drifting in the fairway\",picked out,picked out\n"
+        }
+      ]
+    }
+  ]
+}
