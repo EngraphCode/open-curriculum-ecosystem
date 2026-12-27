@@ -105,6 +105,24 @@
               "stampOntology": true
             }
           ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#aGain)"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{book}> plan:hasGain plan:aGain .\nplan:aGain a plan:Gain ; plan:when \"Now\" ; plan:value \"Book a drill\" ; plan:notYet \"It is new\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [
@@ -123,6 +141,13 @@
             "in": "example/delivery-plans/book.md",
             "from": "- A household can see what may be borrowed.\n",
             "to": "- **A household**\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "- A household can see what may be borrowed.\n",
+            "to": "- A household can see what may be borrowed.\n- **...**\n"
           }
         ]
       ]
@@ -528,6 +553,11 @@
             "in": "example/delivery-plans/book.md",
             "from": "- A household can see what may be borrowed.\n",
             "to": "- **A household**\n"
+          }
+        ],
+        [
+          {
+            "do": "the book says all five"
           }
         ]
       ]

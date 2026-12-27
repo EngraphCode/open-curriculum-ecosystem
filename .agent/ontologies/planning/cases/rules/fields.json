@@ -936,6 +936,26 @@
             "from": "- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n",
             "to": "- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n- **A neighbour who works in the daytime**\n  - **When:** They need a drill in the morning, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n"
           }
+        ],
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "**Happened:** Nine members came for a drill in October, and it was out.",
+            "to": "**Happened:** See which drills are in, and book one."
+          }
+        ],
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "**Happened:** Nine members came for a drill in October, and it was out.",
+            "to": "**Not yet:** Fewer trips are wasted, so members try again next time."
+          }
         ]
       ]
     },
