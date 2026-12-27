@@ -16,14 +16,14 @@ WHERE {
   UNION { ?subject plan:hasGain ?gain . ?gain ?part ?text . ?part rdfs:domain plan:Gain }
   ?part rdfs:label ?name .
   {
-    SELECT (CONCAT("^((", GROUP_CONCAT(?letters; separator="|"), ")( |$))+$") AS ?pattern)
+    SELECT (CONCAT("^((", REPLACE(GROUP_CONCAT(?letters), " ", "|"), ")(-|$))+$") AS ?pattern)
     WHERE {
       VALUES ?listed {
         "TBD" "TBC" "TBA" "TODO" "to be decided" "to be confirmed" "to be written" "to be determined" "to be announced"
         "none" "n/a" "not applicable" "unknown" "not known" "pending" "placeholder" "FIXME" "WIP" "xxx"
       }
       # Between two letters of one word a sign may stand, as in `T.B.A.`.
-      BIND(REPLACE(LCASE(REPLACE(?listed, "[^\\p{L}]+", "")), "(.)", " ?$1") AS ?letters)
+      BIND(REPLACE(LCASE(REPLACE(?listed, "[^\\p{L}]+", "")), "(.)", "-?$1") AS ?letters)
     }
   } UNION {
     ?shape sh:message ?form .
@@ -43,7 +43,7 @@ WHERE {
     BIND(STRBEFORE(STR(?whole), ".") AS ?words)
   }
   BIND(IF(BOUND(?pattern),
-    REGEX(LCASE(REPLACE(STR(?text), "[^\\p{L}]+", " ")), ?pattern),
+    REGEX(LCASE(REPLACE(STR(?text), "[^\\p{L}]+", "-")), ?pattern),
     LCASE(REPLACE(STR(?text), "[^\\p{L}\\p{N}]+", "")) = LCASE(REPLACE(STR(?words), "[^\\p{L}\\p{N}]+", ""))) AS ?same)
   FILTER(?same)
   BIND(sh:Violation AS ?severity)
