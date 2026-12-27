@@ -75,6 +75,24 @@ describe('a request that fails', () => {
     expect(run.envelopes.join('\n')).toContain(THROWN_MESSAGE);
   });
 
+  it('answers a route error with an address in its message without the address', () => {
+    expect(run.answers.refused.status).toBe(500);
+    expect(run.answers.refused.body).toBe('{"error":"Internal Server Error"}');
+  });
+
+  it('cuts the connection when a route fails after its answer has begun', () => {
+    expect(run.answers.late.status).toBe(200);
+    expect(run.answers.late.body).toBeNull();
+  });
+
+  it.each(['refused', 'failed late'])(
+    'logs an error that says "%s", and sends it to Sentry, with its address redacted',
+    (message) => {
+      expect(run.stdout).toContain(`${message} [redacted-email]`);
+      expect(run.envelopes.join('\n')).toContain(`${message} [redacted-email]`);
+    },
+  );
+
   it('writes nothing to stderr', () => {
     expect(run.stderr).toBe('');
   });

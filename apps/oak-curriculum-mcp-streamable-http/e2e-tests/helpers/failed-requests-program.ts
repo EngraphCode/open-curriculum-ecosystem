@@ -3,21 +3,33 @@
  *
  * It composes the real app with the real Sentry SDK, whose transport keeps
  * each envelope in memory, serves it on loopback, and sends it the requests of
- * `failed-requests.ts`. Its stdout and stderr are left to the app: the answers
+ * `failed-requests.ts`. Beside it stands a small app of the server's own base
+ * middleware and error handlers, with two routes that fail in ways that no
+ * route of the server can be made to. Its stdout and stderr are left to the app: the answers
  * and the envelopes go to the parent over the IPC channel.
  */
 import { once } from 'node:events';
 import http from 'node:http';
+import express, { type Express } from 'express';
 import { createTransport, init, setupExpressErrorHandler, type NodeOptions } from '@sentry/node';
 import { defaultSentryNodeSdk } from '@oaknational/sentry-node';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
 import { createApp } from '../../src/application.js';
+import { setupErrorHandlers } from '../../src/app/bootstrap-error-handlers.js';
+import { setupBaseMiddleware } from '../../src/app/bootstrap-helpers.js';
 import { HttpEnvSchema } from '../../src/env.js';
 import { createHttpObservability } from '../../src/observability/http-observability.js';
 import { createRuntimeConfigFromValidatedEnv } from '../../src/runtime-config-from-validated-env.js';
 import { getScratchStaticRoot } from '../../src/test-helpers/static-root-fixture.js';
-import { DIAGNOSTIC_SECRET, FAILED_REQUESTS, type Answer } from './failed-requests.js';
+import {
+  ADDRESS,
+  DIAGNOSTIC_SECRET,
+  FAILED_REQUESTS,
+  LATE_PATH,
+  REFUSING_PATH,
+  type Answer,
+} from './failed-requests.js';
 
 const envelopes: string[] = [];
 
@@ -70,16 +82,41 @@ const app = await createApp({
   setupSentryErrorHandler: setupExpressErrorHandler,
 });
 
-const server = http.createServer(app).listen(0, '127.0.0.1');
-await once(server, 'listening');
-const address = server.address();
-if (address === null || typeof address === 'string') {
-  throw new Error('The server has no TCP address');
+function createFailingRoutesApp(): Express {
+  const failing = express();
+  const log = observability.createLogger({ name: 'failing-routes' });
+  setupBaseMiddleware(failing, log, observability);
+  failing.post(REFUSING_PATH, () => {
+    throw new Error(`refused ${ADDRESS}`);
+  });
+  failing.post(LATE_PATH, (_req, res, next) => {
+    // It fails once the first part is on its way, so the client has the headers.
+    res.write('the first part', () => {
+      next(new Error(`failed late ${ADDRESS}`));
+    });
+  });
+  setupErrorHandlers(failing, log, observability, setupExpressErrorHandler);
+  return failing;
 }
 
+async function listen(handler: Express): Promise<{ server: http.Server; origin: string }> {
+  const server = http.createServer(handler).listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const address = server.address();
+  if (address === null || typeof address === 'string') {
+    throw new Error('The server has no TCP address');
+  }
+  return { server, origin: `http://127.0.0.1:${String(address.port)}` };
+}
+
+const targets = {
+  server: await listen(app),
+  failingRoutes: await listen(createFailingRoutesApp()),
+};
+
 const answers: Record<string, Answer> = {};
-for (const [name, { path, headers, body }] of typeSafeEntries(FAILED_REQUESTS)) {
-  const response = await fetch(`http://127.0.0.1:${String(address.port)}${path}`, {
+for (const [name, { target, path, headers, body }] of typeSafeEntries(FAILED_REQUESTS)) {
+  const response = await fetch(`${targets[target].origin}${path}`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', ...headers },
     body,
@@ -88,13 +125,15 @@ for (const [name, { path, headers, body }] of typeSafeEntries(FAILED_REQUESTS)) 
     status: response.status,
     contentType: response.headers.get('content-type'),
     correlationId: response.headers.get('x-correlation-id'),
-    body: await response.text(),
+    body: await response.text().catch(() => null),
   };
 }
 
-server.closeAllConnections();
-server.close();
-await once(server, 'close');
+for (const { server } of [targets.server, targets.failingRoutes]) {
+  server.closeAllConnections();
+  server.close();
+  await once(server, 'close');
+}
 await observability.close();
 process.send?.({ answers, envelopes }, () => {
   process.disconnect();

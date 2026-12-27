@@ -4,7 +4,7 @@ import { z } from 'zod';
 /** Opens the diagnostic route that throws from application code. */
 export const DIAGNOSTIC_SECRET = 'failed-requests-secret';
 
-/** Made-up text that stands in the malformed request, to be found nowhere after it. */
+/** Made-up text that stands in the failing requests and errors, to be found nowhere after them. */
 export const ADDRESS = 'jane@example.org';
 export const BODY_WORD = 'quotedbodyword';
 
@@ -23,14 +23,23 @@ const PARENT_BAGGAGE = [
   `sentry-transaction=GET%20%2Fusers%2F${encodeURIComponent(ADDRESS)}`,
 ].join(',');
 
+/** The routes that fail with an address in their message, before and after they answer. */
+export const REFUSING_PATH = '/refuses';
+export const LATE_PATH = '/fails-late';
+
 interface FailedRequest {
+  /** Which app takes it: the server's own, or the one with the routes that fail. */
+  readonly target: 'server' | 'failingRoutes';
   readonly path: string;
   readonly headers: Readonly<Record<string, string>>;
   readonly body: string;
 }
 
-export const FAILED_REQUESTS: Readonly<Record<'malformed' | 'thrown', FailedRequest>> = {
+type RequestName = 'malformed' | 'thrown' | 'refused' | 'late';
+
+export const FAILED_REQUESTS: Readonly<Record<RequestName, FailedRequest>> = {
   malformed: {
+    target: 'server',
     path: '/mcp',
     headers: {
       accept: 'application/json, text/event-stream',
@@ -40,17 +49,21 @@ export const FAILED_REQUESTS: Readonly<Record<'malformed' | 'thrown', FailedRequ
     body: `{"a": ${BODY_WORD} ${ADDRESS}}`,
   },
   thrown: {
+    target: 'server',
     path: '/test-error?mode=unhandled',
     headers: { 'x-test-error-secret': DIAGNOSTIC_SECRET, 'x-correlation-id': CORRELATION_ID },
     body: '{}',
   },
+  refused: { target: 'failingRoutes', path: REFUSING_PATH, headers: {}, body: '{}' },
+  late: { target: 'failingRoutes', path: LATE_PATH, headers: {}, body: '{}' },
 };
 
 const AnswerSchema = z.object({
   status: z.number(),
   contentType: z.string().nullable(),
   correlationId: z.string().nullable(),
-  body: z.string(),
+  /** `null` where the connection was cut before the body had ended. */
+  body: z.string().nullable(),
 });
 
 /** What the client got. */
@@ -58,6 +71,11 @@ export type Answer = z.infer<typeof AnswerSchema>;
 
 /** What the program sends its parent. */
 export const ReportSchema = z.object({
-  answers: z.object({ malformed: AnswerSchema, thrown: AnswerSchema }),
+  answers: z.object({
+    malformed: AnswerSchema,
+    thrown: AnswerSchema,
+    refused: AnswerSchema,
+    late: AnswerSchema,
+  }),
   envelopes: z.array(z.string()),
 });
