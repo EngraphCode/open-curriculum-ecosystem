@@ -11,7 +11,7 @@
 
 import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { NamedNode, Quad } from '@oaknational/graph-core/term';
-import type { PlanOrigin } from '@oaknational/graph-ingest/front-matter';
+import { showsWords, type PlanOrigin } from '@oaknational/graph-ingest/front-matter';
 
 import { PLAN, RDF_TYPE } from './vocabulary.js';
 
@@ -84,13 +84,16 @@ function takeStart(line: string, reading: Reading): void {
   const gain = gains.at(-1);
   reading.open = gain === undefined ? undefined : partOf(line, gain);
   if (who !== undefined) {
-    gains.push({ who: who.trim(), parts: [] });
+    gains.push({ who, parts: [] });
   } else if (reading.open === undefined) {
     notRead.push(line);
   } else {
     gain?.parts.push(reading.open);
   }
 }
+
+/** A text as it was typed, or empty where no reader sees a letter or a digit in it. */
+const shownOf = (typed: string): string => (showsWords(typed) ? typed.trim() : '');
 
 /** Read the text under `## Who gains`. */
 export function readGains(section: string): ReadGains {
@@ -106,8 +109,8 @@ export function readGains(section: string): ReadGains {
   }
   return {
     gains: reading.gains.map(({ who, parts }) => ({
-      who,
-      parts: parts.map(({ name, texts }) => ({ name, text: texts.join(' ').trim() })),
+      who: shownOf(who),
+      parts: parts.map(({ name, texts }) => ({ name, text: shownOf(texts.join(' ')) })),
     })),
     notRead: reading.notRead,
   };

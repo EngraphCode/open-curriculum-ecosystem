@@ -1,5 +1,6 @@
 # Compares each of the five, and what is said beside them of whether it happened, with words that answer nothing: a short list, the words of the form that the messages of the shapes print, and the definitions that the template prints.
 # The words of the form are read from the messages themselves, so a new wording there is held at once. A message that holds none of them is compared whole, and no answer is that. Only letters and digits count, and a capital is the same as a small letter.
+# A text is refused when each of its words is on the list, so digits and signs beside them change nothing, and one other word lets it pass.
 # It is a comparison of whole texts. A short answer passes, and whether an answer is a good one is for a person to judge.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -15,7 +16,15 @@ WHERE {
   UNION { ?subject plan:hasGain ?gain . ?gain ?part ?text . ?part rdfs:domain plan:Gain }
   ?part rdfs:label ?name .
   {
-    VALUES ?words { "TBD" "TBC" "TBA" "TODO" "to be decided" "to be confirmed" "to be written" "none" "n/a" "not applicable" "unknown" "placeholder" "FIXME" "WIP" "xxx" }
+    SELECT (CONCAT("^((", GROUP_CONCAT(?letters; separator="|"), ")( |$))+$") AS ?pattern)
+    WHERE {
+      VALUES ?listed {
+        "TBD" "TBC" "TBA" "TODO" "to be decided" "to be confirmed" "to be written" "to be determined" "to be announced"
+        "none" "n/a" "not applicable" "unknown" "not known" "pending" "placeholder" "FIXME" "WIP" "xxx"
+      }
+      # Between two letters of one word a sign may stand, as in `T.B.A.`.
+      BIND(REPLACE(LCASE(REPLACE(?listed, "[^\\p{L}]+", "")), "(.)", " ?$1") AS ?letters)
+    }
   } UNION {
     ?shape sh:message ?form .
     ?asked rdfs:domain plan:Gain ; rdfs:label ?label .
@@ -33,7 +42,10 @@ WHERE {
     ?part skos:definition ?whole .
     BIND(STRBEFORE(STR(?whole), ".") AS ?words)
   }
-  FILTER(LCASE(REPLACE(STR(?text), "[^\\p{L}\\p{N}]+", "")) = LCASE(REPLACE(STR(?words), "[^\\p{L}\\p{N}]+", "")))
+  BIND(IF(BOUND(?pattern),
+    REGEX(LCASE(REPLACE(STR(?text), "[^\\p{L}]+", " ")), ?pattern),
+    LCASE(REPLACE(STR(?text), "[^\\p{L}\\p{N}]+", "")) = LCASE(REPLACE(STR(?words), "[^\\p{L}\\p{N}]+", ""))) AS ?same)
+  FILTER(?same)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("`", ?name, "` says \"", ?text, "\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first.") AS ?message)
+  BIND(CONCAT("`", ?name, "` says \"", ?text, "\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first.") AS ?message)
 }

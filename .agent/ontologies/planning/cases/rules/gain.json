@@ -123,6 +123,21 @@
               "stampOntology": true
             }
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "**A member who works in the daytime**",
+              "to": "**&nbsp;**"
+            }
+          ]
         }
       ],
       "twins": [
@@ -148,6 +163,16 @@
             "in": "example/delivery-plans/book.md",
             "from": "- A household can see what may be borrowed.\n",
             "to": "- A household can see what may be borrowed.\n- **...**\n"
+          }
+        ],
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "**A member who works in the daytime**",
+            "to": "**A&nbsp;member**"
           }
         ]
       ]
@@ -260,6 +285,21 @@
           "also": [
             "delivery-plan-section-impact at example/delivery-plans/book.md"
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "**When:** They need a drill tonight, and would travel across town without knowing.",
+              "to": "**When:** &nbsp;"
+            }
+          ]
         }
       ],
       "twins": [
@@ -278,6 +318,16 @@
             "in": "example/delivery-plans/book.md",
             "from": "- A household can see what may be borrowed.\n",
             "to": "- **A household**\n"
+          }
+        ],
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "**When:** They need a drill tonight, and would travel across town without knowing.",
+            "to": "**When:** At&nbsp;night."
           }
         ]
       ]
@@ -375,6 +425,21 @@
           "also": [
             "delivery-plan-section-impact at example/delivery-plans/book.md"
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "**Value:** See which drills are in, and book one.",
+              "to": "**Value:** &emsp;"
+            }
+          ]
         }
       ],
       "twins": [
@@ -393,6 +458,16 @@
             "in": "example/delivery-plans/book.md",
             "from": "- A household can see what may be borrowed.\n",
             "to": "- **A household**\n"
+          }
+        ],
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "**Value:** See which drills are in, and book one.",
+            "to": "**Value:** See&emsp;them."
           }
         ]
       ]
@@ -535,6 +610,21 @@
           "also": [
             "delivery-plan-section-impact at example/delivery-plans/book.md"
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "**Happened:** Nine members came for a drill in October, and it was out.",
+              "to": "**Happened:** &#8203;"
+            }
+          ]
         }
       ],
       "twins": [
@@ -558,6 +648,16 @@
         [
           {
             "do": "the book says all five"
+          }
+        ],
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "**Happened:** Nine members came for a drill in October, and it was out.",
+            "to": "**Happened:** Nine&nbsp;came."
           }
         ]
       ]

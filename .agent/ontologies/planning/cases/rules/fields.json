@@ -800,7 +800,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"TBD\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Why` says \"TBD\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -818,7 +818,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Impact` says \"TODO\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Impact` says \"TODO\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -836,7 +836,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`who` says \"TBC\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`who` says \"TBC\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -854,7 +854,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`When` says \"T.B.A.\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`When` says \"T.B.A.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -872,7 +872,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Value` says \"to do\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Value` says \"to do\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -890,7 +890,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Happened` says \"n/a\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Happened` says \"n/a\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -908,7 +908,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Not yet` says \"Unknown.\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Not yet` says \"Unknown.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -926,7 +926,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"To be decided\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Why` says \"To be decided\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -944,7 +944,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`When` says \"To be confirmed\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`When` says \"To be confirmed\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -962,7 +962,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Value` says \"To be written\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Value` says \"To be written\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -980,7 +980,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Impact` says \"None.\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Impact` says \"None.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -998,7 +998,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Happened` says \"Not applicable\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Happened` says \"Not applicable\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -1016,7 +1016,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`who` says \"placeholder\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`who` says \"placeholder\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -1034,7 +1034,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"FIXME\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Why` says \"FIXME\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -1052,7 +1052,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Impact` says \"WIP\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Impact` says \"WIP\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -1070,7 +1070,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Value` says \"xxx\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Value` says \"xxx\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -1088,7 +1088,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`who` says \"who\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`who` says \"who\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -1106,7 +1106,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`When` says \"the situation\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`When` says \"the situation\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -1124,7 +1124,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Value` says \"What they can then do.\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Value` says \"What they can then do.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -1142,7 +1142,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Happened` says \"a time when it was so\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Happened` says \"a time when it was so\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -1160,7 +1160,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Not yet` says \"what makes you expect that it will happen\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Not yet` says \"what makes you expect that it will happen\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -1178,7 +1178,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says \"Why this work is done.\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Why` says \"Why this work is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -1196,7 +1196,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Impact` says \"What changes for people, or in the world, once they can do this.\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Impact` says \"What changes for people, or in the world, once they can do this.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -1214,7 +1214,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Value` says \"the situation\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Value` says \"the situation\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -1232,7 +1232,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`When` says \"The situation in which the work gives its value to them.\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`When` says \"The situation in which the work gives its value to them.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -1250,7 +1250,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Impact` says \"What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it.\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Impact` says \"What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         },
         {
@@ -1268,7 +1268,151 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Impact` says \"What changes for people, or in the world, once those who gain can do what the work lets them do.\", which answers nothing: it is a word that holds the place of an answer, or the words of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Impact` says \"What changes for people, or in the world, once those who gain can do what the work lets them do.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "To be determined"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Why` says \"To be determined\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "They need a drill tonight, and would travel across town without knowing.",
+              "to": "To be announced"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`When` says \"To be announced\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "See which drills are in, and book one.",
+              "to": "Not known"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Value` says \"Not known\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": "Pending."
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` says \"Pending.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "TBD TBD"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Why` says \"TBD TBD\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": "TBD, TODO"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` says \"TBD, TODO\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "They need a drill tonight, and would travel across town without knowing.",
+              "to": "TBD 1"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`When` says \"TBD 1\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "See which drills are in, and book one.",
+              "to": "1. T.B.D. (to be written)"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Value` says \"1. T.B.D. (to be written)\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         }
       ],
@@ -1318,6 +1462,51 @@
             "in": "example/delivery-plans/book.md",
             "from": "- A household can see what may be borrowed.\n",
             "to": "- **who**\n  - **When:** the situation\n"
+          }
+        ],
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Nobody can see from home what is in, and more members give up each month.",
+            "to": "Loans are pending, and nobody is told."
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "A member who works in the daytime",
+            "to": "Nana"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "They need a drill tonight, and would travel across town without knowing.",
+            "to": "Unknown to them, 1 drill is out."
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "See which drills are in, and book one.",
+            "to": "See what is not known today."
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Fewer trips are wasted, so members try again next time.",
+            "to": "TBD is never the answer at the desk."
+          }
+        ],
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "A member who works in the daytime",
+            "to": "A&nbsp;member"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "They need a drill tonight, and would travel across town without knowing.",
+            "to": "At night,&nbsp;with none in."
           }
         ]
       ]
@@ -1540,6 +1729,159 @@
       ]
     },
     {
+      "rule": "five-say-intent",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "ONE THING THAT A HOUSEHOLD CAN USE BY ITSELF"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Why` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and none of the five is that. Say in `Why` what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": "ONE THING THAT A HOUSEHOLD CAN USE BY ITSELF"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and none of the five is that. Say in `Impact` what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "A member who works in the daytime",
+              "to": "One thing that a household can use by itself"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`who` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and none of the five is that. Say in `who` what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "They need a drill tonight, and would travel across town without knowing.",
+              "to": "ONE THING THAT A HOUSEHOLD CAN USE BY ITSELF"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`When` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and none of the five is that. Say in `When` what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "See which drills are in, and book one.",
+              "to": "ONE THING THAT A HOUSEHOLD CAN USE BY ITSELF"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Value` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and none of the five is that. Say in `Value` what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nine members came for a drill in October, and it was out.",
+              "to": "ONE THING THAT A HOUSEHOLD CAN USE BY ITSELF"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Happened` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and none of the five is that. Say in `Happened` what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "**Happened:** Nine members came for a drill in October, and it was out.",
+              "to": "**Not yet:** One thing that a household can use by itself."
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Not yet` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and none of the five is that. Say in `Not yet` what it alone answers."
+          }
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Nobody can see from home what is in, and more members give up each month.",
+            "to": "Today nobody has this: One thing that a household can use by itself."
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Fewer trips are wasted, so members try again next time.",
+            "to": "One thing that a household can use by itself, and fewer trips are wasted."
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "See which drills are in, and book one.",
+            "to": "See that one thing that a household can use by itself."
+          }
+        ]
+      ]
+    },
+    {
       "rule": "new-plan-says-five",
       "refused": [
         {
@@ -1618,6 +1960,57 @@
             "delivery-plan-stages at example/delivery-plans/book.md",
             "cap-live-in-strategic-plan at example/strategic-plans/first-loans.md"
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: named\n",
+              "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n",
+              "to": "state: written\n"
+            }
+          ],
+          "also": [
+            "delivery-plan-checkpoints at example/delivery-plans/book.md",
+            "delivery-plan-stages at example/delivery-plans/book.md",
+            "step-not-declared at example/delivery-plans/book.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: named\n",
+              "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n",
+              "to": "state: live\n"
+            }
+          ],
+          "also": [
+            "delivery-plan-checkpoints at example/delivery-plans/book.md",
+            "delivery-plan-stages at example/delivery-plans/book.md",
+            "step-not-declared at example/delivery-plans/book.md",
+            "cap-live-in-strategic-plan at example/strategic-plans/first-loans.md"
+          ]
         }
       ],
       "twins": [
@@ -1671,6 +2064,21 @@
             "in": "example/delivery-plans/book.md",
             "from": "state: named\n",
             "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "state: named\n",
+            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Nobody came.",
+            "to": "Nobody came for it."
           }
         ]
       ]

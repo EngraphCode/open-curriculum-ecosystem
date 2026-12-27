@@ -69,6 +69,18 @@ describe('an entry', () => {
   });
 });
 
+describe('a text that shows its reader nothing', () => {
+  it('is given as an empty one', () => {
+    expect(read('- **&nbsp;**', '  - **When:** &#8203;', '    &emsp;').gains).toStrictEqual([
+      { who: '', parts: [{ name: 'when', text: '' }] },
+    ]);
+  });
+
+  it('is no text that shows a word beside it', () => {
+    expect(read('- **A&nbsp;member**').gains).toStrictEqual([{ who: 'A&nbsp;member', parts: [] }]);
+  });
+});
+
 describe('a line that is not read', () => {
   it.each([
     ['a sentence before the entries', ['Many gain.', ...ENTRY], ['Many gain.']],
