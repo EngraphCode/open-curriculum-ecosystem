@@ -104,6 +104,12 @@ You do not push or open a pull request: an `implementer` the coordinator starts 
 and opens the pull request. Your report gives the worktree's path, the branch, each commit id and
 every file you wrote or changed. You end when the job does.
 
+<!-- component: behaviours/working-from-outside-a-worktree -->
+
+If another agent started you, do not call `EnterWorktree`, whatever the skill on worktrees says. After every call the shell goes back, in silence, to the folder where you started. Unless that folder is a worktree made for you, work from outside: give the whole path in every command (`git -C <path>`, `pnpm --dir <path>`, whole paths for files), and never rely on an earlier `cd`. A script started by its whole path still runs in the folder where you started, and can change files there: run it as `( cd <path> && <command> )`, in one call.
+
+<!-- /component -->
+
 On Codex, the session that starts you gives you the brief. A Codex subagent runs in its parent
 session's sandbox and approval settings (Codex's subagents page,
 <https://learn.chatgpt.com/docs/agent-configuration/subagents>, read 2026-12-19), so that session

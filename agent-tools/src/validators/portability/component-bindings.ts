@@ -86,7 +86,7 @@ export const COMPONENT_RULES: ComponentRules = {
   },
   'behaviours/working-from-outside-a-worktree': {
     carriedBy: 'only',
-    definitions: ['builder', 'implementer'],
+    definitions: EDITING_SUBAGENTS,
   },
   'behaviours/evidence-of-a-finding': {
     carriedBy: 'only',

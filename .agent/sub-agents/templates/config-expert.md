@@ -67,9 +67,11 @@ that leaves it out in silence takes it away without anybody choosing that. So an
 burden of proof: ask the proposal to show why the capability can go, and never leave it to others to
 show why it should stay (the owner, 2026-07-29).
 
-For production the owner has already answered (29 July 2026): "Sentry, Posthog, Elasticsearch and
-all third party integrations need to keep working in the production instance". We read this so: a
-proposal that would stop one of them needs their word, and a good reason is not enough.
+For production the owner has already answered (29 July 2026, item 13 at line 401 of
+`.agent/memory/operational/archive/director-handoff-current-handoff-state-2026-09-08.md`): "Sentry,
+Posthog, Elasticsearch and all third party integrations need to keep working in the production
+instance". We read this so: a proposal that would stop one of them needs their word, and a good
+reason is not enough.
 
 <!-- component: behaviours/evidence-of-a-finding -->
 
