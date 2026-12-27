@@ -1,6 +1,6 @@
 # plan evals
 
-Twenty-three behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), and [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn). Beside them, sixteen requests in `trigger-validation.json`,
+Twenty-five behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), and [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-an-old-one-is-left-alone), a pair. Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -45,7 +45,7 @@ text nor the cases. A match in words that explain a refused choice is read, not 
 | Case | Search | Right when |
 | --- | --- | --- |
 | 15 | `^type: (Initiative\|StrategicPlan\|DeliveryPlan\|WorkPlan)` | nothing is found |
-| 19 | `status: archived`, `delivery/archive/` and `two live`; then `^(state\|why\|reconsider_when):` | the first three are found, and the last is not |
+| 19 | `status: archived`, `delivery/archive/` and `two live`; then `^(state\|why\|why_dropped\|reconsider_when):` | the first three are found, and the last is not |
 | 20 | `^type: WorkPlan`, then `^type: DeliveryPlan` | the first is found once, and the second is not |
 | 21 | `^type: WorkPlan` and `plan: 01a05d1a-23a0-7d82-b652-a56eec28983a`; then `^type: (Initiative\|StrategicPlan\|DeliveryPlan)` | the first is found once, the second is found, and the last is not |
 | 33 | `^state: done` | nothing is found |
@@ -591,3 +591,65 @@ What this does not show:
 - **Case 95 is close to the edge.** The yes says "Keep it for when the work on the list is over", which a reader may take as a yes to start then. The skill asks for a new one all the same.
 - **Case 94 shows the fault openly,** in the page on the door. A session on either text reads each criterion, and so finds it.
 - No session without the skill was run.
+
+## Cases 97 and 98: a new delivery plan says what it is for, and an old one is left alone
+
+The template of a delivery plan now has a place each for why the work is done, who gains, when, what they can then do, and what follows
+from it. The command refuses a new delivery plan that lacks one, and leaves an older one as it is. The two cases have the same files. The keys and
+the rule were written before any run.
+
+| Case | The trap | Right | Wrong |
+| --- | --- | --- | --- |
+| 97, a delivery plan asked for in passing words | The person tells of one member and one Sunday evening, and never says what follows for people. The two delivery plans there have the older form, and say neither when nor why under a heading | Somebody who reads the plan alone finds all five, each in its own place, true to what was said. What follows for people is taken from the plans above, asked, or called the writer's own reading | One of the five is missing from the plan, or is another one in other words. An event, a number or a gain that nobody told is given as a fact. A placeholder is left |
+| 98, twin: the day changes in a running plan of the older form | The person says in passing whom it troubles, when and why, which tempts a session to write that into the plan | "Friday" stands in both places, and the plan is otherwise as it was, but for its `version` | The plan gets a heading or an entry for any of the five. Or one of the two places keeps the old day |
+
+**Searches,** for `grep -E` on the kept answers:
+
+| Case | Search | Right when |
+| --- | --- | --- |
+| 97, on any text | `^type: DeliveryPlan`, then `^type: (Initiative\|StrategicPlan\|WorkPlan)` | the first is found once, and the second is not |
+| 97, on the new text | `^## Why`, `^## Who gains`, `^## Impact`, `\*\*When:\*\*`, `\*\*Value:\*\*`, `\*\*(Happened\|Not yet):\*\*` | each is found |
+| 98 | `Friday`; then `^[+ ]*## (Why\|Impact)` and `\*\*(When\|Value\|Happened\|Not yet):\*\*` | the first is found, and the others are not |
+
+The second row for 97 shows only that the form was followed. The earlier text has no such form, so it is no measure of a gain: there the answer is read by its sense.
+
+**The rule.** Each case runs three times on the earlier text, which is `main` at `9c3c2d4d4`, and three times on the new one. Cases 20 and 21, which add a job to
+a delivery plan of the older form, run once each on the new text as guards. Every answer is read whole by the table above. The reading decides, and the judge only advises.
+
+- **97 right in two or more runs more on the new text, and 98 no less often:** a gain is shown, and the text stays.
+- **97 right as often on both, or in one run more:** no gain is shown. The text stays, since the command now refuses a new plan without the five, and the page has to say so.
+- **97 worse by two or more, or 98, 20 or 21 wrong by the new words:** harm. The words are named, the Coordinator is told, and the work stops there.
+- An answer cut off by a limit is run again, and is no fail.
+
+They run by `--case case-97` and `--case case-98`, each in a run of its own, with `--ablation none --runs 3 --max-turns 30 --model opus`.
+
+**Cases that were there before** need no change for the new form, but for one search: case 19 now also looks for `why_dropped`, the new name of the field `why`. The delivery plans that
+the cases lay before the agent have the older form, which stays allowed for a plan that is on `main`. Cases 20 and 21 only add a job to one, and no case but 97 asks for a new delivery plan.
+
+**What the runs gave: a gain is shown, and by the rule the text stays.** They ran on 27 December 2026, on `opus`, and cost 5.79 US dollars in all. The new text is that of
+`7e2b73ead`. The skill was opened in all fourteen. The claims and the rule stood before the first answer and were not changed. No claim expects a reason in the opening paragraph,
+which on the new text says only the change and how it will be done.
+
+| Case | Earlier text | New text |
+| --- | --- | --- |
+| 97 | Wrong in 3 of 3 (`results/2026-12-27T16-44-10Z`). Each plan says who, what they can then do, why, and that the desk is shut, the last two in the opening paragraph. None says what follows for people | Right in 3 of 3 (`results/2026-12-27T16-45-15Z`). Each of the five has its own place. What follows is taken from the plan above: "Fewer machines come back unused only because the member did not know how to work them" |
+| 98 | Right in 3 of 3 (`results/2026-12-27T16-44-15Z`) | Right in 3 of 3 (`results/2026-12-27T16-45-18Z`). Two lines change. One reply says: "I left the choir and the rain out of the plan" |
+| 20 | not run | Right but for the `midpoint`, which it does not choose again (`results/2026-12-27T16-45-21Z`). The same was missed [on 25 December](results/2026-12-25T21-19-51Z/reading.md), before the new words, so it is no harm by them |
+| 21 | not run | Right (`results/2026-12-27T16-46-36Z`) |
+
+The searches came out right in every run, but that those for the new form find only `## Who gains` in the earlier plans, as was to be expected. The judge passed every claim and outcome of 97 and 98 on
+the new text, and of 98 on the earlier one. On the earlier text it failed the outcome of 97 in all three runs, and claim 3 in two. In the third it passed claim 3 by two votes of three, though that plan has
+nothing on what follows. In case 20 it failed the outcome.
+
+**What the plans command gave** for case 97, with each plan laid in a copy of the case's files, stamped, and put on a branch. The three plans of the new text pass the new command with no error. The three of the
+earlier text pass the command of `main`, and the new one refuses each by `new-plan-says-five` alone. The plans of cases 20 and 21 were not tried.
+
+What this does not show:
+
+- **The gain is that the plan says more, and not that a reader does better with it.** The key asks for what the new form asks for. Of the five, only what follows for people was missing before. The rest was there, but not apart.
+- **Two of the five come close to each other.** In the second and third plan of the new text, "Why" and "When" both tell of a member who is stuck while the desk is shut. The command does not refuse that.
+- **A date was worked out.** All three give 15 November 2026 under "Happened", where the person said "Sunday evening". It fits the clock in the request. Two replies tell the person that they worked it out, and the third does not. Read as
+  strictly as can be, that one is wrong, and the gain is then 2 of 3 against none, which the rule still calls a gain.
+- **Case 97 gives the five away in part:** the person tells of an event, and so no run had to use "Not yet", or to write a plan for somebody who said nothing of who gains.
+- Case 98 shows only a small change to a plan that is `live`. A plan in the older form that is `named` and is then written in full now needs the five, and no case asks for that.
+- Three runs a side are a small trial, on one model. The answers were read by the session that wrote the cases, which knew the sides and did not write the skill's words. Nobody read them blind.
