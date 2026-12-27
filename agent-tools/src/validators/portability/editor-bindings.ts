@@ -21,6 +21,9 @@ const EDITING_TOOLS = ['Edit', 'Write'];
 /** What the name of every tool of the signed-in browser begins with, a pattern for them all too. */
 const BROWSER_TOOLS = 'mcp__claude-in-chrome__';
 
+/** The names that take the browser in as a whole: its server, every server, and every tool. */
+const BROWSER_WHOLES = new Set(['mcp__claude-in-chrome', 'mcp__*', '*']);
+
 /** Whether an adapter of this definition is given Edit or Write: named, or among every tool, and not denied. */
 function canEdit(declaration: SubagentDeclaration): boolean {
   return specsOf(declaration).some((spec) => {
@@ -49,11 +52,21 @@ export function unboundEditors(
   );
 }
 
-/** Whether an adapter of this definition is given the signed-in browser: named, or among every tool. */
+/**
+ * Whether an adapter of this definition for Claude is given the signed-in browser: named, or among
+ * every tool. A denial in `disallowedTools` is deliberately not counted, so a definition that needs
+ * no browser lists its tools without it.
+ */
 function holdsBrowser(declaration: SubagentDeclaration): boolean {
   return specsOf(declaration).some((spec) => {
+    if (!spec.platforms.includes('claude')) {
+      return false;
+    }
     const { tools = 'inherit' } = claudeFieldsOf(spec);
-    return tools === 'inherit' || toolNames(tools).some((name) => name.startsWith(BROWSER_TOOLS));
+    return (
+      tools === 'inherit' ||
+      toolNames(tools).some((name) => name.startsWith(BROWSER_TOOLS) || BROWSER_WHOLES.has(name))
+    );
   });
 }
 
