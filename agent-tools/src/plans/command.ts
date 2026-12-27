@@ -87,7 +87,7 @@ async function answerLines(
     return asked;
   }
   const { answers, lists } = asked.value;
-  const printed = printAnswers(answers);
+  const printed = printAnswers(answers, options.registers.leftOut);
   const sections = [
     printed.requests,
     printed.requestsNotLookedUp,
@@ -120,7 +120,7 @@ async function linesUnderErrors(
     return known;
   }
   const { answers, lists } = known.value;
-  const printed = printUnderErrors(answers);
+  const printed = printUnderErrors(answers, options.registers.leftOut);
   const list = lists.get('requestList') ?? [];
   return ok(apart([printed.requests, printed.requestsNotLookedUp, list, printed.withoutAgreement]));
 }
@@ -141,7 +141,7 @@ async function linesUnder(
 /** What a check of plans leaves behind: the roots, what is wrong, and the answers where nothing is. */
 async function report(
   checked: PlanCheck,
-  { lists, main, registers, withoutRegister }: Omit<Gathered, 'plans' | 'places'>,
+  { lists, main, registers, withoutRegister, leftOut }: Omit<Gathered, 'plans' | 'places'>,
   asked: Asked,
   input: PlansCommandInput,
 ): Promise<CommandResult> {
@@ -150,7 +150,7 @@ async function report(
   const answers = await linesUnder(
     graph,
     isRight,
-    { ...asked, registers: { registers, withoutRegister } },
+    { ...asked, registers: { registers, withoutRegister, leftOut } },
     input,
   );
   if (!answers.ok) {
