@@ -15,5 +15,5 @@ Read this before you read or write anything of the upstream, or of its organisat
   `.agent/reference/running-commands-writing-the-command.md`.
 - **A fault in code that came from the upstream is mended here.**
 - **A product decision that the upstream took is recorded as a fact about the upstream.** Carry no gate over from it: it binds
-  here only if they adopt it. A listing gate of the other product once held up work here. What gates a change to something
-  served here is this line's own product decision and its licence position.
+  here only if they adopt it. Carried over, the other product's gate holds up work here for a reason that is not ours.
+  What gates a change to something served here is this line's own product decision and its licence position.

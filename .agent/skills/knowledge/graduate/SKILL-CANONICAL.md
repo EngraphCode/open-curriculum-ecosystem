@@ -49,6 +49,10 @@ distil-and-graduate edge of capture → distil → graduate → enforce (ADR-150
 Knowledge is to **exist where it does the most good: read at the moment it changes a decision.** That is the skill open
 at the act, the PDR that travels, the top of the page the next worker opens. It is the only goal, in every mode.
 
+**What graduates is the insight:** why it matters, what to do, how, and what not to do. The events that taught it stay in
+git, since a history of events does not convey the learning. Lessons from what went right graduate as readily as lessons
+from what went wrong.
+
 - Fitness results, line counts and buffer sizes are at most a crude noticer. They miss the worst cases: right but buried
   knowledge, a busy page diluted by weak text, a lesson homed where it never fires.
 - Never chase a number, trim understanding, or hold back a capture to make a report look better.
@@ -58,8 +62,8 @@ at the act, the PDR that travels, the top of the page the next worker opens. It 
 ## Limits on a change
 
 - **A text that the human engineer ratified changes only on their recorded word.** Quote that word before a verdict that
-  touches the text, and give none against it: a better argument is not enough. A verdict once overturned a point that they
-  had ratified, and they learned of it afterwards. Any other decision record, accepted or proposed, changes with whoever
+  touches the text, and give none against it: a better argument is not enough. Nobody should learn afterwards that a point
+  which they had settled was overturned. Any other decision record, accepted or proposed, changes with whoever
   decided it named, and the date. They may overrule any of it.
 - **Change the content, sections or cross-references of a file in `.agent/directives/` only while less than 70 per cent
   of the session's context is used,** as measured and not as felt. A full context fills gaps by guessing, and every agent

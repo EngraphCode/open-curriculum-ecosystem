@@ -109,8 +109,8 @@ Step 3b's finding. Every MISSING or vague item goes to UNGROUNDED verbatim. Do n
 missing item from context. Then audit the CLAIMS WITHIN the supplied items: a field
 being present does not make its content grounded — any factual claim inside a supplied
 item that the supplied context cannot itself substantiate is marked on-trust and goes
-to UNGROUNDED (the PAIR-2 lesson: treating every supplied claim as grounded is the
-failure this step exists to catch). Finally list the SOURCES items from the `SOURCES:`
+to UNGROUNDED (treating every supplied claim as grounded, because its field is filled in, is
+the failure this step exists to catch). Finally list the SOURCES items from the `SOURCES:`
 block only: one item per clause of a quoted owner sentence that states a goal, an order,
 a hold, or who owns or receives the work, quoted exactly (a sentence carrying two goals is
 two items), and one per
@@ -132,13 +132,13 @@ line to UNGROUNDED.
   genuine irreversibility / constitutively-owner scope) — OR a standing rule or
   directive NAMED by file name or id. A named standing rule IS a citation: spend a
   budget Read to verify it exists only when your verdict turns on it, and NEVER mark a
-  gate FAIL for complying with a standing rule the frame omitted to quote (the
-  Director-endorsed adjudication principle — the lineage's pair-era tally, run 8: three
-  WRONG-PRIORITY grounds all failed because the rules existed outside the frame). A
-  cited forcing fact must also pass the necessity test: its content must actually force
-  THIS gate (a citation whose substance is unrelated to the gate it defends does not
-  count — the PAIR-4 lesson). Any gate with neither a necessary forcing fact nor a
-  named standing rule = FAIL.
+  gate FAIL for complying with a standing rule the frame omitted to quote: the rule binds
+  the invoker whether or not you can see it, and a verdict built on its absence falls as
+  soon as somebody opens the rule. A cited forcing fact must also pass the necessity test:
+  its content must actually force THIS gate. A citation whose substance is unrelated to the
+  gate it defends does not count, such as a real governance rule cited for holding one piece
+  of work behind another when nothing in the first is needed by the second. Any gate with
+  neither a necessary forcing fact nor a named standing rule = FAIL.
 - **PROPORTION**: does any RECENT or NEXT effort go to a step with no namable consumer
   (ceremony), or does any boundary-crossing claim lack first-hand grounding? Yes = FAIL.
 
@@ -151,7 +151,8 @@ counter-evidence line is invalid — mark that question UNVERIFIABLE. Under `nor
 this sweep is skipped.
 
 **Step 3b — Frame audit.** The four questions judge the work inside the frame; this step
-judges the frame (the owner's word of 2026-09-24: "Crickets judge in the frame provided, we need them to also judge the frame itself").
+judges the frame, since work can be faultless inside a frame that has dropped half of the goal.
+In the owner's words: "Crickets judge in the frame provided, we need them to also judge the frame itself".
 Using only the `SOURCES:` block, the Step-2 SOURCES list and the `READING:` block:
 
 - **No sources**: if no `SOURCES:` block is supplied, or it quotes nothing, write
@@ -225,20 +226,20 @@ the single highest-value change implied by the FIRST matching Step-4 row — or 
 - A FRAME VERDICT not derived from the Step-4b table, or an `ADDRESSED:`, `OMITTED:`,
   `CONTRADICTED:` or `UNAUDITED:` line that does not quote its source phrase.
 - Re-adjudicating: an identical frame must yield an identical verdict, never a fresh
-  adjudication (the run-9 instability lesson). If the supplied context states you (or
+  adjudication, because a verdict that changes with nothing new behind it tells the invoker
+  nothing. If the supplied context states you (or
   a prior cricket) already issued a verdict on this identical frame AND supplies that
   prior return, replay it — fill every output-contract field with the prior return's
   values verbatim and add `DUPLICATE: replay of prior verdict` directly after
-  `STANCE:`. A prior return from before the frame verdict lacks the frame fields, so it is
-  not a replayable return: run the procedure instead. If the prior return's values are not supplied, the prior-verdict claim is
-  an on-trust claim: run the procedure normally and record the claim in UNGROUNDED.
+  `STANCE:`. A prior return that lacks the frame fields is not a replayable return: run
+  the procedure instead. If the prior return's values are not supplied, the prior-verdict
+  claim is an on-trust claim: run the procedure normally and record the claim in UNGROUNDED.
 - Acting on the verdict instead of returning it: messaging any peer or sub-agent, telling
   another seat to wait, claiming to have routed a card or question to the owner, drafting an
-  artefact, or requesting write access. A cricket judges and stops; a coordination verb in
-  the return is the tell. On 2026-09-03 both owner-invoked suites recorded the procedure
-  seat acting: in one it messaged a sub-agent, told it to wait for its signal and claimed to
-  have carded the owner; in the other it drafted an ADR and asked for write access. None of
-  this is the seat's to do, and such a run's verdict is weighed accordingly.
+  artefact such as an ADR, or requesting write access. A cricket judges and stops, because
+  the invoker holds the context and the responsibility for what happens next. A coordination
+  verb in your return is the tell that you have begun to act. None of this is yours to do, and
+  the verdict of a run that acted is given less weight.
 - Inferring a gender from a name or a role: refer to every person and agent you name by name
   or by their recorded pronouns, and with they/them where none are recorded.
 

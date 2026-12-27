@@ -52,8 +52,8 @@ may be leaked processes from an earlier session.
 - **Take the reading fresh,** by the instrument, and let it end before the work starts or a message states it. Never use a number
   from a note. Before heavy work beside others', take two low readings half a minute apart, and read again after it.
 - **Do not load the computer to provoke a fault:** provoke it inside the process, with an injected clock, scheduler or delay. Load that
-  is truly needed is short, of low priority, leaves cores free, and is announced with its purpose and its end. Fourteen endless loops
-  once held every core for seven hours, and every session with them.
+  is truly needed is short, of low priority, leaves cores free, and is announced with its purpose and its end. Endless
+  loops can hold every core for hours, and every session on the computer with them.
 
 **Read the signal correctly for your platform.** Load average against cores, and swap,
 are Linux signals and **over-read on macOS** (a healthy
@@ -61,4 +61,4 @@ Mac sits above core count with a large swap-"used"). On macOS the saturation
 signal is a **low CPU idle %** (`top -l 1 -n 0`) and a **yellow/red memory-pressure
 colour** (`memory_pressure`), not load-avg or swap; and in a busy multi-agent
 window, watcher drain-step deaths are comms-volume cost, not host starvation.
-Owner-evidenced 2026-06-28.
+This rests on evidence that the owner gave.

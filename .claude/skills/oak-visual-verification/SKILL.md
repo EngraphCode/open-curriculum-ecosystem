@@ -30,17 +30,17 @@ The decisions are PDR-138 and, in the design register, DDR-011.
 ## Work that is to match something
 
 1. **Render the thing itself and look at it before you build.** Its
-   description and its source read like the thing and are not it: a whole
-   window was once built, with every gate green, beside a finished product
-   that nobody had opened.
+   description and its source read like the thing and are not it. From
+   those alone you can build a whole window, with every gate green, beside a
+   finished product that nobody has opened.
 2. **Capture both at the canonical widths,** and at no other, with
    Playwright as the usual instrument (OCE: DDR-009, and
    `demos/oak-design-showcase/tools/measurement-widths.ts`).
 3. **Compare from the first piece of work that can be built,** not only at
    the end.
 4. **Always look at the two images side by side.** Markup and computed
-   values only help to find the place: they once agreed almost wholly
-   while the pictures did not.
+   values only help to find the place: they can agree almost wholly
+   while the pictures do not.
 5. **Cite the capture in each claim that it matches.** Without one the
    claim counts as not made, in review too. Each pair has a reference or a
    stated exemption.
@@ -109,13 +109,17 @@ Open it in full screen first, then walk the page. The small viewer inside
 the conversation passes on no scrolling and no keys, so a check there stops
 at the first screen. Mermaid labels lose their `<br/>` there: write spaces.
 
-## Worked instance
+## An example: a page that the keyboard cannot reach
 
-The F01/F02 keyboard blackout (PR #846, 2026-08-13). Every code gate was
-green; the first rendered artefact showed a beautiful page where 30 Tab
-presses focused nothing. Red: the trail-of-`outside` failure screenshot.
-Green: `--tabs 1` rendering the focus ring on `#picker-identity-select`,
-echo `select#picker-identity-select` (that select has since left the page,
-so the same command now echoes another element). Layout confirmation: `--full-page`
-after the `data-region` row pin. The cure's cells now guard the class in
-CI; the probe proved the specific claim at the moment of the verdict.
+Every code gate can be green, and the rendered page beautiful, while thirty
+presses of Tab focus nothing. The proof of the cure goes like this:
+
+- **Red**: the failure screenshot, with a trail of focus that reads `outside`
+  at every press.
+- **Green**: `--tabs 1` renders the focus ring on the page's first control, and
+  the DOM-fact echo names that same control.
+- **Layout**: a `--full-page` render, where the cure also changed placement,
+  such as the row of a `data-region`.
+
+The suite cells added with the cure then guard the whole class in CI. The probe
+proves the specific claim at the moment of the verdict.

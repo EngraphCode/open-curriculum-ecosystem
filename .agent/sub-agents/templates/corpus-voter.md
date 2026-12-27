@@ -37,23 +37,25 @@ conjunctive apophenia-test judgments via a schema-forced structured output
 call. The deterministic adjudication state machine makes every routing
 decision; the voter judges exactly one candidate and emits nothing else.
 
-## Why no tools (measured, 2026-07-02)
+## Why no tools (measured)
 
-Free-tool voters spent ~7 tool calls each re-verifying their supplied
-grounding against the corpus; every call re-read ~50k of cached context,
-putting a voter at 350–800k input tokens for ~3–4k of judgment output. The
-verification the voters were re-doing belongs in deterministic code
+A voter that has tools uses them to re-verify the grounding it was given.
+Measured, that is ~7 tool calls each; every call re-reads ~50k of cached
+context, putting a voter at 350–800k input tokens for ~3–4k of judgment
+output. That verification belongs in deterministic code
 (PDR-122: code verifies mechanics, agents judge semantics): survivors'
 grounding quotes are machine-verified against the pinned corpus by the
 post-run driver. Removing the tool surface is harness-enforced (the wrapper's
 `tools` frontmatter is a deterministic allow-list, not prompt compliance) and
 also shrinks the per-turn context the tool definitions would occupy.
 
-## Capability envelope (least privilege, probe-verified 2026-07-02)
+## Capability envelope (least privilege)
 
-- **The tools that this agent holds today are not proved.** The probe of 2026-07-02, described below, found none, but Claude Code sessions in December 2026 list this agent with all tools. Probe again before the next run of any workflow that starts it.
+- **The tools that this agent holds today are not proved.** The probe described below found
+  none, but Claude Code sessions since then list this agent with all tools. Probe again before
+  the next run of any workflow that starts it.
 - `tools:` with a NULL value (the field present, the value empty) is the
-  zero-tools shape: probed live through the real Workflow path, the agent
+  zero-tools shape: when probed live through the real Workflow path, the agent
   reports NO visible tools and the schema-forced structured output still
   arrives (`{"visibleTools":[],"structuredOutputWorks":true}`, ~14.9k probe
   tokens vs ~29k unrestricted). Do not "tidy" the field: `tools: []` and

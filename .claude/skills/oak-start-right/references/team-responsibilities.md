@@ -39,7 +39,7 @@ examples rather than a required ontology.
 
 The **`standby` / successor-in-waiting** seat has a defined liveness
 contract: **watcher + team-start registration, no heartbeat cron, no
-claim** — it is a worked instance of the PDR-078 §4 consumer-absent
+claim** — it is a case of the PDR-078 §4 consumer-absent
 exemption (a standby holds no claim, so its retirement rebalances nothing,
 so its heartbeat has no consumer). Where every live seat can be messaged
 directly, it arms no watcher either.
@@ -54,14 +54,15 @@ discipline erodes into tacit practice.
 A multi-seat arc opens at two seats and widens only on measured throughput
 (PDR-082 §Operating default): the route names the seat-hours per merge the
 current shape achieves, and a third seat is added when that figure, not a
-task count, says the work is seat-bound (2026-09-15: four seats ran at 3.8
-seat-hours per merge against 0.95 at two, and two lanes handed most of their
-items back). Concurrent fix lanes across the team are capped by the narrowest
+task count, says the work is seat-bound. More seats can make each merge cost
+more: in one comparison, four seats took about four times the
+seat-hours per merge that two did, and two lanes handed most of their items
+back. Concurrent fix lanes across the team are capped by the narrowest
 serial stage, the push slot, the review turnaround and the session budget
 (about three lanes; open fix pull requests at most four), never by host CPU;
 each seat holds one lane at a time and finishes it before it starts the next,
 and when the same finding repeats across lanes the cure is the generator, not
-another lane (2026-09-26).
+another lane.
 
 When adding a top-level responsibility or keeping an existing one alive, name
 the seat cost as part of the route. Expensive top-level model seats should be
@@ -91,8 +92,8 @@ watcher, where the team arms one, and the state of that working tree and its `HE
 lock file. It acts on what it sees, or does nothing.
 Every other commit is made by a lane in its own worktree.
 
-That seat also owns **coordination-substrate hygiene** (owner direction
-2026-05-23): tracked memory-state files not under another agent's open claim
+That seat also owns **coordination-substrate hygiene** (owner direction):
+tracked memory-state files not under another agent's open claim
 are committed opportunistically when tree-green permits and no
 higher-priority cycle waits. They have no other owner; without that
 care they pile up across the session. Comms, comms-seen, claims and

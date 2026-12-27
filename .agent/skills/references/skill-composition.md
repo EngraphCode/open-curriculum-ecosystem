@@ -3,9 +3,7 @@
 The skill estate is infrastructure for agents: markdown files are load-bearing
 architecture, so DRY and single-source-of-truth apply to them exactly as they
 apply to code. This reference names the composition hierarchy and the two
-rules that make it an architecture rather than a taxonomy. Imported and
-adapted 2026-07-20 through the inter-practice exchange (PDR-125), mapped
-onto this estate's skill roster.
+rules that make it an architecture rather than a taxonomy.
 
 ## The three layers
 
@@ -44,7 +42,7 @@ onto this estate's skill roster.
    restates its inputs is the named failure (each mode's own success test
    governs).
 
-## Current composition map (2026-09-24)
+## Current composition map
 
 ```text
 programmes   checkpoint ──────────────▶ modes; work-safety evidence;
@@ -72,5 +70,5 @@ modes        metacognition, reason (entered everywhere above; owned nowhere
              but their own canonical files)
 ```
 
-The map is descriptive, refreshed when composition changes; the summoning
-skills' own text is authoritative at each edge.
+The map is descriptive. Refresh it when composition changes; where it lags,
+the summoning skills' own text is authoritative at each edge.

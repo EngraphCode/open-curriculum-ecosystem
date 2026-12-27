@@ -12,10 +12,10 @@ description: Fold the coordination branch to main, or cut one by its minted name
 
 ## Applicability
 
-Fold the live coordination branch to main — the full ceremony: ownership-aware dirty-file sweep, merge main in with a stale-capture probe, bot fold PR carrying the product-gravity line and the fold entry, full-condition merge, retirement of the folded branch, word to every other live seat, and a checkpoint-not-closeout loss scan. No successor is cut at the fold: the next branch is cut, in a worktree, when a session has records and no branch of work to put them on (the owner, 2026-12-23). Invoked when the 72-hour trigger is reached and folding now makes sense, at owner word ("fold", "converge the coordination branch"), or before any boundary that needs the coordination record durable on main.
+Fold the live coordination branch to main — the full ceremony: ownership-aware dirty-file sweep, merge main in with a stale-capture probe, bot fold PR carrying the product-gravity line and the fold entry, full-condition merge, retirement of the folded branch, word to every other live seat, and a checkpoint-not-closeout loss scan. No successor is cut at the fold: the next branch is cut, in a worktree, when a session has records and no branch of work to put them on (the owner's decision). Invoked when the 72-hour trigger is reached and folding now makes sense, at owner word ("fold", "converge the coordination branch"), or before any boundary that needs the coordination record durable on main.
 
 **When to fold.** Seventy-two hours after the cut, decide whether to fold now, and say on the message stream which. It is a trigger and no
-deadline (the owner, 2026-12-01: "that is just a trigger, it can rotate earlier if that makes sense, later if that would enable more
+deadline (the owner: "that is just a trigger, it can rotate earlier if that makes sense, later if that would enable more
 important work to be prioritised").
 
 - **Earlier,** where the branch carries much work or its records are needed on the default branch. **Later,** where more important work
@@ -55,9 +55,9 @@ Immediately before each push from the coordination worktree, check by name each 
 dirty at that moment, as [precondition 2](../../../.agent/skills/coordination-fold/references/fold-start.md) says.
 
 **Code never goes straight onto this branch,** however small it is and however sure you are. It enters only on another branch, by a pull
-request in which somebody else reviews it before the merge. Code is source, workflows, hooks, settings kept as code, and anything that
-runs or affects the checks. The test is "is this code?", and never "am I confident?". The owner, 2026-07-25, after changed versions of
-dependencies were committed there on the author's own check: "Do not allow code into this repo without a first hand review, not ever".
+request in which somebody else reviews it before the merge. Code is source, workflows, hooks, settings kept as code, changed versions
+of dependencies, and anything that runs or affects the checks. The test is "is this code?", and never "am I confident?": an author's
+own check is not a review. The owner's rule: "Do not allow code into this repo without a first hand review, not ever".
 Code found there already is taken out at once by `git revert`, and comes back by a pull request of its own.
 
 **The branch carries shared coordination-home state only** — fleet state, doctrine and
@@ -69,27 +69,25 @@ branch is never re-cut out of history; the fold PR names it in §Scope and decla
 PDR-140 §Decision gives it: a served document or a plan under active edit is prose-class
 and carries the intake (a served document: records-class, verification point merge); a
 source change that the fold still carries is code-class and stays on the review-round state machine, no intake. It
-expects the rounds it brings. Worked instance, 2026-09-12: a 470-line exploration report
-committed to the coordination branch drew thirty of the fold's thirty-eight findings, and the fold
-took a day. Second instance, 2026-09-16 to 2026-09-19: a dedicated consolidation's doctrine
-rode the coordination branch through four folds (#150, #152, #153, #155). Each fold was
-large, the lifetime rule forced the next before the consolidation's own work could start,
-and the last fold's whole content was records about the fold before it (twenty-three
-findings, all true). A consolidation's doctrine edits are a work product with their own
-review contract.
+expects the rounds it brings.
+
+This matters because a fold waits for everything that it carries. One long report on the branch
+can draw most of the review's findings, and hold every seat's records back while they are settled.
+A consolidation's doctrine edits are a work product with their own review contract too: on this
+branch they make each fold large, and the next fold falls due before the consolidation's own work
+can start, until a fold carries little but records about the fold before it.
 
 A disposition that deletes a span of a continuity record the coordination branch still appends to
-waits for the fold and lands as its own small pull request cut from the folded default branch,
-"never as the fold's own records commit (the fold prepends the seated block and nothing else on that
-file)": a deletion made first on the default branch conflicts across the whole deleted span when the
-fold merges (a Director's ruling with the lane's agreement, 2026-09-07, events dd5ac28e and
-20f3c220).
+waits for the fold and lands as its own small pull request cut from the folded default branch. It is
+never the fold's own records commit, since the fold prepends the seated block and nothing else on
+that file. Nor does it go first: a deletion made first on the default branch conflicts across the
+whole deleted span when the fold merges.
 
 Once the fold PR is under
 review, a seat's records commit goes on the branch of its work and not on
 the folding branch; a seat with no branch of work waits for the merge and
-then cuts the next coordination branch: "a push now would move the verdicted tip and restart the round"
-(a Director's ruling, 2026-09-25; one instance).
+then cuts the next coordination branch. A push at that moment would move the tip that was
+reviewed, and restart the round (this rests on one instance).
 
 The fold is
 the Lead's to give in a team session and the seat's own at n=1; it

@@ -51,33 +51,55 @@ shrinks things is expediency with better manners.
 | **Instrument** | Is the tool matched to the question? | **Too heavy** → re-tier (an inline check over a fleet; a cheaper model tier; a probe over a plan). **Too light** → escalate the instrument; a cheap check on an irreversible call is false economy |
 | **Level** | Whose decision is this? | **Wrong level** → route it: to your Coordinator, who takes to the owner what is the owner's (to the owner yourself where you have no Coordinator), or resolve at the seat. A decision already covered by standing word is not an escalation |
 
-A plan written under a "finish" word makes its value step the first todo and lets the measure
-serve it: instruments (a survey, a ledger, a records pass) placed before the first value step
-are meta-work, and the instrument axis reads them as too heavy for the question (four
-corrections on one plan, 2026-10-02).
+When you plan to finish something, make the step that delivers the value the first todo, and let
+the measuring serve it. Instruments placed before the first value step (a survey, a ledger, a
+records pass) are meta-work: the instrument axis reads them as too heavy for the question.
 
 ### Step back and be sensible
 
-The owner's own phrasing of the instrument axis (2026-07-19, after a session
-whose deliverables landed well under an apparatus that had grown heavy: a
-twenty-two-agent audit, a three-agent fleet to verify a deterministic script,
-paired conscience checks plus a mid-session adjudication of their divergence,
-in a session opened with "absolute minimum of comms ceremony"): "please
-remember: step back and be sensible." Standing mandates and effort flags
-license scale; they never require it. Before dispatching any fleet, cron,
-paired check or formal record: name the cheapest instrument that would settle
-the question (a deterministic result needs a spot-check, not a verification
-fleet; a divergent conscience check needs a one-line note; a status update
-needs the few sentences the reader will act on); use it unless the stakes, a
-legal, destructive or owner-facing gate, genuinely warrant redundancy.
+The owner's own phrasing of the instrument axis is "please remember: step back and be sensible."
+Checking can grow heavier than the thing it checks, and what was asked for then gets less care
+than the apparatus around it. Standing mandates and effort flags license scale; they never
+require it.
 
-On scope: **read what was asked again before each new step of inquiry, and stop
-when it is met.** That a find is interesting is no order to go on. Security work
-takes the product's own threat model; settled architecture, with what tests leave
-open on purpose, is no finding. Name an alarming find outside the request in one
-sentence and send it to its home: open no lane, probe no deployed environment. If it
-does harm now (a leaked key), tell your Coordinator or the owner at once. Near a
-landing, edit a record only if the next agent would act differently for it.
+Before you dispatch any fleet, cron, paired check or formal record, name the cheapest instrument
+that would settle the question:
+
+- a deterministic result, such as a script's output, needs a spot-check, not a verification fleet;
+- a divergent conscience check needs a one-line note, not an adjudication;
+- a status update needs the few sentences the reader will act on.
+
+Use that instrument unless the stakes, a legal, destructive or owner-facing gate, genuinely
+warrant redundancy.
+
+### Stop when the ask is met
+
+**Read what was asked again before each new step of inquiry, and stop when it is met.** "Update
+the dependencies" ends when the dependencies are updated. Work outgrows its ask by steps that are
+each easy to defend: an update shows an advisory, the advisory raises a question of exposure, and
+the question leads to tracing imports and checking deployments. That a find is interesting, or
+that the next step is defensible, is no order to go on.
+
+- **Take the product's own threat model for security work.** The curriculum MCP server, for
+  example, puts free educational material in the hands of teachers. Settled architecture, with what
+  tests leave open on purpose, is no finding.
+- **Name an alarming find outside the request in one sentence and send it to its home.** Open no
+  lane and probe no deployed environment. If it does harm now (a leaked key), tell your
+  Coordinator or the owner at once.
+- **Leave out hardening that nobody asked for, and work already set aside for later.** Its mends
+  tend to bring new defects, in code the ask never needed.
+- **Near a landing, edit a record only if the next agent would act differently for it.** A wrong
+  fact earns the edit; a pointer or a heading's date does not.
+
+### Before you take a question to the owner
+
+Test whose question it is; the owner's attention is for what only they can decide. Two kinds feel
+like the owner's and are not:
+
+- **One that their standing word already answers.** Look for that word first, and act on it.
+- **One about your own reliability, raised by a run of faulty mends.** The run is an observation
+  about the work: its scope, its instrument, or a cause the faults share. Look there, and change
+  the work. Do not climb from what you observed to a verdict on who you are.
 
 ### The non-override clause
 
@@ -114,8 +136,8 @@ names as a real defect.
   [`pr-lifecycle`'s review-round state machine](../../../.agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md)
   item 2 owns convergence: the tally store, the mechanical step-back predicate, the epoch
   reset, and the generator-recurrence classification. It is the fully-worked instrument;
-  build the tally, or the trigger cannot fire. Response-side economics — what answering a
-  finding costs and when it is paid — are owned by
+  build the tally from the first round, or the trigger cannot fire. Response-side economics —
+  what answering a finding costs and when it is paid — are owned by
   [PDR-140](../../../.agent/practice-core/decision-records/PDR-140-review-response-pricing.md)
   (feedback defaults to triage; cures batch into declared settlement pushes), whose intake
   contract binds at PR-open exactly as PDR-132's budgets bind at authoring. The in-loop
@@ -127,14 +149,14 @@ names as a real defect.
 - **Changeset size** —
   [PDR-132](../../../.agent/practice-core/decision-records/PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md)
   owns the round budget and binds it at authoring time.
-- **Absorbing adjacent findings** — `pr-lifecycle`'s two-class disposition ruling
-  (owner-ratified 2026-07-25) owns the in-flight recovery: CLASS F cures in the PR, CLASS P
+- **Absorbing adjacent findings** — `pr-lifecycle`'s two-class disposition ruling,
+  which the owner ratified, owns the in-flight recovery: CLASS F cures in the PR, CLASS P
   is replied to with its owning ticket (on the Engraph fork, the dated row
   [`ticket-management`](../../../.agent/skills/planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
   gives in its place) and resolved without growing the diff. Its general
   form is
-  [`concept-exploration`](../../../.agent/skills/cognition/concept-exploration/SKILL-CANONICAL.md) §Loop Dynamics
-  (owner-ratified 2026-07-27), which binds every iterative loop: work the current story does
+  [`concept-exploration`](../../../.agent/skills/cognition/concept-exploration/SKILL-CANONICAL.md) §Loop Dynamics,
+  also ratified by the owner, which binds every iterative loop: work the current story does
   not require is routed to a named home, never absorbed, and **individual validity is not
   sufficiency** — correct, relevant, and proportionate are separate conjuncts, tested
   separately.
@@ -149,37 +171,36 @@ names as a real defect.
 - **Private instruments** — a wrong-instrument-weight instance. A tool the owner uses alone on
   their machine takes the basest working version: one observation, one pull request, and no
   reviewer fleet unless they ask. Reviewer and accessibility depth is sized by the audience: a
-  public service gets it, a private instrument does not. When they say a thing is SIMPLE, the
-  measure is what they must attend to, never the estate's doctrine. The owner, 2026-10-08, on a
-  local editor that had drawn six reviewers and a Cricket suite, verbatim: "you are building an
-  MVP editing app, which requires the basest ability to be read then changed... and you are
-  applying the a11y requirements of a public service, and thus wasting my time, my money, and
-  your attention."
+  public service gets it, a private instrument does not. An editor for one person's own use needs
+  only to let them read a text and change it; holding it to a public service's accessibility
+  requirements wastes their time, their money and your attention. When they say a thing is SIMPLE,
+  the measure is what they must attend to, never the estate's doctrine.
 
-**When a domain instance exists, run it.** This skill does not substitute for the
-mechanical instrument; it is the reason to reach for one, and the fallback when a domain
-has none.
+**When a domain instance exists, run it, and check that it is really running.** This skill does not
+substitute for the mechanical instrument; it is the reason to reach for one, and the fallback when
+a domain has none. A rule that says "stop after so many rounds" does nothing until somebody counts
+the rounds: with no count, a loop that is not converging looks like steady work. So before you rely
+on a trigger, find what feeds it, and start that if nobody has.
 
 **Proper use, and the anti-pattern this gate is not.** This gate fires at shaping
 moments — before a decision, before the lenses, at authoring — where a domain skill's
 own checkpoint calls it, as `pr-lifecycle`'s step-back does, and as the fallback in a loop
-whose domain has no instrument; other running loops it routes to their domain instruments. It is NOT a mid-loop rescue tool: a manual invocation into
-an already-running loop (by owner or agent) is evidence that the domain skill's own
-checkpoint failed to fire, and the disposition is a defect report against that skill
-(PDR-140 clause 8 names this for PR loops), never normalised repeat rescue. Worked
-instance: 2026-08-31, the owner invoked this skill twice in one day to correct a
-spiralling PR review loop — the pokes worked, which is exactly what made the hack
-invisible; the cure was making the pr-lifecycle machine's own transitions carry the
-checkpoints.
+whose domain has no instrument; other running loops it routes to their domain instruments. It is
+NOT a mid-loop rescue tool: a manual invocation into an already-running loop (by owner or agent)
+is evidence that the domain skill's own checkpoint failed to fire, and the disposition is a defect
+report against that skill (PDR-140 clause 8 names this for PR loops), never normalised repeat
+rescue. A rescue that works is easy to repeat, and its success hides the fault: the loop recovers
+and the checkpoint stays broken. The cure is to make the domain skill's own transitions carry the
+checkpoint.
 
 ## Where the rest is
 
-Two worked instances have their own file. When one applies, read its file in full before you act.
+The gate above holds the lessons. Two short examples show them at work, each in its own file.
 
 | Read | When |
 | --- | --- |
-| [`references/worked-instance-unbuilt-tally.md`](../../../.agent/skills/cognition/proportionality/references/worked-instance-unbuilt-tally.md) | When a loop's own checkpoint has called this skill, or a loop whose domain has no instrument has stopped converging, or a seat is about to escalate a question to the owner and you need to test whether it is the owner's to answer. This file holds the worked instance (PR #570) that the gate's level axis and the Domain instances entry on review loops refer to: the step-back predicate and two-class disposition existed but no tally store was built, and two owner escalations that standing word or the seat itself should have answered |
-| [`references/worked-instance-dependency-sweep.md`](../../../.agent/skills/cognition/proportionality/references/worked-instance-dependency-sweep.md) | When a lane that began as a bounded ask (an update, a fix) is growing step by defensible step into a wider engagement, or when deciding whether a further edit to a landed record earns a cycle. This file holds the owner's 2026-07-25 and 2026-09-02 words on scope that the scope axis and the instrument-axis owner form in the gate section echo |
+| [`references/worked-instance-unbuilt-tally.md`](../../../.agent/skills/cognition/proportionality/references/worked-instance-unbuilt-tally.md) | When a loop has stopped converging, or you are about to take a question to the owner, and you want to see how a missing count and an unasked sizing question look from inside |
+| [`references/worked-instance-dependency-sweep.md`](../../../.agent/skills/cognition/proportionality/references/worked-instance-dependency-sweep.md) | When a bounded ask (an update, a fix) is growing step by defensible step, and you want to see where it should have stopped |
 
 ## The success test
 

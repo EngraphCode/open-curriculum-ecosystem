@@ -16,8 +16,7 @@ before each push, and the records pass of its precondition 3 runs beside the pus
    that sha, and write the merge message AFTER resolving, from
    `git log <head>..<sha>`: a remote-tracking ref moves whenever any hook or
    seat fetches, so a message written from an earlier reading names the wrong
-   tip and the wrong content (two seats made this slip on one day, 2026-09-20;
-   one merge message named #157 while the merge also carried #158).
+   tip, and leaves out a pull request that the merge also carries.
    Probe the merge for silent stale-capture reverts (a clean merge can
    still revert an approved newer version — marker-probe suspicious
    files against the default branch) before pushing. When the default branch
@@ -26,8 +25,7 @@ before each push, and the records pass of its precondition 3 runs beside the pus
    exits 0 and its printed tree id EQUALS `git rev-parse <tip>^{tree}` (the
    command prints a tree for every clean merge, content-changing ones
    included, so the equality is the proof, never the print): then say so in
-   the pull request body and make no merge commit; otherwise merge
-   (2026-10-02).
+   the pull request body and make no merge commit; otherwise merge.
    The field notes resolve as a union of both sides' blocks in time order — unless
    the target branch's field notes were ROTATED since the snapshot, in which case keep
    the rotated file and run the semantic-merge skill's archive-coverage check
@@ -36,11 +34,10 @@ before each push, and the records pass of its precondition 3 runs beside the pus
    genuinely absent block under a dated union note. Never filter by timestamp
    alone: the rotation's watermark commit is where to start looking, not the
    test, since a block authored on a third branch before the watermark and
-   merged after it would be lost (2026-09-07). Two instrument defects caught at the
-   2026-09-07 fold: a time key that failed on a heading written "16:xxZ" and
-   sorted that block last (a tolerant key cures it), and a dropped blank line at
-   one block joint that the markdownlint hook refused (MD032/MD022) — read the
-   printed order before committing.
+   merged after it would be lost. Where a script sorts the blocks, give it a time
+   key that tolerates a heading such as "16:xxZ", since a strict one sorts that block
+   last; keep a blank line at each joint between blocks, or the markdownlint hook
+   refuses the file (MD032/MD022); and read the printed order before committing.
 5. Commit the fold entry on the folding branch, by pathspec, then push by the route
    [`pr-lifecycle` phase 1](../../change-custody/pr-lifecycle/references/phase-1-before-opening.md)
    gives (item 2, or its block for a push of Markdown alone). The push has no time
@@ -53,8 +50,7 @@ before each push, and the records pass of its precondition 3 runs beside the pus
    index (`.agent/memory/operational/repo-continuity.md`), where it replaces the last
    fold's block; it is the pickup path for any
    checkout, since the machine-local record is finer grain that a seat elsewhere
-   cannot read (a reviewer found the pickup map unreachable when the journal had
-   stopped two days earlier, 2026-09-08). It is a few lines of state, the fold's
+   cannot read, and it can stop days before anybody notices. It is a few lines of state, the fold's
    pull request and the product-gravity line, and never a narrative of the fold:
    every sentence written here is a claim the fold's reviewers price. It carries no
    merge sha, which does not exist when it is written.

@@ -82,8 +82,8 @@ claims and the log, write the tracked record, post nothing, and leave out no che
    semantics; it is never the owner's permission for an act that needs it), and
    from nothing else: a peer's own routing can narrow that boundary, never
    widen it, and a peer confirming a seat's reading of the owner's words is
-   not evidence for the reading (a seat spent fifteen minutes on a widened
-   reading a peer had confirmed, 2026-10-02).
+   not evidence for the reading: two seats can share one mistake, and the
+   time goes into work nobody asked for. Go back to the words themselves.
 4. **Wait for peer team-starts** to surface, then coordinate cycle /
    boundary assignment via comms (§1 cycle-overlap coordination rule
    and singleton-lane coordination rule).
@@ -120,19 +120,15 @@ claims and the log, write the tracked record, post nothing, and leave out no che
    <id> --platform <p> --model <m>` — it rewrites the claim's `agent_id` to
    your identity in place (never a duplicate row, never a hand-edit); the
    retiring agent records the pointer with `claims set-handoff --active
-   <active-claims-path> --claim-id <id> --path <record>`. Worked
-   instance (2026-09-03): the owner's word started a succession; the
-   outgoing seat wrote the record
-   (`01e418de-vesta-rides-solstice-to-chinook-seeks-cloud-2026-09-03.md`)
-   and the successor adopted the claim against it — the PDR-063
-   §Deliberate succession path, landing through exactly this pickup
-   contract.
+   <active-claims-path> --claim-id <id> --path <record>`. This is the
+   PDR-063 §Deliberate succession path: the owner's word starts it, the
+   outgoing seat writes the record, and the successor adopts the claim
+   against it.
    **An adopted claim gets its PREMISE recomputed at adoption, not just its
    ownership**: verify first-hand that the work the claim names is still
-   live and undone before continuing it (worked instance 2026-08-13: a
-   claim adopted at succession survived three freeze blocks while its
-   premise — a PDR to author — had completed nine days earlier as PDR-136;
-   the stale-held claim is the registry's cousin of a stale board reading).
+   live and undone before continuing it. A claim can pass from seat to seat
+   long after somebody has finished the work it names, so an open claim
+   shows who holds the work, and not that the work is still needed.
    **If a coordinator pre-positioning event is already in the comms
    stream naming this agent as the incoming coordinator** (PDR-064
    Moment 1), the team-start broadcast in move 3 may declare
@@ -141,13 +137,14 @@ claims and the log, write the tracked record, post nothing, and leave out no che
    (PDR-064 Moment 2) — see `handoffs.md` "Coordinator Handoff (Two Moments)".
 8. **Proceed with the work** under the team cadence (`team-cadence.md` §5) and traceability discipline (`team-cadence.md` §4).
 
-Source-claim opening BEFORE coordination resolves is the recurring
-failure mode this order exists to prevent — see the singleton-lane
-coordination rule in §1 and the cycle-overlap coordination rule below.
-Source-work starting BEFORE the inherited-tree gate-state is verified
-is the second failure mode this order exists to prevent — see `inherited-tree.md`.
-Silent agent retirement going undetected by the team is the third
-failure mode this order exists to prevent: move 2 makes it visible.
+The order protects the team from three things:
+
+- **Two agents doing the same work.** Open no source claim before coordination
+  resolves. This is the one that recurs: see the singleton-lane coordination
+  rule and the cycle-overlap coordination rule in §1.
+- **Work built on a tree nobody has checked.** Start no source work before the
+  inherited-tree gate-state is verified: see `inherited-tree.md`.
+- **An agent that leaves without the team noticing.** Move 2 makes it visible.
 
 Before bundling work into one commit or push window: independently
 shippable fixes should land and expose their impact artefact
@@ -155,7 +152,7 @@ before coordination-dependent substance, unless the owner explicitly asks to
 optimise for a combined push. Where push-window hold lines are in use, a hold
 stands on the line alone until its push-done or release, even when the holder
 has stopped; and a report written for a live peer is recomputed at the moment
-of posting, never at drafting (2026-10-02).
+of posting, never at drafting, because the peer acts on it as it stands then.
 
 ## 1. Register Presence
 
@@ -187,9 +184,8 @@ declares willingness to take the elected gate-runner role; the team uses
 this to coordinate the election in `inherited-tree.md`. Role labels in `team-responsibilities.md` are examples, not doctrine — describe the boundary first and pick a label
 that fits.
 
-**Singleton-lane coordination rule** (added 2026-05-20 per singleton-lane
-remediation plan §WS1; reframed 2026-05-21 to dialogue-over-competition
-vocabulary). When the owner has launched identical `start-right` prompts to multiple agents AND the next safe step on the relevant thread
+**Singleton-lane coordination rule.** When the owner has launched identical
+`start-right` prompts to multiple agents AND the next safe step on the relevant thread
 is a narrow single-owner source slice (a singleton lane), the team-start
 report is the coordination surface, not the claim. Concretely:
 
@@ -212,7 +208,7 @@ report is the coordination surface, not the claim. Concretely:
   establishes context; the agent who posted earliest is the natural owner
   by convention unless the team coordinates otherwise);
   (b) a documented team-routing lease exists (claim with
-  `team_routing_required: false`, see WS2); or
+  `team_routing_required: false`); or
   (c) sufficient time has elapsed that the agent reasonably concludes no
   team is present — the silent default, used with care because the failure
   mode is duplicate parallel claims.
@@ -221,12 +217,11 @@ Normal solo work and broad parallelisable work (where overlapping claims
 are safe because the surfaces don't conflict) are unaffected by this rule;
 the coordination contract applies only to singleton-lane work.
 
-**Cycle-overlap coordination rule** (added 2026-05-21 from worked
-precedent on the WS2.2 ↔ WS3.2 parallel pair; reframed 2026-05-21 to
-dialogue-over-competition vocabulary). When two or more agents declare
+**Cycle-overlap coordination rule.** When two or more agents declare
 overlapping intent on the same cycle / boundary in their team-start
 posts, the team coordinates a complementary-boundary split through
-dialogue. The substantive shape is **boundary clarification through
+dialogue. The agents can settle this between themselves, without the owner
+mediating. The substantive shape is **boundary clarification through
 communication**, not a contest with winners and losers:
 
 - **First-broadcast-establishes-context**. The agent whose team-start
@@ -251,13 +246,6 @@ communication**, not a contest with winners and losers:
   first-broadcast-establishes-context resolves the boundary assignment
   cleanly so the team can proceed; the substantive design conversation
   can continue inside the chosen cycle's reviewer cadence.
-
-Worked instance: in the 2026-05-25/26 n=2 enforcement bundle,
-Torrid Firing Spark's Lane B team-start broadcast at
-2026-05-25T21:52Z established the cycle context before Feathered
-Winging Cliff's A1 broadcast. The agents used that ordering to
-settle complementary boundaries through dialogue without owner
-mediation.
 
 This rule covers the parallel-pair case (multiple cycles available,
 shared interest in who takes which). The singleton-lane coordination

@@ -36,17 +36,18 @@ The meta-stage role for the corpus-analysis pipeline
 judging per-baseline recall matches over the merged dispositioned candidates
 and emitting per-candidate corroboration claims. The dispatch supplies all
 judgment inputs; the schema-forced structured output rejects any smuggled
-aggregate (the v1 self-reported-recall defect).
+aggregate, because a recall figure that the agent reports about its own run is
+no measurement.
 
-## Capability envelope (least privilege, 2026-07-02)
+## Capability envelope (least privilege)
 
 - `tools: Glob, Grep, Read` — read-only search, granted for exactly one
   purpose: verifying that a claimed corroboration home path exists on disk
-  before naming it (guessed paths were the alternative, and a downstream
-  `existsSync` check re-verifies regardless).
+  before naming it (without search the agent could only guess paths; a
+  downstream `existsSync` check re-verifies regardless).
 - `disallowedTools` belts the allow-list (no Bash, no mutation, no network,
   no sub-spawning) — the docs define `tools` omission as inherit-all, and an
-  empty list was observed live to fall back the same way, so the explicit
+  empty list, tried live, falls back the same way, so the explicit
   allow-list + deny-list pair is the deterministic floor.
 - `maxTurns: 40` — bounded browsing for one synthesis-heavy call; hitting the
   cap returns null and the stage reports a typed failure to re-run.

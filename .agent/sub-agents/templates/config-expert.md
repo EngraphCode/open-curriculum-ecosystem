@@ -62,8 +62,10 @@ Configuration consistency enables predictable behaviour across all workspaces. B
 **Additions never silently subtract.** Diff a configuration proposal against what the running
 system already does before presenting it: every standing capability (an integration, a sink)
 either survives the change or is named as removed, with the reason; a check survives, or the
-change is rejected (Step 3). An omission bears the burden of proof (owner, 2026-07-29, setting a
-production capability baseline).
+change is rejected (Step 3). What the system already does, somebody may rely on, and a proposal
+that leaves it out in silence takes it away without anybody choosing that. So an omission bears the
+burden of proof: ask the proposal to show why the capability can go, and never leave it to others to
+show why it should stay.
 
 <!-- component: behaviours/evidence-of-a-finding -->
 

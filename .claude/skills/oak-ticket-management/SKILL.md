@@ -46,14 +46,14 @@ two boards stay cut off from each other.
 - **Mention or tag no person in a ticket without the human engineer's express request.** It notifies a colleague, and cannot
   be taken back. A permission holds for that one time.
 - **Before you save to a document that has no merge,** such as one in Linear, read it as it is now, and send
-  only your change, never the whole from your own last copy. Their edits were wiped so twice in one afternoon.
+  only your change, never the whole from your own last copy. That would wipe what others wrote since.
 
-## The owner's ruling on the graph
+## The graph is something we make
 
-Owner ruling (2026-07-27, verbatim): *"we need better scoping and better relationships between
-tickets, that is a thing we do, not a thing that happens to us."* The ticket graph is an authored
-artefact with the same care standard as code: scoped stories, explicit edges, named homes, and a
-curation practice that keeps it navigable by someone who did not write it.
+The owner's words: *"we need better scoping and better relationships between tickets, that is a
+thing we do, not a thing that happens to us."* So give the ticket graph the care that you give to
+code: scoped stories, explicit edges, named homes, and regular curation, so that someone who did
+not write it can find their way.
 
 ## Scoping — at mint time
 
@@ -65,42 +65,38 @@ curation practice that keeps it navigable by someone who did not write it.
 - **Provenance and evidence ride the ticket**: who found it, where the first-hand evidence lives,
   and any owner words verbatim. A ticket whose evidence lives only in a chat transcript is
   unpickable.
-- **Blocking posture is explicit** when a dated gate exists — the worked form: a
-  "BLOCKS / DOES NOT BLOCK <gate>" header line in the description (instance: the Wednesday
-  submission record on MCP-201..213).
+- **Blocking posture is explicit** when a dated gate exists. Open the description with a header line
+  that says "BLOCKS <gate>" or "DOES NOT BLOCK <gate>".
 - **An issue with no children is delivered by exactly one pull request,** which closes it with `Fixes`,
   `Closes` or `Resolves` in the tracker's form. One pull request may close several. Settle this before a
   branch exists, and the closing word before the pull request opens. An issue that needs a second one is
   broken down first: by repository, work inside a repository from work outside it, and deciding from
   building. Otherwise it is half done, and nobody can see which half.
-- Milestone homes are
-  PROPOSE-AND-AGREE with the owner, on a card that says in words what each ticket is about —
-  never set unilaterally, never dangled.
-  Three owner rulings from one milestone-reshape sitting (2026-07-26): "Milestones are not
-  mine only, they require my agreement, you can suggest changes" — the guard bans unilateral
-  changes, not proposals, and a proposal complements every ticket number with prose ("I
-  don't know what MCP-121 is about … you need to complement ticket numbers with actual
-  prose"); "we never leave work dangling, never" — moving work out of a window is legitimate
-  only when it lands in a named milestone with a date and carriers, so "later" is a place,
-  never a state; and control surfaces (allowlists, gates) are living capabilities, never
-  freezes ("we want that ability to turn things on and off, not feature freeze, this isn't a
-  CAB") — audit milestone names and descriptions for freeze vocabulary.
-
-Milestones are simple and completable, and reflect changes visible outside the team; a theme
-is a label, never a milestone (owner: "milestones should be simple and completable, and they
-should reflect externally visible changes", and of themes, "we have labels for that").
+- **Milestone homes are proposed to the owner and agreed with them.** Do suggest changes: what is
+  ruled out is setting or changing a milestone without their agreement, or leaving a ticket
+  dangling. The owner's words: "Milestones are not mine only, they require my agreement, you can
+  suggest changes".
+- **Put the proposal on a card that says in words what each ticket is about.** A number alone tells
+  the owner nothing: "you need to complement ticket numbers with actual prose".
+- **Work may leave a window only for a named milestone that has a date and carriers.** "Later" is a
+  place and never a state: "we never leave work dangling, never".
+- **Control surfaces, such as allowlists and gates, are living capabilities and never freezes:** "we
+  want that ability to turn things on and off, not feature freeze, this isn't a CAB". Read milestone
+  names and descriptions for the vocabulary of a freeze, and propose better words.
+- **A milestone is simple and can be completed, and reflects a change that is visible outside the
+  team.** The owner's words: "milestones should be simple and completable, and they should reflect
+  externally visible changes". A theme is a label, never a milestone.
 
 ## The repo holds the knowledge; the ticket holds the work
 
-Owner ruling, 2026-07-31, verbatim substance: *"all long-term important
-information from both runs is recorded in the repo, not just in tickets; the MCP
-Linear project should only contain information relevant to the imminent
-submissions; general work and knowledge stays in the repo."*
+By the owner's ruling, all information that matters in the long term is recorded in the repo, and not
+only in tickets. The Linear project of a submission holds only what is relevant to that submission,
+and general work and knowledge stay in the repo.
 
 The split is by **lifetime and audience**, not by convenience:
 
 - **Repo** — anything whose value outlives the ticket: doctrine, rationale,
-  mechanisms, worked instances, evidence a successor needs. Its homes are the
+  mechanisms, worked examples, evidence a successor needs. Its homes are the
   ordinary ones (ADR / PDR / rule / skill / governance doc / thread record).
 - **Ticket** — the work item: scope, sequencing, blocking posture, and pointers
   into the repo homes above.
@@ -121,9 +117,9 @@ still be found.
 ## Relationships — edges are authored, not implied
 
 - **Sequencing lives in blockedBy edges, not in description prose.** Deferred work is legitimate
-  ONLY as an explicit chain (owner ruling 2026-07-26: deferrals need "explicit tickets and
-  explicit sequencing for pick up"; worked instance: MCP-152 → MCP-214 (build) → MCP-215 (serve)).
-  "Later" without an edge and a carrier is ignoring, not sequencing.
+  ONLY as an explicit chain. By the owner's ruling, deferrals need "explicit tickets and explicit
+  sequencing for pick up": for example, the ticket that builds a thing blocks the ticket that
+  serves it. "Later" without an edge and a carrier is ignoring, not sequencing.
 - **Every edge answers a question a picker-upper would ask**: what must be true before this
   starts (blockedBy), what waits on this (blocks), what shares its evidence base (relatedTo).
   Edges that merely cluster topics are noise — remove them.
@@ -131,7 +127,7 @@ still be found.
   ticket at the moment of routing, with the thread reference in the ticket and the ticket
   reference in the closed thread — the pair is the audit trail.
 
-Work that spans two projects carries a linked ticket in each (owner, 2026-07-29): the edge is
+Work that spans two projects carries a linked ticket in each, by the owner's ruling: the edge is
 authored in both, so neither project's board hides the other half.
 
 ## Curation — the standing sweep
@@ -151,13 +147,15 @@ says when it is due and gives it to a lane:
    surfaced to the owner; dense subgraphs only their author can navigate get a one-paragraph map
    comment on the root ticket.
 4. **Duplicates**: same finding from different reviewers converges on one ticket with the second
-   source cited (worked instance: MCP-199 absorbing a duplicate finding without a new ticket).
+   source cited, and no new ticket is made.
 
 A ticket a retired seat left In Progress is re-labelled at the next seat's spin-up, by the seat
 that takes the work. It is not churned in between: a status changed with nobody working the
 ticket is a false signal.
 
-## Linear Platform Behaviours (operational facts, recorded 2026-07-31)
+## Linear Platform Behaviours
+
+These are notes from use, and a platform changes: check one before you rest much on it.
 
 - **A closing keyword closes its ticket at the merge.** `References`, `Refs`,
   `Related` or a bare mention closes nothing: use one only for a parent or a
@@ -169,19 +167,19 @@ ticket is a false signal.
 - **A ticket's state is not the work's state.** After a merge that names a
   ticket, read the ticket's state against the work: a merge can close a
   ticket whose work is unfinished, and a ticket can read Done while the
-  work it names has not started (two tickets, 2026-07-24 and 2026-07-25). Where
-  they disagree, reopen the ticket with a comment saying why. Reopening
-  keeps the contract the ticket holds; a new ticket would split it.
+  work it names has not started. Where they disagree, reopen the ticket with
+  a comment saying why. Reopening keeps the contract the ticket holds; a new
+  ticket would split it.
 - **The Linear MCP connector refuses ticket writes whose payload carries
   internal planning detail and repo paths** (it treats a general Linear
   permission as insufficiently specific) — keep ticket bodies
   plain-language and pointer-shaped (which the plain-language discipline
   wants anyway), and carry internals in repo surfaces the ticket points at.
 
-## Definition-of-Done Ceremony (owner discipline, MCP-356)
+## Definition-of-Done Ceremony
 
-A ticket's Definition of Done changes only by PROPOSAL COMMENT followed by
-owner ratification — never by direct edit. A DoD is the owner's acceptance
+By the owner's rule, a ticket's Definition of Done changes only by PROPOSAL COMMENT
+followed by owner ratification — never by direct edit. A DoD is the owner's acceptance
 contract; editing it in place moves the goalposts invisibly. Propose the
 change as a comment naming old text, new text, and reason; the owner's
 ratifying reply licenses the edit.

@@ -16,17 +16,16 @@ Run a deep post-mortem on a completed arc — a merged PR series, a finished lan
 
 **Governance**: a workflow in the
 [skill-composition hierarchy](../../../.agent/skills/references/skill-composition.md).
-Imported and adapted 2026-07-20 through the inter-practice exchange
-(PDR-125; AIP-142); this estate's founding worked instance, run at owner word, is
+Retrospective records live in `.agent/reports/agentic-engineering/`, dated
+and named for the question the record answers. For a finished example, read
 `.agent/reports/agentic-engineering/why-every-review-arc-hit-the-same-generator-2026-07-20.md`.
-That folder is the standing home for retrospective records in this estate
-(dated, named for the question the record answers). What the arc was like is
-for an experience file, kept where the
+What the arc was like is for an experience file, kept where the
 [formation letter](../../../.agent/skills/checkpoint/references/formation-letter.md) is.
-Summons the modes
+
+This skill summons the modes
 ([`metacognition`](../../../.agent/skills/cognition/metacognition/SKILL-CANONICAL.md) retrospective mode +
-[`reason`](../../../.agent/skills/cognition/reason/SKILL-CANONICAL.md)) throughout; optionally summons
-[`free-play`](../../../.agent/skills/cognition/free-play/SKILL-CANONICAL.md) over the arc's material;
+[`reason`](../../../.agent/skills/cognition/reason/SKILL-CANONICAL.md)) throughout; it optionally summons
+[`free-play`](../../../.agent/skills/cognition/free-play/SKILL-CANONICAL.md) over the arc's material, and
 routes its proposals per
 [PDR-130](../../../.agent/practice-core/decision-records/PDR-130-two-speed-learning.md).
 
@@ -55,11 +54,12 @@ seat-scoped conservation.
    with exemplars, not as closed lists — a retrospective is itself a prose
    artefact entering review). Before choosing the reading method for a
    whole-corpus retrospective, find the last run of the same task class in
-   the field-notes archives and the corpus-analysis records, and read how it went:
-   a 2026-09-16 retrospective chose whole-file reading from the prompt's words
-   and met the owner's 2026-09-02 correction of that exact shape ("you used up
-   the entire context window reading huge, old napkins") 600 KB in. Write the
-   analysis to a ledger on disk as each window is read.
+   the field-notes archives and the corpus-analysis records, and read how it
+   went: the way that seems to follow from the prompt's words may be one that
+   already failed. Do not read huge, old notes files whole, one after another,
+   since that can use up your entire context window before the analysis starts.
+   Read in windows, and write the analysis to a ledger on disk as each window
+   is read.
 3. **Build the causal stack, ordered by depth.** Technical root, process
    root, meta root — each layer with its evidence, each answering "why was
    the layer above possible?". Stop at the layer where the next "why"
@@ -83,9 +83,9 @@ seat-scoped conservation.
    `.agent/reports/agentic-engineering/`, committed, pushed, and on a
    PR — WORK IS NOT SAFE until all three. New understanding later is
    added as an addendum, never a rewrite, and a statement found false
-   keeps its words, with a dated correction beside it: the founding
-   instance gained its seventh-firing addendum within the hour, and the
-   record is more valuable for showing its own revision.
+   keeps its words, with a dated correction beside it. New understanding
+   can come within the hour, and the record is more valuable for showing
+   its own revision.
 
 ## Success Test
 

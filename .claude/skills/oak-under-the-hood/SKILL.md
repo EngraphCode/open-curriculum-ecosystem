@@ -183,7 +183,7 @@ without re-detection.
 
 ## Honesty Invariants
 
-Both must hold in every mode:
+All of these must hold in every mode:
 
 - **Setup-completion attribution.** Distinguish what was set up *this visit* from
   what was already in place — never claim pre-existing work as something you did,

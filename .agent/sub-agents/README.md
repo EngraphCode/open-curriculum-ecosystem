@@ -4,6 +4,11 @@ This directory holds everything about the Practice's roles and the agent definit
 instantiate them: the roles themselves, the guidance on how the two relate, and the definitions,
 in a three-layer structure that keeps prompts simple, DRY, and maintainable.
 
+A definition is the first thing that an agent reads about the part they are taking. Write it as you
+would brief a colleague on their first day: what the work is for, what to do, and each limit with its
+reason, stated as firmly as it is meant. Give what experience has taught, and leave out the story of
+how it was learned, which git keeps.
+
 ## Layers
 
 The kinds of agent file, how they relate and where each is found are defined in
@@ -139,7 +144,7 @@ host's triggers and paths:
   `corpus-reducer`, `corpus-voter` and `corpus-meta`.
 - The coordination roles, the same in every instance: `coordinator` (the Coordinator of
   `.agent/sub-agents/roles.md`, run as the main session with `claude --agent coordinator`, its Edit and
-  Write tools for Practice Core files and its own checkpoint records only, and Bash only for lookups, the agent-tools CLI and the clock, limits held in prose), and the delegates it starts, each only with a brief, for one
+  Write tools for Practice Core files, its own checkpoint records and corrections to `commit-and-push` only, and Bash only for lookups, the agent-tools CLI and the clock, limits held in prose), and the delegates it starts, each only with a brief, for one
   job, and none able to start a workflow, or any agent but a job-card runner or a Cricket suite: `implementer` (volume work, commits, pushes and pull
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
   building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
@@ -163,9 +168,9 @@ host's triggers and paths:
 - This host's own (OCE): the domain specialists `clerk-expert`, `elasticsearch-expert`,
   `mcp-expert`, `sentry-expert` and `ground-truth-designer`; the four lenses render as the
   `variants` of `architecture-expert.md`'s declaration (`architecture-expert-barney`, `-betty`,
-  `-fred`, `-wilma`); `archive/agent-architect.md` is the superseded predecessor of
-  `subagent-architect`, and `archive/role-architectural-typescript-champion.md` a 2025 reviewer
-  prompt written before the roles were defined, whose "role" is an older sense of the word.
+  `-fred`, `-wilma`). Start nothing from `archive/`: `subagent-architect` does the work of
+  `archive/agent-architect.md`, and `archive/role-architectural-typescript-champion.md` is a
+  reviewer prompt that uses "role" in another sense than `roles.md` does.
 
 ## Roles
 
@@ -237,7 +242,7 @@ Before finalising changes to templates or their declarations:
 - [ ] Every repo sub-agent named in active guidance is a template under `templates/` or a variant a template declares.
 - [ ] Architecture persona descriptions (each binding one shared lens from `components/personas/`: a `variants` entry of `architecture-expert.md`'s declaration, or a lane template where the host binds the lens to a lane) are distinct and lens-specific.
 - [ ] Standard quality roster and specialist on-demand roster are clearly separated in coordination docs.
-- [ ] A coordination template (`coordinator`, `implementer`, `planner`, `builder`, `adjudicator`, `reviewer`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's; the coordinator's `tools` list grants Edit and Write, which its prompt limits to Practice Core files and its own checkpoint records because the platform cannot, and names in Bash patterns the lookups its prompt allows (searches, read-only git and GitHub commands, the agent-tools CLI and the clock), which do not confine Bash either, and no delegate role can start a workflow (`Workflow` disallowed) or any agent but a job-card runner or a Cricket suite, a limit its prompt states because the platform cannot narrow `Agent` inside a subagent (a list of agent types in the main session's `Agent` entry binds what its delegates start too, so the coordinator's names none).
+- [ ] A coordination template (`coordinator`, `implementer`, `planner`, `builder`, `adjudicator`, `reviewer`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's; the coordinator's `tools` list grants Edit and Write, which its prompt limits to Practice Core files, its own checkpoint records and corrections to `commit-and-push` because the platform cannot, and names in Bash patterns the lookups its prompt allows (searches, read-only git and GitHub commands, the agent-tools CLI and the clock), which do not confine Bash either, and no delegate role can start a workflow (`Workflow` disallowed) or any agent but a job-card runner or a Cricket suite, a limit its prompt states because the platform cannot narrow `Agent` inside a subagent (a list of agent types in the main session's `Agent` entry binds what its delegates start too, so the coordinator's names none).
 - [ ] A template whose Claude adapter must not read it declares `claude.body: system-prompt`; every other adapter loads the template first (both rendered by the generator).
 - [ ] Each text is within its limit in characters: a definition 16,000, a perspective 4,000, another component 1,000. Front matter is not counted; marker lines and copied texts are.
 - [ ] Each perspective under `components/perspectives/` states its Question, Standpoint, Given and Aimed at, and its README lists every one.

@@ -5,23 +5,27 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
 
 ## The bound on a fold
 
-A fold past ten minutes is a finding, never read as normal. The owner,
-2026-10-10, verbatim: "an HOUR is a ridiculous typical time for a fold,
+A fold past ten minutes is a finding, never read as normal. The owner's
+bound: "an HOUR is a ridiculous typical time for a fold,
 ridiculous, and a clear signal of a process and engineering failure. 20
-minutes would be somewhat excessive, 10 minutes would be acceptable. We have a
-problem with our PR approaches and mechanisms". The retrospective of that day
-measured seven folds at 25.9 to 57.8 minutes wall each: a
-records-only push reaches CI within 2.1 to 3.8 minutes of its commit, a
-vendor review round costs 3.9 to 7.8 minutes, and the door's floor was about
-fourteen minutes before any finding. So no ceremony is added to a fold, and a
-gate's duration is never stated from feel: it is read from the commit-to-CI
-interval or the hook's own clock (where the estate's tooling carries
-`coordination fold-clock --pr <n>`, it prints the intervals). A records commit on a coordination branch whose draft is ready is a
-settlement push of the fold, so a spent fold budget freezes every seat's
-records until the fold merges: fold early, or before the ready-mark's review
-legs run. A records fold's findings land on the paragraph that states a
-decision; a dated estimate line that records the hour's rulings cures count,
-contradiction and wording in one push (2026-10-02 and 2026-10-03).
+minutes would be somewhat excessive, 10 minutes would be acceptable."
+
+Know where the time goes. In the folds that were measured, a records-only push
+reached CI two to four minutes after its commit, each vendor review round took
+four to eight minutes, and the merge door needed about fourteen before any
+finding. So:
+
+- **Add no ceremony to a fold.**
+- **Read a gate's duration, and never state it from feel.** It is in the
+  commit-to-CI interval or the hook's own clock (where the estate's tooling
+  carries `coordination fold-clock --pr <n>`, it prints the intervals).
+- **Fold early, or before the ready-mark's review legs run.** A records commit
+  on a coordination branch whose draft is ready is a settlement push of the
+  fold, so a spent fold budget freezes every seat's records until the fold
+  merges.
+- **Take most care with each paragraph that states a decision,** since a records
+  fold's findings land there. A dated estimate line that records the hour's
+  rulings cures count, contradiction and wording in one push.
 
 ## Preconditions
 
@@ -62,26 +66,29 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    its owner for the cure, never edited or reverted by the folding seat,
    since a fixer's rewrite races the peer's next write; a class (a) file is
    cured and folded with its authorship named.
-3. **A records pass before the ready-mark.** Every finding of the 2026-09-28
-   rollover fold's review was a records slip; before the fold PR is marked
+3. **A records pass before the ready-mark** (the owner's decision). What a
+   fold's review finds is mostly slips in its records, and a slip cured before
+   the mark costs no review round. So before the fold PR is marked
    ready, a read-only reviewer checks every carried record against the day's
    landings (shas, PR numbers, states), and where Copilot reviews
    by itself at the ready mark, the timeline is read after the mark. The pass
-   runs BESIDE the opening push's gate, never after it (the gate was two to
-   four minutes on a records push where the retrospective of 2026-10-10
-   measured it, the pass about the same, and run in series the two spend
-   half the owner's ten-minute bound before the ready-mark); it is bounded
+   runs BESIDE the opening push's gate, never after it: each takes two to
+   four minutes on a records push, and run in series the two spend
+   half the owner's ten-minute bound before the ready-mark. It is bounded
    to the fold's own diff
-   (`git diff origin/<default>...HEAD --stat`), briefed with the finding
-   classes of the last three folds from the reviews on their pull requests (the
-   retrospective of 2026-10-10 §Reconstruction names six: stale state a
-   successor would act on, confidential material, a record's contract
-   against practice, scope, arithmetic, doctrine contradiction; a seventh
-   from 2026-10-03: a sentence about what a tool, hook or validator does
-   written without its source and its configuration opened, "already" and
-   "names none" its tells), and its
-   slips are cured in one push before the ready-mark (the owner's decision
-   of 2026-10-10 on that retrospective's proposal 3).
+   (`git diff origin/<default>...HEAD --stat`), and its
+   slips are cured in one push before the ready-mark. Brief it with the finding
+   classes of the last three folds, from the reviews on their pull requests, and
+   with these seven:
+   - stale state that a successor would act on;
+   - confidential material;
+   - a record's contract against practice;
+   - scope;
+   - arithmetic;
+   - a contradiction of doctrine;
+   - a sentence about what a tool, hook or validator does, written without its
+     source and its configuration opened ("already" and "names none" are its
+     tells).
 
 ## What holds for every commit of a fold
 
@@ -100,9 +107,9 @@ agreed on ("the Lead" on the core page), never here.
 
 A change never narrates its own state in the files it carries: the fold's
 records state what landed, and the branch's own state lives in the PR body,
-so a reviewer meets no sentence the merge itself made false (four of six
-findings on one fold, 2026-09-24; a pickup that said "first act: fold this
-branch" inside the branch whose merge made it false).
+so a reviewer meets no sentence the merge itself made false. A pickup that says
+"first act: fold this branch", for example, is false as soon as the branch that
+carries it has merged.
 
 A foreign index lock in the coordination worktree holds only the commits and
 the detach made there: the pull request's landing (records pass, ready-mark,

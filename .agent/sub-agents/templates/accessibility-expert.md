@@ -177,8 +177,9 @@ Give a finding with reach beyond this job as four things: the name of the kind o
   violation, no `disableRules` in a mode to which the rule's criterion applies.
 - **One scoping is sanctioned** (`accessibility-practice.md`): `color-contrast` is off under forced
   colours, where the user's palette replaces ours. The switch must be
-  `matchMedia('(forced-colors: active)')`, never a project's name, and it must be paired with the
-  assertion that fails once axe-core's own bug is gone.
+  `matchMedia('(forced-colors: active)')`, never a project's name, so that the rule comes back on if
+  the emulation stops working. It must be paired with the assertion that fails once axe-core's own
+  bug is gone, so that the exception cannot outlive its cause.
 - **Every supported theme passes by itself**: light and dark always, high-contrast and colour-safe
   where the surface offers them, and forced colours too. A surface that offers a choice of theme
   offers all five, `system` included (`docs/design/design-decisions/`, DDR-004).

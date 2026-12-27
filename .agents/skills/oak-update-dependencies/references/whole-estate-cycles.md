@@ -25,9 +25,9 @@ Move packages by name. An update over the whole workspace with exclusions,
 and an update to latest of named packages, both re-resolve transitive
 dependencies beneath packages they were not asked to move; an in-range
 update of named packages, and a major raised in the manifest followed by a
-plain install, leave the other subtrees as they were (measured 2026-12-07:
-an update to latest of seven tools moved a production SDK the pass was
-holding). The check is the dependency closure of each held or excluded
+plain install, leave the other subtrees as they were (measured 2026-12-07).
+So an update to latest of a few tools can move a production SDK that you are
+holding. The check is the dependency closure of each held or excluded
 package in the lockfile, compared before and after; the command's own
 output does not show the move. When
 a combined in-range update moves a transitive major or leaves two copies of
@@ -45,8 +45,8 @@ Review of a bump also asks of the code around the diff: where does a trust
 decision rest on the vendor's behaviour, and would a test catch a silent
 change in it?
 
-A new lint rule enabled by a plugin bump is adopted by fixing the sites
-(precedent: adopt-now) **unless it contradicts a standing decision record**
+A new lint rule enabled by a plugin bump is adopted now, by fixing the sites,
+**unless it contradicts a standing decision record**
 — then resolve the conflict with the gate kept active, in this order:
 (1) **compatible scoping** — confine the new rule's off to exactly the
 surface the decision record's own enforcement governs (same files/ignores
@@ -88,7 +88,7 @@ cooldown-refused version is recorded, not forced. A finding that needs an
 architecture or owner decision is routed with its evidence, not decided
 inside the lane.
 
-Two bumps that are one change are judged in their combined target state before
-either half is diagnosed: two pull requests that together made one CodeQL
-configuration change were each read alone, closed, and replaced by one
-(2026-08-11).
+Judge two bumps that are one change in their combined target state, before you
+diagnose either half. Read alone, a half misleads: where two pull requests
+together make one CodeQL configuration change, for example, one pull request
+that holds both is what can be judged.

@@ -35,31 +35,31 @@ push. When a foreign index lock appears in the coordination worktree, read
    `merge-bot retire` refuses it.
    Commits made after the merge go by a lane pull request, from a branch
    cut at that tip, and the folded branch is deleted once that has merged and
-   `merge-bot retire` accepts it (four record commits reached a folded branch after the owner merged its
-   fold PR by hand, 2026-09-26; one instance). After the merge, nothing is
+   `merge-bot retire` accepts it. This can happen when a person merges the fold by hand
+   while seats are still committing records (the route rests on one instance). After the merge, nothing is
    pushed to the folded NAME, whatever became of the ref: where the host
    deleted it at the merge, a push recreates it one commit beyond the fold,
    where it reads folded on the pull request and live on the remote and costs
-   a second fold pull request (299 for one records commit, 2026-10-02); where
+   a second fold pull request, even for a single records commit; where
    the ref survived, it is retired as above, and a push would
    only add to what the proof must carry. Nothing is committed in
    the detached worktree: a commit there is on no branch. A file still uncommitted
    there goes, by its writer, to the branch of that writer's work, or to the next
    coordination branch. The worktree is then retired as [leaving a worktree](../../set-up-worktree-lane/references/leaving-a-worktree.md) says.
    GitHub's auto-delete of a merged head is
-   not relied on: both folded heads of 2026-09-27 survived their merges. After the fold merges, and again if the default branch
+   not relied on: a folded head can survive its merge. After the fold merges, and again if the default branch
    moves during or just after the ceremony, bring the primary checkout up to date
    (`git merge --ff-only origin/<default>`, run there) and rebuild it promptly: until
    then, the primary's dist and its generated read models run the
    earlier contract. Two things reach the primary at different moments: a
    rule, plan or hook command is read from source and arrives with the
    fast-forward, while compiled tooling arrives only with the rebuild
-   after it (a `PreCompact` hook registered on the default branch was absent from
-   the primary at that day's compaction, 2026-09-25, because the default branch
-   had not been merged in there); until the rebuild every seat's primary-dist
+   after it. So a hook registered on the default branch does not run in the primary
+   until the fast-forward, even at a moment that needs it, such as a compaction; and
+   until the rebuild every seat's primary-dist
    tooling (renders, watchers, sends) is one contract behind — cosmetic for
-   render-time formats, load-bearing the day a change alters event files (worked
-   instance 2026-08-01: cross-branch format skew read as read-model drift).
+   render-time formats, load-bearing the day a change alters event files. If the read
+   model then seems to have drifted, look first for two branches that write different formats.
 10. **Refresh every branch-labelled surface**: where a heartbeat loop is armed, stop
     your own, by the id you recorded when you started it and never by its label, and
     re-arm it with the branch the seat works on next; append the fold entry, now with the merge sha, to the Lead's
@@ -69,15 +69,15 @@ push. When a foreign index lock appears in the coordination worktree, read
     `pnpm --silent agent-tools coordination fold-clock --pr <fold PR>`
     prints one line (the ready-mark, checks green on the same required
     contexts the door reads, each vendor round, the merge, every interval in
-    minutes from the ready-mark). A seat's reading of the push gate was
-    wrong by three times (the retrospective of 2026-10-10). The owner's bound
-    on a fold is ten minutes of wall time, his word of that day: where the fold
+    minutes from the ready-mark). A sense of how long the push gate took can be
+    wrong by a factor of three. The owner's bound
+    on a fold is ten minutes of wall time: where the fold
     passed it, put the line in the field notes with what held the fold up, in
     the seat's next records, on the branch of its work. A
     broadcast filled from a template by substitution is re-read whole
     before posting, not only at its placeholders; a template keeps every
-    sentence that was true when it was written ("one review round" survived
-    into a fold that took three, caught before posting, 2026-09-17).
+    sentence that was true when it was written, such as "one review round" in the
+    word on a fold that took three.
 
 ## Checkpoint-not-closeout
 

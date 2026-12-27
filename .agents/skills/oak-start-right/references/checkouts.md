@@ -3,22 +3,28 @@
 Part of [the `start-right` skill](../SKILL.md). Read this in a fresh worktree or clone before any gate, and when keeping the primary checkout current or finding an uncommitted change in it. The Coordinator runs none of its commands: it briefs a delegate to.
 
 The seat that looks after the repository keeps the primary checkout up to
-date with the remote of the branch it holds: at session open and after each
-merge it fast-forwards the primary checkout, runs `pnpm install` and then
-`pnpm run postinstall`, because tools that read per-checkout configuration
-there (the merge tool among them) otherwise run an old build. The second
+date with the remote of the branch it holds, because tools that read
+per-checkout configuration there (the merge tool among them) otherwise run an
+old build. At session open and after each merge it fast-forwards the primary
+checkout, runs `pnpm install` and then `pnpm run postinstall`. The second
 command is needed because an install whose lock file has not moved builds
 nothing; `pnpm run postinstall` rebuilds each stale package that agent-tools
-uses, and then agent-tools. The primary holds the default branch (the human
-engineer, 2026-12-11); a seat never switches it. An uncommitted change to a tracked configuration file in the
-primary checkout that reads as the owner's deliberate change (a plugin
-enabled, a setting) is landed like any other change: reproduced with the
-editing tool on a lane cut from the default branch, stated in the pull request as
-the owner's change, and merged; the primary file is then made to match its own
-HEAD with the editing tool and the checkout fast-forwarded. The owner's change
-is never discarded before it has merged, and a change whose intent is unclear
-is asked about. Before either is reported to the owner as a block, the diff is
-read.
+uses, and then agent-tools.
+
+The primary holds the default branch, by the human engineer's decision; a seat
+never switches it.
+
+You may find an uncommitted change to a tracked configuration file in the
+primary checkout. Read the diff first, before you report anything to the owner
+as a block. Then:
+
+- **Where it reads as the owner's deliberate change** (a plugin enabled, a
+  setting), land it like any other change: reproduce it with the editing tool on
+  a lane cut from the default branch, state it in the pull request as the
+  owner's change, and have it merged. Then make the primary file match its own
+  HEAD with the editing tool, and fast-forward the checkout. Never discard the
+  owner's change before it has merged.
+- **Where its intent is unclear,** ask about it.
 
 **Where a coordination branch is live, read the date in its name when the session opens.** Past 72 hours, decide by the skill
 `coordination-fold` whether it folds, before any new work goes on it.
@@ -56,8 +62,8 @@ exist at …chrome-headless-shell" until you run
 `pnpm --filter <app> exec playwright install chromium-headless-shell` once in
 the worktree. Read the log before assuming a known flake, and read the failing
 job's own error lines before calling any check a defect or a flake: the fan-in
-job goes red with any failed leg and names no cause of its own (a font-loader
-flake read as the diff's fault, 2026-09-25).
+job goes red with any failed leg and names no cause of its own, so a flake in
+something like a font loader can look like the fault of your change.
 
 The pinned shellcheck lives in the worktree's ignored `.tools/bin`, where the
 shell lint gate looks before `PATH`. `pnpm install` puts it there at a new clone
@@ -82,8 +88,8 @@ canonical omit-path `comms watch` resolves the PRIMARY coordination home,
 then creates both `comms/` and the exact-display-name seen-file's
 `comms-seen/` parent. Event writers also create `comms/`. An explicit
 `--comms-dir` / `--seen-file` pair is preserved verbatim and can therefore
-still manufacture a wrongly homed decoy (the F-41 class); use it only for a
-deliberate alternate target. Seed the registry files — guarded, so existing
+still manufacture a decoy, a second set of state files in the wrong home; use it
+only for a deliberate alternate target. Seed the registry files — guarded, so existing
 state is never overwritten — before the first collaboration-state move. Put
 the block below in a script file, whole, since its check guards its writes,
 and run that file by one plain command. The block
@@ -91,7 +97,7 @@ roots every path at THIS repository's PRIMARY checkout (the first worktree
 in `git worktree list --porcelain`, the same home `resolveCoordinationHome`
 derives), so it is safe to run from a linked worktree too. Never seed
 cwd-relative from a linked worktree: a worktree-local substrate is a decoy
-invisible to peers — the F-41 class. Scope: the block seeds only this
+invisible to peers. Scope: the block seeds only this
 repository's own canonical home. In a session whose declared coordination
 home is FOREIGN (an inter-Practice window per the join-ceremony skill),
 seed the declared home instead — running this block there would seed a

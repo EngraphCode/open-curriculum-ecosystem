@@ -124,9 +124,9 @@ miss, and cannot show effect. End each skill in exactly one of:
   or a `none` becomes a behaviour case, or a should-not-load case where the skill fired wrongly.
   Rewrite each so it stands alone and carries no private detail. Every Practice skill is to have
   evals: for a skill with none, these are its first. A trigger case run in a bare session can
-  fail for want of the material its request names: on 2026-12-03, 22 of 61 should-trigger cases
-  loaded nothing in either shape compared; the session had asked for that material first,
-  which the seat that read them took as the cause.
+  fail for want of the material its request names: the session asks for that material first, and
+  loads no skill. In one comparison about a third of the cases that should have triggered loaded
+  nothing, and this was its reader's judgement of the cause.
   Read what each miss looked like before reporting the count as a verdict on the description.
   Prediction: a trigger count reaches the owner only with its misses read; falsifier: one
   count reported as a verdict on a description and then found to be the workspace's lack.
@@ -143,8 +143,8 @@ it on the model of the session that failed (a run given no `--model` records onl
 the model is the cheapest thing to vary when a case does not reproduce). Its prompt neither asks
 for the sorting the failure was about nor leaves out the fact a choice turns on; a search is
 tested only in a workspace too large to list. Score each run against a rule written before the
-runs, in a table, and read a judge's passes as closely as its fails: the judge has failed answers
-that meet their cases (2026-09-28, 2026-12-06, 2026-12-10) and passed one that missed (2026-12-10).
+runs, in a table, and read a judge's passes as closely as its fails: a judge can fail an answer
+that meets its case, which we have seen more than once, and pass one that misses.
 Prediction: a reported eval result survives a reviewer's read of the retained answers; falsifier:
 a count given from the answers that a reviewer finds wrong. An
 eval run is a paid run, so first go through "Start a Fleet" in

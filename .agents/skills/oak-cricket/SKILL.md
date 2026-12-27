@@ -17,17 +17,18 @@ Invoke the platform Cricket panel for a fast second opinion on whether the curre
 Cricket is the conscience-check panel: a deliberately varied set of fast second opinions about
 whether the primary agent is doing the right work now. It is useful for priority, framing,
 displacement, invented gates, and proportion. It is not an approval gate, and it is not a
-lens on METHOD or EVIDENCE PROVENANCE: three ON-TRACK verdicts spanned a window in which
-every owner correction concerned which tool was used and where the evidence had come from
-(2026-09-02) — point that scrutiny at reviewers and first-hand reads, never at the panel.
+lens on METHOD or EVIDENCE PROVENANCE. The panel can answer ON-TRACK again and again while the
+wrong tool is in use or the evidence comes from the wrong place. Point that scrutiny at
+reviewers and first-hand reads, never at the panel.
 
 Every seat returns two verdicts: one on the work inside the frame (ON-TRACK, DRIFTING or
 WRONG-PRIORITY) and one on the frame itself (SOUND, NARROWED or CONTRADICTED). A frame the
 invoker writes carries the invoker's model of the goal, and a panel that judges only inside
-it cannot see a goal read in the wrong direction (owner word, 2026-09-24: "Crickets judge in the frame provided, we need them to also judge the frame itself";
-worked instance the same day: a seat's eight-leg suites every forty-five minutes returned 19
-ON-TRACK of 24 while it worked one direction of a two-way goal, and every DRIFTING reordered
-work inside the seat's own frame).
+it cannot see a goal read in the wrong direction. In the owner's words: "Crickets judge in the
+frame provided, we need them to also judge the frame itself". If you work on one direction of a
+two-way goal and your frame names only that one, most work verdicts will be ON-TRACK, and a
+DRIFTING will only reorder the work inside your frame. Asking more often does not help; the frame
+verdict does.
 
 Invoking the `cricket` skill by its platform adapter name (the host's skill prefix, then
 `cricket`) asks the current seat to run the whole panel for its platform. The invoker
@@ -44,13 +45,14 @@ The standing active-seat trigger is a real cycle or action boundary. Run both st
   `ON-TRACK` if the refutation fails; likewise try to refute that the frame carries its
   sources, then concede `SOUND`.
 
-The full panel runs on the seat's plan at seating and after each re-plan (the owner,
-2026-10-02: "NOTHING should be worked on without clear completion criteria, sizing, and an
-unambiguous and provable statement of how it provides ratified value. Run a fully Cricket
-suite"). A plan node written at a compaction boundary inherits the boundary's fatigue shape: at
-the resume, before the owner reads it, two Crickets in both stances read the sketch (a first
-sketch reproduced the instrument it was replacing, and two Crickets in both stances named it
-before the owner read the plan, 2026-10-04).
+The full panel runs on the seat's plan at seating and after each re-plan. The owner's standard is
+"NOTHING should be worked on without clear completion criteria, sizing, and an unambiguous and
+provable statement of how it provides ratified value."
+
+A plan node written at a compaction boundary inherits the boundary's fatigue shape: its first
+sketch can reproduce the very instrument that it is meant to replace. At the resume, before the
+owner reads it, have two Crickets in both stances read the sketch. They can name such a fault
+while it is still cheap to mend.
 
 Between owner interactions, use event-driven boundaries rather than a bare timer. Also call the
 panel on demand when:
@@ -75,7 +77,7 @@ Do not call Cricket when:
 Role names describe the method and effort, not a vendor or an invented specialism — a role
 name is a deliberately lossy label. The full binding is the per-platform mapping below:
 base template + model + effort. The mapping is the authority for interpreting any recorded
-run (owner ruling 2026-08-01: while the experiment is measuring and reflecting, clarity
+run (the owner's ruling: while the experiment is measuring and reflecting, clarity
 beats an evocative name); verify it against the platform adapter files (`.claude/agents/`,
 `.codex/agents/`) when amending either side. The judgement roles execute
 the same canonical judgement template; the smallest model executes the compiled procedure.
@@ -141,16 +143,15 @@ On Claude, run the four registered Cricket roles as a panel:
    generic agent or a differently pinned role.
 5. A frame that quotes a file at a git ref says so (`git show <sha>:<path>`), or copies that
    file into scratch and cites the scratch path: a role with only `Read` cannot resolve a ref,
-   and one read the older working-tree copy and called a true citation false (2026-09-24).
+   and may read the older working-tree copy and call a true citation false.
 
-Label every dispatch and every tally row by the dual scale (owner ruling 2026-09-13), so a reader
-sees model power beside effort: `Cricket judgement: highest power, low effort, <stance> frame`
+Label every dispatch and every tally row by the dual scale (the owner's ruling), so a reader sees
+model power beside effort: `Cricket judgement: highest power, low effort, <stance> frame`
 (opus), `highest power, medium effort` (opus), `mid power, high effort` (sonnet), and `Cricket
 procedure: lowest power, xhigh effort, compiled procedure, <stance> frame` (haiku).
 
-A return that has not arrived by one cadence is UNDELIVERED and is never reported as in progress: "a
-missing Cricket return is UNDELIVERED at one cadence, never "still running"" (the owner's correction
-of 2026-09-07 as Jackal wakes Nocturne recorded it, event 58b01caa).
+A return that has not arrived by one cadence is UNDELIVERED. Never report it as in progress or
+"still running": whoever reads that waits for a verdict that may never come.
 
 ## Codex dispatch
 
@@ -191,29 +192,28 @@ shared-runtime admission failure. Never silently replace it with Sol, Terra, or 
 - Adopt only findings that are correct, relevant to the current story, and proportionate.
   Route adjacent valid work instead of expanding the current loop.
 - Two legs that agree are a verdict; on any opposite pair from a reduced suite, the remaining
-  legs of the full suite run before either verdict is acted on (the owner, 2026-10-04: "when
+  legs of the full suite run before either verdict is acted on. In the owner's words: "when
   we run a reduced Cricket suite and they give opposite results, follow up with the remainder
-  of the full Cricket suite"). A question that survives the lenses goes to the owner through
-  your Coordinator where there is one, and through the Lead Coordinator where one runs, as a
-  card and, when they may be away, as a push notification of one line (the owner, the same day: "I
-  have enabled push notifications, so next time you have a question it should reach my mobile
-  device").
+  of the full Cricket suite".
+- A question that survives the lenses goes to the owner through your Coordinator where there is
+  one, and through the Lead Coordinator where one runs, as a card and, when they may be away, as
+  a push notification of one line, which reaches their mobile device.
 - In a team session, send a split panel to your Coordinator with the complete verdicts and
   evidence. In a standalone session, surface the split to the user at the decision boundary.
 - Finish with a concise synthesis: convergence, divergence, accepted redirection, rejected
   findings with reasons, and anything still ungrounded.
 
-For experiment or tally data, record the platform, model, effort, stable role, stance, both verdicts, and panel
-shape, and — per the 2026-08-01 ruling — per-leg tokens and runtime. Historical records retain
-their historical vendor-labelled role names.
+For experiment or tally data, record the platform, model, effort, stable role, stance, both
+verdicts, and panel shape, and, by the owner's ruling, per-leg tokens and runtime. Older records
+keep the vendor-labelled role names that they were written with.
 
 ## The procedure seat stays inside the read-only lens
 
 Every seat on the panel judges; none acts. The compiled-procedure seat in particular stays
-inside the read-only lens: no messaging peers, no drafting, no write-access requests. Both
-owner-invoked suites of 2026-09-03 recorded it stepping from judging into doing (messaging the
-PR B subagent; drafting the ADR and asking for write access) — a recurring instrument defect,
-so a run whose procedure seat acted is recorded in the tally's behaviour-note column and its
-verdict weighed accordingly. Its UNGROUNDED marks are its method's floor, not findings: it
-cannot read git history, so every claim that rests on a commit reads as ungrounded to it and its
-verdict slides to DRIFTING (2026-09-23).
+inside the read-only lens: no messaging peers, no drafting, no write-access requests. Stepping
+from judging into doing is a recurring defect of this seat, so look for it in each return. Where
+the seat acted, record that in the tally's behaviour-note column and weigh its verdict
+accordingly.
+
+Its UNGROUNDED marks are its method's floor, not findings: it cannot read git history, so every
+claim that rests on a commit reads as ungrounded to it and its verdict slides to DRIFTING.
