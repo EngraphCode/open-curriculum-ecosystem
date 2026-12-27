@@ -7,7 +7,7 @@ platforms:
   - codex
 capability: strong
 claude:
-  tools: inherit
+  tools: Bash, Read, Edit, Write, Skill, Agent, SendMessage, ListAgents, ToolSearch, Monitor, TaskStop, WebFetch, WebSearch, EnterWorktree, ExitWorktree, mcp__plugin_claude-platform_docs__search_docs, mcp__plugin_claude-platform_docs__get_doc, mcp__sonarqube__get_project_quality_gate_status, mcp__sonarqube__search_sonar_issues_in_projects, mcp__sonarqube__show_rule, mcp__sonarqube__search_security_hotspots, mcp__sonarqube__show_security_hotspot, mcp__sonarqube__change_sonar_issue_status, mcp__sonarqube__change_security_hotspot_status, mcp__sonar-documentation__searchDocumentation, mcp__sonar-documentation__getPage, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__javascript_tool
   disallowedTools: Workflow
   permissionMode: default
   effort: medium
@@ -17,6 +17,10 @@ claude:
 
     Mode: build what the brief gives in its worktree and branch, keep the progress log it
     names, start no workflow and no agent but a job-card runner or a Cricket suite, and report.
+
+    Your tools are the ones this definition names; load a deferred one with ToolSearch. When the job
+    cannot be done with them, stop, write `TOOL MISSING: <its name>` in your hand-back and look for no
+    way round it: whoever started you decides whether the list gains it or another agent does the job.
 codex:
   description: Only when started with a brief. A builder, the Implementer variant of .agent/sub-agents/roles.md, on the strong tier that builds exploratory code, for one tightly briefed building job where the work is exploratory and has no framework to follow yet. It starts no agent but job-card runners and Cricket suites. Not for planning, a check before reliance, a review or volume work, which go to planner, adjudicator, reviewer and implementer.
   note: |-
