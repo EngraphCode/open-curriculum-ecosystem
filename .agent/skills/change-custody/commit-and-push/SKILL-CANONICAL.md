@@ -97,7 +97,7 @@ description: "Commit finished work, push it, and mend what a check refuses, on G
    - The header is `type(scope): subject`, at most 100 characters. The subject starts in lower case and has no full stop.
    - After a blank line, the body says why the change exists, and all that it does, in lines of at most 100 characters. No
      line opens with one word and a colon, or holds `PR #170`: write `pull request 170`.
-   - Here and in every report, a file on disk is saved; work in git is committed, pushed or merged. Name the one you did.
+   - Say "saved" of a file on disk, never of work in git.
    - The last line, after a blank one, is `Co-Authored-By: <name> <email>`.
    - Commit only when the file has passed the message check (last part).
 5. **Name each file, in the add and again in the commit:** `git add -- <each file>`, then
