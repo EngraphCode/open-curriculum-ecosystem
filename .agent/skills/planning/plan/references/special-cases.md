@@ -44,7 +44,7 @@ Cut the work into small pull requests when you shape it, in the plan, the ticket
 
 ## Ask again of what is left
 
-At each boundary ask of every item that is left what it serves, who uses it, what breaks without it, and whether it rests on the owner's word, a measured defect or mere momentum. That nobody uses a part today is no reason to drop or merge it, where the design has it for those who will build on it later: their use is its answer. Drop openly what has no answer. Steps that each look sound can still add up to days of plans and machinery that serve nothing.
+At each boundary ask of every item that is left what it serves, who uses it, what breaks without it, and whether it rests on the owner's word, a measured defect or mere momentum. Drop openly what has no answer. Steps that each look sound can still add up to days of plans and machinery that serve nothing.
 
 - **Ask at the start too whether the work need exist at all,** and again whenever a step grows sub-steps, a finding asks for new machinery or a fix outgrows its first size: what is it for, before you size the larger one? Take the simpler form where it is enough. An imagined case is no second consumer: build for the cases in hand. This never delays factoring code out.
 - **What stands in the owner's own words stays,** and goes back to them before it is dropped. What was derived from a ruling stays while the ruling holds. Momentum, symmetry and unproved polish wait for evidence.

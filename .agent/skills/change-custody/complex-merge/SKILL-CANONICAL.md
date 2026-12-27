@@ -11,7 +11,7 @@ description: "Merge two significantly diverged branches of one lineage in stages
 
 ## Applicability
 
-Structured workflow for merging significantly diverged branches. [When to use](#when-to-use) lists the signs; any one of them is enough.
+Structured workflow for merging significantly diverged branches. Use when either branch has changed 100+ files, a dry-run merge produces 10+ conflicts, or the other branch refactored core interfaces your branch consumes.
 
 ## Goal
 
@@ -90,9 +90,9 @@ to commit what you wrote, abort, and push before the session closes:
    remote holds the commit; the second worktree and its branch are then retired.
 
 The successor replays the conserved files against a recomputed merge, and deletes the
-whole `merge-handoffs/<lane>/` folder in that merge's pull request. The two kinds of
-conserved work age differently. A written resolution can often be reused word for word. An
-enumerated set, such as a list of conflicts or of changed files, goes stale with the next
-commit on either side: treat it as the command that generates it, never as a cached result,
-and run that command again before you reuse any resolution
+whole `merge-handoffs/<lane>/` folder in that merge's pull request — remembering that
+conserved enumerated sets are the generating commands, not cached results
 (`substrate-pointer-read-as-current-state`, analysis-artefact variants).
+Worked instance 2026-07-07: a mid-merge close conserved a union README
+resolution + analysis, aborted clean, and the successor reused the resolution
+verbatim after recomputing the semantic sets (which had drifted by one commit).

@@ -24,8 +24,7 @@ Write what a tool does, or how a thing is done, after you have read its code and
 
 Put no value that will change into a text that stays: no commit id, deployment id, version, count or status of work under way, and no claim that a list is complete. The value goes stale without a sign, and each round of review finds another one, so that the review never settles.
 
-- **In its place:** the thing's name, an example set in the text, what an incident taught (in a skill or a guide, leave the incident itself to git), or "the version that introduced X" with its file. The values themselves go into thread records, field notes and release notes.
-- **A permission, a limit or a measurement keeps its date,** since a later one may replace it. An incident does not.
+- **In its place:** the thing's name, an example set in the text, an incident as a date and one line, or "the version that introduced X" with its file. The values themselves go into thread records, field notes and release notes.
 - **Not meant:** archives, fixtures, tests and the Practice Core's provenance file. A decision record on this repository, or a page of `docs/`, may name a past commit, a path or a name as evidence of history, with the mark `(historical reference)` on the line of the commit id: the check reads that mark. A decision record of the Practice Core, a skill and a guide name none. A page in `.agent/memory/active/patterns/` is carried to other repositories too: put in no path into this one, branch prefix, message id, commit id or plan's file name.
 - **Name an open set by its kinds,** with dated examples. Let nothing rest on a count, or have it worked out when it is read. A live count has its date beside it. A record is dated before the pull request is marked ready, and names the place instead of saying "here".
 - **A claim of scope says what was looked at, how and when.** For work not yet run, say what must hold and what starts it, not the command or its output.

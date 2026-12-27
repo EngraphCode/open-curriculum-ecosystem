@@ -269,7 +269,8 @@ and give a concrete before/after rewrite the calling agent can apply directly.
       it up the reliability ladder — a strengthened claim a named sharp
       reader could rebut is a weakened document. Flag any edit that
       strengthens a claim rather than its expression; the fact-safe form
-      names only the safeguards and evidence that actually exist
+      names only the safeguards and evidence that actually exist (two
+      worked catches in one paper, 2026-08-12)
 
 ### Layer B — Oak voice (only where `editorial-tone.md` applies)
 

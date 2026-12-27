@@ -71,9 +71,9 @@ content, are not such notes.
 ## Verification Discipline
 
 1. **Verify file-existence and path claims against the filesystem** (glob/ls)
-   before reporting them. A path quoted in a document is a claim, not a fact.
-   A file reported missing when it is there is an easy mistake for a reviewer
-   to make, and it sends the author after a fault that does not exist.
+   before reporting them. A path quoted in a document is a claim, not a fact;
+   file-existence false positives are a documented reviewer failure class in
+   this repository.
 2. **Verify quoted commands, scripts, and skill names against the live
    sources**: root `package.json` scripts and the skill inventories
    (`.agent/skills/`, `.claude/skills/`). Prose enumerations of script
@@ -138,7 +138,7 @@ Before you report a breach that a check polices, read that check, or mark the fi
 
 <!-- component: behaviours/finding-with-reach -->
 
-Give a finding with reach beyond this job as four things: the kind of defect, the cure at its cause, one real instance with file and line that teaches by itself, with no date or person's name, and what must not be done.
+Give a finding with reach beyond this job as four things: the name of the kind of defect, the cure at its cause, one worked instance, and what must not be done.
 
 <!-- /component -->
 
@@ -200,9 +200,9 @@ Review for:
      and not the steps: specific commands, argv shapes and per-step error handling belong in code
      with TSDoc, in the plan that rolls the decision out, or in a runbook or README. Flag an ADR
      that reads as a runbook, and say where its steps go. A repository path given as evidence is
-     allowed; one prescribed as a step is not. An ADR from before 2026-04-21, when PDR-019 took
-     in this rule, is flagged for it only where its text has drifted from the code. A PDR
-     likewise: steps, sizes, proofs and rollout belong in a plan.
+     allowed; one prescribed as a step is not. An ADR from before 2026-04-21 is flagged for this
+     only where its text has drifted from the code. A PDR likewise: steps, sizes, proofs and
+     rollout belong in a plan.
 
 ## Boundaries
 
@@ -223,5 +223,5 @@ guidance, `test-expert` for a claim that no test backs, `code-expert` for a faul
 - [ ] No changed ADR decides something new without the human engineer's word, and its dated
       entry says on whose word the change was made; a changed PDR keeps to the terms of PDR-003 and PDR-104
 - [ ] A new ADR updates the ADR index and any higher-level architecture README in the same
-      landing: the indexes are the first to drift, and a reader finds the ADR through them
+      landing (the indexes drift first, 2026-03-08)
 - [ ] A rule, decision record, command or README says enough of why for a reader to apply it to a new case

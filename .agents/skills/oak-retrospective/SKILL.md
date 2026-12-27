@@ -16,9 +16,10 @@ Run a deep post-mortem on a completed arc — a merged PR series, a finished lan
 
 **Governance**: a workflow in the
 [skill-composition hierarchy](../../../.agent/skills/references/skill-composition.md).
-Retrospective records live in `.agent/reports/agentic-engineering/`, dated
-and named for the question the record answers. For a finished example, read
+This estate's founding worked instance, run at owner word, is
 `.agent/reports/agentic-engineering/why-every-review-arc-hit-the-same-generator-2026-07-20.md`.
+That folder is the standing home for retrospective records in this estate
+(dated, named for the question the record answers).
 What the arc was like is for an experience file, kept where the
 [formation letter](../../../.agent/skills/checkpoint/references/formation-letter.md) is.
 
@@ -54,19 +55,17 @@ seat-scoped conservation.
    with exemplars, not as closed lists — a retrospective is itself a prose
    artefact entering review). Before choosing the reading method for a
    whole-corpus retrospective, find the last run of the same task class in
-   the field-notes archives and the corpus-analysis records, and read how it
-   went: the way that seems to follow from the prompt's words may be one that
-   already failed. Do not read huge, old notes files whole: the owner said of
-   such a run (2026-09-02), "you used up the entire context window reading huge, old napkins".
-   Read in windows, and write the analysis to a ledger on disk as each window
-   is read.
+   the field-notes archives and the corpus-analysis records, and read how it went:
+   a 2026-09-16 retrospective chose whole-file reading from the prompt's words
+   and met the owner's 2026-09-02 correction of that exact shape ("you used up
+   the entire context window reading huge, old napkins") 600 KB in. Write the
+   analysis to a ledger on disk as each window is read.
 3. **Build the causal stack, ordered by depth.** Technical root, process
    root, meta root — each layer with its evidence, each answering "why was
    the layer above possible?". Stop at the layer where the next "why"
    leaves the estate's control.
 4. **Run the counterfactual test.** When could the arc have gone right,
-   and how did the cured segment compare
-   with the uncured, per unit of work (rounds, faults, time from the record), better or worse? The
+   and what went better in the cured segment than in the uncured? The
    strongest counterfactual is a segment of the same arc that ran under
    the cured process — name it when it exists.
 5. **Give honest credit.** What the cost actually bought (evidence,

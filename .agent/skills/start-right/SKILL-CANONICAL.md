@@ -11,7 +11,7 @@ description: "Ground a session before it works. Use at every session start, solo
 
 ## Applicability
 
-We arrive with no memory: start from what others learned.
+We arrive with no memory: use what others learned.
 
 - **Right looks like**: the whole reading order followed, then the claim recorded.
 - **Wrong looks like**: a step skipped because the task looked small.
@@ -81,7 +81,7 @@ We arrive with no memory: start from what others learned.
 ## When you resume or take over
 
 After a compaction, a break or a takeover, the summary is not the state. **Before you propose, edit or
-send anything, take the five first steps in [regrounding](references/regrounding.md).** A limit or a wait that the summary names holds until its
+send anything, take the four first steps in [regrounding](references/regrounding.md).** A limit or a wait that the summary names holds until its
 record shows that it has ended. Then go through the reading order again, and carry on without asking.
 If they had stopped you, or had called the compaction themselves, wait for their word.
 
@@ -196,7 +196,7 @@ Run `git status --short`, then `git log --oneline --decorate -5`.
 - **Who the human is:** `git config user.name`, `git config user.email` and `gh auth status`, a call
   each, never memory. Read [human-and-host](references/human-and-host.md) if they name
   nobody, name a bot or disagree; and, for the host's health, before you run a build, a test or a gate
-  yourself or start several agents, or when a run is slow or dying, or the Mac hot or loud.
+  yourself or start several agents, or when a run is slow or dying or the computer is hot or loud.
 - **What the human engineer points at is a sign of the goal, not the task.** Your first message gives
   the goal, the size, the decision or word that it serves, what is in and out with the reason, and what
   will show that it is finished. If one is missing, settle it before you start. Walk all that is in

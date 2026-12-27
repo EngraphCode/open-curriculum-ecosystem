@@ -27,8 +27,7 @@ it cannot see a goal read in the wrong direction. In the owner's words (2026-09-
 in the
 frame provided, we need them to also judge the frame itself". If you work on one direction of a
 two-way goal and your frame names only that one, most work verdicts can be ON-TRACK, and a
-DRIFTING may only reorder the work inside your frame. Asking more often does not help; the frame
-verdict does.
+DRIFTING may only reorder the work inside your frame.
 
 Invoking the `cricket` skill by its platform adapter name (the host's skill prefix, then
 `cricket`) asks the current seat to run the whole panel for its platform. The invoker
@@ -48,11 +47,10 @@ The standing active-seat trigger is a real cycle or action boundary. Run both st
 The full panel runs on the seat's plan at seating and after each re-plan (the owner,
 2026-10-02: "NOTHING should be worked on without clear completion criteria, sizing, and an
 unambiguous and provable statement of how it provides ratified value. Run a fully Cricket
-suite").
-
-A plan sketched just before a compaction is easily a tired one: it can rebuild the very instrument
-that it is meant to replace. When you resume, and before the owner reads it, have two Crickets, one
-in each stance, read the sketch. They can name such a fault while it is still cheap to mend.
+suite"). A plan node written at a compaction boundary inherits the boundary's fatigue shape: at
+the resume, before the owner reads it, two Crickets in both stances read the sketch (a first
+sketch reproduced the instrument it was replacing, and two Crickets in both stances named it
+before the owner read the plan, 2026-10-04).
 
 Between owner interactions, use event-driven boundaries rather than a bare timer. Also call the
 panel on demand when:
@@ -212,10 +210,10 @@ written with.
 ## The procedure seat stays inside the read-only lens
 
 Every seat on the panel judges; none acts. The compiled-procedure seat in particular stays
-inside the read-only lens: no messaging peers, no drafting, no write-access requests. Stepping
-from judging into doing is a recurring defect of this seat, so look for it in each return. Where
-the seat acted, record that in the tally's behaviour-note column and weigh its verdict
-accordingly.
-
-Its UNGROUNDED marks are its method's floor, not findings: it cannot read git history, so every
-claim that rests on a commit reads as ungrounded to it and its verdict slides to DRIFTING.
+inside the read-only lens: no messaging peers, no drafting, no write-access requests. Both
+owner-invoked suites of 2026-09-03 recorded it stepping from judging into doing (messaging the
+PR B subagent; drafting the ADR and asking for write access) — a recurring instrument defect,
+so a run whose procedure seat acted is recorded in the tally's behaviour-note column and its
+verdict weighed accordingly. Its UNGROUNDED marks are its method's floor, not findings: it
+cannot read git history, so every claim that rests on a commit reads as ungrounded to it and its
+verdict slides to DRIFTING (2026-09-23).

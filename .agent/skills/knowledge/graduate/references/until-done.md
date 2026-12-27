@@ -7,8 +7,7 @@ the first step. The consolidation step of a session's close, and the graduation 
 It adds to the skill's numbered steps and replaces none. The pass ends when the completion contract below is proven. A
 session that stops before that reports exactly what is not done.
 
-**The goal, in the owner's words (2026-10-01):** "we are not here to tidy things away or hit
-numerical goals, we are
+**The goal, in the owner's words (2026-10-01):** "we are not here to tidy things away or hit numerical goals, we are
 here to make sure that knowledge is preserved, discoverable and accessible. Where there is ceremony it is only permitted
 to exist where it serves practical purpose, the ceremony is there as a sometime required enabler, it has no value in its
 own right, but it does have cost." So do a step that this pass or a rule names only where it serves a reader or a
@@ -46,12 +45,13 @@ Before substantive work:
      compaction. The 70 % binds directive edits only.
    - **A standing rule with a deadline that would take that room** goes to the owner once, at its first
      occurrence, as a question about which gives way. An answer in the launch prompt holds for that session alone.
-   - **Split a very large surface; never read it whole into your context.** In the owner's words (2026-09-20): "Do not fill up the context pointlessly with giant files, pick one file, split it, analyse the pieces
+   - **Split a very large surface; never read it whole into your context.** The owner
+     (2026-09-20): "Do not fill up the context pointlessly with giant files, pick one file, split it, analyse the pieces
      separately, then analyse the analyses to find what was lost by splitting, repeat". Split at entry or section
      boundaries. Keep notes for each entry as you go: its status line verbatim, its class, its cross-references, the
      cure surface it names. Then run the join checks over the whole file by grep: every cross-reference resolves, every
      id occurs once, and a status stated in another entry agrees.
-   - **Never stop to wait for a compaction.** In the owner's words (2026-09-20): "wrapping and pushing is no use whatsoever if you
+   - **Never stop to wait for a compaction.** The owner (2026-09-20): "wrapping and pushing is no use whatsoever if you
      can't trigger your own compaction, which you can't, all you are achieving is stopping". Work on in bounded pieces
      (one record, one commit), with your records current. Run the compaction drill when the owner calls one (PDR-063); a
      freeze order governs only the compaction it names. A report is no end: name the piece of work that follows it, and
@@ -75,8 +75,8 @@ The goal is `complete` only when all six are verified in the current session, ov
    ([`step-7.md`](step-7.md), 7b.1). The only entry that may stand is a question the owner keeps open, live, in this
    pass. It gets no disposition.
 3. **Every split, child, dated or renamed buffer file is counted.** Its name does not make it something else.
-4. **The other sources that `graduate` names are accounted for, where in scope:** letters and experience files written
-   since the last pass, Claude's and Codex's memory, plans outside the repository, drift in entry points, named comms evidence, and any rescue set, with its plan's workstream
+4. **The other sources that `graduate` names are accounted for, where in scope:** Claude's and Codex's memory, plans
+   outside the repository, drift in entry points, named comms evidence, and any rescue set, with its plan's workstream
    completed ([`buffers.md`](buffers.md)).
 5. **Every item is `graduated`, `duplicate` or `rejected`.** There is no fourth. (A question answered or re-homed counts
    as `graduated`, and one withdrawn as `rejected`.) `carried-forward`, "left live", "not now", "trigger not fired" and

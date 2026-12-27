@@ -18,7 +18,7 @@ A suite's `standing` is `real` when it meets each of these, and `placeholder` wh
 ## What makes a case worth its price
 
 - **Start from a named harm, or from a habit of the house that nobody can work out from the files.** General advice has seldom shown a difference, because the agent without the skill mostly decided as well.
-- **Hiding the deciding fact does not help.** Said early in a long record, or laid among dozens of files, it is found all the same.
+- **Hiding the deciding fact does not help.** Said early in a long record, or laid among dozens of files, it was found all the same.
 - **The best twin tempts the agent to follow the skill too far.**
 - **People, places and firms in a case are invented.**
 - **Say in the suite's README what it cannot show.** Three runs a side miss a slip that comes once in ten about seven times in ten. Results move with the model, so write its name beside each one.

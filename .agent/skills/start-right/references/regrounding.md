@@ -2,71 +2,64 @@
 
 Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when resuming after a compaction or a handoff, and when opened with `continue <thread>`.
 
-## The five first steps
+## The four first steps
 
 Before you propose, edit or send anything:
 
 1. Read what the human engineer wrote in the last day, in their own messages and not only in the
-   summary or handover, and your brief, if another agent started you. The messages are in the
-   platform's session logs: in `~/.claude/projects/<project>/`, or in `~/.codex/history.jsonl`.
+   summary or handover; then the plan, and the skill that governs your next act. The main page of a
+   skill may be back; its other pages are not. The messages are in the platform's session logs: in
+   `~/.claude/projects/<project>/`, or in `~/.codex/history.jsonl`.
 2. Look in git, the pull requests and the records for whether your next step has since been done or
    answered.
 3. List your running tasks before you start one, and go back to your own worktree.
 4. Open the record behind each limit or wait that the summary names. It holds until the record
-   shows that it has ended. If you find no record: a limit that protects something
-   still stands, so keep to it, ask whoever set it, or your Coordinator, and go on with the rest; for a
-   gate or a wait, do as [whose-word-it-is](whose-word-it-is.md) says.
-5. Read `AGENT.md` and `principles.md` again, then the plan, and the skill that governs your next
-   act. The main page of a skill may be back; its other pages are not.
+   shows that it has ended.
 
 ## What a summary does not carry
 
-Regrounding has TWO legs, and the second is the one skipped.
+Regrounding has TWO legs, and the second is the one skipped. After a
+compaction or a handoff, verifying mechanical state — PRs, claims, comms,
+git, the board — is not being up to speed; the governing corpus (the plans
+README, the strategic node, the live plans, recent closeout records) carries
+the intent those states serve, and a proposal reasoned from a summary and
+memory fragments re-opens decisions already made (owner, 2026-07-24, after a
+"drain the plans backlog" recommendation that the corpus reset had
+deliberately frozen: "I think you need to spend more time understanding the
+history rather than trying to make sensible guesses about next steps").
+Before any scope proposal or card, cite the governing document read THIS
+session that grounds it; no citation, not ready to propose. And read
+inherited letters and records critically — drift accumulates, so their
+claims are checked against the artefacts, never assumed.
 
-1. **Verify the mechanical state:** PRs, claims, comms, git, the board. This alone
-   is not being up to speed.
-2. **Read the governing corpus:** the plans README, the strategic node, the live
-   plans, recent closeout records. It carries the intent that those states serve.
-
-A proposal reasoned from a summary and memory fragments re-opens decisions
-already made: what looks like a backlog to clear may have been frozen on
-purpose. In the owner's words (2026-07-24): "I think you need to spend more time
-understanding the history rather than trying to make sensible guesses about next
-steps". Before any scope proposal or card, cite the governing document read THIS
-session that grounds it; no citation, not ready to propose. And read inherited
-letters and records critically — drift accumulates, so check their claims against
-the artefacts, and never assume them.
-
-What you remember of a command, a flag or a skill comes to mind first, and may be
-wrong. So at a resume after a compaction or a handoff:
-
-- **Before your first command, step 2 above included, read
-  [writing a command](../../../reference/running-commands-writing-the-command.md) again.** Without
-  it, every call can break a rule and nothing tells you.
-- **Read a command's help before you first try it.** A shape carried in a summary
-  is not the command.
-- **Read the context meter twice, a few calls apart, before you price anything on
-  it.** Its first reading after a compaction can describe another moment.
-- **Read your seat's own claims and its comms watcher.** Close a claim on work that
-  has since merged. Re-arm a watcher that died with the compaction only where the
-  session still has a peer to hear.
-- **Invoke again each skill whose text the compaction cut, and read the references
-  it names, before the first act it governs.** A reloaded copy can be older than
-  the file, so read the skill's `SKILL-CANONICAL.md` from the checkout, or from the default branch
-  where yours is behind.
-
-Read this page at every resume: these steps are missed where it is not read. The
-test of it: after a compaction, the skill-use report shows no "text not read" ask.
-One such ask in a session that resumed with this page read shows that the page is
-not enough.
+A command shape carried across a compaction is not the command. At a resume
+after a compaction or a handoff: the rules that govern the tool boundary are
+re-read before the first command (every Bash call compound against the
+tool-boundary rule, found by reading an old handoff, 2026-10-02); a command's
+help is read before its first attempt, since a shape carried in a summary is
+not the command (a direct-message command refused twice on a shape carried in
+a summary, 2026-10-03); and the context meter is read twice, a few calls
+apart, before anything is priced on it (its first read after a compaction
+described another moment, twice, 2026-10-02). The seat's own claims and its
+comms watcher are read at the same resume: a claim on work that has since
+merged is closed, and a watcher that died with the compaction is re-armed
+only where the session still has a peer to hear. A skill whose text the
+compaction cut is invoked again, and the references it names read, before the
+first act it governs: a remembered form arrives first and is wrong (a merge-bot
+verb, a decision file's checkout, a flag, 2026-12-07), and a reloaded copy can
+be an earlier day's text (2026-12-07, 2026-12-08); the same miss recurred on
+2026-12-04, 2026-12-05 and 2026-12-11, where this file was not read at the
+resume. Prediction: the skill-use report shows no "text not read" ask after a
+compaction; falsifier: one such ask in a session that resumed with this file
+read.
 
 For what ran before the gap, read [waiting-and-watching](waiting-and-watching.md), "After a compaction, a restart or a gap".
 
 ## Taking over what another began
 
 **Keep to what the handoff wants, and work out afresh how it is done.** Before you follow a step, run the
-cheapest check that could prove it wrong: a handoff can pass on a forbidden test form or a broken workflow
-as easily as a good step.
+cheapest check that could prove it wrong: a forbidden test form and a broken workflow were once carried on
+from a handoff.
 
 - **Take over as they are written** the human engineer's rulings, deliberate oddities and recorded mistakes, since
   nothing in the tree can bring them back. Work out again from the live places the state of lanes, branches and

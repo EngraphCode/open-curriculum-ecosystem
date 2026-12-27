@@ -88,8 +88,7 @@ cooldown-refused version is recorded, not forced. A finding that needs an
 architecture or owner decision is routed with its evidence, not decided
 inside the lane.
 
-Judge two bumps that are one change in their combined target state, before you
-diagnose either half. Read alone, a half can look like a deeper fault that needs an
-exception: where two pull requests together make one CodeQL configuration
-change, for example, the fault is gone once one pull request holds both.
-Diagnose only what remains.
+Two bumps that are one change are judged in their combined target state before
+either half is diagnosed: two pull requests that together made one CodeQL
+configuration change were each read alone, closed, and replaced by one
+(2026-08-11).

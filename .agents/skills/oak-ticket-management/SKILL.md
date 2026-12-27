@@ -66,8 +66,8 @@ not write it can find their way.
 - **Provenance and evidence ride the ticket**: who found it, where the first-hand evidence lives,
   and any owner words verbatim. A ticket whose evidence lives only in a chat transcript is
   unpickable.
-- **Blocking posture is explicit** when a dated gate exists. Open the description with a header line
-  that says "BLOCKS <gate>" or "DOES NOT BLOCK <gate>".
+- **Blocking posture is explicit** when a dated gate exists. The worked form is a
+  "BLOCKS / DOES NOT BLOCK <gate>" header line in the description.
 - **An issue with no children is delivered by exactly one pull request,** which closes it with `Fixes`,
   `Closes` or `Resolves` in the tracker's form. One pull request may close several. Settle this before a
   branch exists, and the closing word before the pull request opens. An issue that needs a second one is
@@ -85,19 +85,18 @@ not write it can find their way.
   place and never a state: "we never leave work dangling, never" (the owner, 2026-07-26).
 - **Control surfaces, such as allowlists and gates, are living capabilities and never freezes:** "we
   want that ability to turn things on and off, not feature freeze, this isn't a CAB" (the owner,
-  2026-07-26). Read milestone
-  names and descriptions for the vocabulary of a freeze, and propose better words.
+  2026-07-26). Audit
+  milestone names and descriptions for freeze vocabulary.
 - **A milestone is simple and can be completed, and reflects a change that is visible outside the
   team.** The owner's words: "milestones should be simple and completable, and they should reflect
   externally visible changes". A theme is a label, never a milestone.
 
 ## The repo holds the knowledge; the ticket holds the work
 
-By the owner's ruling (2026-07-31), all information that matters in the long term is recorded in the
-repo, and not
-only in tickets, and general work and knowledge stay in the repo. The owner said of one Linear project,
-when submissions were near, that it should hold only what was relevant to them. We read the same for the
-project of any submission.
+Owner ruling, 2026-07-31, verbatim substance: *"all long-term important
+information from both runs is recorded in the repo, not just in tickets; the MCP
+Linear project should only contain information relevant to the imminent
+submissions; general work and knowledge stays in the repo."*
 
 The split is by **lifetime and audience**, not by convenience:
 
@@ -155,15 +154,13 @@ says when it is due and gives it to a lane:
    surfaced to the owner; dense subgraphs only their author can navigate get a one-paragraph map
    comment on the root ticket.
 4. **Duplicates**: same finding from different reviewers converges on one ticket with the second
-   source cited, and no new ticket is made.
+   source cited (worked instance: MCP-199 absorbing a duplicate finding without a new ticket).
 
 A ticket a retired seat left In Progress is re-labelled at the next seat's spin-up, by the seat
 that takes the work. It is not churned in between: a status changed with nobody working the
 ticket is a false signal.
 
-## Linear Platform Behaviours
-
-These are notes from use, first written in July 2026, and a platform changes: check one before you rest much on it.
+## Linear Platform Behaviours (operational facts, recorded 2026-07-31)
 
 - **A closing keyword closes its ticket at the merge.** `References`, `Refs`,
   `Related` or a bare mention closes nothing: use one only for a parent or a

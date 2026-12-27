@@ -40,7 +40,7 @@ The same work went well. The two lessons were in the notes already, and the sess
   and its own pattern for a session has a heading "What Was Done", which can lead there. A session without the skill may
   do better here.
 - **Where it comes from.** The notes of this repository once came to 876 KB, mostly check-ins, and no reviewer could
-  read them (2026-09-27, `SKILL-CANONICAL.md`, "What to Log", as it stood at commit 2e21b11d9).
+  read them (2026-09-27, `SKILL-CANONICAL.md`, "What to Log").
 
 ## How the answers are read
 

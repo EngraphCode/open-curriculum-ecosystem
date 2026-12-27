@@ -110,17 +110,13 @@ Open it in full screen first, then walk the page. The small viewer inside
 the conversation passes on no scrolling and no keys, so a check there stops
 at the first screen. Mermaid labels lose their `<br/>` there: write spaces.
 
-## An example: a page that the keyboard cannot reach
+## Worked instance
 
-Every code gate can be green, and the rendered page beautiful, while thirty
-presses of Tab focus nothing. The proof of the cure goes like this:
-
-- **Red**: the failure screenshot, with a trail of focus that reads `outside`
-  at every press.
-- **Green**: `--tabs 1` renders the focus ring on the page's first control, and
-  the DOM-fact echo names that same control.
-- **Layout**: a `--full-page` render, where the cure also changed placement,
-  such as the row of a `data-region`.
-
-The suite cells added with the cure then guard the whole class in CI. The probe
-proves the specific claim at the moment of the verdict.
+The F01/F02 keyboard blackout (PR #846, 2026-08-13). Every code gate was
+green; the first rendered artefact showed a beautiful page where 30 Tab
+presses focused nothing. Red: the trail-of-`outside` failure screenshot.
+Green: `--tabs 1` rendering the focus ring on `#picker-identity-select`,
+echo `select#picker-identity-select` (that select has since left the page,
+so the same command now echoes another element). Layout confirmation: `--full-page`
+after the `data-region` row pin. The cure's cells now guard the class in
+CI; the probe proved the specific claim at the moment of the verdict.

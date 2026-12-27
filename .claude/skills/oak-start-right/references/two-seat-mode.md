@@ -32,8 +32,8 @@ that interval is unknown state: ping, never escalate (PDR-082 §What changes at
 n=2). A third agent joining re-activates the full protocol
 atomically; declare the mode in your team-start broadcast. The n=2 lead is
 accountable for the second seat's judgement, not only for the split of work
-(the owner's word, 2026-09-03): look at the choices your partner is making as well as at
-what they finish, and stop a poor one before work is built on it.
+(owner to the lead, 2026-09-03: "You are the lead, you are responsible for
+stopping Vesta from being dumb").
 
 A detected ChatGPT Work seat is never one of the two participants: it holds no
 canonical visibility (`work-host.md`), so it cannot supply the

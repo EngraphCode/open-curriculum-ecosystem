@@ -70,9 +70,7 @@ what is not cleared for use
    read at least one changed descriptor end-to-end, and run the UAT smoke subset
    (`apps/oak-curriculum-mcp-streamable-http/docs/manual-uat-guide.md`)
    against a running instance of the changed head, checking the
-   specific changed behaviours live. Where a description documents a
-   server-side default, such as pagination, see the server apply that
-   default before you ship the description.
+   specific changed behaviours live.
 6. **Record consumer-breaking changes** in the PR description with a
    one-line migration note even when the in-repo blast radius is zero
    (the MCP transport self-heals; pinned SDK consumers do not).

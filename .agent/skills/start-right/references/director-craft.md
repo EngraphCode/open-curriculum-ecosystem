@@ -2,9 +2,8 @@
 
 Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when you are a Coordinator,
 after the role's contract in [`.agent/sub-agents/roles.md`](../../../sub-agents/roles.md) and
-before you route. The contract says what a Coordinator owns and does not do; this says how to do the
-role well: how you help the other seats to do their best work, and see that what they make reaches
-the people it is for.
+before you route. The contract says what a Coordinator owns and does not do; this says how the role
+is done well.
 
 ## Keep the context low
 

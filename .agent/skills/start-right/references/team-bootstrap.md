@@ -83,7 +83,7 @@ claims and the log, write the tracked record, post nothing, and leave out no che
    from nothing else: a peer's own routing can narrow that boundary, never
    widen it, and a peer confirming a seat's reading of the owner's words is
    not evidence for the reading: two seats can share one mistake, and the
-   time goes into work nobody asked for. Go back to the words themselves.
+   time goes into work nobody asked for.
 4. **Wait for peer team-starts** to surface, then coordinate cycle /
    boundary assignment via comms (§1 cycle-overlap coordination rule
    and singleton-lane coordination rule).
@@ -220,8 +220,7 @@ the coordination contract applies only to singleton-lane work.
 **Cycle-overlap coordination rule.** When two or more agents declare
 overlapping intent on the same cycle / boundary in their team-start
 posts, the team coordinates a complementary-boundary split through
-dialogue. The agents can settle this between themselves, without the owner
-mediating. The substantive shape is **boundary clarification through
+dialogue. The substantive shape is **boundary clarification through
 communication**, not a contest with winners and losers:
 
 - **First-broadcast-establishes-context**. The agent whose team-start

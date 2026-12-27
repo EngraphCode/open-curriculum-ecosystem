@@ -15,7 +15,8 @@ a recovery re-cut) — a probabilistic lineage signal, never a uniqueness proof
 
 Coordination branches are named `coordination/<UTC date>-<sha6>`, where
 `sha6` is the first six hex characters of the base commit the branch is
-cut from. The suffix is deliberate owner policy (2026-08-17): this is a real repo
+cut from. The suffix is deliberate owner policy (2026-08-17, restated at
+the convention break that motivated this recipe): this is a real repo
 with many live checkouts, and a date-only name lets two checkouts
 cutting from DIFFERENT tips mint the same branch and collide silently.
 The sha suffix makes a checkout cutting from a different tip almost
@@ -50,8 +51,8 @@ because the base is the repository's DEFAULT branch, derived at the moment
 of use and never a literal:
 on a downstream checkout whose default branch is not `main`, the tool's
 own default would name the upstream mirror's tip and the cut would start
-from the wrong lineage, so on a fork above all, pass the fork's default
-branch explicitly. An unresolvable
+from the wrong lineage (a fork-line seat paid for this on 2026-09-06; the
+cure was passing the fork's default branch explicitly). An unresolvable
 ref is a typed refusal. The branch is cut into a coordination worktree of its
 own, and the primary checkout stays on the default branch. Put the recipe in
 a script file, since each line uses what an earlier one read, and run that
@@ -90,7 +91,7 @@ branch from becoming the new branch's upstream.
 
 The draft pull request opens under the bot's identity straight after the first
 records commit is pushed, because GitHub refuses a pull request with no commits
-ahead of its base. That pull request's body gives the cut time that the
+ahead of its base (2026-09-27). That pull request's body gives the cut time that the
 script printed, and keeps it when the fold rewrites the body: where no broadcast was
 made, read the hour of the cut there. Then tell every other live seat the branch's
 name, by direct message or on the canonical comms stream, so that a second session
@@ -107,8 +108,8 @@ with records uses this branch and cuts no other.
 
 ## Failure the mechanism prevents
 
-A name typed by hand loses its suffix as soon as one page states the
-convention differently from another, and a reader takes that page at its
-word. A convention that must be transcribed is vigilance; this recipe
-plus the tool make it structure. So use the tool, and on any other
-page point here for the form of the name.
+The convention previously lived only in continuity records while the
+fold skill named a different form; the first seat to read the skill
+literally minted an unsuffixed name (2026-08-17, frictions register
+F-161). A convention that must be transcribed is vigilance; this recipe
+plus the tool make it structure.

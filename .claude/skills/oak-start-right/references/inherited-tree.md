@@ -4,20 +4,17 @@ Part of [the `start-right` skill](../SKILL.md). Read this when any team-start re
 
 ## 1a. Verify Inherited Working-Tree State (one elected gate-runner)
 
-**Why this step comes first**: an inherited tree can be broken in ways that a
-list of its changed files does not show. One upstream API schema bump, for
-example, can break every workspace that consumes it, and each later failure then
-looks like the fault of your own work. Finding out the state of the tree as the
-first move saves the whole team that search.
-
-- **Write _"Foundation: complete"_ in a team-start only when you have read what
-  the gates say of the inherited state,** yourself or in the gate-runner's report.
-  Until then, say that it is not known.
-- **A thread record that names the changed files, or passes on a direction to
-  leave them, does not tell you whether they work.** Leave them, as it says, and
-  have their state found out by the one agent that this page elects.
-- **Agreement between agents is not a check.** Several can make the same
-  overstated claim at once, each without having looked.
+**Added 2026-05-21 from worked precedent**: a three-agent session opened
+on a branch carrying 16 inherited modified files from a prior session.
+The thread record warned about the files but framed them with the prior
+owner direction _"leave it"_. All three agents posted team-start
+broadcasts claiming _"Foundation: complete"_ without running gates
+against the inherited state. The cascade (an upstream API schema bump
+that had broken consumer workspaces) was discovered ~30 minutes into
+the session when one agent eventually ran `pnpm turbo`. Every later
+session failure was downstream of NOT having ground-stated the
+inherited tree as a first move. Three agents independently fell into
+the same overstated-foundation claim.
 
 **When this step fires**: any time at least one team-start broadcast
 reports a non-clean inherited working-tree status. If every team-start

@@ -4,11 +4,6 @@ This directory holds everything about the Practice's roles and the agent definit
 instantiate them: the roles themselves, the guidance on how the two relate, and the definitions,
 in a three-layer structure that keeps prompts simple, DRY, and maintainable.
 
-A definition is the first thing that an agent reads about the part they are taking. Write it as you
-would brief a colleague on their first day: what the work is for, what to do, and each limit with its
-reason, stated as firmly as it is meant. Give what experience has taught, and leave out the story of
-how it was learned, which git keeps.
-
 ## Layers
 
 The kinds of agent file, how they relate and where each is found are defined in
@@ -173,9 +168,9 @@ host's triggers and paths:
 - This host's own (OCE): the domain specialists `clerk-expert`, `elasticsearch-expert`,
   `mcp-expert`, `sentry-expert` and `ground-truth-designer`; the four lenses render as the
   `variants` of `architecture-expert.md`'s declaration (`architecture-expert-barney`, `-betty`,
-  `-fred`, `-wilma`). Start nothing from `archive/`: `subagent-architect` does the work of
-  `archive/agent-architect.md`, and `archive/role-architectural-typescript-champion.md` is a
-  reviewer prompt that uses "role" in another sense than `roles.md` does.
+  `-fred`, `-wilma`); `archive/agent-architect.md` is the superseded predecessor of
+  `subagent-architect`, and `archive/role-architectural-typescript-champion.md` a 2025 reviewer
+  prompt written before the roles were defined, whose "role" is an older sense of the word.
 
 ## Roles
 

@@ -1,30 +1,21 @@
 # Proportionality: the dependency sweep that became an audit
 
-Part of [the `proportionality` skill](../SKILL-CANONICAL.md). Read this when a bounded ask (an
-update, a fix) is growing step by defensible step into a wider engagement, or when deciding whether
-a further edit to a landed record earns a cycle. What to do is in the skill, under "Stop when the
-ask is met"; this is an example of it.
+Part of [the `proportionality` skill](../SKILL-CANONICAL.md). Read this when a lane that began as a bounded ask (an update, a fix) is growing step by defensible step into a wider engagement, or when deciding whether a further edit to a landed record earns a cycle.
 
-## How a small ask grows
+## Worked instance — the dependency sweep that became an audit
 
-The ask is to update the dependencies. Each step below is easy to defend, and together they turn
-an update into a security engagement that nobody asked for:
-
-1. An audit shows some advisories.
-2. The advisories raise a question: is the product exposed?
-3. That question leads to tracing the import graph.
-4. The trace leads to checks of the deployment.
-5. The checks end in a question about an environment, put to the owner.
-
-## Where it should stop
-
-- **At the ask.** The work ends when the dependencies are updated.
-- **At the product's own threat model.** The product puts free educational material in the hands of
-  teachers. An update of its dependencies is no overhaul of settled architecture (the owner,
-  2026-07-25).
-- **With one sentence for each alarming find,** sent to its home and never opened as a lane. One
-  that does harm now is told at once, as the skill says.
-
-The same measure holds once a landing is in reach. A further edit to its records earns a cycle only
-if it changes what a successor would do: a wrong fact does, a pointer or a heading's date does not
-(the owner, 2026-09-02).
+A dependency-update lane grew, step by defensible step, into a security
+engagement: an audit surfaced advisories, advisories invited exposure
+questions, exposure questions invited import-graph tracing, deployment
+checks and an environment question routed to the owner. The owner's word
+(2026-07-25, verbatim in substance): **"this MCP is a means of putting free
+educational material in the hands of teachers, not preventing terrible
+things — I asked for an update of deps, not an overhaul of settled
+architecture."** The threat model is the product's own, and a defensible
+discovery is not a mandate to keep digging: "update the deps" ends when the
+deps are updated, and anything alarming found outside the ask is stated in
+one sentence and routed, never opened as a lane. The same pricing from the
+other side, 2026-09-02 ("not important enough to spend a cycle on!"): once a
+landing is in reach, a further edit to its records earns a cycle only if it
+changes what a successor would DO — a factual cure yes, a pointer or a
+heading date no.
