@@ -37,7 +37,7 @@ conjunctive apophenia-test judgments via a schema-forced structured output
 call. The deterministic adjudication state machine makes every routing
 decision; the voter judges exactly one candidate and emits nothing else.
 
-## Why no tools (measured)
+## Why no tools (measured 2 July 2026)
 
 A voter that has tools uses them to re-verify the grounding it was given.
 Measured, that is ~7 tool calls each; every call re-reads ~50k of cached
@@ -51,9 +51,9 @@ also shrinks the per-turn context the tool definitions would occupy.
 
 ## Capability envelope (least privilege)
 
-- **The tools that this agent holds today are not proved.** The probe described below found
-  none, but Claude Code sessions since then list this agent with all tools. Probe again before
-  the next run of any workflow that starts it.
+- **The tools that this agent holds today are not proved.** The probe described below
+  (2 July 2026) found none, but Claude Code sessions in December 2026 list this agent with all
+  tools. Probe again before the next run of any workflow that starts it.
 - `tools:` with a NULL value (the field present, the value empty) is the
   zero-tools shape: when probed live through the real Workflow path, the agent
   reports NO visible tools and the schema-forced structured output still

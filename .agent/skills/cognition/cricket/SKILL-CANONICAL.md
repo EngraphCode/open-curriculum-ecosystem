@@ -25,8 +25,8 @@ WRONG-PRIORITY) and one on the frame itself (SOUND, NARROWED or CONTRADICTED). A
 invoker writes carries the invoker's model of the goal, and a panel that judges only inside
 it cannot see a goal read in the wrong direction. In the owner's words: "Crickets judge in the
 frame provided, we need them to also judge the frame itself". If you work on one direction of a
-two-way goal and your frame names only that one, most work verdicts will be ON-TRACK, and a
-DRIFTING will only reorder the work inside your frame. Asking more often does not help; the frame
+two-way goal and your frame names only that one, most work verdicts can be ON-TRACK, and a
+DRIFTING may only reorder the work inside your frame. Asking more often does not help; the frame
 verdict does.
 
 Invoking the `cricket` skill by its platform adapter name (the host's skill prefix, then
@@ -196,7 +196,7 @@ shared-runtime admission failure. Never silently replace it with Sol, Terra, or 
   of the full Cricket suite".
 - A question that survives the lenses goes to the owner through your Coordinator where there is
   one, and through the Lead Coordinator where one runs, as a card and, when they may be away, as
-  a push notification of one line, which reaches their mobile device.
+  a push notification of one line.
 - In a team session, send a split panel to your Coordinator with the complete verdicts and
   evidence. In a standalone session, surface the split to the user at the decision boundary.
 - Finish with a concise synthesis: convergence, divergence, accepted redirection, rejected

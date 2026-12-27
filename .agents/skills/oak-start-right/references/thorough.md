@@ -192,7 +192,7 @@ Caching details are in @docs/engineering/build-system.md.
 Practice health, informational and never a gate:
 
 ```bash
-pnpm practice:fitness:informational  # four-zone report (always exit 0)
+pnpm practice:fitness:informational  # report with four labels: healthy, soft, hard, critical (always exit 0)
 # Consolidation-closure signal (used by the graduate skill):
 #   pnpm practice:fitness:strict-hard
 # Vocabulary consistency:

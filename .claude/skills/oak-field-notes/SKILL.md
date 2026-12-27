@@ -43,7 +43,7 @@ worked.
 | The event alone | The insight |
 | --- | --- |
 | "The import script failed twice, then I fixed it." | "The list call returns one page at a time, in `.items`. Follow the next-page link until there is none: a script that stops at the first page looks right on small data and loses the rest." |
-| "The review went well." | "Opening the pull request with the one decision that needed judgement got an answer to that decision. Reviewers spend their attention where the text points them. Seen once." |
+| "The review went well." | "Opening the pull request with the one decision that needed judgement got an answer to that decision. It may be that reviewers look first where the text points them. Seen once." |
 
 If you cannot yet say why, write what you saw and that the cause is not known. An honest open
 question is a good note too.
@@ -115,8 +115,7 @@ concepts and knowledge."
 
 ## Continuous Updates
 
-Update the field notes as you work, not just at session start and
-end: the reason why is clearest at the moment you find it. Writing is
+Write as you work: the reason why is clearest at the moment you find it. Writing is
 always safe: never withhold a capture out of
 peer-contention caution (the Edit fails safe on mismatch and entries are
 additive), and never skip it because a specific home already holds the
@@ -128,14 +127,13 @@ too. Write to it whenever you learn something worth recording:
 - **You hit an error and figure out why.** Log the cause and the cure immediately.
 - **The user corrects you.** Log what they wanted and why, and what in your
   approach led elsewhere.
-- **You catch your own mistake.** Log what it taught you. It counts
-  the same as a user correction — maybe more, since perhaps nobody else saw it.
+- **You catch your own mistake.** Log what is true instead of what you
+  assumed. It counts the same as a user correction — maybe more, since perhaps
+  nobody else saw it.
 - **You try something and it fails.** Log the approach and why it cannot work,
   or what it would need.
 - **Something surprises you.** Capture the expectation failure while it is
   still fresh.
-- **You are about to do something that went wrong before.** Search the
-  field notes for it first.
 - **One or two cases are an observation.** Say what you saw, where,
   and against what, and give the insight as what you think it shows. Name no
   pattern, class or habit, of a tool, a reviewer
@@ -152,11 +150,9 @@ the primary has no carrier and stops its next fast-forward.
 Prediction: no fast-forward of the primary stops on an append; falsifier: one
 such stop.
 
-In a coordination worktree that several seats share, capture stays immediate
-(the file is the buffer) and the commit stays batched: a candidate rides
-whichever seat's records commit next stages the file by pathspec, and
-that commit's message names the blocks it carries with their authors,
-the committing seat's own and its peers' alike. No append waits past the end of
+In a coordination worktree that several seats share, write at once and let the commit wait for
+whichever seat commits its records next. That seat stages the file by path, and its message names the
+blocks that it carries, with their authors. No append waits past the end of
 its writer's session: before the session ends, the seat that runs git there
 commits and pushes it. Check each append as it
 lands, with the formatter and markdownlint by name, as
@@ -168,19 +164,13 @@ enough to stop everybody's push of that branch.
 Log anything that would change your behaviour if you read it
 next session:
 
-- **What worked**: approaches that succeeded, especially
-  non-obvious ones, and what made them succeed.
-- **Positive surprises**: cases where a simpler or stronger approach
-  worked better than expected.
+- **What worked**: approaches that succeeded, above all the simpler or less obvious ones, and what
+  made them succeed.
 - **Delight and shared excitement**, with the same discipline as
   corrections. What gladdens the people here shows what to build more of,
   so it steers the work as a correction does, and is never mere
   background. Notes that hold only corrections teach every
   later session to be cautious and little else.
-- **Your own mistakes**: the wrong assumption, the misread code, the
-  failed command or the incorrect fix, and what is true instead.
-- **User corrections**: anything the user told you to do
-  differently, with the reason.
 - **Preferences**: how the user likes things done.
 - **Tool/environment surprises**: things about this repo, its
   tooling, or its patterns that you did not expect.
@@ -208,8 +198,8 @@ next session:
 
 Give the fact, the correction and the cure, and never the human engineer's
 tone, mood or way of correcting: a public record is no place to judge a
-person's state of mind. Their gladness in the work is welcome here. This holds for
-messages, commits, pull requests and
+person's state of mind. What they want more of is a fact about the work, and is
+written down as one. The limit holds for messages, commits, pull requests and
 thread records too, and not for a file
 in which an agent writes of its own session, which is never trimmed for it.
 
@@ -219,10 +209,6 @@ arises, and how the system is built now into the architecture pages or a
 decision record. The session that held the talk writes the note. What
 arrives while a gate holds the tree is written, linted and committed on the
 branch of the work the moment the gate ends.
-
-Be specific. "Made an error" helps nobody. "The API
-returns a paginated object with `.items`, not a list"
-is something a colleague can act on.
 
 The field notes are a lesson log, not a state log. Check-ins, cadence ticks,
 "where things are" blocks and landing lists go on the thread record and, where
@@ -250,39 +236,18 @@ the insight; the next two are the insight, so give them the most care:
 - **Why expectation failed**: what was wrong or incomplete in the mental model
 - **Behaviour change**: what you should do differently next time
 - **Source plane**: `active` | `operational` | `executive` (required for
-  executive-memory drift: see Cross-Plane Origin Tag below)
+  executive-memory drift: see below)
 ```
 
 Use this for both negative and positive surprise. If a surprise keeps
 reappearing, it is a candidate for the skill, role template, check or
 code that is open when it matters, a governance update, or an ADR.
 
-### Cross-Plane Origin Tag
-
-`Source plane: <plane>` is an origin tag naming the memory plane
-whose content the observation is _about_ (per the three-plane taxonomy in
-[`.agent/directives/orientation.md`](../../../.agent/directives/orientation.md)
-and [PDR-030 Plane-Tag Vocabulary](../../../.agent/practice-core/decision-records/PDR-030-plane-tag-vocabulary.md)).
-
-- **`Source plane: executive`** — the observation is about an
-  executive-memory surface (artefact inventory, reviewer catalogue, adapter
-  matrix, surface matrix, stable canonical paths). Routes through the
-  executive-memory feedback loop defined in
-  [PDR-028](../../../.agent/practice-core/decision-records/PDR-028-executive-memory-feedback-loop.md).
-  Required whenever session evidence contradicts, or finds a gap in, a file in
-  `.agent/memory/executive/`: without the tag, `graduate` step 5 treats the note
-  as ordinary learning.
-- **`Source plane: operational`** — the observation is about continuity
-  state (thread next-session records, the repo-continuity
-  contract). Routes through the session handoff's refresh of the affected
-  surface (`checkpoint`).
-- **`Source plane: active`** — default when the observation is about
-  knowledge-loop content (other field notes, patterns). Can be
-  omitted as the field notes are themselves an active-plane surface.
-
-The origin tag is consumed by `graduate` step 5 cross-plane
-scan; it does not mutate anything at capture time. Omit the field when the
-observation is purely active-plane.
+The last line is an origin tag: it names the memory plane that the observation is _about_. When the
+session contradicts a file in `.agent/memory/executive/`, or finds a gap in one, the tag
+`Source plane: executive` is required: without it, `graduate` step 5 treats the note as ordinary
+learning. Leave the line out when the note is about field notes or patterns. For the rest, read
+[`references/origin-tag.md`](../../../.agent/skills/knowledge/field-notes/references/origin-tag.md).
 
 ## Field Notes Structure
 
@@ -314,22 +279,5 @@ into an archive is a promise nobody will read again.
 
 ## Example
 
-**Early in a session** — you pass a function's arguments in the wrong order, and see it yourself.
-Log what you now know under "Observations":
-
-- `createUser(id, name)`, not `createUser(name, id)`: the functions in this module take the
-  identifier first. Both are strings, so the compiler does not catch a swap. Check the signature.
-
-**Mid-session** — the user corrects your import style. Log it with the reason:
-
-- This repo uses absolute imports from `src/`, always, so that a file can move without its imports
-  changing.
-
-**Later** — something goes well. Log why:
-
-- Writing the failing test from the user's own example settled what "empty" meant before any code
-  was written. Ask for one real example first when a word in the request could be read two ways.
-
-**In another session** — an import fails. A colleague searches the field notes for it, finds
-the entry, and uses absolute imports without being told. That is the
-loop working.
+[`references/examples.md`](../../../.agent/skills/knowledge/field-notes/references/examples.md) shows four notes from one day, and the day on
+which one of them helps a colleague. Read it when you are unsure what a good note looks like.

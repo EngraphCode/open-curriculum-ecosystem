@@ -92,9 +92,9 @@ closing, or replacing that claim, and state their next coordination-visible
 action. A seat that wakes into a takeover — a STOP, a RELEASE, a default
 already executed on its lane — reports its worktree state FIRST, before any
 other act: which files are uncommitted, which commit is unpushed, which merge
-is mid-flight. Put any uncommitted cure into that acknowledgement word for
-word: the seat taking over then meets no surprise, and can reverse at once if
-the cure shows that it should. Do not act before you report: you could race the
+is mid-flight. Put any uncommitted cure into that report word for word: the seat
+taking over then meets no surprise, and can undo the default at once if the cure
+shows that it should. Do not act before you report: you could race the
 default that was run on your behalf.
 
 Non-closeout agents, where a named closeout owner is live to read it, provide a

@@ -29,6 +29,8 @@ Part of [the `set-up-worktree-lane` skill](../SKILL.md). Read this when a commit
   - **Read `pnpm store path` in the new tree and in the primary,** and surface a difference before
     any purge. The same error can appear with `PNPM_HOME` correct, in a worktree that another seat
     installed. The cause of that is still open: the bypass clears the error, and is not its cure.
+    Once the owner has agreed, one install in the default environment binds the tree to the right
+    store again.
   - **A wrong `PNPM_HOME` is an environment misconfiguration:** surface it to the owner and fix the
     value itself. Do not put one workaround on top of another, since each hides the other's cause,
     and trees bound to an accidental store can stop the writes of every seat, not only yours.

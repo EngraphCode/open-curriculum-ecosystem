@@ -11,10 +11,11 @@ looks like the fault of your own work. Finding out the state of the tree as the
 first move saves the whole team that search.
 
 - **Write _"Foundation: complete"_ in a team-start only when you have read what
-  the gates say of the inherited state.** Where you have not, say so.
+  the gates say of the inherited state,** yourself or in the gate-runner's report.
+  Until then, say that it is not known.
 - **A thread record that names the changed files, or passes on a direction to
-  leave them, does not tell you whether they work.** Keep to the direction, and
-  still find out.
+  leave them, does not tell you whether they work.** Leave them, as it says, and
+  have their state found out by the one agent that this page elects.
 - **Agreement between agents is not a check.** Several can make the same
   overstated claim at once, each without having looked.
 

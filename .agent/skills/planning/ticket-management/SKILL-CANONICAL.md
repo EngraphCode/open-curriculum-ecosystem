@@ -76,7 +76,8 @@ not write it can find their way.
   dangling. The owner's words: "Milestones are not mine only, they require my agreement, you can
   suggest changes".
 - **Put the proposal on a card that says in words what each ticket is about.** A number alone tells
-  the owner nothing: "you need to complement ticket numbers with actual prose".
+  the owner nothing: "I don't know what MCP-121 is about … you need to complement ticket numbers
+  with actual prose".
 - **Work may leave a window only for a named milestone that has a date and carriers.** "Later" is a
   place and never a state: "we never leave work dangling, never".
 - **Control surfaces, such as allowlists and gates, are living capabilities and never freezes:** "we
@@ -89,8 +90,9 @@ not write it can find their way.
 ## The repo holds the knowledge; the ticket holds the work
 
 By the owner's ruling, all information that matters in the long term is recorded in the repo, and not
-only in tickets. The Linear project of a submission holds only what is relevant to that submission,
-and general work and knowledge stay in the repo.
+only in tickets, and general work and knowledge stay in the repo. The owner said of one Linear project,
+when submissions were near, that it should hold only what was relevant to them. We read the same for the
+project of any submission.
 
 The split is by **lifetime and audience**, not by convenience:
 
@@ -154,7 +156,7 @@ ticket is a false signal.
 
 ## Linear Platform Behaviours
 
-These are notes from use, and a platform changes: check one before you rest much on it.
+These are notes from use, first written in July 2026, and a platform changes: check one before you rest much on it.
 
 - **A closing keyword closes its ticket at the merge.** `References`, `Refs`,
   `Related` or a bare mention closes nothing: use one only for a parent or a

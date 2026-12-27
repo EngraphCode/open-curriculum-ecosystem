@@ -33,7 +33,9 @@ is amended, or a skill is written or amended.
    - A dated record of what happened in one checkout is no guidance, and stays as written.
    - The home says why, what to do, how, and what not to do, in its own words. It is no history of the events that taught
      it. The owner's exact words, with their date, stay in the record that
-     holds them; only a home that is itself a record (a decision record, a page of rulings) carries them exactly.
+     holds them. A home that is itself a record (a decision record, a page of rulings) carries them exactly, and a skill
+     may quote those that say best what holds, with no story. A permission, a limit or a measurement keeps its date, since
+     a later one may replace it.
      Before an entry or a passage that quotes them is removed, name the live record that holds them whole. If there is
      none, leave the quotation where it is and say so: it may be private, so do not copy it. The home says so when they were given in another repository. A seat's reading is never written as the owner's. A
      home says no more than its sources, taken together, support.

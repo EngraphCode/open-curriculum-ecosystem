@@ -47,7 +47,7 @@ no measurement.
   downstream `existsSync` check re-verifies regardless).
 - `disallowedTools` belts the allow-list (no Bash, no mutation, no network,
   no sub-spawning) — the docs define `tools` omission as inherit-all, and an
-  empty list, tried live, falls back the same way, so the explicit
+  empty list, tried live on 2 July 2026, falls back the same way, so the explicit
   allow-list + deny-list pair is the deterministic floor.
 - `maxTurns: 40` — bounded browsing for one synthesis-heavy call; hitting the
   cap returns null and the stage reports a typed failure to re-run.

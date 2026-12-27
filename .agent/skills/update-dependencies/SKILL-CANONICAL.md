@@ -129,7 +129,7 @@ the selected version, never the floor:
 1. **Direct dependency, declared range admits the target** →
    `pnpm update -r --no-save <pkg>` (the in-range, lockfile-only
    refresh; `--no-save` — "Don't update the ranges in package.json" —
-   verified present in pnpm 11.20's own help. WITHOUT the flag,
+   verified present in pnpm 11.20's own help and not yet read in pnpm 12's. WITHOUT the flag,
    `pnpm update` SAVES manifest ranges by default, and so rewrites
    caret minima, e.g. ^1.62.0→^1.62.1. Assert scope with `git status` after either
    form). Edit the `package.json` range only when the range does NOT

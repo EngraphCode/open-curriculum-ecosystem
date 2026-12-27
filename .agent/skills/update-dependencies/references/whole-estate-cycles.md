@@ -89,6 +89,7 @@ architecture or owner decision is routed with its evidence, not decided
 inside the lane.
 
 Judge two bumps that are one change in their combined target state, before you
-diagnose either half. Read alone, a half misleads: where two pull requests
-together make one CodeQL configuration change, for example, one pull request
-that holds both is what can be judged.
+diagnose either half. Read alone, a half can look like a deeper fault that needs an
+exception: where two pull requests together make one CodeQL configuration
+change, for example, the fault is gone once one pull request holds both.
+Diagnose only what remains.

@@ -13,7 +13,8 @@ minutes would be somewhat excessive, 10 minutes would be acceptable."
 Know where the time goes. In the folds that were measured, a records-only push
 reached CI two to four minutes after its commit, each vendor review round took
 four to eight minutes, and the merge door needed about fourteen before any
-finding. So:
+finding. That door alone is longer than the owner's bound, so a fold can pass ten
+minutes with nothing done wrong: write down which part took the time. So:
 
 - **Add no ceremony to a fold.**
 - **Read a gate's duration, and never state it from feel.** It is in the
@@ -24,8 +25,9 @@ finding. So:
   fold, so a spent fold budget freezes every seat's records until the fold
   merges.
 - **Take most care with each paragraph that states a decision,** since a records
-  fold's findings land there. A dated estimate line that records the hour's
-  rulings cures count, contradiction and wording in one push.
+  fold's findings land there. Where that paragraph is still changing, for example
+  the size of a plan, put the latest rulings in one dated line there. One push then
+  cures a wrong count, a contradiction and the wording together.
 
 ## Preconditions
 
@@ -66,9 +68,9 @@ finding. So:
    its owner for the cure, never edited or reverted by the folding seat,
    since a fixer's rewrite races the peer's next write; a class (a) file is
    cured and folded with its authorship named.
-3. **A records pass before the ready-mark** (the owner's decision). What a
-   fold's review finds is mostly slips in its records, and a slip cured before
-   the mark costs no review round. So before the fold PR is marked
+3. **A records pass before the ready-mark.** In one fold, every finding of the
+   review was a slip in the records, and a slip cured before the mark costs no
+   review round. So before the fold PR is marked
    ready, a read-only reviewer checks every carried record against the day's
    landings (shas, PR numbers, states), and where Copilot reviews
    by itself at the ready mark, the timeline is read after the mark. The pass
@@ -77,7 +79,8 @@ finding. So:
    half the owner's ten-minute bound before the ready-mark. It is bounded
    to the fold's own diff
    (`git diff origin/<default>...HEAD --stat`), and its
-   slips are cured in one push before the ready-mark. Brief it with the finding
+   slips are cured in one push before the ready-mark (the owner's decision, on the
+   proposal for this shape of the pass). Brief it with the finding
    classes of the last three folds, from the reviews on their pull requests, and
    with these seven:
    - stale state that a successor would act on;

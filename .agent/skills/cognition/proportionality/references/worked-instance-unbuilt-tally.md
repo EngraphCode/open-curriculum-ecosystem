@@ -24,7 +24,8 @@ The agent running the pull request then wants to ask the owner two things. The g
 axis answers both:
 
 - **"What shall I do with this pull request?"** The owner's standing word already says: fix, reject,
-  or merge and ticket, and never chase.
+  or merge and ticket, and never chase. Where the repository uses no tickets, the skill
+  `ticket-management` says what takes the ticket's place.
 - **"Do these faulty mends mean that I am unreliable?"** This has climbed from an observation about
   the work to a verdict on the worker. The observation is the agent's own to act on: look at the
   scope, and at what the faults share.

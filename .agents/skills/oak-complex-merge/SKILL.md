@@ -12,7 +12,7 @@ description: Merge two significantly diverged branches of one lineage in stages.
 
 ## Applicability
 
-Structured workflow for merging significantly diverged branches. Use when either branch has changed 100+ files, a dry-run merge produces 10+ conflicts, or the other branch refactored core interfaces your branch consumes.
+Structured workflow for merging significantly diverged branches. [When to use](#when-to-use) lists the signs; any one of them is enough.
 
 ## Goal
 

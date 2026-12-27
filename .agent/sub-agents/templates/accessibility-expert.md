@@ -167,7 +167,7 @@ Before you report a breach that a check polices, read that check, or mark the fi
 
 <!-- component: behaviours/finding-with-reach -->
 
-Give a finding with reach beyond this job as four things: the name of the kind of defect, the cure at its cause, one worked instance, and what must not be done.
+Give a finding with reach beyond this job as four things: the name of the kind of defect, the cure at its cause, one example that teaches by itself, with no date or name, and what must not be done.
 
 <!-- /component -->
 
@@ -179,7 +179,8 @@ Give a finding with reach beyond this job as four things: the name of the kind o
   colours, where the user's palette replaces ours. The switch must be
   `matchMedia('(forced-colors: active)')`, never a project's name, so that the rule comes back on if
   the emulation stops working. It must be paired with the assertion that fails once axe-core's own
-  bug is gone, so that the exception cannot outlive its cause.
+  bug is gone, so that the part of the reason that rests on that bug cannot
+  outlive it.
 - **Every supported theme passes by itself**: light and dark always, high-contrast and colour-safe
   where the surface offers them, and forced colours too. A surface that offers a choice of theme
   offers all five, `system` included (`docs/design/design-decisions/`, DDR-004).

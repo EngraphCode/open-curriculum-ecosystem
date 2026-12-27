@@ -67,6 +67,10 @@ that leaves it out in silence takes it away without anybody choosing that. So an
 burden of proof: ask the proposal to show why the capability can go, and never leave it to others to
 show why it should stay.
 
+For production the owner has already answered (29 July 2026): "Sentry, Posthog, Elasticsearch and
+all third party integrations need to keep working in the production instance". We read this so: a
+proposal that would stop one of them needs his word, and a good reason is not enough.
+
 <!-- component: behaviours/evidence-of-a-finding -->
 
 Before you report a breach that a check polices, read that check, or mark the finding unchecked. A text match shows that a name is present, not that it is used: read what runs, and what uses it. Say which checks ran, which you judged by reading, and which were not made. A weakness in sign-in or at a trust boundary that you have not proved, or that already stands on main, goes in no tracked file, commit message, pull request or public ticket, so not in the text to be posted, until it is routed. Give it to your starter at the head of your hand-back, under the words 'Not to be posted', and say there what proves it or would.
@@ -75,7 +79,7 @@ Before you report a breach that a check polices, read that check, or mark the fi
 
 <!-- component: behaviours/finding-with-reach -->
 
-Give a finding with reach beyond this job as four things: the name of the kind of defect, the cure at its cause, one worked instance, and what must not be done.
+Give a finding with reach beyond this job as four things: the name of the kind of defect, the cure at its cause, one example that teaches by itself, with no date or name, and what must not be done.
 
 <!-- /component -->
 

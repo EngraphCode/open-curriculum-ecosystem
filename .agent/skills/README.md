@@ -46,9 +46,10 @@ concern — cognition, change-custody, knowledge, orientation, planning,
 specification, domain-craft, and so on);
 the generated platform adapters stay flat. Grouping helps the people and
 agents who look for a skill here, and flat listings suit the adapters and
-the runtime. The human engineer has decided this, and it is settled: "I want
+the runtime. The human engineer has decided this: "I want
 skills grouped by concern, at least in the core skills definitions, the
-vendor specific projections can remain flat."
+vendor specific projections can remain flat. That is a user decision and I
+have made it, no debate required".
 
 Where a new capability lands — in this corpus, another audience set,
 or another lever entirely — is decided by
@@ -70,9 +71,10 @@ When a path, a command or a pull request says "skills", first settle which
 corpus it means. Three share the word and nothing else, and a mix-up gives a
 sweep, a review or a set of evals the wrong scope:
 
-- **The Practice skills,** here in `.agent/skills`. Work on "the skills" means
-  these only, and not the user-facing ones, by the human engineer's decision. So
-  "finish the skill work" and "all Practice skills have evals" range over
+- **The Practice skills,** here in `.agent/skills`. The human engineer said of
+  the work on them: "the current skills lane is ONLY about the Practice skills,
+  it is not about the user facing skills". We read "finish the skill work" and
+  "all Practice skills have evals" the same way: they range over
   `.agent/skills` alone.
 - **The user-facing product skills,** where the host has them, with their own
   lane and owners. OCE's are its Claude plugin and its ChatGPT and Codex

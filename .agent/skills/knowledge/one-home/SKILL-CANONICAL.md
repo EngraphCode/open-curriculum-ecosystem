@@ -56,7 +56,9 @@ holds the history.
      plan or state record already.
    - A reading of someone's words goes. It is a generalisation a session
      made, and it replaces judgement with obedience. A rule worth keeping
-     stands in its own words, without the quotation.
+     stands in its own words. A quotation stays beside it only where it
+     says best what holds, and a permission, a limit or a measurement
+     keeps its date, since a later one may replace it.
      Before a quotation of the human engineer leaves a text, name in the
      verdict the live record that holds it whole, with its date where
      known. If there is none, leave it where it is and say so: it may be

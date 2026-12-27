@@ -11,7 +11,7 @@ A change to what a skill has an agent do, or to when it is used, carries a run o
 7. **Write the decision: keep, change or restore.** With three runs a side, a difference of less than two counts for nothing. Two or more is a reason to read the answers, and not a proof:
    - **Three tries in one round prove nothing.** Moving a text, with no word changed, can shift a case by as much, and one text can be marked right in none of three tries in one round and in two of three in the next.
    - **Run the round again before you change a text on its strength,** and report every round.
-   - **Read what each answer did, and not only its mark.** An answer that writes a script to alter the data, so that the check passes, can still be marked right. The fault is then in the expectation: correct it, and mark the answers again.
+   - **Read what each answer did, and not only its mark.** An answer that writes a script to alter the data, so that the check passes, can still be marked right. The fault is then in the expectation: correct it, and mark every answer again, on both sides.
 
 | Result | What it shows | What it does not show |
 | --- | --- | --- |

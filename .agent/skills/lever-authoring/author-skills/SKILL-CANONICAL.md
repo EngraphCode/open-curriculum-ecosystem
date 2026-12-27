@@ -34,7 +34,8 @@ An agent that opens the skill does the named activity better than it would have 
    - A guard stays with whoever acts. Moved to whoever reviews, it speaks after the act, and has been weakened.
    - What is true only in this repository goes in the part with that name, and the step opens it. If a guard needs such a command, path or number, that part is a section of the body.
    - **A skill says why, what, and how to do and not do,** as the human engineer asks: distilled lessons and insights convey the learning, and a history of events does not. Ask what a person learned from the event, and write that where it helps.
-   - Then let the event go, with its dates and people: git keeps it. An example that teaches by itself stays, and so do exact words of the human engineer's that say best what holds. Say in a few words how sure the lesson is.
+   - Then let the event go, with its dates and people: git keeps it. An example that teaches by itself stays, and so do exact words of the human engineer's that say best what holds. Before other words of theirs go, name the live record that holds them whole; if there is none, leave them. A permission, a limit or a measurement keeps its date, since a later one may replace it. Say in a few words how sure the lesson is.
+   - **Say what must stay, beside what may go:** an instruction to leave something out takes more than you meant.
    - Facts about one person or computer stay out, and so does what another text already says: name that text, but let a guard stand in full at each.
 9. **Make it first of all a valid skill by the [Agent Skills specification](https://agentskills.io/specification).** On the form of the file it wins over this text, unless a word of the human engineer's says otherwise. Open [`references/what-a-skill-may-hold.md`](references/what-a-skill-may-hold.md) when you write, divide or merge a skill, add a link, or join several lines into one.
 10. **Read the whole skill again beside every other text on the same matter,** mend each contradiction, and render it. When a case does not fit a text, or two of our texts clash, make the smallest change to what the text says or to what it covers, and write in no special case: each is read as leave for the next. Judge two texts by what each is for and what happens under each reading, not by age, number or who ratified what. That a fault stands in many places makes it many faults, and not a custom. Where two real cases need opposite acts, make two statements of it. A case that you cannot settle goes up for a decision. Somebody whom the text does not cover, such as the release automation, gets one line that says so, and never how it does its work.
@@ -43,7 +44,7 @@ An agent that opens the skill does the named activity better than it would have 
 
 ## Done When
 
-The reader answers yes to each question. A no names the question and the lines, and is mended before the merge or answered with a reason that the coordinator accepts. A way of thinking is not asked questions 3, 4, 8 and 11, nor the second half of question 1, and question 2 is asked of it as a whole. In a skill older than this text, a change adds no fault and mends any contradiction in the passage that it touches, the stricter text holding. History there is reported once, and only where it misleads.
+The reader answers yes to each question. A no names the question and the lines, and is mended before the merge or answered with a reason that the coordinator accepts. A way of thinking is not asked questions 3, 4, 8 and 11, nor the second half of question 1, and question 2 is asked of it as a whole. In a skill older than this text, a change adds no fault and mends any contradiction in the passage that it touches, the stricter text holding. History in that passage becomes its lesson, by step 8.
 
 1. Can you say in one sentence what activity this is for, and what is true when it is done?
 2. Can you name what would go wrong without each requirement, and is the Goal missed without each ordinary step? Does nothing there only say what a present agent does unprompted?
@@ -61,7 +62,7 @@ The reader answers yes to each question. A no names the question and the lines, 
 ## Failure Handling
 
 - **The skill is full.** These give way, in this order: what it says twice; lines that step 5 sends out and that rest on no word of the human engineer's; requirements with no ground, once they agree; lines that one sentence now settles; detail that serves one case, which moves to a reference. A guard never gives way, and nothing is squeezed to fit. Whoever brings a guard in names what goes out for it. If it is still over, take the measured size to the coordinator, or where there is none to the human engineer.
-- **An agent had the exact words in front of it and still went wrong.** More words will not help: ask for a check, or change what makes the act possible.
+- **An agent had the exact words in front of it and still went wrong.** Look first at what your words told it, and mend them if they misled. If they were right, more words will not help: ask for a check, or change what makes the act possible.
 - **No case can be staged that the skill could fail.** Say so in the suite's README, and do not call the skill tested.
 
 ## Only in this repository

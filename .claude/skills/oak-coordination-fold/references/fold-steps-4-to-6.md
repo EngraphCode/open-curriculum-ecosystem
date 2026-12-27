@@ -49,8 +49,9 @@ before each push, and the records pass of its precondition 3 runs beside the pus
    The fold entry is a dated block under Next Safe Steps in the tracked continuity
    index (`.agent/memory/operational/repo-continuity.md`), where it replaces the last
    fold's block; it is the pickup path for any
-   checkout, since the machine-local record is finer grain that a seat elsewhere
-   cannot read, and it can stop days before anybody notices. It is a few lines of state, the fold's
+   checkout, since a seat elsewhere cannot read the machine-local record, which is finer
+   grain. Write it at every fold: a tracked record can stop for days, unnoticed, while
+   the local one is kept up, and then nobody elsewhere can pick the work up. It is a few lines of state, the fold's
    pull request and the product-gravity line, and never a narrative of the fold:
    every sentence written here is a claim the fold's reviewers price. It carries no
    merge sha, which does not exist when it is written.

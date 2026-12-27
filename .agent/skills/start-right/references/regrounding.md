@@ -2,19 +2,21 @@
 
 Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when resuming after a compaction or a handoff, and when opened with `continue <thread>`.
 
-## The four first steps
+## The five first steps
 
 Before you propose, edit or send anything:
 
 1. Read what the human engineer wrote in the last day, in their own messages and not only in the
-   summary or handover; then the plan, and the skill that governs your next act. The main page of a
-   skill may be back; its other pages are not. The messages are in the platform's session logs: in
-   `~/.claude/projects/<project>/`, or in `~/.codex/history.jsonl`.
+   summary or handover, and your brief, if another agent started you. The messages are in the
+   platform's session logs: in `~/.claude/projects/<project>/`, or in `~/.codex/history.jsonl`.
 2. Look in git, the pull requests and the records for whether your next step has since been done or
    answered.
 3. List your running tasks before you start one, and go back to your own worktree.
 4. Open the record behind each limit or wait that the summary names. It holds until the record
-   shows that it has ended.
+   shows that it has ended. If you find no record, keep to it, ask whoever set it, or your
+   Coordinator, and go on with the rest.
+5. Read `AGENT.md` and `principles.md` again, then the plan, and the skill that governs your next
+   act. The main page of a skill may be back; its other pages are not.
 
 ## What a summary does not carry
 
@@ -37,8 +39,9 @@ the artefacts, and never assume them.
 What you remember of a command, a flag or a skill comes to mind first, and may be
 wrong. So at a resume after a compaction or a handoff:
 
-- **Read the rules that govern the tool boundary again before your first
-  command.** Without them, every call can break a rule and nothing tells you.
+- **Before your first command, step 2 above included, read
+  [writing a command](../../../reference/running-commands-writing-the-command.md) again.** Without
+  it, every call can break a rule and nothing tells you.
 - **Read a command's help before you first try it.** A shape carried in a summary
   is not the command.
 - **Read the context meter twice, a few calls apart, before you price anything on
@@ -48,7 +51,8 @@ wrong. So at a resume after a compaction or a handoff:
   session still has a peer to hear.
 - **Invoke again each skill whose text the compaction cut, and read the references
   it names, before the first act it governs.** A reloaded copy can be older than
-  the file, so do not take it for the present text.
+  the file, so read the skill's `SKILL-CANONICAL.md` from the checkout, or from the default branch
+  where yours is behind.
 
 Read this page at every resume: these steps are missed where it is not read. The
 test of it: after a compaction, the skill-use report shows no "text not read" ask.

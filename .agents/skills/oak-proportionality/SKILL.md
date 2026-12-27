@@ -12,7 +12,7 @@ description: "Size the work and the instrument before shaping either: too big, t
 
 ## Applicability
 
-Size the work and the instrument before shaping either. A pre-decision gate, sibling to concept-exploration, asking whether this is the right SIZE of question and the right LEVEL to answer it — four findings (too big, too small, wrong instrument weight, wrong level) under a non-override clause that keeps it from becoming an expediency door. Use before the decision lenses; when a loop's own checkpoint calls it, or a loop whose domain has no instrument stops converging; when adjacent findings are being absorbed rather than homed; or when a decision is about to route to the wrong seat.
+Size the work and the instrument before shaping either. It has four findings (too big, too small, wrong instrument weight, wrong level), under a non-override clause that keeps it from becoming an expediency door. Use before the decision lenses; when a loop's own checkpoint calls it, or a loop whose domain has no instrument stops converging; when adjacent findings are being absorbed rather than homed; or when a decision is about to route to the wrong seat.
 
 **Governance**: the pre-decision sizing gate that runs alongside
 [`concept-exploration`](../../../.agent/skills/cognition/concept-exploration/SKILL-CANONICAL.md) and ahead of the
@@ -87,7 +87,8 @@ that the next step is defensible, is no order to go on.
   lane and probe no deployed environment. If it does harm now (a leaked key), tell your
   Coordinator or the owner at once.
 - **Leave out hardening that nobody asked for, and work already set aside for later.** Its mends
-  tend to bring new defects, in code the ask never needed.
+  tend to bring new defects, in code the ask never needed. A fault that ordinary use of your change,
+  or an attack on it, would meet is no such hardening: mend it.
 - **Near a landing, edit a record only if the next agent would act differently for it.** A wrong
   fact earns the edit; a pointer or a heading's date does not.
 
@@ -133,8 +134,8 @@ violation [§Documentation Is Infrastructure](../../../.agent/directives/princip
 names as a real defect.
 
 - **Review loops** —
-  [`pr-lifecycle`'s review-round state machine](../../../.agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md)
-  item 2 owns convergence: the tally store, the mechanical step-back predicate, the epoch
+  [`pr-lifecycle`'s count, budget and step back](../../../.agent/skills/change-custody/pr-lifecycle/references/the-count-and-the-budget.md)
+  owns convergence: the tally store, the mechanical step-back predicate, the epoch
   reset, and the generator-recurrence classification. It is the fully-worked instrument;
   build the tally from the first round, or the trigger cannot fire. Response-side economics —
   what answering a finding costs and when it is paid — are owned by
@@ -143,7 +144,7 @@ names as a real defect.
   contract binds at PR-open exactly as PDR-132's budgets bind at authoring. The in-loop
   re-pricing checkpoint — the review cost gate's `warn` and the three answers it admits,
   where the estate carries that gate (OCE's `agent-tools review-cost`) — is
-  `pr-lifecycle`'s (the same item 2), as PDR-140 clause 8 requires of every in-loop
+  `pr-lifecycle`'s (the same page), as PDR-140 clause 8 requires of every in-loop
   checkpoint; the gate is cited there and never invoked out of band to correct a running
   loop.
 - **Changeset size** —
@@ -195,12 +196,9 @@ checkpoint.
 
 ## Where the rest is
 
-The gate above holds the lessons. Two short examples show them at work, each in its own file.
-
-| Read | When |
-| --- | --- |
-| [`references/worked-instance-unbuilt-tally.md`](../../../.agent/skills/cognition/proportionality/references/worked-instance-unbuilt-tally.md) | When a loop has stopped converging, or you are about to take a question to the owner, and you want to see how a missing count and an unasked sizing question look from inside |
-| [`references/worked-instance-dependency-sweep.md`](../../../.agent/skills/cognition/proportionality/references/worked-instance-dependency-sweep.md) | When a bounded ask (an update, a fix) is growing step by defensible step, and you want to see where it should have stopped |
+The gate above holds the lessons. Two examples show them from inside:
+[a loop that nobody was counting](../../../.agent/skills/cognition/proportionality/references/worked-instance-unbuilt-tally.md), with two questions
+that were not the owner's, and [a small ask that grew](../../../.agent/skills/cognition/proportionality/references/worked-instance-dependency-sweep.md).
 
 ## The success test
 

@@ -9,7 +9,7 @@ These are steps 3 to 5 of the tree.
 - **Transitive, no full parent route** → `pnpm-workspace.yaml`
   override floor. There is NO name-targeted transitive refresh:
   `pnpm update -r <pkg>` and `--depth Infinity` both exit 0 and no-op
-  on transitive-only packages (pnpm 11.20, verified 2026-08-11), and
+  on transitive-only packages (pnpm 11.20, verified 2026-08-11; not yet tried on pnpm 12), and
   `pnpm dedupe` consolidates duplicates — it cannot move a
   single-instance pin. The floor is the sanctioned tree-wide mover;
   record the demonstrated necessity in its comment.

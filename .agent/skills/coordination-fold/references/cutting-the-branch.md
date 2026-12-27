@@ -110,5 +110,5 @@ with records uses this branch and cuts no other.
 A name typed by hand loses its suffix as soon as one page states the
 convention differently from another, and a reader takes that page at its
 word. A convention that must be transcribed is vigilance; this recipe
-plus the tool make it structure. So use the tool, and keep the form of
-the name stated here alone.
+plus the tool make it structure. So use the tool, and on any other
+page point here for the form of the name.

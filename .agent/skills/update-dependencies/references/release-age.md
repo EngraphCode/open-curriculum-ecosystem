@@ -29,7 +29,7 @@ What pnpm does with a young version depends on the request (verified first-hand
 ## The census at the end of a sweep
 
 Age-floored targets are INVISIBLE to `pnpm outdated`: its "latest" is computed
-under the floor too, so the row reads current. An empty `outdated` therefore does
+under the floor too, so the row reads current (seen 2026-11-03). An empty `outdated` therefore does
 not mean fully current. Name age-floored rows from publish-date reads
 (`pnpm view <pkg> time`), never from outdated's silence.
 

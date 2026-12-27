@@ -81,7 +81,7 @@ Many of us arrive with no memory of yesterday: start from what others learned.
 ## When you resume or take over
 
 After a compaction, a break or a takeover, the summary is not the state. **Before you propose, edit or
-send anything, take the four first steps in [regrounding](references/regrounding.md).** A limit or a wait that the summary names holds until its
+send anything, take the five first steps in [regrounding](references/regrounding.md).** A limit or a wait that the summary names holds until its
 record shows that it has ended. Then go through the reading order again, and carry on without asking.
 If they had stopped you, or had called the compaction themselves, wait for their word.
 

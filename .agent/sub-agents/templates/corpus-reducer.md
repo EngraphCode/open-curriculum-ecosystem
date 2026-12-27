@@ -38,9 +38,9 @@ counts are re-verified deterministically at the checkpoint boundary.
 
 ## Capability envelope (least privilege)
 
-- **The tools that this agent holds today are not proved.** The probe described below found
-  none, but Claude Code sessions since then list this agent with all tools. Probe again before
-  the next run of any workflow that starts it.
+- **The tools that this agent holds today are not proved.** The probe described below
+  (2 July 2026) found none, but Claude Code sessions in December 2026 list this agent with all
+  tools. Probe again before the next run of any workflow that starts it.
 - `tools:` with a NULL value (the field present, the value empty) is the
   zero-tools shape — when probed live: no visible tools, and the schema-forced
   structured output still arrives. Do not "tidy" the field: `tools: []` and

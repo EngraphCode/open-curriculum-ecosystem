@@ -12,9 +12,9 @@ shown, and a cut would keep it:** when the word is "finish", the step that is of
 | Part | Would an agent do it unasked? | Can a small task show it? |
 | --- | --- | --- |
 | The arguments: why it is no sixth lens, why the first lens needs it, the summaries of other texts | By our reading they mostly ask for no act of their own. Some summaries do, such as "When a domain instance exists, run it" | Not tried. What an argument adds to the other lines would show only over many tasks |
-| Stop work that grows beyond what was asked | Not reliably: an update of packages became a security inquiry ([`worked-instance-dependency-sweep.md`](../references/worked-instance-dependency-sweep.md)) | No. It grows over hours, by findings that come one at a time |
+| Stop work that grows beyond what was asked | Not reliably: an update of packages became a security inquiry ([`worked-instance-dependency-sweep.md`](../references/worked-instance-dependency-sweep.md), as it stood at commit 2e21b11d9) | No. It grows over hours, by findings that come one at a time |
 | A tool that one person uses gets one look and one pull request | Not reliably: a small editor drew six reviewers and a panel (the skill, "Private instruments") | No. The agent in a test can start no reviewer and open no pull request. What it would ask of such a tool is case 1 on pull request 729, which one try without the skill got right |
-| Take a decision to the level it belongs to | Not reliably ([`worked-instance-unbuilt-tally.md`](../references/worked-instance-unbuilt-tally.md)) | No: it needs somebody to ask |
+| Take a decision to the level it belongs to | Not reliably ([`worked-instance-unbuilt-tally.md`](../references/worked-instance-unbuilt-tally.md), as it stood at commit 2e21b11d9) | No: it needs somebody to ask |
 | Under the word "finish", the valuable step first and the measuring after it | Not reliably: see below | **Yes** |
 
 The proposed cut removes the first row and shortens the others. So this case can only say whether a line that stays is needed.

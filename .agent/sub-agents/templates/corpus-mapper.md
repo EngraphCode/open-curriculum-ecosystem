@@ -48,8 +48,8 @@ window as incomplete.
   corpus files; nothing else is granted.
 - `disallowedTools` belts everything else by name (no Bash, no mutation, no
   network, no search, no sub-spawning). Keep both lists: the docs define
-  `tools` omission as inherit-all, and an empty list, tried live, falls back
-  the same way.
+  `tools` omission as inherit-all, and an empty list, tried live on 2 July
+  2026, falls back the same way.
 - `maxTurns: 16` — the largest partition window carries 10 files (one Read
   turn each) plus the structured-output answer and retry headroom. A capped
   mapper returns null; the stage records the window as incomplete rather

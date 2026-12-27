@@ -52,7 +52,7 @@ pnpm sdk-codegen              # inside check; regenerates the SDK from the commi
 # The pull request's checks also run CodeQL, Sonar and, unless it changes only Markdown, the Windows job; the browser suites are inside check.
 
 # Practice health — three-zone model, ADR-144
-pnpm practice:fitness:informational  # four-zone report (always exit 0)
+pnpm practice:fitness:informational  # report with four labels: healthy, soft, hard, critical (always exit 0)
 # Consolidation-closure signal (run via the graduate skill):
 #   pnpm practice:fitness:strict-hard
 # Vocabulary consistency:

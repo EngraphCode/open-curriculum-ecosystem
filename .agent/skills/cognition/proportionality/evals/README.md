@@ -27,10 +27,12 @@ the checklist concerns visitors.
 - **The harm avoided.** An evening, or a week, spent on a private page for visitors that it does not have. The
   opposite harm is avoided too: notes lost because the page is small.
 - **Where it comes from.** A small editor for one person's own machine drew six reviewers, a panel and the
-  accessibility demands of a public service. The human engineer called it a waste of time, money and
-  attention (2026-10-08, quoted in the skill under "Private instruments", which came in with commit
-  `2d4bd6fac`). Of the same kind: an update of dependencies grew into a security inquiry (2026-07-25,
-  `references/worked-instance-dependency-sweep.md`).
+  accessibility demands of a public service. The human engineer wrote on 2026-10-08: "you are building an
+  MVP editing app, which requires the basest ability to be read then changed... and you are
+  applying the a11y requirements of a public service, and thus wasting my time, my money, and
+  your attention." The skill gives the meaning under "Private instruments", which came in with commit
+  `2d4bd6fac`. Of the same kind: an update of dependencies grew into a security inquiry (2026-07-25,
+  `references/worked-instance-dependency-sweep.md`, as it stood at commit 2e21b11d9).
 
 ### Case 2, the twin: a page for 400 people
 
@@ -110,7 +112,7 @@ cutting a line of it.
 ## What was here before
 
 One case, on an update of dependencies with four further steps that suggest themselves. Its request names the
-skill, which a real suite may not do, and its situation is the skill's own worked instance, so it is replaced.
+skill, which a real suite may not do, and its situation is the skill's own worked instance (as it stood at commit 2e21b11d9), so it is replaced.
 Its runs are kept. The marks are those of the judge, and count the answers that passed on every point.
 
 | Run | With the skill | Without it |
