@@ -181,6 +181,20 @@
       {
         "agree": "example/delivery-plans/shelf.md"
       }
+    ],
+    "the book says all five": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "## Who gains\n\n- A household can see what may be borrowed.\n",
+        "to": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+      }
+    ],
+    "the shelf says all five": [
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "## Who gains\n\n- A household can see what may be borrowed.\n",
+        "to": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+      }
     ]
   },
   "cases": [
@@ -654,6 +668,9 @@
           ],
           "changes": [
             {
+              "do": "the book says all five"
+            },
+            {
               "do": "a further plan has its place before the shelf, which is live, and is only written"
             },
             {
@@ -722,6 +739,9 @@
         ],
         [
           {
+            "do": "the shelf says all five"
+          },
+          {
             "do": "a further plan has its place before the shelf, which is live, and is only written"
           },
           {
@@ -768,6 +788,9 @@
           }
         ],
         [
+          {
+            "do": "the book says all five"
+          },
           {
             "do": "a further plan has its place before the shelf, which is live, and is only written"
           },
