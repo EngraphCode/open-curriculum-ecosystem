@@ -123,7 +123,7 @@ lands. Never block on a cricket.
   and the ruling EVENT ID — never a bare timestamp — and every verification conclusion
   carries a one-line method beside it ("verified clean (git grep origin/main --
   plugins/, 0 matches)"). A cricket that cannot trace a condition returns DRIFTING on work
-  that is sound. In our runs full provenance ended those false alarms; partial provenance —
+  that is sound. Full provenance ends those false alarms; partial provenance —
   timestamps without IDs, conclusions without methods — still sets them off.
 - **Two labelled lists**: ABSORBED scope and ROUTED-AWAY findings are separate labelled
   lists, never one compressed sentence: run together, they can be read either way, and two

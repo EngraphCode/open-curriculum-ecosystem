@@ -22,8 +22,7 @@ choice to the human engineer. Lines 1 to 18 of the main page hold here too, and 
   what each costs.
 
 - **When you are confident of a choice in your own lane, go on and report it,** also while you wait for a ruling that
-  you asked for. Say as you do so what you chose, why, and what would show it wrong. A lane once stood still for nine
-  hours on a ruling that its own analysis already supported.
+  you asked for. Say as you do so what you chose, why, and what would show it wrong.
   - Yours to take so: how far the job reaches, which review comments to act on by the triage of `pr-lifecycle`, bringing
     your branch up to date, the order of the work inside your claim, and tools.
   - No record, no confidence: then you are only moving. A choice that turns out wrong is noted for what it taught, and
@@ -118,8 +117,8 @@ frame it differently.
   shows that they are here.
 - **When they say that they are away or back, record it:** `pnpm agent-tools:presence away` or `back`. `away`
   outranks whatever is measured.
-- **Send a notification when something truly waits for them and when a long task has ended;** in doubt, send it. One
-  was held back because they seemed to be watching, and the work waited for nobody.
+- **Send a notification when something truly waits for them and when a long task has ended;** in doubt, send it. Do not
+  hold it back because they seem to be watching: if they are not, the work stands still.
 - **Say beforehand what you are about to do** where it destroys, publishes or reaches somebody else.
 - **Write beside the question** its facts, the answer that you propose, and what may run out
   meanwhile, such as a claim or the date of a branch, with what you do first if it has. In a public place, say only that a question is

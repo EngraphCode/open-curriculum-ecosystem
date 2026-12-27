@@ -61,7 +61,6 @@ Mac sits above core count with a large swap-"used"). On macOS the saturation
 signal is a **low CPU idle %** (`top -l 1 -n 0`) and a **yellow/red memory-pressure
 colour** (`memory_pressure`), not load-avg or swap; and in a busy multi-agent
 window, watcher drain-step deaths are comms-volume cost, not host starvation.
-The owner gave the evidence for this, on 2026-06-28.
 
 ### Heat and fan noise, on an Apple silicon Mac
 

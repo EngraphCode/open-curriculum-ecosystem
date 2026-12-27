@@ -68,9 +68,8 @@ minutes with nothing done wrong: write down which part took the time. So:
    its owner for the cure, never edited or reverted by the folding seat,
    since a fixer's rewrite races the peer's next write; a class (a) file is
    cured and folded with its authorship named.
-3. **A records pass before the ready-mark.** In one fold, every finding of the
-   review was a slip in the records, and a slip cured before the mark costs no
-   review round. So before the fold PR is marked
+3. **A records pass before the ready-mark.** A slip in the records that is
+   cured before the mark costs no review round. So before the fold PR is marked
    ready, a read-only reviewer checks every carried record against the day's
    landings (shas, PR numbers, states), and where Copilot reviews
    by itself at the ready mark, the timeline is read after the mark. The pass
