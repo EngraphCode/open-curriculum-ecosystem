@@ -58,24 +58,6 @@ back to being a plain mirror of Oak: one line of development again.
 4. The fork's mirror branch equals Oak's `main`, with the carrier off. Proof:
    `owner-held`, the fork's settings and variables read through the API by a seat at the owner's
    word and recorded in the thread record.
-5. Before the pull request to Oak's `main` is merged, the answers of every tool of the app are
-   compared, Oak's `main` against the branch. None has changed; if one has, the human engineer sees
-   it and decides before the merge. Somebody signs in on the preview, against the development Clerk
-   instance, and calls a tool. Proof: `owner-held`, the comparison and the sign-in, made by a seat
-   at the human engineer's word and recorded on the pull request.
-
-Criterion 5 was added on 2026-12-27, after the merge of 2026-11-18, and holds for any later pull
-request that takes the fork's work into Oak's `main`. What there is for it:
-
-- **No program that compares the answers was found on 2026-12-27.** Nothing is built for it until
-  the human engineer says that the work on Oak starts.
-- **The comparison before the merge of 2026-11-18 has a report.** The
-  [report](../../reports/reunification-production-preview-consistency-2026-11-16.md) gives the
-  commands, how the answers were made comparable, and the result of each call.
-- **`pnpm mcp:conformance --drive` does a part of it.** It calls each read-only tool of one server
-  once, with only the required arguments and their advertised examples, skips a tool that has no
-  such example, and keeps each raw answer. It compares no two servers, and makes fewer calls than
-  the comparison above.
 
 ## Todos
 
@@ -151,6 +133,28 @@ and it reads the two live configuration files only, because this record names th
 - **Names in test data and records, not live configuration:** `engraph` and `engraphcode` in
   agent-tools tests, the pull-request tally fixtures and the operator-profile scope key
   `engraphcode--open-curriculum-ecosystem`.
+
+## Before the next return to Oak
+
+Added on 2026-12-27. The merge that this plan was written for is done (Todos 4 and 5). A later return
+of the fork's work to Oak's `main` has no plan yet. Whoever writes one takes this criterion in:
+
+> Before the pull request to Oak's `main` is merged, the answers of every tool of the app are
+> compared, Oak's `main` against the branch. None has changed; if one has, the human engineer sees
+> it and decides before the merge. Somebody signs in on the preview, against the development Clerk
+> instance, and calls a tool.
+
+What there is for it:
+
+- **No program that compares the answers was found on 2026-12-27.** Nothing is built for it until
+  the human engineer says that the work on Oak starts.
+- **The comparison before the merge of 2026-11-18 has a report.** The
+  [report](../../reports/reunification-production-preview-consistency-2026-11-16.md) gives the
+  commands, how the answers were made comparable, and the result of each call.
+- **`pnpm mcp:conformance --drive` does a part of it.** It calls each read-only tool of one server
+  once, with only the required arguments and their advertised examples, skips a tool that has no
+  such example, and keeps each raw answer. It compares no two servers, and makes fewer calls than
+  the comparison above.
 
 ## Out of scope
 
