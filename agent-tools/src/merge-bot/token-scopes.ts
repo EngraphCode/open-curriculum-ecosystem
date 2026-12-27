@@ -200,6 +200,15 @@ export const TOKEN_SCOPES = {
     contents: 'write',
   },
 
+  /**
+   * Closing an issue: GitHub's permission list, read 2026-12-27, names
+   * `issues: write` for it. Named for the act, though the permission also
+   * edits, comments and labels.
+   */
+  'issue-close': {
+    issues: 'write',
+  },
+
   /** What a reviewer reads, and never writes: rows and provenance in `review-read-token-scopes.ts`. */
   ...REVIEW_READ_TOKEN_SCOPES,
 

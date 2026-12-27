@@ -195,8 +195,8 @@ estate's identity contract names the bot as the transport are
 `merge-bot push`. Editing a title, a body or labels, requesting a person's
 review, and a write in another repository the bot is installed on are
 `merge-bot gh` (§Running a gh command as the bot below). For the bot writes no
-command carries yet (update-branch, a standalone inline review comment), mint a
-token and use it:
+command carries yet (update-branch, a standalone inline review comment,
+[closing an issue](#on-an-issue)), mint a token and use it:
 
 ```bash
 token=$(pnpm --silent agent-tools merge-bot mint-token --scope pull-request-work) || exit 1
@@ -226,6 +226,7 @@ are defined in `agent-tools/src/merge-bot/token-scopes.ts`:
 | `pull-request-merge`   | `pull_requests: write`, `contents: write`                     | the merge act (what `merge-bot merge` mints itself); in another repository, `merge-bot gh -- pr merge`, `merge-bot gh -- pr create` and `merge-bot gh -- pr ready`                     |
 | `code-scanning-alerts` | `security_events: read`                                       | reading code-scanning alerts                                                  |
 | `workflow-dispatch`    | `actions: write`                                              | dispatching a workflow; re-running a failed job                               |
+| `issue-close`          | `issues: write`                                               | closing an issue ([the commands](#on-an-issue))                               |
 | `branch-retire`        | `contents: write`                                             | deleting a merged branch ref (what `merge-bot retire` mints itself)           |
 | `branch-read`          | `contents: read`                                              | reading a repository's default branch and a branch ref; no write of any kind  |
 
@@ -381,7 +382,7 @@ writes to a pull request use it whatever the credential, apart from what
 
    Requested by a scope, so a missing one fails that scope's mint with `422`:
    **Pull requests: Read & write**, **Contents: Read & write**, **Workflows:
-   Read & write**, **Code scanning alerts: Read-only**.
+   Read & write**, **Issues: Read & write**, **Code scanning alerts: Read-only**.
 
    Granted but requested by **no** scope, so no bot token can exercise them:
    **Checks: Read-only**, **Commit statuses: Read-only**. They are held
@@ -475,6 +476,28 @@ The typed commands get the token themselves. Where none exists:
    A person's sign-in answers 200, and can answer 403 on a rate limit, so the text decides, and not the code alone.
 
 Afterwards the timeline shows who acted.
+
+### On an issue
+
+An issue that has been dealt with is closed as the bot. The scope is `issue-close`, `issues: write` alone, for the one
+repository that you name, where the bot must be installed. Read the issue first: a pull request takes its number from
+the same sequence, and is closed by `merge-bot pull-request close`. Then run this whole, in one call. It keeps the token in a
+variable, proves that it is the bot's, and never prints it:
+
+```bash
+token=$(pnpm --silent agent-tools merge-bot mint-token --scope issue-close --repo <owner>/<name>) || exit 1
+[ ${#token} -ge 20 ] || exit 1
+out=$(GH_TOKEN="$token" gh api -i user 2>/dev/null || true)
+printf '%s' "$out" | grep -q 'Resource not accessible by integration' || exit 1
+GH_TOKEN="$token" gh api -X PATCH repos/<owner>/<name>/issues/<n> -f state=closed -f state_reason=completed --jq .state
+```
+
+It prints `closed`. Use `state_reason=not_planned` for an issue that will not be done. Then read back that it is closed,
+and by whom, which is the bot's login, ending in `[bot]`:
+
+```bash
+gh api repos/<owner>/<name>/issues/<n> --jq '{state, state_reason, closed_by: .closed_by.login}'
+```
 
 ### On a pull request
 
