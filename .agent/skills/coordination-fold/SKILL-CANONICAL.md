@@ -80,13 +80,13 @@ A disposition that deletes a span of a continuity record the coordination branch
 waits for the fold and lands as its own small pull request cut from the folded default branch. It is
 never the fold's own records commit, since the fold prepends the seated block and nothing else on
 that file. Nor does it go first: a deletion made first on the default branch conflicts across the
-whole deleted span when the fold merges.
+whole deleted span when the fold merges (a Director's ruling, 2026-09-07).
 
 Once the fold PR is under
 review, a seat's records commit goes on the branch of its work and not on
 the folding branch; a seat with no branch of work waits for the merge and
 then cuts the next coordination branch. A push at that moment would move the tip that was
-reviewed, and restart the round (this rests on one instance).
+reviewed, and restart the round (a Director's ruling, 2026-09-25; one instance).
 
 The fold is
 the Lead's to give in a team session and the seat's own at n=1; it

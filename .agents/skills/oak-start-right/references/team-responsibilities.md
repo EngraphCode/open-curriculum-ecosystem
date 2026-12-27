@@ -55,14 +55,14 @@ A multi-seat arc opens at two seats and widens only on measured throughput
 (PDR-082 §Operating default): the route names the seat-hours per merge the
 current shape achieves, and a third seat is added when that figure, not a
 task count, says the work is seat-bound. More seats can make each merge cost
-more: in one comparison, four seats took about four times the
+more: in one comparison (2026-09-15), four seats took about four times the
 seat-hours per merge that two did, and two lanes handed most of their items
 back. Concurrent fix lanes across the team are capped by the narrowest
 serial stage, the push slot, the review turnaround and the session budget
 (about three lanes; open fix pull requests at most four), never by host CPU;
 each seat holds one lane at a time and finishes it before it starts the next,
 and when the same finding repeats across lanes the cure is the generator, not
-another lane.
+another lane (2026-09-26).
 
 When adding a top-level responsibility or keeping an existing one alive, name
 the seat cost as part of the route. Expensive top-level model seats should be

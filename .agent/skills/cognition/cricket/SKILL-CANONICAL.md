@@ -45,10 +45,10 @@ The standing active-seat trigger is a real cycle or action boundary. Run both st
   `ON-TRACK` if the refutation fails; likewise try to refute that the frame carries its
   sources, then concede `SOUND`.
 
-The full panel runs on the seat's plan at seating and after each re-plan. The owner's standard
-(2026-10-02) is
-"NOTHING should be worked on without clear completion criteria, sizing, and an unambiguous and
-provable statement of how it provides ratified value."
+The full panel runs on the seat's plan at seating and after each re-plan (the owner,
+2026-10-02: "NOTHING should be worked on without clear completion criteria, sizing, and an
+unambiguous and provable statement of how it provides ratified value. Run a fully Cricket
+suite").
 
 A plan sketched just before a compaction is easily a tired one: it can rebuild the very instrument
 that it is meant to replace. When you resume, and before the owner reads it, have two Crickets, one

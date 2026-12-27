@@ -118,8 +118,8 @@ Never do these:
 - Skip or put off a capture, a distillation or a graduation because the file is full.
 - Keep a fitness report green by starving the loop.
 
-An instance that only exemplifies a clause already homed is recorded as a dated count against that clause, in the pass's
-commit message and not in the clause's text, and never as a new paragraph. That is no ground to withhold a lesson: a first instance is still promoted.
+An instance that only exemplifies a clause already homed is recorded as a dated count against that clause, and never as
+a new paragraph. That is no ground to withhold a lesson: a first instance is still promoted.
 
 ## Where the rest is
 

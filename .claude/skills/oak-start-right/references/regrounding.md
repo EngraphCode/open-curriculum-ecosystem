@@ -13,8 +13,9 @@ Before you propose, edit or send anything:
    answered.
 3. List your running tasks before you start one, and go back to your own worktree.
 4. Open the record behind each limit or wait that the summary names. It holds until the record
-   shows that it has ended. If you find no record, keep to it, ask whoever set it, or your
-   Coordinator, and go on with the rest.
+   shows that it has ended. If you find no record: a limit that protects something
+   still stands, so keep to it, ask whoever set it, or your Coordinator, and go on with the rest; for a
+   gate or a wait, do as [whose-word-it-is](whose-word-it-is.md) says.
 5. Read `AGENT.md` and `principles.md` again, then the plan, and the skill that governs your next
    act. The main page of a skill may be back; its other pages are not.
 

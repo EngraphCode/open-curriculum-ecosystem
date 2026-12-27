@@ -14,8 +14,9 @@ approaches and mechanisms".
 Know where the time goes. In the folds that were measured, a records-only push
 reached CI two to four minutes after its commit, each vendor review round took
 four to eight minutes, and the merge door needed about fourteen before any
-finding. That door alone is longer than the owner's bound, so a fold can pass ten
-minutes with nothing done wrong: write down which part took the time. So:
+finding. That door alone was longer than the owner's bound. A fold past ten
+minutes is still a finding, about our process and not about whoever ran it: write down which part
+took the time. So:
 
 - **Add no ceremony to a fold.**
 - **Read a gate's duration, and never state it from feel.** It is in the
