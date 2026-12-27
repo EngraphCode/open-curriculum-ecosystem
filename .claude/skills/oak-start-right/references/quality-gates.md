@@ -18,7 +18,7 @@ The hooks are the gates, by the owner's decision (2026-10-04): light commit, ful
   Markdown it runs only the Markdown gates (ADR-121): a green one proves no
   type-check, no workspace lint, no product build and no product test.
 
-So commit and push, and let the hooks do the checking. Never run these gates
+Never run these gates
 before, beside or after a commit or push. In the owner's words (2026-09-14): "the commit
 triggers the gates, there is no point and a fair amount of cost running the
 gates separately as well, never, ever do that". Running one test file while a

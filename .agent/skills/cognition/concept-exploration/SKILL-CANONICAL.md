@@ -51,7 +51,7 @@ exploration movements, review rounds, cure cycles.
 - **Stacked symptoms are tested for a shared generator.** Before a fourth cure on one element
   or a second workaround for one tool, test whether one fact beneath them explains all of them.
   Two tools that fail the same way close together may be tripping on one fact, such as where a
-  pull request's head lives; find it, and one cure replaces the stack. Independence is a valid
+  pull request's head lives. Independence is a valid
   result, and the test is what this skill's movements are for, never a predetermined answer. The
   fluent first answer is "cure them all"; the second fluent answer is "they share a cause".
 - **Every loop names its exit criteria** before it runs, and the
