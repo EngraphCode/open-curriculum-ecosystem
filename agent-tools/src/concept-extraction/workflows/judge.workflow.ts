@@ -22,7 +22,7 @@ declare const log: HarnessLog;
 declare const args: unknown;
 
 const readerPrompt = (subject: string, file: string): string =>
-  `Small agents took findings out of ${subject}, each looking for one kind of thing. Read this file of their findings whole, to its last line, and open nothing else: ${file}
+  `Small agents took findings out of ${subject}. Read this file of their findings whole, to its last line, and open nothing else: ${file}
 ${FINDING_FORM}
 The paragraph of the text stands above its findings: judge them by that paragraph, and not by the words quoted alone.
 Go through the file from start to end and give two lists, by id alone. Nobody else reads this file for you, so leave nothing out.

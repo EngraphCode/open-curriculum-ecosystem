@@ -1,5 +1,5 @@
 name = "concept-scanner"
-description = "Read-only scanner of concept extraction, which reads one section of a text and lists one kind of thing in it."
+description = "Read-only scanner of concept extraction, which reads one section of a text and lists the kinds of thing that its brief asks for."
 model_reasoning_effort = "high"
 sandbox_mode = "read-only"
 approval_policy = "never"

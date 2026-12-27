@@ -76,7 +76,7 @@ description = "Read-only reader of concept extraction, which looks across many f
 config_file = "agents/concept-reader.toml"
 
 [agents."concept-scanner"]
-description = "Read-only scanner of concept extraction, which reads one section of a text and lists one kind of thing in it."
+description = "Read-only scanner of concept extraction, which reads one section of a text and lists the kinds of thing that its brief asks for."
 config_file = "agents/concept-scanner.toml"
 
 [agents."config-expert"]

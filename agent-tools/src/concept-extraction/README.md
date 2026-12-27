@@ -1,8 +1,8 @@
 # Concept extraction
 
 This kit takes the concepts out of any set of texts with a fleet of small models, and checks what
-they found. A program cuts long texts into overlapping sections, a small model reads each section
-with one question at a time, a program joins what they found, and stronger models judge it.
+they found. A program cuts long texts into overlapping sections, small models look in each section
+for eight kinds of thing, a program joins what they found, and stronger models judge it.
 
 Use it when the texts are too many or too long for one reader, and it matters what that reader would miss.
 It gives no promise that nothing is lost. For a few short texts, read them.
@@ -38,7 +38,7 @@ joining costs nothing and gives the number of files:
 
 | Step    | Agents                                                                    |
 | ------- | ------------------------------------------------------------------------- |
-| Scan    | eight for each section                                                    |
+| Scan    | one or eight for each section, by `brief`                                 |
 | Compare | one comparer for each file of findings, and one judge for each forty gaps |
 | Judge   | one reader for each file of findings, and one judge for each three files  |
 | Score   | one judge for each entry of `texts`                                       |
@@ -53,7 +53,13 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
    one. Name texts on one subject side by side: the findings are shared out in this order, and one reader sees
    what stands together.
 
-2. **Scan.** Start this workflow. It has one agent for each section and each brief, so eight for each section:
+2. **Scan.** Start this workflow. `brief` must be given, and says how the eight briefs are given out:
+
+   - `'one-kind'`: one agent for each section and each brief, so eight for each section. Each looks for one kind of
+     thing.
+   - `'all-kinds'`: one agent for each section, which looks for all eight kinds, by the same rules and examples.
+
+   <!-- THE DEFAULT GOES HERE: one sentence that says which of the two to choose, and when. -->
 
    ```js
    Workflow({
@@ -61,6 +67,7 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
      args: {
        folder: 'RUN',
        sections: 28,
+       brief: 'one-kind',
        subject: "a hospital's rules for visitors",
        audience: 'a nurse on the ward',
        scanner: { model: 'haiku', effort: 'medium' },
@@ -70,7 +77,8 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
 
    `subject` ends the sentence "The text is a section of ...", and `audience` the sentence "The findings are
    for ...". At most 12 agents work at once. For a large run, start several side by side: give each the same
-   `parts`, such as 4, and its own `part`, from 1. `kinds: ['duty', 'harm']` runs only those briefs.
+   `parts`, such as 4, and its own `part`, from 1. `kinds: ['duty', 'harm']` looks only for those.
+   All the rest of a run is the same for both ways, and one run may join journals of both.
 
    Claude Code finds the four types of agent in the checkout that its session was started in. Where they are not
    there, `agentType` beside `model` and `effort` names another type to use, such as `corpus-mapper`, which also
@@ -81,6 +89,7 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
    folder, which Claude Code names when it starts the workflow, and which ends in `subagents/workflows/wf_<id>`.
 
    - `join` is the mark of this join, and `files` the number of files. The next steps need both.
+   - A scan here is one section looked through for one kind, so an agent with all the kinds makes eight of them.
    - `notScanned` names the scans that brought nothing back, and those whose scanner did not read its section.
      Each scanner copies the first words of its section, and the join looks for them there. Start the scan again
      with that list as `only`, then join again with every journal. What such a scan found is kept until then.
@@ -182,8 +191,8 @@ The default is 8,000 characters; `--size` sets another.
 
 ## What is not settled
 
-The defaults of the kit are not settled: the size of a section, the second set of sections, the eight briefs and
-the size of a file for a reader. Nor are the models and efforts in the calls above, which are examples. A trial on
+The defaults of the kit are not settled: the size of a section, the second set of sections, the eight briefs, which
+way to give them out, and the size of a file for a reader. Nor are the models and efforts in the calls above, which are examples. A trial on
 other texts is to settle them.
 
 One concept that stands in two distant texts can stay two concepts in `settled.md`. A reader sees one file of

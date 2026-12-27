@@ -7,10 +7,15 @@
 import { BRIEFS } from '../briefs.js';
 import { numbered } from './run-args.js';
 
-interface Pair {
+/** How the briefs are given out: one to each scanner, or all of them to one scanner of a section. */
+export const BRIEF_FORMS = ['one-kind', 'all-kinds'] as const;
+
+/** The work of one scanner. */
+interface Scan {
   readonly section: string;
-  readonly brief: (typeof BRIEFS)[number];
-  readonly name: string;
+  readonly briefs: typeof BRIEFS;
+  /** The names of the pairs of the section and a brief that this scan covers. */
+  readonly pairs: readonly string[];
 }
 
 /** Refuse names that stand for nothing. */
@@ -21,17 +26,16 @@ function refuseUnknown(what: string, named: readonly string[], known: readonly s
   }
 }
 
-/** The pairs of a section and a brief that one scan workflow runs. */
-export function choosePairs(run: {
+/** The scans that one workflow runs. Whole scans are shared out over the parts. */
+export function chooseScans(run: {
+  readonly brief: (typeof BRIEF_FORMS)[number];
   readonly sections: number;
   readonly kinds: readonly string[];
   readonly only: readonly string[];
   readonly part: number;
   readonly parts: number;
-}): readonly Pair[] {
-  const all = numbered('s', run.sections).flatMap((section) =>
-    BRIEFS.map((brief) => ({ section, brief, name: `${section} ${brief.kind}` })),
-  );
+}): readonly Scan[] {
+  const sections = numbered('s', run.sections);
   refuseUnknown(
     'kinds',
     run.kinds,
@@ -40,14 +44,25 @@ export function choosePairs(run: {
   refuseUnknown(
     'only',
     run.only,
-    all.map(({ name }) => name),
+    sections.flatMap((section) => BRIEFS.map(({ kind }) => `${section} ${kind}`)),
   );
   if (run.part > run.parts) {
     throw new RangeError(`the argument "part" is ${run.part}, and there are ${run.parts} parts`);
   }
-  return all
-    .filter(({ brief }) => run.kinds.length === 0 || run.kinds.includes(brief.kind))
-    .filter(({ name }) => run.only.length === 0 || run.only.includes(name))
+  const asked = (section: string, kind: string): boolean =>
+    (run.kinds.length === 0 || run.kinds.includes(kind)) &&
+    (run.only.length === 0 || run.only.includes(`${section} ${kind}`));
+  return sections
+    .flatMap((section) => {
+      const briefs = BRIEFS.filter(({ kind }) => asked(section, kind));
+      const groups = run.brief === 'all-kinds' ? [briefs] : briefs.map((brief) => [brief]);
+      return groups.map((group) => ({
+        section,
+        briefs: group,
+        pairs: group.map(({ kind }) => `${section} ${kind}`),
+      }));
+    })
+    .filter(({ pairs }) => pairs.length > 0)
     .filter((_, i) => i % run.parts === run.part - 1);
 }
 

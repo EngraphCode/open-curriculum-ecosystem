@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { againstItems, choosePairs, notScored, withoutVerdict } from './accounting.js';
+import { againstItems, chooseScans, notScored, withoutVerdict } from './accounting.js';
 
-type Run = Parameters<typeof choosePairs>[0];
+type Run = Parameters<typeof chooseScans>[0];
 
-const all: Run = { sections: 2, kinds: [], only: [], part: 1, parts: 1 };
+const all: Run = { brief: 'one-kind', sections: 2, kinds: [], only: [], part: 1, parts: 1 };
 const namesOf = (run: Partial<Run>): readonly string[] =>
-  choosePairs({ ...all, ...run }).map(({ name }) => name);
+  chooseScans({ ...all, ...run }).flatMap(({ pairs }) => pairs);
 
-describe('choosePairs', () => {
+describe('chooseScans', () => {
   it('shares every pair out over the parts, each to one part', () => {
     const parts = [1, 2, 3].flatMap((part) => namesOf({ part, parts: 3 }));
     expect(parts).toHaveLength(16);
@@ -21,6 +21,31 @@ describe('choosePairs', () => {
     ['a part past the last', { part: 3, parts: 2 }, 'part'],
   ])('refuses %s', (_, run, named) => {
     expect(() => namesOf(run)).toThrow(named);
+  });
+});
+
+const scansOf = (run: Partial<Run>) =>
+  chooseScans({ ...all, brief: 'all-kinds', ...run }).map(({ section, briefs }) => [
+    section,
+    briefs.map(({ kind }) => kind),
+  ]);
+
+describe('chooseScans with all kinds in one brief', () => {
+  it('gives each section to one scanner, with every brief', () => {
+    expect(scansOf({}).map(([section]) => section)).toStrictEqual(['s001', 's002']);
+    expect(namesOf({ brief: 'all-kinds' })).toStrictEqual(namesOf({}));
+  });
+
+  it('keeps a section whole where the scan is shared out over parts', () => {
+    expect(scansOf({ part: 2, parts: 2, kinds: ['duty', 'harm'] })).toStrictEqual([
+      ['s002', ['duty', 'harm']],
+    ]);
+  });
+
+  it('runs again only the kinds that the join named', () => {
+    expect(scansOf({ only: ['s002 harm', 's002 fact'] })).toStrictEqual([
+      ['s002', ['harm', 'fact']],
+    ]);
   });
 });
 

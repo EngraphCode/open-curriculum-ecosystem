@@ -63,6 +63,16 @@ export function powerArg(args: unknown, name: string): Power {
   return typeof agentType === 'string' ? { model, effort, agentType } : { model, effort };
 }
 
+/** One of some words, which must be given. */
+export function choiceArg<T extends string>(args: unknown, name: string, words: readonly T[]): T {
+  const value = field(args, name);
+  const found = words.find((word) => word === value);
+  if (found === undefined) {
+    throw new TypeError(`the argument "${name}" must be one of ${words.join(', ')}`);
+  }
+  return found;
+}
+
 /** The names of numbered files: `s001`, `s002` and so on. */
 export function numbered(prefix: string, count: number): readonly string[] {
   return Array.from({ length: count }, (_, i) => `${prefix}${String(i + 1).padStart(3, '0')}`);

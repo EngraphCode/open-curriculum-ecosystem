@@ -4,32 +4,45 @@
  * @packageDocumentation
  */
 
+import { typeSafeEntries } from '@oaknational/type-helpers';
 import { z } from 'zod';
 
 import type { ScannedFinding } from './join-findings.js';
 import type { Judgement, Reading } from './settle.js';
 
-/** One line of a workflow's journal that holds the result of a scan. */
+const findingsSchema = z.array(
+  z.object({
+    finding: z.string(),
+    limit: z.string(),
+    lead_in: z.string(),
+    quotes: z.array(z.string()),
+    steps: z.array(z.string()).optional(),
+    applies_when: z.string().optional(),
+    changed_later: z.string().optional(),
+  }),
+);
+
+const scanSchema = z.object({
+  section: z.string(),
+  kind: z.string(),
+  first_words: z.string(),
+  findings: findingsSchema,
+});
+type Scan = z.infer<typeof scanSchema>;
+
+/** The result of one scanner for several kinds, as one scan of each kind. */
+const allKindsSchema = z
+  .object({ section: z.string(), first_words: z.string() })
+  .catchall(findingsSchema)
+  .transform(({ section, first_words, ...lists }): readonly Scan[] =>
+    typeSafeEntries(lists).map(([kind, findings]) => ({ section, kind, first_words, findings })),
+  );
+
+/** One line of a workflow's journal that holds the result of a scanner, for one kind or several. */
 const scanLineSchema = z.object({
   type: z.literal('result'),
-  result: z.object({
-    section: z.string(),
-    kind: z.string(),
-    first_words: z.string(),
-    findings: z.array(
-      z.object({
-        finding: z.string(),
-        limit: z.string(),
-        lead_in: z.string(),
-        quotes: z.array(z.string()),
-        steps: z.array(z.string()).optional(),
-        applies_when: z.string().optional(),
-        changed_later: z.string().optional(),
-      }),
-    ),
-  }),
+  result: z.union([scanSchema.transform((scan): readonly Scan[] => [scan]), allKindsSchema]),
 });
-type Scan = z.infer<typeof scanLineSchema>['result'];
 
 const ids = z.array(z.string());
 const verdicts = z.array(z.object({ ids, verdict: z.string(), words: z.string() }));
@@ -96,9 +109,9 @@ function resultsOf<T>(
   });
 }
 
-/** Every scan, in the order of the journals. */
+/** Every scan of a section for one kind, in the order of the journals. */
 export function scansIn(results: readonly unknown[]): readonly Scan[] {
-  return resultsOf(results, scanLineSchema);
+  return resultsOf(results, scanLineSchema).flat();
 }
 
 type RawFinding = Scan['findings'][number];

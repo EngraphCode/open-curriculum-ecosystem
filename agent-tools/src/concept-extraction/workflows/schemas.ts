@@ -8,6 +8,7 @@
  */
 
 import type { DerivedJsonSchema } from '../../corpus-analysis/workflows/agent-schemas.js';
+import type { Brief } from '../briefs/brief.js';
 
 const text = { type: 'string' } as const;
 const texts = { type: 'array', items: text } as const;
@@ -31,35 +32,38 @@ const listOf = (properties: Readonly<Record<string, Schema>>): Schema => ({
   items: record(properties),
 });
 
-export interface ScanResult {
-  readonly section: string;
-  readonly kind: string;
-  readonly first_words: string;
-  readonly findings: readonly unknown[];
-}
+type Kind = Pick<Brief, 'kind' | 'extra'>;
+
+/** The findings of one kind, with the field that only this kind has. */
+const findingsOf = ({ extra }: Kind): Schema =>
+  listOf({
+    finding: text,
+    limit: text,
+    lead_in: text,
+    quotes: someTexts,
+    ...(extra === undefined ? {} : { [extra[0]]: extra[0] === 'steps' ? someTexts : text }),
+  });
 
 /**
- * The result of one scan. `first_words` shows that the scanner read the section: a workflow opens no
- * files, so the join checks it. The section and the kind can only be the ones that were asked for.
+ * The result of a scan for one kind. `first_words` shows that the scanner read the section: a
+ * workflow opens no files, so the join checks it. The section and the kind can only be the ones that
+ * were asked for.
  */
-export function scanSchema(
-  section: string,
-  kind: string,
-  extra: string | undefined,
-): DerivedJsonSchema<ScanResult> {
-  return record({
+export const scanSchema = (section: string, brief: Kind): DerivedJsonSchema =>
+  record({
     section: choice(section),
-    kind: choice(kind),
+    kind: choice(brief.kind),
     first_words: text,
-    findings: listOf({
-      finding: text,
-      limit: text,
-      lead_in: text,
-      quotes: someTexts,
-      ...(extra === undefined ? {} : { [extra]: extra === 'steps' ? someTexts : text }),
-    }),
+    findings: findingsOf(brief),
   });
-}
+
+/** The result of a scan for several kinds: a list for each, under the name of the kind. */
+export const allKindsSchema = (section: string, briefs: readonly Kind[]): DerivedJsonSchema =>
+  record({
+    section: choice(section),
+    first_words: text,
+    ...Object.fromEntries(briefs.map((brief) => [brief.kind, findingsOf(brief)])),
+  });
 
 export interface ReaderResult {
   readonly doubts: readonly unknown[];

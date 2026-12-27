@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { comparedIn, readJournals, scansIn } from './journals.js';
+import { comparedIn, findingsOf, readJournals, scansIn } from './journals.js';
 
 const scan = (section: string): string =>
   JSON.stringify({
@@ -15,6 +15,31 @@ describe('readJournals', () => {
     ]);
     expect(brokenLines).toBe(1);
     expect(scansIn(results).map(({ section }) => section)).toStrictEqual(['s001']);
+  });
+});
+
+describe('scansIn', () => {
+  it('takes one scanner with all kinds for one scan of each kind', () => {
+    const swept = { finding: 'Sweep.', limit: 'none stated', lead_in: 'none', quotes: ['Sweep.'] };
+    const whole = {
+      type: 'result',
+      result: {
+        section: 's001',
+        first_words: 'Sweep. Then',
+        duty: [{ ...swept, applies_when: 'always' }],
+        harm: [],
+      },
+    };
+    const scans = scansIn([whole, JSON.parse(scan('s002'))]);
+    expect(scans.map(({ section, kind }) => `${section} ${kind}`)).toStrictEqual([
+      's001 duty',
+      's001 harm',
+      's002 duty',
+    ]);
+    expect(scans.flatMap(findingsOf)).toMatchObject([
+      { section: 's001', kind: 'duty', finding: 'Sweep.', appliesWhen: 'always' },
+    ]);
+    expect(scans[1]?.first_words).toBe('Sweep. Then');
   });
 });
 
