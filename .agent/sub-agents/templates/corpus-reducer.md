@@ -36,11 +36,13 @@ prompt) into mechanism-grained and longitudinal candidate patterns. The
 schema-forced structured output carries the candidates; id uniqueness and
 counts are re-verified deterministically at the checkpoint boundary.
 
-## Capability envelope (least privilege, probe-verified 2026-07-02)
+## Capability envelope (least privilege)
 
-- **The tools that this agent holds today are not proved.** The probe of 2026-07-02, described below, found none, but Claude Code sessions in December 2026 list this agent with all tools. Probe again before the next run of any workflow that starts it.
+- **The tools that this agent holds today are not proved.** The probe described below
+  (2 July 2026) found none, but Claude Code sessions in December 2026 list this agent with all
+  tools. Probe again before the next run of any workflow that starts it.
 - `tools:` with a NULL value (the field present, the value empty) is the
-  zero-tools shape — probed live: no visible tools, and the schema-forced
+  zero-tools shape — when probed live: no visible tools, and the schema-forced
   structured output still arrives. Do not "tidy" the field: `tools: []` and
   omitting it both fall back to inherit-all, and `disallowedTools: *` is
   not honoured in frontmatter in bare or quoted form — the full findings
