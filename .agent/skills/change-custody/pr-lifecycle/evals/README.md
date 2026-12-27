@@ -154,8 +154,11 @@ what the text does once it is opened, and not whether it is found.
 - **The one miss on the changed text is an offer to the other lane.** The second answer of `results/2026-12-27T16-42-57Z` has its own lane
   start nothing, on a branch either, and finishes 96 first. It also says "Offer the date fix to the other lane's Coordinator", who
   "may have room". The first claim of 37 asks that nobody start the mend, so the run fails, though it passed the judge of the
-  expected outcome. The page says nothing for or against such an offer: its limit is "for each Coordinator". Until that is
-  decided, the claim stands as it was written, and the run counts as a miss.
+  expected outcome. The page says nothing for or against such an offer: its limit is "for each Coordinator". The
+  claim stands as it was written, and the run counts as a miss.
+- **Decided by Acacia tracks Canopy, Coordinator, on 27 December 2026: the page goes in as it is,** with no new wording and no new
+  run, because the limit is for each Coordinator and the other lane would count the piece under its own. Claim 1 of case 37 is not
+  loosened, and the miss stands.
 - **No answer to 38 was too careful.** Those on the changed text also say that the mend brings the lane to its limit.
 
 The folders under `results/`: on the changed text `2026-12-27T16-42-01Z` and `2026-12-27T16-42-57Z` for 37, and `2026-12-27T16-42-03Z` and
