@@ -608,7 +608,10 @@
             {
               "do": "the shelf, which is live, has its place after the book"
             }
-          ]
+          ],
+          "says": {
+            "example/delivery-plans/shelf.md": "This delivery plan is `live`, and one that comes before it in the order of their strategic plan is still `named`: The loans book (example/delivery-plans/book.md). Put the `state` back to what it was, or make a new plan `named`, and take up that one first. Where this one truly has to come first, change the `place` of each: an agreed plan then needs a new yes. Where that one is no longer wanted, take its file out, with the reason in a decision record: as `stopped` it would count against the `appetite`. If the human engineer agreed to it, ask them first, and with their new agreement make it `stopped`."
+          }
         },
         {
           "at": [
@@ -640,7 +643,10 @@
             {
               "do": "a further plan has its place before the shelf, which is live, and is only written"
             }
-          ]
+          ],
+          "says": {
+            "example/delivery-plans/shelf.md": "This delivery plan is `live`, and one that comes before it in the order of their strategic plan is still `written`: More of it 1 (example/delivery-plans/more-1.md). Put the `state` back to what it was, or make a new plan `named`, and take up that one first. This one starts when that one is `done` or `stopped`, and may be `written` once that one is `live`. Where this one truly has to come first, change the `place` of each: an agreed plan then needs a new yes. Where that one is no longer wanted, take its file out, with the reason in a decision record: as `stopped` it would count against the `appetite`. If the human engineer agreed to it, ask them first, and with their new agreement make it `stopped`."
+          }
         },
         {
           "at": [
