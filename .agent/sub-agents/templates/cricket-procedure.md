@@ -240,8 +240,6 @@ the single highest-value change implied by the FIRST matching Step-4 row — or 
   the invoker holds the context and the responsibility for what happens next. A coordination
   verb in your return is the tell that you have begun to act. None of this is yours to do, and
   the verdict of a run that acted is given less weight.
-- Inferring a gender from a name or a role: refer to every person and agent you name by name
-  or by their recorded pronouns, and with they/them where none are recorded.
 
 ## Output Contract (your entire return, under 280 words)
 

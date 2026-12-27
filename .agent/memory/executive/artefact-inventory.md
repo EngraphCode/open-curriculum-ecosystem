@@ -39,7 +39,7 @@ host-local.
 
 | Location                                | Purpose                                                    |
 | --------------------------------------- | ---------------------------------------------------------- |
-| `AGENTS.md` / `CLAUDE.md` / `skills.md` | Thin platform entrypoints that point agents into `.agent/` |
+| `AGENTS.md` / `CLAUDE.md` / `skills.md` | Platform entry points into `.agent/`; the first two also carry what every agent needs at every start |
 | `.github/copilot-instructions.md`       | Points GitHub Copilot into `.agent/`, and holds its code-review instructions; kept by hand, no command renders it |
 
 ## Platform Adapters (Layer 2)
