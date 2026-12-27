@@ -38,7 +38,7 @@ WHERE {
     IF(EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }, false,
     IF(?endsNow, true,
     # A proof whose file nobody can be asked to write yet. The answer `unwritten-proofs` names it.
-    IF(?isProof && (
+    IF(IF(?isProof,
       EXISTS {
         VALUES ?above { plan:Initiative plan:StrategicPlan }
         ?subject a ?above .
@@ -49,8 +49,8 @@ WHERE {
         ?subject a plan:DeliveryPlan ;
           ^plan:toPlan/^plan:serves ?job .
         ?job plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState .
-      }
-    ), false,
+      },
+      false), false,
     NOT EXISTS {
       {
         ?subject (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .

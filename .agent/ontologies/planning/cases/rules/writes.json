@@ -1226,6 +1226,18 @@
         ],
         [
           {
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - example/new/\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "{sign-f}\n    path: example/docs/guide.md",
+            "to": "{sign-f}\n    path: example/new/page.md"
+          }
+        ],
+        [
+          {
             "do": "a second live delivery plan, with a job of its own"
           },
           {
