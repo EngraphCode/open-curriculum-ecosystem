@@ -1,14 +1,15 @@
 /**
- * The secret scan's command, for the two git hooks and the CI job that call it.
+ * The secret scan's command, for the two git hooks that call it.
  *
  * - `--staged` (`.husky/pre-commit`): what is staged, before it is in a commit.
- * - `--remote <destination> --refs-file <path>` (`.husky/pre-push` and CI): the commits
+ * - `--remote <destination> --refs-file <path>` (`.husky/pre-push`): the commits
  *   being pushed, the destination as git names it (a remote name, or a URL or
  *   path verbatim) and git's ref lines in a file. A file, and not a multi-line
  *   value, so that the text survives pnpm's argument handling as one token.
  *
  * It exits non-zero for a finding, for an error and where gitleaks is not at a
- * trusted place. `pnpm secrets:scan`, by hand, reads the whole history. This
+ * trusted place. CI, which installs nothing before it scans, has a script of its own
+ * (`scan-new-commits.sh`). `pnpm secrets:scan`, by hand, reads the whole history. This
  * file is the program alone; what it calls lives in the modules beside it.
  */
 import { existsSync, readFileSync } from 'node:fs';

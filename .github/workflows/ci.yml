@@ -17,13 +17,13 @@ name: CI
 # Caching strategy (avoids a cold-cache network stampede): the `install` job
 # installs from the network on a changed lockfile and populates the pnpm
 # store cache; every downstream job then restores that cache and installs
-# offline. `secret-scan` waits for no job, so on a changed lockfile it installs
-# from the network too. On a pull request the `build` job warms the Turbo remote
-# cache once; build-dependent jobs hit it instead of rebuilding. On a push to `main` every
-# job runs its Turbo tasks in full (`TURBO_FORCE`, below) and reuses no stored
+# offline. `windows-basic` has a store of its own, so on a changed lockfile it
+# installs from the network too. On a pull request the `build` job warms the Turbo
+# remote cache once; build-dependent jobs hit it instead of rebuilding. On a push to
+# `main` every job runs its Turbo tasks in full (`TURBO_FORCE`, below) and reuses no stored
 # result. Playwright browsers and the gitleaks binary
 # are version-pinned. Job dependency tiers:
-#   secret-scan        — the new commits, with a pinned gitleaks; runs from t=0 in parallel
+#   secret-scan        — no pnpm install (gitleaks binary); runs from t=0 in parallel
 #   install            — warms the pnpm store cache
 #     static-checks    — needs install (no build): format, markdown, shell, validators,
 #                        and the agent-tools unit tests, which read the repository's Markdown
@@ -50,11 +50,12 @@ on:
   # should a merge queue ever be reconsidered; do not rely on it to gate.
   merge_group:
 
-# Cancel superseded runs for the same PR ref. Push runs on both long-lived
-# branches are never cancelled: each commit must stay verified. Only main feeds
-# the Release workflow because that workflow filters its workflow_run to main.
+# Cancel superseded runs for the same PR ref. A push to `main` has a group of its
+# own, by its commit, so that every push gets a run and none is cancelled or
+# replaced: GitHub keeps one waiting run for each group, and a newer one takes its
+# place. Each run scans only the commits of its own push for secrets.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'push' && github.sha || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # A push to `main` builds from scratch: `true` makes Turbo run every task in full
@@ -76,11 +77,11 @@ jobs:
   # Secret scan of the new commits, each two-parent merge's own changes included; a
   # merge of three or more parents is refused. On a pull request the new commits
   # are those of the checked-out merge that its base does not have; on a push,
-  # those since the commit that the branch was at. The command is the push hook's,
-  # so a commit that no hook has scanned is scanned here. The history before it is
-  # not read again: `pnpm secrets:scan` does that by hand (ADR-111). The job needs
-  # no other job, so it runs from t=0, in parallel with `install`. It uses a
-  # version- and checksum-pinned gitleaks binary.
+  # those since the commit that the branch was at. The history before them is not
+  # read again: `pnpm secrets:scan` does that by hand (ADR-111). The scan is the
+  # push hook's, so a commit that no hook has read is read here. Its script needs
+  # git and gitleaks alone, so the job installs no package and runs from t=0, in
+  # parallel with `install`. The gitleaks binary is version- and checksum-pinned.
   secret-scan:
     name: secret-scan
     permissions:
@@ -91,6 +92,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # git needs the history to tell which commits are new
+          persist-credentials: false # nothing after the checkout needs the token
 
       - name: Install pinned gitleaks
         run: |
@@ -110,13 +112,9 @@ jobs:
           sudo tar -xz -C /usr/local/bin -f "$asset" gitleaks
           gitleaks version
 
-      - uses: ./.github/actions/setup
-
-      # The event says where the new commits begin. A base that is empty, all
-      # zeros or not in the clone ends the job red here, since the command would
-      # take it for a new branch and read another range. The command fails on a
-      # finding and on an error of git or gitleaks, and prints only the lines of
-      # the log that may be public.
+      # The event says where the new commits begin. The script ends the job red on
+      # a finding, on an error, and wherever a commit could go unread: a shallow
+      # clone, a base that is empty, all zeros or not in the clone, or no commit.
       - name: Scan the new commits for secrets
         shell: bash
         env:
@@ -130,13 +128,7 @@ jobs:
             merge_group) base="$QUEUE_BASE" ;;
             *) base='' ;;
           esac
-          if ! base_id="$(git rev-parse --verify --quiet "$base^{commit}")"; then
-            echo '::error::The secret scan cannot tell which commits are new.'
-            exit 1
-          fi
-          head_id="$(git rev-parse --verify HEAD)"
-          printf 'HEAD %s refs/heads/main %s\n' "$head_id" "$base_id" > "$RUNNER_TEMP/new-commits"
-          pnpm agent-tools:secret-scan --remote origin --refs-file "$RUNNER_TEMP/new-commits"
+          sh agent-tools/src/secret-scan/scan-new-commits.sh /usr/local/bin/gitleaks "$base"
 
   # Cold-cache install gate: performs the network install on a changed
   # lockfile and saves the pnpm store cache, so the jobs that depend on it

@@ -29,7 +29,8 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
   when it is pushed, and in CI. No hook, no CI run and no `pnpm check` reads the
   whole history again as routine: it was read clean many times, and reading it
   again says nothing new (the human engineer's ruling of 2026-12-27). A push that
-  cannot tell which commits are new says so, and may read more.
+  cannot tell which commits are new says so, and scans those that no remote-tracking
+  branch of any remote has: that can be more than it sends, or fewer.
 - Retain `pnpm secrets:scan`, run by hand, for the whole history. It reads every
   commit reachable from `HEAD`, any branch or any tag. gitleaks's new rules find
   nothing in old commits until somebody runs it (§Upgrading gitleaks).
@@ -54,12 +55,16 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
   version other than the one it installs. An exception, beyond what a rule states in
   that file, is this repository's own.
 - Refuse a shallow clone in the three scripts, which read history.
-- Scan the new commits in CI on every push to `main` and every pull request, with
-  the push hook's command, since a hook can be left out and GitHub's web editor has
-  none. On a pull request they are the commits of its merge with its base that the
+- Scan the new commits in CI on every push to `main` and every pull request, since
+  a hook can be left out and GitHub's web editor has none. The job calls gitleaks as
+  the push hook does, from a script that needs git and gitleaks alone
+  (`agent-tools/src/secret-scan/scan-new-commits.sh`), so that nothing is installed
+  before the scan; `validate-check-ci-parity` fails when the two calls differ. On a pull request they are the commits of its merge with its base that the
   base does not have; on a push, those since the commit that `main` was at. The job
-  fails when the scan finds a secret or meets an error, and when it cannot tell
-  which commits are new.
+  fails when the scan finds a secret or meets an error, when it cannot tell which
+  commits are new or is given none, and in a shallow clone. Each run reads the
+  commits of its own push or pull request alone, so a run on `main` whose scan did
+  not succeed is run again until it does.
 - Scan what is staged in the pre-commit Husky hook, before it is in a commit, where a
   secret is easily taken out. The scan reads the index git commits from, that of
   `git commit <path>` and `git commit -a` included. A finding, a scan error or a
@@ -135,6 +140,9 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
    ```
 
 4. Run `pnpm secrets:scan`, and judge each new finding by itself.
+
+Do step 4 also when an exception in `.gitleaks.toml` or `.gitleaksignore` is removed
+or narrowed: no other scan reads the old commits that it covered.
 
 CI compares the version alone, so whoever reviews a change to `.rules.gitleaks.toml`
 runs the command of step 3.

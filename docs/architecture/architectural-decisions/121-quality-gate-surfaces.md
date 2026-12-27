@@ -79,7 +79,7 @@ skips it by the owner's ruling on Markdown-only pushes.
 | test:a11y               | --                 | Yes         | Yes          | Yes                           |
 | review cost gate        | --                 | Yes         | --           | --                            |
 | windows-basic           | --                 | --          | Yes          | --                            |
-| SonarCloud              | --                 | --          | PR analysis  | --                            |
+| SonarCloud              | --                 | --          | PRs, `main`  | --                            |
 | CodeQL                  | --                 | --          | Own workflow | --                            |
 | dependency-review       | --                 | --          | PR advisory  | --                            |
 | Vercel deployment       | --                 | --          | PR status    | --                            |
@@ -137,19 +137,23 @@ make surfaces may mutate.**
 
 ### Secret scanning scope
 
-Each routine surface scans the commits that are new to it, with
-`pnpm agent-tools:secret-scan`: the commit hook what is staged, the push hook the
-commits it sends, and CI's `secret-scan` job the commits that a pull request or a
-push to `main` brings. The last two also read what each two-parent merge commit
+Each routine surface scans what is new to it: the commit hook what is staged and the
+push hook the commits it sends, both with `pnpm agent-tools:secret-scan`, and CI's
+`secret-scan` job the commits that a pull request or a push to `main` brings. CI
+installs nothing before it scans, so its script,
+`agent-tools/src/secret-scan/scan-new-commits.sh`, calls gitleaks itself, and
+`validate-check-ci-parity` fails when that call is not the push hook's. The last two also read what each two-parent merge commit
 itself changed, pass git's `--text`, and refuse a merge of three or more parents.
 The commit hook's scan has git show every staged file as text. The configuration
-is the repository's own, `.gitleaks.toml`. In CI the job fails when the scan meets
-an error, and when the start of the new commits cannot be told.
+is the repository's own, `.gitleaks.toml`. In CI the job also fails
+when the scan meets an error, when the start of the new commits cannot be told, when
+there is no commit to read and in a shallow clone.
 
 `pnpm check` scans nothing for secrets, and no hook, CI run or `pnpm check` reads
 the whole history as routine. A push that cannot tell which commits are new says
-so, and may read more. Three scripts do that by hand, for bootstrap, an audit or an
-upgrade of gitleaks: `secrets:scan` reads every commit reachable from `HEAD`, any
+so, and scans those that no remote-tracking branch of any remote has, which can be
+more than it sends, or fewer. Three scripts read the whole history by hand, for bootstrap, an audit, an
+upgrade of gitleaks or an exception that is removed or narrowed: `secrets:scan` reads every commit reachable from `HEAD`, any
 branch or any tag, `secrets:scan:all` the same commits with git's
 `--full-history`, and `secrets:scan:all-refs` every ref.
 
@@ -312,6 +316,9 @@ and the existing splits stay.
   `contents: read`) and `schema-drift-status` (its informational commit status,
   published under `statuses: write` from a job that checks out and installs
   nothing, so no PR-controlled code ever runs beside the status token).
+- Every push to `main` gets a CI run of its own, which no later push cancels or
+  replaces: the workflow's concurrency group is the commit's. On a pull request a
+  newer push cancels the run of the one before.
 - The matrix says "If changed" of `planning-ontology:check` in CI. The job runs on
   every pull request and every push to `main`, but on a pull request the cases of
   the planning ontology run again only when something that could change their
@@ -341,9 +348,10 @@ and the existing splits stay.
   first (the `pr-lifecycle` skill, "A Markdown-only push"). A merge of the default
   branch without a conflict may be in it.
 - `pnpm check` runs the full verify-only set; it does not clean first.
-- `pnpm check:docs` runs root Prettier and Markdownlint checks plus the
-  documentation-specific reference-direction, machine-local-path, internal-link,
-  patterns-index, and ratified-list validators. It runs no builds, product tests,
+- `pnpm check:docs` runs root Prettier and Markdownlint checks plus
+  `docs-validators:check`: the reference-direction, machine-local-path, lineage-name,
+  Core ADR citation, Core heading, internal-link, cited-script, cited-path and
+  patterns-index validators. It runs no builds, product tests,
   browser suites, or informational fitness reports.
 - The internal-link validator checks every internal file and directory target, not
   only Markdown targets. It also enforces PDR-105's availability invariant: a
@@ -390,4 +398,4 @@ and the existing splits stay.
 | 2026-12-24 | The options of the secret scans are stated in full.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 2026-12-24 | Every secret scan of commits refuses a merge of three or more parents, and no scan heeds a comment that asks gitleaks to leave a line out.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | 2026-12-27 | In CI a pull request no longer runs the cases of `planning-ontology:check` when nothing that they read has changed since a pass on `main`: it replays that pass from GitHub's own cache. A push to `main` runs them in full and stores the pass. The human engineer agreed that day that a pull request runs them only when the rules or their code change, and that each push to `main` goes on running them, as long as a changed plan is itself held to the ontology, which `static-checks` does on every pull request. The check set is unchanged.                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| 2026-12-27 | No routine gate scans the whole history for secrets, by the human engineer's ruling of that day: one such scan is enough, and there have been many. `pnpm check` loses its leg `secrets:scan`. CI's `secret-scan` job scans the commits that a pull request or a push brings, with the push hook's command, and fails when it cannot tell which they are. The scans of the commit and push hooks are unchanged. `secrets:scan`, `secrets:scan:all` and `secrets:scan:all-refs` stay, for use by hand.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 2026-12-27 | No routine gate scans the whole history for secrets, by the human engineer's ruling of that day: one such scan is enough, and there have been many. `pnpm check` loses its leg `secrets:scan`, and CI's `secret-scan` job its scan of every commit reachable from the checked-out one, with the install of pnpm and Node that it needed. The job now scans the commits that a pull request or a push brings, calls gitleaks as the push hook does, and fails when it cannot tell which commits they are. Because each run on `main` reads its own push alone, every push to `main` now gets a run of its own: before, a waiting run was dropped when a newer push came. The scans of the commit and push hooks are unchanged. `secrets:scan`, `secrets:scan:all` and `secrets:scan:all-refs` stay, for use by hand.                                                                                                                                                                                     |
