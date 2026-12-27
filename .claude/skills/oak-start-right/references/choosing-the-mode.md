@@ -7,7 +7,7 @@ Part of [the `start-right` skill](../SKILL.md). Read this when step 4 of the rea
 - [team-bootstrap](team-bootstrap.md): when a team is expected or another live seat shows, before any source claim.
 - [two-seat-mode](two-seat-mode.md): when the team has exactly two active participants.
 - [team-responsibilities](team-responsibilities.md): when a team chooses or changes who does what.
-- [director-craft](director-craft.md): when you are the Coordinator, the part for the moment, as the table in your template says.
+- [director-craft](director-craft.md): when you are the Coordinator, whole before you route, and each part again at its moment, as the table in your template says.
 - [coordinator-seat](coordinator-seat.md): before you take a Coordinator's seat over or hand one over.
 - [team-cadence](team-cadence.md): once a team session is active, and whenever the work or the team's size changes.
 

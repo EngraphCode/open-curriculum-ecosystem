@@ -1,10 +1,10 @@
 # Start right: the Coordinator's craft
 
-Part of [the `start-right` skill](../SKILL-CANONICAL.md). Each part has its moment, and you read it
-then. What a Coordinator needs from the first minute is in [their
-template](../../../sub-agents/templates/coordinator.md), and what the role owns and does not do in
-[`.agent/sub-agents/roles.md`](../../../sub-agents/roles.md) §Coordinator. This says how the role is
-done well.
+Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read it whole at the start and after
+each compaction, and each part again at its moment. What a Coordinator needs from the first minute is in
+[their template](../../../sub-agents/templates/coordinator.md), and what the role owns and does not do in
+[`.agent/sub-agents/roles.md`](../../../sub-agents/roles.md) §Coordinator. This says how the role is done
+well.
 
 ## As you route
 

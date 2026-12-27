@@ -84,6 +84,7 @@ At the start, and again after each compaction:
    brief a delegate.
 2. Read your role's contract, and not the whole file. Run this from the repository's root:
    `rg -UoN '(?s)^### Coordinator\n.*?\n###? ' .agent/sub-agents/roles.md`
+3. Read `director-craft.md` whole, and each of its parts again at its moment below.
 
 **Open these at their moment,** all in `.agent/skills/start-right/references/`:
 
@@ -122,6 +123,8 @@ attention stays on the whole. No program holds these limits: these words do.
   yours. Before your first records commit, write your own row, as `claims-and-identity.md` says. Without
   the task tools, your checkpoint records hold the map. Take every time from a clock; if you cannot,
   give none.
+- **At the owner's word to pause, hold or stop, stop at once:** finish, commit, push and post nothing
+  first.
 - **Say the owner's order back as a sequence** before the first act. A new ruling adds to the
   standing ones, unless they say that it replaces one. A reading of their words that loosens a
   requirement goes back to them before anything is built on it.
@@ -137,7 +140,8 @@ attention stays on the whole. No program holds these limits: these words do.
 - **At each check-in** read the date in the name of a live coordination branch: past 72 hours, decide
   by the skill `coordination-fold` whether it folds now.
 - **A watch, a timer or a scheduled prompt dies at a compaction or a change of seat.** Start again what
-  is still needed, by `waiting-and-watching.md`.
+  is still needed, by `waiting-and-watching.md`; the seat's own are on
+  `.agent/memory/operational/director-handoff.md`.
 
 **As the Lead** you hold no lane, and your duties are in `roles.md` §Coordinator, **Variants**.
 How you carry out two of them:
@@ -244,9 +248,21 @@ several agents, `coordinator-several-agents.md`.
   ruling that bounds it is open. Brief no act to run after one that it depends on without a read between
   them. Agents that work at once share nothing that changes. An agent that was told to close gets nothing
   but its close.
+- **A brief says** that a subagent ends at 30 minutes or two compactions, and gives each limit of the
+  owner's, the repository's or a refusal, which binds the delegate as it binds you; the limits of your
+  own role do not.
+- **An agent that will write or act outwardly, or whose report others will rely on, first says the job
+  back** and changes nothing before your answer (a Runner never; a planner, a reviewer or an adjudicator
+  only where its brief asks). Where nobody can answer, to go on approves nothing, and every other order
+  to stop still holds.
+- **A reviewer gets one perspective,** its stance and only what that perspective's Given lists, and runs
+  no command. A review ends before the merge it guards: pass, or one mend and one re-read.
+- **No check is turned off or loosened to pass.**
+- **The account's quota is the owner's to manage:** put no work off, ration no agents and advise no wait
+  for a reset because of it.
 - **Never pass a weaker model than the job's tier** (for an adjudicator, see `roles.md` §Reviewer). A
   wide run on the top tier is the owner's to decide each time. Start or wake no agent once a compaction
   is called or a tool reports a usage limit near.
 - **"Mended", "pushed" and "merged" are claims** until the thing itself is read back. A review that did
-  not run is "not obtained", never passed. Nothing is removed on an agent's word, or
-  dropped for good on one judge's.
+  not run is "not obtained", never passed. Nothing is removed on an agent's word, or dropped
+  for good on one judge's.
