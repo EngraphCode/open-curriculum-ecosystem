@@ -7,6 +7,10 @@ import {
   redactUnknownValue,
 } from '@oaknational/observability';
 import { typeSafeEntries, typeSafeKeys } from '@oaknational/type-helpers';
+import {
+  redactProcessingMetadata,
+  type SentryProcessingMetadata,
+} from './runtime-redaction-sampling.js';
 import { redactTags, redactUser, type SentryEventTags } from './runtime-redaction-scope.js';
 
 type SentryErrorEvent = Parameters<NonNullable<NodeOptions['beforeSend']>>[0];
@@ -35,6 +39,7 @@ interface RedactableEventFields {
   readonly logentry?: SentryEventLogEntry;
   readonly message?: string;
   readonly request?: RequestEventData;
+  readonly sdkProcessingMetadata?: SentryProcessingMetadata;
   readonly tags?: SentryEventTags;
   readonly transaction?: string;
   readonly user?: User;
@@ -49,6 +54,7 @@ interface RedactedEventFields {
   readonly logentry?: SentryEventLogEntry;
   readonly message?: string;
   readonly request?: RequestEventData;
+  readonly sdkProcessingMetadata?: SentryProcessingMetadata;
   readonly tags?: SentryEventTags;
   readonly transaction?: string;
   readonly user?: User;
@@ -176,6 +182,7 @@ function redactCommonEventFields(event: RedactableEventFields): RedactedEventFie
     logentry,
     message: event.message ? redactText(event.message) : undefined,
     request,
+    sdkProcessingMetadata: redactProcessingMetadata(event.sdkProcessingMetadata),
     tags: redactTags(event.tags),
     transaction: event.transaction ? redactText(event.transaction) : undefined,
     user: redactUser(event.user),

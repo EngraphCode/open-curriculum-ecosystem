@@ -26,12 +26,8 @@ task; update your task list if needed. Apply the
 [user-collaboration directive](./user-collaboration.md): dialogue, scope
 discipline, human risk acceptance, direct verification, discovery-based
 onboarding, and archive discipline. For agent-to-agent collaboration, also
-apply the [agent-collaboration directive](./agent-collaboration.md):
-knowledge and communication (not mechanical refusals), peer dialogue,
-five communication channels, identity vs liveness, and the bootstrap
-fast-path. The Practice's roles — owner, **Coordinator** (one for each lane;
-a Lead Coordinator where several run), planner, **Implementer** (one bounded
-job), runner, reviewer, intake — are defined once, in
+apply the [agent-collaboration directive](./agent-collaboration.md). The
+Practice's roles are defined once, in
 [`.agent/sub-agents/roles.md`](../sub-agents/roles.md). How a role relates to an agent definition, and
 the steps for changing either, are in
 [`roles-and-agents.md`](../sub-agents/roles-and-agents.md): asked how roles and subagents relate,
@@ -48,22 +44,13 @@ This file is the front door to the **agentic engineering practice**: the
 self-reinforcing system of principles, structures, reviewers, and tooling that
 governs how work happens in this repository.
 
-Start with:
-
-- [practice-core/index.md](../practice-core/index.md) — portable Practice
-  orientation
-- [practice-index.md](../practice-index.md) — local bridge into this repo's
-  live surfaces
-- [practice.md](../practice-core/practice.md) — full Practice map
-- [practice-lineage.md](../practice-core/practice-lineage.md) — cross-repo
-  propagation and plasmid exchange
+When you change the Practice itself, or are asked what it is, begin at its
+[index](../practice-core/index.md), which leads to its other pages.
 
 All work MUST start with the `start-right` skill. If it has not been invoked then read
 [`start-right/SKILL-CANONICAL.md`](../skills/start-right/SKILL-CANONICAL.md)
 immediately after reading this file, and apply it. It grounds a solo session as
-well as a team. High-risk or planning-heavy work adds its thorough start
-([`references/thorough.md`](../skills/start-right/references/thorough.md)),
-solo or coordinated.
+well as a team.
 
 For the layering contract, authority order, and routing rule, see
 [orientation.md](./orientation.md).
@@ -113,38 +100,12 @@ non-negotiable runtime and generator contract.
 When someone asks you to **explain, introduce, or get started with this
 repository** — "tell me about this repo", "what is this", "give me an overview",
 "how does X work", "I want to understand the search architecture", "onboard me",
-"where do I start", "set me up", "help me contribute" — route to the orientation
-lens rather than improvising. The human-facing teaching surface is a family
-across a portability seam (PDR-112; this host's instantiation is recorded in
-ADR-202): a portable lead-in primer plus **one** repo-bound lens that reads the
-live docs at answer time.
-
-- *"I'm new to working with AI agents", "teach me to work with agentic AI",
-  "what does working with an agent even mean"* → the
-  **`working-with-agentic-ai`** primer: a portable, host-free footing primer
-  that ends at a single hand-off edge into this repo's own guidance. From its
-  edge, continue into the orientation lens. Offer it only as a
-  one-step-declinable prelude — an experienced agentic-AI user skips straight to
-  the lens.
-- *Every other orientation intent* — "explain this repo", "give me an overview",
-  "how does X work", "I want to understand area Y", "onboard me", "where do I
-  start", "set me up", "help me contribute" → the **Oak: Under the Hood** lens: it
-  discerns interest, angle, and delivery mode — a pinpoint specific answer, a
-  synthesised area overview, or a paced guided tour that can lead into
-  go-ahead-gated machine setup — through at most a few conversational questions,
-  never a menu, then delivers. Delivery mode is a discerned variable, not a
-  separate skill: discern it internally, never guess it from phrasing and route
-  to a fixed behaviour.
-
-A fresh *"I'm new to agentic AI"* enters the primer first, then forwards into the
-lens via the named edge; every other orientation intent lands on the lens
-directly, with no primer detour.
-
-The primer is not a loaded skill: read and follow
-`.agent/skills-under-assessment/orientation/working-with-agentic-ai/SKILL-CANONICAL.md`.
-For the lens, on a loader platform invoke the skill (`/oak-under-the-hood`);
-on a non-loader platform read and follow the canonical
-`.agent/skills/orientation/under-the-hood/SKILL-CANONICAL.md`.
+"where do I start", "set me up", "help me contribute" — or to teach them to work
+with AI agents at all ("I'm new to working with AI agents", "teach me to work
+with agentic AI"), do not improvise: open
+the [`under-the-hood` skill](../skills/orientation/under-the-hood/SKILL-CANONICAL.md)
+(`/oak-under-the-hood` where your platform loads skills) and follow it. It also
+says what comes first for somebody who is new to working with AI agents.
 
 ## Project Context
 
@@ -169,8 +130,7 @@ requirements live in
 [invoke-code-experts.md](../memory/executive/invoke-code-experts.md).
 
 For a fast second opinion on whether the current work is the right work, invoke
-[`$oak-cricket`](../skills/cognition/cricket/SKILL-CANONICAL.md). Cricket is a
-priority-and-framing conscience check, never a substitute for an artefact reviewer.
+[`$oak-cricket`](../skills/cognition/cricket/SKILL-CANONICAL.md).
 
 Agent workflow CLIs live in [agent-tools](../../agent-tools/README.md). Use
 root scripts such as `pnpm agent-tools:claude-agent-ops health` from the repo
@@ -186,27 +146,15 @@ adding skills, commands, sub-agents, adapters, or ADRs.
 
 Use the [commit-and-push skill](../skills/change-custody/commit-and-push/SKILL-CANONICAL.md)
 before every commit or push, and when one is refused, warned about, stuck or cut off, on GitHub
-too. It says how a drafted message is checked with `pnpm agent-tools:check-commit-message` before
-`git commit`.
+too.
 
 ## Memory And Continuity
-
-Institutional memory lives in `.agent/memory/`:
-
-- field-notes.md — what sessions observed, until it has a home
-- [patterns/](../memory/active/patterns/README.md) — reusable solutions and
-  failure modes
-- [threads/](../memory/operational/threads/README.md) — thread convention,
-  identity discipline, and next-session records
 
 Before inventing a new approach for code, architecture, process, testing, or
 agent infrastructure, check the repo-grounded patterns in
 [`patterns/`](../memory/active/patterns/README.md). If the problem is a
 portable Practice-governance shape, also check PDRs with `pdr_kind: pattern`
 in [`.agent/practice-core/decision-records/`](../practice-core/decision-records/README.md).
-
-Before joining an active thread, read the thread record and follow the
-additive identity rule.
 
 ## Essential Links
 
@@ -228,8 +176,7 @@ Use these links by trigger:
 - Build and operations: [Build System][build-system],
   [Troubleshooting][troubleshooting], [Runbook Index][runbook-index] (operational
   procedures — ES index lifecycle, deploy, release, UAT, ingest; PDR-120)
-- Strategy and domain: [Strategy][strategy], [Curriculum Guidance][curriculum],
-  [Letters and experience files](../skills/checkpoint/references/formation-letter.md)
+- Strategy and domain: [Strategy][strategy], [Curriculum Guidance][curriculum]
 - Authoring outward copy: [Editorial Tone](./editorial-tone.md) — apply when
   writing the strategy or the public-facing parts of the README; never
   to plans or developer-facing docs
@@ -254,27 +201,19 @@ Use these links by trigger:
 ## Commands
 
 From the repo root, through Turborepo. The hooks are the gate, placed by the
-family convention "light commit, full push" (owner, 2026-09-12 and 2026-10-04):
-the commit hook runs the light gate (a secret scan of what is staged, then
-formatting and lint over the staged and changed files), the push hook runs the
-full `pnpm check` aggregate, and CI composes the same legs with the pull
-request's checks. An agent never runs the gates by hand beside the hooks (owner,
-2026-09-14: "the commit triggers the gates, there is no point and a fair amount
-of cost running the gates separately as well, never, ever do that"). Running one
-test file while a change is red is development, not a gate run. `pnpm check` is
-the aggregate the hooks and CI compose, kept for their parity, writing no
-tracked file; `pnpm fix` is the mutating pass that precedes it. Before every
-commit, check the message in isolation:
-`pnpm agent-tools:check-commit-message -m "…"` (the `commit-msg` hook is the
-backstop, not the first check). The command source of truth is root
+family convention "light commit, full push" (owner, 2026-09-12 and 2026-10-04).
+An agent never runs the gates by hand beside the hooks (owner, 2026-09-14: "the
+commit triggers the gates, there is no point and a fair amount of cost running
+the gates separately as well, never, ever do that"). Running one test file while
+a change is red is development, not a gate run. The command source of truth is root
 `package.json` and [Build System](../../docs/engineering/build-system.md).
 
 These commands apply only after the environment classification permits local
-execution. ChatGPT Work uses its non-execution route instead. Claude cloud uses
-its separate [operating document](../claude-harness-integrations/cloud-environment.md).
+execution. ChatGPT Work uses its non-execution route instead.
 
-The browser suites run as pull request checks. When one refuses and the cure
-needs a local reproduction, run that one suite in a browser-capable host
+The push hook runs the whole gate, `pnpm check`, with the browser suites in it,
+and the pull request's checks run those suites again. When a browser suite
+refuses and the cure needs a local reproduction, run that one suite in a browser-capable host
 environment with the necessary process permissions on the first attempt; do
 not run it in the restricted sandbox to rediscover the known Playwright launch
 failure.

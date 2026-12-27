@@ -1,11 +1,20 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { UnifiedLogger, normalizeError } from '@oaknational/logger';
 
-import { createHttpLogger, createChildLogger, extractCorrelationId } from './index.js';
+import {
+  createChildLogger,
+  createEnrichedErrorLogger,
+  createHttpLogger,
+  extractCorrelationId,
+} from './index.js';
 import type { RuntimeConfig } from '../runtime-config.js';
 import type { Env } from '../env.js';
 import { createMockRuntimeConfig } from '../test-helpers/auth-error-test-helpers.js';
-import { createMockExpressResponse } from '../test-helpers/fakes.js';
+import {
+  createMockExpressRequest,
+  createMockExpressResponse,
+  createRecordingLogger,
+} from '../test-helpers/fakes.js';
 
 function createRuntimeConfig(envOverrides: Partial<Env> = {}): RuntimeConfig {
   return createMockRuntimeConfig({ env: envOverrides });
@@ -74,6 +83,33 @@ describe('createChildLogger', () => {
     expect(() => {
       childLogger.info('Test message', { extra: 'data' });
     }).not.toThrow();
+  });
+});
+
+function logged(error: unknown, res = createMockExpressResponse()): unknown {
+  const { logger, entries } = createRecordingLogger();
+  void createEnrichedErrorLogger(logger)(error, createMockExpressRequest(), res, () => undefined);
+  // The recording logger keeps the second argument of `error`, the line's context, as `error`.
+  return entries.map((entry) => entry.error);
+}
+
+describe('createEnrichedErrorLogger', () => {
+  it.each([
+    ['its status', Object.assign(new Error('too large'), { status: 413 }), 413],
+    ['its statusCode', Object.assign(new Error('bad range'), { statusCode: 416 }), 416],
+    ['500 where it has none', new Error('plain'), 500],
+    ['500 where its status is no error', Object.assign(new Error('odd'), { status: 200 }), 500],
+  ])('logs an error with %s', (_case, error, statusCode) => {
+    expect(logged(error)).toStrictEqual([expect.objectContaining({ statusCode })]);
+  });
+
+  it('logs the status that was sent, once the headers are sent', () => {
+    const res = createMockExpressResponse();
+    res.writeHead(206);
+
+    const context = logged(Object.assign(new Error('late'), { status: 413 }), res);
+
+    expect(context).toStrictEqual([expect.objectContaining({ statusCode: 206 })]);
   });
 });
 
