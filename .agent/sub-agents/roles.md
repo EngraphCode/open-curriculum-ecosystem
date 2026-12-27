@@ -162,7 +162,9 @@ Every role is written with the fields below, in this order, so that roles compar
   fact that favour the lane. It starts
   agents only for its own records, its foundational edits and those measurements; work on anything
   else goes to a lane. How a lane plans, builds and reviews stays with its Coordinator, and the
-  priorities stay the owner's.
+  priorities stay the owner's. It keeps every repository of the project up to date on its computer
+  and, where its platform gives it the owner's browser, may use that for them: how, and within what
+  limits, is in `.agent/sub-agents/templates/coordinator.md`, "As the Lead".
 - **Craft**: `.agent/skills/start-right/references/director-craft.md`.
 - **Tier**: `strong`; the checks it starts run on the tiers §Reviewer gives them.
 
