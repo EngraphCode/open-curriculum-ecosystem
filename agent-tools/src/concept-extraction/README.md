@@ -28,6 +28,22 @@ other steps are commands of this repository.
 Scoring the scan against the original texts is an option on either route, for a new kind of text. It is no step of
 every run.
 
+## Which scan to choose
+
+- **Start with the default:** one scanner for each section, with all eight kinds in one brief.
+- **Eight scanners for each section,** one for each kind (`brief: 'one-kind'`), may find a little more. They cost
+  several times as much to run and give about twice as many findings to judge, more of them slightly wrong. We did not
+  find the gain large enough to make this the default. Choose it all the same where each lost point is costly to you.
+- **Where nothing important may be lost,** add a second reader of another kind: one stronger model that reads each
+  whole text. Two different readers miss different things, so together they hold more than either. Make it a run of its
+  own, in another folder: give `split` a `--size` as long as the longest text, and `scanner` the stronger model. The
+  kit does not join two runs. To see what each has and the other lacks, compare one with the other: `findings.txt` of
+  one run can be the `list` of the other, since each line opens with an id.
+- **Do not give a small model a long text whole.** It loses about half of what matters. And do not give one agent the
+  whole collection.
+
+Whichever you choose, read what was missed on a few texts of your own before you rely on it. Step 6 lists it.
+
 ## How a run goes
 
 Choose a new folder for the run, outside the repository, and give every path in full. In the calls
@@ -38,7 +54,7 @@ joining costs nothing and gives the number of files:
 
 | Step    | Agents                                                                    |
 | ------- | ------------------------------------------------------------------------- |
-| Scan    | one or eight for each section, by `brief`                                 |
+| Scan    | one for each section, or eight with `brief: 'one-kind'`                   |
 | Compare | one comparer for each file of findings, and one judge for each forty gaps |
 | Judge   | one reader for each file of findings, and one judge for each three files  |
 | Score   | one judge for each entry of `texts`                                       |
@@ -53,13 +69,11 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
    one. Name texts on one subject side by side: the findings are shared out in this order, and one reader sees
    what stands together.
 
-2. **Scan.** Start this workflow. `brief` must be given, and says how the eight briefs are given out:
+2. **Scan.** Start this workflow. `brief` says how the eight briefs are given out:
 
-   - `'one-kind'`: one agent for each section and each brief, so eight for each section. Each looks for one kind of
-     thing.
-   - `'all-kinds'`: one agent for each section, which looks for all eight kinds, by the same rules and examples.
-
-   <!-- THE DEFAULT GOES HERE: one sentence that says which of the two to choose, and when. -->
+   - `'all-kinds'`, which holds where you leave `brief` out: one agent for each section, which looks for all eight
+     kinds.
+   - `'one-kind'`: one agent for each section and each kind, so eight for each section, by the same rules and examples.
 
    ```js
    Workflow({
@@ -67,7 +81,6 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
      args: {
        folder: 'RUN',
        sections: 28,
-       brief: 'one-kind',
        subject: "a hospital's rules for visitors",
        audience: 'a nurse on the ward',
        scanner: { model: 'haiku', effort: 'medium' },
@@ -209,9 +222,9 @@ After a change:
 
 ## What is not settled
 
-The defaults of the kit are not settled: the size of a section, the second set of sections, the eight briefs, which
-way to give them out, and the size of a file for a reader. Nor are the models and efforts in the calls above, which are examples. A trial on
-other texts is to settle them.
+These defaults of the kit are not settled: the size of a section, the second set of sections, the eight briefs and
+the size of a file for a reader. The scanner's model and effort in the call above are the default way to scan. Those of
+the comparer, the reader and the judge are examples.
 
 One concept that stands in two distant texts can stay two concepts in `settled.md`. A reader sees one file of
 findings, and a judge three, so nobody compares the first file with the last. For one list over many texts, read

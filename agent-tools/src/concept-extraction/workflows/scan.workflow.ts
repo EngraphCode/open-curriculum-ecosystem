@@ -52,7 +52,7 @@ export async function main(): Promise<ScanTotals> {
   const folder = textArg(args, 'folder');
   const run = { subject: textArg(args, 'subject'), reader: textArg(args, 'audience') };
   const scanner = powerArg(args, 'scanner');
-  const form = choiceArg(args, 'brief', BRIEF_FORMS);
+  const form = choiceArg(args, 'brief', BRIEF_FORMS, 'all-kinds');
   const scans = chooseScans({
     brief: form,
     sections: countArg(args, 'sections'),
