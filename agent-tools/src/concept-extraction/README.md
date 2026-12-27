@@ -110,8 +110,8 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
    - `notOpened` names the section and kind of each scan whose first words did not match, and `notOpenedScans`
      counts them. Such a scan adds nothing, also where another scan opened the same section, and `notScanned` does
      not name it then. To get that look, start the scan again with those as `only`, and join again with every
-     journal. A scan that failed stays in the list while its journal is named, so the new look counted where the
-     list did not grow.
+     journal. A scan that failed stays in the list while its journal is named. The new look counted in full where
+     `scans` grew by the number of different pairs in `only`.
    - The first words show that a scanner opened its section, and not that it read it to the end.
    - `nothingFoundIn` names the sections in which no brief found anything, and `emptyScans` counts for each kind
      the scans that opened their section and found nothing. Open such a section yourself before you take it for empty.
