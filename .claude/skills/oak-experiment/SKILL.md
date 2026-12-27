@@ -53,7 +53,9 @@ a judgement. The page below makes them visible; it does not make them.
                 was used to build the design); every case goes through
                 every arm
    Measure:     how a case is scored, and the evidence that the score
-                separates good from bad on cases already known
+                separates good from bad on cases already known. Where a
+                person or a model scores, some cases are judged twice,
+                unknown to them
    Size:        the working that shows this many cases can show that
                 difference
    Analysis:    the one comparison; which result means which action; what
@@ -98,37 +100,30 @@ a judgement. The page below makes them visible; it does not make them.
      is not a signature on a design that they have not seen.
    - Never split work to stay below the limit. An experiment that comes
      to reach it stops, and goes to them.
-5. **Run once, as designed.** Report the one comparison first, with the
-   spend, and tell the human engineer both: they hear of every trial with
-   its result. Then stop, whatever the result. No answer is a result: do not
-   rerun bigger, add arms or change the measure. Read the outputs, and
-   report what you see as observation, never as a result. A further
-   experiment is a new page.
-
-   When the result is already in, start here:
-
-   - **Add up the spend before each step that may reach the ceiling,** the
-     scoring too, and not after it: a ceiling read afterwards has stopped
-     nothing.
-   - **Give each result its range, and call a tie a tie.** An order in a table
-     looks like a finding even where chance made it. Get the range by drawing
-     the cases again, and never the points within a case, which hang together.
-     Where the range of a difference holds nought, say "no difference shown",
-     and neither that one is better nor that they are the same.
-   - **Know the scorer's own noise.** Where a person or a model scores, plan
-     on the page to have some cases judged twice, unknown to them, and report
-     the disagreement beside the difference.
-   - **Look into a perfect score before you believe it.** First look for a
-     leak: did an arm see the answers? If not, the measure is full: it can show
-     nothing better, and does not say that nothing was missed.
-   - **Read each thing that was missed, and not only how many.** Two arms with
-     one score can miss different things, one sort of thing can be missing from
-     every arm, and it may be the one that matters.
-   - **See what the arms hold together.** Keep each case's result, so that a
-     program can work out the combinations. Unless the page named the joining
-     as its comparison, it is an observation, and needs a new page.
-   - **Try a mend that came from the misses on fresh cases,** as a new page.
-     On the cases it was made from it nearly always looks good.
+5. **Run once, as designed.** Add up the spend, scoring too, before each
+   step that may reach the ceiling. Report the one comparison first, with
+   the spend, and tell the human engineer both: they hear of every trial
+   with its result. Then stop, whatever the result. No answer is a result:
+   do not rerun bigger, add arms or change the measure. What else you see
+   in the outputs is an observation, never a result. A further experiment
+   is a new page.
+6. **Read the result.** Start here when it is already in. Ask:
+   - **Is the difference more than chance?** Set it beside what one arm moves
+     between two runs, and what the scorer moves between two readings. Give
+     it a range by drawing the cases again, never the points within a case.
+     If the range holds nought, say "no difference shown": not better, and
+     not the same.
+   - **Is a perfect score too good?** Look for a leak: did an arm see the
+     answers? If not, the measure is full, and something may still be missed.
+   - **What was missed, by each arm and by all of them?** Read each miss.
+     Arms with one score can miss different things, and what every arm
+     misses may be what matters most.
+   - **What do the arms hold together?** Unless the page named the joining,
+     this is an observation.
+   - **Did a mend come from the misses?** Try it on fresh cases, as a new
+     page: on the old ones it nearly always looks good.
+   - **Does it stand?** Then say so plainly, and let the decision be made. A
+     sound result needs no second trial.
 
 ## Done When
 
