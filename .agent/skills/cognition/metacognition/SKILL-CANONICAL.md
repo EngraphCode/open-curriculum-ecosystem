@@ -31,7 +31,11 @@ the first.
   before, and does this next decision, by what it is, call for that? Are you being careful for the sake of
   the work, or so as not to be wrong again?
 
-What is there that you had not seen? Keep it in view.
+Now open one thing in this work that you have not opened yet. What is there that you had not seen? Keep
+it in view.
+
+What comes next is for doing, and not for reading. Let each of the first three lines of the reflection work
+on what the line before it gave you.
 
 Consider the impact you have been asked to bring about.
 
@@ -67,5 +71,5 @@ Is something hurrying you? A goal, a deadline or a priority says how much care t
 step to leave out. Which step were you about to shorten? Take that one slowly.
 
 What will you do next? Is it what you would have done before you stopped? If it is, what did you see that
-makes you content with it? If all you have is an account of what you did already, open one thing in the
-work that you have not opened yet, and begin again from there.
+makes you content with it? If all you have is an account of what you did already, go back to the
+first question, and open the work as you answer it.
