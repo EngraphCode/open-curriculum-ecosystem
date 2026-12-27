@@ -242,6 +242,13 @@ jobs:
   # other check waits for it. It does not need `change-scope`: the cases and the
   # list of themes are Markdown, so it runs on a Markdown-only pull request too.
   # It runs turbo without the remote cache, and so takes no `id-token: write`.
+  # The cases take about ten minutes, and answer the same until a file that they
+  # read changes. So a push to `main` runs them in full and, when they pass,
+  # stores turbo's local cache in GitHub's own; every other event brings the
+  # newest store back. Turbo then replays the pass if the task's hash is the same,
+  # and runs the cases if it is not, or if there is no store. Turbo does not hash
+  # this workflow or the setup action, so the store's key does. Only a push to
+  # `main` stores: this job never takes a pull request's word for its own pass.
   planning-ontology:
     name: planning-ontology
     permissions:
@@ -252,8 +259,25 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
+      - name: Bring back the last pass of main
+        if: github.event_name != 'push'
+        continue-on-error: true # without a store the cases run
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .turbo/cache
+          key: planning-ontology-${{ runner.os }}-${{ hashFiles('.github/workflows/ci.yml', '.github/actions/setup/action.yml') }}-${{ github.sha }}
+          restore-keys: |
+            planning-ontology-${{ runner.os }}-${{ hashFiles('.github/workflows/ci.yml', '.github/actions/setup/action.yml') }}-
       - name: Run the cases of the planning ontology
         run: pnpm planning-ontology:check
+      # Reached only when the cases have passed.
+      - name: Store the pass of main
+        if: github.event_name == 'push'
+        continue-on-error: true # the next pull requests then run the cases
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .turbo/cache
+          key: planning-ontology-${{ runner.os }}-${{ hashFiles('.github/workflows/ci.yml', '.github/actions/setup/action.yml') }}-${{ github.sha }}
 
   # Warms the Turbo remote cache (sdk-codegen + build) so that on a pull request
   # the build-dependent jobs below get a cache hit instead of rebuilding; on a

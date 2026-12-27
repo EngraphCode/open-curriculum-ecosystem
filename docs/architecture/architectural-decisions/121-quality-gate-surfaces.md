@@ -2,7 +2,7 @@
 
 **Status**: Accepted
 **Date**: 2026-02-25
-**Updated**: 2026-12-24
+**Updated**: 2026-12-27
 **Related**: [ADR-013 (Husky and lint-staged)](013-husky-and-lint-staged.md), [ADR-043 (Type Generation in Build and CI)](043-codegen-in-build-and-ci.md), [ADR-111 (Secret Scanning Quality Gate)](111-secret-scanning-quality-gate.md), [ADR-147 (Browser Accessibility)](147-browser-accessibility-as-blocking-quality-gate.md), [ADR-161 (Network-Free PR Checks)](161-network-free-pr-check-ci-boundary.md), [ADR-174 (Dependency Vulnerability Scanning)](174-dependency-vulnerability-scanning-quality-gate.md), [ADR-204 (Merge-Gate Strategy)](204-merge-gate-strategy-require-up-to-date-not-merge-queue.md)
 
 ## Context
@@ -70,7 +70,7 @@ skips it by the owner's ruling on Markdown-only pushes.
 | lint:runtime-only       | --                 | Yes      | Yes          | Yes                           |
 | test                    | --                 | Yes      | Yes          | Yes                           |
 | mutate:foundations      | --                 | Yes      | Yes          | Yes                           |
-| planning-ontology:check | --                 | Yes      | Yes          | Yes                           |
+| planning-ontology:check | --                 | Yes      | If changed   | Yes                           |
 | test:widget             | --                 | Yes      | Yes          | Yes                           |
 | test:widget:ui          | --                 | Yes      | Yes          | Yes                           |
 | test:widget:a11y        | --                 | Yes      | Yes          | Yes                           |
@@ -297,7 +297,7 @@ and the existing splits stay.
   `markdownlint-check:root`, `lint:runtime-only`, `lint:shell` after the pinned
   shellcheck install (§Pinned system binaries), `subagents:check`, `portability:check`,
   `repo-validators:check`, `docs-validators:check`, `skills:check`, `encoding:check`), `planning-ontology`
-  (`planning-ontology:check`), `build` (`sdk-codegen` + `build`, warms the Turbo
+  (`planning-ontology:check`, below), `build` (`sdk-codegen` + `build`, warms the Turbo
   remote cache for pull requests; a push to `main` runs every Turbo task in full), `unit-tests` (`type-check`, `lint`, `test`, `mutate:foundations`), `knip-depcruise`
   (`knip:gate`, `depcruise`),
   `browser-tests` (the Playwright suites, with the browser download cached and
@@ -309,6 +309,20 @@ and the existing splits stay.
   `contents: read`) and `schema-drift-status` (its informational commit status,
   published under `statuses: write` from a job that checks out and installs
   nothing, so no PR-controlled code ever runs beside the status token).
+- The matrix says "If changed" of `planning-ontology:check` in CI. The job runs on
+  every pull request and every push to `main`, but the cases of the planning
+  ontology run again only where their result could differ. A push to `main` runs
+  them in full and, when they pass, stores Turbo's local cache in GitHub's own
+  cache. A pull request restores the newest store, and Turbo replays the pass when
+  the task's hash is the same. The cases run when a file that they read, a
+  workspace package or a locked library that they use, or the Node version has
+  changed, when `ci.yml` or the setup action has, and when no store is found. A
+  pull request stores nothing.
+- A changed plan is checked on every pull request, whatever `planning-ontology`
+  replays. `validate-plans`, a leg of `repo-validators:check` in `static-checks`,
+  holds the real plans to the rules of the planning ontology, and no cache replays
+  its verdict. The older `*.plan.md` nodes, which the ontology does not describe,
+  are held to their own schema there by `validate-plan-corpus`.
 - On a Markdown-only pull request, one where every changed path is a Markdown
   (`.md`) file at any depth, CI runs only the gates that check Markdown:
   `secret-scan`, `install`, `static-checks`, `planning-ontology` and `change-scope`. The `change-scope`
@@ -371,3 +385,4 @@ and the existing splits stay.
 | 2026-12-24 | The pre-commit hook scans what is staged for secrets, by the owner's word of that day: a finding, a scan error or a missing `gitleaks` refuses the commit.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | 2026-12-24 | The options of the secret scans are stated in full.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 2026-12-24 | Every secret scan of commits refuses a merge of three or more parents, and no scan heeds a comment that asks gitleaks to leave a line out.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| 2026-12-27 | In CI a pull request no longer runs the cases of `planning-ontology:check` when nothing that they read has changed since a pass on `main`: it replays that pass from GitHub's own cache. A push to `main` runs them in full and stores the pass. The human engineer agreed to it that day, provided that a changed plan is still checked against the ontology, which `static-checks` does on every pull request. The check set is unchanged.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
