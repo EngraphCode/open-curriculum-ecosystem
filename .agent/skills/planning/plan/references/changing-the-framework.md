@@ -14,6 +14,14 @@ Green checks do not show that pages, messages and other repositories' plans stil
      that can meet both the old rule and the new one, and name the others there, with what each needs.
    - No rule lets a plan pass because it is old. A plan that no longer passes is brought into line, or taken out where it
      has ended and nothing in the folder links to it, since git holds it.
+   - In a query, name the class at the end of a path such as `rdf:type/rdfs:subClassOf*`, and never leave a cheap and a
+     dear condition side by side: the engine asks filters in a row, and the sides of `&&` and `||`, in an order that can
+     change from run to run. Put them in one `FILTER` as nested `IF`s, the cheapest first: `IF(<cheap>, false, <dear>)`
+     for what lets a plan off, and `IF(<cheap>, <dear>, false)` for what must hold. A second `FILTER` with a dear
+     condition in the same group is ordered by chance again.
+   - An error in the condition of an `IF` drops the row, where `||` could still be true. Where the condition can fail,
+     as when it compares two values of different types, write `IF(COALESCE(<condition>, false), …)`.
+   - Ask a new or changed query 20 times over real plans, each time in a new process, and go by the worst.
 3. **List every place that states the word or the number.** Change every one of them in this pull request, or say in it
    why one stays.
    - In `.agent/ontologies/planning/`: `planning.ttl` (definitions, sizes), `context.jsonld` (the words that authors
