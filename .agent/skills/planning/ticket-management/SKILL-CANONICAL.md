@@ -40,7 +40,8 @@ two boards stay cut off from each other.
 
 - **Look at the field before the call.** An edit that is put back still stands in the log, as words that a
   colleague did not write. Reading is free, unless the instructions that this computer gives you at the start
-  close that tracker to us or are silent on it.
+  close that tracker to us, or say nothing about it and it belongs to the organisation that this repository was
+  forked from.
 - **Send what you have to say to the owner of the record,** and ask them to write it. The record decides
   whose it is, and not the dependency, the fix or a shared series of numbers.
 - **Where the human engineer has set a limit for that place, it comes first,** and the stricter answer
