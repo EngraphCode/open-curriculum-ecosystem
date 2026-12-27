@@ -372,6 +372,25 @@
       }
     },
     {
+      "says": "the proof of a delivery plan gives its command and names no file in `runs`, beside a job card of another plan",
+      "changes": [
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "        kind: observation\n        shows: A household uses it.\n",
+          "to": "        kind: test\n        shows: A household uses it.\n        command: node scripts/in-use.ts\n"
+        },
+        {
+          "agree": "example/delivery-plans/shelf.md"
+        }
+      ],
+      "sections": {
+        "unwrittenProofs": [
+          "Proofs that nobody writes yet (1)",
+          "- The shelf and its list (example/delivery-plans/shelf.md): the `test` of \"The result of this delivery is in use.\" names no file in `runs` yet"
+        ]
+      }
+    },
+    {
       "says": "the proof of a job card gives its command and names no file in `runs`",
       "changes": [
         {

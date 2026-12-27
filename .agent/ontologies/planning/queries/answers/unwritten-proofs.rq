@@ -16,10 +16,11 @@ WHERE {
   FILTER NOT EXISTS { ?plan plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
   {
     VALUES ?way { plan:test plan:lint plan:tool }
+    # What names the plan here keeps the question on job cards to the plan of this proof. Without it, any job card would do.
+    ?plan plan:hasCriterion/plan:hasProof ?proof .
     ?proof plan:proofKind ?way .
-    FILTER NOT EXISTS { ?proof plan:runs ?any }
     # A proof of a job card may give its `command` alone, whose files the card names.
-    FILTER NOT EXISTS { ?plan a plan:JobCard . ?proof plan:command ?line }
+    FILTER(IF(EXISTS { ?proof plan:runs ?any }, false, NOT EXISTS { ?plan a plan:JobCard . ?proof plan:command ?line }))
   } UNION {
     # What names the plan here, and asks who writes the file here, keeps the question to the few files that are not there.
     ?plan plan:hasCriterion/plan:hasProof ?proof .
