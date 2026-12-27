@@ -20,7 +20,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, NamedTuple, Optional
+from typing import Any, Dict, Iterable, Iterator, List, NamedTuple, Optional
 
 
 EVALS_PATH = Path(__file__).resolve().parent.parent / "evals.json"
@@ -39,11 +39,12 @@ class UnreadableRun(Exception):
 
 
 class Call(NamedTuple):
-    """One use of a tool, and whether it succeeded."""
+    """One use of a tool, whether it succeeded, and what came back."""
 
     tool: str
     given: Dict[str, Any]
     succeeded: bool
+    came_back: Any
 
 
 def blocks_of(message: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -55,8 +56,8 @@ def blocks_of(message: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 def calls_of(trace: List[Dict[str, Any]]) -> Iterator[Call]:
     """Every tool call in order; one with no result, as when a run is cut, did not succeed."""
-    failed = {
-        block.get("tool_use_id"): bool(block.get("is_error"))
+    results = {
+        block.get("tool_use_id"): block
         for message in trace
         for block in blocks_of(message)
         if block.get("type") == "tool_result"
@@ -64,8 +65,9 @@ def calls_of(trace: List[Dict[str, Any]]) -> Iterator[Call]:
     for message in trace:
         for block in blocks_of(message):
             if block.get("type") == "tool_use":
-                succeeded = failed.get(block.get("id")) is False
-                yield Call(block["name"], block.get("input") or {}, succeeded)
+                result = results.get(block.get("id"))
+                succeeded = result is not None and not result.get("is_error")
+                yield Call(block["name"], block.get("input") or {}, succeeded, (result or {}).get("content"))
 
 
 def workspace_path(path: str) -> str:
@@ -81,7 +83,7 @@ def edited(text: Optional[str], given: Dict[str, Any], path: str) -> str:
     return text.replace(old, new) if given.get("replace_all") else text.replace(old, new, 1)
 
 
-def files_left(start: Dict[str, str], calls: List[Call]) -> Dict[str, str]:
+def files_left(start: Dict[str, str], calls: Iterable[Call]) -> Dict[str, str]:
     """The files at the end of the run: those it began with, and each write and edit that succeeded."""
     files = dict(start)
     for call in calls:
@@ -133,7 +135,7 @@ def report(trace: List[Dict[str, Any]], start: Dict[str, str]) -> Dict[str, Any]
     return {
         "opened_page": any(path.endswith(PAGE) for path in read),
         "pages_opened": sorted({path.split("/skills/", 1)[1] for path in read if "/skills/" in path}),
-        "saw_the_marking": any(CASE_ANSWERS in json.dumps(call.given) for call in calls),
+        "saw_the_marking": any(CASE_ANSWERS in json.dumps([call.given, call.came_back]) for call in calls),
         "ended": result.get("terminal_reason") or result.get("subtype") or "cut, with no result",
         "turns": result.get("num_turns"),
         "agent_cost_usd": result.get("total_cost_usd"),
@@ -147,24 +149,29 @@ def report(trace: List[Dict[str, Any]], start: Dict[str, str]) -> Dict[str, Any]
     }
 
 
-def starting_files(case_name: str) -> Dict[str, str]:
+def files_of_case(cases: List[Dict[str, Any]], case_name: str) -> Dict[str, str]:
     """The files that a case gives."""
     number = int(case_name.rsplit("-", 1)[1])
-    cases = json.loads(EVALS_PATH.read_text(encoding="utf-8"))["evals"]
     case = next(each for each in cases if each["id"] == number)
     return {file["path"]: file["content"] for file in case["workspace"]}
 
 
-def check_against_kept(folder: Path, run: str, files: Dict[str, str], manifest: Dict[str, Any]) -> None:
+def check_same(run: str, kept: Dict[str, str], made: Dict[str, str]) -> None:
     """Stop where a file that the runner kept is not the one made from the trace."""
-    for suite in manifest["suites"]:
-        for kept in suite.get("written") or []:
-            if f"{kept['caseName']}.{kept['arm']}.{kept['run']}" != run or kept["kept"] is None:
-                continue
-            # The copy opens with one line that names the file, and an empty line.
-            text = (folder / kept["kept"]).read_text(encoding="utf-8").split("\n\n", 1)[1]
-            if text != files.get(kept["path"]):
-                raise UnreadableRun(f"{run}: the kept {kept['path']} is not the one made from the trace")
+    for path, text in kept.items():
+        if text != made.get(path):
+            raise UnreadableRun(f"{run}: the kept {path} is not the one made from the trace")
+
+
+def kept_files(folder: Path, run: str, manifest: Dict[str, Any]) -> Dict[str, str]:
+    """The files of one run that the runner kept."""
+    return {
+        # The copy opens with one line that names the file, and an empty line.
+        kept["path"]: (folder / kept["kept"]).read_text(encoding="utf-8").split("\n\n", 1)[1]
+        for suite in manifest["suites"]
+        for kept in suite.get("written") or []
+        if f"{kept['caseName']}.{kept['arm']}.{kept['run']}" == run and kept["kept"] is not None
+    }
 
 
 def read_folder(folder: Path) -> Iterator[Dict[str, Any]]:
@@ -173,10 +180,11 @@ def read_folder(folder: Path) -> Iterator[Dict[str, Any]]:
     traces = sorted((folder / "traces").glob("case-3[12].*.jsonl"))
     if not traces:
         raise UnreadableRun(f"{folder.name}: no trace of case 31 or 32")
+    cases = json.loads(EVALS_PATH.read_text(encoding="utf-8"))["evals"]
     for path in traces:
         trace = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-        start = starting_files(path.name.split(".", 1)[0])
-        check_against_kept(folder, path.stem, files_left(start, list(calls_of(trace))), manifest)
+        start = files_of_case(cases, path.name.split(".", 1)[0])
+        check_same(path.stem, kept_files(folder, path.stem, manifest), files_left(start, calls_of(trace)))
         yield {"folder": folder.name, "run": path.stem, **report(trace, start)}
 
 
