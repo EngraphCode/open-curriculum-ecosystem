@@ -1214,3 +1214,10 @@ One lane, one day, several compactions. One instance each, unless a count is giv
   whether there is any job card at all. No case held a job card beside such a proof of another plan. What it changes: in
   each half of a `UNION`, bind every variable that its filters speak of, and give a filter that lets one level pass a case
   in which that level stands beside the plan that must still be told.
+
+## 2026-12-27: which new cases failed before the cure
+
+- **Two reviewers who only read gave two different lists of the new cases that passed before the cure.** One short program
+  settled it: the program, the ontology and the queries of the old checkout, with the case files of the new one. A case that
+  was only changed belongs in the list too, and each list by reading had left one out. What it changes: a sentence such
+  as "seen to fail first" is written from such a run of the final cases, and run again when a case or a message changes.
