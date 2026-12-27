@@ -33,11 +33,8 @@ refused every push from one computer.
 - **Every build script and gate command treats a warning as fatal,** in its own settings. The test run fails in CI on any test that
   prints a `console.warn`.
 - **Whatever gives a pass or a fail is a check:** lints, types, tests, builds, validators, schemas, hooks, CI jobs, the analysis of Sonar
-  and CodeQL, and what monitoring asserts of the live apps. A size limit that a program refuses on is a check like
-  any other: so it is, among others, for the plans under `tiers/`, for a skill's main file and its description, and for the
-  components that agent definitions share. The limit of an agent definition itself is only printed so far: keep to it all the
-  same. The fitness limits of our other texts are signals for attention. No size limit is raised to make a warning or a
-  refusal go.
+  and CodeQL, and what monitoring asserts of the live apps. The size limits of our own texts are signals for attention, and are not
+  raised to make a warning go.
 - **A judgement on the whole repository,** such as unused code, a dead file or two things to join, is made on the default branch and
   not on yours: what uses the thing may stand on another branch that is not merged.
 - **Our own texts, source, settings and shared parts are inside each gate that fits them.** Archives, reference, third-party and
