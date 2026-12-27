@@ -56,7 +56,7 @@ It goes on a card because they are not notified of a question written in a messa
 no card is raised, since it would hold you until they are back, as a permission prompt would.
 
 - **One decision, in plain words that stand alone,** with your recommendation, the fact that decides it
-  and anything they might object to.
+  and anything they might object to, marked as our guess.
 - **An act or a sign-in goes on a card too**, and so does what does not block you. You owe one when
   your message says "your call", "shall I" or "say the word", or lays two paths before them.
 - **Each choice is an act, with what it costs.** Say which lens left it open, or why it is theirs, and
@@ -65,6 +65,8 @@ no card is raised, since it would hold you until they are back, as a permission 
   leave it. Neither answer lets you run it.
 - **An open question** has likely answers, and room for their own. More questions than one card holds
   go on one card after another.
+- **When you record the answer, keep three things apart:** what they typed, in their exact words; what
+  they chose, which is their decision in our words; and what only we concluded.
 - **Name once what only they can give**, and set no watch that only their act can end. Settle every other condition
   meanwhile.
 - **When a wait becomes theirs** (a review, their word for a merge, their yes to a plan or a design), put it on a card

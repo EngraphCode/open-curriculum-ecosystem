@@ -95,9 +95,15 @@ a judgement. The page below makes them visible; it does not make them.
      to reach it stops, and goes to them.
 5. **Run once, as designed.** Report the one comparison first, to the
    human engineer too: they hear of every trial with its result. Then
-   stop, whatever the result. No answer is a result: do not rerun bigger, add arms or change the measure. Read the outputs, and
-   report what you see as observation, never as a result. A further
-   experiment is a new page.
+   stop, whatever the result. No answer is a result: do not rerun bigger,
+   add arms or change the measure. A further experiment is a new page.
+   - Read the outputs, and report what you see as observation, never as a
+     result.
+   - Read each thing that was missed, and not only how many: two arms with
+     one score can miss different things, and one of those may be the
+     thing that matters.
+   - When somebody whom we instructed goes wrong, look first at what we
+     told them.
 
 ## Done When
 

@@ -75,8 +75,8 @@ The goal is `complete` only when all six are verified in the current session, ov
    ([`step-7.md`](step-7.md), 7b.1). The only entry that may stand is a question the owner keeps open, live, in this
    pass. It gets no disposition.
 3. **Every split, child, dated or renamed buffer file is counted.** Its name does not make it something else.
-4. **The other sources that `graduate` names are accounted for, where in scope:** Claude's and Codex's memory, plans
-   outside the repository, drift in entry points, named comms evidence, and any rescue set, with its plan's workstream
+4. **The other sources that `graduate` names are accounted for, where in scope:** letters and experience files written
+   since the last pass, Claude's and Codex's memory, plans outside the repository, drift in entry points, named comms evidence, and any rescue set, with its plan's workstream
    completed ([`buffers.md`](buffers.md)).
 5. **Every item is `graduated`, `duplicate` or `rejected`.** There is no fourth. (A question answered or re-homed counts
    as `graduated`, and one withdrawn as `rejected`.) `carried-forward`, "left live", "not now", "trigger not fired" and

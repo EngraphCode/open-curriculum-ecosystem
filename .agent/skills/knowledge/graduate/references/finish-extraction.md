@@ -10,7 +10,9 @@ It is finished when all four hold:
 
 1. **Every source in scope is listed.** Any kind of source left out is named, with the reason. In a dedicated pass the
    owner's measure sets the scope ([`until-done.md`](until-done.md)). In a `session-completion` pass the scope is the
-   sources that hold the session's fresh learning, and the buffers left out are named. Each source also says whether it
+   sources that hold the session's fresh learning, and the buffers left out are named. In both
+   modes the letters and the experience files written since the last pass are a source: their folder is the one that the
+   project's own instructions name, and the close-out says which were read. Each source also says whether it
    can vanish, and when, since some tools delete their own logs: copy what would go first somewhere private before you
    read anything else.
 2. **Every source has been read,** and a script has checked that each has a verdict: it holds lessons, it holds none, or
