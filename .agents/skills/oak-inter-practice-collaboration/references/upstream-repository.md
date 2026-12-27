@@ -6,8 +6,8 @@ Read this before you read or write anything of the upstream, or of its organisat
   in the repository or in any other system of its organisation. A comment there cannot be taken back.
 - **Read there only what they have opened.**
 - **Here the upstream is Oak. What is open and what is closed now** is in the instructions that this computer gives you at the start. Read it there each time, and
-  do not copy it into a skill: it is a present state, and it changes. If you find nothing there for another organisation, take
-  its systems as closed to you, its public web pages apart, and ask.
+  do not copy it into a skill: it is a present state, and it changes. If you find nothing there for the organisation that
+  this repository was forked from, take its systems as closed to you, its public web pages apart, and ask.
 - **Only they can open another organisation's repositories.** Ask once, with all such requests together. Where they have not, its
   private ones are closed: check the visibility of one by itself, and read the answer before you read the repository. Never
   send the check together with the act that it permits.

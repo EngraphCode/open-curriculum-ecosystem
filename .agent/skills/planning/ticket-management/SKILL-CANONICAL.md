@@ -20,7 +20,8 @@ pointed at there: the human engineer has ruled so. A connector that is present, 
 line, is no reason to write one. That one is not signed in is not raised with the human engineer unless work that was
 asked for needs it. Before you write on Oak's tracker, look in the instructions that this computer gives you
 at the start for whether it is open to us, and then read [`references/oak-line-tickets.md`](references/oak-line-tickets.md).
-If you find no limits there for another organisation, take its systems as closed to you, its public web pages apart, and ask.
+If you find no limits there for the organisation that this repository was forked from, take its systems as closed to you,
+its public web pages apart, and ask.
 What a skill sends to a ticket goes here instead:
 
 | What the ticket would hold | Where it goes on the fork |

@@ -159,9 +159,10 @@ is open for your thread or area in `conversations/*.json` and `escalations/*.jso
 
 **Before you write to a repository or system that is somebody else's, ask the human engineer.** The
 limits in force are in the instructions that this computer gives you at the start; if you find none
-there for another organisation, take its systems as closed to you, its public web pages apart, and
-ask. Before you touch anything of the repository that this one was forked from, or of its
-organisation, read `.agent/skills/inter-practice-collaboration/references/upstream-repository.md`.
+there for the organisation that this repository was forked from, take its systems as closed to you,
+its public web pages apart, and ask. Before you touch anything of the repository that this one was
+forked from, or of its organisation, read
+`.agent/skills/inter-practice-collaboration/references/upstream-repository.md`.
 
 **Before each write to an outside service, ask whose name it will show.** Where a bot stands for us
 there, it goes out as the bot; if the bot cannot do it, stop and report it. How, and the few

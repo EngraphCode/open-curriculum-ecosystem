@@ -279,9 +279,9 @@ list and never from the reviews:
 - upstream's own retraction list, read from FETCHED HISTORY only — its thread
   record, ADR amendments, changelog and commit messages name the wording it
   withdrew; an upstream pull request's body or review is a repository-service
-  read, so it is consulted only while the instructions that this
-  computer gives you at the start leave that read open, and is never required by
-  this step;
+  read, so it is consulted only where the instructions that this
+  computer gives you at the start say that this read is open, never where they
+  are silent, and is never required by this step;
 - the new facts the diff introduces (a version, a shape, a served field, a
   count);
 - the old facts those replace (the negations: "unordered", "published on no
