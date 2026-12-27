@@ -8,8 +8,9 @@
  * closed: a gate whose git read failed checked nothing, so it fails rather
  * than pass, and a check refuses a tracked file the working tree has lost
  * ({@link planUnlessLost}). Its files run in chunks within the host's
- * {@link argvBudgetBytes}, one run after another, and the gate fails if any
- * chunk fails.
+ * {@link argvBudgetBytes}. A check starts up to {@link CHECKS_AT_ONCE} runs side
+ * by side; a repair makes one run after another. The gate waits for every run
+ * and fails if any of them fails.
  *
  * @packageDocumentation
  */
@@ -70,15 +71,37 @@ function argvBudgetBytes(platform: NodeJS.Platform): number {
   return platform === 'win32' ? 12 * 1024 : 256 * 1024;
 }
 
-/** Run each planned `pnpm` argv in order, one after another, collecting each exit status. */
-async function runInSequence(
+/** The most runs a check has going at the same time. */
+const CHECKS_AT_ONCE = 4;
+
+/**
+ * A repair's runs write: prettier's all write one cache file, so two at the
+ * same time would lose each other's entries.
+ */
+const REPAIRS_AT_ONCE = 1;
+
+/**
+ * Run each planned `pnpm` argv, up to `atOnce` at the same time, and give every
+ * exit status in the order of the runs, whichever ended first.
+ *
+ * @remarks
+ * Each lane takes the next run from the one shared iterator until none is left,
+ * so every run is made once. A run that never reported a status counts as failed.
+ */
+async function runUpTo(
+  atOnce: number,
   runtime: RepoCheckRuntime,
   runs: readonly (readonly string[])[],
 ): Promise<readonly number[]> {
-  return runs.reduce<Promise<readonly number[]>>(
-    async (prior, args) => [...(await prior), await runtime.runInherited('pnpm', args)],
-    Promise.resolve([]),
-  );
+  const statuses = runs.map(() => 1);
+  const waiting = runs.entries();
+  const lane = async (): Promise<void> => {
+    for (const [index, args] of waiting) {
+      statuses[index] = await runtime.runInherited('pnpm', args);
+    }
+  };
+  await Promise.all(Array.from({ length: atOnce }, lane));
+  return statuses;
 }
 
 /** A gate's planned `pnpm` runs, or why it refuses to run. */
@@ -115,6 +138,7 @@ function planUnlessLost(lost: readonly string[], plan: () => GatePlan): GatePlan
 async function runTrackedGate(
   runtime: RepoCheckRuntime,
   label: string,
+  atOnce: number,
   plan: (reading: TrackedTreeReading) => GatePlan,
 ): Promise<number> {
   const reading = readTrackedTreeResult(runtime);
@@ -131,7 +155,7 @@ async function runTrackedGate(
     writeLine(`repo-check ${label}: no files`);
     return 0;
   }
-  return combinedExitCode(await runInSequence(runtime, runs.value));
+  return combinedExitCode(await runUpTo(atOnce, runtime, runs.value));
 }
 
 /** prettier over every tracked file (the root gate and its repair). */
@@ -140,7 +164,8 @@ export async function runPrettierTracked(
   runtime: RepoCheckRuntime = defaultRuntime,
   platform: NodeJS.Platform = process.platform,
 ): Promise<number> {
-  return runTrackedGate(runtime, 'prettier-tracked', (reading) => {
+  const atOnce = mode === 'check' ? CHECKS_AT_ONCE : REPAIRS_AT_ONCE;
+  return runTrackedGate(runtime, 'prettier-tracked', atOnce, (reading) => {
     const runs = (): GatePlan => ok(trackedPrettierRuns(mode, reading, argvBudgetBytes(platform)));
     return mode === 'check' ? planUnlessLost(unstagedLoss(reading), runs) : runs();
   });
@@ -155,7 +180,8 @@ export async function runMarkdownlintTracked(
   runtime: RepoCheckRuntime = defaultRuntime,
   platform: NodeJS.Platform = process.platform,
 ): Promise<number> {
-  return runTrackedGate(runtime, 'markdownlint-tracked', (reading) => {
+  const atOnce = mode === 'check' ? CHECKS_AT_ONCE : REPAIRS_AT_ONCE;
+  return runTrackedGate(runtime, 'markdownlint-tracked', atOnce, (reading) => {
     const runs = (): GatePlan => {
       const globbed = globSignificantPaths(markdownOnly(trackedCheckFiles(reading)));
       return globbed.length > 0

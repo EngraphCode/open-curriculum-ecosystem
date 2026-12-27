@@ -26,7 +26,7 @@ function runtimeOver(input: {
   readonly gone?: string;
   readonly stage?: string;
   readonly statuses?: readonly number[];
-  readonly host?: (args: readonly string[]) => number;
+  readonly host?: (args: readonly string[]) => number | Promise<number>;
 }): RepoCheckRuntime {
   const statuses = [...(input.statuses ?? [])];
   return {
@@ -36,7 +36,7 @@ function runtimeOver(input: {
       }
       return args[0] === 'diff-files' ? passed(input.gone ?? '') : input.tracked;
     },
-    runInherited: (_command, args) => Promise.resolve(input.host?.(args) ?? statuses.shift() ?? 0),
+    runInherited: async (_command, args) => input.host?.(args) ?? statuses.shift() ?? 0,
   };
 }
 
@@ -61,6 +61,92 @@ function windowsHost(args: readonly string[]): number {
   const units = args.reduce((sum, arg) => sum + arg.length + 1 + (/\s/u.test(arg) ? 2 : 0), 1024);
   return units > 32_767 ? 1 : 0;
 }
+
+/** Six thousand hundred-byte paths, which overflow a POSIX host's budget into three runs. */
+const threeRuns = passed(largeListing(6000));
+
+/**
+ * A host on which no run ends before all three have started. Run `failing`
+ * exits 1 and the others 0, and the runs end in the order of `ending`.
+ */
+function hostWhereRunsOverlap(failing: number | undefined, ending: readonly number[]) {
+  const ends: ((status: number) => void)[] = [];
+  return runtimeOver({
+    tracked: threeRuns,
+    host: () =>
+      new Promise<number>((end) => {
+        ends.push(end);
+        if (ends.length === ending.length) {
+          ending.forEach((run) => ends[run]?.(run === failing ? 1 : 0));
+        }
+      }),
+  });
+}
+
+/** A host that fails every run started while `limit` others are still going. */
+function hostWithRoomFor(limit: number, tracked: RepoCheckCommandResult): RepoCheckRuntime {
+  let going = 0;
+  return runtimeOver({
+    tracked,
+    host: async () => {
+      going += 1;
+      const status = going > limit ? 1 : 0;
+      await Promise.resolve();
+      going -= 1;
+      return status;
+    },
+  });
+}
+
+describe('the runs of a check, side by side', () => {
+  it.each([
+    { failing: 0, ending: [0, 1, 2] },
+    { failing: 0, ending: [2, 1, 0] },
+    { failing: 1, ending: [1, 0, 2] },
+    { failing: 1, ending: [2, 0, 1] },
+    { failing: 2, ending: [2, 1, 0] },
+    { failing: 2, ending: [0, 1, 2] },
+  ])(
+    'fail the gate when run $failing fails and the runs end in the order $ending',
+    async ({ failing, ending }) => {
+      const markdown = hostWhereRunsOverlap(failing, ending);
+      await expect(runMarkdownlintTracked('check', markdown, 'linux')).resolves.toBe(1);
+      const format = hostWhereRunsOverlap(failing, ending);
+      await expect(runPrettierTracked('check', format, 'linux')).resolves.toBe(1);
+    },
+  );
+
+  it('pass the gate when every one of them passes', async () => {
+    const markdown = hostWhereRunsOverlap(undefined, [2, 0, 1]);
+    await expect(runMarkdownlintTracked('check', markdown, 'linux')).resolves.toBe(0);
+    const format = hostWhereRunsOverlap(undefined, [2, 0, 1]);
+    await expect(runPrettierTracked('check', format, 'linux')).resolves.toBe(0);
+  });
+
+  it('are four at most, and a run that waited for its turn still fails the gate', async () => {
+    // Twelve thousand hundred-byte paths make five runs.
+    const fiveRuns = passed(largeListing(12_000));
+    await expect(runPrettierTracked('check', hostWithRoomFor(4, fiveRuns), 'linux')).resolves.toBe(
+      0,
+    );
+    await expect(
+      runPrettierTracked(
+        'check',
+        runtimeOver({ tracked: fiveRuns, statuses: [0, 0, 0, 0, 1] }),
+        'linux',
+      ),
+    ).resolves.toBe(1);
+  });
+
+  it('are one at a time in a repair, whose runs would write one cache file together', async () => {
+    await expect(runPrettierTracked('write', hostWithRoomFor(1, threeRuns), 'linux')).resolves.toBe(
+      0,
+    );
+    await expect(
+      runMarkdownlintTracked('fix', hostWithRoomFor(1, threeRuns), 'linux'),
+    ).resolves.toBe(0);
+  });
+});
 
 describe('the tracked gates', () => {
   it('fail when git cannot list the tracked tree, whatever the tools would say', async () => {
