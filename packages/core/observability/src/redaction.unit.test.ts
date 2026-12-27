@@ -185,6 +185,14 @@ describe('e-mail addresses', () => {
     ],
     ['josé@exämple.org', '[redacted-email]'],
     ['a@example.org,b@example.org', '[redacted-email],[redacted-email]'],
+    ['/healthz?e=jane@example.org%20john@example.org', '/healthz?e=[redacted-email]'],
+    ['/a?to=jane@example.org%2Cjohn%40example.org&safe=1', '/a?to=[redacted-email]&safe=1'],
+    ['q=jane@example.org+john@example.org+ann@example.org', 'q=[redacted-email]'],
+    ['jane@example.org%0Ajohn@example.org', '[redacted-email]'],
+    ['jane@example.org_john@example.org', '[redacted-email]'],
+    ["jane@example.org'john@example.org", '[redacted-email]'],
+    ['/a?next=%2Fa%3Fe%3Djane%2540example.org', '/a?next=[redacted-email]'],
+    ['/a?next=%2Fa%3Fe%3Djane%252540example.org', '/a?next=[redacted-email]'],
   ])('replaces each whole address in %s', (text, expected) => {
     expect(redactTelemetryValue(text)).toBe(expected);
   });
