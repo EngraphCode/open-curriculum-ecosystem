@@ -31,6 +31,14 @@ function baseOf(
       );
 }
 
+/** The platform a variant names and its base does not: its adapter there would carry nothing of the base. */
+function platformIssue({ platforms }: DeclaredVariant, base: SubagentVariant): string | undefined {
+  const foreign = platforms.find((platform) => !base.platforms.includes(platform));
+  return foreign === undefined
+    ? undefined
+    : `platforms: "${base.name}" has no ${foreign} adapter to extend`;
+}
+
 /** What a base lacks that an addition needs: with nothing to add to, the addition would replace a default. */
 function additionIssue(
   { platforms }: DeclaredVariant,
@@ -55,7 +63,10 @@ function joined(base: string | undefined, added: string | undefined, by: string)
   return base === undefined || added === undefined ? (base ?? added) : `${base}${by}${added}`;
 }
 
-/** The variant whole: its own name, description, title and platforms over its base's fields. */
+/**
+ * The variant whole: its own name, description, title and platforms over its base's fields. The base's
+ * Codex description goes, since it would stand there in place of the variant's own.
+ */
 function extended(
   { name, platforms, description, title }: DeclaredVariant,
   { capability, claude, codex }: SubagentVariant,
@@ -75,7 +86,7 @@ function extended(
         }
       : undefined,
     codex: platforms.includes('codex')
-      ? { ...codex, note: joined(codex?.note, note, '\n\n') }
+      ? { ...codex, description: undefined, note: joined(codex?.note, note, '\n\n') }
       : undefined,
   };
 }
@@ -102,7 +113,7 @@ export function withExtensionsResolved(
       return err(`${at}${base.error}`);
     }
     const adds = variant.adds ?? {};
-    const issue = additionIssue(variant, base.value, adds);
+    const issue = platformIssue(variant, base.value) ?? additionIssue(variant, base.value, adds);
     if (issue !== undefined) {
       return err(`${at}${issue}`);
     }

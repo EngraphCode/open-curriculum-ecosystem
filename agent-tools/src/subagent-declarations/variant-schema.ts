@@ -8,7 +8,7 @@
 import { z } from 'zod';
 
 import { capability } from './capabilities.js';
-import { variantClaudeFields } from './claude-fields.js';
+import { toolNames, variantClaudeFields, ZERO_TOOLS } from './claude-fields.js';
 import { line, platform, prose } from './declaration-scalars.js';
 
 /**
@@ -32,7 +32,12 @@ export const ADAPTER_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const additions = z
   .object({
     /** Claude tools, comma-joined, listed after those of the base. */
-    tools: line.optional(),
+    tools: line
+      .refine(
+        (tools) => !toolNames(tools).some((name) => name === ZERO_TOOLS || name === 'inherit'),
+        `names tools to add; ${ZERO_TOOLS} and inherit are words for a whole list`,
+      )
+      .optional(),
     /** Closing prose, a paragraph after the note of the base. */
     note: prose.note,
   })

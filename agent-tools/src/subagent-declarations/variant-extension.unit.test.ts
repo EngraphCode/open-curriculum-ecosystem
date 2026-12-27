@@ -74,12 +74,12 @@ describe('a variant that extends another', () => {
     }
   });
 
-  it('takes the note of its base on each platform it names, and its own after it', () => {
+  it('takes the note of its base on each platform it names, with its own after it, and shows its own description there', () => {
     const adapters = rendered(pilot, { ...leadPilot, platforms: ['claude', 'codex'] });
 
-    expect(adapters.get('.codex/agents/lead-pilot.toml')).toContain(
-      'Fly on Codex.\n\nLead the others.\n',
-    );
+    const lead = adapters.get('.codex/agents/lead-pilot.toml');
+    expect(lead).toContain('Fly on Codex.\n\nLead the others.\n');
+    expect(lead).toContain('description = "Leads."\n');
   });
 
   it('may stand before its base', () => {
@@ -101,6 +101,20 @@ describe('a variant that extends another', () => {
     );
     expect(unwrapErr(parsePilots(pilot, { ...leadPilot, extends: 'lead-pilot' }))).toMatch(
       /^pilot: variants\.1\.extends: "lead-pilot" itself extends another/u,
+    );
+  });
+
+  it('is refused on a platform that its base has no adapter for, also where it adds nothing', () => {
+    const onClaude = { ...pilot, platforms: ['claude'], codex: undefined };
+    const bare = { ...leadPilot, platforms: ['claude', 'codex'], adds: undefined };
+    expect(unwrapErr(parsePilots(onClaude, bare))).toBe(
+      'pilot: variants.1.platforms: "pilot" has no codex adapter to extend',
+    );
+  });
+
+  it.each(['none', 'inherit', 'Read, none'])('is refused where it adds the tools `%s`', (tools) => {
+    expect(unwrapErr(parsePilots(pilot, { ...leadPilot, adds: { tools } }))).toMatch(
+      /^pilot: variants\.1\.adds\.tools: /u,
     );
   });
 
