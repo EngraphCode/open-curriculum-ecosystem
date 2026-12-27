@@ -219,7 +219,7 @@ that looks for the place passes over a path that is wrong, so that a person is t
 
 ## Who gains, when, and what they can then do
 
-A delivery plan, a work plan and a job card say why, who, when, impact and value in the text of its page, and in no field. `plan:why` and `plan:impact`
+A plan of any of the six levels says why, who, when, impact and value in the text of its page, and in no field. So does the first vision of a new repository. `plan:why` and `plan:impact`
 are the texts under `## Why` and `## Impact`. Under `## Who gains` the program reads each entry as a `plan:Gain`, which the plan
 has by `plan:hasGain`, today and in `plan:onMain`. A gain has its `plan:who`, `plan:when` and `plan:value`, and one of `plan:happened` and `plan:notYet`.
 
@@ -231,11 +231,13 @@ its order. The address of a gain ends in its place on the page, so a message tha
 A plan with neither `Why` nor `Impact` is of the older form, and the shapes pass over it. `new-plan-says-five` refuses that form where the
 main branch does not have the plan in it, so no plan comes in the older form or goes back to it. A delivery plan that was only `named` there is refused too, once it is written out or started. A repair is held by its level as any other plan is.
 
+`The change wanted` and `For whom` are out of use, by `owl:deprecated`: no template prints them, and only an initiative of the older form has them. `Impact` and `Who gains` stand in their place.
+
 `five-not-answered` refuses a text that holds the place of an answer. It reads the words of the form from the messages of the shapes, so a message that shows the form
 keeps its spelling: `` `- **When:** the situation` ``, or a sentence that opens with ``Under `## Why`, write``. A case goes red when the words can no longer be found.
 Its list of words is matched word by word: `TBD, TODO` is refused, and one word that is not on the list lets a text pass. A number is such a word.
 
-`five-say-five` compares the five with each other, and `five-say-other-text` compares each of them, and `Happened` and `Not yet`, with the paragraph under the title, with `Intent` and with `Job`. These three, and `plan-gain-not-read`, pass over a plan of the older form.
+`five-say-five` compares the five with each other, and `five-say-other-text` compares each of them, and `Happened` and `Not yet`, with the paragraph under the title, and with `The vision`, `Outcome`, `Intent` or `Job`. These three, and `plan-gain-not-read`, pass over a plan of the older form.
 
 ## Which files a job card speaks of
 

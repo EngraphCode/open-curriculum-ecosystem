@@ -58,7 +58,7 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
-              "from": "version: 01a2b279-c1e3-7905-8703-bdb00e52e3a2\n",
+              "from": "version: 01a2b929-0c4e-76d4-846b-598d11b180e8\n",
               "to": ""
             },
             {
@@ -72,7 +72,7 @@
         [
           {
             "in": "example/work-plans/list.md",
-            "from": "version: 01a2b279-c1e3-7905-8703-bdb00e52e3a2\n",
+            "from": "version: 01a2b929-0c4e-76d4-846b-598d11b180e8\n",
             "to": ""
           }
         ]
@@ -225,6 +225,42 @@
               "to": ""
             }
           ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "## Why\n\nEvery shed on the street holds tools that stand idle, while next door somebody buys the same ones.\n\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Why\n\nHouseholds spend money on tools that they use once, and then have nowhere to keep them.\n\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "## Why\n\nThe library has tools and no loans yet, so nobody knows whether a street will share.\n\n",
+              "to": ""
+            }
+          ]
         }
       ],
       "twins": [
@@ -256,6 +292,27 @@
           {
             "in": "example/job-cards/which-names.md",
             "from": "Two entries in the list may be one tool, and no program can tell.",
+            "to": "Something else, in other words."
+          }
+        ],
+        [
+          {
+            "in": "example/planning-vision.md",
+            "from": "Every shed on the street holds tools that stand idle, while next door somebody buys the same ones.",
+            "to": "Something else, in other words."
+          }
+        ],
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "Households spend money on tools that they use once, and then have nowhere to keep them.",
+            "to": "Something else, in other words."
+          }
+        ],
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "The library has tools and no loans yet, so nobody knows whether a street will share.",
             "to": "Something else, in other words."
           }
         ]
@@ -382,6 +439,42 @@
               "to": ""
             }
           ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "\n## Impact\n\nThe street buys less and throws away less, and its people know each other.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Impact\n\nNeighbours look in the library before they look in a shop.\n\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "\n## Impact\n\nNeighbours see that tools come back, and lend more of their own.\n",
+              "to": ""
+            }
+          ]
         }
       ],
       "twins": [
@@ -413,6 +506,27 @@
           {
             "in": "example/job-cards/which-names.md",
             "from": "Households trust the list, since what it says is on the shelf.",
+            "to": "Something else, in other words."
+          }
+        ],
+        [
+          {
+            "in": "example/planning-vision.md",
+            "from": "The street buys less and throws away less, and its people know each other.",
+            "to": "Something else, in other words."
+          }
+        ],
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "Neighbours look in the library before they look in a shop.",
+            "to": "Something else, in other words."
+          }
+        ],
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "Neighbours see that tools come back, and lend more of their own.",
             "to": "Something else, in other words."
           }
         ]
@@ -507,6 +621,51 @@
           "also": [
             "plan-gain-not-read at example/job-cards/which-names.md"
           ]
+        },
+        {
+          "at": [
+            "example/planning-vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/planning-vision.md",
+              "from": "- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n",
+              "to": "- A household can borrow a tool.\n"
+            }
+          ],
+          "also": [
+            "plan-gain-not-read at example/planning-vision.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+              "to": "- A household can borrow a tool.\n"
+            }
+          ],
+          "also": [
+            "plan-gain-not-read at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n",
+              "to": "- A household can borrow a tool.\n"
+            }
+          ],
+          "also": [
+            "plan-gain-not-read at example/strategic-plans/first-loans.md"
+          ]
         }
       ],
       "twins": [
@@ -540,6 +699,27 @@
             "in": "example/job-cards/which-names.md",
             "from": "- **The one who writes the list**\n  - **When:** They have two names before them, and do not know whether it is one tool.\n  - **Value:** Write each tool down once.\n  - **Happened:** The list of last spring held one drill twice.\n",
             "to": "- **The one who writes the list**\n  - **When:** They have two names before them, and do not know whether it is one tool.\n  - **Value:** Write each tool down once.\n  - **Happened:** The list of last spring held one drill twice.\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/planning-vision.md",
+            "from": "- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n",
+            "to": "- **A household that owns few tools**\n  - **When:** Something breaks at home in the evening, when the shops are shut.\n  - **Value:** Borrow the right tool on the same day.\n  - **Happened:** In March one family waited four days for a ladder.\n- **A neighbour with two saws**\n  - **When:** They clear out their shed.\n  - **Value:** Lend one of them, and get it back.\n  - **Not yet:** The library is new.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+            "to": "- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n- **A neighbour with two saws**\n  - **When:** They clear out their shed.\n  - **Value:** Lend one of them, and get it back.\n  - **Not yet:** The library is new.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n",
+            "to": "- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n- **A neighbour with two saws**\n  - **When:** They clear out their shed.\n  - **Value:** Lend one of them, and get it back.\n  - **Not yet:** The library is new.\n"
           }
         ]
       ]

@@ -12,6 +12,7 @@ import { PLAN, RULE_BASE } from '../vocabulary.js';
 import { templateEntries } from './template-entries.js';
 
 const PREFIXES = `
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix plan: <${PLAN}> .
 @prefix rule: <${RULE_BASE}> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -319,6 +320,19 @@ describe('the entries of a template', () => {
         },
       ]),
     );
+  });
+
+  it('leave out a term that is out of use', () => {
+    const ontology = ontologyOf(
+      `${TITLE_TERMS} plan:mood skos:definition "How it reads."@en ; owl:deprecated true .`,
+      `${TITLE_LIST.replace('( plan:title )', '( plan:title plan:mood )')}${TITLE_RULE}`,
+      TITLE_WORDS,
+    );
+
+    const without = ontologyOf(TITLE_TERMS, `${TITLE_LIST}${TITLE_RULE}`, TITLE_WORDS);
+
+    expect(templateEntries(ontology)).toStrictEqual(templateEntries(without));
+    expect(templateEntries(ontology).ok).toBe(true);
   });
 
   it('have the values of a closed list, in the order of their words in the context', () => {

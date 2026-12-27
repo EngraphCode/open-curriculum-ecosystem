@@ -41,10 +41,10 @@ const QUESTIONS = {
     OPTIONAL { ?tier skos:scopeNote ?note }
     OPTIONAL { ?shape sh:targetClass ?tier ; sh:closed true }
   } ORDER BY ?tier`,
-  /** What each closed shape allows, in the order of its list: a cell has as many before it as its place. */
+  /** What each closed shape allows and is in use, in the order of its list: a cell has as many before it as its place. */
   members: `SELECT ?shape ?term (COUNT(?before) AS ?at) {
-    ?shape sh:closed true ; sh:ignoredProperties ?list .
-    ?list rdf:rest* ?before . ?before rdf:rest* ?cell . ?cell rdf:first ?term
+    ?shape sh:closed true ; sh:ignoredProperties ?list . ?list rdf:rest* ?before . ?before rdf:rest* ?cell .
+    ?cell rdf:first ?term . FILTER NOT EXISTS { ?term <http://www.w3.org/2002/07/owl#deprecated> true }
   } GROUP BY ?shape ?cell ?term ORDER BY ?shape ?at`,
   /** What is said of each term that a closed shape allows. */
   terms: `SELECT DISTINCT ?term ?definition ?example ?isSection {

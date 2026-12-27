@@ -5,8 +5,6 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  VALUES ?level { plan:DeliveryPlan plan:WorkPlan plan:JobCard }
-  ?subject a ?level .
   ?subject plan:gainNotRead ?line .
   FILTER EXISTS { ?subject plan:why|plan:impact ?said }
   BIND(sh:Violation AS ?severity)

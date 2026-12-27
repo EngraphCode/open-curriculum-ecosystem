@@ -298,9 +298,12 @@
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "## Who gains\n\n- A household with no drill can hang a shelf.\n",
+              "from": "## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n",
               "to": ""
             }
+          ],
+          "also": [
+            "plan-gain at example/strategic-plans/first-loans.md"
           ]
         },
         {
@@ -310,9 +313,12 @@
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "## Who gains\n\n- A household with no drill can hang a shelf.\n",
+              "from": "## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n",
               "to": "## Who gains\n\n"
             }
+          ],
+          "also": [
+            "plan-gain at example/strategic-plans/first-loans.md"
           ]
         },
         {
@@ -322,9 +328,12 @@
           "changes": [
             {
               "in": "example/strategic-plans/first-loans.md",
-              "from": "## Who gains\n\n- A household with no drill can hang a shelf.\n",
+              "from": "## Who gains\n\n- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n",
               "to": "## Who gains\n\n<!-- to be written -->\n\n"
             }
+          ],
+          "also": [
+            "plan-gain at example/strategic-plans/first-loans.md"
           ]
         }
       ],
@@ -332,8 +341,8 @@
         [
           {
             "in": "example/strategic-plans/first-loans.md",
-            "from": "- A household with no drill",
-            "to": "- Any household with no drill"
+            "from": "- **A household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n",
+            "to": "- **Any household with no drill**\n  - **When:** They have a shelf to hang this weekend.\n  - **Value:** Hang the shelf with a drill that is not theirs.\n  - **Not yet:** Nothing can be borrowed today, and six households have asked.\n"
           }
         ]
       ]

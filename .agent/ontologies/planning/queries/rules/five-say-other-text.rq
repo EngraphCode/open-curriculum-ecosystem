@@ -1,4 +1,4 @@
-# Compares what a plan says beside the five with its why, its impact, and each part of an entry under `## Who gains`: the paragraph under the title, the text under `## Intent` and the text under `## Job`.
+# Compares what a plan says beside the five with its why, its impact, and each part of an entry under `## Who gains`: the paragraph under the title, and the text under `## The vision`, `## Outcome`, `## Intent` or `## Job`.
 # Only letters and digits count, and a capital is the same as a small letter. It is a comparison of whole texts, so two that share a fact pass.
 # A plan of the older form, with neither `## Why` nor `## Impact`, is passed over.
 PREFIX plan: <https://example.org/oce/planning#>
@@ -7,10 +7,12 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  VALUES ?level { plan:DeliveryPlan plan:WorkPlan plan:JobCard }
   ?subject a ?level .
+  ?level rdfs:subClassOf plan:Plan .
   FILTER EXISTS { ?subject plan:why|plan:impact ?said }
   VALUES (?beside ?place ?tells) {
+    (plan:theVision "`The vision`" "what the repository is for")
+    (plan:outcome "`Outcome`" "the one thing that the plan bets on")
     (plan:intent "`Intent`" "what will be there when the delivery is done")
     (plan:job "`Job`" "what is to be done")
     (plan:summary "the paragraph under the title" "what the change is, and how it will be done")

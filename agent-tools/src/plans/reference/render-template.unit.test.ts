@@ -116,7 +116,7 @@ agreed:
 
 <!--
 The title, the same as \`title\` above, letter for letter.
-Under it, one paragraph with no labels, about 80 words: the change, then why it matters, then how it will be done, about a sentence each. Write it for somebody who has nothing else open. No section below repeats it.
+Under it, one paragraph with no labels, about 80 words: the change, then how it will be done. Why it matters stands under \`## Why\`. Write it for somebody who has nothing else open. No section below repeats it.
 -->
 
 ## Why grow it
@@ -145,15 +145,6 @@ const BARE: TierEntries = {
 describe('the text of a template', () => {
   it('has every field with its words above it, then the opening, and then every heading', () => {
     expect(renderTemplate(GARDEN)).toBe(GARDEN_TEXT);
-  });
-
-  it('asks in the opening why the work matters only where no heading asks it', () => {
-    const asked = 'then why it matters, then how it will be done';
-    const text = renderTemplate({ ...BARE, headings: [{ ...WHY, word: 'Why' }] });
-
-    expect(renderTemplate(BARE)).toContain(asked);
-    expect(text).not.toContain(asked);
-    expect(text).toContain('Why it matters stands under `## Why`.');
   });
 
   it('has no line for a note that the tier does not have', () => {

@@ -1061,6 +1061,7 @@ plan:theVision a owl:DatatypeProperty ;
   rdfs:subPropertyOf plan:section .
 
 plan:theChangeWanted a owl:DatatypeProperty ;
+  owl:deprecated true ;
   dcterms:identifier "01a2ae99-3b9e-7de1-983b-e466ae4d6ceb" ;
   rdfs:label "The change wanted"@en ;
   skos:definition "The change wanted in the world."@en ;
@@ -1069,6 +1070,7 @@ plan:theChangeWanted a owl:DatatypeProperty ;
   rdfs:subPropertyOf plan:section .
 
 plan:forWhom a owl:DatatypeProperty ;
+  owl:deprecated true ;
   dcterms:identifier "01a2ae99-3b9e-76d0-9b14-98d7906493bd" ;
   rdfs:label "For whom"@en ;
   skos:definition "The people for whom it is wanted."@en ;
@@ -1096,7 +1098,7 @@ plan:whoGains a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9e-74a8-a78c-a6cda598072f" ;
   rdfs:label "Who gains"@en ;
   skos:definition "Each user, and what they can then do. Users include the people and the agents who work here."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
+  rdfs:domain plan:Plan ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
 
@@ -1120,7 +1122,7 @@ plan:why a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-792d-8924-e22f2c884d85" ;
   rdfs:label "Why"@en ;
   skos:definition "Why this work is done, for a reader who does not know. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
+  rdfs:domain plan:Plan ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
 
@@ -1128,7 +1130,7 @@ plan:impact a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-7b31-8084-c8405233d785" ;
   rdfs:label "Impact"@en ;
   skos:definition "What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
+  rdfs:domain plan:Plan ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
 
@@ -1137,7 +1139,7 @@ plan:impact a owl:DatatypeProperty ;
 plan:summary a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9f-7f10-940d-fc6ff55f2df1" ;
   rdfs:label "summary"@en ;
-  skos:definition "The text of the page between its title and its first section: the change, why it matters, and how it will be done. A delivery plan says why it matters under `Why`, and leaves it out here."@en ;
+  skos:definition "The text of the page between its title and its first section: the change, and how it will be done. Why it matters stands under `Why`."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:string .
 
@@ -1476,14 +1478,14 @@ plan:hasGain a owl:ObjectProperty ;
   dcterms:identifier "01a2b83a-2797-7f63-8723-c3c4ba097eeb" ;
   rdfs:label "has gain"@en ;
   skos:definition "An entry under `Who gains`. The program says it."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
+  rdfs:domain plan:Plan ;
   rdfs:range plan:Gain .
 
 plan:gainNotRead a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-7d95-854f-26d9c43b3cdf" ;
   rdfs:label "gain not read"@en ;
   skos:definition "A line under `Who gains` that belongs to no entry, as it was typed. The program says it."@en ;
-  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
+  rdfs:domain plan:Plan ;
   rdfs:range xsd:string .
 
 plan:who a owl:DatatypeProperty ;

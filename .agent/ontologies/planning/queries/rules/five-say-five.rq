@@ -9,8 +9,8 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  VALUES ?level { plan:DeliveryPlan plan:WorkPlan plan:JobCard }
   ?subject a ?level .
+  ?level rdfs:subClassOf plan:Plan .
   FILTER EXISTS { ?subject plan:why|plan:impact ?said }
   { ?subject plan:impact ?one . BIND(plan:impact AS ?first) }
   UNION { ?subject plan:hasGain ?gain . ?gain ?first ?one ; plan:who ?firstWho . FILTER(?first IN (plan:who, plan:when, plan:value)) }

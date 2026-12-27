@@ -1,4 +1,13 @@
 {
+  "steps": {
+    "the initiative is in the older form": [
+      {
+        "in": "example/initiatives/borrowing.md",
+        "from": "## Why\n\nHouseholds spend money on tools that they use once, and then have nowhere to keep them.\n\n## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n\n## Impact\n\nNeighbours look in the library before they look in a shop.\n\n",
+        "to": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n## For whom\n\nThe households of the street, those with no shed first.\n\n"
+      }
+    ]
+  },
   "cases": [
     {
       "rule": "initiative-serves",
@@ -213,9 +222,15 @@
           ],
           "changes": [
             {
+              "do": "the initiative is in the older form"
+            },
+            {
               "in": "example/initiatives/borrowing.md",
               "from": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n",
               "to": ""
+            },
+            {
+              "mainHeldThis": true
             }
           ]
         },
@@ -224,10 +239,34 @@
             "example/initiatives/borrowing.md"
           ],
           "changes": [
+            {
+              "do": "the initiative is in the older form"
+            },
             {
               "in": "example/initiatives/borrowing.md",
               "from": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n",
               "to": "## The change wanted\n\n"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "do": "the initiative is in the older form"
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n",
+              "to": "## The change wanted\n\n<!-- to be written -->\n\n"
+            },
+            {
+              "mainHeldThis": true
             }
           ]
         },
@@ -238,8 +277,8 @@
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
-              "from": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n",
-              "to": "## The change wanted\n\n<!-- to be written -->\n\n"
+              "from": "## How it would be seen",
+              "to": "## The change wanted\n\nNeighbours look in the library before they look in a shop.\n\n## How it would be seen"
             }
           ]
         }
@@ -247,11 +286,23 @@
       "twins": [
         [
           {
+            "do": "the initiative is in the older form"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
             "in": "example/initiatives/borrowing.md",
             "from": "Neighbours look in the library",
             "to": "Neighbours ask in the library"
+          },
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
           }
-        ]
+        ],
+        []
       ]
     },
     {
@@ -263,9 +314,15 @@
           ],
           "changes": [
             {
+              "do": "the initiative is in the older form"
+            },
+            {
               "in": "example/initiatives/borrowing.md",
               "from": "## For whom\n\nThe households of the street, those with no shed first.\n\n",
               "to": ""
+            },
+            {
+              "mainHeldThis": true
             }
           ]
         },
@@ -274,10 +331,34 @@
             "example/initiatives/borrowing.md"
           ],
           "changes": [
+            {
+              "do": "the initiative is in the older form"
+            },
             {
               "in": "example/initiatives/borrowing.md",
               "from": "## For whom\n\nThe households of the street, those with no shed first.\n\n",
               "to": "## For whom\n\n"
+            },
+            {
+              "mainHeldThis": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "do": "the initiative is in the older form"
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## For whom\n\nThe households of the street, those with no shed first.\n\n",
+              "to": "## For whom\n\n<!-- to be written -->\n\n"
+            },
+            {
+              "mainHeldThis": true
             }
           ]
         },
@@ -288,8 +369,97 @@
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
+              "from": "## How it would be seen",
+              "to": "## For whom\n\nThe households of the street, those with no shed first.\n\n## How it would be seen"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the initiative is in the older form"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "The households of the street",
+            "to": "All households of the street"
+          },
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          }
+        ],
+        []
+      ]
+    },
+    {
+      "rule": "initiative-section-who-gains",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-gain at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+              "to": "## Who gains\n\n"
+            }
+          ],
+          "also": [
+            "plan-gain at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "## Who gains\n\n- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+              "to": "## Who gains\n\n<!-- to be written -->\n\n"
+            }
+          ],
+          "also": [
+            "plan-gain at example/initiatives/borrowing.md"
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "do": "the initiative is in the older form"
+            },
+            {
+              "in": "example/initiatives/borrowing.md",
               "from": "## For whom\n\nThe households of the street, those with no shed first.\n\n",
-              "to": "## For whom\n\n<!-- to be written -->\n\n"
+              "to": "## For whom\n\nThe households of the street, those with no shed first.\n\n## Who gains\n\nAll.\n\n"
+            },
+            {
+              "mainHeldThis": true
             }
           ]
         }
@@ -298,8 +468,16 @@
         [
           {
             "in": "example/initiatives/borrowing.md",
-            "from": "The households of the street",
-            "to": "All households of the street"
+            "from": "- **A household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n",
+            "to": "- **Any household with no shed**\n  - **When:** They need a tool for one afternoon, and have no room to keep it.\n  - **Value:** Take the tool home, and bring it back the next day.\n  - **Happened:** Last summer five households bought the same hedge trimmer.\n"
+          }
+        ],
+        [
+          {
+            "do": "the initiative is in the older form"
+          },
+          {
+            "mainHeldThis": true
           }
         ]
       ]
@@ -400,8 +578,8 @@
           "changes": [
             {
               "in": "example/initiatives/borrowing.md",
-              "from": "## For whom",
-              "to": "## Who gains\n\nAll.\n\n## For whom"
+              "from": "## How it would be seen",
+              "to": "## Intent\n\nAll.\n\n## How it would be seen"
             }
           ]
         }
