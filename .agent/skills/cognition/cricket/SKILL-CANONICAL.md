@@ -48,10 +48,9 @@ The full panel runs on the seat's plan at seating and after each re-plan. The ow
 "NOTHING should be worked on without clear completion criteria, sizing, and an unambiguous and
 provable statement of how it provides ratified value."
 
-A plan node written at a compaction boundary inherits the boundary's fatigue shape: its first
-sketch can reproduce the very instrument that it is meant to replace. At the resume, before the
-owner reads it, have two Crickets in both stances read the sketch. They can name such a fault
-while it is still cheap to mend.
+A plan sketched just before a compaction is easily a tired one: it can rebuild the very instrument
+that it is meant to replace. When you resume, and before the owner reads it, have two Crickets, one
+in each stance, read the sketch. They can name such a fault while it is still cheap to mend.
 
 Between owner interactions, use event-driven boundaries rather than a bare timer. Also call the
 panel on demand when:
