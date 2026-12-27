@@ -23,7 +23,7 @@ Before the first plan of a new repository can be checked, that repository needs 
 - **A bet is taken one delivery plan at a time.** Only the next is written in full, and the later ones are only `named`. Each delivers something that people can use, or evidence that changes what is decided next. So a bet that fails is found early, with little built on it.
 - **A delivery plan says why, who, when, impact and value,** each once, in the text of its page and in no field. A new one that lacks any of them is refused, and so is one in which two of them say the same. So is one filled in with a word such as TBD, or with the words of the form. One that main has in the older form, with neither `## Why` nor `## Impact`, is left as it is while it is `named`, when it is dropped, and where its work had started there. Written out or started now, it needs the five.
   - **Why** stands under `## Why`: the reason for the work.
-  - **Who, when and value** stand together in each entry under `## Who gains`: somebody, the situation they are in, and what they can then do. The entry ends with a time when that happened, or with why it is expected. Nothing but entries stands there.
+  - **Who, when and value** stand together in each entry under `## Who gains`: somebody, the situation they are in, and what they can then do. The entry ends with a time when that happened, or with what makes the author expect that it will happen. Nothing but entries stands there.
   - **Impact** stands under `## Impact`: what changes because they can do it.
 
   ```markdown

@@ -1127,7 +1127,7 @@ plan:why a owl:DatatypeProperty ;
 plan:impact a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-7b31-8084-c8405233d785" ;
   rdfs:label "Impact"@en ;
-  skos:definition "What changes for people once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it."@en ;
+  skos:definition "What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it."@en ;
   rdfs:domain plan:DeliveryPlan ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
@@ -1517,7 +1517,7 @@ plan:happened a owl:DatatypeProperty ;
 plan:notYet a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-7003-8a1e-f03494a0a82f" ;
   rdfs:label "Not yet"@en ;
-  skos:definition "That nobody has been seen in that situation yet, and why it is expected."@en ;
+  skos:definition "That nobody has been seen in that situation yet, and what makes the author expect that it will happen."@en ;
   rdfs:domain plan:Gain ;
   rdfs:range xsd:string .
 

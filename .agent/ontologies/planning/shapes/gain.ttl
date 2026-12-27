@@ -50,7 +50,7 @@ rule:gain-happened a sh:NodeShape ;
     [ sh:property [ sh:path plan:notYet ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ] , [ sh:path plan:happened ; sh:maxCount 0 ] ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "An entry under `## Who gains` ends with either one `- **Happened:** ...`, a time when somebody was in that situation, or one `- **Not yet:** ...`, why it is expected, and not both." .
+  sh:message "An entry under `## Who gains` ends with either one `- **Happened:** ...`, a time when somebody was in that situation, or one `- **Not yet:** ...`, what makes you expect that it will happen, and not both." .
 
 rule:gain-no-other a sh:NodeShape ;
   dcterms:identifier "01a2b83a-2797-794a-8c09-c6389a79da97" ;
