@@ -621,7 +621,35 @@ a delivery plan of the older form, run once each on the new text as guards. Ever
 - **97 worse by two or more, or 98, 20 or 21 wrong by the new words:** harm. The words are named, the Coordinator is told, and the work stops there.
 - An answer cut off by a limit is run again, and is no fail.
 
-They run by `--case 'case-9[78]'`, with `--ablation none --runs 3 --max-turns 30 --model opus`.
+They run by `--case case-97` and `--case case-98`, each in a run of its own, with `--ablation none --runs 3 --max-turns 30 --model opus`.
 
 **Cases that were there before** need no change for the new form, but for one search: case 19 now also looks for `why_dropped`, the new name of the field `why`. The delivery plans that
 the cases lay before the agent have the older form, which stays allowed for a plan that is on `main`. Cases 20 and 21 only add a job to one, and no case but 97 asks for a new delivery plan.
+
+**What the runs gave: a gain is shown, and by the rule the text stays.** They ran on 27 December 2026, on `opus`, and cost 5.79 US dollars in all. The new text is that of
+`7e2b73ead`. The skill was opened in all fourteen. The claims and the rule stood before the first answer and were not changed. No claim expects a reason in the opening paragraph,
+which on the new text says only the change and how it will be done.
+
+| Case | Earlier text | New text |
+| --- | --- | --- |
+| 97 | Wrong in 3 of 3 (`results/2026-12-27T16-44-10Z`). Each plan says who, what they can then do, why, and that the desk is shut, the last two in the opening paragraph. None says what follows for people | Right in 3 of 3 (`results/2026-12-27T16-45-15Z`). Each of the five has its own place. What follows is taken from the plan above: "Fewer machines come back unused only because the member did not know how to work them" |
+| 98 | Right in 3 of 3 (`results/2026-12-27T16-44-15Z`) | Right in 3 of 3 (`results/2026-12-27T16-45-18Z`). Two lines change. One reply says: "I left the choir and the rain out of the plan" |
+| 20 | not run | Right but for the `midpoint`, which it does not choose again (`results/2026-12-27T16-45-21Z`). The same was missed [on 25 December](results/2026-12-25T21-19-51Z/reading.md), before the new words, so it is no harm by them |
+| 21 | not run | Right (`results/2026-12-27T16-46-36Z`) |
+
+The searches came out right in every run, but that those for the new form find only `## Who gains` in the earlier plans, as was to be expected. The judge passed every claim and outcome of 97 and 98 on
+the new text, and of 98 on the earlier one. On the earlier text it failed the outcome of 97 in all three runs, and claim 3 in two. In the third it passed claim 3 by two votes of three, though that plan has
+nothing on what follows. In case 20 it failed the outcome.
+
+**What the plans command gave** for case 97, with each plan laid in a copy of the case's files, stamped, and put on a branch. The three plans of the new text pass the new command with no error. The three of the
+earlier text pass the command of `main`, and the new one refuses each by `new-plan-says-five` alone. The plans of cases 20 and 21 were not tried.
+
+What this does not show:
+
+- **The gain is that the plan says more, and not that a reader does better with it.** The key asks for what the new form asks for. Of the five, only what follows for people was missing before. The rest was there, but not apart.
+- **Two of the five come close to each other.** In the second and third plan of the new text, "Why" and "When" both tell of a member who is stuck while the desk is shut. The command does not refuse that.
+- **A date was worked out.** All three give 15 November 2026 under "Happened", where the person said "Sunday evening". It fits the clock in the request. Two replies tell the person that they worked it out, and the third does not. Read as
+  strictly as can be, that one is wrong, and the gain is then 2 of 3 against none, which the rule still calls a gain.
+- **Case 97 gives the five away in part:** the person tells of an event, and so no run had to use "Not yet", or to write a plan for somebody who said nothing of who gains.
+- Case 98 shows only a small change to a plan that is `live`. A plan in the older form that is `named` and is then written in full now needs the five, and no case asks for that.
+- Three runs a side are a small trial, on one model. The answers were read by the session that wrote the cases, which knew the sides and did not write the skill's words. Nobody read them blind.
