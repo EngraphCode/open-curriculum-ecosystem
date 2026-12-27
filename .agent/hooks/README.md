@@ -239,7 +239,9 @@ Failure semantics:
   `gh` counts only as the command word, after assignments, shell keywords and
   wrappers such as `env` and `xargs`. A `gh api` request that `xargs` adds words
   to is a write; with `-I`, it is a read where the mark stands inside a word, as in
-  `xargs -I{} gh api repos/<owner>/<repo>/pulls/{}`. Nothing is refused in a clone with no
+  `xargs -I{} gh api repos/<owner>/<repo>/pulls/{}`. A `gh auth` or `gh config`
+  command that `xargs` starts is refused, and so is `gh` with no command of its
+  own. Nothing is refused in a clone with no
   `.github/merge-bot.json` at its primary checkout, which has no bot to write
   as. The pattern is a label, which an older build finds in no command.
 - `gh-closed-write` — a `gh` command that writes to a repository that this clone
