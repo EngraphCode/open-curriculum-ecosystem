@@ -21,7 +21,8 @@ import {
   SUBAGENT_LIMIT,
 } from './standard-adapter-body.js';
 import { SUBAGENT_PLATFORMS, type SubagentPlatform } from './declaration-scalars.js';
-import type { CodexFields, SubagentDeclaration, SubagentVariant } from './subagent-declaration.js';
+import type { SubagentDeclaration } from './subagent-declaration.js';
+import type { CodexFields, SubagentVariant } from './variant-schema.js';
 
 /** Where the canonical templates live, repo-relative; every pointer sentence names a file here. */
 export const TEMPLATES_DIR = '.agent/sub-agents/templates';
