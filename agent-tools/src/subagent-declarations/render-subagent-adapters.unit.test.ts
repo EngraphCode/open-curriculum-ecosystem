@@ -483,3 +483,15 @@ describe('renderSubagentAdapters, omitClaudeMd', () => {
     expect(claudeFrontMatter({})).not.toContain('omitClaudeMd');
   });
 });
+
+describe('renderSubagentAdapters, shellLines', () => {
+  it('gives no shell lines, on either platform, to an agent with a shell whose template holds its own, and shows the choice in no adapter', () => {
+    const own: RoleDeclaration = {
+      ...ALPHA,
+      claude: { tools: 'Read, Bash', shellLines: 'template' },
+    };
+    const texts = [...textsOf([own]).values()];
+    expect(texts.map((text) => text.includes(SHELL_LINES))).toStrictEqual([false, false]);
+    expect(texts.map((text) => text.includes('shellLines'))).toStrictEqual([false, false]);
+  });
+});

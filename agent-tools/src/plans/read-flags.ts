@@ -24,8 +24,9 @@ export const USAGE = `Usage: pnpm agent-tools:plans [--root <repository>=<folder
        pnpm agent-tools:plans --ids <number>
 
 Prints which folder each repository's plans are read from. Then it checks the plan files against the
-rules of the planning ontology, and prints every error. With none, it prints what has happened that is
-a reason to step back, such as an appetite used up, which refuses nothing; what is in progress;
+rules of the planning ontology, and prints every error. With none, it prints what has happened,
+which refuses nothing: an appetite used up, an initiative that has ended, and one thing repaired for
+the third time, also while that repair is in hand; what is in progress;
 which work plans are ready, in the order in which to take them up; what each of the others waits
 for; what is stated with nobody acting on it; which goals of a strategic plan no
 delivery plan advances yet; which proofs nobody writes yet, since they name no
@@ -42,8 +43,8 @@ code fence, that gives a level of plan, and a symbolic link that could lead to a
 Each repository says in .agent/plans/repositories.json which repositories its plans are read with,
 which folders are left to another check, and which hold plans that are not real, such as templates.
 The print names each of those folders, with how many plans it holds. It may also name the register
-of the requests that plans answer. The print then says how many of the open ones no plan takes,
-and --requests prints them all.
+of the requests that plans answer. The print then says how many of the open ones no plan that was
+read names, or only plans that were stopped or retired, and --requests prints them all.
 The rules and the queries are read from ${ONTOLOGY_FOLDER} in the repository that the
 command is run in.
 
@@ -60,9 +61,10 @@ Options (none is required):
                                    commit where the branch left it or, on main itself, at the commit
                                    before the merge. Default: ${MAIN}
   --requests                       Print every request too, in the words that it was asked in: first the
-                                   open ones that no plan takes, then those that a plan takes, and
-                                   last those that are settled or hold for all work. Not for a print
-                                   that others may read, since it holds what a person said.
+                                   open ones that no plan that was read names, or only plans that were
+                                   stopped or retired, then those that a plan or a decision record
+                                   names, and last those that are settled or hold for all work. Not
+                                   for a print that others may read, since it holds what a person said.
   --map                            Print last what serves what, as a nested list of the plans.
   --stamp                          Write into each plan, wherever it lies, an id for each \`id: new\`,
                                    and a new \`version\` where the text has changed, and run no rule.

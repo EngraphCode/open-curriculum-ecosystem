@@ -195,6 +195,27 @@ describe('UnifiedLogger', () => {
     expectRedactedLine(event);
   });
 
+  it('replaces an e-mail address in the message, the context and the error', () => {
+    const stdout = createCapturingSink();
+    const logger = createLogger({
+      sinks: [stdout.sink],
+    });
+
+    logger.error(
+      'no account for jane@example.org',
+      normalizeError(new Error('jane@example.org was refused')),
+      { contact: 'jane@example.org' },
+    );
+
+    const event = expectLogEvent(stdout.events[0]);
+    expect(event.message).toBe('no account for [redacted-email]');
+    expect(event.otelRecord.Body).toBe('no account for [redacted-email]');
+    expect(event.context.contact).toBe('[redacted-email]');
+    expect(event.error?.message).toBe('[redacted-email] was refused');
+    expect(event.line).toContain('[redacted-email]');
+    expect(event.line).not.toContain('jane@example.org');
+  });
+
   it('prefers the active span context over correlation-id hashing', () => {
     const stdout = createCapturingSink();
     const spanContext = {

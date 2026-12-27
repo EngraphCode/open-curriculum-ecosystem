@@ -143,13 +143,12 @@ it on the model of the session that failed (a run given no `--model` records onl
 the model is the cheapest thing to vary when a case does not reproduce). Its prompt neither asks
 for the sorting the failure was about nor leaves out the fact a choice turns on; a search is
 tested only in a workspace too large to list. Score each run against a rule written before the
-runs, in a table, and read a judge's passes as closely as its fails: the judge has failed answers
-that meet their cases (2026-09-28, 2026-12-06, 2026-12-10) and passed one that missed (2026-12-10).
+runs, in a table, and read a judge's passes as closely as its fails: a judge can fail an answer
+that meets its case, and pass one that misses.
 Prediction: a reported eval result survives a reviewer's read of the retained answers; falsifier:
 a count given from the answers that a reviewer finds wrong. An
 eval run is a paid run, so first go through "Start a Fleet" in
-`.agent/sub-agents/roles-and-agents.md`: why it is worth it, a measured estimate and
-tiers. Report what each run cost in the closeout.
+`.agent/sub-agents/roles-and-agents.md`. Report in the closeout what the run let you decide.
 
 Last, ask what the period's work wanted and did not have: a skill, or a class of skill. Write each
 candidate to the field notes as `skill-candidate:` and a working name, what it would do, and the

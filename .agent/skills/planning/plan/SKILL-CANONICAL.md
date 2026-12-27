@@ -65,7 +65,7 @@ Where a plan needs a parent, none exists that it can truly serve, and it restore
 | Strategic plan | One bet that can be finished, for an initiative | `strategic-plans/library-hours.md` | 130; 10,000 |
 | Delivery plan | Steers work plans to a usable result or evidence | `delivery-plans/library-hours-2.md` | 120; 15,000 |
 | Work plan | One Implementer's ten minutes, nothing undecided | `work-plans/library-hours-2-03.md` | 40; 4,500 |
-| Job card | Closed steps for the smallest model | `job-cards/mark-tools.md` | 60; 4,000 |
+| Job card | Closed steps for a small model | `job-cards/mark-tools.md` | 60; 4,000 |
 
 A **bet** is an outcome pursued because it is expected to serve the initiative. Its `appetite` is how many delivery plans it may start, and is never raised.
 
@@ -101,7 +101,7 @@ Where a request could mean plans at two tiers, say which you take, and why. Neve
 - Count first the pull requests, and the files that use what is to change.
 - A work plan whose estimate is over ten minutes is split before it starts. A run that passes ten finishes what is in hand. Then comes a **step back**: the Coordinator who runs the work asks whether it still serves its purpose, and decides to go on, reshape it or stop.
 - The owner's guide to the time is a yardstick and never a deadline. Estimate what is left as you go: past twice the guide, stop and reshape the work, since its shape is wrong, not its speed.
-- Where a decision widens work that is agreed, put the new cost to the owner. All of the work waits for the answer. Record it in the plan, with its bound.
+- Where a decision widens agreed work, tell the owner what it adds and lets somebody do. All of it waits for the answer. Record it in the plan, with its bound.
 
 ### 6. Check it
 

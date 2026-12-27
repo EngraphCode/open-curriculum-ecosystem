@@ -122,10 +122,14 @@ function hasShell(spec: AdapterSpec): boolean {
   return tools === 'inherit' || /\bBash\b/u.test(tools);
 }
 
-/** What a pointer adapter closes with: its note or the standard prose, then the shell lines for an agent that has a shell. */
+/**
+ * What a pointer adapter closes with: its note or the standard prose, then the shell lines for an
+ * agent that has a shell, unless its template holds its own lines on commands (`shellLines: template`).
+ */
 export function pointerClosing(platform: SubagentPlatform, spec: AdapterSpec): string {
   const closing = spec[platform]?.note ?? STANDARD_CLOSINGS[platform];
-  return hasShell(spec) ? `${closing}\n\n${SHELL_LINES}` : closing;
+  const carriesShellLines = hasShell(spec) && spec.claude?.shellLines !== 'template';
+  return carriesShellLines ? `${closing}\n\n${SHELL_LINES}` : closing;
 }
 
 /**

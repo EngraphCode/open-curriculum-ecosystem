@@ -28,7 +28,7 @@
  *   The Phase 1 baseline probes prove the transactions stream. The
  *   malformed-JSON probe in `scripts/probe-sentry-error-capture.sh`
  *   proves errors reach Sentry, but the resulting stack trace is
- *   entirely third-party (body-parser / raw-body) — it does NOT
+ *   that of the body parser (json-body-parser / raw-body) — it does NOT
  *   prove application-source symbolication or source-code upload
  *   for the current preview release. This route lets us throw from
  *   application code on demand and verify the full pipe end-to-end.

@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { recommended } from './recommended.js';
 import { lintFixture } from './test-helpers/lint-fixture.js';
 
+// ESLint loads its rules at the first lint. Doing that here, before the cases,
+// keeps the load out of the time of whichever case comes first.
+lintFixture(recommended, '', 'fixture.ts');
+
 /**
  * The recommended config refuses each class the code-quality analyser's
  * security and reliability findings fell into, at the lint surface: one

@@ -16,17 +16,17 @@ Run a deep post-mortem on a completed arc — a merged PR series, a finished lan
 
 **Governance**: a workflow in the
 [skill-composition hierarchy](../../../.agent/skills/references/skill-composition.md).
-Imported and adapted 2026-07-20 through the inter-practice exchange
-(PDR-125; AIP-142); this estate's founding worked instance, run at owner word, is
+This estate's founding worked instance, run at owner word, is
 `.agent/reports/agentic-engineering/why-every-review-arc-hit-the-same-generator-2026-07-20.md`.
 That folder is the standing home for retrospective records in this estate
-(dated, named for the question the record answers). What the arc was like is
-for an experience file, kept where the
+(dated, named for the question the record answers).
+What the arc was like is for an experience file, kept where the
 [formation letter](../../../.agent/skills/checkpoint/references/formation-letter.md) is.
-Summons the modes
+
+This skill summons the modes
 ([`metacognition`](../../../.agent/skills/cognition/metacognition/SKILL-CANONICAL.md) retrospective mode +
-[`reason`](../../../.agent/skills/cognition/reason/SKILL-CANONICAL.md)) throughout; optionally summons
-[`free-play`](../../../.agent/skills/cognition/free-play/SKILL-CANONICAL.md) over the arc's material;
+[`reason`](../../../.agent/skills/cognition/reason/SKILL-CANONICAL.md)) throughout; it optionally summons
+[`free-play`](../../../.agent/skills/cognition/free-play/SKILL-CANONICAL.md) over the arc's material, and
 routes its proposals per
 [PDR-130](../../../.agent/practice-core/decision-records/PDR-130-two-speed-learning.md).
 
@@ -65,7 +65,7 @@ seat-scoped conservation.
    the layer above possible?". Stop at the layer where the next "why"
    leaves the estate's control.
 4. **Run the counterfactual test.** When could the arc have gone right,
-   and what did the cured segment cost per unit versus the uncured? The
+   and what went better in the cured segment than in the uncured? The
    strongest counterfactual is a segment of the same arc that ran under
    the cured process — name it when it exists.
 5. **Give honest credit.** What the cost actually bought (evidence,
@@ -83,9 +83,9 @@ seat-scoped conservation.
    `.agent/reports/agentic-engineering/`, committed, pushed, and on a
    PR — WORK IS NOT SAFE until all three. New understanding later is
    added as an addendum, never a rewrite, and a statement found false
-   keeps its words, with a dated correction beside it: the founding
-   instance gained its seventh-firing addendum within the hour, and the
-   record is more valuable for showing its own revision.
+   keeps its words, with a dated correction beside it. New understanding
+   can come within the hour, and the record is more valuable for showing
+   its own revision.
 
 ## Success Test
 

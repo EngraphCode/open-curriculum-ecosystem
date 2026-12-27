@@ -1,5 +1,6 @@
 /**
- * What has happened that is a reason to step back. It is no fault in a plan, so it is told and refuses nothing.
+ * What has happened that people want to know of, most of it a reason to step back. It is no fault in a plan, so it is
+ * told and refuses nothing.
  *
  * @packageDocumentation
  */
@@ -18,53 +19,98 @@ import {
 import { lineOf } from './plan-line.js';
 import { section } from './print.js';
 
-/** A strategic plan with its appetite used up, or one thing that was repaired again and again. */
+/** A strategic plan with its appetite used up, an initiative that has ended, or one thing that is repaired again and again. */
 type Happened =
-  | { readonly event: 'appetite'; readonly appetite: string }
-  /** The words of the criterion that was repaired, where the thing is one. */
-  | { readonly event: 'repaired'; readonly criterion: string | undefined };
+  | { readonly event: 'appetite'; readonly count: number; readonly appetite: string }
+  /** The word for the state that it ended in, and whether that is one of a plan that was dropped. */
+  | { readonly event: 'ended'; readonly as: string; readonly isDropped: boolean }
+  | {
+      readonly event: 'repaired';
+      readonly done: number;
+      readonly inHand: number;
+      /** The words of the criterion that is repaired, where the thing is one. */
+      readonly criterion: string | undefined;
+    };
 
 export type EventRow = Happened & {
-  /** The strategic plan, or the thing in use. */
+  /** The strategic plan, the initiative, or the thing in use. */
   readonly plan: PlanName;
-  readonly count: number;
 };
 
-function readHappened(row: Row): Happened | undefined {
-  const event = textOf(row, 'event');
+function readEnded(row: Row): Happened | undefined {
+  const as = textOf(row, 'as');
+  const dropped = textOf(row, 'isDropped');
+  return as !== undefined && (dropped === 'true' || dropped === 'false')
+    ? { event: 'ended', as, isDropped: dropped === 'true' }
+    : undefined;
+}
+
+function readRepaired(row: Row): Happened | undefined {
+  const done = Number(textOf(row, 'done'));
+  const inHand = Number(textOf(row, 'count')) - done;
+  return Number.isNaN(inHand)
+    ? undefined
+    : { event: 'repaired', done, inHand, criterion: textOf(row, 'criterion') };
+}
+
+function readAppetite(row: Row): Happened | undefined {
+  const count = Number(textOf(row, 'count'));
   const appetite = textOf(row, 'appetite');
-  if (event === 'repaired') {
-    return { event, criterion: textOf(row, 'criterion') };
+  return Number.isNaN(count) || appetite === undefined
+    ? undefined
+    : { event: 'appetite', count, appetite };
+}
+
+function readHappened(row: Row): Happened | undefined {
+  switch (textOf(row, 'event')) {
+    case 'appetite':
+      return readAppetite(row);
+    case 'ended':
+      return readEnded(row);
+    case 'repaired':
+      return readRepaired(row);
+    default:
+      return undefined;
   }
-  return event === 'appetite' && appetite !== undefined ? { event, appetite } : undefined;
 }
 
 export function readEvent(row: Row, origins: Origins): Result<EventRow, AnswerError> {
   const plan = readName(row, origins, 'events.rq');
   const happened = readHappened(row);
-  const count = Number(textOf(row, 'count'));
   if (!plan.ok) {
     return plan;
   }
-  return happened === undefined || Number.isNaN(count)
-    ? badRow('events.rq', 'no ?event that is one of its keys with what belongs to it, or no ?count')
-    : ok({ ...happened, plan: plan.value, count });
+  return happened === undefined
+    ? badRow('events.rq', 'no ?event that is one of its keys, with what belongs to it')
+    : ok({ ...happened, plan: plan.value });
 }
 
-function eventLine(row: EventRow): string {
-  if (row.event === 'appetite') {
-    const plans = row.count === 1 ? 'delivery plan' : 'delivery plans';
-    return lineOf(
-      row.plan,
-      `it has started ${String(row.count)} ${plans}, and its \`appetite\` is ${row.appetite}. Whoever runs it steps back, and what is in hand goes on`,
-    );
+function repairedWords({
+  done,
+  inHand,
+  criterion,
+}: Extract<Happened, { event: 'repaired' }>): string {
+  const what = criterion === undefined ? 'it' : `its criterion "${criterion}"`;
+  if (inHand === 0) {
+    return `${what} was repaired ${String(done)} times. Whoever repairs it next steps back, and looks for the cause`;
   }
-  const what = row.criterion === undefined ? 'it' : `its criterion "${row.criterion}"`;
-  return lineOf(
-    row.plan,
-    `${what} was repaired ${String(row.count)} times. Whoever repairs it next steps back, and looks for the cause`,
-  );
+  const repairs = done === 1 ? 'repair' : 'repairs';
+  return `${what} has ${String(done)} ${repairs} done and ${String(inHand)} in hand. What is in hand goes on. Whoever runs it steps back now, and looks for the cause`;
 }
+
+function wordsOf(row: Happened): string {
+  if (row.event === 'repaired') {
+    return repairedWords(row);
+  }
+  if (row.event === 'ended') {
+    const impact = row.isDropped ? 'has not come about' : 'has come about';
+    return `it has ended as \`${row.as}\`, and its impact ${impact}. It no longer holds its \`priority\``;
+  }
+  const plans = row.count === 1 ? 'delivery plan' : 'delivery plans';
+  return `it has started ${String(row.count)} ${plans}, and its \`appetite\` is ${row.appetite}. Whoever runs it steps back, and what is in hand goes on`;
+}
+
+const eventLine = (row: EventRow): string => lineOf(row.plan, wordsOf(row));
 
 /** Nothing is printed where nothing has happened. */
 export const printEvents = (events: readonly EventRow[]): readonly string[] =>

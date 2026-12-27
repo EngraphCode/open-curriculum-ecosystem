@@ -268,7 +268,7 @@ describe('parseSubagentDeclaration', () => {
     ).toMatch(/^cricket: variants\.0\.claude\.tools: /u);
   });
 
-  it('refuses a System prompt body without its tools declared, or with a pointer tail or a note, and in a fan-out variant, naming the field that breaks it', () => {
+  it('refuses a System prompt body without its tools declared, or with a pointer tail, a note or lines on commands left to the template, and in a fan-out variant, naming the field that breaks it', () => {
     expect(mapperRefusalFor({ body: 'system-prompt' })).toMatch(/^mapper: claude\.tools: /u);
     expect(
       mapperRefusalFor({ tools: 'Read', body: 'system-prompt', pointerTail: ', then stop.' }),
@@ -276,6 +276,9 @@ describe('parseSubagentDeclaration', () => {
     expect(
       mapperRefusalFor({ tools: 'Read', body: 'system-prompt', note: 'Report only.' }),
     ).toMatch(/^mapper: claude\.note: /u);
+    expect(
+      mapperRefusalFor({ tools: 'Read', body: 'system-prompt', shellLines: 'template' }),
+    ).toMatch(/^mapper: claude\.shellLines: /u);
     const variant = { name: 'cricket-high', platforms: ['claude'], description: 'High.' };
     expect(
       unwrapErr(

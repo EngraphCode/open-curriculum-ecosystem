@@ -18,8 +18,10 @@ Author and curate the ticket graph deliberately — scoping, relationships, mile
 The Engraph fork (`origin` under `EngraphCode`) never uses Linear: no ticket is minted, moved or
 pointed at there: the human engineer has ruled so. A connector that is present, or a habit from Oak's
 line, is no reason to write one. That one is not signed in is not raised with the human engineer unless work that was
-asked for needs it. Before you write on Oak's tracker, look in the entry page, `CLAUDE.md` or `AGENTS.md`, for
-whether it is open to us, and then read [`references/oak-line-tickets.md`](references/oak-line-tickets.md).
+asked for needs it. Before you write on Oak's tracker, look in the instructions that this computer gives you
+at the start for whether it is open to us, and then read [`references/oak-line-tickets.md`](references/oak-line-tickets.md).
+If you find no limits there for the organisation that this repository was forked from, take its systems as closed to you,
+its public web pages apart, and ask.
 What a skill sends to a ticket goes here instead:
 
 | What the ticket would hold | Where it goes on the fork |
@@ -37,22 +39,26 @@ written. Being right about the content is no leave to correct it. Do set the lin
 two boards stay cut off from each other.
 
 - **Look at the field before the call.** An edit that is put back still stands in the log, as words that a
-  colleague did not write. Reading is free, unless the entry page closes that tracker to us.
+  colleague did not write. Reading is free, unless the instructions that this computer gives you at the start
+  close that tracker to us, or say nothing about it and it belongs to the organisation that this repository was
+  forked from.
 - **Send what you have to say to the owner of the record,** and ask them to write it. The record decides
   whose it is, and not the dependency, the fix or a shared series of numbers.
 - **Where the human engineer has set a limit for that place, it comes first,** and the stricter answer
-  holds. This list allows nothing that such a limit forbids. The limits in force now are in the entry page.
+  holds. This list allows nothing that such a limit forbids. The limits in force are in the
+  instructions that this computer gives you at the start.
 - **Mention or tag no person in a ticket without the human engineer's express request.** It notifies a colleague, and cannot
   be taken back. A permission holds for that one time.
 - **Before you save to a document that has no merge,** such as one in Linear, read it as it is now, and send
-  only your change, never the whole from your own last copy. Their edits were wiped so twice in one afternoon.
+  only your change, never the whole from your own last copy. That would wipe what others wrote since.
 
-## The owner's ruling on the graph
+## The graph is something we make
 
-Owner ruling (2026-07-27, verbatim): *"we need better scoping and better relationships between
-tickets, that is a thing we do, not a thing that happens to us."* The ticket graph is an authored
-artefact with the same care standard as code: scoped stories, explicit edges, named homes, and a
-curation practice that keeps it navigable by someone who did not write it.
+The owner's words (2026-07-27): *"we need better scoping and better relationships between tickets,
+that is a
+thing we do, not a thing that happens to us."* So give the ticket graph the care that you give to
+code: scoped stories, explicit edges, named homes, and regular curation, so that someone who did
+not write it can find their way.
 
 ## Scoping — at mint time
 
@@ -64,9 +70,8 @@ curation practice that keeps it navigable by someone who did not write it.
 - **Provenance and evidence ride the ticket**: who found it, where the first-hand evidence lives,
   and any owner words verbatim. A ticket whose evidence lives only in a chat transcript is
   unpickable.
-- **Blocking posture is explicit** when a dated gate exists — the worked form: a
-  "BLOCKS / DOES NOT BLOCK <gate>" header line in the description (instance: the Wednesday
-  submission record on MCP-201..213).
+- **Blocking posture is explicit** when a dated gate exists. The worked form is a
+  "BLOCKS / DOES NOT BLOCK <gate>" header line in the description.
 - **An issue with no children is delivered by exactly one pull request,** which closes it with `Fixes`,
   `Closes` or `Resolves` in the tracker's form. One pull request may close several. Settle this before a
   branch exists, and the closing word before the pull request opens. An issue that needs a second one is
@@ -84,10 +89,10 @@ curation practice that keeps it navigable by someone who did not write it.
   never a state; and control surfaces (allowlists, gates) are living capabilities, never
   freezes ("we want that ability to turn things on and off, not feature freeze, this isn't a
   CAB") — audit milestone names and descriptions for freeze vocabulary.
-
-Milestones are simple and completable, and reflect changes visible outside the team; a theme
-is a label, never a milestone (owner: "milestones should be simple and completable, and they
-should reflect externally visible changes", and of themes, "we have labels for that").
+- **A milestone is simple and can be completed, and reflects a change that is visible outside the
+  team.** The owner's words: "milestones should be simple and completable, and they should reflect
+  externally visible changes". A theme is a label, never a milestone: of themes the owner said
+  "we have labels for that".
 
 ## The repo holds the knowledge; the ticket holds the work
 
@@ -99,7 +104,7 @@ submissions; general work and knowledge stays in the repo."*
 The split is by **lifetime and audience**, not by convenience:
 
 - **Repo** — anything whose value outlives the ticket: doctrine, rationale,
-  mechanisms, worked instances, evidence a successor needs. Its homes are the
+  mechanisms, worked examples, evidence a successor needs. Its homes are the
   ordinary ones (ADR / PDR / rule / skill / governance doc / thread record).
 - **Ticket** — the work item: scope, sequencing, blocking posture, and pointers
   into the repo homes above.
@@ -120,9 +125,10 @@ still be found.
 ## Relationships — edges are authored, not implied
 
 - **Sequencing lives in blockedBy edges, not in description prose.** Deferred work is legitimate
-  ONLY as an explicit chain (owner ruling 2026-07-26: deferrals need "explicit tickets and
-  explicit sequencing for pick up"; worked instance: MCP-152 → MCP-214 (build) → MCP-215 (serve)).
-  "Later" without an edge and a carrier is ignoring, not sequencing.
+  ONLY as an explicit chain. By the owner's ruling (2026-07-26), deferrals need "explicit tickets
+  and explicit
+  sequencing for pick up": for example, the ticket that builds a thing blocks the ticket that
+  serves it. "Later" without an edge and a carrier is ignoring, not sequencing.
 - **Every edge answers a question a picker-upper would ask**: what must be true before this
   starts (blockedBy), what waits on this (blocks), what shares its evidence base (relatedTo).
   Edges that merely cluster topics are noise — remove them.
@@ -130,7 +136,8 @@ still be found.
   ticket at the moment of routing, with the thread reference in the ticket and the ticket
   reference in the closed thread — the pair is the audit trail.
 
-Work that spans two projects carries a linked ticket in each (owner, 2026-07-29): the edge is
+Work that spans two projects carries a linked ticket in each, by the owner's ruling (2026-07-29):
+the edge is
 authored in both, so neither project's board hides the other half.
 
 ## Curation — the standing sweep
@@ -168,19 +175,19 @@ ticket is a false signal.
 - **A ticket's state is not the work's state.** After a merge that names a
   ticket, read the ticket's state against the work: a merge can close a
   ticket whose work is unfinished, and a ticket can read Done while the
-  work it names has not started (two tickets, 2026-07-24 and 2026-07-25). Where
-  they disagree, reopen the ticket with a comment saying why. Reopening
-  keeps the contract the ticket holds; a new ticket would split it.
+  work it names has not started. Where they disagree, reopen the ticket with
+  a comment saying why. Reopening keeps the contract the ticket holds; a new
+  ticket would split it.
 - **The Linear MCP connector refuses ticket writes whose payload carries
   internal planning detail and repo paths** (it treats a general Linear
   permission as insufficiently specific) — keep ticket bodies
   plain-language and pointer-shaped (which the plain-language discipline
   wants anyway), and carry internals in repo surfaces the ticket points at.
 
-## Definition-of-Done Ceremony (owner discipline, MCP-356)
+## Definition-of-Done Ceremony
 
-A ticket's Definition of Done changes only by PROPOSAL COMMENT followed by
-owner ratification — never by direct edit. A DoD is the owner's acceptance
+By the owner's rule (MCP-356), a ticket's Definition of Done changes only by PROPOSAL COMMENT
+followed by owner ratification — never by direct edit. A DoD is the owner's acceptance
 contract; editing it in place moves the goalposts invisibly. Propose the
 change as a comment naming old text, new text, and reason; the owner's
 ratifying reply licenses the edit.

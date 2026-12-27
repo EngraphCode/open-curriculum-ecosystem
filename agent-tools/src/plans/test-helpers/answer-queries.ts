@@ -8,7 +8,7 @@ const PREFIX = 'PREFIX plan: <https://example.org/oce/planning#>';
 export const answerQueries: Readonly<Record<string, string>> = {
   'requests.rq': `${PREFIX}
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-SELECT ?repository ?standing (false AS ?isTaken) WHERE {
+SELECT ?repository ?standing (false AS ?isNamed) WHERE {
   ?request a plan:Request ; plan:readFrom ?repository ; plan:standing/rdfs:label ?standing }`,
   'requests-not-looked-up.rq': `${PREFIX}
 SELECT ?plan ?title ?id WHERE { ?plan plan:title ?title ; plan:asksFor ?id }`,
@@ -19,7 +19,7 @@ SELECT ?id ?standing ?at ?words WHERE {
     plan:hasWording [ plan:text ?words ; plan:saidAt|plan:saidOn ?said ] .
   BIND(STRAFTER(STR(?request), "/planning/") AS ?id) BIND(STR(?said) AS ?at) } ORDER BY ?at ?words`,
   'events.rq': `${PREFIX}
-SELECT ?plan ?title ?event ?count WHERE { ?plan plan:happened ?event ; plan:title ?title BIND(3 AS ?count) }`,
+SELECT ?plan ?title ?event ?count ?done WHERE { ?plan plan:happened ?event ; plan:title ?title BIND(3 AS ?count) BIND(3 AS ?done) }`,
   'not-advanced.rq': `${PREFIX}
 SELECT ?plan ?title ?text WHERE { ?plan plan:notAdvanced ?text ; plan:title ?title }`,
   'candidates.rq': `${PREFIX}

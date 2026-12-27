@@ -85,7 +85,7 @@ For every meaningful test, compare at least one baseline:
 - different depth; or
 - domain expert/human process where appropriate.
 
-Use clean contexts. Repeat stochastic runs enough to estimate instability. Record time, tokens, external cost, human effort, latency, and opportunity cost alongside quality.
+Use clean contexts. Repeat stochastic runs enough to estimate instability. Record time and human effort alongside quality.
 
 ## Assertion classes
 

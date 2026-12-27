@@ -5,7 +5,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when you hold a del
 ## Open the plan
 
 1. **See that it is agreed.** It or its strategic plan has `agreed`. If neither has, start nothing: first have it agreed, by step 7 of the skill. Upkeep goes by [its own page](upkeep.md#when-it-needs-a-yes).
-2. **See that it is the next one:** the lowest `place` among the delivery plans of its strategic plan that have not ended, with nothing left in its `waits_for`. If it is only `named`, write it in full first, with its first work plan, by step 3 of the skill.
+2. **See that it is the next one:** the lowest `place` among the delivery plans of its strategic plan that have not ended, with nothing left in its `waits_for`. The command refuses to have it `live` while one before it is still `named` or `written`. If it is only `named`, write it in full first, with its first work plan, by step 3 of the skill.
 3. **See that each `observation` of its jobs says what is looked at,** where, and what would show that the criterion is not met. Where the proof's `shows` lacks it, write it in and merge that before the first job starts: the command refuses a job that ends with other proofs than main has.
 4. **Make it `live`, on the branch of its first job:** change its `state`, stamp it, run the plans command and commit.
 
@@ -15,7 +15,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when you hold a del
 2. **See that nobody has it.** A started job is still printed, so look at the open branches and pull requests.
 3. **Start one agent for the job. Its brief is the page of the work plan:** the path of the file and the checkout or commit that holds it, with what `roles.md` asks of every brief, and nothing that adds to the job. If the job needs more, mend the page and commit it first. If you may start no Implementer, do the job yourself.
 4. **Test a job card before its first run.** It gives a made-up example of each mark or outcome, and somebody who did not write it answers [its five questions](special-cases.md). Where nobody else can, run a copy on a few of the things and read what comes back.
-5. **A job card goes to a runner,** once what it needs is there. The whole prompt is the path of the card, and the root of each other repository that it names. Take `runner-haiku-medium`. Whoever has the work plan starts it, or you where they cannot.
+5. **A job card goes to a runner,** once what it needs is there. The whole prompt is the path of the card, and the root of each other repository that it names. Take `runner-sonnet-low`, or, for a large job of many cards, the runner that does well on a few of them. Whoever has the work plan starts it, or you where they cannot.
 
 ## While a job runs
 
@@ -30,7 +30,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when you hold a del
 
 ## Step back, and take the next
 
-1. **Step back after each job, and at each of the plan's `checkpoints`:** one answers for all that fall on one moment. Does the work still serve what the plan is for? Decide: go on, reshape it or stop. Write the decision and its reason on the pull request. The plans command helps you here: `What has happened` names an appetite that is used up and a thing repaired three times or more, and `Goals that no delivery plan advances yet` names what a next delivery plan has still to take up.
+1. **Step back after each job, and at each of the plan's `checkpoints`:** one answers for all that fall on one moment. Does the work still serve what the plan is for? Decide: go on, reshape it or stop. Write the decision and its reason on the pull request. The plans command helps you here: `What has happened` names an appetite that is used up, an initiative that has ended and a thing repaired for the third time, and `Goals that no delivery plan advances yet` names what a next delivery plan has still to take up.
 2. **Open the pull request as a draft at its first job,** and mark it ready when every work plan that it carries in `stages` has ended. Carry it to its merge by the skill `pr-lifecycle`.
 3. **Go on with the next job,** from the command again.
 4. **When no job is left, end the delivery plan** by [the page on ending](ending-a-plan.md), in the pull request of the last job if the command allows it. Its own criteria are read as those of a job are.

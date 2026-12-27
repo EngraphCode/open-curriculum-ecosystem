@@ -35,7 +35,8 @@ usage:runner a usage:Role ;
     "runner-sonnet-low" ,
     "runner-sonnet-medium" ,
     "corpus-mapper" ,
-    "corpus-reducer" .
+    "corpus-reducer" ,
+    "concept-scanner" .
 
 usage:reviewer a usage:Role ;
   rdfs:label "reviewer"@en ;
@@ -55,6 +56,9 @@ usage:reviewer a usage:Role ;
     "config-expert" ,
     "corpus-meta" ,
     "corpus-voter" ,
+    "concept-comparer" ,
+    "concept-judge" ,
+    "concept-reader" ,
     "cricket-judgement" ,
     "cricket-judgement-high" ,
     "cricket-judgement-low" ,

@@ -153,7 +153,7 @@ async function runPrint(
   if (!answers.ok) {
     return [`${name} cannot be made: ${answers.error.message}`];
   }
-  const printed = printAnswers(answers.value.answers);
+  const printed = printAnswers(answers.value.answers, []);
   const { lists } = answers.value;
   return typeSafeEntries(sections).flatMap(([section, wanted]) => {
     const own = isListName(section) ? (lists.get(section) ?? []) : printed[section];

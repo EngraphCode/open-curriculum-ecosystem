@@ -176,6 +176,8 @@ const config: KnipConfig = {
         // Restatement-audit workflow stage entries: same string-entry-point
         // pattern as corpus-analysis above.
         'src/restatement-audit/workflows/*.workflow.ts',
+        // Concept-extraction workflows: the same string-entry-point pattern.
+        'src/concept-extraction/workflows/*.workflow.ts',
         // Smoke checks: the smoke runner (`src/bin/run-smoke-tests.ts`)
         // discovers and spawns every `smoke-tests/*.smoke.ts`, so no import or
         // package script names them; each is an entry so what it imports from
