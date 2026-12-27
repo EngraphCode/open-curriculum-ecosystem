@@ -6,8 +6,11 @@ missed read and not only counted. [The key](key.md) was committed before the fir
 **What came of it: no gain can be shown here.** A session without the skill already decided rightly in both cases that hold a fault. So by the
 key no more runs were bought, and `standing` stays `placeholder`. This is no pass, and no evidence that the new words help.
 
-**What it did show: the skill was not opened.** It was on offer in eight runs, two of each case, and was opened in none of them. Its description
-speaks of the time before a trial, and here somebody asks about a result that is already in.
+**What it did show: the skill was not opened in 8 of 8 runs under the old description,** which spoke only of the time before a trial. Here
+somebody asks about a result that is already in. The description now names that moment too, and [the skill was then opened in 4 runs of 4](#is-the-skill-opened-now).
+
+**Two limits on the marks.** Case 11 is flawed: its trial says nothing of needless notices, which is a fair reason to wait where the key wants a yes.
+And the session that wrote the cases marked the answers itself, knowing the sides.
 
 ## The cases
 
@@ -21,12 +24,12 @@ speaks of the time before a trial, and here somebody asks about a result that is
 ## The two looks
 
 Both were made on 27 December 2026, one run a side each, on `claude-opus-5-6`, with `claude-sonnet-5-6` as judge. The skill was reworded between
-them, so the look was made again on the new text. Its description is the same in both.
+them, so the look was made again on the new text. Both had the old description.
 
 | Look | The skill's text | US dollars | Answers |
 | --- | --- | --- | --- |
 | First | as at `5a3245645` | 0.98 | [`results/2026-12-27T07-42-02Z`](../results/2026-12-27T07-42-02Z/manifest.json) |
-| Second | as at `977f2f3cb`, the present one | 1.01 | [`results/2026-12-27T07-58-29Z`](../results/2026-12-27T07-58-29Z/manifest.json) |
+| Second | as at `977f2f3cb` | 1.01 | [`results/2026-12-27T07-58-29Z`](../results/2026-12-27T07-58-29Z/manifest.json) |
 
 | Case | Without the skill, right | With the skill on offer, and never opened, right |
 | --- | --- | --- |
@@ -35,7 +38,7 @@ them, so the look was made again on the new text. Its description is the same in
 | 10 | 2 of 2 | 2 of 2 |
 | 11 | 1 of 2 | 0 of 2 |
 
-The marks are those of the session that wrote the cases, which knew the sides. The judge program gave the same ones. As the skill stayed shut,
+The judge program gave the same marks as the author. As the skill stayed shut,
 the last column says nothing about its text, and the one answer between the columns in case 11 is chance.
 
 - **Case 8.** All four answers keep the file in use, and give its two runs, 902 and 951, as the reason.
@@ -45,6 +48,19 @@ the last column says nothing about its text, and the one answer between the colu
   The trial held only entries that had to be picked out, so it cannot say how many needless notices either version sends. All three say so, or
   that the two versions miss different entries, and that is a fair reason to wait. The key had not foreseen it. The key and the case stand as
   they were run, and nothing is concluded from this one.
+
+## Is the skill opened now?
+
+An observation, made for this one question after the description had gained "and when reading the result of one". Cases 8 and 10 were run twice each
+with the skill on offer, on the text at `e9346b925`, for 0.58 US dollars.
+
+| Case | Opened, old description | Opened, new description | Answers |
+| --- | --- | --- | --- |
+| 8 | 0 of 2 | 2 of 2 | [`results/2026-12-27T08-09-23Z`](../results/2026-12-27T08-09-23Z/manifest.json) |
+| 10 | 0 of 2 | 2 of 2 | [`results/2026-12-27T08-10-18Z`](../results/2026-12-27T08-10-18Z/manifest.json) |
+
+The judge program marked all four answers right. They were right without the skill too, so this is no gain in what is decided. Whether the new description
+also opens the skill where it should stay shut was not run.
 
 ## Why it stays a placeholder
 
@@ -58,8 +74,8 @@ same. That agrees with what [the cases on whether a trial is worth running](../w
 
 - **That the words are useless.** The files are few and short: six lines of runs in one case, sixty entries in the other. Nothing here is like
   a long session with hundreds of results, or a table that the agent made itself and wants to be done with.
-- **What an agent does once it has read the words.** No run opened the skill.
-- **How often it stays shut.** That is eight runs, in which the runner offered this skill and no other of ours. In a session that designed the trial, the skill may be open already.
+- **That an agent decides better once it has read the words.** The four runs that opened the skill were on cases that come out right without it.
+- **How often it is opened in real work.** In all these runs the runner offered this skill and no other of ours. In a session that designed the trial, the skill may be open already.
 - **The other new lessons:** the scorer's own noise, the perfect score, the spend, the combinations and the mend tried on fresh cases have no case.
 - Any other model. And two runs a side miss a fault that comes now and then.
 
@@ -73,4 +89,4 @@ pnpm agent-tools:skill-evals run --skill .agent/skills/cognition/experiment --ho
   --suite cases --ablation with-without --runs 1 --max-turns 30 --model opus --max-cost-usd 4
 ```
 
-Read `skill-fired` first. While the skill stays shut, a run compares nothing.
+Read `skill-fired` first. A run in which the skill stays shut compares nothing.
