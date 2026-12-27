@@ -15,8 +15,8 @@ A plan does not end while one that serves it is open: the command refuses it. An
 ## What the file says at its end
 
 - **Every criterion is met:** `state: done`, and for an initiative `met`. An initiative, a strategic plan or a delivery plan also has at least one plan under it that is `done`: a delivery plan whose jobs were all stopped is `stopped`. An initiative whose finished plans have all left main ends by the owner's agreement alone.
-- **The work is dropped:** `state: stopped`, and for an initiative `retired`, with `why` and `reconsider_when`. A plan that is `stopped` also names in `unmet` each of its criteria that is not met.
-- **`why`** says why the work was dropped and, for an initiative, which criteria are not met.
+- **The work is dropped:** `state: stopped`, and for an initiative `retired`, with `why_dropped` and `reconsider_when`. A plan that is `stopped` also names in `unmet` each of its criteria that is not met.
+- **`why_dropped`** says why the work was dropped and, for an initiative, which criteria are not met.
 - **`reconsider_when`** names something that a reader could see has happened, such as "The supplier offers it at no charge.", and not "if needed".
 
 The day and the hands stand in git, and not in the plan.
@@ -40,7 +40,7 @@ The Coordinator who runs it makes it, whether the plan is done or stopped, and w
 
 **Two delivery plans in a row with no recorded advance** are a tripwire, as is an appetite used up with the outcome not met. First say what the whole bet is for, what it has taken, and whether it is still worth it. It is then ended, split by its concepts into strategic plans that each fit, or dropped and the initiative's intent looked at again. It is never extended.
 
-**The command tells of an appetite used up, and refuses nothing for it.** Under "What has happened" it names each strategic plan under way that has started as many delivery plans as its `appetite` allows, and each thing that was repaired three times or more. Whoever runs that plan makes the step back above, and the work in hand goes on. What is refused is one more delivery plan than the appetite, and an appetite that is raised.
+**The command tells of an appetite used up, and refuses nothing for it.** Under "What has happened" it names each strategic plan under way that has started as many delivery plans as its `appetite` allows. Whoever runs that plan makes the step back above, and the work in hand goes on. What is refused is one more delivery plan than the appetite, and an appetite that is raised.
 
 A delivery plan that `restores` serves no bet. In place of 1 and 2 it answers the reviewer's questions that end the page on upkeep.
 

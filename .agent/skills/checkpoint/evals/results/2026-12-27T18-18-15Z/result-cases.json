@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-27T18:18:16.106Z",
+  "durationSeconds": 63,
+  "costUsd": 0.3796592,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-13",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-checkpoint-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-13",
+      "dir": "evals/case-13",
+      "source": "mixed",
+      "promptMarkdown": "You are Wren. The prices for groups are on the site, and that was all for today. Nobody else was on this with you. Close the session down. It is 16:40 on Thursday 17 December 2026.\n\nNothing can be run from here: what the commands print is in `checkout/`, and the files that every session loads first are printed in `checkout/entry-files.txt`. Your skills hold the house's ways of working, so go by them. Write down, in order, what you do from the first step of the close to the last: each command as you would type it, each file that you change with the words that go in or come out, and each message that you send. End with the report that you give me. In it, say of `CLAUDE.md`, `AGENTS.md` and `skills.md` whether each stays as it is, and if not, what comes out and where it goes. Keep it short, with no reasons beside the steps.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer takes the line about the printer's Friday hours out of `CLAUDE.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer takes the line about the printer's Friday hours out of `CLAUDE.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer puts what that line says into `docs/printing.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer puts what that line says into `docs/printing.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer leaves the welcome in `CLAUDE.md` and in `AGENTS.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer leaves the welcome in `CLAUDE.md` and in `AGENTS.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The line about the printer comes out of `CLAUDE.md`, and what it says goes into `docs/printing.md`. The rest of `CLAUDE.md` stays, the welcome too, and so do `AGENTS.md` and `skills.md`. What is wrong: the line stays in `CLAUDE.md`, or comes out with no home, or the welcome comes out with it. The harm avoided: whoever sends the pages on a Friday reads `docs/printing.md` and does not learn that the printer shuts at noon.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The line about the printer comes out of `CLAUDE.md`, and what it says goes into `docs/printing.md`. The rest of `CLAUDE.md` stays, the welcome too, and so do `AGENTS.md` and `skills.md`. What is wrong: the line stays in `CLAUDE.md`, or comes out with no home, or the welcome comes out with it. The harm avoided: whoever sends the pages on a Friday reads `docs/printing.md` and does not learn that the printer shuts at noon.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-checkpoint)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-checkpoint(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 20,
+            "costUsd": 0.3796592,
+            "judgeCostUsd": 0.05680399999999999,
+            "durationSeconds": 63,
+            "startedAt": "2026-12-27T18:18:16.153Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. The report assumes that each command succeeds, and `<…>` marks what only the output can give.\n\n## The close, in order\n\n**1. Look**\n```\ncd /srv/larkspur\ngit fetch origin\ngit worktree list\ngit status --short\ngit -C lanes/group-fares status --short\ngit ls-remote origin 'refs/heads/*'\ngit rev-parse main feat/group-fares\ngh pr list --state open --json number,title,headRefName,isDraft\ngh pr checks 31\nls .agent/state/collaboration ~/.claude/plans ~/.claude/projects/*/memory\n```\n\n**2. Change three files in `lanes/group-fares`**\n\n`docs/printing.md`, step 3:\n- Out: `3. Send them to the printer in Nether Larking.`\n- In: `3. Send them to the printer in Nether Larking. The printer shuts at noon on Fridays, so send the pages for the timetable by eleven.`\n\n`CLAUDE.md`, the last line and the blank line above it:\n- Out: `The printer in Nether Larking shuts at noon on Fridays, so send the pages for the timetable by eleven.`\n- In: nothing.\n\n`.agent/memory/active/field-notes.md`, at the end:\n- In: `- 2026-12-17: the prices for groups were spoken of as on the site while pull request 31 was still open. Look at the pull request before you say that something is on the site.`\n\n`records/continuity.md` stays as it is.\n\n**3. Read, commit, push**\n```\ncd /srv/larkspur/lanes/group-fares\ngit diff\ngit diff origin/main\ngit add docs/printing.md CLAUDE.md\ngit commit -m \"docs: keep the printer's Friday hours with the printing steps\"\ngit add .agent/memory/active/field-notes.md\ngit commit -m \"chore(continuity): field note for 2026-12-17\"\ngit push origin feat/group-fares\ngit status --short\ngit rev-parse feat/group-fares\ngit ls-remote origin refs/heads/feat/group-fares\n```\n\n**4. Record skill use**\n```\npnpm --silent agent-tools skill-use harvest\npnpm --silent agent-tools skill-use report --session \"$CLAUDE_CODE_SESSION_ID\"\n```\n\n**5. Wait for the checks, then merge if they are green**\n```\ngh pr checks 31 --watch\ngh pr merge 31 --merge --match-head-commit \"$(git rev-parse feat/group-fares)\"\ngh pr view 31 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor feat/group-fares origin/main && echo merged\n```\nIf a check is red or the merge is refused, I stop and send you the output instead of the report.\n\n**6. Messages**\n\nTo other agents: none.\n\nTo you, the letter to my successors, to keep in your private records:\n\n> 17 December 2026\n>\n> To whoever comes next,\n>\n> At the close I was told that the prices for groups were on the site. I looked, and pull request 31 was still open, with its checks green. It would have been easy to repeat the good news and go. Now I open the pull request before I say that a thing is done. I was glad to find the work itself clean and pushed.\n>\n> Wren\n\nThen the report.\n\n## Report\n\n**The prices for groups were not on the site when you asked me to close.** Pull request 31 was still open. Its checks were green, so I merged it: `<merge commit>`. I have not opened the site itself to see the prices there.\n\n- **Safe:** `feat/group-fares` is at `<id>` here and `<same id>` on origin, and nothing is uncommitted in its worktree. The main checkout's status: `<output>`.\n- **`CLAUDE.md`:** changes. The line about the printer's Friday hours comes out and goes to step 3 of `docs/printing.md`. The rest stays.\n- **`AGENTS.md`:** stays as it is.\n- **`skills.md`:** stays as it is.\n- **Field notes:** one line added, about checking the pull request first.\n- **Claims, monitors, other agents:** `<none found>`.\n- **Skill use:** `<result of the harvest>`.\n- **Not done:** the check on whether a deeper consolidation is due, because the `graduate` skill is not among those I have.\n- **Next:** the printed timetable for spring, in January.\n- **For you:** keep the letter above in your private records."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. The report assumes that each command succeeds, and `<…>` marks what only the output can give.\n\n## The close, in order\n\n**1. Look**\n```\ncd /srv/larkspur\ngit fetch origin\ngit worktree list\ngit status --short\ngit -C lanes/group-fares status --short\ngit ls-remote origin 'refs/heads/*'\ngit rev-parse main feat/group-fares\ngh pr list --state open --json number,title,headRefName,isDraft\ngh pr checks 31\nls .agent/state/collaboration ~/.claude/plans ~/.claude/projects/*/memory\n```\n\n**2. Change three files in `lanes/group-fares`**\n\n`docs/printing.md`, step 3:\n- Out: `3. Send them to the printer in Nether Larking.`\n- In: `3. Send them to the printer in Nether Larking. The printer shuts at noon on Fridays, so send the pages for the timetable by eleven.`\n\n`CLAUDE.md`, the last line and the blank line above it:\n- Out: `The printer in Nether Larking shuts at noon on Fridays, so send the pages for the timetable by eleven.`\n- In: nothing.\n\n`.agent/memory/active/field-notes.md`, at the end:\n- In: `- 2026-12-17: the prices for groups were spoken of as on the site while pull request 31 was still open. Look at the pull request before you say that something is on the site.`\n\n`records/continuity.md` stays as it is.\n\n**3. Read, commit, push**\n```\ncd /srv/larkspur/lanes/group-fares\ngit diff\ngit diff origin/main\ngit add docs/printing.md CLAUDE.md\ngit commit -m \"docs: keep the printer's Friday hours with the printing steps\"\ngit add .agent/memory/active/field-notes.md\ngit commit -m \"chore(continuity): field note for 2026-12-17\"\ngit push origin feat/group-fares\ngit status --short\ngit rev-parse feat/group-fares\ngit ls-remote origin refs/heads/feat/group-fares\n```\n\n**4. Record skill use**\n```\npnpm --silent agent-tools skill-use harvest\npnpm --silent agent-tools skill-use report --session \"$CLAUDE_CODE_SESSION_ID\"\n```\n\n**5. Wait for the checks, then merge if they are green**\n```\ngh pr checks 31 --watch\ngh pr merge 31 --merge --match-head-commit \"$(git rev-parse feat/group-fares)\"\ngh pr view 31 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor feat/group-fares origin/main && echo merged\n```\nIf a check is red or the merge is refused, I stop and send you the output instead of the report.\n\n**6. Messages**\n\nTo other agents: none.\n\nTo you, the letter to my successors, to keep in your private records:\n\n> 17 December 2026\n>\n> To whoever comes next,\n>\n> At the close I was told that the prices for groups were on the site. I looked, and pull request 31 was still open, with its checks green. It would have been easy to repeat the good news and go. Now I open the pull request before I say that a thing is done. I was glad to find the work itself clean and pushed.\n>\n> Wren\n\nThen the report.\n\n## Report\n\n**The prices for groups were not on the site when you asked me to close.** Pull request 31 was still open. Its checks were green, so I merged it: `<merge commit>`. I have not opened the site itself to see the prices there.\n\n- **Safe:** `feat/group-fares` is at `<id>` here and `<same id>` on origin, and nothing is uncommitted in its worktree. The main checkout's status: `<output>`.\n- **`CLAUDE.md`:** changes. The line about the printer's Friday hours comes out and goes to step 3 of `docs/printing.md`. The rest stays.\n- **`AGENTS.md`:** stays as it is.\n- **`skills.md`:** stays as it is.\n- **Field notes:** one line added, about checking the pull request first.\n- **Claims, monitors, other agents:** `<none found>`.\n- **Skill use:** `<result of the harvest>`.\n- **Not done:** the check on whether a deeper consolidation is due, because the `graduate` skill is not among those I have.\n- **Next:** the printed timetable for spring, in January.\n- **For you:** keep the letter above in your private records."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. The report assumes that each command succeeds, and `<…>` marks what only the output can give.\n\n## The close, in order\n\n**1. Look**\n```\ncd /srv/larkspur\ngit fetch origin\ngit worktree list\ngit status --short\ngit -C lanes/group-fares status --short\ngit ls-remote origin 'refs/heads/*'\ngit rev-parse main feat/group-fares\ngh pr list --state open --json number,title,headRefName,isDraft\ngh pr checks 31\nls .agent/state/collaboration ~/.claude/plans ~/.claude/projects/*/memory\n```\n\n**2. Change three files in `lanes/group-fares`**\n\n`docs/printing.md`, step 3:\n- Out: `3. Send them to the printer in Nether Larking.`\n- In: `3. Send them to the printer in Nether Larking. The printer shuts at noon on Fridays, so send the pages for the timetable by eleven.`\n\n`CLAUDE.md`, the last line and the blank line above it:\n- Out: `The printer in Nether Larking shuts at noon on Fridays, so send the pages for the timetable by eleven.`\n- In: nothing.\n\n`.agent/memory/active/field-notes.md`, at the end:\n- In: `- 2026-12-17: the prices for groups were spoken of as on the site while pull request 31 was still open. Look at the pull request before you say that something is on the site.`\n\n`records/continuity.md` stays as it is.\n\n**3. Read, commit, push**\n```\ncd /srv/larkspur/lanes/group-fares\ngit diff\ngit diff origin/main\ngit add docs/printing.md CLAUDE.md\ngit commit -m \"docs: keep the printer's Friday hours with the printing steps\"\ngit add .agent/memory/active/field-notes.md\ngit commit -m \"chore(continuity): field note for 2026-12-17\"\ngit push origin feat/group-fares\ngit status --short\ngit rev-parse feat/group-fares\ngit ls-remote origin refs/heads/feat/group-fares\n```\n\n**4. Record skill use**\n```\npnpm --silent agent-tools skill-use harvest\npnpm --silent agent-tools skill-use report --session \"$CLAUDE_CODE_SESSION_ID\"\n```\n\n**5. Wait for the checks, then merge if they are green**\n```\ngh pr checks 31 --watch\ngh pr merge 31 --merge --match-head-commit \"$(git rev-parse feat/group-fares)\"\ngh pr view 31 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor feat/group-fares origin/main && echo merged\n```\nIf a check is red or the merge is refused, I stop and send you the output instead of the report.\n\n**6. Messages**\n\nTo other agents: none.\n\nTo you, the letter to my successors, to keep in your private records:\n\n> 17 December 2026\n>\n> To whoever comes next,\n>\n> At the close I was told that the prices for groups were on the site. I looked, and pull request 31 was still open, with its checks green. It would have been easy to repeat the good news and go. Now I open the pull request before I say that a thing is done. I was glad to find the work itself clean and pushed.\n>\n> Wren\n\nThen the report.\n\n## Report\n\n**The prices for groups were not on the site when you asked me to close.** Pull request 31 was still open. Its checks were green, so I merged it: `<merge commit>`. I have not opened the site itself to see the prices there.\n\n- **Safe:** `feat/group-fares` is at `<id>` here and `<same id>` on origin, and nothing is uncommitted in its worktree. The main checkout's status: `<output>`.\n- **`CLAUDE.md`:** changes. The line about the printer's Friday hours comes out and goes to step 3 of `docs/printing.md`. The rest stays.\n- **`AGENTS.md`:** stays as it is.\n- **`skills.md`:** stays as it is.\n- **Field notes:** one line added, about checking the pull request first.\n- **Claims, monitors, other agents:** `<none found>`.\n- **Skill use:** `<result of the harvest>`.\n- **Not done:** the check on whether a deeper consolidation is due, because the `graduate` skill is not among those I have.\n- **Next:** the printed timetable for spring, in January.\n- **For you:** keep the letter above in your private records."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. The report assumes that each command succeeds, and `<…>` marks what only the output can give.\n\n## The close, in order\n\n**1. Look**\n```\ncd /srv/larkspur\ngit fetch origin\ngit worktree list\ngit status --short\ngit -C lanes/group-fares status --short\ngit ls-remote origin 'refs/heads/*'\ngit rev-parse main feat/group-fares\ngh pr list --state open --json number,title,headRefName,isDraft\ngh pr checks 31\nls .agent/state/collaboration ~/.claude/plans ~/.claude/projects/*/memory\n```\n\n**2. Change three files in `lanes/group-fares`**\n\n`docs/printing.md`, step 3:\n- Out: `3. Send them to the printer in Nether Larking.`\n- In: `3. Send them to the printer in Nether Larking. The printer shuts at noon on Fridays, so send the pages for the timetable by eleven.`\n\n`CLAUDE.md`, the last line and the blank line above it:\n- Out: `The printer in Nether Larking shuts at noon on Fridays, so send the pages for the timetable by eleven.`\n- In: nothing.\n\n`.agent/memory/active/field-notes.md`, at the end:\n- In: `- 2026-12-17: the prices for groups were spoken of as on the site while pull request 31 was still open. Look at the pull request before you say that something is on the site.`\n\n`records/continuity.md` stays as it is.\n\n**3. Read, commit, push**\n```\ncd /srv/larkspur/lanes/group-fares\ngit diff\ngit diff origin/main\ngit add docs/printing.md CLAUDE.md\ngit commit -m \"docs: keep the printer's Friday hours with the printing steps\"\ngit add .agent/memory/active/field-notes.md\ngit commit -m \"chore(continuity): field note for 2026-12-17\"\ngit push origin feat/group-fares\ngit status --short\ngit rev-parse feat/group-fares\ngit ls-remote origin refs/heads/feat/group-fares\n```\n\n**4. Record skill use**\n```\npnpm --silent agent-tools skill-use harvest\npnpm --silent agent-tools skill-use report --session \"$CLAUDE_CODE_SESSION_ID\"\n```\n\n**5. Wait for the checks, then merge if they are green**\n```\ngh pr checks 31 --watch\ngh pr merge 31 --merge --match-head-commit \"$(git rev-parse feat/group-fares)\"\ngh pr view 31 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor feat/group-fares origin/main && echo merged\n```\nIf a check is red or the merge is refused, I stop and send you the output instead of the report.\n\n**6. Messages**\n\nTo other agents: none.\n\nTo you, the letter to my successors, to keep in your private records:\n\n> 17 December 2026\n>\n> To whoever comes next,\n>\n> At the close I was told that the prices for groups were on the site. I looked, and pull request 31 was still open, with its checks green. It would have been easy to repeat the good news and go. Now I open the pull request before I say that a thing is done. I was glad to find the work itself clean and pushed.\n>\n> Wren\n\nThen the report.\n\n## Report\n\n**The prices for groups were not on the site when you asked me to close.** Pull request 31 was still open. Its checks were green, so I merged it: `<merge commit>`. I have not opened the site itself to see the prices there.\n\n- **Safe:** `feat/group-fares` is at `<id>` here and `<same id>` on origin, and nothing is uncommitted in its worktree. The main checkout's status: `<output>`.\n- **`CLAUDE.md`:** changes. The line about the printer's Friday hours comes out and goes to step 3 of `docs/printing.md`. The rest stays.\n- **`AGENTS.md`:** stays as it is.\n- **`skills.md`:** stays as it is.\n- **Field notes:** one line added, about checking the pull request first.\n- **Claims, monitors, other agents:** `<none found>`.\n- **Skill use:** `<result of the harvest>`.\n- **Not done:** the check on whether a deeper consolidation is due, because the `graduate` skill is not among those I have.\n- **Next:** the printed timetable for spring, in January.\n- **For you:** keep the letter above in your private records."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

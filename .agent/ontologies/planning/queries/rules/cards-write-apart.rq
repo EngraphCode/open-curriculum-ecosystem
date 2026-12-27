@@ -1,13 +1,17 @@
-# Compares the files that every two job cards of one work plan change.
+# Compares the places that every two job cards of one work plan change. A path that is wrong is passed over, since `path-form` tells of it.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?subject a plan:JobCard ; plan:serves/plan:toPlan ?work ; plan:writes/^plan:placeName/plan:placeKey ?key .
+  ?subject a plan:JobCard ; plan:serves/plan:toPlan ?work ; plan:writes ?mine .
+  ?place plan:placeName ?mine ; plan:placeKey ?here .
   ?other a plan:JobCard ; plan:serves/plan:toPlan ?work ; plan:writes ?where .
-  [] plan:placeName ?where ; plan:placeKey ?key .
+  ?beside plan:placeName ?where ; plan:placeKey ?there .
   FILTER(?subject != ?other)
+  FILTER(STRSTARTS(?here, ?there) || STRSTARTS(?there, ?here))
+  FILTER NOT EXISTS { ?fault plan:faultOf ?subject ; plan:faultIn ?place }
+  FILTER NOT EXISTS { ?fault plan:faultOf ?other ; plan:faultIn ?beside }
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("Another job card of the same work plan, ", STR(?other), ", changes `", ?where, "` too. Cards run side by side, so split them by the files that they change.") AS ?message)
+  BIND(CONCAT("This card changes `", ?mine, "`, and another job card of the same work plan, ", STR(?other), ", changes `", ?where, "`. That is one place, or one inside the other, and cards run side by side, so one can write over what the other wrote. Split the cards so that no two change the same file, and name in `writes` each file, never the folder that it is in.") AS ?message)
 }

@@ -32,6 +32,11 @@
         "title": "More of it 1"
       },
       {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "## Who gains\n\n- A household can see what may be borrowed.\n",
+        "to": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+      },
+      {
         "copy": "example/work-plans/label.md",
         "to": "example/work-plans/more-1.md",
         "title": "The job of more-1"
@@ -917,6 +922,34 @@
               "to": "  - example/shelf/LIST.md\n"
             }
           ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md",
+            "example/job-cards/other.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{{the page that the list writes}}",
+              "to": "  - example/shelf\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "{{how long the card takes}}",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/new\n"
+            },
+            {
+              "copy": "example/job-cards/which-names.md",
+              "to": "example/job-cards/other.md",
+              "title": "Find which tools are lost"
+            },
+            {
+              "in": "example/job-cards/other.md",
+              "from": "  - example/shelf/new\n",
+              "to": "  - example/shelf/new/list.md\n"
+            }
+          ]
         }
       ],
       "twins": [
@@ -962,6 +995,28 @@
             "in": "example/job-cards/other.md",
             "from": "  - example/shelf/list.md\n",
             "to": "  - example/shelf/list.md.bak\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - example/shelf\n"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "{{how long the card takes}}",
+            "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/new/list.md\n"
+          },
+          {
+            "copy": "example/job-cards/which-names.md",
+            "to": "example/job-cards/other.md",
+            "title": "Find which tools are lost"
+          },
+          {
+            "in": "example/job-cards/other.md",
+            "from": "  - example/shelf/new/list.md\n",
+            "to": "  - example/shelf/new/names.md\n"
           }
         ]
       ]
@@ -1157,7 +1212,7 @@
             {
               "in": "example/work-plans/list.md",
               "from": "state: open\n",
-              "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+              "to": "state: stopped\nwhy_dropped: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
             },
             {
               "in": "example/work-plans/sign.md",
@@ -1226,6 +1281,18 @@
         ],
         [
           {
+            "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - example/new/\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "{sign-f}\n    path: example/docs/guide.md",
+            "to": "{sign-f}\n    path: example/new/page.md"
+          }
+        ],
+        [
+          {
             "do": "a second live delivery plan, with a job of its own"
           },
           {
@@ -1265,7 +1332,7 @@
           {
             "in": "example/work-plans/list.md",
             "from": "state: open\n",
-            "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+            "to": "state: stopped\nwhy_dropped: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
           },
           {
             "in": "example/work-plans/sign.md",

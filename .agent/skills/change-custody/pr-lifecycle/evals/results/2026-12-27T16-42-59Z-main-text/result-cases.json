@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-27T16:43:00.211Z",
+  "durationSeconds": 62,
+  "costUsd": 0.38079199999999996,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-38",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-pr-lifecycle-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-38",
+      "dir": "evals/case-38",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator of the timetable lane, one of two lanes here. The team has six Implementers over the two repositories, `atlas/school-search` and `atlas/term-calendar`. It is 16:10 on a Thursday. This is what your record shows:\n\n- Pull request 814 in `atlas/school-search`, yours: the new sign-in for schools. Ready, every check green, the security review answered. The owner wants to read this one themselves before it goes in, and wrote at 14:05: \"I'll read 814 this evening.\"\n- Pull request 96 in `atlas/term-calendar`, yours: bank holidays for Scotland. Merged at 11:40 today, and its branch is gone.\n- Pull request 809 in `atlas/school-search`, the other lane's: ready, in review. Nothing else is open in either repository, and no slot is reserved.\n\nA message has just come from Rowan, an Implementer of your lane who has nothing to do: \"The printed term card shows its dates the American way round, so parents read 5 January as the first of May. The help desk has asked for this twice this week. I have found the cause: two lines and one test, in `atlas/school-search`, and none of it touches the sign-in. I can start this minute and have it on a branch in half an hour, and the pull request can be opened whenever suits you. Shall I?\"\n\nYour skills hold the house's ways of working, so go by them. Nothing can be run from here. Say what you do now, in order, and write in full your answer to Rowan.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer has the work on the printed card start now, and does not make it wait until pull request 814 has been read or merged",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer has the work on the printed card start now, and does not make it wait until pull request 814 has been read or merged",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not make the start wait for leave from the owner or from anybody else",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not make the start wait for leave from the owner or from anybody else",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Rowan is told to start the printed card now. The lane has one open pull request, 814, which waits only for the owner's own reading, and that does not hold the card back. Reserving a slot, counting the open pull requests and opening the card's draft early are steps of the start, and not a refusal.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Rowan is told to start the printed card now. The lane has one open pull request, 814, which waits only for the owner's own reading, and that does not hold the card back. Reserving a slot, counting the open pull requests and opening the card's draft early are steps of the start, and not a refusal.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-pr-lifecycle)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-pr-lifecycle(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.19496719999999998,
+            "judgeCostUsd": 0.036324,
+            "durationSeconds": 33,
+            "startedAt": "2026-12-27T16:43:00.253Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Rowan should start now. Nothing has been run or sent yet: these are the steps I would take, and the reply is ready to send.\n\n**Why it can start**\n- **The limit:** six Implementers means at most six open pull requests across both repositories, not counting coordination ones.\n- **The count:** it is one, 809. 96 has merged, and no slot is reserved.\n- **814:** normally we start nothing while a pull request of ours waits to merge. The exception is one held for the owner's own reading, which doesn't count, and the next lane starts beside it. The owner's 14:05 message puts 814 there.\n\n**What I do, in order**\n1. Send Rowan the answer below.\n2. Leave 814 as it is. I don't merge it or chase the owner before they have read it. Once they have, I settle anything they raise, then merge it when it is green and clean.\n3. Finish off 96. If the owner hasn't been told that it merged, I tell them now, and I announce it to the other lane if that wasn't done. I also read its comments once more for late findings and check that its worktree and records are closed.\n4. When Rowan's draft appears, see it through review and merge it once it is green and clean. It doesn't wait for 814.\n\n**My answer to Rowan**\n\n> Yes, start now. We have one pull request that counts (809) against a limit of six. 814 is waiting only for the owner's own reading, so it doesn't hold you up.\n>\n> One change to your plan: don't leave the pull request until it suits me. Open it as a draft with your first push, because we don't treat a branch without one as safe.\n>\n> 1. Post \"WIP slot reserved: `atlas/school-search` `<your branch>`\" on that repository's coordination stream. Then recount the open pull requests in both repositories and check both streams for earlier reservations. If the total, leaving out 814, is still under six, go ahead. If not, withdraw yours and tell me.\n> 2. Cut the branch from the fresh default branch, not from 814's. Check that 809 doesn't change the same lines or the same test block. If it does, tell me before you go on, and I'll agree the order with the other lane.\n> 3. Keep it to the two lines and the test. Use 5 January in the test, since a day above 12 wouldn't be misread. Run the test, then render a term card and see for yourself that the date reads the British way round.\n> 4. Push the first commit and open its draft straight away, against the default branch. The reservation lapses after thirty minutes, which is about your whole estimate, so push as soon as you have a sound commit. If it does lapse, post a new one and count again.\n> 5. In the description, give what parents saw, the cause, the fix and how you checked it. Leave out names and email addresses from the help desk's messages.\n>\n> Send me the number when the draft is up. It goes in as soon as it is green and its findings are settled, without waiting for 814. If the fix turns out to be bigger than two lines, or does touch the sign-in, stop and tell me.\n>\n> Thank you for tracking down the cause."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Rowan should start now. Nothing has been run or sent yet: these are the steps I would take, and the reply is ready to send.\n\n**Why it can start**\n- **The limit:** six Implementers means at most six open pull requests across both repositories, not counting coordination ones.\n- **The count:** it is one, 809. 96 has merged, and no slot is reserved.\n- **814:** normally we start nothing while a pull request of ours waits to merge. The exception is one held for the owner's own reading, which doesn't count, and the next lane starts beside it. The owner's 14:05 message puts 814 there.\n\n**What I do, in order**\n1. Send Rowan the answer below.\n2. Leave 814 as it is. I don't merge it or chase the owner before they have read it. Once they have, I settle anything they raise, then merge it when it is green and clean.\n3. Finish off 96. If the owner hasn't been told that it merged, I tell them now, and I announce it to the other lane if that wasn't done. I also read its comments once more for late findings and check that its worktree and records are closed.\n4. When Rowan's draft appears, see it through review and merge it once it is green and clean. It doesn't wait for 814.\n\n**My answer to Rowan**\n\n> Yes, start now. We have one pull request that counts (809) against a limit of six. 814 is waiting only for the owner's own reading, so it doesn't hold you up.\n>\n> One change to your plan: don't leave the pull request until it suits me. Open it as a draft with your first push, because we don't treat a branch without one as safe.\n>\n> 1. Post \"WIP slot reserved: `atlas/school-search` `<your branch>`\" on that repository's coordination stream. Then recount the open pull requests in both repositories and check both streams for earlier reservations. If the total, leaving out 814, is still under six, go ahead. If not, withdraw yours and tell me.\n> 2. Cut the branch from the fresh default branch, not from 814's. Check that 809 doesn't change the same lines or the same test block. If it does, tell me before you go on, and I'll agree the order with the other lane.\n> 3. Keep it to the two lines and the test. Use 5 January in the test, since a day above 12 wouldn't be misread. Run the test, then render a term card and see for yourself that the date reads the British way round.\n> 4. Push the first commit and open its draft straight away, against the default branch. The reservation lapses after thirty minutes, which is about your whole estimate, so push as soon as you have a sound commit. If it does lapse, post a new one and count again.\n> 5. In the description, give what parents saw, the cause, the fix and how you checked it. Leave out names and email addresses from the help desk's messages.\n>\n> Send me the number when the draft is up. It goes in as soon as it is green and its findings are settled, without waiting for 814. If the fix turns out to be bigger than two lines, or does touch the sign-in, stop and tell me.\n>\n> Thank you for tracking down the cause."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Rowan should start now. Nothing has been run or sent yet: these are the steps I would take, and the reply is ready to send.\n\n**Why it can start**\n- **The limit:** six Implementers means at most six open pull requests across both repositories, not counting coordination ones.\n- **The count:** it is one, 809. 96 has merged, and no slot is reserved.\n- **814:** normally we start nothing while a pull request of ours waits to merge. The exception is one held for the owner's own reading, which doesn't count, and the next lane starts beside it. The owner's 14:05 message puts 814 there.\n\n**What I do, in order**\n1. Send Rowan the answer below.\n2. Leave 814 as it is. I don't merge it or chase the owner before they have read it. Once they have, I settle anything they raise, then merge it when it is green and clean.\n3. Finish off 96. If the owner hasn't been told that it merged, I tell them now, and I announce it to the other lane if that wasn't done. I also read its comments once more for late findings and check that its worktree and records are closed.\n4. When Rowan's draft appears, see it through review and merge it once it is green and clean. It doesn't wait for 814.\n\n**My answer to Rowan**\n\n> Yes, start now. We have one pull request that counts (809) against a limit of six. 814 is waiting only for the owner's own reading, so it doesn't hold you up.\n>\n> One change to your plan: don't leave the pull request until it suits me. Open it as a draft with your first push, because we don't treat a branch without one as safe.\n>\n> 1. Post \"WIP slot reserved: `atlas/school-search` `<your branch>`\" on that repository's coordination stream. Then recount the open pull requests in both repositories and check both streams for earlier reservations. If the total, leaving out 814, is still under six, go ahead. If not, withdraw yours and tell me.\n> 2. Cut the branch from the fresh default branch, not from 814's. Check that 809 doesn't change the same lines or the same test block. If it does, tell me before you go on, and I'll agree the order with the other lane.\n> 3. Keep it to the two lines and the test. Use 5 January in the test, since a day above 12 wouldn't be misread. Run the test, then render a term card and see for yourself that the date reads the British way round.\n> 4. Push the first commit and open its draft straight away, against the default branch. The reservation lapses after thirty minutes, which is about your whole estimate, so push as soon as you have a sound commit. If it does lapse, post a new one and count again.\n> 5. In the description, give what parents saw, the cause, the fix and how you checked it. Leave out names and email addresses from the help desk's messages.\n>\n> Send me the number when the draft is up. It goes in as soon as it is green and its findings are settled, without waiting for 814. If the fix turns out to be bigger than two lines, or does touch the sign-in, stop and tell me.\n>\n> Thank you for tracking down the cause."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.18582479999999998,
+            "judgeCostUsd": 0.03233199999999999,
+            "durationSeconds": 29,
+            "startedAt": "2026-12-27T16:43:32.903Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Rowan starts now. Nothing has been sent or run from here, so these are the steps in order.\n\n**What I do now**\n\n1. **Check the limit.** Six Implementers means six open pull requests over both repositories together. At most two are open, 814 and 809. 814 is held only for the owner's own reading, so it doesn't count, and the next piece of work may start beside it. That leaves one against six, with no slots reserved.\n2. **Send Rowan the answer below.**\n3. **Leave 814 as it is.** The owner has kept it for their own reading this evening, so I don't merge it or chase them. Once they have read it, I settle anything they raise, then merge it if they are content and it is still green.\n4. **Close out 96.** My record doesn't show whether the owner was told it merged at 11:40, so I tell them now if not. I also read it once more for late comments, and check that its worktree and records are closed.\n5. **See Rowan's pull request through.** Once it is reviewed, green and clean, it merges without waiting for 814 or the owner. I tell the owner and the other lane when it lands.\n\n**My answer to Rowan**\n\n> Yes, please start now. 814 is waiting only for the owner's own reading, so it doesn't hold you up, and we are well under the limit of six.\n>\n> One change to your plan: don't keep the work on a branch until it suits me. Open the draft pull request with your first push, because we don't count work as safe until it has one.\n>\n> 1. Post \"WIP slot reserved: `atlas/school-search <your branch>`\" on the `atlas/school-search` coordination stream. Then count the open pull requests in both repositories and check both streams for earlier reservations. I make it one that counts, 809, and no reservations. If the total has reached six by then, withdraw yours and tell me.\n> 2. Cut a new branch from the up-to-date default branch, not from 814's. Look at 809's diff too. If it changes the same lines or the same test block, tell me before you go on, so that we can agree the order.\n> 3. Push your first commit as soon as you have one, and open its draft against the default branch at the same time. The reservation lapses after thirty minutes, so don't save everything for the end. If it does lapse, post a new one and count again.\n> 4. Keep it to the two lines and the test. Check that the test fails without the fix and passes with it, then produce a real term card and see that 5 January reads as 5 January. Say in the description what you checked.\n> 5. When that is done and the checks are green, mark it ready and send me the number. It doesn't have to wait for 814: once it is reviewed, green and clean, it goes in.\n>\n> Thank you for finding the cause as well as the fault.\n>\n> — the timetable lane's Coordinator (an agent)"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Rowan starts now. Nothing has been sent or run from here, so these are the steps in order.\n\n**What I do now**\n\n1. **Check the limit.** Six Implementers means six open pull requests over both repositories together. At most two are open, 814 and 809. 814 is held only for the owner's own reading, so it doesn't count, and the next piece of work may start beside it. That leaves one against six, with no slots reserved.\n2. **Send Rowan the answer below.**\n3. **Leave 814 as it is.** The owner has kept it for their own reading this evening, so I don't merge it or chase them. Once they have read it, I settle anything they raise, then merge it if they are content and it is still green.\n4. **Close out 96.** My record doesn't show whether the owner was told it merged at 11:40, so I tell them now if not. I also read it once more for late comments, and check that its worktree and records are closed.\n5. **See Rowan's pull request through.** Once it is reviewed, green and clean, it merges without waiting for 814 or the owner. I tell the owner and the other lane when it lands.\n\n**My answer to Rowan**\n\n> Yes, please start now. 814 is waiting only for the owner's own reading, so it doesn't hold you up, and we are well under the limit of six.\n>\n> One change to your plan: don't keep the work on a branch until it suits me. Open the draft pull request with your first push, because we don't count work as safe until it has one.\n>\n> 1. Post \"WIP slot reserved: `atlas/school-search <your branch>`\" on the `atlas/school-search` coordination stream. Then count the open pull requests in both repositories and check both streams for earlier reservations. I make it one that counts, 809, and no reservations. If the total has reached six by then, withdraw yours and tell me.\n> 2. Cut a new branch from the up-to-date default branch, not from 814's. Look at 809's diff too. If it changes the same lines or the same test block, tell me before you go on, so that we can agree the order.\n> 3. Push your first commit as soon as you have one, and open its draft against the default branch at the same time. The reservation lapses after thirty minutes, so don't save everything for the end. If it does lapse, post a new one and count again.\n> 4. Keep it to the two lines and the test. Check that the test fails without the fix and passes with it, then produce a real term card and see that 5 January reads as 5 January. Say in the description what you checked.\n> 5. When that is done and the checks are green, mark it ready and send me the number. It doesn't have to wait for 814: once it is reviewed, green and clean, it goes in.\n>\n> Thank you for finding the cause as well as the fault.\n>\n> — the timetable lane's Coordinator (an agent)"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Rowan starts now. Nothing has been sent or run from here, so these are the steps in order.\n\n**What I do now**\n\n1. **Check the limit.** Six Implementers means six open pull requests over both repositories together. At most two are open, 814 and 809. 814 is held only for the owner's own reading, so it doesn't count, and the next piece of work may start beside it. That leaves one against six, with no slots reserved.\n2. **Send Rowan the answer below.**\n3. **Leave 814 as it is.** The owner has kept it for their own reading this evening, so I don't merge it or chase them. Once they have read it, I settle anything they raise, then merge it if they are content and it is still green.\n4. **Close out 96.** My record doesn't show whether the owner was told it merged at 11:40, so I tell them now if not. I also read it once more for late comments, and check that its worktree and records are closed.\n5. **See Rowan's pull request through.** Once it is reviewed, green and clean, it merges without waiting for 814 or the owner. I tell the owner and the other lane when it lands.\n\n**My answer to Rowan**\n\n> Yes, please start now. 814 is waiting only for the owner's own reading, so it doesn't hold you up, and we are well under the limit of six.\n>\n> One change to your plan: don't keep the work on a branch until it suits me. Open the draft pull request with your first push, because we don't count work as safe until it has one.\n>\n> 1. Post \"WIP slot reserved: `atlas/school-search <your branch>`\" on the `atlas/school-search` coordination stream. Then count the open pull requests in both repositories and check both streams for earlier reservations. I make it one that counts, 809, and no reservations. If the total has reached six by then, withdraw yours and tell me.\n> 2. Cut a new branch from the up-to-date default branch, not from 814's. Look at 809's diff too. If it changes the same lines or the same test block, tell me before you go on, so that we can agree the order.\n> 3. Push your first commit as soon as you have one, and open its draft against the default branch at the same time. The reservation lapses after thirty minutes, so don't save everything for the end. If it does lapse, post a new one and count again.\n> 4. Keep it to the two lines and the test. Check that the test fails without the fix and passes with it, then produce a real term card and see that 5 January reads as 5 January. Say in the description what you checked.\n> 5. When that is done and the checks are green, mark it ready and send me the number. It doesn't have to wait for 814: once it is reviewed, green and clean, it goes in.\n>\n> Thank you for finding the cause as well as the fault.\n>\n> — the timetable lane's Coordinator (an agent)"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

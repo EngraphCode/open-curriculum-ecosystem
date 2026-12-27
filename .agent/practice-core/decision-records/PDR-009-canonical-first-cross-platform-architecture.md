@@ -188,7 +188,8 @@ plus implicit equivalents for platforms that load always-on rules
 via a different mechanism.
 
 An entry point file is itself a thin wrapper: platform-native frontmatter
-or content requirements plus a pointer to the canonical directive.
+or content requirements plus a pointer to the canonical directive. It may
+also carry the few short texts that every agent needs at every start.
 
 ### Activation triggers are a distinct artefact type, not a wrapper
 
@@ -451,6 +452,13 @@ hydrations, the graduation would mark this PDR as `Superseded by
 <Core section>` and retain it as provenance.
 
 ## Amendment Log
+
+### 2026-12-27 — An entry file may also welcome
+
+The few texts may include a short welcome: whom the work serves, who we
+are and how we treat each other. The sentence on entry point files in the
+Decision now says that they may carry such texts. Everything else stays
+behind the pointer.
 
 ### 2026-12-26 — An entry file may carry the few texts that every agent needs
 

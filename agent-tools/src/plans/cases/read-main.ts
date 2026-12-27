@@ -7,7 +7,8 @@
 import { loadFrontMatter, type FrontMatterGraph } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
-import { formsOf, type PlanningOntology } from '../build-graph.js';
+import type { PlanningOntology } from '../build-graph.js';
+import { formsOf } from '../forms.js';
 import type { LaidCase } from './lay-case.js';
 
 /** Read the plans of main of a case, or say why one of them cannot be read. */

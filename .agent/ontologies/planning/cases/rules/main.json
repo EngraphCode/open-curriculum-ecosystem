@@ -1499,7 +1499,7 @@
           {
             "in": "example/work-plans/sign.md",
             "from": "state: open\n",
-            "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
+            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {sign-n}\n    criterion: {sign-c}\n"
           },
           {
             "mainHeldThis": true

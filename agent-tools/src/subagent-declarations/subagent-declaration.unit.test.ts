@@ -153,7 +153,7 @@ describe('parseSubagentDeclaration', () => {
     });
   });
 
-  it('refuses a variant whose name is not the template name with a suffix', () => {
+  it('refuses a variant whose name does not hold the name of its template', () => {
     expect(
       parseSubagentDeclaration('cricket', {
         variants: [{ name: 'other-high', platforms: ['claude'], description: 'High.' }],
@@ -161,7 +161,7 @@ describe('parseSubagentDeclaration', () => {
     ).toStrictEqual({
       ok: false,
       error:
-        'cricket: variants: "other-high" is not a variant of cricket (its name does not start with "cricket-")',
+        'cricket: variants: "other-high" is not a variant of cricket (its name is not "cricket", and neither starts with "cricket-" nor ends with "-cricket")',
     });
   });
 

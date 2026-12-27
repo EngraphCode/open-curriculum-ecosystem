@@ -7,11 +7,11 @@ import { describe, expect, it } from 'vitest';
 
 import {
   buildGraph,
-  formsOf,
   readOntology,
   type PlanningGraph,
   type PlanningOntology,
 } from './build-graph.js';
+import { formsOf } from './forms.js';
 import { findFaults } from './check-plans.js';
 import { NO_LISTS } from './list-facts.js';
 import type { OntologyFiles } from './read-ontology.js';

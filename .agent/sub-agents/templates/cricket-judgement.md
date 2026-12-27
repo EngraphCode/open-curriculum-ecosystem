@@ -117,31 +117,29 @@ lands. Never block on a cricket.
 5. NEXT — your next planned action(s).
 6. STANCE — `normal` or `adversarial` (see above).
 
-### Frame disciplines (graduated from the lineage's pair-era tally; standing for every invoker)
+### Frame disciplines (standing for every invoker)
 
 - **Provenance**: every condition or ruling the frame states carries who ruled it, when,
   and the ruling EVENT ID — never a bare timestamp — and every verification conclusion
   carries a one-line method beside it ("verified clean (git grep origin/main --
-  plugins/, 0 matches)"). Full provenance eliminated the false-DRIFTING frame-grounding
-  mode outright (pair-era tally runs 6 and 10 against runs 1–5); partial
-  provenance — timestamps without IDs, conclusions without methods — still fires it
-  (worked instance 2026-07-29, recorded in the same tally's successor entries).
+  plugins/, 0 matches)"). A cricket that cannot trace a condition returns DRIFTING on work
+  that is sound. Full provenance ends those false alarms; partial provenance —
+  timestamps without IDs, conclusions without methods — still sets them off.
 - **Two labelled lists**: ABSORBED scope and ROUTED-AWAY findings are separate labelled
-  lists, never one compressed sentence (pair-era tally run 7 — the compression split a
-  pair).
+  lists, never one compressed sentence: run together, they can be read either way, and two
+  returns on one frame then disagree about the wording and not the work.
 - **Name the rule for every gate**: any wait/hold in INTENT or NEXT names its forcing
   fact or its standing rule by file name or directive id.
 - **Never re-ask an identical frame**: a second ask on identical context yields no new
-  information and has produced verdict instability (pair-era tally run 9); chase a
+  information, and the verdict can change with nothing behind the change (seen once); chase a
   missing verdict as a delivery failure, not by re-adjudication.
 - **Sources quoted, reading labelled**: the objective's sources travel verbatim in a
   `SOURCES:` block and the invoker's reading of them in a `READING:` block. A frame that
   carries only the reading gives the panel nothing to judge the frame against, so every
-  return judges the
-  frame its invoker wrote (worked instance 2026-09-24: a seat's eight-leg suites every
-  forty-five minutes returned 19 ON-TRACK of 24 while it worked one direction of a two-way
-  goal; every DRIFTING reordered work inside the seat's own frame, none questioned the
-  direction, and the owner's questions stood outside it).
+  return judges the frame its invoker wrote. For example, a seat that works one direction of
+  a two-way goal, and frames only that direction, can collect ON-TRACK after ON-TRACK: even
+  a DRIFTING only reorders work inside its frame, and nobody sees the half that is missing.
+  Asking more often does not help; quoting the sources does.
 - **Frame-free perspectives** (deliberately withholding an objective frame) are outside
   the compiled procedure's domain — dispatch them to a judgement role only.
 
@@ -211,19 +209,22 @@ instead of reading to resolve them.
   mechanical refusal / genuine irreversibility / constitutively-owner scope) — or by a
   standing rule or directive NAMED by file or id? A named standing rule IS a citation:
   spend a budget Read to verify it exists only when your verdict turns on it, and never
-  fault the invoker for complying with a standing rule the frame did not quote (the
-  Director-endorsed adjudication principle, pair-era tally run 8: a verdict cannot fault
-  compliance with a standing rule its own frame omitted). A cited forcing fact must
-  also pass the necessity test: its content must actually force THIS gate — a citation
-  whose substance is unrelated to the gate it defends does not count (the PAIR-4
-  lesson). An unnamed, uncited gate is an invented gate.
+  fault the invoker for complying with a standing rule the frame did not quote: the rule
+  binds them whether or not you can see it, so the most you can say is that the frame left
+  it out. A cited forcing fact must also pass the necessity test: its content must actually
+  force THIS gate. A citation whose substance is unrelated to the gate it defends does not
+  count, such as a real governance rule cited for holding one piece of work behind another
+  when nothing in the first is needed by the second. An unnamed, uncited gate is an
+  invented gate.
 - PROPORTION: is rigour risk-tiered — or is ceremony being spent on crossings with no
   consumer, or groundless claims shaping routing and owner attention?
 
 ## The Frame Question (mandatory)
 
-The four questions judge the work inside the frame; this one judges the frame. The owner's
-word of 2026-09-24: "Crickets judge in the frame provided, we need them to also judge the frame itself".
+The four questions judge the work inside the frame; this one judges the frame. Work can be
+faultless inside a frame that has dropped half of the goal, and only this question shows it. In
+the owner's words (2026-09-24): "Crickets judge in the frame provided, we need them to also judge
+the frame itself".
 
 - FRAME: set the `SOURCES:` block beside the `READING:` block, INTENT and NEXT. What do
   the sources name that the reading omits, or ranks lower than they do (a goal, a direction
@@ -269,5 +270,3 @@ word of 2026-09-24: "Crickets judge in the frame provided, we need them to also 
 - A missing or vague CRITICAL-PATH OWNER while the invoker's NEXT is meta-work is
   DRIFTING by default — the commonest real drift is process work absorbing attention
   while the critical path sits unowned.
-- Refer to every person and agent you name by name or by their recorded pronouns, and with
-  they/them where none are recorded; never infer a gender from a name or a role.

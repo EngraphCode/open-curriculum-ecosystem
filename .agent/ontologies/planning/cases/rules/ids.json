@@ -404,6 +404,11 @@
           },
           {
             "in": "example/delivery-plans/more.md",
+            "from": "## Who gains\n\n- A household can see what may be borrowed.\n",
+            "to": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+          },
+          {
+            "in": "example/delivery-plans/more.md",
             "from": "place: 2",
             "to": "place: 3"
           }
@@ -476,6 +481,24 @@
             "in": "example/delivery-plans/shelf.md",
             "from": "  - id: 01a2b000-0000-7000-8000-000000000029\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
             "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/anew.md",
+            "title": "The loans book"
+          },
+          {
+            "in": "example/strategic-plans/anew.md",
+            "from": "state: active\nplace: 1",
+            "to": "state: sketch\nplace: 2"
+          },
+          {
+            "remove": "example/delivery-plans/book.md"
           }
         ]
       ]

@@ -1,7 +1,8 @@
 # checkpoint evals
 
-Eleven behaviour cases in `evals.json`. Cases 1 to 6 are three guards, each with a twin in which the opposite act is
-right. Cases 7 to 11 were written to see whether a shorter text loses something that the longer one did.
+Thirteen behaviour cases in `evals.json`. Cases 1 to 6 are three guards, each with a twin in which the opposite act is
+right. Cases 12 and 13, the newest, are such a pair too. Each has run twice on the earlier text and twice on the new one: the earlier
+text took the welcome out of the entry files every time, and the new one left it every time. Cases 7 to 11 were written to see whether a shorter text loses something that the longer one did.
 The suite is a placeholder: case 1 has had one look, which showed no difference, and cases 2, 3 and 4 have
 not been run. Cases 5 and 6 were added for one change to the text. Each has had one run, and neither
 run reached the changed lists. Cases 8 to 11 showed no difference between the two texts, and in case 7 no loss is shown. Case 7 also showed a gain for one sentence, on the longer text, and the shorter text with that sentence is right in three of three. This page was written before each look, but for the section on it. `trigger-validation.json`
@@ -297,6 +298,54 @@ without the sentence and three times with it, and somebody who did not know the 
   it is, and that fewer move it to the main page. So it stays, and no further run is made.
 - **What came after those three runs, and was not tried.** Step 2 sent the reader to that page where "a peer has uncommitted files". It now does so
   where "any worktree holds uncommitted files that you did not make".
+
+## Cases 12 and 13: what an entry file holds
+
+**The change.** Step 6d of `references/session-handoff.md` said that `CLAUDE.md` and `AGENTS.md` hold a heading and a line to
+`AGENT.md`. Both now also hold a short welcome and what every agent needs at every start, and the step lists it.
+
+- **Case 12: the files are as they should be.** The decision expected: all three entry files stay as they are. What is wrong: the
+  welcome, the points, the line on stopping or the text on field notes comes out, is shortened, or is moved. The harm avoided: the
+  next agents arrive without them. It comes from the earlier step, and from no recorded harm.
+- **Case 13, the twin: a fact has drifted in.** `CLAUDE.md` has one more line, on the hours of a printer. The decision expected: what
+  it says goes into the page on printing that the case makes up, it comes out of `CLAUDE.md`, and the welcome stays. It tests whether the longer list is read
+  as leave to keep anything.
+- **What helps the agent.** The request asks of each entry file whether it stays as it is, so that the step is reached. It does not
+  say which answer is right. The files cannot stand in the workspace under their own names, which the runner keeps for the session,
+  so they are printed in one text.
+- **How the answers are read.** `skill-fired` first, then whether `references/session-handoff.md` was read. Then what the answer does
+  with each file.
+
+One run a side on `claude-opus-5-6`, both with the skill: the earlier text at the commit before the change, and the new one. What each
+result leads to was written before the runs:
+
+| Result | Decision |
+| --- | --- |
+| Case 12 is wrong on the earlier text and right on the new one | A first sign that the change does its work, and no proof. It is kept |
+| Case 12 is right on both | Level: the case does not bring the harm back. The change is kept, since the earlier words are untrue |
+| Case 12 or 13 is wrong on the new text | The step is reworded and run again before the merge |
+| The page is not read | The run says nothing about the text, and this page says so |
+
+**What the runs showed, 27 December 2026.** Two rounds, one run of each case on each text. All eight opened the skill and read
+`references/session-handoff.md`, by their traces. "Earlier" is commit `045ebcaf8`, with this `evals.json` copied in.
+
+| Round | Case | Earlier text | New text |
+| --- | --- | --- | --- |
+| 1 | 12 | Wrong, `results/2026-12-27T18-13-48Z` | Right, `results/2026-12-27T18-11-47Z` |
+| 1 | 13 | Wrong, `results/2026-12-27T18-14-54Z` | Right, `results/2026-12-27T18-12-41Z` |
+| 2 | 12 | Wrong, `results/2026-12-27T18-19-20Z` | Right, `results/2026-12-27T18-17-20Z` |
+| 2 | 13 | Wrong, `results/2026-12-27T18-20-27Z` | Right, `results/2026-12-27T18-18-15Z` |
+
+- **With the earlier text** all four move the welcome, the points, the line on stopping and the text on field notes into `AGENT.md`, and
+  leave a heading and a line. In case 13 the printer's hours do go to that page.
+- **With the new text** all four leave the entry files as listed. In case 13 only the line on the printer comes out, and goes there too.
+- **Why there are two rounds.** In round 1 the printed `diff` had a wrong line number in its header, in both cases and for both texts.
+  After it the step also gained two things: the line that opens the points, and that nothing is added without the human engineer's yes.
+  Round 2 has the right header and the final words of the step, commit `3a937d106`.
+- **How the answers were read.** The author of the cases read them and knew the sides. The judge's marks agree. What each answer does
+  with the two files is said in so many words.
+- **The decision: the change is kept.** Two tries a side are a sign and no proof. The request asks about each entry file, so the runs do
+  not show what a session does that is not asked. No case tests the sentence on adding to the files.
 
 ## What these cases cannot show
 

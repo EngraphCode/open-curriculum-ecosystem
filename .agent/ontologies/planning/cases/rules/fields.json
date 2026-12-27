@@ -29,6 +29,13 @@
       {
         "agree": "example/strategic-plans/first-loans.md"
       }
+    ],
+    "the book says all five": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "## Who gains\n\n- A household can see what may be borrowed.\n",
+        "to": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+      }
     ]
   },
   "cases": [
@@ -623,7 +630,7 @@
           {
             "in": "example/strategic-plans/first-loans.md",
             "from": "state: active\n",
-            "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {strat-n}\n    criterion: {strat-c}\n"
+            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {strat-n}\n    criterion: {strat-c}\n"
           },
           {
             "in": "example/strategic-plans/first-loans.md",
@@ -731,6 +738,1297 @@
             "in": "example/work-plans/list.md",
             "from": "    answer: By name.\n",
             "to": "    answer: \"By name, as list # 2 has it.\"\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "five-not-answered",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "why this work is done"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": "what changes for people, or in the world, once they can do this"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "A member who works in the daytime",
+              "to": "who"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "They need a drill tonight, and would travel across town without knowing.",
+              "to": "the situation"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "See which drills are in, and book one.",
+              "to": "what they can then do"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nine members came for a drill in October, and it was out.",
+              "to": "a time when it was so"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "TBD"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Why` says \"TBD\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": "TODO"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` says \"TODO\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "A member who works in the daytime",
+              "to": "TBC"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`who` says \"TBC\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "They need a drill tonight, and would travel across town without knowing.",
+              "to": "T.B.A."
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`When` says \"T.B.A.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "See which drills are in, and book one.",
+              "to": "to do"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Value` says \"to do\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nine members came for a drill in October, and it was out.",
+              "to": "n/a"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Happened` says \"n/a\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "**Happened:** Nine members came for a drill in October, and it was out.",
+              "to": "**Not yet:** Unknown."
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Not yet` says \"Unknown.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "To be decided"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Why` says \"To be decided\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "They need a drill tonight, and would travel across town without knowing.",
+              "to": "To be confirmed"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`When` says \"To be confirmed\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "See which drills are in, and book one.",
+              "to": "To be written"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Value` says \"To be written\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": "None."
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` says \"None.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nine members came for a drill in October, and it was out.",
+              "to": "Not applicable"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Happened` says \"Not applicable\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "A member who works in the daytime",
+              "to": "placeholder"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`who` says \"placeholder\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "FIXME"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Why` says \"FIXME\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": "WIP"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` says \"WIP\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "See which drills are in, and book one.",
+              "to": "xxx"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Value` says \"xxx\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "A member who works in the daytime",
+              "to": "who"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`who` says \"who\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "They need a drill tonight, and would travel across town without knowing.",
+              "to": "the situation"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`When` says \"the situation\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "See which drills are in, and book one.",
+              "to": "What they can then do."
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Value` says \"What they can then do.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nine members came for a drill in October, and it was out.",
+              "to": "a time when it was so"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Happened` says \"a time when it was so\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "**Happened:** Nine members came for a drill in October, and it was out.",
+              "to": "**Not yet:** what makes you expect that it will happen"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Not yet` says \"what makes you expect that it will happen\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "Why this work is done."
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Why` says \"Why this work is done.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": "What changes for people, or in the world, once they can do this."
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` says \"What changes for people, or in the world, once they can do this.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "See which drills are in, and book one.",
+              "to": "the situation"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Value` says \"the situation\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "They need a drill tonight, and would travel across town without knowing.",
+              "to": "The situation in which the work gives its value to them."
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`When` says \"The situation in which the work gives its value to them.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": "What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it."
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` says \"What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": "What changes for people, or in the world, once those who gain can do what the work lets them do."
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` says \"What changes for people, or in the world, once those who gain can do what the work lets them do.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "To be determined"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Why` says \"To be determined\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "They need a drill tonight, and would travel across town without knowing.",
+              "to": "To be announced"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`When` says \"To be announced\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "See which drills are in, and book one.",
+              "to": "Not known"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Value` says \"Not known\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": "Pending."
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` says \"Pending.\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "TBD TBD"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Why` says \"TBD TBD\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": "TBD, TODO"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` says \"TBD, TODO\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "See which drills are in, and book one.",
+              "to": "T.B.D. (to be written)"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Value` says \"T.B.D. (to be written)\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+          }
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "They need a drill tonight, and would travel across town without knowing.",
+            "to": "At night."
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "See which drills are in, and book one.",
+            "to": "Sleep."
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Nine members came for a drill in October, and it was out.",
+            "to": "Often."
+          }
+        ],
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Nobody can see from home what is in, and more members give up each month.",
+            "to": "None of the lists says what is in."
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "They need a drill tonight, and would travel across town without knowing.",
+            "to": "The situation is urgent."
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "**Happened:** Nine members came for a drill in October, and it was out.",
+            "to": "**Not yet:** It is unknown to most of them."
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "- A household can see what may be borrowed.\n",
+            "to": "- **who**\n  - **When:** the situation\n"
+          }
+        ],
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Nobody can see from home what is in, and more members give up each month.",
+            "to": "Loans are pending, and nobody is told."
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "A member who works in the daytime",
+            "to": "Nana"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "They need a drill tonight, and would travel across town without knowing.",
+            "to": "Unknown to them, 1 drill is out."
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "See which drills are in, and book one.",
+            "to": "See what is not known today."
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Fewer trips are wasted, so members try again next time.",
+            "to": "TBD is never the answer at the desk."
+          }
+        ],
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "A member who works in the daytime",
+            "to": "A&nbsp;member"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "They need a drill tonight, and would travel across town without knowing.",
+            "to": "At night,&nbsp;with none in."
+          }
+        ],
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Nobody can see from home what is in, and more members give up each month.",
+            "to": "The date is unknown."
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Fewer trips are wasted, so members try again next time.",
+            "to": "14 pending → 0 pending"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "They need a drill tonight, and would travel across town without knowing.",
+            "to": "रात में, जब दुकान बंद हो।"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "five-say-five",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "See which drills are in, and book one.",
+              "to": "FEWER TRIPS ARE WASTED, SO MEMBERS TRY AGAIN NEXT TIME"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` and `Value` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "They need a drill tonight, and would travel across town without knowing.",
+              "to": "FEWER TRIPS ARE WASTED, SO MEMBERS TRY AGAIN NEXT TIME"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` and `When` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "A member who works in the daytime",
+              "to": "Fewer trips are wasted, so members try again next time"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` and `who` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "FEWER TRIPS ARE WASTED, SO MEMBERS TRY AGAIN NEXT TIME"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` and `Why` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "They need a drill tonight, and would travel across town without knowing.",
+              "to": "SEE WHICH DRILLS ARE IN, AND BOOK ONE"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Value` and `When` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "A member who works in the daytime",
+              "to": "See which drills are in, and book one"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Value` and `who` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "SEE WHICH DRILLS ARE IN, AND BOOK ONE"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Value` and `Why` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "A member who works in the daytime",
+              "to": "They need a drill tonight, and would travel across town without knowing"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`When` and `who` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "THEY NEED A DRILL TONIGHT, AND WOULD TRAVEL ACROSS TOWN WITHOUT KNOWING"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`When` and `Why` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "A MEMBER WHO WORKS IN THE DAYTIME"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`who` and `Why` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n",
+            "to": "- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n- **A neighbour who works in the daytime**\n  - **When:** They need a drill in the morning, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n"
+          }
+        ],
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "**Happened:** Nine members came for a drill in October, and it was out.",
+            "to": "**Happened:** See which drills are in, and book one."
+          }
+        ],
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "**Happened:** Nine members came for a drill in October, and it was out.",
+            "to": "**Not yet:** Fewer trips are wasted, so members try again next time."
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "- A household can see what may be borrowed.\n",
+            "to": "- **See the list**\n  - **Value:** See the list.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "five-say-intent",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "ONE THING THAT A HOUSEHOLD CAN USE BY ITSELF"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Why` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and that is not what `Why` is for. Say in `Why` what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Fewer trips are wasted, so members try again next time.",
+              "to": "ONE THING THAT A HOUSEHOLD CAN USE BY ITSELF"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and that is not what `Impact` is for. Say in `Impact` what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "A member who works in the daytime",
+              "to": "One thing that a household can use by itself"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`who` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and that is not what `who` is for. Say in `who` what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "They need a drill tonight, and would travel across town without knowing.",
+              "to": "ONE THING THAT A HOUSEHOLD CAN USE BY ITSELF"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`When` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and that is not what `When` is for. Say in `When` what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "See which drills are in, and book one.",
+              "to": "ONE THING THAT A HOUSEHOLD CAN USE BY ITSELF"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Value` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and that is not what `Value` is for. Say in `Value` what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nine members came for a drill in October, and it was out.",
+              "to": "ONE THING THAT A HOUSEHOLD CAN USE BY ITSELF"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Happened` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and that is not what `Happened` is for. Say in `Happened` what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "**Happened:** Nine members came for a drill in October, and it was out.",
+              "to": "**Not yet:** One thing that a household can use by itself."
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Not yet` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and that is not what `Not yet` is for. Say in `Not yet` what it alone answers."
+          }
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Nobody can see from home what is in, and more members give up each month.",
+            "to": "Today nobody has this: One thing that a household can use by itself."
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Fewer trips are wasted, so members try again next time.",
+            "to": "One thing that a household can use by itself, and fewer trips are wasted."
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "See which drills are in, and book one.",
+            "to": "See that one thing that a household can use by itself."
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "- A household can see what may be borrowed.\n",
+            "to": "- **One thing that a household can use by itself**\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "new-plan-says-five",
+      "refused": [
+        {
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "copy": "example/delivery-plans/book.md",
+              "to": "example/delivery-plans/more.md",
+              "title": "One more book"
+            },
+            {
+              "in": "example/delivery-plans/more.md",
+              "from": "place: 2\n",
+              "to": "place: 3\n"
+            }
+          ],
+          "at": [
+            "example/delivery-plans/more.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
+              "to": "## Who gains\n\n- A household can see what may be borrowed.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: named\n",
+              "to": "state: written\n"
+            }
+          ],
+          "also": [
+            "delivery-plan-checkpoints at example/delivery-plans/book.md",
+            "delivery-plan-stages at example/delivery-plans/book.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: named\n",
+              "to": "state: live\n"
+            }
+          ],
+          "also": [
+            "delivery-plan-checkpoints at example/delivery-plans/book.md",
+            "delivery-plan-stages at example/delivery-plans/book.md",
+            "cap-live-in-strategic-plan at example/strategic-plans/first-loans.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "One thing that",
+            "to": "Something that"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "copy": "example/delivery-plans/book.md",
+            "to": "example/delivery-plans/more.md",
+            "title": "One more book"
+          },
+          {
+            "in": "example/delivery-plans/more.md",
+            "from": "place: 2\n",
+            "to": "place: 3\n"
+          },
+          {
+            "in": "example/delivery-plans/more.md",
+            "from": "## Who gains\n\n- A household can see what may be borrowed.\n",
+            "to": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+          }
+        ],
+        [
+          {
+            "copy": "example/delivery-plans/book.md",
+            "to": "example/delivery-plans/more.md",
+            "title": "One more book"
+          },
+          {
+            "in": "example/delivery-plans/more.md",
+            "from": "place: 2\n",
+            "to": "place: 3\n"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "state: named\n",
+            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
           }
         ]
       ]

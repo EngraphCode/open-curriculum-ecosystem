@@ -27,9 +27,9 @@ themes:
 # `stopped`: Ended before every criterion was met.
 state:
 # Why the plan was dropped.
-# A plan with `state: stopped` or `state: retired` has exactly one `why`, and any other plan has none.
+# A plan with `state: stopped` or `state: retired` has exactly one `why_dropped`, and any other plan has none.
 # Such as `The service that it was for has closed.`.
-why:
+why_dropped:
 # What would change the decision to drop the plan, as something that a reader could see has happened.
 # A plan with `state: stopped` or `state: retired` has exactly one `reconsider_when`, and any other plan has none.
 # Such as `The service opens again.`.
@@ -231,19 +231,33 @@ documents:
 
 <!--
 The title, the same as `title` above, letter for letter.
-Under it, one paragraph with no labels, about 80 words: the change, then why it matters, then how it will be done, about a sentence each. Write it for somebody who has nothing else open. No section below repeats it.
+Under it, one paragraph with no labels, about 80 words: the change, then how it will be done. Why it matters stands under `## Why`. Write it for somebody who has nothing else open. No section below repeats it.
+-->
+
+## Why
+
+<!--
+Why this work is done, for a reader who does not know. What will be there when it is done stands under `Intent`, what somebody can then do under `Who gains`, and what then changes for people under `Impact`.
+Under `## Why`, write why this work is done.
 -->
 
 ## Intent
 
 <!--
-What the delivery is to bring about.
-The page has the heading `## Intent`, with what the delivery is to bring about under it.
+What will be there when the delivery is done. What then changes for people stands under `Impact`.
+Under `## Intent`, write what will be there when the delivery is done.
 -->
 
 ## Who gains
 
 <!--
 Each user, and what they can then do. Users include the people and the agents who work here.
-The page has the heading `## Who gains`, with each user and what they can then do under it.
+The page has the heading `## Who gains`, with an entry for each who gains under it. An entry has this form: `- **who**`, and under it, two spaces in, `- **When:** the situation`, `- **Value:** what they can then do`, and `- **Happened:** a time when it was so` or `- **Not yet:** what makes you expect that it will happen`. Users include the people and the agents who work here.
+-->
+
+## Impact
+
+<!--
+What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it.
+Under `## Impact`, write what changes for people, or in the world, once they can do this.
 -->

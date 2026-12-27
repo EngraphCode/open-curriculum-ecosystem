@@ -18,14 +18,17 @@ const HEAD = [
   'Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.',
   'Leave each `id: new` as it is: `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`. Only where another plan, or another line of this file, points to that id, write it now, in both places: `pnpm agent-tools:plans --ids 5` prints five new ones.',
 ];
+/** What the summary is to say, where the page has no heading that asks why the work is done, and where it has. */
+const WHOLE = 'the change, then why it matters, then how it will be done, about a sentence each';
+const BESIDE_WHY = 'the change, then how it will be done. Why it matters stands under `## Why`';
 /** The title and the summary. The heading is left empty, so a template that nobody filled in is refused. */
-const OPENING = [
+const openingOf = (headings: TierEntries['headings']): readonly string[] => [
   '',
   '#',
   '',
   '<!--',
   'The title, the same as `title` above, letter for letter.',
-  'Under it, one paragraph with no labels, about 80 words: the change, then why it matters, then how it will be done, about a sentence each. Write it for somebody who has nothing else open. No section below repeats it.',
+  `Under it, one paragraph with no labels, about 80 words: ${headings.some(({ word }) => word === 'Why') ? BESIDE_WHY : WHOLE}. Write it for somebody who has nothing else open. No section below repeats it.`,
   '-->',
 ];
 
@@ -96,7 +99,7 @@ export function renderTemplate({ type, note, fields, headings }: TierEntries): s
     `type: ${type}`,
     ...fields.flatMap(fieldLines),
     '---',
-    ...OPENING,
+    ...openingOf(headings),
     ...headings.flatMap(headingLines),
   ];
   return `${lines.join('\n')}\n`;

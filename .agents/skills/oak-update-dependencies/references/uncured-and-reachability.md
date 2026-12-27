@@ -9,8 +9,8 @@ The first is step 8 of the mechanism-decision tree.
 - **The advisory's patched version does not exist for the resolved
   line** → verify before promising a cure: `pnpm audit`'s
   `patched_versions` can be a SYNTHETIC above-range rendering (the
-  GitHub advisory's `first_patched_version` is NULL; worked instance, OCE:
-  ">=3.0.98" printed for a line ending at 3.0.31). Do not force. Try
+  GitHub advisory's `first_patched_version` is NULL): it can print
+  ">=3.0.98" for a line that ends at 3.0.31. Do not force. Try
   the parent-bump route, else surface the residue honestly with the
   evidence and route the acceptance decision to the owner.
 - **A residual is explicitly owner-accepted, with its lift condition** (step 0).

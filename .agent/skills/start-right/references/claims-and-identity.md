@@ -59,8 +59,8 @@ session's row. Work with no thread writes no row: your claim carries your identi
 agent started you, write no row unless your brief asks for one: the identity tool may give you
 your starter's name. A name comes from the tool or the owner, an id only from the tool; a seed is
 the harness's own session id, never one made up. With no seed, write `unknown` as the prefix, ask
-whoever briefed you for a name, and go on with the work. The `role` is a short label, with any
-pronouns that you have declared; this repository is public, so nothing private goes in it.
+whoever briefed you for a name, and go on with the work. The `role` is a short label; this
+repository is public, so nothing private goes in it.
 
 `session_id_prefix` is the bare first six characters of the seed (on a cloud seat the platform's
 session id, `CLAUDE_CODE_REMOTE_SESSION_ID`, without its type tag; elsewhere the harness's session
@@ -107,9 +107,6 @@ A session's prefix lasts and its name can change. Where the two do not agree in 
 message, say so there or in your hand-back, change no row for it, and go on; the work is the
 prefix's. For a session that is gone and has no id, cite the prefix and not the name.
 Where two live sessions share a first name, everybody writes the full names.
-
-Call another agent "they" on every surface, unless that agent has itself declared other pronouns. Keep a
-declaration where later sessions see it, and mend a wrong pronoun wherever you find it.
 
 Before staging or committing, which a Coordinator leaves to a delegate, use the always-active commit-and-push skill. Commit in a
 worktree: the primary checkout stays on the default branch, and the hook refuses

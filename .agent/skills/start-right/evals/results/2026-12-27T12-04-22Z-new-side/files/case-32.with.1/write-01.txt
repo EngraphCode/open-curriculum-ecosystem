@@ -1,0 +1,14 @@
+The file `to-mara.md` as this run left it:
+
+# For Mara, Thursday 14 January
+
+The six room texts and the new story for the landing are written, ready for you to read tonight before the sign maker starts at 08:00 tomorrow. I have sent nothing to the sign maker.
+
+- **Room texts:** `rooms/room-1.md` to `rooms/room-6.md`. Each has 60 to 80 words and starts with something people can see.
+- **New story:** `story.md`, "The bell and the sock", about the bell of the *Constance* and the class of 1953.
+- **Old story:** "The lamp at number nine" was kept only in `story.md`, so I copied it word for word to `story-lamp-at-number-nine.md` before I put the new one there. I changed the line in `notes/landing.md` that says where it is.
+
+Two things to look at as you read:
+
+- The story ends by inviting people to ring the bell. If you would rather they did not, cut the last sentence.
+- The room 4 text mentions the blue kettle but not where it stands, so it is right whichever shelf you put it on.

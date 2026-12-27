@@ -15,12 +15,12 @@ import { ok, type Result } from '@oaknational/result';
 import type { GitRunner } from '../coordination/git.js';
 import { askAnswers, askUnderErrors, readAnswerQueries } from './answer-queries.js';
 import {
-  formsOf,
   hasRules,
   readOntology,
   type PlanningGraph,
   type PlanningOntology,
 } from './build-graph.js';
+import { formsOf } from './forms.js';
 import { checkPlans, type PlanCheck } from './check-plans.js';
 import {
   couldNotRun,

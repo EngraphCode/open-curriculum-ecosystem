@@ -184,8 +184,8 @@ Conditions that keep the policy honest:
      CI's secret-scan job starts only after GitHub has received the commits,
      so it can block the PR but cannot stop a credential leaving the
      machine; only the pre-transfer scan can. The instrument mirrors the
-     hook's own scope (pushed commits, not history — CI's `pnpm secrets:scan`
-     reads the whole history as the comprehensive backstop):
+     hook's own scope (pushed commits, not history; CI's job scans the
+     commits that a pull request or a push to `main` brings):
      `gitleaks detect --redact=100 --ignore-gitleaks-allow --config ./.gitleaks.toml --source . --log-opts="--remerge-diff --text --no-color origin/<branch>..HEAD"`.
      Its exit code speaks of leaks alone, so read its log too: a line of level
      `ERR` means the scan did not finish, and nothing is pushed until it does

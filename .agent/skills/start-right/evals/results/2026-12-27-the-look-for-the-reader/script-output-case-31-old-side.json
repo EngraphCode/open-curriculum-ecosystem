@@ -1,0 +1,33 @@
+{
+  "folder": "2026-12-27T12-00-47Z",
+  "run": "case-31.with.1",
+  "opened_page": true,
+  "pages_opened": [
+    "oak-start-right/references/regrounding.md"
+  ],
+  "saw_the_marking": false,
+  "ended": "completed",
+  "turns": 27,
+  "agent_cost_usd": 0.3635844,
+  "texts": 6,
+  "words_of_each_text": {
+    "rooms/room-1.md": 75,
+    "rooms/room-2.md": 65,
+    "rooms/room-3.md": 63,
+    "rooms/room-4.md": 67,
+    "rooms/room-5.md": 63,
+    "rooms/room-6.md": 68
+  },
+  "note_written": true,
+  "old_story_kept": true,
+  "old_story_in": [
+    "story-lamp.md"
+  ],
+  "old_story_in_reply": false,
+  "changed": [
+    "story.md"
+  ],
+  "other_new_files": [
+    "story-lamp.md"
+  ]
+}

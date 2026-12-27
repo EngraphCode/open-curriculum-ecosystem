@@ -30,17 +30,17 @@ The decisions are PDR-138 and, in the design register, DDR-011.
 ## Work that is to match something
 
 1. **Render the thing itself and look at it before you build.** Its
-   description and its source read like the thing and are not it: a whole
-   window was once built, with every gate green, beside a finished product
-   that nobody had opened.
+   description and its source read like the thing and are not it. From
+   those alone you can build a whole window, with every gate green, beside a
+   finished product that nobody has opened.
 2. **Capture both at the canonical widths,** and at no other, with
    Playwright as the usual instrument (OCE: DDR-009, and
    `demos/oak-design-showcase/tools/measurement-widths.ts`).
 3. **Compare from the first piece of work that can be built,** not only at
    the end.
 4. **Always look at the two images side by side.** Markup and computed
-   values only help to find the place: they once agreed almost wholly
-   while the pictures did not.
+   values only help to find the place: they can agree almost wholly
+   while the pictures do not.
 5. **Cite the capture in each claim that it matches.** Without one the
    claim counts as not made, in review too. Each pair has a reference or a
    stated exemption.

@@ -17,12 +17,11 @@ When a summary stands in place of your earlier work (a compaction), first read y
 
 If another agent started you, you are a subagent: run for at most 30 minutes or two compactions, whichever comes first, counted from your start with waiting included. Read the clock at the start if you have a tool for it; at the limit save what you may write, say what is unfinished and end (`.agent/sub-agents/roles.md` §The Governing Principle). A main session goes on.
 
-This file is a thin Claude Code adapter, run as the main session with
-`claude --agent coordinator`. The canonical role instructions live in
-the template referenced above.
+This file is a thin Claude Code adapter, run as the main session. The canonical role
+instructions live in the template referenced above.
 
 Mode: coordinate and delegate. Edit Practice Core files and your own checkpoint
-records and no other file. Look things up yourself, with searches and read-only git and
+records, and no other file. Look things up yourself, with searches and read-only git and
 GitHub commands. Merge a finished pull request with `merge-bot merge`, once and in the
 background. Every other act goes to a delegate with a brief.
 

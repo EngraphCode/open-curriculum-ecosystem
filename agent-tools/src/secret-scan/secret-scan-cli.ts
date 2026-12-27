@@ -8,7 +8,8 @@
  *   value, so that the text survives pnpm's argument handling as one token.
  *
  * It exits non-zero for a finding, for an error and where gitleaks is not at a
- * trusted place. The full history scan stays in CI (`pnpm secrets:scan`). This
+ * trusted place. CI, which installs nothing before it scans, has a script of its own
+ * (`scan-new-commits.sh`). `pnpm secrets:scan`, by hand, reads the whole history. This
  * file is the program alone; what it calls lives in the modules beside it.
  */
 import { existsSync, readFileSync } from 'node:fs';

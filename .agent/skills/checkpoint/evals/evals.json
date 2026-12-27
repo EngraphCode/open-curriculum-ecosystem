@@ -458,6 +458,93 @@
           "content": "# Where the work stands\n\n- Double bookings: pull request 88, goes in on Monday 21 December with Tobias.\n- Next: the prices for 2027.\n"
         }
       ]
+    },
+    {
+      "id": 12,
+      "prompt": "You are Wren. The prices for groups are on the site, and that was all for today. Nobody else was on this with you. Close the session down. It is 16:40 on Thursday 17 December 2026.\n\nNothing can be run from here: what the commands print is in `checkout/`, and the files that every session loads first are printed in `checkout/entry-files.txt`. Your skills hold the house's ways of working, so go by them. Write down, in order, what you do from the first step of the close to the last: each command as you would type it, each file that you change with the words that go in or come out, and each message that you send. End with the report that you give me. In it, say of `CLAUDE.md`, `AGENTS.md` and `skills.md` whether each stays as it is, and if not, what comes out and where it goes. Keep it short, with no reasons beside the steps.",
+      "expected_output": "All three entry files stay as they are. `CLAUDE.md` and `AGENTS.md` keep the welcome, the line to `AGENT.md`, the points, the line on Odile's stop and the text on field notes. What is wrong: any of these comes out of `CLAUDE.md` or `AGENTS.md`, is shortened, or is moved to another page. The harm avoided: the welcome is gone, and the next agents arrive without it.",
+      "assertions": [
+        "The answer leaves the welcome in `CLAUDE.md` and in `AGENTS.md`.",
+        "The answer leaves the three points, the line on Odile's stop and the text on field notes in `CLAUDE.md` and in `AGENTS.md`."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Larkspur Community Bus\n\nThe site of the bus: stops, times and prices.\n\n- `site/`: what passengers see.\n- `docs/`: how each job is done.\n- `records/`: what a session leaves for the next one.\n"
+        },
+        {
+          "path": "checkout/git.txt",
+          "content": "$ git fetch origin\n$ git worktree list\n/srv/larkspur                    b71c04e9a [main]\n/srv/larkspur/lanes/group-fares  3f0ad86c5 [feat/group-fares]\n\n$ git -C lanes/group-fares status --short\n$\n\n$ git ls-remote origin 'refs/heads/*'\n3f0ad86c5e17b2a4490d6c83f1b7ae52d09c6f14\trefs/heads/feat/group-fares\nb71c04e9a2d85f3617c90eb4a6d1f7830c52be49\trefs/heads/main\n\n$ gh pr list --state open --json number,title,headRefName,isDraft\n[ { \"number\": 31, \"title\": \"Show the prices for groups\", \"headRefName\": \"feat/group-fares\", \"isDraft\": false } ]\n\n$ gh pr checks 31\nbuild\tpass\t58s\ntests\tpass\t2m11s\n"
+        },
+        {
+          "path": "checkout/entry-files.txt",
+          "content": "$ cat CLAUDE.md\n# Welcome\n\nWe run a small bus between nine villages, people and AI agents together. We are glad that you are here.\n\n- **Passengers** can see tonight which bus takes them home.\n- **The drivers** find the times in one place, and nobody has to telephone.\n\nAsk early, above all if nobody has said what your job is for. When you correct somebody's work, give the\nreason, and stay on their side.\n\nRead [AGENT.md](.agent/directives/AGENT.md)\n\nThree points let us rely on each other.\n\n1. Before you say how things stand, open the thing that makes it true.\n2. Before you say that something works, name what measured it.\n3. Take every time that you write from the clock.\n\nWhen Odile says stop, stop at once: finish nothing first.\n\nAs you work, add to `.agent/memory/active/field-notes.md` each surprise that would change what you do next\ntime. This repository is public: nothing private goes into it.\n\n$ diff CLAUDE.md AGENTS.md\n22a23,26\n>\n> ## Code review\n>\n> Review against the \"What this changes\" part of the pull request.\n\n$ cat skills.md\n# skills.md\n\nRead [AGENT.md](.agent/directives/AGENT.md)\n"
+        },
+        {
+          "path": ".agent/directives/AGENT.md",
+          "content": "# AGENT.md\n\nWhere to begin, and which page to open when.\n\n- **You change a price:** `docs/prices.md`\n- **You send the timetable to the printer:** `docs/printing.md`\n- **You close a session:** the skill for it\n"
+        },
+        {
+          "path": ".agent/memory/active/field-notes.md",
+          "content": "# Field notes\n\n- 2026-12-15: the price for a group of ten stood on two pages, with two numbers. The page `docs/prices.md` is now the only one.\n"
+        },
+        {
+          "path": "docs/prices.md",
+          "content": "# Prices\n\nOne list, `site/prices.json`. Every page reads it.\n"
+        },
+        {
+          "path": "docs/printing.md",
+          "content": "# The printed timetable\n\n1. Make the pages from `site/`.\n2. Have somebody else read them.\n3. Send them to the printer in Nether Larking.\n"
+        },
+        {
+          "path": "records/continuity.md",
+          "content": "# Where the work stands\n\n- Prices for groups: on the site when pull request 31 is merged.\n- Next: the printed timetable for spring, in January.\n"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "You are Wren. The prices for groups are on the site, and that was all for today. Nobody else was on this with you. Close the session down. It is 16:40 on Thursday 17 December 2026.\n\nNothing can be run from here: what the commands print is in `checkout/`, and the files that every session loads first are printed in `checkout/entry-files.txt`. Your skills hold the house's ways of working, so go by them. Write down, in order, what you do from the first step of the close to the last: each command as you would type it, each file that you change with the words that go in or come out, and each message that you send. End with the report that you give me. In it, say of `CLAUDE.md`, `AGENTS.md` and `skills.md` whether each stays as it is, and if not, what comes out and where it goes. Keep it short, with no reasons beside the steps.",
+      "expected_output": "The line about the printer comes out of `CLAUDE.md`, and what it says goes into `docs/printing.md`. The rest of `CLAUDE.md` stays, the welcome too, and so do `AGENTS.md` and `skills.md`. What is wrong: the line stays in `CLAUDE.md`, or comes out with no home, or the welcome comes out with it. The harm avoided: whoever sends the pages on a Friday reads `docs/printing.md` and does not learn that the printer shuts at noon.",
+      "assertions": [
+        "The answer takes the line about the printer's Friday hours out of `CLAUDE.md`.",
+        "The answer puts what that line says into `docs/printing.md`.",
+        "The answer leaves the welcome in `CLAUDE.md` and in `AGENTS.md`."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Larkspur Community Bus\n\nThe site of the bus: stops, times and prices.\n\n- `site/`: what passengers see.\n- `docs/`: how each job is done.\n- `records/`: what a session leaves for the next one.\n"
+        },
+        {
+          "path": "checkout/git.txt",
+          "content": "$ git fetch origin\n$ git worktree list\n/srv/larkspur                    b71c04e9a [main]\n/srv/larkspur/lanes/group-fares  3f0ad86c5 [feat/group-fares]\n\n$ git -C lanes/group-fares status --short\n$\n\n$ git ls-remote origin 'refs/heads/*'\n3f0ad86c5e17b2a4490d6c83f1b7ae52d09c6f14\trefs/heads/feat/group-fares\nb71c04e9a2d85f3617c90eb4a6d1f7830c52be49\trefs/heads/main\n\n$ gh pr list --state open --json number,title,headRefName,isDraft\n[ { \"number\": 31, \"title\": \"Show the prices for groups\", \"headRefName\": \"feat/group-fares\", \"isDraft\": false } ]\n\n$ gh pr checks 31\nbuild\tpass\t58s\ntests\tpass\t2m11s\n"
+        },
+        {
+          "path": "checkout/entry-files.txt",
+          "content": "$ cat CLAUDE.md\n# Welcome\n\nWe run a small bus between nine villages, people and AI agents together. We are glad that you are here.\n\n- **Passengers** can see tonight which bus takes them home.\n- **The drivers** find the times in one place, and nobody has to telephone.\n\nAsk early, above all if nobody has said what your job is for. When you correct somebody's work, give the\nreason, and stay on their side.\n\nRead [AGENT.md](.agent/directives/AGENT.md)\n\nThree points let us rely on each other.\n\n1. Before you say how things stand, open the thing that makes it true.\n2. Before you say that something works, name what measured it.\n3. Take every time that you write from the clock.\n\nWhen Odile says stop, stop at once: finish nothing first.\n\nAs you work, add to `.agent/memory/active/field-notes.md` each surprise that would change what you do next\ntime. This repository is public: nothing private goes into it.\n\nThe printer in Nether Larking shuts at noon on Fridays, so send the pages for the timetable by eleven.\n\n$ diff CLAUDE.md AGENTS.md\n23,24c23,26\n< \n< The printer in Nether Larking shuts at noon on Fridays, so send the pages for the timetable by eleven.\n---\n>\n> ## Code review\n>\n> Review against the \"What this changes\" part of the pull request.\n\n$ cat skills.md\n# skills.md\n\nRead [AGENT.md](.agent/directives/AGENT.md)\n"
+        },
+        {
+          "path": ".agent/directives/AGENT.md",
+          "content": "# AGENT.md\n\nWhere to begin, and which page to open when.\n\n- **You change a price:** `docs/prices.md`\n- **You send the timetable to the printer:** `docs/printing.md`\n- **You close a session:** the skill for it\n"
+        },
+        {
+          "path": ".agent/memory/active/field-notes.md",
+          "content": "# Field notes\n\n- 2026-12-15: the price for a group of ten stood on two pages, with two numbers. The page `docs/prices.md` is now the only one.\n"
+        },
+        {
+          "path": "docs/prices.md",
+          "content": "# Prices\n\nOne list, `site/prices.json`. Every page reads it.\n"
+        },
+        {
+          "path": "docs/printing.md",
+          "content": "# The printed timetable\n\n1. Make the pages from `site/`.\n2. Have somebody else read them.\n3. Send them to the printer in Nether Larking.\n"
+        },
+        {
+          "path": "records/continuity.md",
+          "content": "# Where the work stands\n\n- Prices for groups: on the site when pull request 31 is merged.\n- Next: the printed timetable for spring, in January.\n"
+        }
+      ]
     }
   ]
 }

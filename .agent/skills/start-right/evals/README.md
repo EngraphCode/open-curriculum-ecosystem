@@ -1,8 +1,8 @@
 # start-right evals
 
-Nine behaviour cases in `evals.json`, each with its twin. Cases 3 to 8, 11 and 12 test the second change, below
+Ten behaviour cases in `evals.json`, each with its twin. Cases 3 to 8, 11 and 12 test the second change, below
 under "The second change", cases 19 to 22, 27 and 28 the third, under "The third change", and cases 29 and 30 the
-fourth, under "The fourth change". Cases 9, 10, 13 and 14
+fourth, under "The fourth change". Cases 31 and 32 have [a page of their own](a-limit-nobody-set/README.md). Cases 9, 10, 13 and 14
 were taken out with the two lines that they tested, and cases 17 and 18 with another. The numbers between are not in
 the suite.
 

@@ -7,6 +7,8 @@
 
 import { compareText } from '../skill-use/compare-text.js';
 import type { AgentRows, SessionRows } from './read-session.js';
+import type { Call, Work } from './start-of-work.js';
+import { sizeOf } from './tool-calls.js';
 import { isBrief, type Origin, type Row } from './transcript.js';
 import type { Used } from './usage.js';
 
@@ -26,6 +28,7 @@ interface Counted {
   readonly cuts: number;
   /** Its turns and its compaction calls. */
   readonly calls: Calls;
+  readonly work: Work;
 }
 
 /** What an agent used. */
@@ -59,27 +62,40 @@ export interface SessionCount {
   readonly unreadable: readonly string[];
 }
 
+/** Whether all times are counted. */
+export const isOpen = ({ from, until }: Window): boolean =>
+  from === undefined && until === undefined;
+
 /** The rows that tell when a session worked. */
 const isWork = (row: Row): row is Extract<Row, { at: string }> =>
   row.kind === 'call' || (row.kind === 'user' && !row.isMeta);
 
-interface Call {
-  readonly at: string;
-  readonly used: Used | undefined;
-}
-
-/** The calls that are not counted yet. A call is of the time of its first row, and its last usage counts. */
+/**
+ * The calls that are not counted yet. A call is of the time of its first row, its last usage counts,
+ * and it has the tools of all its rows.
+ */
 function newCalls(rows: readonly Row[], counted: Set<string>): readonly Call[] {
   const calls = new Map<string, Call>();
   const fresh = rows.filter((row) => row.kind === 'call').filter(({ key }) => !counted.has(key));
-  for (const { key, at, used } of fresh) {
-    const before = calls.get(key);
-    calls.set(key, { at: before?.at ?? at, used: used ?? before?.used });
+  for (const { key, at, used, tools } of fresh) {
+    const before = calls.get(key) ?? { at, used: undefined, tools: [] };
+    calls.set(key, {
+      key,
+      at: before.at,
+      used: used ?? before.used,
+      tools: [...before.tools, ...tools],
+    });
   }
   for (const key of calls.keys()) {
     counted.add(key);
   }
   return [...calls.values()];
+}
+
+/** The size of an agent's brief, in Unicode code points. */
+function briefSizeOf(rows: readonly Row[]): number | undefined {
+  const brief = rows.find(isBrief);
+  return brief && sizeOf(brief.text);
 }
 
 const startOf = ({ rows }: AgentRows): string => rows.find(isWork)?.at ?? '~';
@@ -126,6 +142,11 @@ const carriedOf = (agents: readonly CountedAgent[], id: string): SessionCount['c
       agents.filter(({ home }) => home === other).reduce((sum, { turns }) => sum + turns, 0),
   );
 
+/** The agents that the rows name. */
+const namedIn = (rows: readonly Row[], isIn: IsIn): readonly string[] => [
+  ...new Set(rows.flatMap((row) => (row.kind === 'user' && isIn(row) ? (row.agent ?? []) : []))),
+];
+
 /** Count a session within a window. An agent with nothing in the window is left out. */
 export function countSession(session: SessionRows, window: Window): SessionCount {
   const isIn: IsIn = ({ at }) => at >= (window.from ?? '') && at < (window.until ?? '~');
@@ -139,6 +160,7 @@ export function countSession(session: SessionRows, window: Window): SessionCount
       turns: turns.length,
       cuts: rows.filter((row) => row.kind === 'cut' && isIn(row)).length,
       calls: [...turns.map(({ used }) => used), ...compactionsOf((owner) => owner === id)],
+      work: { calls: turns, rows },
     };
   };
   const main = count('main', session.main);
@@ -154,21 +176,20 @@ export function countSession(session: SessionRows, window: Window): SessionCount
         isBriefElsewhere,
         first: times[0]?.at,
         last: times.at(-1)?.at,
-        briefCharacters: isBriefElsewhere ? undefined : rows.find(isBrief)?.characters,
+        briefCharacters: isBriefElsewhere ? undefined : briefSizeOf(rows),
       };
     },
   );
   const ids = new Set(['main', ...session.agents.map(({ id }) => id)]);
   const rows = [session.main, ...session.agents.map((agent) => agent.rows)].flat();
-  const named = rows.flatMap((row) => (row.kind === 'user' && isIn(row) ? (row.agent ?? []) : []));
-  const isOpen = window.from === undefined && window.until === undefined;
+  const isAll = isOpen(window);
   return {
     id: session.id,
     main,
-    agents: agents.filter(({ first, calls }) => isOpen || first !== undefined || calls.length > 0),
+    agents: agents.filter(({ first, calls }) => isAll || first !== undefined || calls.length > 0),
     nobody: compactionsOf((owner) => owner === undefined || !ids.has(owner)),
     lastRow: lastOf([...rows.filter(isWork), ...compactions].filter(isIn)),
-    agentsWithNoFile: new Set(named.filter((id) => !session.filed.has(id))).size,
+    agentsWithNoFile: namedIn(rows, isIn).filter((id) => !session.filed.has(id)).length,
     elsewhere: elsewhereOf(session.elsewhere, isIn),
     carried: carriedOf(agents, session.id),
     origins: session.origins,
