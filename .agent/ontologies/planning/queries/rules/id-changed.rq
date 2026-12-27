@@ -12,9 +12,10 @@ WHERE {
     GRAPH plan:onMain { ?was a ?level ; plan:title ?title }
     ?subject a ?level ; plan:title ?now .
     # Each `IF` asks the cheap question first: is the old plan still here, is this one new, and only then what the two share.
+    # `COALESCE`, since an error in the condition of an `IF` drops the row, and the parts would not be looked at.
     FILTER(IF(EXISTS { ?was a ?still }, false,
       IF(EXISTS { GRAPH plan:onMain { ?subject a ?then } }, false,
-      IF(?now = ?title, true,
+      IF(COALESCE(?now = ?title, false), true,
       EXISTS {
         ?held rdfs:subPropertyOf plan:holds .
         ?subject ?held ?part .

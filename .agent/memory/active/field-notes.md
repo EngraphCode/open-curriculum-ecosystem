@@ -1198,5 +1198,11 @@ One lane, one day, several compactions. One instance each, unless a count is giv
 - **A comparison of old and new words on the real plans was weak:** the rules found no fault there, so both gave no rows.
   Graphs altered by chance (states, files that are there, writers) gave rows to compare. For one of the four even those
   gave none, and only its cases show that it is the same.
+- **A reviewer found one of those `IF`s not equal to the old words:** an error in the condition of an `IF` drops the row,
+  where `||` could still be true. No case can hold it, since the loader refuses such a title before any rule runs. A
+  small graph of its own showed it. What it changes: when an `||` becomes an `IF`, ask what an error does.
+- **I laid a query with one bracket too many in a worktree where another program was still to read it,** and its breakings
+  all said "stays green". What it changes: read a new query once with the engine before it is laid there, and take a
+  count of breakings only when the unbroken run beside it has no faults.
 - **I started four programs side by side at low priority, and the computer's fans went to full speed.** Low priority
   does not help when programs run beside each other. What it changes: one at a time, each with the lock.
