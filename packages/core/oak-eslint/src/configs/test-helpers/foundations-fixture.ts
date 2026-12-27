@@ -28,23 +28,6 @@ export function foundationsBlocks(
   return foundationsRuleBlocks({ folder: folderNamed(name, layers), builtinModules: BUILT_INS });
 }
 
-/**
- * How long the step that loads the rules may take. In CI, where the tests of
- * many workspaces share one computer, a first case that held the load took up
- * to 5 seconds. Six times that leaves room for a slow computer, and still ends
- * a load that hangs.
- */
-export const RULES_LOAD_LIMIT_MS = 30_000;
-
-/**
- * Loads the files of the rules the foundations use. The linter reads them at
- * its first lint and never again, so a test file calls this once before its
- * cases, and no case pays for the load within its own limit.
- */
-export function loadFoundationsRules(): void {
-  lintFixture(foundationsBlocks('parts'), '', 'a/index.ts');
-}
-
 /** One report of a rule of ours: its line, and the section it links to. */
 export interface OurReport {
   readonly line: number;
@@ -78,3 +61,7 @@ export function refusals(
     .filter((groups) => groups !== undefined)
     .map(({ name, section }) => `${name} > ${section}`);
 }
+
+// ESLint loads its rules at the first lint. Doing that here, as part of the
+// import, keeps the load out of the time of whichever case comes first.
+lintFixture(foundationsBlocks('parts'), '', 'a/index.ts');
