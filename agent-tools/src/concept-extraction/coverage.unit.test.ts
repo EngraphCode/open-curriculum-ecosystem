@@ -76,6 +76,22 @@ describe('coverageOf', () => {
     expect(scannedAgain).toBe(0);
   });
 
+  it('names each scan that did not open its section, also where another scan opened it', () => {
+    const { notOpened, notOpenedScans, notScanned } = coverageOf({
+      pairs: ['s002 duty', 's002 harm'],
+      sections,
+      scans: [
+        scan('s002', 'duty', FEED, ['one']),
+        scan('s002', 'duty', 'not read', ['guess']),
+        scan('s002', 'harm', 'not read'),
+        scan('s081', 'duty', 'not read'),
+      ],
+    });
+    expect(notOpened).toStrictEqual(['s002 duty', 's002 harm']);
+    expect(notOpenedScans).toBe(2);
+    expect(notScanned).toStrictEqual(['s002 harm']);
+  });
+
   it('sets apart the scans of a pair that the run does not have', () => {
     const stray = scan('s081', 'duty', FEED, ['Lost.']);
     const { counted, notOfThisRun } = coverageOf({ pairs, sections, scans: [stray] });

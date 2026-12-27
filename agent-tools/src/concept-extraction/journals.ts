@@ -142,6 +142,17 @@ export function findingsOf(
   return findings.map((raw) => asScanned({ section, kind, scan }, raw));
 }
 
+/**
+ * The findings of the scans of some sections. Each scan gets a number of its own, so that two scans
+ * of one section are told apart.
+ */
+export function findingsInSections(
+  scans: readonly Scan[],
+  sections: ReadonlySet<string>,
+): readonly ScannedFinding[] {
+  return scans.flatMap((scan, i) => (sections.has(scan.section) ? findingsOf(scan, i) : []));
+}
+
 /** What the judges settled. */
 export function judgementsIn(results: readonly unknown[]): readonly Judgement[] {
   return resultsOf(results, judgeLineSchema);

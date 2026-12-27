@@ -14,7 +14,7 @@ import { BRIEFS } from './briefs.js';
 import { coverageOf, type Coverage } from './coverage.js';
 import {
   comparedIn,
-  findingsOf,
+  findingsInSections,
   judgementsIn,
   readingsIn,
   readJournals,
@@ -149,9 +149,7 @@ export function writeJoin(input: {
     texts.map(({ name, text }) => {
       const sections = manifest.sections.filter((section) => section.text === name);
       const own = new Set(sections.map(({ id }) => id));
-      const findings = counted.flatMap((scan, i) =>
-        own.has(scan.section) ? findingsOf(scan, i) : [],
-      );
+      const findings = findingsInSections(counted, own);
       return { name, findings: joinFindings({ text, sections, findings }) };
     }),
   );
