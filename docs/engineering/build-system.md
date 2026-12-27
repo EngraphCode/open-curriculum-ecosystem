@@ -352,7 +352,8 @@ pnpm i && turbo run build type-check lint:fix && pnpm subagents:check && pnpm po
 
 ### `pnpm check` - Canonical full gate
 
-Secret scanning, build, and full verification:
+Build and full verification. The secret scan is the hooks' and CI's, over the new
+commits:
 
 ```bash
 # The authoritative expansion lives in package.json "scripts.check".
@@ -374,8 +375,9 @@ pnpm check:docs
 ```
 
 It composes root Prettier and Markdownlint checks with the documentation
-validators for reference direction, machine-local paths, Core ADR citations,
-internal Markdown links, the patterns index, and ratified lists. Fitness reports are not part of
+validators for reference direction, machine-local paths, lineage names, Core ADR
+citations, host names in Core headings, internal Markdown links, cited scripts and
+paths, and the patterns index. Fitness reports are not part of
 this gate: they remain signals and never justify deleting or compressing
 knowledge. Specialised Markdown surfaces retain their owning validators; for
 example, skill or sub-agent definition changes also require their dedicated
@@ -518,8 +520,18 @@ the list with the run: it follows the run's imports and records the files that t
 run opens through its file system, and fails with the name of each one that the
 inputs leave out. It cannot see what an external import opens, so it refuses a new
 one until somebody has added it to the list in `planning-run-reads.ts`. No turbo
-task runs that validator, so no cache replays its verdict. In CI the job
-`planning-ontology` uses no shared cache, so there the cases run every time.
+task runs that validator, so no cache replays its verdict.
+
+In CI the job `planning-ontology` does not use the remote cache. Each push to
+`main` runs the cases in full and, when they pass, stores turbo's local cache in
+GitHub's own cache. A pull request brings the newest store back, so it replays
+that pass while the task's hash is the same, and runs the cases when the hash
+differs or no store is found. Turbo does not hash `ci.yml` or the setup action,
+so a change to either asks for a new store and the cases run. A pull request
+stores nothing: one that changes what the cases read runs them at each push.
+Turbo does not hash the content of a pnpm patch either, for any stored task:
+whoever adds the first patch adds its folder to `globalDependencies` in
+`turbo.json`.
 
 ### A task's declared outputs must cover its full write-set
 
