@@ -49,7 +49,9 @@ function passes(command: CommandWord, { captured, reading }: Level): boolean {
   }
   return args[0] === 'api'
     ? isApiRead(command.args.slice(1), reading, mayGainArguments(command))
-    : isListedRead(args, captured);
+    : isListedRead(args, captured) &&
+        // Words that another program adds are not on the line, so these commands are not read with them.
+        !(command.appendsArgs && /^(?:auth|config)$/u.test(args[0] ?? ''));
 }
 
 /** Whether a word is an assignment whose whole value one command substitution gives. */
@@ -90,7 +92,7 @@ function awaitsValue(words: readonly ShellWord[], command: CommandWord): boolean
 
 /** Whether a token excuses the command: `gh auth` can print the stored credential whatever token is set. */
 function isExcused({ token, args }: CommandWord): boolean {
-  return token && args[0]?.text !== 'auth';
+  return token && args.length > 0 && args[0]?.text !== 'auth';
 }
 
 /** Whether the command is `gh` making such a write. */
