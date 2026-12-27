@@ -1238,3 +1238,46 @@ One lane, one day, several compactions. One instance each, unless a count is giv
   settled it: the program, the ontology and the queries of the old checkout, with the case files of the new one. A case that
   was only changed belongs in the list too, and each list by reading had left one out. What it changes: a sentence such
   as "seen to fail first" is written from such a run of the final cases, and run again when a case or a message changes.
+
+## 2026-12-27: a Coordinator on the planning framework (Ferret lifts Footfall, f94ffa)
+
+- **A framework that is mended by reading it again is never finished.** Each careful reading of the planning
+  framework found something true, and each find became work. Hardly any plan in the new form was about anything
+  but the framework, and that morning's own repairs ran from briefs. Real use had found the slow check
+  and two texts for small models that disagreed; reading had found three promises not kept, and also a fault
+  that had hidden nothing. What it changes: ask who was stopped, doing what, and put real work through the
+  thing before the next reading.
+- **One place for heavy work was made to hold small work too.** A test file of a second waited behind long runs
+  of three sessions, and agents spent much of their half hour in the queue. What it changes: a lock is for what
+  fills many cores, and the test of a brief is what its agent will wait for.
+- **A small change of guidance lost two limits without a word.** A shared passage was taken out of a definition,
+  since the agent's own page held the same subject. The review found that the page lacked two of its limits, and
+  that a look from a wrong folder would have counted as "not there" and led to a page being overwritten. What it
+  changes: whoever takes a shared text out lists each line with where it stands now, or why it goes, and the
+  reviewer walks through real jobs.
+- **A page that nobody could have followed held no false sentence.** The first review for truth would have passed
+  it. What it changes: ask the reviewer whether a stranger could do the thing with this page alone.
+- **A finding about figures went to the human engineer before a second reader had counted.** It was withdrawn.
+  What it changes: figures that decide something are counted by somebody else first.
+- **Two jobs were given up unread, because the talk was of speed,** and the correction was then taken for a rule
+  that nothing may ever go. What it changes: read the thing before agreeing to drop it, and take a correction for
+  what it says.
+- **After a compaction the summary was carried on from, and the role's page was read late,** more than once.
+
+### Skill use of that session
+
+- `skill:concept-exploration` changed: it turned "is it right yet" into "who was stopped, doing what", and gave the
+  repairs an end.
+- `skill:checkpoint` changed: it found five branches that were on one computer alone.
+
+## 2026-12-27: the first query written by the new lines (an Implementer of Ferret lifts Footfall, f94ffa)
+
+The new lines were a draft for the page on changing the framework. They are not on `main`.
+
+- **The lines gave a right query at the first try, and no way to time it.** They asked for 20 runs and named no command.
+  What it changes: a page that asks for a measurement names what makes it.
+- **By the wait, the worst of 20 runs was no sign of a slow query.** 18 runs took 5.8 to 7.5 seconds, and two took 13.8 and
+  17.2, while other sessions had heavy programs running. The processor time was not taken in that run, so the cause is inferred.
+  What it changes: on a shared computer, take the processor time from the first run on.
+- **The badly ordered twin was not slow in 12 runs** (6.2 to 8.0 seconds, the same 69 rows). So this run shows that the lines can
+  be followed, and not that the order helped here. The queries that were slow by chance are in an entry above.
