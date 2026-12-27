@@ -12,7 +12,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 ---
 
 # Skill review
@@ -109,8 +109,7 @@ pass across every skill with new lines; this runbook is for one skill read whole
     --skill <folder> --host-skill oak-<id>`, with `--case`, `--runs`, `--ablation` and
     `--max-cost-usd` (`skill-evals --help`). The run is paid and goes under
     "Start a Fleet" in `.agent/sub-agents/roles-and-agents.md`: write in the closeout what
-    is measured, why and what the answer is worth; estimate from `costUsd` in a retained
-    manifest; set the cap. Carry with `--also <folder>=oak-<id>` every skill named in any
+    you will be able to decide by the answer that you cannot decide now, and set the cap. Carry with `--also <folder>=oak-<id>` every skill named in any
     case's `skills_expected` in `evals.json`, whichever cases run. Pass `--model` and
     `--judge-model` by name, the same for every run that is compared. Read the answers of both
     arms: the judge's count comes second. Then write the decision on the results in the
@@ -122,7 +121,7 @@ pass across every skill with new lines; this runbook is for one skill read whole
     use` lines, any relayed judgement marked as relayed and from whom; and the closeout in
     the next-session record of the thread the session runs on, which says what was read and
     what was not, every observation with its ending, each change with the observation
-    behind it, and what each eval run cost.
+    behind it, and what each eval run decided.
 12. `agent` — **Open the pull request** as a draft at the first push, and take it to ready
     by the `pr-lifecycle` skill. Its description lists each commit beside its cause.
 13. `owner-held` — **The owner reads the pull request and the closeout.** Present, he is

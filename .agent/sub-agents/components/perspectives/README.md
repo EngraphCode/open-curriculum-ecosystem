@@ -52,7 +52,7 @@ judges fact and cause from what the work left behind. To use them:
   another frame.
 - **Two briefs, written apart.** Each names its perspective and the challenge stance, gives only
   that perspective's Given, and tells its reader to open nothing else. The two share the trigger
-  and nothing else. The trigger is stated as an event (an estimate was passed, a check failed
+  and nothing else. The trigger is stated as an event (a limit was reached, a check failed
   twice, the owner asked), with no summary of the work and no view of what went wrong.
 - **Given as paths.** A brief names files and pastes none of the work, so that the
   `step-back-from-purpose` reader can write its own account before it opens what was made. The

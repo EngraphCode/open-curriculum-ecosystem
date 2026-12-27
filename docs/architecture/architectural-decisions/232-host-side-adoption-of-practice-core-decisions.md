@@ -46,10 +46,10 @@ Core keeps the decision; this record keeps the adoption.
 
 ### PDR-132 — changeset health, round budgets bind at authoring time
 
-- The round budget is kept in `.agent/memory/operational/review-cost-ledger.md`, one row per
-  pull request with its rounds, its settlement cost against the budget, the verdict, the
-  seat's stop round and the gate's reading; the survey that prices a pull request is the
-  `agent-tools review-cost` command, read before a settlement push.
+- The round budget is declared in the pull request's description. Until 2026-12-27 sessions also
+  kept a row for each pull request in `.agent/memory/operational/review-cost-ledger.md`; no row is
+  asked for since, and the rows that stand there are what the gate's weights rest on. The survey
+  that prices a pull request is the `agent-tools review-cost` command, which no step asks for.
 - The merge tooling's review-cost gate refuses a settlement push whose budget is exhausted,
   and a records commit on a coordination branch whose draft is ready-marked counts as a
   settlement push of that pull request (read 2026-10-02).

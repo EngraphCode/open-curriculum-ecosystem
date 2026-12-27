@@ -54,7 +54,11 @@ a judgement. The page below makes them visible; it does not make them.
                 difference
    Analysis:    the one comparison; which result means which action; what
                 counts as no answer
-   Spend:       the cost in tokens and money, and the ceiling
+   Worth:       what somebody will be able to do with the answer that
+                they cannot do now
+   Ceiling:     where the run stops by itself: the sum that was set for it,
+                or else a time or a number of runs. Say on which side of
+                the project's limit for asking it lies (step 4)
    Verdict:     yours: run or do not run, and the weakest field above
    Signed:      by whom, as step 4 says, and when
    ```
@@ -72,7 +76,7 @@ a judgement. The page below makes them visible; it does not make them.
      arm, only the cases on which the arms disagree count, and fewer
      than six of those, even all one way, show nothing. If the cases do
      not exist, do not run: decide by judgement and say so.
-   - Is the answer worth the spend, against what the same spend would
+   - Is the answer worth having, against what the same effort would
      build?
    - Is this the smallest run that answers the question?
 4. **Have the page reviewed, then signed,** before anything runs, a pilot
@@ -90,19 +94,17 @@ a judgement. The page below makes them visible; it does not make them.
      is not a signature on a design that they have not seen.
    - Never split work to stay below the limit. An experiment that comes
      to reach it stops, and goes to them.
-5. **Run once, as designed.** Report the one comparison first, with the
-   spend, and tell the human engineer both: they hear of every trial with
-   its result. Then stop, whatever the result. No answer is a result: do not
-   rerun bigger, add arms or change the measure. Read the outputs, and
+5. **Run once, as designed.** Report the one comparison first, to the
+   human engineer too: they hear of every trial with its result. Then
+   stop, whatever the result. No answer is a result: do not rerun bigger, add arms or change the measure. Read the outputs, and
    report what you see as observation, never as a result. A further
    experiment is a new page.
 
 ## Done When
 
 - The decision not to run is stated with its reason; or
-- the reviewed and signed page, the result of its one comparison and
-  the spend are reported, to the human engineer too, and nothing
-  further has run.
+- the reviewed and signed page and the result of its one comparison are
+  reported, to the human engineer too, and nothing further has run.
 
 ## Failure Handling
 

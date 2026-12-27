@@ -74,7 +74,7 @@ export async function main(): Promise<JudgeTotals> {
     parallel,
   );
   const lost = files.filter((_, i) => !read[i]);
-  log(`${files.length - lost.length} of ${files.length} files were read`);
+  log(`${files.length - lost.length} of ${files.length} files got an answer from a reader`);
   phase('Judge');
   const groups = Array.from({ length: Math.ceil(files.length / FILES_FOR_A_JUDGE) }, (_, i) => {
     const from = i * FILES_FOR_A_JUDGE;
