@@ -1,7 +1,7 @@
 ---
 name: experiment
 classification: active
-description: "Decide whether an experiment is worth running, and design it on one page before anything runs. Use before any trial, pilot, probe, comparison or rerun of prompts, reviewers, models or procedures, and when reading the result of one. Not for multi-stage inquiries (structured-inquiry)."
+description: "Decide if an experiment is worth running and design it on one page. Use before a trial, pilot, probe, comparison or rerun of prompts, reviewers, models or procedures, and when reading the result of one. Not for multi-stage work (structured-inquiry)."
 ---
 
 # Experiment
