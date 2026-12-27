@@ -45,12 +45,12 @@ interface OpenGain {
 }
 
 /** One entry, with each part as often as it stands there. */
-export interface Gain {
+interface Gain {
   readonly who: string;
   readonly parts: readonly { readonly name: PartName; readonly text: string }[];
 }
 
-export interface ReadGains {
+interface ReadGains {
   readonly gains: readonly Gain[];
   /** Each line that belongs to no entry, as it was typed. */
   readonly notRead: readonly string[];
