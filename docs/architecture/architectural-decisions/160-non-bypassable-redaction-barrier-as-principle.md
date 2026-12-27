@@ -105,12 +105,12 @@ requires an ADR amendment, not an in-place refactor.
 ### Coverage Gaps Recorded 2026-05-10
 
 This ADR requires known-PII fixture coverage for every telemetry fan-out path.
-Email-like strings are part of that known-PII class unless a data-flow proof
-shows they cannot enter the path under test. Existing implementations that
-scrub sensitive keys, bearer tokens, OAuth fields, and IP-like headers but do
-not scrub arbitrary email-like values are incomplete relative to the principle;
-they need either implementation follow-through or an explicit amendment that
-narrows the policy with proof.
+Email-like strings are part of that known-PII class. The shared redactor
+replaces each e-mail address with the mark `[redacted-email]`. Two tests show
+it: [`redaction.unit.test.ts`](../../../packages/core/observability/src/redaction.unit.test.ts)
+for what is replaced and what is left alone, and
+[`runtime-redaction-email.unit.test.ts`](../../../packages/libs/sentry-node/src/runtime-redaction-email.unit.test.ts)
+for each of the five Sentry hooks.
 
 Clerk `userId` values in telemetry scope remain an unresolved identity-envelope
 policy decision. Until that decision is closed, they must be treated as
@@ -322,3 +322,6 @@ observability`, and (d) preserves browser-safety via a
   ADRs, because a decision record is now corrected in place with a dated
   entry. The decision and its other reason are unchanged. This entry
   records a fact, and claims no ruling of the owner.
+- **2026-12-27** — The shared redactor replaces e-mail addresses, whole, with
+  the mark `[redacted-email]` ([ADR-005](005-automatic-pii-scrubbing.md)). The
+  closure principle is unchanged.
