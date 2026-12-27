@@ -237,15 +237,15 @@ Under it, one paragraph with no labels, about 80 words: the change, then how it 
 ## Why
 
 <!--
-Why this work is done, for a reader who does not know. What it brings about stands under `Impact`, and what somebody can then do under `Who gains`.
-The page has the heading `## Why`, with why this work is done under it.
+Why this work is done, for a reader who does not know. What will be there when it is done stands under `Intent`, what somebody can then do under `Who gains`, and what then changes for people under `Impact`.
+Under `## Why`, write why this work is done.
 -->
 
 ## Intent
 
 <!--
-What the delivery is to bring about.
-The page has the heading `## Intent`, with what the delivery is to bring about under it.
+What will be there when the delivery is done. What then changes for people stands under `Impact`.
+Under `## Intent`, write what will be there when the delivery is done.
 -->
 
 ## Who gains
@@ -258,6 +258,6 @@ The page has the heading `## Who gains`, with an entry for each who gains under 
 ## Impact
 
 <!--
-What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it.
-The page has the heading `## Impact`, with what changes once those who gain can do what the work lets them do under it.
+What changes for people once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it.
+Under `## Impact`, write what changes for people once they can do this.
 -->

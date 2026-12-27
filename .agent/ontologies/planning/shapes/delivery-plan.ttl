@@ -188,7 +188,7 @@ rule:delivery-plan-section-intent a sh:PropertyShape ;
   sh:targetClass plan:DeliveryPlan ;
   sh:path plan:intent ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
   sh:severity sh:Violation ;
-  sh:message "The page has the heading `## Intent`, with what the delivery is to bring about under it." .
+  sh:message "Under `## Intent`, write what will be there when the delivery is done." .
 
 rule:delivery-plan-section-who-gains a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa5a-7869-b793-d0aa16cbaebc" ;
@@ -204,10 +204,10 @@ rule:delivery-plan-section-why a sh:NodeShape ;
   sh:targetClass plan:DeliveryPlan ;
   sh:or (
     [ sh:property [ sh:path plan:why ; sh:maxCount 0 ] , [ sh:path plan:impact ; sh:maxCount 0 ] ]
-    [ sh:property [ sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "[\\p{L}\\p{N}]" ] ]
+    [ sh:property [ sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ] ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "The page has the heading `## Why`, with why this work is done under it." .
+  sh:message "Under `## Why`, write why this work is done." .
 
 rule:delivery-plan-section-impact a sh:NodeShape ;
   dcterms:identifier "01a2b83a-2797-7d0d-837a-07a39fa37dc8" ;
@@ -215,10 +215,10 @@ rule:delivery-plan-section-impact a sh:NodeShape ;
   sh:targetClass plan:DeliveryPlan ;
   sh:or (
     [ sh:property [ sh:path plan:why ; sh:maxCount 0 ] , [ sh:path plan:impact ; sh:maxCount 0 ] ]
-    [ sh:property [ sh:path plan:impact ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "[\\p{L}\\p{N}]" ] ]
+    [ sh:property [ sh:path plan:impact ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\p{L}" ] ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "The page has the heading `## Impact`, with what changes once those who gain can do what the work lets them do under it." .
+  sh:message "Under `## Impact`, write what changes for people once they can do this." .
 
 rule:delivery-plan-gain a sh:NodeShape ;
   dcterms:identifier "01a2b83a-2797-7ec3-88b0-0abe3720928a" ;

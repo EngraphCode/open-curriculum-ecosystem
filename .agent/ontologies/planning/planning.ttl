@@ -1103,7 +1103,7 @@ plan:whoGains a owl:DatatypeProperty ;
 plan:intent a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9e-7f28-8b32-55bd659c9587" ;
   rdfs:label "Intent"@en ;
-  skos:definition "What the delivery is to bring about."@en ;
+  skos:definition "What will be there when the delivery is done. What then changes for people stands under `Impact`."@en ;
   rdfs:domain plan:DeliveryPlan ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
@@ -1119,7 +1119,7 @@ plan:job a owl:DatatypeProperty ;
 plan:why a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-792d-8924-e22f2c884d85" ;
   rdfs:label "Why"@en ;
-  skos:definition "Why this work is done, for a reader who does not know. What it brings about stands under `Impact`, and what somebody can then do under `Who gains`."@en ;
+  skos:definition "Why this work is done, for a reader who does not know. What will be there when it is done stands under `Intent`, what somebody can then do under `Who gains`, and what then changes for people under `Impact`."@en ;
   rdfs:domain plan:DeliveryPlan ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
@@ -1127,7 +1127,7 @@ plan:why a owl:DatatypeProperty ;
 plan:impact a owl:DatatypeProperty ;
   dcterms:identifier "01a2b83a-2797-7b31-8084-c8405233d785" ;
   rdfs:label "Impact"@en ;
-  skos:definition "What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it."@en ;
+  skos:definition "What changes for people once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it."@en ;
   rdfs:domain plan:DeliveryPlan ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
@@ -1137,7 +1137,7 @@ plan:impact a owl:DatatypeProperty ;
 plan:summary a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9f-7f10-940d-fc6ff55f2df1" ;
   rdfs:label "summary"@en ;
-  skos:definition "The text of the page between its title and its first section: the change, why it matters, and how it will be done."@en ;
+  skos:definition "The text of the page between its title and its first section: the change, why it matters, and how it will be done. A delivery plan says why it matters under `Why`, and leaves it out here."@en ;
   rdfs:domain plan:Plan ;
   rdfs:range xsd:string .
 

@@ -29,7 +29,7 @@ rule:plan-summary a sh:PropertyShape ;
   sh:targetClass plan:Plan ;
   sh:path plan:summary ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
   sh:severity sh:Violation ;
-  sh:message "Under the title, and above the first `##`, stands a paragraph that says what the plan is, to a reader who has nothing else open: the change, why it matters, and how it will be done." .
+  sh:message "Under the title, and above the first `##`, stands a paragraph that says what the plan is, to a reader who has nothing else open: the change, why it matters, and how it will be done. A delivery plan says why it matters under `## Why`, and leaves it out here." .
 
 rule:plan-why-dropped a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa54-7cb5-a9a0-9935a5370168" ;
