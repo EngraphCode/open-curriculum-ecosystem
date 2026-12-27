@@ -1,6 +1,6 @@
 ---
 id: 01a2b1d5-cadb-734a-84e7-0c4cf9b401fc
-version: 01a2b3d3-f79f-75ed-8e17-672840bb3b5c
+version: 01a2b929-1605-747d-8e51-9bf29d9c80a5
 type: WorkPlan
 title: Write how to take the timetable file
 state: done
@@ -35,10 +35,21 @@ criteria:
 
 The bus company already makes the file of bus times, and it is public. A person has to know where it is, and what each of its columns holds. The guide gets one paragraph on it.
 
+## Why
+
+The file has nine columns, and none of them has a name that says what it holds.
+
 ## Job
 
 Write one paragraph in the guide: where the file is, what each column holds, and that a new one takes its place at 04:00.
 
 ## Who gains
 
-- A person can take the file and read it without asking.
+- **A person who opens the file for the first time**
+  - **When:** They see nine columns of numbers, and nobody is there to ask.
+  - **Value:** Read the file without asking.
+  - **Happened:** Two people wrote to the bus company in one week to ask about the columns.
+
+## Impact
+
+Whoever has an idea for the bus times tries it on the same evening.

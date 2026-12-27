@@ -1,10 +1,40 @@
 {
   "steps": {
-    "the book says all five": [
+    "main has the book in the older form": [
       {
         "in": "example/delivery-plans/book.md",
-        "from": "## Who gains\n\n- A household can see what may be borrowed.\n",
-        "to": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+        "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
+        "to": ""
+      },
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
+        "to": "- A household can see what may be borrowed.\n"
+      },
+      {
+        "mainHeldThis": true
+      }
+    ],
+    "a repair of the size of a delivery plan is live": [
+      {
+        "write": "example/delivery-plans/mend-1.md",
+        "text": "---\nid: d0000001-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the first tool\nstate: live\nkind: bug fix\nrestores:\n  - id: d0000001-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000001-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000001-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000001-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000001-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000001-0000-7000-8000-000000000017\n      plan: d0000001-0000-7000-8000-000000000018\n  - id: d0000001-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000001-0000-7000-8000-00000000001a\n      stopping_criterion: d0000001-0000-7000-8000-000000000015\n  - id: d0000001-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000001-0000-7000-8000-00000000001d\n      pull_request: d0000001-0000-7000-8000-00000000001e\nstages:\n  - id: d0000001-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000001-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000001-0000-7000-8000-000000000023\n            plan: d0000001-0000-7000-8000-000000000018\n---\n\n# Mend the first tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+      },
+      {
+        "write": "example/work-plans/mend-1.md",
+        "text": "---\nid: d0000001-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the first tool, the job\nstate: open\nkind: bug fix\nserves:\n  - id: d0000001-0000-7000-8000-000000000030\n    plan: d0000001-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-1.md\ndecisions:\n  - id: d0000001-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000001-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000001-0000-7000-8000-000000000035\n    path: example/shelf/mend-1.md\ncriteria:\n  - id: d0000001-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000001-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the first tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Why\n\nEach opening morning, the helpers answer the same question at the desk.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- **A household at home**\n  - **When:** They wonder on a weekday which tools the library has.\n  - **Value:** Read what is on the shelf.\n  - **Happened:** Four rang the bell on a Tuesday to ask.\n\n## Impact\n\nThe helpers mend tools in the time that the questions took.\n"
+      }
+    ],
+    "a repair is one work plan": [
+      {
+        "write": "example/work-plans/hours.md",
+        "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Why\n\nHouseholds come on a Saturday, and find the door shut.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- **A household on a Saturday**\n  - **When:** They are about to leave home for the library.\n  - **Value:** Read whether the library is open.\n  - **Happened:** Two came last Saturday, and it was shut.\n\n## Impact\n\nNobody walks there for nothing.\n"
+      }
+    ],
+    "a repair is one job card": [
+      {
+        "write": "example/job-cards/ladder-line.md",
+        "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Why\n\nThe guide names every tool in the yard but the ladder.\n\n## Who gains\n\n- **A household that is new on the street**\n  - **When:** Their gutter is full, and they read the guide for a ladder.\n  - **Value:** Find the ladder in the yard.\n  - **Happened:** One household bought a ladder last month, with ours thirty steps away.\n\n## Impact\n\nNew households use what the street has, and buy less.\n"
       }
     ]
   },
@@ -18,9 +48,6 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "in": "example/delivery-plans/book.md",
               "from": "- **A member who works in the daytime**\n",
               "to": "- ****\n"
@@ -32,9 +59,6 @@
             "example/delivery-plans/book.md"
           ],
           "changes": [
-            {
-              "do": "the book says all five"
-            },
             {
               "in": "example/delivery-plans/book.md",
               "from": "- **A member who works in the daytime**\n",
@@ -48,9 +72,6 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "in": "example/delivery-plans/book.md",
               "from": "- **A member who works in the daytime**\n",
               "to": "- ****\n"
@@ -62,7 +83,7 @@
             }
           ],
           "also": [
-            "delivery-plan-section-why at example/delivery-plans/book.md"
+            "plan-why at example/delivery-plans/book.md"
           ]
         },
         {
@@ -70,9 +91,6 @@
             "example/delivery-plans/book.md"
           ],
           "changes": [
-            {
-              "do": "the book says all five"
-            },
             {
               "in": "example/delivery-plans/book.md",
               "from": "- **A member who works in the daytime**\n",
@@ -85,7 +103,7 @@
             }
           ],
           "also": [
-            "delivery-plan-section-impact at example/delivery-plans/book.md"
+            "plan-impact at example/delivery-plans/book.md"
           ]
         },
         {
@@ -93,9 +111,6 @@
             "example/delivery-plans/book.md"
           ],
           "changes": [
-            {
-              "do": "the book says all five"
-            },
             {
               "ontology": "planning.ttl",
               "from": "plan:Gain a owl:Class ;",
@@ -112,9 +127,6 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "ontology": "planning.ttl",
               "from": "plan:Gain a owl:Class ;",
               "to": "<https://example.org/oce/planning/{book}> plan:hasGain plan:aGain .\nplan:aGain a plan:Gain ; plan:when \"Now\" ; plan:value \"Book a drill\" ; plan:notYet \"It is new\" .\n\nplan:Gain a owl:Class ;"
@@ -130,21 +142,39 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "in": "example/delivery-plans/book.md",
               "from": "**A member who works in the daytime**",
               "to": "**&nbsp;**"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "- **A household that plans a repair**\n",
+              "to": "- ****\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "- **The one who writes the list**\n",
+              "to": "- ****\n"
             }
           ]
         }
       ],
       "twins": [
         [
-          {
-            "do": "the book says all five"
-          },
           {
             "in": "example/delivery-plans/book.md",
             "from": "- **A member who works in the daytime**\n",
@@ -153,12 +183,18 @@
         ],
         [
           {
+            "do": "main has the book in the older form"
+          },
+          {
             "in": "example/delivery-plans/book.md",
             "from": "- A household can see what may be borrowed.\n",
             "to": "- **A household**\n"
           }
         ],
         [
+          {
+            "do": "main has the book in the older form"
+          },
           {
             "in": "example/delivery-plans/book.md",
             "from": "- A household can see what may be borrowed.\n",
@@ -167,12 +203,23 @@
         ],
         [
           {
-            "do": "the book says all five"
-          },
-          {
             "in": "example/delivery-plans/book.md",
             "from": "**A member who works in the daytime**",
             "to": "**A&nbsp;member**"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "- **A household that plans a repair**\n",
+            "to": "- **Nana**\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "- **The one who writes the list**\n",
+            "to": "- **Nana**\n"
           }
         ]
       ]
@@ -186,9 +233,6 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "in": "example/delivery-plans/book.md",
               "from": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n",
               "to": ""
@@ -200,9 +244,6 @@
             "example/delivery-plans/book.md"
           ],
           "changes": [
-            {
-              "do": "the book says all five"
-            },
             {
               "in": "example/delivery-plans/book.md",
               "from": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n",
@@ -216,9 +257,6 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "in": "example/delivery-plans/book.md",
               "from": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n",
               "to": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **When:** They have a wall to drill.\n"
@@ -230,9 +268,6 @@
             "example/delivery-plans/book.md"
           ],
           "changes": [
-            {
-              "do": "the book says all five"
-            },
             {
               "in": "example/delivery-plans/book.md",
               "from": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n",
@@ -246,9 +281,6 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "in": "example/delivery-plans/book.md",
               "from": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n",
               "to": ""
@@ -260,7 +292,7 @@
             }
           ],
           "also": [
-            "delivery-plan-section-why at example/delivery-plans/book.md"
+            "plan-why at example/delivery-plans/book.md"
           ]
         },
         {
@@ -268,9 +300,6 @@
             "example/delivery-plans/book.md"
           ],
           "changes": [
-            {
-              "do": "the book says all five"
-            },
             {
               "in": "example/delivery-plans/book.md",
               "from": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n",
@@ -283,7 +312,7 @@
             }
           ],
           "also": [
-            "delivery-plan-section-impact at example/delivery-plans/book.md"
+            "plan-impact at example/delivery-plans/book.md"
           ]
         },
         {
@@ -292,21 +321,84 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "in": "example/delivery-plans/book.md",
               "from": "**When:** They need a drill tonight, and would travel across town without knowing.",
               "to": "**When:** &nbsp;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - **When:** They choose at home what to borrow.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "  - **When:** They have two names before them, and do not know whether it is one tool.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/mend-1.md"
+          ],
+          "changes": [
+            {
+              "do": "a repair of the size of a delivery plan is live"
+            },
+            {
+              "in": "example/delivery-plans/mend-1.md",
+              "from": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/hours.md"
+          ],
+          "changes": [
+            {
+              "do": "a repair is one work plan"
+            },
+            {
+              "in": "example/work-plans/hours.md",
+              "from": "  - **When:** They are about to leave home for the library.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/ladder-line.md"
+          ],
+          "changes": [
+            {
+              "do": "a repair is one job card"
+            },
+            {
+              "in": "example/job-cards/ladder-line.md",
+              "from": "  - **When:** Their gutter is full, and they read the guide for a ladder.\n",
+              "to": ""
             }
           ]
         }
       ],
       "twins": [
         [
-          {
-            "do": "the book says all five"
-          },
           {
             "in": "example/delivery-plans/book.md",
             "from": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n",
@@ -315,6 +407,9 @@
         ],
         [
           {
+            "do": "main has the book in the older form"
+          },
+          {
             "in": "example/delivery-plans/book.md",
             "from": "- A household can see what may be borrowed.\n",
             "to": "- **A household**\n"
@@ -322,12 +417,38 @@
         ],
         [
           {
-            "do": "the book says all five"
-          },
-          {
             "in": "example/delivery-plans/book.md",
             "from": "**When:** They need a drill tonight, and would travel across town without knowing.",
             "to": "**When:** At&nbsp;night."
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - **When:** They choose at home what to borrow.\n",
+            "to": "  - **When:** At night.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "  - **When:** They have two names before them, and do not know whether it is one tool.\n",
+            "to": "  - **When:** At night.\n"
+          }
+        ],
+        [
+          {
+            "do": "a repair of the size of a delivery plan is live"
+          }
+        ],
+        [
+          {
+            "do": "a repair is one work plan"
+          }
+        ],
+        [
+          {
+            "do": "a repair is one job card"
           }
         ]
       ]
@@ -341,9 +462,6 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "in": "example/delivery-plans/book.md",
               "from": "  - **Value:** See which drills are in, and book one.\n",
               "to": ""
@@ -355,9 +473,6 @@
             "example/delivery-plans/book.md"
           ],
           "changes": [
-            {
-              "do": "the book says all five"
-            },
             {
               "in": "example/delivery-plans/book.md",
               "from": "  - **Value:** See which drills are in, and book one.\n",
@@ -371,9 +486,6 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "in": "example/delivery-plans/book.md",
               "from": "  - **Value:** See which drills are in, and book one.\n",
               "to": "  - **Value:** See which drills are in, and book one.\n  - **Value:** Bring one back.\n"
@@ -386,9 +498,6 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "in": "example/delivery-plans/book.md",
               "from": "  - **Value:** See which drills are in, and book one.\n",
               "to": ""
@@ -400,7 +509,7 @@
             }
           ],
           "also": [
-            "delivery-plan-section-why at example/delivery-plans/book.md"
+            "plan-why at example/delivery-plans/book.md"
           ]
         },
         {
@@ -408,9 +517,6 @@
             "example/delivery-plans/book.md"
           ],
           "changes": [
-            {
-              "do": "the book says all five"
-            },
             {
               "in": "example/delivery-plans/book.md",
               "from": "  - **Value:** See which drills are in, and book one.\n",
@@ -423,7 +529,7 @@
             }
           ],
           "also": [
-            "delivery-plan-section-impact at example/delivery-plans/book.md"
+            "plan-impact at example/delivery-plans/book.md"
           ]
         },
         {
@@ -432,21 +538,39 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "in": "example/delivery-plans/book.md",
               "from": "**Value:** See which drills are in, and book one.",
               "to": "**Value:** &emsp;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - **Value:** Read which tools are there.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "  - **Value:** Write each tool down once.\n",
+              "to": ""
             }
           ]
         }
       ],
       "twins": [
         [
-          {
-            "do": "the book says all five"
-          },
           {
             "in": "example/delivery-plans/book.md",
             "from": "  - **Value:** See which drills are in, and book one.\n",
@@ -455,6 +579,9 @@
         ],
         [
           {
+            "do": "main has the book in the older form"
+          },
+          {
             "in": "example/delivery-plans/book.md",
             "from": "- A household can see what may be borrowed.\n",
             "to": "- **A household**\n"
@@ -462,12 +589,23 @@
         ],
         [
           {
-            "do": "the book says all five"
-          },
-          {
             "in": "example/delivery-plans/book.md",
             "from": "**Value:** See which drills are in, and book one.",
             "to": "**Value:** See&emsp;them."
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - **Value:** Read which tools are there.\n",
+            "to": "  - **Value:** Sleep.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "  - **Value:** Write each tool down once.\n",
+            "to": "  - **Value:** Sleep.\n"
           }
         ]
       ]
@@ -481,9 +619,6 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "in": "example/delivery-plans/book.md",
               "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
               "to": ""
@@ -495,9 +630,6 @@
             "example/delivery-plans/book.md"
           ],
           "changes": [
-            {
-              "do": "the book says all five"
-            },
             {
               "in": "example/delivery-plans/book.md",
               "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
@@ -511,9 +643,6 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "in": "example/delivery-plans/book.md",
               "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
               "to": "  - **Happened:**\n"
@@ -525,9 +654,6 @@
             "example/delivery-plans/book.md"
           ],
           "changes": [
-            {
-              "do": "the book says all five"
-            },
             {
               "in": "example/delivery-plans/book.md",
               "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
@@ -541,9 +667,6 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "in": "example/delivery-plans/book.md",
               "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
               "to": "  - **Happened:** Nine members came for a drill in October, and it was out.\n  - **Happened:** Two came in May.\n"
@@ -555,9 +678,6 @@
             "example/delivery-plans/book.md"
           ],
           "changes": [
-            {
-              "do": "the book says all five"
-            },
             {
               "in": "example/delivery-plans/book.md",
               "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
@@ -571,9 +691,6 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "in": "example/delivery-plans/book.md",
               "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
               "to": ""
@@ -585,7 +702,7 @@
             }
           ],
           "also": [
-            "delivery-plan-section-why at example/delivery-plans/book.md"
+            "plan-why at example/delivery-plans/book.md"
           ]
         },
         {
@@ -593,9 +710,6 @@
             "example/delivery-plans/book.md"
           ],
           "changes": [
-            {
-              "do": "the book says all five"
-            },
             {
               "in": "example/delivery-plans/book.md",
               "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
@@ -608,7 +722,7 @@
             }
           ],
           "also": [
-            "delivery-plan-section-impact at example/delivery-plans/book.md"
+            "plan-impact at example/delivery-plans/book.md"
           ]
         },
         {
@@ -617,21 +731,39 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "in": "example/delivery-plans/book.md",
               "from": "**Happened:** Nine members came for a drill in October, and it was out.",
               "to": "**Happened:** &#8203;"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - **Happened:** Three asked last week for a tool that is not there.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "  - **Happened:** The list of last spring held one drill twice.\n",
+              "to": ""
             }
           ]
         }
       ],
       "twins": [
         [
-          {
-            "do": "the book says all five"
-          },
           {
             "in": "example/delivery-plans/book.md",
             "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
@@ -640,24 +772,34 @@
         ],
         [
           {
+            "do": "main has the book in the older form"
+          },
+          {
             "in": "example/delivery-plans/book.md",
             "from": "- A household can see what may be borrowed.\n",
             "to": "- **A household**\n"
           }
         ],
+        [],
         [
-          {
-            "do": "the book says all five"
-          }
-        ],
-        [
-          {
-            "do": "the book says all five"
-          },
           {
             "in": "example/delivery-plans/book.md",
             "from": "**Happened:** Nine members came for a drill in October, and it was out.",
             "to": "**Happened:** Nine&nbsp;came."
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - **Happened:** Three asked last week for a tool that is not there.\n",
+            "to": "  - **Not yet:** The page is new.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "  - **Happened:** The list of last spring held one drill twice.\n",
+            "to": "  - **Not yet:** The page is new.\n"
           }
         ]
       ]
@@ -671,9 +813,6 @@
           ],
           "changes": [
             {
-              "do": "the book says all five"
-            },
-            {
               "ontology": "planning.ttl",
               "from": "plan:Gain a owl:Class ;",
               "to": "<https://example.org/oce/planning/{book}/gain/1> plan:text \"Something more\" .\n\nplan:Gain a owl:Class ;"
@@ -686,9 +825,6 @@
       ],
       "twins": [
         [
-          {
-            "do": "the book says all five"
-          },
           {
             "in": "example/delivery-plans/book.md",
             "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",

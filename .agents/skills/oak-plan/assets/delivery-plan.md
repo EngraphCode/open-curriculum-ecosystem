@@ -237,7 +237,7 @@ Under it, one paragraph with no labels, about 80 words: the change, then how it 
 ## Why
 
 <!--
-Why this work is done, for a reader who does not know. What will be there when it is done stands under `Intent`, what somebody can then do under `Who gains`, and what then changes for people under `Impact`.
+Why this work is done, for a reader who does not know. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`.
 Under `## Why`, write why this work is done.
 -->
 

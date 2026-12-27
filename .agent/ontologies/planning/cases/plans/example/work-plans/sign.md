@@ -1,6 +1,6 @@
 ---
 id: 01a2b000-0000-7000-8000-000000000028
-version: 01a2b279-c1e3-78bf-83a2-2d025ed02133
+version: 01a2b929-0c4e-7a83-85cd-52cd519711c1
 type: WorkPlan
 title: Put up the sign
 state: open
@@ -39,10 +39,21 @@ criteria:
 
 The shelf is no use unread. A clear page saves a question. It is made from the list of tools.
 
+## Why
+
+The shelf stands behind the hall, where no road passes.
+
 ## Job
 
 Write the page from the list of tools, by name.
 
 ## Who gains
 
-- A household can read what is on the shelf.
+- **A household that is new on the street**
+  - **When:** They have heard of the shelf, and walk past the hall.
+  - **Value:** Find the way to the shelf.
+  - **Not yet:** The first new household moves in next month.
+
+## Impact
+
+New neighbours borrow from their first week, and meet the others there.

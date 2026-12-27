@@ -825,6 +825,64 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
+              "from": "## Who gains\n\n- **A household that plans a repair**\n  - **When:** They choose at home what to borrow.\n  - **Value:** Read which tools are there.\n  - **Happened:** Three asked last week for a tool that is not there.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "plan-gain at example/work-plans/list.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains\n\n- **A household that plans a repair**\n  - **When:** They choose at home what to borrow.\n  - **Value:** Read which tools are there.\n  - **Happened:** Three asked last week for a tool that is not there.\n",
+              "to": "## Who gains\n\n"
+            }
+          ],
+          "also": [
+            "plan-gain at example/work-plans/list.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains\n\n- **A household that plans a repair**\n  - **When:** They choose at home what to borrow.\n  - **Value:** Read which tools are there.\n  - **Happened:** Three asked last week for a tool that is not there.\n",
+              "to": "## Who gains\n\n<!-- to be written -->\n\n"
+            }
+          ],
+          "also": [
+            "plan-gain at example/work-plans/list.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Why\n\nNobody can say which tools the library has.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "- **A household that plans a repair**\n  - **When:** They choose at home what to borrow.\n  - **Value:** Read which tools are there.\n  - **Happened:** Three asked last week for a tool that is not there.\n\n## Impact\n\nFewer walks end with empty hands.\n",
+              "to": "- A household can read what is on the shelf.\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/list.md",
               "from": "## Who gains\n\n- A household can read what is on the shelf.\n",
               "to": ""
             }
@@ -835,6 +893,19 @@
             "example/work-plans/list.md"
           ],
           "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Why\n\nNobody can say which tools the library has.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "- **A household that plans a repair**\n  - **When:** They choose at home what to borrow.\n  - **Value:** Read which tools are there.\n  - **Happened:** Three asked last week for a tool that is not there.\n\n## Impact\n\nFewer walks end with empty hands.\n",
+              "to": "- A household can read what is on the shelf.\n"
+            },
+            {
+              "mainHeldThis": true
+            },
             {
               "in": "example/work-plans/list.md",
               "from": "## Who gains\n\n- A household can read what is on the shelf.\n",
@@ -849,6 +920,19 @@
           "changes": [
             {
               "in": "example/work-plans/list.md",
+              "from": "## Why\n\nNobody can say which tools the library has.\n\n",
+              "to": ""
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "- **A household that plans a repair**\n  - **When:** They choose at home what to borrow.\n  - **Value:** Read which tools are there.\n  - **Happened:** Three asked last week for a tool that is not there.\n\n## Impact\n\nFewer walks end with empty hands.\n",
+              "to": "- A household can read what is on the shelf.\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/work-plans/list.md",
               "from": "## Who gains\n\n- A household can read what is on the shelf.\n",
               "to": "## Who gains\n\n<!-- to be written -->\n\n"
             }
@@ -857,6 +941,26 @@
       ],
       "twins": [
         [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "- **A household that plans a repair**\n",
+            "to": "- **Whoever comes**\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "## Why\n\nNobody can say which tools the library has.\n\n",
+            "to": ""
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "- **A household that plans a repair**\n  - **When:** They choose at home what to borrow.\n  - **Value:** Read which tools are there.\n  - **Happened:** Three asked last week for a tool that is not there.\n\n## Impact\n\nFewer walks end with empty hands.\n",
+            "to": "- A household can read what is on the shelf.\n"
+          },
+          {
+            "mainHeldThis": true
+          },
           {
             "in": "example/work-plans/list.md",
             "from": "- A household can read",

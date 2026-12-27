@@ -1,6 +1,6 @@
 ---
-id: 01a2b3d3-f79f-7b4f-8c1a-d2e1e7bc88f5
-version: 01a2b3d3-f79f-7b4f-8c1a-d2e1e7bc88f5
+id: 01a2b929-12d1-7a40-8f82-59874f0907c5
+version: 01a2b929-12d1-7a40-8f82-59874f0907c5
 type: JobCard
 title: Find which places are listed twice
 serves:
@@ -43,6 +43,17 @@ documents:
 
 Many people add to the open list of places, so one place may stand in it twice, under two names. The map would then show it twice. A program finds the places that lie close together, and somebody has to look at each pair.
 
+## Why
+
+Many people add to the open list of places, so one place may stand in it under two names, and no program can tell.
+
 ## Who gains
 
-- The agent who works out the reach gives each place once.
+- **The agent who works out the reach**
+  - **When:** They hold two names at almost one point, and do not know whether it is one place.
+  - **Value:** Give each place once.
+  - **Happened:** The library of Umbleworth stood in the list as two places in November.
+
+## Impact
+
+People believe the map, since each point on it is a place where they can go.

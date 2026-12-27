@@ -9,7 +9,8 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?subject a plan:DeliveryPlan .
+  VALUES ?level { plan:DeliveryPlan plan:WorkPlan plan:JobCard }
+  ?subject a ?level .
   FILTER EXISTS { ?subject plan:why|plan:impact ?said }
   { ?subject plan:why ?text . BIND(plan:why AS ?part) }
   UNION { ?subject plan:impact ?text . BIND(plan:impact AS ?part) }

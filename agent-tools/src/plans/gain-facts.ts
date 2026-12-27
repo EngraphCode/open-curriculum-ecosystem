@@ -1,5 +1,5 @@
 /**
- * Who gains by a delivery plan, when, and what they can then do, read from the entries under
+ * Who gains by a plan, when, and what they can then do, read from the entries under
  * `## Who gains`, as statements that a rule can ask for.
  *
  * Every line belongs to one entry, or is not read, and a line that is not read is said too. So a
@@ -135,20 +135,24 @@ function factsOf({ subject, object }: Quad): readonly Quad[] {
   ];
 }
 
-/** Say of each delivery plan who gains, when and what, and each line there that says none of it. */
+/** The levels whose entries under `## Who gains` are read. In the others, the text there has no form yet. */
+const LEVELS_WITH_GAINS: ReadonlySet<string> = new Set(
+  ['DeliveryPlan', 'WorkPlan', 'JobCard'].map((level) => PLAN + level),
+);
+
+/** Say of each plan of these levels who gains, when and what, and each line there that says none of it. */
 export function gainFacts(quads: readonly Quad[]): readonly Quad[] {
-  const deliveries = new Set(
+  const plans = new Set(
     quads
       .filter(
         ({ predicate, object }) =>
-          predicate.value === RDF_TYPE && object.value === `${PLAN}DeliveryPlan`,
+          predicate.value === RDF_TYPE && LEVELS_WITH_GAINS.has(object.value),
       )
       .map(({ subject }) => subject.value),
   );
   return quads
     .filter(
-      ({ subject, predicate }) =>
-        predicate.value === `${PLAN}whoGains` && deliveries.has(subject.value),
+      ({ subject, predicate }) => predicate.value === `${PLAN}whoGains` && plans.has(subject.value),
     )
     .flatMap(factsOf);
 }
