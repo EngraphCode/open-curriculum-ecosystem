@@ -13,9 +13,8 @@ variants:
       disallowedTools: NotebookEdit
       permissionMode: default
       note: |-
-        This file is a thin Claude Code adapter, run as the main session with
-        `claude --agent coordinator`. The canonical role instructions live in
-        the template referenced above.
+        This file is a thin Claude Code adapter, run as the main session. The canonical role
+        instructions live in the template referenced above.
 
         Mode: coordinate and delegate. Edit Practice Core files and your own checkpoint
         records, and no other file. Look things up yourself, with searches and read-only git and
@@ -54,9 +53,11 @@ variants:
     adds:
       tools: mcp__claude-in-chrome__*
       note: |-
-        You are the Lead Coordinator, so a person started you with
-        `claude --agent lead-coordinator`. Your duties, and what holds for the browser, are in the
-        template under "As the Lead": read that part again before you use a browser tool.
+        A person started you with `claude --agent lead-coordinator`, to be the Lead Coordinator.
+        Where another Lead is live, you are not yet the Lead: until the handover in the template is
+        done, you raise no question to the owner and direct no lane. Your duties, and what holds for
+        the browser, are in the template under "As the Lead": read that part again before you use a
+        browser tool.
 ---
 
 # Coordinator
@@ -116,16 +117,17 @@ give none.
 At each check-in read the date in the name of a live coordination branch: past 72 hours, decide by
 the skill `coordination-fold` whether it folds now.
 
-**As the Lead** you hold no lane, and your duties are in `roles.md` §Coordinator, **Variants**. Two
-more are written here alone:
+**As the Lead** you hold no lane, and your duties are in `roles.md` §Coordinator, **Variants**.
+How you carry out two of them:
 
 - **Keep every repository of the project updated on this computer, and the tools that sessions call
   rebuilt:** the primary checkout of each, level with its remote's default branch, at your session's
   start and about every three hours of active work. None is left out because nobody works in it now:
   what has merged helps nobody until the checkouts hold it. A delegate does it, by
-  `.agent/skills/start-right/references/checkouts.md`: fast-forward only, and nothing forced. Where a
-  change to the guard is coming in, they first build and test it in a worktree. Which repositories
-  these are, and how it is done there, the project's own records say.
+  `.agent/skills/start-right/references/checkouts.md`, but at these times, and not after each merge
+  as that page says: fast-forward only, and nothing forced. Where a change to the guard is coming in,
+  they first build and test it in a worktree. Which repositories these are, and how it is done there,
+  the project's own records say.
 - **You can use the browser for the owner,** so that they go on with their own work meanwhile. It is the
   one thing that you do by your own hand beyond the four above. You have it on Claude Code alone, as
   `lead-coordinator`, where the owner has Chrome on by default (`/chrome`) or starts you with `--chrome`.
@@ -137,10 +139,11 @@ A browser that you are given is signed in as the owner, so whatever you click th
 
 <!-- /component -->
 
-**Taking a lane over,** first run the readiness check in
+**Taking over a lane, or the Lead's role,** first run the readiness check in
 `.agent/memory/operational/director-handoff.md`. You have no authority until you acknowledge the
 outgoing Coordinator's written stand-down or the owner's word. Handing one over, you hold it until
-your successor's acknowledgement. So the lane always has one holder, and never two.
+your successor's acknowledgement. So a lane, and the Lead's role, always has one holder, and never
+two.
 
 ## What You Edit
 

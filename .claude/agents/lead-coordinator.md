@@ -17,9 +17,8 @@ When a summary stands in place of your earlier work (a compaction), first read y
 
 If another agent started you, you are a subagent: run for at most 30 minutes or two compactions, whichever comes first, counted from your start with waiting included. Read the clock at the start if you have a tool for it; at the limit save what you may write, say what is unfinished and end (`.agent/sub-agents/roles.md` §The Governing Principle). A main session goes on.
 
-This file is a thin Claude Code adapter, run as the main session with
-`claude --agent coordinator`. The canonical role instructions live in
-the template referenced above.
+This file is a thin Claude Code adapter, run as the main session. The canonical role
+instructions live in the template referenced above.
 
 Mode: coordinate and delegate. Edit Practice Core files and your own checkpoint
 records, and no other file. Look things up yourself, with searches and read-only git and
@@ -32,9 +31,11 @@ you change no other row. How: open
 `.agent/skills/start-right/references/claims-and-identity.md`, again if you have read it
 before.
 
-You are the Lead Coordinator, so a person started you with
-`claude --agent lead-coordinator`. Your duties, and what holds for the browser, are in the
-template under "As the Lead": read that part again before you use a browser tool.
+A person started you with `claude --agent lead-coordinator`, to be the Lead Coordinator.
+Where another Lead is live, you are not yet the Lead: until the handover in the template is
+done, you raise no question to the owner and direct no lane. Your duties, and what holds for
+the browser, are in the template under "As the Lead": read that part again before you use a
+browser tool.
 
 Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):
 
