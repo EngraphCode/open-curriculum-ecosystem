@@ -1,6 +1,6 @@
 import { MAX_NESTED_SCAN_DEPTH } from './argv-nested.js';
 import type { ReadCommands } from './command-reading.js';
-import { isApiReadOrReview } from './gh-api-request.js';
+import { isApiRead } from './gh-api-request.js';
 import {
   exportedAfter,
   readCommandWord,
@@ -17,7 +17,8 @@ import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
  * no token of its own, so that the write would appear under the name of the
  * person signed in to `gh`. The default is closed: every `gh` invocation is
  * such a write unless a non-empty `GH_TOKEN` stands on its own command or is
- * exported before it, or the tables list it as a read or a review submission.
+ * exported before it, or the tables list it as a read. A
+ * review is a write like any other: under a person's name it is theirs to give.
  * A minted token counts once its length is read (`minted-names.ts`), and `auth`
  * commands are judged whatever the token.
  *
@@ -46,7 +47,7 @@ function passes(command: CommandWord, { captured, reading }: Level): boolean {
     return true;
   }
   return args[0] === 'api'
-    ? isApiReadOrReview(command.args.slice(1), reading, command.appendsArgs)
+    ? isApiRead(command.args.slice(1), reading, command.appendsArgs)
     : isListedRead(args, captured);
 }
 

@@ -224,7 +224,8 @@ Failure semantics:
   its own, so that the write would appear under the name of the person signed in
   to `gh`. The default is closed: a `gh` command is refused unless a non-empty
   `GH_TOKEN` stands on it or is exported before it in the same line, or it is a
-  read or a review submission. The reads are listed in
+  read. A review is a write like any other: under a person's name it is theirs to
+  give. The reads are listed in
   `agent-tools/src/hook-policy/gh-reads.ts`; a `gh api` request is read by its
   method, fields and GraphQL document (`gh-api-request.ts`). A token that a
   command substitution gives in place (`GH_TOKEN="$(…)" gh …`) does not count,
@@ -248,7 +249,7 @@ Failure semantics:
   write. The repository is read from `--repo`, a `GH_REPO` before the command, a
   GitHub address straight after a `pr`, `issue` or `repo` command, or the path of
   a `gh api` request, in any letter case. A write that names none is refused where
-  this clone has a remote for a closed repository. A review is a write here. The
+  this clone has a remote for a closed repository. The
   bot's `merge-bot gh` and `merge-bot mint-token`, started as its usage shows, are
   read by their `--repo`. A listed read passes, and so does a write to any other
   repository. The pattern is a label, which an older build finds in no command.
