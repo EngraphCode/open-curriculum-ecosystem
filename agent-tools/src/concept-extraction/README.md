@@ -189,6 +189,24 @@ above it and the words that lead in to the list that it begins inside.
 
 The default is 8,000 characters; `--size` sets another.
 
+## Changing a brief or writing a new one
+
+Each kind has one file in `briefs/`, and `briefs.ts` holds the words that all the briefs share. A new kind also goes
+into the list in `briefs.ts`, and its letter into `workflows/finding-form.ts`. Then split again, in a new folder, since
+`split` builds the scripts that hold the briefs.
+
+Take care with every instruction to leave something out: a small model leaves out more than you meant. Told to leave
+out "information about the file itself", small models also left out what the text said about its own reliability: that
+something was never tested, or that a sample cannot be generalised. So name exactly what may go, and beside it what
+must stay.
+
+After a change:
+
+- Read what the text holds and no scan found, and not only how much was found. A score does not show that one whole
+  sort of thing is missing. The step "Score" lists what was missed.
+- Try the brief on texts that it was not written from. On its own texts it only shows that it finds what you already
+  knew.
+
 ## What is not settled
 
 The defaults of the kit are not settled: the size of a section, the second set of sections, the eight briefs, which
