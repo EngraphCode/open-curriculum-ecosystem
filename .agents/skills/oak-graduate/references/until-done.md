@@ -32,8 +32,8 @@ Before substantive work:
    hypothesis. Find which branch carries the live memory (field notes, registers, thread records), and reconcile your
    base with it. A pass on a stale base rotates stale notes, and later reverts the live ones in silence.
 7. **Say what the pass is for, and plan its contexts, before you begin.**
-   - **What will somebody be able to find or do afterwards that they cannot now?** Go ahead, change the pass or leave it
-     on that ground.
+   - **What will somebody be able to find or do afterwards that they cannot now?** Hold the pass to that answer. If you
+     find none, tell the owner before you begin: whether to change or leave the pass is theirs.
    - **Look at how large each surface is that must be read in full.** One that plainly does not fit beside the others gets
      a context of its own at the outset, and is never started and abandoned. After a compaction, look again before you
      repeat a plan to the owner.

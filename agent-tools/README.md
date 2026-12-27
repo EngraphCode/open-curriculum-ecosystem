@@ -560,7 +560,7 @@ pnpm agent-tools collaboration-state comms validate
   `coordination/<UTC date>-<sha6>`, from the FULL sha the base ref resolves to;
   read-only, never cuts the branch (the `coordination-fold` skill's cut recipe does).
 - `fold-clock --pr <n> [--repo <owner>/<repo>] [--successor <sha>] [--json]` —
-  prints a fold's measured clock as one line for the review-cost ledger row: the
+  prints a fold's measured clock as one line: the
   ready-mark (the last `ready_for_review`, else the opening), checks green on the
   base branch's REQUIRED contexts (the merge door's own definition for the records
   class; a vendor's review runs as a check-run and never counts; each context is
@@ -570,8 +570,8 @@ pnpm agent-tools collaboration-state comms validate
   `--successor` the successor tip's first check-run start. Every interval is minutes
   from the ready-mark. Read-only on the session's own `gh` login through the
   keyring-pinned read executor (no ambient token). Exit 0 on success, 2 on any
-  error with stdout empty. The `coordination-fold` skill's step 10 pastes the line
-  into the ledger row's Notes.
+  error with stdout empty. The `coordination-fold` skill's step 10 puts the
+  line in the field notes where a fold took too long.
 
 ## Claude statusline quick reference
 

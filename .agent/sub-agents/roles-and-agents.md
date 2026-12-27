@@ -125,15 +125,20 @@ long survey whose worth nobody had asked about.
    - Give each agent a share that it can read with care.
    - Where agents search for each item, name in the brief the search command, the most to read for each item and the
      largest result. A limit on the number of calls does not limit what a call returns.
-   - Put an end in the script that stops the run by itself. Where a ceiling was set for the work, that is the end: check it
-     before each spend. The harness's own `budget` counts output only, and is not that ceiling.
-   - Look at a sum only where you have reason to think that a limit on spending is near. What reaches the project's limit
-     for asking, or has no limit written, is the human engineer's to decide before the run starts (`roles.md` §Owner).
-4. **Have the design read before the human engineer, or whoever holds the work, says go.** A fault in the design is repeated by every agent in the fleet.
+   - Put an end in the script that stops the run by itself: the ceiling where one was set for the work, everything
+     counted, or else a number of agents or a time. A ceiling is checked before each spend. The harness's own `budget`
+     counts output only, and is not that ceiling.
+   - **Before the run starts, ask whether it could come near a limit on spending:** many agents, the top model, or hours
+     of work. If plainly not, go on, and write no figure. If it could, make one rough sum for that decision alone: what
+     the pilot's agents used, times the number of agents, with your own session. From 100 dollars a step back comes first.
+     What reaches the project's limit for asking, or has no limit written, is the human engineer's to decide before the
+     run starts (`roles.md` §Owner).
+4. **Have the design read before the human engineer, or whoever holds the work, says go.** A fault in the design is
+   repeated by every agent in the fleet.
    - **A fleet that is plainly more work than the reading of its design has three to six readers.** They are chosen by
      substance: always `assumptions-expert` and one who challenges the frame, and others as the design asks, such as for
-     architecture, test method or the script's mechanics. From 100 dollars, a step back comes first.
-   - **A repeat of a form that ran without a fault, or a fleet smaller than the reading, needs none.**
+     architecture, test method or the script's mechanics.
+   - **A repeat of a form that ran without a fault, or a fleet smaller than the reading, needs none.** In doubt, it has them.
    - They start from the answer to step 1, and only then look at the instrument.
    - The readers check the plan's facts in the real environment. Whether an agent can start agents on this harness and
      version is proved by one call.

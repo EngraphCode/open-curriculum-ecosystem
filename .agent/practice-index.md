@@ -68,7 +68,7 @@ ADRs referenced by the Practice Core files. The full index is at
 | [ADR-165](../docs/architecture/architectural-decisions/165-agent-work-practice-phenotype-boundary.md)             | Agent-work Practice phenotype boundary for this repo's local implementation surfaces |
 | [ADR-169](../docs/architecture/architectural-decisions/169-pin-github-actions-to-maintainer-latest-sha.md)       | Pin GitHub Actions to maintainer-Latest SHA — host-side adoption of portable PDR-040 |
 | [ADR-172](../docs/architecture/architectural-decisions/172-rush-impulse-three-structural-cues-adoption.md)       | Rush-impulse three structural cues — host-side adoption of portable PDR-043 |
-| [ADR-232](../docs/architecture/architectural-decisions/232-host-side-adoption-of-practice-core-decisions.md)     | Host-side adoption of Practice Core decisions (PDR-008's gate names, PDR-132's review-cost ledger) |
+| [ADR-232](../docs/architecture/architectural-decisions/232-host-side-adoption-of-practice-core-decisions.md)     | Host-side adoption of Practice Core decisions (PDR-008's gate names, PDR-132's round budget and review-cost gate) |
 
 ### Practice-Core concept ↔ ADR map
 
@@ -126,7 +126,7 @@ evidence.
 | [PDR-136](practice-core/decision-records/PDR-136-quality-gates-are-a-registered-corpus.md) — quality gates are a registered lever corpus (registration is the membership condition and an unregistered gate is the defect, not the register's; derived facts recomputed rather than maintained, bidirectional drift failing; a gate may report only what it verified — verified-pass, verified-fail and could-not-check never collapsed; registration records reachability at every binding grain, not invocation alone, with stated-contract and checked-contract as separate fields whose gap is the finding; three derivability tiers; Accepted 2026-08-04) | Phenotype ADR **pending** — step 3 of the ratified `quality-gate-ledger` delivery node (MCP-491; named without linking, since the plan node has not yet reached this branch's base), which carries the ledger artefact and its schema, the recomputing validator, and the supersession of the existing coverage matrix by a generated view |
 | [PDR-138](practice-core/decision-records/PDR-138-visual-verification-for-design-verdicts.md) — visual verification for design verdicts (a verdict on visual work carries rendered proof read first-hand; proof classes — full-page render, interaction-state render, DOM-fact echo; red-then-green pairs at cures; proof regenerated on demand, never archived; the probe is estate tooling; Accepted 2026-08-13) | [DDR-011](../docs/design/design-decisions/011-design-verdicts-are-proven-on-rendered-pixels.md) — design verdicts are proven on rendered pixels; skill [`visual-verification`](skills/domain-craft/ui-design/visual-verification/SKILL-CANONICAL.md); instrument `demos/oak-design-showcase/tools/visual-probe.ts` |
 | [PDR-139](practice-core/decision-records/PDR-139-provider-independent-capability-composition.md) — provider-independent capability composition: semantic contracts precede bindings; omission is capability-specific; behaviour and state portability are separate; every named provider has an exercised independent composition | [ADR-225](../docs/architecture/architectural-decisions/225-provider-independent-capability-contracts.md) — repository phenotype for provider-backed runtime capabilities, including the PostgreSQL/Neon boundary and the per-provider independence floor |
-| [PDR-132](practice-core/decision-records/PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md) — changeset health: round budgets bind at authoring time | [ADR-232](../docs/architecture/architectural-decisions/232-host-side-adoption-of-practice-core-decisions.md) — this repository's review-cost ledger and survey, the host-side adoption record |
+| [PDR-132](practice-core/decision-records/PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md) — changeset health: round budgets bind at authoring time | [ADR-232](../docs/architecture/architectural-decisions/232-host-side-adoption-of-practice-core-decisions.md) — this repository's round budget and review-cost gate, the host-side adoption record |
 
 ### Rules cited by Practice Core
 
@@ -194,7 +194,7 @@ The portable Practice governance decisions are PDRs under
 [`practice-core/decision-records/`](practice-core/decision-records/); the
 directory and its README are the inventory. A PDR names no host; this repo's
 applications of PDR-008 (its quality-gate script names and validator groups)
-and PDR-132 (its review-cost ledger and survey) are recorded in ADR-232, the
+and PDR-132 (its round budget and review-cost gate) are recorded in ADR-232, the
 host-side adoption record, and this paragraph is the pairing (the
 decision-records README §Portability Constraint). Those most load-bearing for
 this repo's day-to-day:

@@ -7,7 +7,7 @@ platforms:
   - codex
 capability: strong
 claude:
-  tools: Read, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, PushNotification, Monitor, Edit, Write, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(pnpm profile:check:*), Bash(pnpm --silent agent-tools skill-use harvest:*), Bash(pnpm --silent agent-tools skill-use report:*), Bash(pnpm --silent agent-tools review-cost survey:*), Bash(pnpm agent-tools merge-bot merge --pr:*), Bash(date -u:*), Bash(hostname -s), Bash(git fetch origin), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git rev-list:*), Bash(git ls-remote:*), Bash(git worktree list:*), Bash(git branch --list:*), Bash(git config user.name), Bash(git config user.email), Bash(gh auth status), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr diff:*), Bash(gh run view:*), Bash(gh run list:*), Bash(grep:*), Bash(rg:*), Bash(ls:*)
+  tools: Read, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, PushNotification, Monitor, Edit, Write, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(pnpm profile:check:*), Bash(pnpm --silent agent-tools skill-use harvest:*), Bash(pnpm --silent agent-tools skill-use report:*), Bash(pnpm agent-tools merge-bot merge --pr:*), Bash(date -u:*), Bash(hostname -s), Bash(git fetch origin), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git rev-list:*), Bash(git ls-remote:*), Bash(git worktree list:*), Bash(git branch --list:*), Bash(git config user.name), Bash(git config user.email), Bash(gh auth status), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr diff:*), Bash(gh run view:*), Bash(gh run list:*), Bash(grep:*), Bash(rg:*), Bash(ls:*)
   disallowedTools: NotebookEdit
   permissionMode: default
   note: |-
@@ -248,7 +248,8 @@ waits, and you say so.
    A small errand that only reads needs no more: look a small thing up yourself, or give the errand
    to an agent whose definition asks for no say-back. Any other brief adds who gains and what they
    can then do; the files, worktree and repository, named from the owner's words; what is checked in
-   each file before a commit; and the progress log and its branch. It marks each fact the job rests on
+   each file before a commit; the progress log and its branch; and the point at which the agent asks
+   whether the work still serves its purpose, which is a step back and never a stop. It marks each fact the job rests on
    as checked now, from a fixture, or inferred, and says: if something named here is missing, or the
    job or a limit proves wrong, stop and report, and make nothing like it; if only a fact is wrong,
    go on by the true one and say so. Where a say-back is owed, it opens by asking for it. Before new
@@ -289,7 +290,7 @@ First go through "Start a Fleet" in `.agent/sub-agents/roles-and-agents.md`. The
 - **Name the model and the effort of each agent, the cheapest that can do its work:** otherwise each
   inherits the session's, and the cost is multiplied without a word. Checks and extraction go on the
   cheapest tier, judgement in the frame on the middle one, one challenge on the top one. A wide run on
-  the top tier is the owner's to price each time; an effort setting in the harness is not their word.
+  the top tier is the owner's to decide each time; an effort setting in the harness is not their word.
   There is no limit of one or two subagents.
 - **The account's quota and session limits are the owner's to manage:** never put work off, ration
   agents or advise waiting for a reset because of them. Report a real quota error from a tool as a
