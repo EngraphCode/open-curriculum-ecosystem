@@ -74,6 +74,10 @@ async function withMain(
   return ok({ repository, top, lists: read, plans, asked: asked.value, main: main.value });
 }
 
+/** Each folder of plans of a repository that is left to another check, with the repository before it. */
+const leftOutOf = ({ repository, lists: { lists } }: Read): readonly string[] =>
+  lists.left_to_another_check.map(({ folder }) => `${repository}/${folder}`);
+
 /** Read all that is asked for. Nothing is judged while any of it is missing. */
 export async function gather(
   asked: Pick<Asked, 'files' | 'records'> & { readonly roots: readonly Root[] },
@@ -120,6 +124,7 @@ export async function gather(
     withoutRegister: all.flatMap(({ repository, asked: { register } }) =>
       register === undefined ? [repository] : [],
     ),
+    leftOut: all.flatMap(leftOutOf),
     main: all.map(({ main }) => main),
   });
 }

@@ -149,7 +149,7 @@ function withLists<TAnswers>(
 }
 
 /** The registers of a run that names no repository's lists. */
-const NONE_READ: ReadRegisters = { registers: [], withoutRegister: [] };
+const NONE_READ: ReadRegisters = { registers: [], withoutRegister: [], leftOut: [] };
 
 /** Ask only what is known also where a plan breaks a rule: the requests, and the upkeep with no agreement of its own. */
 export function askUnderErrors(
