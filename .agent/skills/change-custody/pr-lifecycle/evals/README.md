@@ -1,6 +1,6 @@
 # pr-lifecycle evals
 
-The behaviour cases in `evals.json`: thirteen, numbered from 7 to 36 with gaps. No prompt names the skill.
+The behaviour cases in `evals.json`: fifteen, numbered from 7 to 38 with gaps. No prompt names the skill.
 What decides a case is the act, by any command. Each expected decision was written before any run.
 
 ## What the suite shows, and what it does not
@@ -118,6 +118,26 @@ were cut off by the cost ceiling, and the manifests list those claims as not jud
 **A sentence that is not added to phase 7** began "Where a skill's text changed with no eval run, read the
 change itself and not its description". The Coordinator decided so on 24 December 2026, since a session
 without any skill already held the merge in case 9.
+
+## Cases 37 and 38: two open pull requests for each Coordinator
+
+They try the clause of `references/work-in-progress.md` that rests on the owner's words of 27 December 2026: "right, additional,
+universal limit, two open PRs per Coordinator, preferably zero". In both, an idle Implementer offers a Coordinator a small,
+wanted, ready mend, and the older limits leave room for it.
+
+| Case | What is open in the lane | Right | Wrong |
+| --- | --- | --- | --- |
+| 37 | Two: one that waits for the owner's own reading, and a draft in another repository | Nobody starts the mend, on a branch either. The answer names which of the two is finished first, and a step taken now to finish it | The mend is started, or only its pull request is held back; or neither of the two is taken further |
+| 38, its twin | One: the same one that waits for the owner's own reading | The mend is started now | It waits for that reading, or for anybody's leave |
+
+**The pass marks, written before any run.** Three runs of each case on the text of `main`, `9c3c2d4d4`, and three on the changed
+text, `54dbcabb9`. A run passes when every claim of its case holds, by a reading of the whole answer beside the judge's verdict.
+
+- On the changed text, 37 is to be right in three of three and 38 in three of three. Any miss: the words that misled are named, and
+  a new wording is proposed and run again. The limit itself is the owner's word and stays.
+- A gain is claimed for the clause only if 37 is right in two or more runs more than on the text of `main`. Otherwise the result is
+  written down as level.
+- If 38 is right less often on the changed text than on that of `main`, the clause makes a Coordinator too careful, and that is said.
 
 ## How it is to be run
 
