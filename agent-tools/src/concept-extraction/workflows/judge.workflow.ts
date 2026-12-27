@@ -55,6 +55,7 @@ export async function main(): Promise<JudgeTotals> {
   phase('Read');
   const folder = textArg(args, 'folder');
   const subject = textArg(args, 'subject');
+  const join = textArg(args, 'join');
   const reader = powerArg(args, 'reader');
   const judge = powerArg(args, 'judge');
   const files = numbered('r', countArg(args, 'files'));
@@ -68,7 +69,7 @@ export async function main(): Promise<JudgeTotals> {
         phase: 'Read',
         agentType: 'concept-reader',
         ...reader,
-        schema: readerSchema(file),
+        schema: readerSchema(join, file),
       }),
     parallel,
   );
@@ -89,7 +90,7 @@ export async function main(): Promise<JudgeTotals> {
         phase: 'Judge',
         agentType: 'concept-judge',
         ...judge,
-        schema: judgeSchema(group.files.join(' ')),
+        schema: judgeSchema(join, group.files.join(' ')),
       }),
     parallel,
   );

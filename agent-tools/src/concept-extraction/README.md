@@ -7,6 +7,9 @@ with one question at a time, a program joins what they found, and stronger model
 Use it when the texts are too many or too long for one reader, and it matters what that reader would miss.
 It gives no promise that nothing is lost. For a few short texts, read them.
 
+It needs Claude Code: the steps that start agents call its `Workflow` tool, which a session calls for you. The
+other steps are commands of this repository.
+
 ## The parts
 
 | Part                        | Where                                                                    |
@@ -30,10 +33,25 @@ every run.
 Choose a new folder for the run, outside the repository, and give every path in full. In the calls
 below, `RUN` is that folder.
 
-1. **Split.** `pnpm agent-tools:concept-extraction split --out RUN <text>...` writes the sections and
+Work out the number of agents before you start. Splitting costs nothing and gives the number of sections, and
+joining costs nothing and gives the number of files:
+
+| Step    | Agents                                                                    |
+| ------- | ------------------------------------------------------------------------- |
+| Scan    | eight for each section                                                    |
+| Compare | one comparer for each file of findings, and one judge for each forty gaps |
+| Judge   | one reader for each file of findings, and one judge for each three files  |
+| Score   | one judge for each entry of `texts`                                       |
+
+This page gives no cost in tokens or money. To learn yours, scan one or two texts first.
+
+1. **Split.** The texts must be plain text or Markdown in UTF-8: turn a PDF or a Word file into text first.
+   `pnpm agent-tools:concept-extraction split --out RUN <text>...` writes the sections and
    the workflow scripts, and prints the number of sections, the front matter that it left out and any text
-   that it could not cut. Name texts on one subject side by side: the
-   findings are shared out in this order, and one reader sees what stands together.
+   that it could not read or cut. Such a text is never scanned: `manifest.json` and `settled.md` name it too.
+   Where two names differ only in capital letters, spaces or their ending, the split stops and names both: rename
+   one. Name texts on one subject side by side: the findings are shared out in this order, and one reader sees
+   what stands together.
 
 2. **Scan.** Start this workflow. It has one agent for each section and each brief, so eight for each section:
 
@@ -59,18 +77,33 @@ below, `RUN` is that folder.
    only reads but is given the project's instructions.
 
 3. **Join.** `pnpm agent-tools:concept-extraction join --out RUN <journal>...` takes the `journal.jsonl` of
-   every scan workflow, writes the findings, and prints the totals. `files` is the number that the next step
-   needs. `notScanned` names the scans that brought nothing back: start the scan again with that list as `only`,
-   then join again with every journal.
+   every scan workflow, writes the findings, and prints the totals. The journal is in the workflow's transcript
+   folder, which Claude Code names when it starts the workflow, and which ends in `subagents/workflows/wf_<id>`.
+
+   - `join` is the mark of this join, and `files` the number of files. The next steps need both.
+   - `notScanned` names the scans that brought nothing back, and those whose scanner did not read its section.
+     Each scanner copies the first words of its section, and the join looks for them there. Start the scan again
+     with that list as `only`, then join again with every journal. What such a scan found is kept until then.
+   - `nothingFoundIn` names the sections in which no brief found anything, and `emptyScans` counts for each brief
+     the scans that read their section and found nothing. Open such a section yourself before you take it for empty.
+   - `notOfThisRun` names scans of sections that this run does not have: a journal of another run was named.
+
+   Where a pair was scanned twice, the last scan that read its section counts, in the order in which the journals
+   are named, even where it is empty and the first was not.
+
+   Each join numbers the findings afresh. So after a join that brought anything new, start again all that follows
+   it: `settle` and `check` refuse the results of another join.
 
 4. **Compare,** on the first route. The list is a text file in which each item has an id. With `items`, all the
-   ids, the result also names those that no finding holds. `held_by_one_kind` shows what only one brief caught.
+   ids, `not_held` names those that no finding holds. Without it, `not_held` is null, and nobody looked for them.
+   `held_by_one_kind` shows what only one brief caught.
 
    ```js
    Workflow({
      scriptPath: 'RUN/compare.workflow.mjs',
      args: {
        folder: 'RUN',
+       join: '1a2b3c4d',
        files: 6,
        list: '/full/path/of/list.md',
        items: ['C01', 'C02'],
@@ -83,7 +116,8 @@ below, `RUN` is that folder.
 
    `unknown_items` and
    `gaps_with_no_verdict` name what went wrong. Then
-   `pnpm agent-tools:concept-extraction check --out RUN <journal>` names each id that no finding has.
+   `pnpm agent-tools:concept-extraction check --out RUN <journal>` names each id that no finding has,
+   and each file of findings that no comparer came back from.
 
    With `skip: ['lacking']` it looks only for what the findings hold of the list, and starts no judge.
 
@@ -96,6 +130,7 @@ below, `RUN` is that folder.
      args: {
        folder: 'RUN',
        subject: "a hospital's rules for visitors",
+       join: '1a2b3c4d',
        files: 6,
        reader: { model: 'sonnet', effort: 'medium' },
        judge: { model: 'opus', effort: 'high' },
@@ -104,7 +139,8 @@ below, `RUN` is that folder.
    ```
 
    Then `pnpm agent-tools:concept-extraction settle --out RUN <journal>` puts the findings back into the verdicts,
-   in `settled.md`. That page also names what a reader named and no judge settled, and the files that were lost.
+   in `settled.md`. That page also names what a reader named and no judge settled, the files that were lost, and
+   the texts that were never scanned.
 
 6. **Score,** if you want it. Each entry of `texts` is the work of one judge: names of texts, with spaces between.
 
@@ -150,9 +186,9 @@ The defaults of the kit are not settled: the size of a section, the second set o
 the size of a file for a reader. Nor are the models and efforts in the calls above, which are examples. A trial on
 other texts is to settle them.
 
-In one trial on four texts, the kit found all 51 things that an earlier scan of them had missed. The briefs had
-been written from those misses, so this shows only that the kit can find those things in those texts. It says
-nothing about other texts, or about which parts are needed.
+One concept that stands in two distant texts can stay two concepts in `settled.md`. A reader sees one file of
+findings, and a judge three, so nobody compares the first file with the last. For one list over many texts, read
+the concepts of `settled.md` against each other yourself.
 
 ## What the joiner does
 
@@ -160,8 +196,8 @@ Two findings, one from each set, are one where they are of one kind and quote th
 kept, and the one that states a limit comes first. Quotations that only overlap are not joined, since one sentence
 can hold two duties: each finding names those that it may match, for the reader. Two findings of one section are
 never joined. Each finding says how many of the sections that could see it did, and whether its quotation is in the
-text, altered (with the words that differ) or missing. Line wraps, comment marks, dashes, quotation marks and end
-punctuation make no difference.
+text, altered (with the words that it adds and those that it leaves out) or missing. Line wraps, comment marks,
+dashes, quotation marks and end punctuation make no difference.
 
 ## What a run leaves in its folder
 

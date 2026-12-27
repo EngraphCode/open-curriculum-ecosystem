@@ -35,6 +35,16 @@ describe('locateQuotation', () => {
     });
   });
 
+  it.each([
+    ['You must push to main today', [], ['not']],
+    ['You really must not push to main today', ['really'], []],
+    ['You must not pull to main today', ['pull'], ['push']],
+    ['must push', [], ['not']],
+  ])('names what %j adds to the text and what it leaves out', (quote, differs, leftOut) => {
+    const rule = wordsOf('Read this first. You must not push to main today. Ask when in doubt.');
+    expect(locateQuotation(quote, rule)).toMatchObject({ state: 'altered', differs, leftOut });
+  });
+
   it('calls the same words in another order altered', () => {
     expect(locate('unless the owner so says')).toMatchObject({ state: 'altered' });
   });

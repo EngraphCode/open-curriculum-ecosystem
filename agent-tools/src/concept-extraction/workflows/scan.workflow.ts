@@ -30,6 +30,7 @@ declare const args: unknown;
 interface ScanTotals {
   readonly scans: number;
   readonly findings: number;
+  /** The pairs whose scanner did not come back. Only the join sees who did not read. */
   readonly failed: readonly string[];
 }
 
@@ -56,7 +57,8 @@ export async function main(): Promise<ScanTotals> {
 
 Read this one file whole with the Read tool, and open nothing else: ${folder}/sections/${section}.md
 What stands above the line "=== TEXT ===" tells you where the section belongs. Use it to understand the text and for \`lead_in\`. Take findings only from below that line.
-Return section "${section}", kind "${brief.kind}" and your findings.`,
+In \`first_words\`, copy the first ten words that stand below that line, or all of them where there are fewer: they show that you read the text. If you could not open or read the file, write "not read" there and give no findings.
+Return section "${section}", kind "${brief.kind}", those words and your findings.`,
         {
           label: name,
           phase: 'Scan',

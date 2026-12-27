@@ -30,12 +30,18 @@ interface Run {
   readonly findings: readonly NamedFinding[];
   /** The names of the files that the findings were shared out over. */
   readonly files: readonly string[];
+  /** The texts that could not be read or cut, with the reason. */
+  readonly refused: readonly string[];
   readonly read: readonly Reading[];
   readonly judged: readonly Judgement[];
 }
 
 const idsOf = (named: readonly { readonly ids: readonly string[] }[]): ReadonlySet<string> =>
   new Set(named.flatMap(({ ids }) => ids));
+
+/** A judge asked for a mend and gave no words for it, which is no verdict. */
+const mendsNothing = ({ verdict, words }: Verdict): boolean =>
+  verdict === 'mend' && words.trim() === '';
 
 /** What a reader named and no judge gave a verdict on: whole sets, and the doubted ids alone. */
 function unsettled({ read, judged }: Run): {
@@ -45,15 +51,24 @@ function unsettled({ read, judged }: Run): {
   const doubted = idsOf(judged.flatMap((one) => one.doubts));
   const compared = idsOf(judged.flatMap((one) => one.concepts));
   const verdict = 'none';
+  const wordless = judged.flatMap((one) => one.doubts).filter(mendsNothing);
+  const doubts = read
+    .flatMap((one) => one.doubts)
+    .map(({ ids, doubt }) => ({
+      ids: ids.filter((id) => !doubted.has(id)),
+      verdict,
+      words: doubt,
+    }))
+    .filter(({ ids }) => ids.length > 0);
   return {
-    doubts: read
-      .flatMap((one) => one.doubts)
-      .map(({ ids, doubt }) => ({
-        ids: ids.filter((id) => !doubted.has(id)),
+    doubts: [
+      ...doubts,
+      ...wordless.map(({ ids }) => ({
+        ids,
         verdict,
-        words: doubt,
-      }))
-      .filter(({ ids }) => ids.length > 0),
+        words: 'to be mended, but with no new words',
+      })),
+    ],
     same: read
       .flatMap((one) => one.same)
       .filter(({ ids }) => ids.some((id) => !compared.has(id)))
@@ -76,7 +91,7 @@ function lineWriter({ findings, judged }: Run): (id: string) => readonly string[
   const mended = new Map(
     judged
       .flatMap((one) => one.doubts)
-      .filter(({ verdict }) => verdict === 'mend')
+      .filter((one) => one.verdict === 'mend' && !mendsNothing(one))
       .flatMap(({ ids, words }) => ids.map((id) => [id, words] as const)),
   );
   return (id) => {
@@ -96,6 +111,11 @@ export function settle(run: Run): string {
   const open = unsettled(run);
   const line = lineWriter(run);
   const group = ({ words, ids }: Verdict): string => [words, ...ids.flatMap(line)].join('\n');
+  const concept = (one: Verdict): string => {
+    const gone = one.ids.filter((id) => dropped.has(id));
+    const words = gone.length === 0 ? one.words : `${one.words} (dropped too: ${gone.join(', ')})`;
+    return group({ ...one, words });
+  };
   const forPerson = doubts.filter(({ verdict }) => verdict === 'a person decides');
   const dropped = idsOf(doubts.filter(({ verdict }) => verdict === 'drop'));
   const elsewhere = new Set([...idsOf([...concepts, ...forPerson, ...open.doubts]), ...dropped]);
@@ -105,9 +125,10 @@ export function settle(run: Run): string {
     ...run.read.flatMap((one) => [...one.doubts, ...one.same]),
   ]);
   const parts: readonly (readonly [string, readonly string[]])[] = [
-    ['Concepts', concepts.map(group)],
+    ['Concepts', concepts.map(concept)],
     ['For a person', forPerson.map(group)],
     ['Named by a reader, no verdict', [...open.doubts, ...open.same].map(group)],
+    ['Texts that were never scanned', run.refused],
     ['Files that no reader read', filesLost(run.files, run.read)],
     ['Files that no judge settled', filesLost(run.files, run.judged)],
     ['Ids that no finding has', [...named].filter((id) => !known.has(id))],

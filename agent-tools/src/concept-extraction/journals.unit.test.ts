@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { comparedIdsIn, readJournals, scansIn } from './journals.js';
+import { comparedIn, readJournals, scansIn } from './journals.js';
 
 const scan = (section: string): string =>
-  JSON.stringify({ type: 'result', result: { section, kind: 'duty', findings: [] } });
+  JSON.stringify({
+    type: 'result',
+    result: { section, kind: 'duty', first_words: 'Sweep.', findings: [] },
+  });
 
 describe('readJournals', () => {
   it('skips a line that was cut off, counts it, and keeps the others', () => {
@@ -15,15 +18,26 @@ describe('readJournals', () => {
   });
 });
 
-describe('comparedIdsIn', () => {
-  it('names each id that no finding has, whichever list of the comparer it stands in', () => {
+describe('comparedIn', () => {
+  const run = { ids: ['D0001'], files: ['r001', 'r002'] };
+
+  it('names each id that no finding has, and each file that no comparer came back from', () => {
     const compared = {
       type: 'result',
-      result: { held: [{ ids: ['D0001', 'D0008'] }], lacking: [{ ids: ['D0009', 'D0008'] }] },
+      result: {
+        join: 'aaaa',
+        files: 'r001',
+        held: [{ ids: ['D0001', 'D0008'] }],
+        lacking: [{ ids: ['D0009', 'D0008'] }],
+      },
     };
-    expect(comparedIdsIn([compared], [{ id: 'D0001' }])).toStrictEqual({
-      named: ['D0001', 'D0008', 'D0009'],
+    expect(comparedIn([compared], run)).toMatchObject({
       unknown: ['D0008', 'D0009'],
+      notCompared: ['r002'],
     });
+  });
+
+  it('takes a journal with no comparison in it for no comparison', () => {
+    expect(comparedIn([{ type: 'started' }], run).notCompared).toStrictEqual(['r001', 'r002']);
   });
 });

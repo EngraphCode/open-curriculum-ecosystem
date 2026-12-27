@@ -15,6 +15,7 @@ const finding = (id: string): NamedFinding => ({
   couldSee: 1,
   quotation: 'found',
   differs: [],
+  leftOut: [],
   firstLine: 1,
   lastLine: 1,
   alsoSaid: null,
@@ -22,8 +23,9 @@ const finding = (id: string): NamedFinding => ({
 });
 
 const settled = settle({
-  findings: ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8'].map(finding),
+  findings: ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D10', 'D11'].map(finding),
   files: ['r001', 'r002'],
+  refused: ['leaflet: this is not plain text'],
   read: [
     {
       files: 'r001',
@@ -43,10 +45,12 @@ const settled = settle({
       concepts: [
         { ids: ['D1', 'D2'], verdict: 'one', words: 'Sweep, unless it is wet.' },
         { ids: ['D3', 'D4'], verdict: 'apart', words: '' },
+        { ids: ['D10', 'D4'], verdict: 'one', words: 'Lock up.' },
       ],
       doubts: [
         { ids: ['D3'], verdict: 'mend', words: 'Mended words.' },
         { ids: ['D4', 'D9'], verdict: 'drop', words: '' },
+        { ids: ['D11'], verdict: 'mend', words: ' ' },
         { ids: ['D5'], verdict: 'a person decides', words: 'Which of the two holds?' },
       ],
     },
@@ -72,6 +76,19 @@ describe('settle', () => {
     expect(under('Named by a reader, no verdict')).toMatch(/near\n- D7 .*\n- D8 /);
     expect(under('Named by a reader, no verdict')).not.toContain('- D1 ');
     expect(under('Findings by themselves')).not.toContain('Finding D6.');
+  });
+
+  it('marks a concept that holds a finding which was dropped', () => {
+    expect(under('Concepts')).toContain('Lock up. (dropped too: D4)');
+  });
+
+  it('takes a mend with no words for no verdict', () => {
+    expect(under('Named by a reader, no verdict')).toMatch(/no new words\n- D11 .*Finding D11/);
+    expect(under('Findings by themselves')).not.toContain('Finding D11.');
+  });
+
+  it('names the texts that were never scanned', () => {
+    expect(under('Texts that were never scanned')).toContain('leaflet');
   });
 
   it('names the files that no reader or no judge came back from', () => {

@@ -14,6 +14,7 @@ const finding: NamedFinding = {
   couldSee: 2,
   quotation: 'found',
   differs: [],
+  leftOut: [],
   firstLine: 4,
   lastLine: 4,
   alsoSaid: null,

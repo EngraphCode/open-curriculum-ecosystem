@@ -10,11 +10,11 @@ import type {
   HarnessParallel,
   HarnessPhase,
 } from '../../corpus-analysis/workflows/harness-types.js';
-import { unknownItems, withoutVerdict } from './accounting.js';
+import { againstItems, withoutVerdict } from './accounting.js';
 import { FINDING_FORM } from './finding-form.js';
 import { AT_ONCE, countArg, listArg, numbered, powerArg, textArg } from './run-args.js';
 import {
-  COMPARE_SCHEMA,
+  compareSchema,
   GAP_SCHEMA,
   type CompareResult,
   type Gap,
@@ -99,9 +99,10 @@ function heldByOneKind(held: CompareResult['held']): Readonly<Record<string, rea
 interface CompareTotals {
   readonly held_whole: readonly string[];
   readonly held_in_part: readonly string[];
-  readonly not_held: readonly string[];
-  /** Items that the comparers named and `items` does not have. */
-  readonly unknown_items: readonly string[];
+  /** Items that no finding holds, or null where the run named no items. */
+  readonly not_held: readonly string[] | null;
+  /** Items that the comparers named and `items` does not have, or null in the same case. */
+  readonly unknown_items: readonly string[] | null;
   readonly held_by_one_kind: Readonly<Record<string, readonly string[]>>;
   readonly files_lost: readonly string[];
   /** The gaps, numbered from 1 in this order, and the judges' verdicts on them. */
@@ -115,6 +116,7 @@ export async function main(): Promise<CompareTotals> {
   phase('Compare');
   const folder = textArg(args, 'folder');
   const list = textArg(args, 'list');
+  const join = textArg(args, 'join');
   const audience = textArg(args, 'audience');
   const comparer = powerArg(args, 'comparer');
   const items = listArg(args, 'items');
@@ -131,7 +133,7 @@ export async function main(): Promise<CompareTotals> {
         phase: 'Compare',
         agentType: 'concept-comparer',
         ...comparer,
-        schema: COMPARE_SCHEMA,
+        schema: compareSchema(join, file),
       }),
     parallel,
   );
@@ -143,8 +145,7 @@ export async function main(): Promise<CompareTotals> {
   return {
     held_whole: [...whole],
     held_in_part: [...some].filter((item) => !whole.has(item)),
-    not_held: items.filter((item) => !some.has(item)),
-    unknown_items: unknownItems(items, held),
+    ...againstItems(items, held),
     held_by_one_kind: heldByOneKind(held),
     files_lost: files.filter((_, i) => !read[i]),
     gaps,

@@ -15,6 +15,7 @@ const scanLineSchema = z.object({
   result: z.object({
     section: z.string(),
     kind: z.string(),
+    first_words: z.string(),
     findings: z.array(
       z.object({
         finding: z.string(),
@@ -36,13 +37,14 @@ const verdicts = z.array(z.object({ ids, verdict: z.string(), words: z.string() 
 /** One line of a workflow's journal that holds the result of a judge. */
 const judgeLineSchema = z.object({
   type: z.literal('result'),
-  result: z.object({ files: z.string(), concepts: verdicts, doubts: verdicts }),
+  result: z.object({ join: z.string(), files: z.string(), concepts: verdicts, doubts: verdicts }),
 });
 
 /** One line of a workflow's journal that holds the result of a reader. */
 const readerLineSchema = z.object({
   type: z.literal('result'),
   result: z.object({
+    join: z.string(),
     files: z.string(),
     doubts: z.array(z.object({ ids, doubt: z.string() })),
     same: z.array(z.object({ ids, closeness: z.string() })),
@@ -52,7 +54,12 @@ const readerLineSchema = z.object({
 /** One line of a workflow's journal that holds the result of a comparer. */
 const compareLineSchema = z.object({
   type: z.literal('result'),
-  result: z.object({ held: z.array(z.object({ ids })), lacking: z.array(z.object({ ids })) }),
+  result: z.object({
+    join: z.string(),
+    files: z.string(),
+    held: z.array(z.object({ ids })),
+    lacking: z.array(z.object({ ids })),
+  }),
 });
 
 /** The lines of some journals. */
@@ -89,13 +96,9 @@ function resultsOf<T>(
   });
 }
 
-/** The scans; where a pair was scanned twice, the last one counts. */
+/** Every scan, in the order of the journals. */
 export function scansIn(results: readonly unknown[]): readonly Scan[] {
-  const scans = new Map<string, Scan>();
-  for (const scan of resultsOf(results, scanLineSchema)) {
-    scans.set(`${scan.section} ${scan.kind}`, scan);
-  }
-  return [...scans.values()];
+  return resultsOf(results, scanLineSchema);
 }
 
 type RawFinding = Scan['findings'][number];
@@ -131,15 +134,31 @@ export function readingsIn(results: readonly unknown[]): readonly Reading[] {
   return resultsOf(results, readerLineSchema);
 }
 
-/** The ids that the comparers named, each once, and those of them that no finding has. */
-export function comparedIdsIn(
+/** What the comparers in some journals came back with, held against what the run has. */
+export interface Compared {
+  readonly comparers: number;
+  readonly idsNamed: number;
+  /** The ids named that no finding has. */
+  readonly unknown: readonly string[];
+  /** The files of findings that no comparer came back from. */
+  readonly notCompared: readonly string[];
+}
+
+/** Hold the results of the comparers against the findings and the files of a run. */
+export function comparedIn(
   results: readonly unknown[],
-  findings: readonly { readonly id: string }[],
-): { readonly named: readonly string[]; readonly unknown: readonly string[] } {
-  const ids = resultsOf(results, compareLineSchema).flatMap(({ held, lacking }) =>
-    [...held, ...lacking].flatMap((one) => one.ids),
+  run: { readonly ids: readonly string[]; readonly files: readonly string[] },
+): Compared {
+  const compared = resultsOf(results, compareLineSchema);
+  const named = new Set(
+    compared.flatMap(({ held, lacking }) => [...held, ...lacking].flatMap((one) => one.ids)),
   );
-  const named = [...new Set(ids)];
-  const known = new Set(findings.map(({ id }) => id));
-  return { named, unknown: named.filter((id) => !known.has(id)) };
+  const known = new Set(run.ids);
+  const back = new Set(compared.map(({ files }) => files));
+  return {
+    comparers: compared.length,
+    idsNamed: named.size,
+    unknown: [...named].filter((id) => !known.has(id)),
+    notCompared: run.files.filter((file) => !back.has(file)),
+  };
 }

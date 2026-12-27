@@ -36,6 +36,8 @@ export interface JoinedFinding extends Omit<ScannedFinding, 'section'> {
   readonly quotation: Quotation['state'];
   /** The words quoted that the text does not have there. */
   readonly differs: readonly string[];
+  /** The words that the text has there and the quotation leaves out. */
+  readonly leftOut: readonly string[];
   readonly firstLine: number | null;
   readonly lastLine: number | null;
   /** The places in the list returned of the findings whose quotations overlap with this one's. */
@@ -172,6 +174,7 @@ function report(
     couldSee: lines === null ? null : sections.filter(holds).length,
     quotation: worst(main.places),
     differs: main.places.flatMap((place) => (place.state === 'altered' ? place.differs : [])),
+    leftOut: main.places.flatMap((place) => (place.state === 'altered' ? place.leftOut : [])),
     firstLine: lines?.first ?? null,
     lastLine: lines?.last ?? null,
     alsoSaid: other === undefined ? null : wordingOf(other.source),

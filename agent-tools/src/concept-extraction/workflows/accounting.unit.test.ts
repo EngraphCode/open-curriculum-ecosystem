@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { choosePairs, notScored, unknownItems, withoutVerdict } from './accounting.js';
+import { againstItems, choosePairs, notScored, withoutVerdict } from './accounting.js';
 
 type Run = Parameters<typeof choosePairs>[0];
 
@@ -33,9 +33,15 @@ describe('what an agent left out', () => {
     expect(notScored(['a b', 'c'], [{ scores: [{ text: 'a' }] }, null])).toStrictEqual(['b', 'c']);
   });
 
-  it('names an item that is not in the list', () => {
+  it('names the items that nobody holds, and those that are not in the list', () => {
     const held = [{ item: 'C01' }, { item: 'C1' }, { item: 'C1' }];
-    expect(unknownItems(['C01'], held)).toStrictEqual(['C1']);
-    expect(unknownItems([], held)).toStrictEqual([]);
+    expect(againstItems(['C01', 'C02'], held)).toStrictEqual({
+      not_held: ['C02'],
+      unknown_items: ['C1'],
+    });
+  });
+
+  it('does not say that everything is held where the run named no items', () => {
+    expect(againstItems([], [{ item: 'C01' }]).not_held).toBeNull();
   });
 });

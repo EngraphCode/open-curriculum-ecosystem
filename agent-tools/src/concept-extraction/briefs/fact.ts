@@ -8,7 +8,8 @@ export const fact: Brief = {
   rules: [
     'Keep each command, path, setting and number exactly.',
     'A fact inside an instruction counts: give the fact and leave out the instruction.',
-    'What somebody must do, what is good or bad, and what the text itself is for are no facts.',
+    'What the text says about how far it can be relied on is a fact too: what was not done, tested, observed or decided, what its evidence cannot show, how old it is, and who did or did not check it.',
+    'What somebody must do, what is good or bad, and what the text is for are no facts.',
   ],
   example: {
     text: '"The left oven runs ten degrees hot when both are lit, so set it lower."',

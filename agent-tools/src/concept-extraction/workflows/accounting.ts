@@ -69,13 +69,21 @@ export function notScored(
   return groups.flatMap((group) => group.split(' ')).filter((text) => !done.has(text));
 }
 
-/** The items said to be held that are not in the list, where the run named its items. */
-export function unknownItems(
+/** What the comparers held, against the items that the run named; null where it named none. */
+export function againstItems(
   items: readonly string[],
   held: readonly { readonly item: string }[],
-): readonly string[] {
+): {
+  readonly not_held: readonly string[] | null;
+  readonly unknown_items: readonly string[] | null;
+} {
+  if (items.length === 0) {
+    return { not_held: null, unknown_items: null };
+  }
+  const named = new Set(held.map(({ item }) => item));
   const known = new Set(items);
-  return items.length === 0
-    ? []
-    : [...new Set(held.map(({ item }) => item))].filter((item) => !known.has(item));
+  return {
+    not_held: items.filter((item) => !named.has(item)),
+    unknown_items: [...named].filter((item) => !known.has(item)),
+  };
 }

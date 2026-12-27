@@ -26,7 +26,13 @@ interface Place {
 /** Found word for word, found with some words altered, or not in the text. */
 export type Quotation =
   | ({ readonly state: 'found' } & Place)
-  | ({ readonly state: 'altered'; readonly differs: readonly string[] } & Place)
+  | ({
+      readonly state: 'altered';
+      /** The words quoted that the text does not have there. */
+      readonly differs: readonly string[];
+      /** The words that the text has there and the quotation leaves out. */
+      readonly leftOut: readonly string[];
+    } & Place)
   | { readonly state: 'missing' };
 
 /** The share of the words quoted that must stand together for a quotation to be an altered one. */
@@ -56,28 +62,40 @@ function placeAt(source: readonly Word[], from: number, length: number): Place {
   };
 }
 
-/** The words of the quotation that a stretch of the text does not hold. */
-function lackingFrom(quoted: readonly string[], stretch: readonly Word[]): readonly string[] {
+/** The words of one list that another does not have, or has fewer times. */
+function lackingFrom(words: readonly string[], other: readonly string[]): readonly string[] {
   const left = new Map<string, number>();
-  for (const { word } of stretch) {
+  for (const word of other) {
     left.set(word, (left.get(word) ?? 0) + 1);
   }
-  return quoted.filter((word) => {
+  return words.filter((word) => {
     const count = left.get(word) ?? 0;
     left.set(word, count - 1);
     return count <= 0;
   });
 }
 
+/** The stretch of the text that differs least from the quotation: it may be shorter or longer. */
 function closest(quoted: readonly string[], source: readonly Word[]): Quotation {
-  let best = { from: 0, differs: quoted };
-  for (let from = 0; from < source.length; from += 1) {
-    const differs = lackingFrom(quoted, source.slice(from, from + quoted.length));
-    best = differs.length < best.differs.length ? { from, differs } : best;
+  const most = quoted.length * (1 - ALTERED_SHARE);
+  const slack = Math.ceil(most);
+  const words = source.map(({ word }) => word);
+  let best: Quotation = { state: 'missing' };
+  let fewest = Infinity;
+  for (let from = 0; from < words.length; from += 1) {
+    const longest = words.slice(from, from + quoted.length + slack);
+    const possible = lackingFrom(quoted, longest).length <= most;
+    for (let less = 0; possible && less <= Math.min(2 * slack, longest.length - 1); less += 1) {
+      const stretch = longest.slice(0, longest.length - less);
+      const differs = lackingFrom(quoted, stretch);
+      const leftOut = lackingFrom(stretch, quoted);
+      if (differs.length <= most && differs.length + leftOut.length < fewest) {
+        fewest = differs.length + leftOut.length;
+        best = { state: 'altered', differs, leftOut, ...placeAt(source, from, stretch.length) };
+      }
+    }
   }
-  return best.differs.length <= quoted.length * (1 - ALTERED_SHARE)
-    ? { state: 'altered', differs: best.differs, ...placeAt(source, best.from, quoted.length) }
-    : { state: 'missing' };
+  return best;
 }
 
 /**

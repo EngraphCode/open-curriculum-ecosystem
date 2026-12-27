@@ -27,10 +27,15 @@ function seen({ seenBy, couldSee }: NamedFinding): string {
     : `seen by ${seenBy.length} of ${Math.max(couldSee, seenBy.length)}`;
 }
 
-function quotationNote({ quotation, differs }: NamedFinding): string {
-  return quotation === 'altered'
-    ? `quotation altered, not in the text: ${differs.join(', ') || 'the order of the words'}`
-    : `quotation ${quotation}`;
+function quotationNote({ quotation, differs, leftOut }: NamedFinding): string {
+  if (quotation !== 'altered') {
+    return `quotation ${quotation}`;
+  }
+  const notes = [
+    ...(differs.length === 0 ? [] : [`not in the text: ${differs.join(', ')}`]),
+    ...(leftOut.length === 0 ? [] : [`left out of the quotation: ${leftOut.join(', ')}`]),
+  ];
+  return `quotation altered, ${notes.join('; ') || 'in the order of the words'}`;
 }
 
 const stepsOf = (steps: readonly string[] | undefined): readonly string[] =>

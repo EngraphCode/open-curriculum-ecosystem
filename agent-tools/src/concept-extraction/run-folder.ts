@@ -7,25 +7,31 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
+import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
 import { BRIEFS } from './briefs.js';
+import { coverageOf, type Coverage } from './coverage.js';
 import {
-  comparedIdsIn,
+  comparedIn,
   findingsOf,
   judgementsIn,
   readingsIn,
   readJournals,
   scansIn,
+  type Compared,
   type Journals,
 } from './journals.js';
 import { joinFindings, type JoinedFinding } from './join-findings.js';
+import { markOf, resultsOfOtherJoins } from './join-mark.js';
 import { findingLine, findingsInPlace, intoFiles, type NamedFinding } from './reading-files.js';
 import { settle } from './settle.js';
 
 const manifestSchema = z.object({
   size: z.number(),
   texts: z.array(z.string()),
+  /** The texts that could not be read or cut, with the reason. They are in no section. */
+  refused: z.array(z.string()),
   sections: z.array(
     z.object({
       id: z.string(),
@@ -36,6 +42,9 @@ const manifestSchema = z.object({
   ),
 });
 export type Manifest = z.infer<typeof manifestSchema>;
+
+/** What stands above the text in the file of a section. */
+export const TEXT_MARK = '\n=== TEXT ===\n';
 
 export function write(folder: string, file: string, text: string): void {
   const path = join(folder, file);
@@ -69,11 +78,12 @@ function nameFindings(
 }
 
 /** What a join came to. */
-export interface JoinTotals {
+interface JoinTotals extends Omit<Coverage<never>, 'counted'> {
+  /** The mark of this join, which the later workflows are given and give back. */
+  readonly join: string;
   readonly scans: number;
   /** Lines of the journals that were cut off, and so skipped. */
   readonly brokenLines: number;
-  readonly notScanned: readonly string[];
   readonly findings: number;
   readonly seenByTwo: number;
   readonly altered: number;
@@ -82,13 +92,17 @@ export interface JoinTotals {
   readonly files: number;
 }
 
+const handedSchema = z.object({ join: z.string(), files: z.array(z.string()) });
+/** What a join hands to the readers: its mark, and the names of their files. */
+type Handed = z.infer<typeof handedSchema>;
+
 /** Write the findings out: by text, in files for the readers, and all in one. */
 function writeReading(
   folder: string,
   texts: readonly { readonly name: string; readonly text: string }[],
   named: readonly NamedFinding[],
   readSize: number,
-): number {
+): Handed {
   const places = texts.map(({ name, text }) =>
     findingsInPlace(
       name,
@@ -108,9 +122,9 @@ function writeReading(
   for (const [i, text] of files.entries()) {
     write(folder, `read/r${number(i + 1, 3)}.md`, text);
   }
-  const names = files.map((_, i) => `r${number(i + 1, 3)}`);
-  write(folder, 'files.json', `${JSON.stringify(names)}\n`);
-  return files.length;
+  const handed = { join: markOf(files), files: files.map((_, i) => `r${number(i + 1, 3)}`) };
+  write(folder, 'handed-out.json', `${JSON.stringify(handed)}\n`);
+  return handed;
 }
 
 /** Join the scans in some journals, and write the findings out for the agents that read them. */
@@ -122,29 +136,35 @@ export function writeJoin(input: {
   const read = (file: string): string => readFileSync(join(input.folder, file), 'utf8');
   const manifest = manifestSchema.parse(JSON.parse(read('manifest.json')));
   const { results, brokenLines } = openJournals(input.journals);
-  const scans = scansIn(results);
+  const { counted, ...coverage } = coverageOf({
+    pairs: manifest.sections.flatMap(({ id }) => BRIEFS.map(({ kind }) => `${id} ${kind}`)),
+    sections: manifest.sections.map(({ id }) => {
+      const file = read(`sections/${id}.md`);
+      return { id, body: file.slice(file.indexOf(TEXT_MARK) + TEXT_MARK.length) };
+    }),
+    scans: scansIn(results),
+  });
   const texts = manifest.texts.map((name) => ({ name, text: read(`texts/${name}.md`) }));
   const named = nameFindings(
     texts.map(({ name, text }) => {
       const sections = manifest.sections.filter((section) => section.text === name);
       const own = new Set(sections.map(({ id }) => id));
-      const findings = scans.filter(({ section }) => own.has(section)).flatMap(findingsOf);
+      const findings = counted.filter(({ section }) => own.has(section)).flatMap(findingsOf);
       return { name, findings: joinFindings({ text, sections, findings }) };
     }),
   );
-  const files = writeReading(input.folder, texts, named, input.readSize);
-  const scanned = new Set(scans.map(({ section, kind }) => `${section} ${kind}`));
-  const pairs = manifest.sections.flatMap(({ id }) => BRIEFS.map(({ kind }) => `${id} ${kind}`));
+  const handed = writeReading(input.folder, texts, named, input.readSize);
   const tally = (state: string): number => named.filter((one) => one.quotation === state).length;
   return {
-    scans: scans.length,
+    join: handed.join,
+    scans: counted.length,
     brokenLines,
-    notScanned: pairs.filter((pair) => !scanned.has(pair)),
+    ...coverage,
     findings: named.length,
     seenByTwo: named.filter((one) => one.seenBy.length === 2).length,
     altered: tally('altered'),
     missing: tally('missing'),
-    files,
+    files: handed.files.length,
   };
 }
 
@@ -154,34 +174,60 @@ function storedFindings(folder: string): readonly NamedFinding[] {
   return namedSchema.parse(JSON.parse(readFileSync(join(folder, 'findings.json'), 'utf8')));
 }
 
+/** The results in some journals, where they are all on the findings of the last join. */
+function openLater(input: {
+  readonly folder: string;
+  readonly journals: readonly string[];
+}): Result<Journals & Handed, Error> {
+  const file = readFileSync(join(input.folder, 'handed-out.json'), 'utf8');
+  const handed = handedSchema.parse(JSON.parse(file));
+  const journals = openJournals(input.journals);
+  const others = resultsOfOtherJoins(journals.results, handed.join);
+  return others.length === 0
+    ? ok({ ...journals, ...handed })
+    : err(
+        new Error(
+          `these journals hold results on the findings of another join (${others.join(', ')}), whose ids now stand for other findings. The last join is ${handed.join}: start the workflow again on it`,
+        ),
+      );
+}
+
 /** Put the findings back into the judges' verdicts in some journals, as one page to read. */
 export function writeSettled(input: {
   readonly folder: string;
   readonly journals: readonly string[];
-}): { readonly judges: number; readonly brokenLines: number; readonly page: string } {
-  const { results, brokenLines } = openJournals(input.journals);
+}): Result<
+  { readonly judges: number; readonly brokenLines: number; readonly page: string },
+  Error
+> {
+  const opened = openLater(input);
+  if (!opened.ok) {
+    return opened;
+  }
+  const { results, brokenLines, files } = opened.value;
   const judged = judgementsIn(results);
-  const names = readFileSync(join(input.folder, 'files.json'), 'utf8');
+  const manifest = readFileSync(join(input.folder, 'manifest.json'), 'utf8');
   const page = settle({
     findings: storedFindings(input.folder),
-    files: z.array(z.string()).parse(JSON.parse(names)),
+    files,
+    refused: manifestSchema.parse(JSON.parse(manifest)).refused,
     read: readingsIn(results),
     judged,
   });
   write(input.folder, 'settled.md', page);
-  return { judges: judged.length, brokenLines, page: join(input.folder, 'settled.md') };
+  return ok({ judges: judged.length, brokenLines, page: join(input.folder, 'settled.md') });
 }
 
-/** The ids that the comparers in some journals named and that no finding has. */
-export function unknownIds(input: {
+/** Hold what the comparers in some journals came back with against the last join. */
+export function checkCompared(input: {
   readonly folder: string;
   readonly journals: readonly string[];
-}): {
-  readonly idsNamed: number;
-  readonly brokenLines: number;
-  readonly unknown: readonly string[];
-} {
-  const { results, brokenLines } = openJournals(input.journals);
-  const { named, unknown } = comparedIdsIn(results, storedFindings(input.folder));
-  return { idsNamed: named.length, brokenLines, unknown };
+}): Result<Compared & { readonly brokenLines: number }, Error> {
+  const opened = openLater(input);
+  if (!opened.ok) {
+    return opened;
+  }
+  const { results, brokenLines, files } = opened.value;
+  const ids = storedFindings(input.folder).map(({ id }) => id);
+  return ok({ brokenLines, ...comparedIn(results, { ids, files }) });
 }

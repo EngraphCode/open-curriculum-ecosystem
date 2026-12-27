@@ -34,10 +34,14 @@ const listOf = (properties: Readonly<Record<string, Schema>>): Schema => ({
 export interface ScanResult {
   readonly section: string;
   readonly kind: string;
+  readonly first_words: string;
   readonly findings: readonly unknown[];
 }
 
-/** The result of one scan. The section and the kind can only be the ones that were asked for. */
+/**
+ * The result of one scan. `first_words` shows that the scanner read the section: a workflow opens no
+ * files, so the join checks it. The section and the kind can only be the ones that were asked for.
+ */
 export function scanSchema(
   section: string,
   kind: string,
@@ -46,6 +50,7 @@ export function scanSchema(
   return record({
     section: choice(section),
     kind: choice(kind),
+    first_words: text,
     findings: listOf({
       finding: text,
       limit: text,
@@ -63,10 +68,12 @@ export interface ReaderResult {
 
 /**
  * Ids and words from closed lists only: a program puts the texts of the findings back. `files` can
- * only be what was asked for, so that a lost reader or judge can be named.
+ * only be what was asked for, so that a lost reader or judge can be named. So can `join`, the mark of
+ * the join whose ids they are.
  */
-export const readerSchema = (file: string): DerivedJsonSchema<ReaderResult> =>
+export const readerSchema = (join: string, file: string): DerivedJsonSchema<ReaderResult> =>
   record({
+    join: choice(join),
     files: choice(file),
     doubts: listOf({
       ids: someTexts,
@@ -82,8 +89,9 @@ export const readerSchema = (file: string): DerivedJsonSchema<ReaderResult> =>
   });
 
 /** `words` is empty but where something is joined, mended or left to a person. */
-export const judgeSchema = (files: string): DerivedJsonSchema =>
+export const judgeSchema = (join: string, files: string): DerivedJsonSchema =>
   record({
+    join: choice(join),
     files: choice(files),
     concepts: listOf({ ids: someTexts, verdict: choice('one', 'apart'), words: text }),
     doubts: listOf({
@@ -127,21 +135,24 @@ export interface Gap {
   readonly type: string;
 }
 
-export const COMPARE_SCHEMA: DerivedJsonSchema<CompareResult> = record({
-  held: listOf({ item: text, ids: someTexts, how: choice('whole', 'part'), lacks: text }),
-  lacking: listOf({
-    ids: someTexts,
-    what: text,
-    nearest: text,
-    type: choice(
-      'whole concept',
-      'exception or limit',
-      'step of a procedure',
-      'number or name',
-      'says something else',
-    ),
-  }),
-});
+export const compareSchema = (join: string, file: string): DerivedJsonSchema<CompareResult> =>
+  record({
+    join: choice(join),
+    files: choice(file),
+    held: listOf({ item: text, ids: someTexts, how: choice('whole', 'part'), lacks: text }),
+    lacking: listOf({
+      ids: someTexts,
+      what: text,
+      nearest: text,
+      type: choice(
+        'whole concept',
+        'exception or limit',
+        'step of a procedure',
+        'number or name',
+        'says something else',
+      ),
+    }),
+  });
 
 export interface GapResult {
   readonly verdicts: readonly { readonly n: number }[];
