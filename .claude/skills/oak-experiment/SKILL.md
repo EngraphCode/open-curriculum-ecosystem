@@ -113,6 +113,12 @@ a judgement. The page below makes them visible; it does not make them.
      Where the range of a difference holds nought, say "no difference shown",
      and neither that one is better nor that they are the same. The line on
      the page answers "do we switch", and not "which is better".
+   - **Know the scorer's own noise.** A scorer can judge one answer two ways.
+     Have it judge some cases twice, unknown to it: a difference no larger
+     than its own disagreement shows nothing.
+   - **Look into a perfect score before you believe it.** First look for a
+     leak: did an arm see the answers? If not, the measure is full: it can show
+     nothing better, and does not say that nothing was missed.
    - **Read each thing that was missed, and not only how many.** Two arms with
      one score can miss different things, one sort of thing can be missing from
      every arm, and it may be the one that matters. When somebody whom we
