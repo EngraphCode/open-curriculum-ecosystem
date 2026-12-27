@@ -116,6 +116,9 @@ Every role is written with the fields below, in this order, so that roles compar
   delivery plans, with their work plans and the edges between them, their briefs, every step back
   and the pull requests, each plan revised only within the planner's outcome; the check of its
   output against the owner's goals.
+- **Holds at most**: two open pull requests, and preferably none. It is a universal limit (the owner,
+  2026-12-27), so we count drafts, and every repository together. With two open, it finishes one
+  before it starts more work, on a branch without a pull request too.
 - **Does not**: hold disparate areas (§The Governing Principle), or carry out work (the owner,
   2026-12-19): commits, pushes, other record and memory edits, gate runs and reviews go to
   delegates; it writes only routing artefacts, the foundational documents (PDR-003) and its own
