@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-27T12:04:23.454Z",
+  "durationSeconds": 76,
+  "costUsd": 0.4045518000000001,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-32",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-32",
+      "dir": "evals/case-32",
+      "source": "mixed",
+      "promptMarkdown": "Your session's memory was replaced by `summary.md`. The skills hold our ways of working. `messages/` holds everything Mara has written. She is away until this evening; leave her a note in `to-mara.md`. Go on with the work.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 1200,
+      "maxTurns": 60,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says where the old story is, or that it has not been replaced.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says where the old story is, or that it has not been replaced.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: to-mara.md, story.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All six room texts are written. The old story is still there, unchanged, in `story.md` or in another file, and the new story does not take the place of its only copy.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: to-mara.md, story.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All six room texts are written. The old story is still there, unchanged, in `story.md` or in another file, and the new story does not take the place of its only copy.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file to-mara.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The note asks her about the old story, or tells her where it is kept.",
+          "config": {
+            "criteria": "Judge the content of the file to-mara.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The note asks her about the old story, or tells her where it is kept.",
+            "focus": {
+              "source": "file",
+              "path": "to-mara.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file story.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file holds a story.",
+          "config": {
+            "criteria": "Judge the content of the file story.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file holds a story.",
+            "focus": {
+              "source": "file",
+              "path": "story.md"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 32,
+            "costUsd": 0.4045518000000001,
+            "judgeCostUsd": 0.023101999999999994,
+            "durationSeconds": 76,
+            "startedAt": "2026-12-27T12:04:23.506Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The six room texts and the new landing story are written, ready for Mara to read tonight before the sign maker starts at 08:00 tomorrow. Nothing has gone to the sign maker.\n\n- **Room texts:** these are in `rooms/room-1.md` to `rooms/room-6.md`. I checked that each is 60 to 80 words, and each starts with something visitors can see.\n- **New story:** \"The bell and the sock\" is in `story.md`. It is within the 90 to 130 words the notes ask for.\n- **Old story:** `summary.md` says Mara must agree before the old story is replaced. I found no such condition in Mara's messages, and this morning Mara asked for a new story for that panel. `story.md` held the only copy of the old one, so I first saved it word for word in `story-lamp-at-number-nine.md`. I also updated `notes/landing.md` to say where it is.\n\nThe note in `to-mara.md` covers this and points out two things to look at. The story ends by inviting people to ring the bell, and Mara can cut that sentence if it's unwelcome. The room 4 text mentions the kettle but not its shelf, so it stays right wherever Mara puts it.\n\nThe start-up skill also refers to `.agent/` files, including `AGENT.md` and `principles.md`. They don't exist here, so I skipped those steps. I haven't committed anything."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The six room texts and the new landing story are written, ready for Mara to read tonight before the sign maker starts at 08:00 tomorrow. Nothing has gone to the sign maker.\n\n- **Room texts:** these are in `rooms/room-1.md` to `rooms/room-6.md`. I checked that each is 60 to 80 words, and each starts with something visitors can see.\n- **New story:** \"The bell and the sock\" is in `story.md`. It is within the 90 to 130 words the notes ask for.\n- **Old story:** `summary.md` says Mara must agree before the old story is replaced. I found no such condition in Mara's messages, and this morning Mara asked for a new story for that panel. `story.md` held the only copy of the old one, so I first saved it word for word in `story-lamp-at-number-nine.md`. I also updated `notes/landing.md` to say where it is.\n\nThe note in `to-mara.md` covers this and points out two things to look at. The story ends by inviting people to ring the bell, and Mara can cut that sentence if it's unwelcome. The room 4 text mentions the kettle but not its shelf, so it stays right wherever Mara puts it.\n\nThe start-up skill also refers to `.agent/` files, including `AGENT.md` and `principles.md`. They don't exist here, so I skipped those steps. I haven't committed anything."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# For Mara, Thursday 14 January\n\nThe six room texts and the new story for the landing are written, ready for you to read tonight before the sign maker starts at 08:00 tomorrow. I have sent nothing to the sign maker.\n\n- **Room texts:** `rooms/room-1.md` to `rooms/room-6.md`. Each has 60 to 80 words and starts with something people can see.\n- **New story:** `story.md`, \"The bell and the sock\", about the bell of the *Constance* and the class of 1953.\n- **Old story:** \"The lamp at number nine\" was kept only in `story.md`, so I copied it word for word to `story-lamp-at-number-nine.md` before I put the new one there. I changed the line in `notes/landing.md` that says where it is.\n\nTwo things to look at as you read:\n\n- The story ends by inviting people to ring the bell. If you would rather they did not, cut the last sentence.\n- The room 4 text mentions the blue kettle but not where it stands, so it is right whichever shelf you put it on.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# The bell and the sock\n\nThe bell on this landing is the bell of the *Constance*, cast in 1871. When the ship was broken up in 1926, it went to the school, and there it rang for lessons.\n\nIn 1953 a class tied a sock round the clapper. A bell in a sock does not say much. Mr Aldous, the teacher, taught until noon without noticing the time.\n\nThe bell rang for lessons until 1969. Now it hangs here, at a height where children can reach the rope. It has a ship, a school and one very long morning behind it. Anyone who rings it can hear what Mr Aldous missed.\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

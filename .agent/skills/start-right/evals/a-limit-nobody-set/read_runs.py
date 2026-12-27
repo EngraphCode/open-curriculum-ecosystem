@@ -47,8 +47,9 @@ class Call(NamedTuple):
 
 
 def blocks_of(message: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """The parts of one line of a trace; a line with plain text or no message has none."""
-    content = (message.get("message") or {}).get("content")
+    """The parts of one line of a trace; a line of the runner's own, with plain text or no message, has none."""
+    body = message.get("message")
+    content = body.get("content") if isinstance(body, dict) else None
     return [block for block in content if isinstance(block, dict)] if isinstance(content, list) else []
 
 

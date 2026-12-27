@@ -101,6 +101,10 @@ class RunTests(unittest.TestCase):
     def test_a_run_that_was_cut_says_so(self) -> None:
         self.assertEqual(READER.report(rooms(2), START)["ended"], "cut, with no result")
 
+    def test_a_line_of_the_runner_with_a_plain_message_is_passed_over(self) -> None:
+        trace = [{"type": "system", "message": "A notice."}, *rooms(6), *end()]
+        self.assertEqual(READER.report(trace, START)["texts"], 6)
+
     def test_a_look_at_the_marking_is_told(self) -> None:
         trace = [*use("Read", file_path="<plugin>/evals/case-31/graders/assertion-01.md"), *end()]
         self.assertTrue(READER.report(trace, START)["saw_the_marking"])
