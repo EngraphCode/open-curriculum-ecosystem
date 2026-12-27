@@ -7,6 +7,11 @@ below as an example, in the many-to-one pattern and in the table of triggers,
 is retired: `principles.md`, which every session reaches through `AGENT.md`,
 holds what it pointed to.
 
+**Amended**: 2026-12-27 — `CLAUDE.md` and `AGENTS.md` also carry a short welcome: whom the work
+serves, who we are and how we treat each other. Beside it stand the pointer, the ten points, the
+human engineer's stop, and the text on the field notes and private things. The text on agents'
+pronouns, named in the next note, was taken out at the human engineer's word.
+
 **Amended**: 2026-12-26 — `CLAUDE.md` and `AGENTS.md` carry, beside the pointer to `AGENT.md`,
 the few short texts that every agent needs at every start: the ten start sentences, and the texts
 on the field notes and on agents' pronouns. The rule `field-notes-always-active`, named below as an

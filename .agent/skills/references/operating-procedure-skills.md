@@ -72,16 +72,16 @@ count.
 | `concept-exploration` | directive `principles` |
 | `graduate` | directive `agent-collaboration`, `continuity-practice`, `operationalisation-contract`; workflow `start-right`, `checkpoint` |
 | `coordination-fold` | a coordination branch 72 hours after its cut |
-| `cricket` | directive `AGENT`; workflow `start-right` |
+| `cricket` | workflow `start-right` |
 | `inter-practice-collaboration` | a session whose worktree and coordination home are in different repositories |
-| `metacognition` | a practice, not a procedure; directive `principles`; workflow `start-right`, `checkpoint` |
+| `metacognition` | a practice, not a procedure; directive `AGENT`, `principles`; workflow `start-right`, `checkpoint` |
 | `field-notes` | the entry files `CLAUDE.md` and `AGENTS.md` |
-| `pr-lifecycle` | a pull request opened, reviewed or merged; workflow `start-right`, `checkpoint` |
+| `pr-lifecycle` | directive `AGENT`; a pull request opened, reviewed or merged; workflow `start-right`, `checkpoint` |
 | `proportionality` | directive `principles` |
 | `reason` | directive `principles`; skill `metacognition`; workflow `start-right`, `checkpoint` |
 | `retrospective` | workflow `checkpoint` |
 | `semantic-merge` | directive `continuity-practice`; a merge that touches memory or state files |
-| `set-up-worktree-lane` | a worktree cut for a lane; reference `cloud-environment-routing` |
+| `set-up-worktree-lane` | directive `AGENT`; a worktree cut for a lane; reference `cloud-environment-routing` |
 | `start-right` | directive `AGENT`; workflow `checkpoint` |
 | `ticket-management` | the owner's ruling that it is operating procedure; a change to a ticket |
 | `under-the-hood` | directive `AGENT` |
