@@ -464,15 +464,16 @@ Director's landing record of 2026-09-06, event f05a54da).
   revision verdict for each item whose content-bearing text moved, then
   `refresh-mcp-content-current-source-anchors`.
 - **The pre-push turbo step can replay a cached agent-tools test pass when only a root
-  file changed** (2026-09-07): `tests/rules/rules-index-classification.unit.test.ts` reads
+  file changed** (2026-09-07, on the rules index of that time, since removed):
+  `tests/rules/rules-index-classification.unit.test.ts`, also removed, read
   `RULES_INDEX.md`, but the root `test` task declares only package-local inputs
   (`$TURBO_DEFAULT$`, `**/*.ts`, `vitest.config.ts`), so an edit to the index does not
   invalidate the cache — the pre-push log read `agent-tools:test: cache hit, replaying
   logs` while CI, running cold, failed the new core row's explaining trigger cell (the test
-  requires the bare em dash): one CI cycle and one extra push on a terminal PR. Run the
-  dedicated directory before the push (`pnpm exec vitest run tests/rules/` from
-  `agent-tools/`, about 100 ms); the structural cure is declaring the root file among the
-  task's inputs (`$TURBO_ROOT$/RULES_INDEX.md`, the form `tsconfig.base.json` already uses).
+  required the bare em dash): one CI cycle and one extra push on a terminal PR. Run the
+  test directory that covers the file before the push (`pnpm exec vitest run tests/<name>/`
+  from `agent-tools/`); the structural cure is declaring the root file among the
+  task's inputs (`$TURBO_ROOT$/<file>`, the form `tsconfig.base.json` already uses).
 - **The skill-adapter projection check refuses a push whose skill reference changed
   without regenerated projections** (2026-09-07): an edit under a skill's `references/`
   needs `pnpm skills:generate` first, and the regenerated `.claude/skills/` and
@@ -667,13 +668,13 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **axe disables its colour-contrast rule under forced colours**: a forced-colours contrast
   regression has no automated sensor and is caught only by a rendered read (2026-08-18).
 - **Claude Code resolves a relative `@` import against the importing file, and skips code
-  spans**: a hand-kept `@.agent/rules/<name>.md` inside `.claude/rules/` pointed at a path
-  that does not exist. A mid-turn harness injection showing a file's own text neither proves
+  spans**: a hand-kept `@.agent/rules/<name>.md` inside `.claude/rules/`, both folders since
+  removed, pointed at a path that did not exist. A mid-turn harness injection showing a file's own text neither proves
   nor disproves expansion at launch; state such a claim as a prediction (vendor docs read
   2026-09-13).
 - **Rule front matter is the host's own shape**: Claude Code's `.claude/rules` `paths` is
   a YAML list with brace expansion (1000 patterns and 4 MiB per rule; vendor shape read
-  2026-09-13).
+  2026-09-13; this repository's own rule files have since been removed).
 - **A guard's fail-closed claim never leans on husky's `sh -e`**: the guard refuses by its
   own exit, and its smoke resolves the shell through a trusted resolver, never a literal
   `/bin/sh` (two review findings, 2026-09-26).

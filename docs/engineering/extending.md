@@ -99,7 +99,7 @@ Core packages live in `packages/core/` and provide foundational abstractions.
 
 ## Adding a Skill, Command, or Sub-agent
 
-Rules, skills, commands, and sub-agents follow the three-layer artefact model
+Skills, commands, and sub-agents follow the three-layer artefact model
 (canonical content in `.agent/`, thin platform adapters in
 `.claude/`/`.codex/`/`.agents/`). The canonical how-to lives in
 [`.agent/memory/executive/artefact-inventory.md`](../../.agent/memory/executive/artefact-inventory.md#how-to-create-new-artefacts)
@@ -134,9 +134,9 @@ moment, not a defect — surface it to the owner rather than working around it.
 [ADR-127](../architecture/architectural-decisions/127-documentation-as-foundational-infrastructure.md)
 (docs-as-infrastructure; naming hierarchy),
 [ADR-129](../architecture/architectural-decisions/129-domain-specialist-capability-pattern.md)
-(domain specialist: an expert and the rule that calls it),
+(domain specialist: an expert and what calls it),
 [ADR-131](../architecture/architectural-decisions/131-self-reinforcing-improvement-loop.md)
-(the capture → distil → graduate → enforce loop — new rules cite their ADR).
+(the capture → distil → graduate → enforce loop — what enforces a decision cites its ADR).
 
 ## Adding a Runbook
 
@@ -152,7 +152,7 @@ Route it by the skill-load-budget triage:
    (or the relevant workspace `docs/`), e.g. the Elasticsearch ingest-lifecycle or
    deployment runbooks.
 3. **The operational appendage of a constraint** → **embed** the steps in the
-   rule / directive it enacts (e.g. the continuity-curation runbook lives in
+   skill / directive it enacts (e.g. the continuity-curation runbook lives in
    `continuity-practice.md` §Disposition).
 
 Then **add a pointer to the [Runbook Index](../operations/README.md#runbook-index)** so
@@ -177,7 +177,7 @@ Steps:
 4. Add an entry to the ADR index
    [`README.md`](../architecture/architectural-decisions/README.md) both in
    the numeric list and in the relevant thematic cluster below it.
-5. Add an Operationalises-ADR citation to every rule / command that will
+5. Add an Operationalises-ADR citation to every skill line / check / command that will
    enforce the decision, per ADR-131 §Self-Referential Property.
 
 Governance claims that assert a property holds "universally" (e.g. "every

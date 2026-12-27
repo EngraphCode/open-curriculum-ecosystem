@@ -57,7 +57,7 @@ ADRs referenced by the Practice Core files. The full index is at
 | [ADR-216](../docs/architecture/architectural-decisions/216-plan-node-estate.md)                                  | The plan-node estate (supersedes ADR-117's plan templates and components)          |
 | [ADR-119](../docs/architecture/architectural-decisions/119-agentic-engineering-practice.md)                      | Agentic engineering practice — naming and conceptual boundary                      |
 | [ADR-124](../docs/architecture/architectural-decisions/124-practice-propagation-model.md)                        | Practice propagation — Core package contract, self-containment, practice-index bridge (contract expanded to files + required directories by PDR-007) |
-| [ADR-125](../docs/architecture/architectural-decisions/125-agent-artefact-portability.md)                        | Agent artefact portability — three-layer model for skills, commands, and rules     |
+| [ADR-125](../docs/architecture/architectural-decisions/125-agent-artefact-portability.md)                        | Agent artefact portability — three-layer model for skills, commands and sub-agents |
 | [ADR-127](../docs/architecture/architectural-decisions/127-documentation-as-foundational-infrastructure.md)      | Documentation as foundational infrastructure                                       |
 | [ADR-131](../docs/architecture/architectural-decisions/131-self-reinforcing-improvement-loop.md)                 | Self-reinforcing improvement loop — host-side architecture for the Practice's improvement-loop concept; portable form is in PDR-028 + PDR-038 + PDR-039 |
 | [ADR-144](../docs/architecture/architectural-decisions/144-two-threshold-fitness-model.md)                       | Three-zone fitness model — host-side concrete instantiation of the structural-health diagnostic concept used across the Practice Core |
@@ -427,7 +427,7 @@ Representative execution surfaces:
 | [`.agent/reference/`](reference/)                                                             | The Practice's reference documents                                          |
 | [`.agent/collaboration/`](collaboration/)                                                     | Rapid-comms channels                                                        |
 | [`.claude/`](../.claude/)                                                                     | Claude Code platform adapters (thin wrappers)                               |
-| [`.agents/`](../.agents/)                                                                     | Portable skill and rule adapters (thin wrappers)                            |
+| [`.agents/`](../.agents/)                                                                     | Portable skill adapters (thin wrappers)                                     |
 | [`.codex/`](../.codex/)                                                                       | Codex project-agent configuration (reviewer sub-agents)                     |
 | [`agent-tools/`](../agent-tools/)                                                             | The Practice tooling: validators, collaboration state, comms                |
 | [`docs/architecture/architectural-decisions/`](../docs/architecture/architectural-decisions/) | Permanent architectural decision records                                    |

@@ -23,7 +23,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before you 
    - on a branch that preserves files, that it does not put older text over newer;
    - on a shared branch, whether the merge deletes it: keep what others need first;
    - whether what has reached `main` since makes a sentence of this one false ([before a merge commit](../../commit-and-push/references/before-a-merge-commit.md)). `git merge-tree --write-tree --name-only <base> <head>` shows whether it merges cleanly now; GitHub's answer can be old.
-6. **A stack you inherit** lands from the bottom up, one at a time: when the lower one has merged, point the next at the default branch and push an empty commit so that its checks run. Stacks over the same memory and state files are not merged in sequence (the same rule).
+6. **A stack you inherit** lands from the bottom up, one at a time: when the lower one has merged, point the next at the default branch and push an empty commit so that its checks run. Stacks over the same memory and state files are not merged in sequence (the skill `complex-merge`).
 7. **In this order:** push, publish the description and read it back, post what the landing rests on and the pull request lacks (once, in one comment), mark it ready, read the reviews again, merge. If anything is pushed, begin again.
 
 ## The command
