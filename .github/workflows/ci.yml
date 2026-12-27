@@ -248,7 +248,8 @@ jobs:
   # newest store back. Turbo then replays the pass if the task's hash is the same,
   # and runs the cases if it is not, or if there is no store. Turbo does not hash
   # this workflow or the setup action, so the store's key does. Only a push to
-  # `main` stores: this job never takes a pull request's word for its own pass.
+  # `main` stores, and `main` never restores: nothing that a pull request stores
+  # reaches `main` or another pull request.
   planning-ontology:
     name: planning-ontology
     permissions:
