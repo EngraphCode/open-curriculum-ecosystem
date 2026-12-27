@@ -54,10 +54,9 @@ discipline erodes into tacit practice.
 A multi-seat arc opens at two seats and widens only on measured throughput
 (PDR-082 §Operating default): the route names the seat-hours per merge the
 current shape achieves, and a third seat is added when that figure, not a
-task count, says the work is seat-bound. More seats can make each merge cost
-more: in one comparison (2026-09-15), four seats took about four times the
-seat-hours per merge that two did, and two lanes handed most of their items
-back. Concurrent fix lanes across the team are capped by the narrowest
+task count, says the work is seat-bound (2026-09-15: four seats ran at 3.8
+seat-hours per merge against 0.95 at two, and two lanes handed most of their
+items back). Concurrent fix lanes across the team are capped by the narrowest
 serial stage, the push slot, the review turnaround and the session budget
 (about three lanes; open fix pull requests at most four), never by host CPU;
 each seat holds one lane at a time and finishes it before it starts the next,
