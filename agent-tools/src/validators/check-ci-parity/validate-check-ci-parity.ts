@@ -5,6 +5,7 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import { resolveRepoRoot } from '../../core/repo-root.js';
 import { writeErrorLine, writeLine } from '../../core/terminal-output.js';
+import { ciScanEnding, holdsCiScanEnding } from '../../secret-scan/ci-scan-call.js';
 
 import { findParityGaps, parseCheckLegs, parseCiCoverage } from './check-ci-parity-helpers.js';
 
@@ -21,6 +22,11 @@ import { findParityGaps, parseCheckLegs, parseCiCoverage } from './check-ci-pari
  * `.github/workflows/`. Adding a leg to `check` without a CI step fails
  * this validator — which itself runs in CI via `repo-validators:check`, the
  * chain it validates.
+ *
+ * It also holds the call of gitleaks in CI's secret scan to the push hook's. That
+ * job installs nothing before it scans, so it has a script of its own, which has to
+ * call gitleaks with the same options and git settings and to judge the result by
+ * set lines. Which commits the script scans, this validator does not see.
  *
  * @packageDocumentation
  */
@@ -81,6 +87,20 @@ async function readWorkflowText(): Promise<Result<string, Error>> {
   }
 }
 
+const CI_SCAN_SCRIPT = 'agent-tools/src/secret-scan/scan-new-commits.sh';
+
+/** What is wrong with the end of CI's scan script, from its call of gitleaks, or undefined. */
+async function readCiScanFault(workflowText: string): Promise<string | undefined> {
+  if (!workflowText.includes(`sh ${CI_SCAN_SCRIPT} `)) {
+    return `${PR_GATING_WORKFLOW} does not run ${CI_SCAN_SCRIPT}.`;
+  }
+  const script = await fs.readFile(path.join(repoRoot, CI_SCAN_SCRIPT), 'utf8');
+  return holdsCiScanEnding(script)
+    ? undefined
+    : `${CI_SCAN_SCRIPT} does not call gitleaks once, with the push hook's options and git ` +
+        `settings, or does not judge the result as it has to. It has to end:\n\n${ciScanEnding()}`;
+}
+
 async function main(): Promise<void> {
   const [checkScript, workflowText] = await Promise.all([readCheckScript(), readWorkflowText()]);
   if (!checkScript.ok) {
@@ -92,6 +112,12 @@ async function main(): Promise<void> {
     process.exit(2);
   }
 
+  const scanFault = await readCiScanFault(workflowText.value);
+  if (scanFault !== undefined) {
+    writeErrorLine(`validate-check-ci-parity: ${scanFault}`);
+    process.exit(1);
+  }
+
   const legs = parseCheckLegs(checkScript.value);
   const coverage = parseCiCoverage(workflowText.value);
   const gaps = findParityGaps(legs, coverage, STRUCTURALLY_EQUIVALENT_SCRIPTS);
@@ -99,7 +125,7 @@ async function main(): Promise<void> {
   if (gaps.length === 0) {
     writeLine(
       `validate-check-ci-parity: OK (${String(legs.scripts.length)} script legs + ` +
-        `${String(legs.turboTasks.length)} turbo tasks all CI-gated)`,
+        `${String(legs.turboTasks.length)} turbo tasks all CI-gated; CI's secret scan calls gitleaks with the push hook's options and git settings)`,
     );
     return;
   }

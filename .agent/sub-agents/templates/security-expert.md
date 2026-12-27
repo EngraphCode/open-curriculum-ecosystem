@@ -234,8 +234,9 @@ not implement it.
 - [ ] Error paths fail fast without leaking sensitive detail
 - [ ] Static assets and generated documents keep safe caching and expose nothing private
 - [ ] Tests cover the security-critical behaviour that changed
-- [ ] The secret scan and the end-to-end suites still run in `pnpm check` after the change: judge
-      this from the scripts, hooks and workflows, and do not run the gate
+- [ ] The secret scan still runs in the commit hook, the push hook and CI, and the end-to-end
+      suites in `pnpm check`, after the change: judge this from the scripts, hooks and workflows,
+      and do not run the gate
 
 ## Output Format
 

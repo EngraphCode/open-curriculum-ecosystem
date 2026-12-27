@@ -82,7 +82,8 @@ The repository policy is:
   live credentials.
 - Other tracked files should contain placeholders, fixtures, or comments instead of secrets.
 
-A useful guardrail is to run:
+The commit hook scans what you stage for secrets, the push hook scans the commits
+that you push, and CI scans them again. To read the whole history, for an audit, run:
 
 ```bash
 pnpm secrets:scan:all

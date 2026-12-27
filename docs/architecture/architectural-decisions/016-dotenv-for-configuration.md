@@ -68,7 +68,7 @@ Every exception for a secret-like example, beyond what a rule itself states in
 
 Current enforcement:
 
-- `pnpm secrets:scan:all`
-- `pnpm secrets:scan:all-refs`
-- CI secret scan step in `.github/workflows/ci.yml`
-- `pnpm check` includes the scan step and is required for quality gates
+- The commit hook scans what is staged, and the push hook the pushed commits
+- CI secret scan step in `.github/workflows/ci.yml`, over the new commits
+- By hand, for the whole history: `pnpm secrets:scan`, `pnpm secrets:scan:all` and
+  `pnpm secrets:scan:all-refs`
