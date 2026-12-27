@@ -1239,6 +1239,17 @@ One lane, one day, several compactions. One instance each, unless a count is giv
   was only changed belongs in the list too, and each list by reading had left one out. What it changes: a sentence such
   as "seen to fail first" is written from such a run of the final cases, and run again when a case or a message changes.
 
+## 2026-12-27 — Phobos stirs Umbra (d936e4): what fell away when the question changed (written 16:00 UTC)
+
+- **I kept improving the copying between two stores that did not both have to be there** (seen once). Ideas went into one
+  store and were copied into another, and I went on mending the copying: a bot to close, a check on titles. The human
+  engineer asked whether both stores were needed. With one, all of that work fell away. What it changes: before you join
+  two stores, ask which one can go.
+- **A first plan to replace a live site had a gap, and careful steps back from it** (seen once). It deleted a record. To
+  put the new thing in front of the old, where it can be lifted off, needed no gap. What it changes: when a plan has a
+  careful way back from a gap, look for the plan with no gap. And check that whoever carries it out can do the way back
+  with the tools they have.
+
 ## 2026-12-27: a Coordinator on the planning framework (Ferret lifts Footfall, f94ffa)
 
 - **A framework that is mended by reading it again is never finished.** Each careful reading of the planning
