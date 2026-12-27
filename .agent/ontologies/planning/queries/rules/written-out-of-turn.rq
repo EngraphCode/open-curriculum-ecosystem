@@ -1,19 +1,30 @@
 # Compares the state of each delivery plan with those of the plans before it in the order of their strategic plan.
+# One is written in full when none before it is still `named`, and begun when each before it has begun too: so the next one may be written while this one is at work.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  VALUES ?now { plan:written plan:live plan:yielded }
+  VALUES (?now ?then) {
+    (plan:written plan:named)
+    (plan:live plan:named)
+    (plan:yielded plan:named)
+    (plan:live plan:written)
+    (plan:yielded plan:written)
+  }
   ?subject a plan:DeliveryPlan ;
     plan:state ?now ;
     plan:serves/plan:toPlan ?above ;
     plan:place ?own .
   ?earlier a plan:DeliveryPlan ;
-    plan:state plan:named ;
+    plan:state ?then ;
     plan:serves/plan:toPlan ?above ;
     plan:place ?place .
   FILTER(?place < ?own)
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("This delivery plan is `", REPLACE(STR(?now), "^.*#", ""), "`, and one that comes before it in the order of their strategic plan is still `named`: ", STR(?earlier), ". Put the `state` back to what it was, or make a new plan `named`, and take up that one first. Where this one truly has to come first, change the `place` of each: an agreed plan then needs a new yes. Where that one is no longer wanted, take its file out, with the reason in a decision record: as `stopped` it would count against the `appetite`. If the human engineer agreed to it, ask them first, and with their new agreement make it `stopped`.") AS ?message)
+  BIND(CONCAT(
+    "This delivery plan is `", REPLACE(STR(?now), "^.*#", ""), "`, and one that comes before it in the order of their strategic plan is still `", REPLACE(STR(?then), "^.*#", ""), "`: ", STR(?earlier),
+    ". Put the `state` of this one back to what it was, or, where the main branch does not have this one as started, make this one `named` and take out its `checkpoints`, its `stages` and its work plans, and take up that one first.",
+    IF(?then = plan:written, " This one starts when that one is `done` or `stopped`, and may be `written` once that one is `live`.", ""),
+    " Where the main branch already has this one as started, give that one a free `place` after this one instead. Where this one truly has to come first, change the `place` of each. Either way, an agreed plan whose `place` changes needs a new yes. Where that one is no longer wanted, take its file out, with the reason in a decision record: as `stopped` it would count against the `appetite`. If the human engineer agreed to it, ask them first, and with their new agreement make it `stopped`.") AS ?message)
 }

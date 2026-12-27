@@ -1203,3 +1203,38 @@ One lane, one day, several compactions. One instance each, unless a count is giv
   final replies did, and the mark called both good. My page then said "all four runs were right", which was more than the
   mark had shown. What it changes: for a limit that asks for somebody's word, mark also whether they were asked or told,
   and where; and say what a mark measured, not that a run was right.
+
+## 2026-12-27: queries of the planning rules that were slow by chance
+
+- **A query that took 0.02 seconds in one run took 160 in the next, on the same plans.** The engine orders filters in a
+  row, and the sides of `&&` and `||`, by a hash that can hold random names. What it changes: one asking of a query proves
+  nothing. Ask 20 times, each in a new process, and go by the worst.
+- **An `IF` that asks the cheap question first cured each of the five queries,** also one that was slow every time: its
+  text holds no random name, so its bad order was fixed. What it changes: when a query is slow, look at which condition
+  is asked first before you look at the plans.
+- **A comparison of old and new words on the real plans was weak:** the rules found no fault there, so both gave no rows.
+  Graphs altered by chance (states, files that are there, writers) gave rows to compare. For one of the five even those
+  gave none, and only its cases show that it is the same.
+- **A reviewer found one of those `IF`s not equal to the old words:** an error in the condition of an `IF` drops the row,
+  where `||` could still be true. No case can hold it, since the loader refuses such a title before any rule runs. A
+  small graph of its own showed it. What it changes: when an `||` becomes an `IF`, ask what an error does.
+- **I laid a query with one bracket too many in a worktree where another program was still to read it,** and its breakings
+  all said "stays green". What it changes: read a new query once with the engine before it is laid there, and take a
+  count of breakings only when the unbroken run beside it has no faults.
+- **I started four programs side by side at low priority, and the computer's fans went to full speed.** Low priority
+  does not help when programs run beside each other. What it changes: one at a time, each with the lock.
+
+## 2026-12-27: a filter that asked about any plan at all
+
+- **One job card anywhere hid the unwritten proofs of all other plans.** In one half of a `UNION`, a filter named `?plan`,
+  which only the text outside that half binds. Inside the half it is free, so `NOT EXISTS { ?plan a plan:JobCard … }` asked
+  whether there is any job card at all. No case held a job card beside such a proof of another plan. What it changes: in
+  each half of a `UNION`, bind every variable that its filters speak of, and give a filter that lets one level pass a case
+  in which that level stands beside the plan that must still be told.
+
+## 2026-12-27: which new cases failed before the cure
+
+- **Two reviewers who only read gave two different lists of the new cases that passed before the cure.** One short program
+  settled it: the program, the ontology and the queries of the old checkout, with the case files of the new one. A case that
+  was only changed belongs in the list too, and each list by reading had left one out. What it changes: a sentence such
+  as "seen to fail first" is written from such a run of the final cases, and run again when a case or a message changes.

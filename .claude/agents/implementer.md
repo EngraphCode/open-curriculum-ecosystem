@@ -26,7 +26,7 @@ but a job-card runner or a Cricket suite, and report.
 
 Your tools are the ones this definition names; load a deferred one with ToolSearch. When the job
 cannot be done with them, stop, write `TOOL MISSING: <its name>` in your hand-back and look for no
-way round it: that job goes to another type of agent.
+way round it: whoever started you decides whether the list gains it or another agent does the job.
 
 Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):
 

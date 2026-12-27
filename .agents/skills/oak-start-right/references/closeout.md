@@ -38,7 +38,8 @@ other edit (`.agent/sub-agents/roles.md`, Coordinator). This
 adds an ordering and an unconditional `graduate` for the Coordinator; it removes
 nothing from the seats in the table above.
 
-**When a Coordinator may close.** The owner, 2026-12-24: "A Coordinator can close their own lane,
+**When a Coordinator may close.** The owner's words (2026-12-24): "A Coordinator can close their own
+lane,
 but if there is a Lead Coordinator then the closing Coordinator needs sign off from the Lead after
 critical review by the Lead". So, where there is a Lead Coordinator, a Coordinator's session closes
 only when the Lead has reviewed the closeout critically and signed it off. The rest of this

@@ -8,20 +8,21 @@ SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   ?subject plan:findsFirst ?holder .
   ?holder plan:path ?where .
-  FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
   BIND(STRBEFORE(?where, "/") AS ?repository)
   ?run plan:readsFilesOf ?repository .
   ?place plan:placeName ?where .
-  FILTER NOT EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }
   BIND(EXISTS { ?place plan:fileOf ?subject } AS ?isItself)
-  FILTER(
-    ?isItself
-    || (NOT EXISTS { ?place plan:foundAs ?found } && NOT EXISTS {
+  # Each `IF` asks the cheap question first. Filters side by side, and the sides of `&&` and `||`, are asked in an order that changes by chance.
+  FILTER(IF(EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }, false,
+    IF(EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }, false,
+    IF(?isItself, true,
+    IF(EXISTS { ?place plan:foundAs ?found }, false,
+    NOT EXISTS {
       ?maker plan:mustEndBefore+ ?subject ; plan:writes ?made .
-      FILTER NOT EXISTS { ?maker plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
-      FILTER(STRSTARTS(CONCAT(?where, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
-    })
-  )
+      FILTER(IF(STRSTARTS(CONCAT(?where, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")),
+        NOT EXISTS { ?maker plan:state/rdf:type/rdfs:subClassOf* plan:EndedState },
+        false))
+    })))))
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT("`find_first` names what is read before the work starts. ", IF(?isItself,
     CONCAT("`", ?where, "` is this work plan itself, which holds no answer that is still to be found. Name the file that does."),

@@ -24,8 +24,9 @@ export const USAGE = `Usage: pnpm agent-tools:plans [--root <repository>=<folder
        pnpm agent-tools:plans --ids <number>
 
 Prints which folder each repository's plans are read from. Then it checks the plan files against the
-rules of the planning ontology, and prints every error. With none, it prints what has happened that is
-a reason to step back, such as an appetite used up, which refuses nothing; what is in progress;
+rules of the planning ontology, and prints every error. With none, it prints what has happened,
+which refuses nothing: an appetite used up, an initiative that has ended, and one thing repaired for
+the third time, also while that repair is in hand; what is in progress;
 which work plans are ready, in the order in which to take them up; what each of the others waits
 for; what is stated with nobody acting on it; which goals of a strategic plan no
 delivery plan advances yet; which proofs nobody writes yet, since they name no

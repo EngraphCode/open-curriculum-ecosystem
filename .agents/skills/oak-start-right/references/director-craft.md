@@ -62,26 +62,26 @@ stands.
 Each of these cures a mistake a Coordinator has made. Where the Practice already holds the rule,
 it is named.
 
-- **One act in a command, and its result read back.** No act is briefed to run after an act it
-  depends on without the read between them: the dependent act is a separate command. `merge-bot merge` waits for the checks itself
-  and refuses if one fails, so it may be started while they run. Every other merge runs only after a
-  read that shows every check passed: your own `gh pr checks`, or a delegate's quoted command output
-  in its hand-back.
-- **The owner's order is said back as a sequence before the first act.**
+- **Put one act in a command, and read its result back.** Brief no act to run after an act it
+  depends on without the read between them: the dependent act is a separate command.
+  `merge-bot merge` waits for the checks itself and refuses if one fails, so it may be started while
+  they run. Every other merge runs only after a read that shows every check passed: your own
+  `gh pr checks`, or a delegate's quoted command output in its hand-back.
+- **Say the owner's order back as a sequence before the first act,** so that a misreading shows
+  while it still costs nothing.
 - **A new ruling adds to the standing ones** unless the owner says it replaces one.
-- **Crossed routing is closed in one event.** When two seats each send a version of the same
+- **Close crossed routing in one event.** When two seats each send a version of the same
   routing at once, ratify the version already in flight and close the chain in a single event.
   Several routing events within minutes are the sign that crossings are being answered one by
-  one (one instance, 2026-07-21).
+  one (one instance).
 - **What you tell the owner about code or a record is read from it**, as line 17 of the main page
   says. A reviewer's verdict that you did not check is given as the reviewer's. A cause is stated once
   a measurement isolates it.
-- **A distinction met in a record is traced to the owner's words before it is relied on.** Where
+- **Trace a distinction met in a record to the owner's words before you rely on it.** Where
   the owner's words are read as loosening a requirement, the reading goes back to the owner
   before anything is built on it.
-- **A question reaches the owner after the source is read,** with its lines.
-  Mixed questions are separated by concern before any is
-  answered.
+- **Read the source before you put a question to the owner,** and send its lines with the question.
+  Separate mixed questions by concern before any is answered.
 - **No job starts while the ruling that bounds it is open, and a rule is settled before its
   guard is built.**
 - **Commit, push and draft pull request are one step for the Implementer,** each its own
@@ -90,7 +90,7 @@ it is named.
 - **A failed job's cause is read before it is run again, and no pull request gets handling of
   its own.** The whole output is read, no check is turned off or loosened to pass, and no warning is
   left for later.
-- **Before an element or a change merges, its requirements are traced one by one against what is
+- **Before an element or a change merges, trace its requirements one by one against what is
   built.**
 - **A close leaves no record known to be untrue,** and every pushed branch in a pull request.
   At a pause, unless they asked for a cold pause or for silence, what is untrue or outside a pull
@@ -103,11 +103,11 @@ it is named.
 - **An unnecessary constraint is removed, and no machinery is built on it.**
 - **A problem reported to the owner comes with its solution and how it will be applied,** and
   the job that applies it is designed, written down and decision complete.
-- **A dangerous command or option is traced to its worst effect before it is filed as a known
+- **Trace a dangerous command or option to its worst effect before you file it as a known
   issue.** Then ask whether anybody needs it: removing it comes before repairing or guarding it
-  (one instance, 2026-12-22).
-- **Before an act, the rule that governs it is looked for; before a lesson is written, it is
-  looked for in the Practice.**
+  (one instance).
+- **Before an act, look for the rule that governs it; before you write a lesson, look for it in the
+  Practice.**
 - **A closing report has no list of what was not done.** What would go in such a list is the
   work queue, and the report waits for it; what is truly another session's is in a plan with its
   owner, and the report names the plan.

@@ -16,24 +16,29 @@ WHERE {
   FILTER NOT EXISTS { ?plan plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
   {
     VALUES ?way { plan:test plan:lint plan:tool }
+    # What names the plan here keeps the question on job cards to the plan of this proof. Without it, any job card would do.
+    ?plan plan:hasCriterion/plan:hasProof ?proof .
     ?proof plan:proofKind ?way .
-    FILTER NOT EXISTS { ?proof plan:runs ?any }
     # A proof of a job card may give its `command` alone, whose files the card names.
-    FILTER NOT EXISTS { ?plan a plan:JobCard . ?proof plan:command ?line }
+    FILTER(IF(EXISTS { ?proof plan:runs ?any }, false, NOT EXISTS { ?plan a plan:JobCard . ?proof plan:command ?line }))
   } UNION {
     # What names the plan here, and asks who writes the file here, keeps the question to the few files that are not there.
     ?plan plan:hasCriterion/plan:hasProof ?proof .
     ?proof plan:proofKind ?way ;
       plan:runs ?file .
     ?place plan:placeName ?file .
-    FILTER NOT EXISTS { ?place plan:foundAs ?found }
-    FILTER NOT EXISTS {
-      ?plan (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
-      ?maker plan:writes ?made .
-      # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
-      FILTER NOT EXISTS { ?maker (plan:serves/plan:toPlan)?/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
-      FILTER(STRSTARTS(CONCAT(?file, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
-    }
+    # Each `IF` asks the cheap question first. Two filters side by side are asked in an order that changes by chance.
+    # The first repeats the filter above, which the engine may ask last.
+    FILTER(IF(EXISTS { ?plan plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }, false,
+      IF(EXISTS { ?place plan:foundAs ?found }, false,
+      NOT EXISTS {
+        ?plan (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
+        ?maker plan:writes ?made .
+        # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
+        FILTER(IF(STRSTARTS(CONCAT(?file, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")),
+          NOT EXISTS { ?maker (plan:serves/plan:toPlan)?/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState },
+          false))
+      })))
   }
 }
 ORDER BY ?plan ?criterion ?file

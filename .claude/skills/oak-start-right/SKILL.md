@@ -12,7 +12,7 @@ description: Ground a session before it works. Use at every session start, solo 
 
 ## Applicability
 
-- **Right looks like**: the reading order followed in full, and the claim recorded after it.
+- **Right looks like**: the whole reading order followed, then the claim recorded.
 - **Wrong looks like**: a step skipped because the task looked small.
 
 ## Working with the human engineer
@@ -93,7 +93,7 @@ run no package, build, test, hook, identity or collaboration command, and read
 
 ## Where the rest is
 
-Read the page for the point you are at, in full, before you act.
+Read the page for your point in full before you act.
 
 | Read | When |
 | --- | --- |
@@ -128,7 +128,7 @@ Open each page below whole at its moment, before you act, and again after a comp
 
 - `tdd-as-design.md` and `testing-strategy.md`, in `.agent/directives/`: before you change what code
   does, or write, change, move, delete or judge a test.
-- `orientation.md`, beside those two: when you decide where a text belongs, or two pages disagree.
+- `orientation.md`, beside them: when you decide where a text belongs, or two pages disagree.
 - `.agent/skills/knowledge/graduate/references/step-8.md`: before you edit a file in
   `.agent/directives/`, the Practice Core or a decision record of it. A directive is edited only while less than 70 per cent of the session's context is used, as measured.
 
@@ -141,9 +141,9 @@ Open every ADR that matches your work.
 - **Write field notes as you work,** by the skill `field-notes`. Do not read them at the start:
   search them when something surprises you or went wrong before.
 - `.agent/memory/active/patterns/README.md`, the pattern index, when you design a tripwire
-- Your own platform's per-user memory, where it keeps any.
+- Your platform's per-user memory, if any.
 
-If this machine has `${PRACTICE_HOME:-$HOME/.practice}/profile/`, pull, check and read the profile as
+If this machine has `${PRACTICE_HOME:-$HOME/.practice}/profile/`, pull, check and read it as
 [operator-profile](../../../.agent/skills/start-right/references/operator-profile.md) says.
 
 ### 4. Live state (operational memory) — authority order

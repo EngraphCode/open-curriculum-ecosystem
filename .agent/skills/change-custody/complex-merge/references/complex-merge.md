@@ -10,8 +10,8 @@ last_updated: 2026-03-31
 
 Structured process for merging significantly diverged branches. This workflow
 wraps the [Pre-Merge Divergence Analysis](../../../../reference/pre-merge-analysis.md)
-guide into an agent-executable process, enhanced with operational patterns
-learned from the WS3 merge (2026-03-30).
+guide into an agent-executable process, and adds operational patterns learned
+from one merge.
 
 ## Prerequisites
 
