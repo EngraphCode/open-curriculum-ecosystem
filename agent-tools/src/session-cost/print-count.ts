@@ -5,6 +5,15 @@
  */
 
 import type { Calls, CountedAgent, SessionCount, Window } from './count-session.js';
+import { counted, number } from './print-number.js';
+import {
+  agentStartLines,
+  kindLines,
+  START_NOTES,
+  startLines,
+  type StartsAsked,
+} from './print-start.js';
+import { startOf } from './start-of-work.js';
 import {
   dollarsOf,
   PRICES_READ_ON,
@@ -15,11 +24,6 @@ import {
 } from './tokens.js';
 
 const PLACES_SHOWN = 5;
-
-const number = (value: number): string => value.toLocaleString('en-GB');
-
-const counted = (value: number, one: string, more = `${one}s`): string =>
-  `${number(value)} ${value === 1 ? one : more}`;
 
 const usesIn = (calls: Calls): readonly Use[] => calls.flatMap((call) => call?.uses ?? []);
 
@@ -140,8 +144,14 @@ function otherSessionLines({
   ];
 }
 
-/** The lines of a count. */
-export function printCount(count: SessionCount, { from, until }: Window): readonly string[] {
+/** The lines of a count, with how each began where `starts` asks for it. */
+export function printCount(
+  count: SessionCount,
+  { from, until }: Window,
+  starts?: StartsAsked,
+): readonly string[] {
+  const ifAsked = (lines: (asked: StartsAsked) => readonly string[]): readonly string[] =>
+    starts === undefined ? [] : lines(starts);
   const { main, agents, nobody } = count;
   const agentCalls = agents.flatMap(({ calls }) => calls);
   const all = [...main.calls, ...agentCalls, ...nobody];
@@ -154,11 +164,16 @@ export function printCount(count: SessionCount, { from, until }: Window): readon
     ...(isOpen ? [] : [`Only from ${from ?? 'its start'} until before ${until ?? 'now'}`]),
     '',
     `Main session: ${counted(main.turns, 'turn')}, context cut ${counted(main.cuts, 'time')}, ${money(main.calls, { mayHoldCopies })}`,
+    ...ifAsked(() => startLines(startOf(main.work))),
     ...tokenLines(usesIn(main.calls)),
     '',
     'Agents, in the order of their starts:',
-    ...agents.map(agentLine),
+    ...agents.flatMap((agent) => [
+      agentLine(agent),
+      ...ifAsked((asked) => agentStartLines(agent, asked)),
+    ]),
     '',
+    ...ifAsked(() => kindLines(agents)),
     `Agents together: ${counted(agents.length, 'agent')}, ${counted(turns, 'turn')}, ${money(agentCalls, { mayHoldCopies: false })}`,
     `Compaction calls that name nobody: ${number(nobody.length)}, ${money(nobody, { mayHoldCopies: false })}`,
     `Sum: ${money(all, { alsoOut: unseen(count), mayHoldCopies })}`,
@@ -173,5 +188,6 @@ export function printCount(count: SessionCount, { from, until }: Window): readon
     ...otherSessionLines(count),
     '- The platform also makes calls that no transcript holds. They are not here.',
     '- A last time minus a first time holds waits, so it is no working time.',
+    ...ifAsked(() => START_NOTES),
   ];
 }
