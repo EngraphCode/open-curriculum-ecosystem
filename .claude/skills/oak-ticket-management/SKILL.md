@@ -19,8 +19,9 @@ Author and curate the ticket graph deliberately — scoping, relationships, mile
 The Engraph fork (`origin` under `EngraphCode`) never uses Linear: no ticket is minted, moved or
 pointed at there: the human engineer has ruled so. A connector that is present, or a habit from Oak's
 line, is no reason to write one. That one is not signed in is not raised with the human engineer unless work that was
-asked for needs it. Before you write on Oak's tracker, look in the entry page, `CLAUDE.md` or `AGENTS.md`, for
-whether it is open to us, and then read [`references/oak-line-tickets.md`](../../../.agent/skills/planning/ticket-management/references/oak-line-tickets.md).
+asked for needs it. Before you write on Oak's tracker, look in the instructions that this computer gives you
+at the start for whether it is open to us, and then read [`references/oak-line-tickets.md`](../../../.agent/skills/planning/ticket-management/references/oak-line-tickets.md).
+If you find no limits there for another organisation, take its systems as closed to you, its public web pages apart, and ask.
 What a skill sends to a ticket goes here instead:
 
 | What the ticket would hold | Where it goes on the fork |
@@ -38,11 +39,13 @@ written. Being right about the content is no leave to correct it. Do set the lin
 two boards stay cut off from each other.
 
 - **Look at the field before the call.** An edit that is put back still stands in the log, as words that a
-  colleague did not write. Reading is free, unless the entry page closes that tracker to us.
+  colleague did not write. Reading is free, unless the instructions that this computer gives you at the start
+  close that tracker to us.
 - **Send what you have to say to the owner of the record,** and ask them to write it. The record decides
   whose it is, and not the dependency, the fix or a shared series of numbers.
 - **Where the human engineer has set a limit for that place, it comes first,** and the stricter answer
-  holds. This list allows nothing that such a limit forbids. The limits in force now are in the entry page.
+  holds. This list allows nothing that such a limit forbids. The limits in force are in the
+  instructions that this computer gives you at the start.
 - **Mention or tag no person in a ticket without the human engineer's express request.** It notifies a colleague, and cannot
   be taken back. A permission holds for that one time.
 - **Before you save to a document that has no merge,** such as one in Linear, read it as it is now, and send
