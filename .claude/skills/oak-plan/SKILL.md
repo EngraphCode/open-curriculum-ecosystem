@@ -66,7 +66,7 @@ Where a plan needs a parent, none exists that it can truly serve, and it restore
 | Strategic plan | One bet that can be finished, for an initiative | `strategic-plans/library-hours.md` | 130; 10,000 |
 | Delivery plan | Steers work plans to a usable result or evidence | `delivery-plans/library-hours-2.md` | 120; 15,000 |
 | Work plan | One Implementer's ten minutes, nothing undecided | `work-plans/library-hours-2-03.md` | 40; 4,500 |
-| Job card | Closed steps for the smallest model | `job-cards/mark-tools.md` | 60; 4,000 |
+| Job card | Closed steps for a small model | `job-cards/mark-tools.md` | 60; 4,000 |
 
 A **bet** is an outcome pursued because it is expected to serve the initiative. Its `appetite` is how many delivery plans it may start, and is never raised.
 

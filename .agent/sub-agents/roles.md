@@ -224,7 +224,10 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
   interpreting is a fault of the card: a better card, in a new file, takes its place.
 - **Hands back**: the card's evidence, to its caller.
 - **Handoff**: none: an unfinished card is run again from the start.
-- **Tier**: `light`, the smallest that follows a closed list.
+- **Tier**: `medium`, at low effort. A large job of many cards may take `light`, where that does
+  well on a few of its own cards. The default rests on one comparison, on four cards, made while a
+  Runner's definition and its page disagreed on scratch files: look at it again if single cards
+  come in numbers.
 
 ### Reviewer
 
