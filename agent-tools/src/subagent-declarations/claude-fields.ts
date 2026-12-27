@@ -112,6 +112,11 @@ const ROLE_RULES: readonly Incoherence[] = [
     breaks: (block) => block.body !== undefined && block.note !== undefined,
     message: `${INLINE} closes with the generated provenance comment`,
   },
+  {
+    key: 'shellLines',
+    breaks: (block) => block.body !== undefined && block.shellLines !== undefined,
+    message: `${INLINE} carries no shared shell lines to leave out`,
+  },
 ];
 
 /** The refinement that adds one issue per rule the block breaks, at the rule's key. */

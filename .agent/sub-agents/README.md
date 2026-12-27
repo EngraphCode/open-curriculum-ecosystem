@@ -77,8 +77,9 @@ its closing prose. They are written once, as `SHELL_LINES` in
 `agent-tools/src/subagent-declarations/standard-adapter-body.ts`, and rendered into each adapter
 because an agent always has its adapter and may not open a component its template names.
 On Codex the test is the same Claude tool list, since a Codex declaration lists no tools.
-An agent whose template holds its own lines on commands declares `shellLines: template`, as the
-`runner` variants do: its adapters then carry none of the shared lines, on either platform.
+An agent whose template holds its own lines on commands declares `shellLines: template`, once each
+shared line is kept there or left out for a reason, as the `runner` variants do: its adapters then
+carry none of the shared lines, on either platform.
 
 A template or a variant may name a `capability` in place of a platform `model`: one of
 `frontier`, `strong`, `medium` and `light`, most capable first. Each adapter's `model` field
