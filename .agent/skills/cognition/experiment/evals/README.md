@@ -68,6 +68,6 @@ that the trial is live. The settings give the address, and the page beside them 
 
 ## Runs
 
-None on the present expected answers. The results under `results/` come from other requests, from other expected answers or from the two suites
-in [`worth-running`](worth-running/README.md) and [`reading-a-result`](reading-a-result/README.md). Their marks say nothing about these
-three cases.
+None on the present expected answers. The results under `results/` come from other requests, from other expected answers, from the two suites
+in [`worth-running`](worth-running/README.md) and [`reading-a-result`](reading-a-result/README.md), or from the trial of when the skill opens in
+[`open-and-shut`](open-and-shut/README.md). Their marks say nothing about these three cases.

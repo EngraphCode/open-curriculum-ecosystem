@@ -131,11 +131,13 @@ How often the skill is opened in a long session; that its words make a decision 
 - It was run in a worktree at `01725f23c`, where the text of `experiment` was the old one too. The other skills were the same.
 - No answer was marked twice, since the page asked for one reader. So the marker's own noise is not known.
 
-After the runs, main brought in new words on worth and ceiling in steps 2, 3 and 5. The description and step 6, which the runs looked at, are as they
-were tested.
+After the runs, main (pull request 893) put worth and a ceiling in place of the spend, in steps 2, 3 and 5 and in "Done When". By the rule above,
+that starts this page again. It was not run again: neither question here turns on those words, and the description and step 6 are as they were
+tested. So no run has been made on the joined text. The Lead Coordinator, who signed this page, decided this.
 
 **An observation, and no result:** all three answers to case 8 plan no more test runs, and one advises against them. A later look could ask whether the
-words make agents too ready to settle.
+words make agents too ready to settle. Of the four answers to case 8 given with the skill shut, two offered more runs; of the five with it open, none
+did. Two of those five were on a text without the sentence that a sound result needs no second trial. That is too few to show a difference.
 
 **Where the runs are kept,** under `evals/results/`: the 22 requests from `2026-12-27T08-45-21Z` to `2026-12-27T08-49-51Z`; the repeats of 7 and 11 in
 `2026-12-27T08-50-54Z` and `2026-12-27T08-51-48Z`; cases 8 and 9 in `2026-12-27T08-52-08Z`; the old description in `2026-12-27T08-55-23Z` and
