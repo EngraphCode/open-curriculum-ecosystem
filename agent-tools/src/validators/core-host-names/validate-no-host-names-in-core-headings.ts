@@ -3,8 +3,7 @@
 /**
  * Core host-name heading validator: no heading in a Core document names a
  * repository the Practice has lived in (the decision-records README's
- * portability constraint, "no host-repo names as the carrier of meaning", in
- * the `practice-core-portability` rule's strict form).
+ * portability constraint, "no host-repo names as the carrier of meaning").
  *
  * A host's adoption of a Practice decision is recorded in that host's own
  * decision record and paired in its bridge index (PDR-079); a dated amendment

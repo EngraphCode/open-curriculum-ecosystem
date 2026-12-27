@@ -168,12 +168,6 @@ function ownEdits(head: Head, version: string, isCard: boolean): readonly Edit[]
 
 /** The type of a job card, which is another card once its text is another, so that its id is its version. */
 const CARD = 'JobCard';
-/** A plan in this state is no more than its outline, so that is what an agreement to it is to. */
-const NAMED = 'named';
-
-/** The mark of what an agreement covers that is given to a plan as it now stands. */
-const markAgreed = (head: Head, { text, agreement = text, outline = text }: Marks): string =>
-  textOf(pairOf(head.fields, 'state')) === NAMED ? outline : agreement;
 
 /** The front matter that a version can be put into, or nothing where the plan's own is no single value. */
 function headForVersion(text: string): Head | undefined {
@@ -193,12 +187,13 @@ function withVersions(text: string, head: Head, marks: Marks, mint: Mint): strin
   const field = (name: string): Pair | undefined => pairOf(head.fields, name);
   const own = textOf(field('version'));
   const isCard = textOf(field('type')) === CARD;
-  const isOfThisText = markIn(own) === marks.text && (!isCard || textOf(field('id')) === own);
+  const { text: ofText, agreement = ofText } = marks;
+  const isOfThisText = markIn(own) === ofText && (!isCard || textOf(field('id')) === own);
   const agreements = field('agreed')?.value;
   const places = isNode(agreements) ? toBeGiven(agreements, 'version', head) : [];
   return edited(text, [
-    ...places.map((place) => ({ ...place, text: versionOf(markAgreed(head, marks), mint) })),
-    ...(isOfThisText ? [] : ownEdits(head, versionOf(marks.text, mint), isCard)),
+    ...places.map((place) => ({ ...place, text: versionOf(agreement, mint) })),
+    ...(isOfThisText ? [] : ownEdits(head, versionOf(ofText, mint), isCard)),
   ]);
 }
 

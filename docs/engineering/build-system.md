@@ -95,7 +95,7 @@ Two majors are held deliberately. A sweep must not cross either, and
   adopting it would run type-aware linting across all 28 packages on an
   unsupported compiler — and the only way to make that pass is to switch the
   layer off, which
-  [`never-disable-checks`](../../.agent/rules/never-disable-checks.md) forbids.
+  [`principles.md` §Code Quality](../../.agent/directives/principles.md#code-quality) forbids.
   **Lift condition: `typescript-eslint` ships TS 7 support.** Enforced by the
   `^6` ranges in each manifest.
 
@@ -165,7 +165,7 @@ One version is held below its latest minor, for a peer range and not a major:
   1.10**: no dependent still brings a 2.x SDK package.
 
 Every hold above must survive a full lockfile rebuild — see
-[`lockfile-rebuild-survivability`](../../.agent/rules/lockfile-rebuild-survivability.md).
+[Rebuild survivability](../../.agent/skills/update-dependencies/references/verification-tail.md).
 
 One audit finding is accepted and not cured:
 
@@ -431,8 +431,8 @@ pnpm test:field-integrity
 
 ### `pnpm agent-tools:gate-slot` - The host bound on full gates
 
-The pre-push hook runs the whole of `pnpm check` inside a host gate slot
-(`no-unbounded-host-load` item 6). A commit takes no slot: its hook runs only the
+The pre-push hook runs the whole of `pnpm check` inside a host gate slot.
+A commit takes no slot: its hook runs only the
 secret scan and the other checks of what is staged, and the lint of changed
 workspaces. At most two full gates hold a slot on the host at once, counted
 across every estate that uses the slot's ports, and one at a time in a working
@@ -802,7 +802,7 @@ After renaming or adding commands in `package.json`:
    - `CONTRIBUTING.md`
    - `docs/governance/development-practice.md`
    - `.agent/directives/AGENT.md`
-   - `.agent/skills/change-custody/gates/SKILL-CANONICAL.md`
+   - `.agent/skills/start-right/references/quality-gates.md`
 
 ## Documentation Link Integrity
 

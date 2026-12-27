@@ -319,7 +319,7 @@ Target files:
 - `agent-tools/tests/commit-queue.integration.test.ts`
 - `agent-tools/tests/commit-queue.unit.test.ts`
 - [`agent-tools/README.md`](/agent-tools/README.md)
-- [`.agent/skills/change-custody/commit/SKILL-CANONICAL.md`](/.agent/skills/change-custody/commit/SKILL-CANONICAL.md)
+- [`.agent/skills/change-custody/commit/SKILL-CANONICAL.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/skills/change-custody/commit/SKILL-CANONICAL.md)
 
 TDD cycles:
 

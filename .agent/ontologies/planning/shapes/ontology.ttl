@@ -81,13 +81,14 @@ rule:place-whole a sh:NodeShape ;
   rdfs:comment "Counts the names, the keys and the findings of each place, and compares each thing that is said of it with what may be said of one." ;
   sh:targetClass plan:Place ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type plan:placeName plan:placeKey plan:foundAs ) ;
+  sh:ignoredProperties ( rdf:type plan:placeName plan:placeKey plan:foundAs plan:fileOf ) ;
   sh:node [ sh:property
     [ sh:path plan:placeName ; sh:minCount 1 ; sh:maxCount 1 ] ,
     [ sh:path plan:placeKey ; sh:minCount 1 ; sh:maxCount 1 ] ,
-    [ sh:path plan:foundAs ; sh:maxCount 1 ] ] ;
+    [ sh:path plan:foundAs ; sh:maxCount 1 ] ,
+    [ sh:path plan:fileOf ; sh:maxCount 1 ] ] ;
   sh:severity sh:Violation ;
-  sh:message "A place has one `plan:placeName`, one `plan:placeKey`, one `plan:foundAs` at most, and no other field. The ontology or the program is at fault, and no plan." .
+  sh:message "A place has one `plan:placeName`, one `plan:placeKey`, one `plan:foundAs` and one `plan:fileOf` at most, and no other field. The ontology or the program is at fault, and no plan." .
 
 rule:place-fault-whole a sh:NodeShape ;
   dcterms:identifier "01a2b068-cd72-714b-8e99-7a32f0cc271f" ;

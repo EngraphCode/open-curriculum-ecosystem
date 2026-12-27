@@ -7,7 +7,7 @@
  * environment, so `''` folds into `undefined` here rather than at each call
  * site. This module is the single home of that shape for the metadata
  * resolvers in this package and for the consumers that read the same
- * environment surface (`.agent/rules/consolidate-at-second-consumer.md`).
+ * environment surface.
  *
  * @param value - The raw environment value, possibly undefined
  * @returns The trimmed value, or `undefined` when nothing meaningful was set

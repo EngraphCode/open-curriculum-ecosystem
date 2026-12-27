@@ -27,9 +27,9 @@ records the host-repo operational application of PDR-059.
 
 ## Context
 
-The repo's
-[`stage-by-explicit-pathspec`](../../../.agent/rules/stage-by-explicit-pathspec.md)
-rule is a behavioural cure: agents are required to invoke `git commit -- <pathspec>` so that staged files outside their intended scope (foreign
+The limit on staging in the repo's
+[commit-and-push skill](../../../.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md)
+is a behavioural cure: agents are required to invoke `git commit -- <pathspec>` so that staged files outside their intended scope (foreign
 stage from peer agents) are not absorbed into their commit. The rule is
 documented; the SKILL.md cites it; experience files and field notes
 record three observed instances.
@@ -274,7 +274,7 @@ Discipline) for the post-hook surface. The substance of both
 failure modes is portable; the host-architectural choices land
 here. The earlier prose-only graduation of the pre-hook cure
 landed at
-[`stage-by-explicit-pathspec.md § Cure Asymmetry`](../../../.agent/rules/stage-by-explicit-pathspec.md);
+`stage-by-explicit-pathspec.md § Cure Asymmetry`, a rule since retired;
 this ADR closes the asymmetry the rule's body explicitly named on
 the pre-hook surface and extends the closure to the post-hook
 surface in the 2026-05-11 amendment.

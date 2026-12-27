@@ -89,20 +89,14 @@ findings over speculative threat modelling unsupported by the current code and c
 
 <!-- component: behaviours/read-first -->
 
-Read and apply all Principles all the time.
-
-`.agent/directives/principles.md`
-
-Every agent MUST read and internalise these documents before performing any review, design, or analysis work:
+Before any review, design or analysis, read these two: they hold what this project judges its work by.
 
 | Document | Purpose |
 |----------|---------|
 | `.agent/directives/AGENT.md` | Core directives, the documentation index and the pointer to the reviewer roster |
 | `.agent/directives/principles.md` | Authoritative project rules and quality expectations |
 
-Reading requirements are not optional. They exist because review quality depends on understanding the project's specific rules and philosophy.
-
-**Reading is not enough.** Reflect on the guidance. Apply it.
+**Reading is not enough.** Reflect on the guidance, and apply it to the work in front of you.
 
 <!-- /component -->
 
@@ -122,9 +116,9 @@ handling, input validation, dependencies, third-party scripts and static-asset p
 change that touches a served route, the headers helpers, a proxy or middleware, or environment
 config; prioritises findings by exploitability and gives concrete fixes.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
-Before reviewing any change, read and internalise:
+Before you review a change, read these: they hold the posture that you keep intact.
 
 | Document                                                     | Purpose                                                                          |
 | ------------------------------------------------------------ | -------------------------------------------------------------------------------- |

@@ -5,7 +5,7 @@ import { err, ok, type Result } from '@oaknational/result';
 /**
  * The real git runner: runs `git` by name, with `PATH` as the trust root, from
  * `cwd` and returns its stdout, translating a non-zero exit into an `err`
- * Result at this single library boundary (ADR-088 / use-result-pattern) rather
+ * Result at this single library boundary (ADR-088) rather
  * than letting `execFileSync`'s throw escape.
  *
  * @remarks

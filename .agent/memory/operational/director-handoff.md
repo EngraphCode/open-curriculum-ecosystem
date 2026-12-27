@@ -144,8 +144,7 @@ conveniences, never the only home.
 
 1. **The comms watcher, the liveness heartbeat and the peer-liveness poll**, none of them armed
    while every live seat can be messaged directly. The commands, and when each is needed, are in
-   the rules [`comms-all-channels-watcher`](../../rules/comms-all-channels-watcher.md) and
-   [`liveness-heartbeat-cron`](../../rules/liveness-heartbeat-cron.md).
+   [the page on the comms watcher](../../reference/comms-watch-mechanism.md#run-the-watcher-and-the-heartbeat).
 2. **The PR poll**, every two minutes over the open set — number, draft flag, `mergeStateStatus`,
    head, unresolved review threads, check rollup (the pr-lifecycle state machine's item-1
    selection) — emitting only lines that changed.
@@ -156,7 +155,7 @@ conveniences, never the only home.
    first-hand; the processes verified by id; owner items held for the record while the owner is
    absent; then drive on.
 4. **The fold wake**: a one-shot scheduled prompt at the rotation trigger the
-   [`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md) rule sets, whose text
+   [`coordination-fold`](../../skills/coordination-fold/SKILL-CANONICAL.md) skill sets, whose text
    names the coordination branch and its pull request, says `date -u` first and recompute before
    acting, and runs the `coordination-fold` skill's ceremony, with plain calls, from the checkout
    that holds the branch;
@@ -206,10 +205,9 @@ routing to it, never route to a closing-out agent), and takeover evidence (regis
 freshness counts only against a takeover; §Handoff). Read those for that; the lessons below are the
 **operational craft** of running the seat in this repo that the roles file does not carry.
 
-Seven of the pilot's lessons now live in rules and are read there, not here: arm the
-comms watcher as move 1 (`comms-all-channels-watcher`, with the reserve-seat
-`--exclude-tag heartbeat` filtering under its sanctioned tag exclusion); stop your own
-heartbeat at stand-down (`liveness-heartbeat-cron` §Loop hygiene); verify a PR's inline
+Seven of the pilot's lessons now live elsewhere and are read there, not here: arm the
+comms watcher as move 1, and stop your own heartbeat first at stand-down (both in
+`.agent/reference/comms-watch-mechanism.md`); verify a PR's inline
 review comments first-hand, not just `gh pr checks` (`pr-comments-resolve-and-recheck`);
 for an artefact open weeks, "what has been decided since this was written?" comes before
 its merits (`verify-dont-trust`); closeout is serial mutation verified first-hand at the

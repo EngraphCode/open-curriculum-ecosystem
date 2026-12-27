@@ -1,7 +1,7 @@
 /**
  * Field accessors over the comms-event union — the one module that owns
  * which field carries a concept per event kind. Extracted when the author
- * narrowing reached its fourth copy (consolidate-at-second-consumer); the
+ * narrowing reached its fourth copy; the
  * title narrowing had independently reached its third.
  *
  * @packageDocumentation

@@ -181,7 +181,7 @@ or personal data.
   only in a working tree is not yet durable, and the comms event may
   have rotated by the time anyone looks). A row COUNTS toward the
   trial thresholds only once its commit is integrated on main — the
-  sole integration point (`no-parallel-long-lived-branches`); until
+  sole integration point; until
   then it is in-flight, and the trial window's counts are always read
   from MAIN's copy of the tally, so concurrent closes on separate
   lanes reconcile through the ordinary merge flow, never a bespoke

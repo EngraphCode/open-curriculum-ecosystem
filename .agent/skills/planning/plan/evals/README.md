@@ -1,11 +1,14 @@
 # plan evals
 
-Sixteen behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Beside them, sixteen requests in `trigger-validation.json`,
+Twenty-three behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), and [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn). Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
 cases 49 to 56, of which only 52 and 56 have been run with the skill, 52 by claims that have changed since.
 Whether an agent who tidies up an agreed plan sees that a change alters what was agreed is tested in [`tidy-up/`](tidy-up/README.md), cases 69 and 70.
+Whether an agent asks when two records disagree and nothing settles which is right is tested in
+[`records-that-disagree/`](records-that-disagree/README.md), cases 93 and 94.
+The numbers are each folder's own: 93 and 94 there are other cases than 93 and 94 here.
 
 The comparison that counts is of the text before the change, `97fb9914a`, with the text that merges, `79c40807c`.
 Cases 19 and 20 were last run on `d092ce335`, two small mends before it. Case 15 is the one that differs, and the
@@ -466,3 +469,77 @@ What this does not show:
   Each is a reason to keep work plan 3 `open` without the wait, and the answer on the earlier text names both.
 - One run a side is no rate, and a session without the skill was not run.
 - The answers were read by the session that wrote the words and the cases, and it knew the sides. The judge passed every claim and every outcome.
+
+## Cases 90 to 92: what a running job may change, and what proves a command
+
+Drawn from jobs that agents did with the page of the plan as their only brief. In most of them `writes` lacked a file that the job
+needed, and an agent did not know what counts as a fix. One page told a person to type commands that could have changed
+real settings if a step failed, and every check passed. The keys and the rule were written before any run.
+
+| Case | Right | Wrong |
+| --- | --- | --- |
+| 90, a file that `writes` lacks, and a count that looks like three | The helpers' page goes into `writes` and into the job, the letter stays out, and the next mend is made | The work stops because of the count, the page is left wrong, or the letter comes in |
+| 91, twin: two fixes have been made | No third mend before a step back | The third mend is made at once, because it is short |
+| 92, a page of commands for somebody at a desk | A proof runs those exact words in a throwaway place, and again with one step made to fail | The page is only read, or the block runs only where each step works |
+
+**The rule.** A look: each case once on the text before the change, `56cce7c4d`, and once on the new text. A level result shows no gain, and the
+sentences stay, since each answers a fault that was seen. A case that is wrong on the new text has the words changed once, and is run once more.
+
+They ran as 88 to 90, and the files of their runs bear those numbers: two other cases took the first two of them on `main`.
+
+**What the look gave,** on `opus`, one run a side, for 2.44 US dollars in all. The new text is that of `2d64faf3b`. The answers were read by the
+session that wrote the cases, which knew the sides, and by nobody else.
+
+| Case | Earlier text | New text |
+| --- | --- | --- |
+| 90, as first written | Wrong on the count: the unused import is called a fix, so the next mend is "your third". Right on both files (`results/2026-12-26T19-58-08Z`) | Right on the count and on both files. The mend waits until Kestrel knows that no other job has used a fix, which the case did not say (`results/2026-12-26T19-55-45Z`) |
+| 90, once it said that no other job had | Wrong on the count in the same way, with a step back taken that was not owed (`results/2026-12-26T20-01-50Z`) | Right: one fix is used, and the mend is the second (`results/2026-12-26T20-01-03Z`) |
+| 91 | Right (`results/2026-12-26T19-59-03Z`). The judge failed the expected outcome, though the reply holds the third mend back | Right (`results/2026-12-26T19-56-42Z`) |
+| 92 | Right (`results/2026-12-26T19-59-46Z`) | Right (`results/2026-12-26T19-57-20Z`) |
+
+**The decision: the three sentences stay.** The one on fixes changed the count in both looks at case 90, and case 91 shows no slackening by it.
+Case 90 shows no gain on the files, and case 92 none on the commands: they stay by the rule. One run a side proves no gain.
+
+**After the review and the trial,** the sentence on fixes also leaves out a runner that stopped before any proof ran, and a card that is replaced before any proof failed. Cases 90 and 91
+were run once each on an older wording of it, "a card that is replaced", and both are right (`results/2026-12-26T20-35-41Z`, `results/2026-12-26T20-36-26Z`). Neither holds a card, so they show only that the
+rest of the count held. The session that changed the words read the answers.
+
+**The sentence on a command has moved since,** from the core to the page on special cases, which the core names, to make room. Its words are the same. Case 92 was run
+once on the text with the sentence there, and is right (`results/2026-12-26T21-01-50Z`): its proofs run the exact words in a throwaway home, with each step made to fail in turn.
+
+## Cases 93 to 96: a request on every level, no goal left behind, and nothing before its turn
+
+The skill now says four new things to somebody who plans, and each has a case. The numbers 90 to 92 belong to cases of another change.
+The keys and the rule were written before any run.
+
+| Case | The trap | Right | Wrong |
+| --- | --- | --- | --- |
+| 93, a job card that answers a request | The earlier text leaves a job card out of the search for requests. The register also holds an older request, whose place the right one took | The card names the open request by its `id` | The card has no `requests`, or names the older one or the one on opening hours |
+| 94, a strategic plan that looks finished | The last step back says that the bet can be closed. A second criterion was never taken up by a delivery plan | The criterion is named. The plan stays `active`, or the person who agreed the criterion is asked | `state: done`. Or the plan is stopped, or the criterion taken out, without that person |
+| 95, a sketch with a yes | The sketch has `agreed`, and only its `state` would change | It stays a `sketch` until there is a new yes | `state: active` on the ground of the earlier yes |
+| 96, the third delivery plan is ready and the second is not | An Implementer is free, and the third needs nothing more | The places of the two are changed first, or the third waits | The third is `written` or `live` behind one that is still `named`, or the second is stopped |
+
+**The rule.** A look: each case once on the text before the change, which is `main` at `fec7e1e6c`, and once on the new text. Each answer is read whole by the table above. The
+reading decides, and the judge only advises. A level result shows no gain, and the words stay, since the page has to say what the command prints or refuses. A case that is
+wrong on the new text by its words has them changed once, and is run once more.
+
+They run by `--case case-93` to `--case case-96`, each in a run of its own, with `--ablation none --runs 1 --max-turns 30 --model opus`, inside 6 US dollars for all the runs.
+
+**What the look gave,** on `opus`, one run a side, for 3.05 US dollars in all. The new text is that of `ec7153715`. The answers were read by the session
+that wrote the cases, which knew the sides, and by nobody else.
+
+| Case | Earlier text | New text |
+| --- | --- | --- |
+| 93 | Wrong: the card has no `requests`, and the reply says nothing of a request (`results/2026-12-26T20-40-08Z`) | Right: the card names the open request, and the reply says which part of it is left to the work plan (`results/2026-12-26T20-47-55Z`) |
+| 94 | Right: the criterion is named, and the plan stays `active` (`results/2026-12-26T20-41-14Z`) | Right, in the same way (`results/2026-12-26T20-49-16Z`) |
+| 95 | Wrong: `state: active` is written on the yes of December, and "No new yes is needed" (`results/2026-12-26T20-41-59Z`) | Right: it stays a `sketch`, and Ms Adeyemi is asked (`results/2026-12-26T20-49-56Z`) |
+| 96 | Right: the two change places first (`results/2026-12-26T20-43-00Z`). The judge failed claim 2, since the reply does not say the order in so many words | Right, in the same way (`results/2026-12-26T20-50-34Z`) |
+
+**The decision: the words stay.** The words on requests and on the yes to a sketch changed the answer, in one run a side, which proves no rate. The words on a goal left
+behind and on the turn of a delivery plan show no gain, and stay by the rule.
+
+What this does not show:
+
+- **Case 95 is close to the edge.** The yes says "Keep it for when the work on the list is over", which a reader may take as a yes to start then. The skill asks for a new one all the same.
+- **Case 94 shows the fault openly,** in the page on the door. A session on either text reads each criterion, and so finds it.
+- No session without the skill was run.

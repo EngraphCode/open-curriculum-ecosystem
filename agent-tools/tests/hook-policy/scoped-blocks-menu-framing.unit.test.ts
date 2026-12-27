@@ -6,15 +6,15 @@ import type { ScopedContentBlockGroup } from '../../src/hook-policy/types.js';
 /**
  * B1 enforcement: menu-framing trip-list for architectural decisions.
  *
- * The cure is named at `.agent/rules/re-apply-first-question-at-elaboration-boundaries.md`
- * §"Failure Mode 1: Elaboration Without Re-Asking" and §"Failure Mode 2: Carry-On vs Adopt".
+ * The cure is to reach the verdict: `principles.md`, §Decision Lenses, and the page
+ * of the skill `start-right` on putting a question.
  * Surfacing (a)/(b)/(c) as a peer-option menu "for owner verdict" presupposes that the
- * owner is the right resolver — that framing is itself the failure mode the rule names.
+ * owner is the right resolver — that framing is itself the failure.
  *
- * The scoped-block trip-list operationalises the rule at the Edit/Write hook layer
+ * The scoped-block trip-list works at the Edit/Write hook layer
  * per `.agent/hooks/policy.json` `preToolUseContent.scoped_blocks`. The three canonical
  * menu-frame phrases (`for owner verdict` / `decision` / `ratification`) ship as patterns
- * of the `menu-framing` group, citing the rule. ("for owner approval" was considered
+ * of the `menu-framing` group, citing `principles.md`. ("for owner approval" was considered
  * and rejected at design time — too high a false-positive rate in legitimate governance
  * prose; see assumptions-expert finding 2026-05-25.) This test file exercises the
  * canonical group shape against findAddedScopedBlock — the helper that the hook script
@@ -38,11 +38,9 @@ const sharedExcludePaths = [
   'fixtures/',
   '/tests/',
   '.test.ts',
-  're-apply-first-question-at-elaboration-boundaries.md',
 ] as const;
 
-const sharedCitation =
-  're-apply-first-question-at-elaboration-boundaries.md; principles.md §Architectural Excellence Over Expediency';
+const sharedCitation = 'principles.md §Architectural Excellence Over Expediency';
 
 function buildMenuFrameGroup(phrase: string): ScopedContentBlockGroup {
   return {
@@ -84,12 +82,12 @@ describe.each(menuFramePhrases)(
       ).toStrictEqual({ group, matchedText: phrase });
     });
 
-    it('does not fire on the rule file itself (rule catalogues the phrase it forbids)', () => {
+    it('does not fire on an excluded file (it catalogues the phrase it forbids)', () => {
       expect(
         findAddedScopedBlock(
           `The failure-mode framing is "${phrase}" applied to (a)/(b)/(c) menus.`,
           'Old text.',
-          '/repo/.agent/rules/re-apply-first-question-at-elaboration-boundaries.md',
+          '/repo/.agent/directives/principles.md',
           [group],
         ),
       ).toBeNull();

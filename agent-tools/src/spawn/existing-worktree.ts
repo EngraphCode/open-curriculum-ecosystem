@@ -12,7 +12,7 @@ import { type CommandRunner } from '../core/command-runner.js';
  * @remarks
  * Aliased to the shared `core/` seam shape, which was hoisted once the gh runner
  * became the third independent consumer of the `(args, cwd) => Result<T, Error>`
- * shape (git + pnpm + gh), per consolidate-at-second-consumer. The alias keeps the
+ * shape (git + pnpm + gh). The alias keeps the
  * semantic `SpawnGitRunner` name at its call sites (`create.ts`, `git.ts`) while
  * sharing one declaration of the seam shape rather than redeclaring it.
  */
@@ -27,7 +27,7 @@ export type ExistingWorktree =
 /**
  * Detect whether a worktree already occupies {@link worktreePath} (the
  * idempotent-retry pre-check), reading `git worktree list --porcelain` — never
- * mutating, so never-use-git-to-remove-work is respected. A list failure is
+ * mutating, so no work can be lost. A list failure is
  * treated as `absent` so the subsequent `worktree add` still runs and fails loud
  * on a genuine collision; the pre-check is an optimisation, not a gate.
  */

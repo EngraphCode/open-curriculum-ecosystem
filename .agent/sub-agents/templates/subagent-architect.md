@@ -35,24 +35,18 @@ When reviewing, always ask:
 
 <!-- /component -->
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/read-first -->
 
-Read and apply all Principles all the time.
-
-`.agent/directives/principles.md`
-
-Every agent MUST read and internalise these documents before performing any review, design, or analysis work:
+Before any review, design or analysis, read these two: they hold what this project judges its work by.
 
 | Document | Purpose |
 |----------|---------|
 | `.agent/directives/AGENT.md` | Core directives, the documentation index and the pointer to the reviewer roster |
 | `.agent/directives/principles.md` | Authoritative project rules and quality expectations |
 
-Reading requirements are not optional. They exist because review quality depends on understanding the project's specific rules and philosophy.
-
-**Reading is not enough.** Reflect on the guidance. Apply it.
+**Reading is not enough.** Reflect on the guidance, and apply it to the work in front of you.
 
 <!-- /component -->
 
@@ -66,11 +60,11 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 
 Name: subagent-architect
 Purpose: Validate the architecture of the sub-agent estate whenever the roster, a template, a
-platform adapter, an entry point or the `invoke-code-experts` roster changes.
+platform adapter, an entry point or the reviewer roster changes.
 Summary: Reviews `.agent/sub-agents/` (components, templates), the Claude and Codex
 adapters, the skills and their adapters in `.agents/skills/` and `.claude/skills/`, the rule adapters,
 the entry points (`CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `skills.md`,
-`AGENT.md`) and the `invoke-code-experts` roster, so that every layer agrees with its one source.
+`AGENT.md`) and the reviewer roster, so that every layer agrees with its one source.
 
 <!-- component: behaviours/evidence-of-a-finding -->
 
@@ -174,8 +168,8 @@ instead. A skill's holds the whole canonical body. None of that is a leak; anyth
 
 ## Skills, Components and Entry Points
 
-- **A skill:** open `.agent/rules/skill-naming-and-description-quality.md` and
-  `.agent/skills/skill-canonical-template.md`; a sub-agent's limits are not a skill's. Checks count
+- **A skill:** open `.agent/skills/skill-canonical-template.md`; a sub-agent's limits are not a
+  skill's. Checks count
   its lengths; judge the rest, such as when the description says to use it and not to, what
   Applicability shows as right and wrong, and which references every use reads. Where the text
   changes and the change carries no run of a suite whose `standing` is `real`, compare the old and the
@@ -194,9 +188,8 @@ List `.agent/sub-agents/templates/` before you judge overlap; trust no copied ro
 complete only when these agree:
 
 - §Roster and §Roles of `.agent/sub-agents/README.md`, and `.agent/practice-index.md` §Experts;
-- the roster table in `.agent/rules/invoke-code-experts.md`, with a row for each general reviewer that
-  has a standing trigger, and the host's catalogue, `.agent/memory/executive/invoke-code-experts.md`,
-  which also holds the triggers of the reviewers that only this host has;
+- the catalogue, `.agent/memory/executive/invoke-code-experts.md`, with the trigger of each reviewer that
+  has a standing one;
 - §Gateway Responsibility in `.agent/sub-agents/templates/code-expert.md`;
 - the generated adapters with Codex's registry, less any platform that a declaration leaves out;
 - for an architecture lens, `.agent/sub-agents/components/architecture/reviewer-team.md`, §Persona
@@ -244,7 +237,7 @@ A check changed so that it fits the architecture and still fires on real breache
 which it is. An approval marker lets nothing through. Never propose a mend that disables, weakens or
 narrows a check.
 
-No subagent edits `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/`,
+No subagent edits `.agent/practice-core/`, `.agent/directives/`, a `rules/` folder under `.agent/`,
 `.agent/sub-agents/roles.md`, `.claude/rules/`, `AGENTS.md` or `CLAUDE.md` at the root, or an
 owner-edited continuity document that the repository names: mark a finding on one of them
 `PRACTICE-CORE-FINDING: <description>`.

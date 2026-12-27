@@ -44,7 +44,8 @@ const MIXED_REFUSAL =
   '  Push the commits on their own, so the gates check them. A person may then delete ' +
   'the refs in a second push.\n' +
   '  An agent never deletes by push: `pnpm agent-tools merge-bot retire --branch <name>` ' +
-  'deletes a merged branch. For any other branch, see worktree-hygiene §6.\n';
+  'deletes a merged branch. For any other branch, prove first that its content is on the default branch, ' +
+  'or that it was explicitly abandoned: .agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md.\n';
 
 /** Where the command writes: the verdict word, and the lines for a person. */
 export interface PushShapeOutput {

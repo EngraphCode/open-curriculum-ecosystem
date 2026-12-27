@@ -151,7 +151,7 @@ export function excludeRestrictedLessons(
 
 /**
  * ADR-224 boundary predicate — the canonical owner of the restricted-inclusion
- * bar (consolidate-at-second-consumer). `true` means the caller sits at an
+ * bar. `true` means the caller sits at an
  * artefact-producing boundary (search index or committed vocab corpus) and
  * must reject the run: restricted-lesson output awaits the labelled-serving
  * follow-on. Each boundary maps the bar into its local error shape

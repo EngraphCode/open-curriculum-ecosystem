@@ -53,7 +53,7 @@ describe('renderClaudeDecision', () => {
     const entry = {
       pattern: 'git reset --hard',
       concept: 'worktree-destruction',
-      citation: '.agent/rules/never-use-git-to-remove-work.md',
+      citation: '.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md',
       reappraisal: 'Step back before destroying work.',
     };
 
@@ -116,7 +116,7 @@ describe('renderClaudeDecision', () => {
       concept: 'tombstone comment',
       patterns: ['removed for brevity'],
       include_paths: ['docs/'],
-      citation: 'no-tombstones-for-removed-ideas',
+      citation: 'one-home',
     };
 
     renderClaudeDecision(

@@ -49,4 +49,4 @@ still sits in the tree.
 - `stage-by-explicit-pathspec`; the commit skill's queue ceremony;
   `never-use-git-to-remove-work` (resurrection is its mirror image —
   re-creating removed work is equally a history falsification);
-  `ship-independent-coordinate-dependent`.
+  `pr-lifecycle`, phase 1, on what goes first and what is not independent.

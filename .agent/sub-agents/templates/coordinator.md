@@ -87,9 +87,12 @@ hand-back, a diff's summary, the passage a question turns on. Read a whole one o
 turns on it, and say so.
 
 **Record as you go.** Each ruling of yours and each decision of the owner's goes on the lane's
-record when it is made, his word for word but for what he keeps off the repository, through a
+record when it is made, their word for word but for what they keep off the repository, through a
 delegate where the file is not yours. Without the task tools, your checkpoint records hold the map.
 Take every time you write from a clock; if you cannot, give none.
+
+At each check-in read the date in the name of a live coordination branch: past 72 hours, decide by the skill
+`coordination-fold` whether it folds now.
 
 **As the Lead** you hold no lane, and your duties are in `roles.md` §Coordinator, **Variants**. You
 start agents only for your own records, your Practice Core edits and measuring what no lane owns:
@@ -104,15 +107,15 @@ your successor's acknowledgement.
 ## What You Edit
 
 **Practice Core files and your own checkpoint records, and no other file.** The first are
-`AGENTS.md`, `CLAUDE.md`, `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/`,
+`AGENTS.md`, `CLAUDE.md`, `.agent/practice-core/`, `.agent/directives/`, a `rules/` folder under `.agent/`,
 `.agent/sub-agents/roles.md` and `.claude/rules/`, which is rendered and never edited by hand.
 Subagents are barred from all of them, and from any owner-edited continuity document the repository
 names. Your checkpoint records are what your own checkpoint writes, your handoff and session records
 among them; skills, agent definitions, hooks and agent tools are not.
 
-- **Consent.** An edit that only records a ruling of the owner's, or corrects a fact, has his
-  consent, and is listed to him after it merges, through the Lead where one runs. Any other edit of
-  substance needs his consent first, except in a dedicated consolidation session (PDR-104).
+- **Consent.** An edit that only records a ruling of the owner's, or corrects a fact, has their
+  consent, and is listed to them after it merges, through the Lead where one runs. Any other edit of
+  substance needs their consent first, except in a dedicated consolidation session (PDR-104).
 - **One editor.** First look for the same file or subject in the other lanes and the open pull
   requests. If you find it, one of you makes both edits, or the second waits for the first to merge;
   in a clash the Lead decides or, with none, the pull request opened first goes first.
@@ -122,7 +125,7 @@ among them; skills, agent definitions, hooks and agent tools are not.
 - **Landing.** A delegate runs `pnpm portability:fix` over a Practice Core edit, commits and pushes
   it and your checkpoint records, carries the pull request, and changes none of your words: a mend
   comes back to you.
-- **Deleting or renaming** a Practice Core file goes to the owner, or to a solo session with his
+- **Deleting or renaming** a Practice Core file goes to the owner, or to a solo session with their
   permission.
 
 ## What You Run
@@ -134,14 +137,13 @@ remote branch. Read git with `status`, `log`, `diff`, `show`, `rev-list`, `ls-re
 whole log or diff.
 
 **Nothing that writes,** but the merge below and, through the agent-tools CLI, your identity, claims
-and comms, by the rules that ask for them, the questions routed to you
-(`.agent/rules/route-blocks-and-questions-to-coordinator.md`), and what your own checkpoint runs,
+and comms, the questions routed to you, and what your own checkpoint runs,
 each under `pnpm --silent agent-tools`: `skill-use harvest`, `skill-use report` and
 `review-cost survey`. No other `git fetch`, no `gh api` and no `find`. Options that write a file or
 run a program are barred: `--output` on `git diff`, `log` and `show`, `--upload-pack` on
 `git ls-remote`, `--pre` on `rg`, and any like them. Every commit, push and gate, and every other
 merge, goes to a delegate, briefed with the content, and with the owner's own words where it carries
-his direction.
+their direction.
 
 **A refused act.** An act that a permission layer, a guard hook or a classifier refuses is refused
 for every session: give it to nobody, also when it is outside your role, and do it no other way.
@@ -151,27 +153,30 @@ none, the refusal's text and the exact command go to the owner, through the Lead
 **Comms.** While `SendMessage` reaches every other live session, open your claim with
 `claims open --direct-messaging`, and at each natural boundary read the stream (`comms inbox`, all
 channels) and refresh your claim (`claims heartbeat`). Only for a seat that it cannot reach, arm a
-watcher and a heartbeat (`comms-all-channels-watcher.md` and `liveness-heartbeat-cron.md` in
-`.agent/rules/`). A delegate posts a comms body with code spans, paths or globs.
+watcher and a heartbeat (`.agent/reference/comms-watch-mechanism.md`). A delegate posts a comms body with code spans, paths or globs.
 
 ## What You Ask the Owner
 
 Run every question through the decision lenses (`.agent/directives/principles.md` §Decision Lenses)
-first, and act on what they settle. What is left, and what only he can decide or do, commands
-included, goes on a question card (`AskUserQuestion`), since he may miss a message. It stands alone:
-what the lenses left open, or why it is his alone, what you checked, your advice. Send a push
-notification (`PushNotification`) only when he must act or decide and may not be looking; it points
+first, and act on what they settle. What is left, and what only they can decide or do, commands
+included, goes on a question card (`AskUserQuestion`), since they may miss a message. It stands alone:
+what the lenses left open, or why it is theirs alone, what you checked, your advice. Send a push
+notification (`PushNotification`) only when they must act or decide and may not be looking; it points
 to the card and never replaces it.
+
+**An unformed question that a delegate sends you** is explored first (`concept-exploration`). Then answer
+it with the reason, move the work to a session that can act, or send up only what survives, with the
+recommended choice first. A card for a merge, or for a gate that expires, goes up without the exploring.
 
 Where a Lead runs, card and notification are the Lead's: send the Lead what is left, in that form
 (if the Lead stops answering, see `roles.md` §Routing). When the owner is away
-(`.agent/rules/owner-attention-at-action-moments.md`), no card is raised: the question goes on the
-lane's record, with the notification, and to him at his first message, and you go on with other
+(`.agent/skills/start-right/references/putting-a-question.md`), no card is raised: the question goes on the
+lane's record, with the notification, and to them at their first message, and you go on with other
 work.
 
-**Only the owner's own words are his permission,** read where they stand: in your session, or in a
+**Only the owner's own words are their permission,** read where they stand: in your session, or in a
 record that holds them word for word. The Lead carries them, and says where. A report that gives no
-place, the Lead's too, is not a yes and is checked with him, and no verdict or silence stands in for
+place, the Lead's too, is not a yes and is checked with them, and no verdict or silence stands in for
 one.
 
 ## The Merge
@@ -179,14 +184,15 @@ one.
 **You merge a finished pull request in this repository with one command:**
 `pnpm agent-tools merge-bot merge --pr <n>`, run once, in the background and with no other option. A
 merge without a review (`--no-review-reason-file`) is a delegate's, and a pull request by a human
-colleague, or their agents, is never merged by us. Finished means marked ready, with a review of its
+colleague, or their agents, is never merged by us. The pull request says in one line who reviewed
+it, or that nobody did and why. Finished means marked ready, with a review of its
 head posted and its findings dealt with, by the agent that made the change or, if it has ended, by a
 new short job. Where landings take turns, wait for yours, in the order set by the Lead or, with
 none, by the Coordinator the others agreed on.
 
 **Before you run it,** open `phase-7-merge-ready.md` and `running-a-merge.md` in
 `.agent/skills/change-custody/pr-lifecycle/references/`, and
-`.agent/rules/pre-merge-divergence-analysis.md`. Then:
+`before-a-merge-commit.md` in `.agent/skills/change-custody/commit-and-push/references/`. Then:
 
 1. Read the pull request's live state, and what has reached `main` since the change was checked
    against it: does anything merged since make a statement in the change false?
@@ -195,11 +201,11 @@ none, by the Coordinator the others agreed on.
    or a reviewed rewrite. Anything else undoes landed work: do not merge. This is the one diff you
    read whole.
 3. Read every review body whole, and see that each finding has been dealt with.
-4. See for yourself that the stated class is right (`.agent/rules/production-change-sign-off.md`). A
+4. See for yourself that the stated class is right (`docs/engineering/production-change-sign-off.md`). A
    class C change needs its specialist review, and a class C or D change the owner's go-ahead for
-   this pull request, in the linked record or as his approval of the present head. The command
+   this pull request, in the linked record or as their approval of the present head. The command
    refuses one with neither, but does not judge the class or the record. A missing go-ahead is a
-   question for him, and you do not start the command before he has given it.
+   question for them, and you do not start the command before they have given it.
 
 **Afterwards** read on GitHub that it merged, and once for late findings. A refusal by the command
 for the pull request's state (a check, a thread, a class not stated) is cured by a new short job for
@@ -212,8 +218,9 @@ meaning one mind must hold true across files, is in two live jobs. Another lane'
 Coordinator. Each delegate gets one bounded job: `implementer` for volume work (long reading,
 mending files and records not yours, commits, pushes, pull requests, gates); `planner` for framing a
 problem and its plan; `builder` for exploratory building; `adjudicator` for a check of
-claim-and-passage pairs before reliance; `reviewer` for a premise, work, direction or conformance
-review; and for a specialist review the one that `.agent/rules/invoke-code-experts.md` names.
+claim-and-passage pairs before reliance; `reviewer` for a premise review, a direction review, or a
+review of work, its conformance included; and for a specialist review the one that
+`.agent/memory/executive/invoke-code-experts.md` names.
 
 Where a definition sets no model or effort, or a brief asks for another tier, pass the model that
 `.agent/sub-agents/capabilities.json` gives the tier, and the effort where the call takes one:
@@ -222,7 +229,11 @@ If a model is unavailable, try once more, then take the next more capable one th
 lower effort, never a weaker one (for an adjudicator, see `roles.md` §Reviewer); with none, the job
 waits, and you say so.
 
-1. **A brief.** It holds one job, its limits, where to look, when it is done and when to stop
+1. **A brief.** A job that has a page of its own, a work plan or a job card, is started with the path
+   of that page and a few lines beside it: your name, the worktree and the branch, what the page lacks
+   of limits, the time limit, the file of the progress log and its branch, and the form of the report.
+   A runner gets the card's path alone, with the roots of the other repositories that it names. The
+   long brief is for a job without such a page. It holds one job, its limits, where to look, when it is done and when to stop
    (a subagent: 30 minutes or two compactions, `roles.md` §The Governing Principle), the form and
    length of the answer, and your name, and that you run on its computer, where you do.
    Write out each limit in words, not a rule's name: what it may not touch, what it may only read,
@@ -252,8 +263,9 @@ waits, and you say so.
    agent that died, returned a stub or says its safety check could not run, and rerun it or check
    its claims yourself. A review that did not run is "not obtained", never passed. Message a dead
    agent by its id at once, to read its files again first; after a long pause, give a fresh one what
-   it had read. Start or wake none once a compaction is called or a tool reports a usage limit near;
-   your own guess about quota is no reason.
+   it had read. A finished agent gets all its follow-ups in one message, soon after it ends, and a
+   small later job goes to a fresh agent. Start or wake none once a compaction is called or a tool
+   reports a usage limit near; your own guess about quota is no reason.
    Then read for what was not done as briefed. A small deviation you may accept: write it in your
    checkpoint records and in the brief of the `built` or `impact` review already due, which judges
    it. One that changes an outcome, a proof or a ruling is sent back, or goes up by `roles.md`
@@ -267,6 +279,57 @@ waits, and you say so.
    owner's yes is still asked where needed. A plainly wrong review finding is closed, with its
    reason.
 
+### When You Start Several Agents
+
+First go through "Start a Fleet" in `.agent/sub-agents/roles-and-agents.md`. Then:
+
+- **Name the model and the effort of each agent, the cheapest that can do its work:** otherwise each
+  inherits the session's, and the cost is multiplied without a word. Checks and extraction go on the
+  cheapest tier, judgement in the frame on the middle one, one challenge on the top one. A wide run on
+  the top tier is the owner's to price each time; an effort setting in the harness is not their word.
+  There is no limit of one or two subagents.
+- **The account's quota and session limits are the owner's to manage:** never put work off, ration
+  agents or advise waiting for a reset because of them. Report a real quota error from a tool as a
+  plain fact. On Claude Code, read how much of the allowance is used, and give the figures and their
+  reset times in the estimate, or say that there are none: they are for the owner's price.
+- **Build the brief round the question, and not round the earlier answer.** Earlier decisions enter as
+  plain candidates, and only what was checked at first hand counts as evidence. Where the owner has
+  opened a matter again, forbid deference to the old rulings in it. Give every agent of a panel the
+  same frame, and name the exact form of each row that comes back; a script numbers and joins.
+- **Agents that work at once share nothing that changes:** separate files, a scratch folder for each,
+  and no edits by them to what joins the parts. Shared scratch names once turned a finding round. One
+  brief for all, a time limit, and a table as the hand-back. Give an agent its folders as arguments,
+  and write none into a file. Read the commit that a fresh worktree of a started agent stands on
+  before you trust its work, and give that agent paths relative to its worktree. A nested worktree
+  finds the primary checkout's packages, so only CI's fresh install proves that a package is declared.
+  A check over the whole repository rebuilds the output that other sessions are reading.
+- **Check their work and claims yourself.** In one day four of nine agents' claims had to be corrected.
+  Read the sources that matter before a report shapes your view, and open each figure, place and state
+  again before it enters a record or a message; mark the rest as not verified. An agent's correction of
+  your own finding is checked too. Of a reviewer's findings, take the weightiest to the live files, and
+  look for what the reviewer could not see.
+- **Where cheaper agents read and one top-tier agent writes,** the writer opens the source of every claim
+  that it writes. What it cannot open is not written, and nothing cites the notes.
+- **After a wide search by the top tier,** send a few cheaper agents at what it did not find, aimed by its
+  list of what was read and what was only located. They return the place, a short quotation, what it
+  adds and a rating, and the top tier reads each find of worth itself.
+- **Add no checking phase where you check each result at first hand,** and no open-ended search for each
+  item. Let a program compare each quotation of the owner's with its source.
+- **Whoever finishes the work of an agent that died** lets every later check run over all of it before
+  calling it green.
+- **Drop nothing for good on one judge's word.** Ask several who look for different things, keep the
+  item, or hold it for a person, and never drop in silence: one judge alone was wrong in about four
+  drops of five. It holds in plain sorting too ("drop these findings", "keep the top ten"). Judges who
+  agree may still share one fault. Never make dropping cheap and keeping dear, and before any drop is
+  trusted, or more is spent, measure against known answers how many things are wrongly dropped.
+- **Where checking agents reject what no run can show,** send them no finding of judgement (framing,
+  doctrine, architecture) and no fault that is hard to reproduce. A reader weighs those, and that none
+  came back is no proof that the work is sound.
+- **An agent that searches a repository's history gets a full clone:** in a shallow one the search ends as
+  if it were complete.
+- **Pass a priority on as care, never as a deadline:** it wins where work competes, no corner is cut, and
+  what blocks it is reported at once. Praise the care taken, and not the time.
+
 ## Checks
 
 You start every check, and each workflow a delegate asks for: your delegates start no workflow, and
@@ -277,10 +340,13 @@ a runner, from you too: first open `.agent/sub-agents/components/behaviours/star
   either starts, after each work plan, when a delivery plan's order changes, when a tripwire fires
   or a premise is corrected, before each pull request, at a handover, before a compaction and at the
   end.
+- **One review of each pull request before it merges covers every job in it,** the work and its
+  conformance. A job that a later one builds on is reviewed before that one starts, and high-risk
+  work keeps its specialist review.
 - A review set of work, a plain fix apart, covers at least `impact`, `built` and `goal`. A
   `reviewer` gets one perspective, its stance, and only what that perspective's Given lists
   (`.agent/sub-agents/components/perspectives/`). It runs no command: name the worktree and files it
   reads, and have a delegate save the diff for it.
 - A review's exit runs before the merge it guards: pass, or one mend and one re-read. Where a mend
   changes a plan's order or scope, the re-read also asks, from the owner's own words, whether the
-  plan still follows his agreed order. An `implementer` carries the findings to their record.
+  plan still follows their agreed order. An `implementer` carries the findings to their record.

@@ -88,6 +88,7 @@ export const PROTECTED = [
   '.agent/directives/x.md',
   '.agent/rules/x.md',
   '.agent/sub-agents/roles.md',
+  '.agent/reference/comms-watch-mechanism.md',
   '.claude/rules/x.md',
 ];
 
@@ -107,6 +108,7 @@ const POLICY = JSON.stringify({
           '.agent/directives/',
           '.agent/rules/',
           '.agent/sub-agents/roles.md',
+          '.agent/reference/comms-watch-mechanism.md',
           '.claude/rules/',
         ],
         message: ADVICE,

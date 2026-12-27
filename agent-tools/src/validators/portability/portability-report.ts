@@ -9,6 +9,20 @@
 
 import { writeErrorLine, writeLine } from '../../core/terminal-output.js';
 
+import type { RuleProjectionValidation } from './rule-projection-validation.js';
+
+/** What the success summary says of the rule-projection leg: never a recomputation that did not happen. */
+export function ruleProjectionStats(
+  leg: Pick<RuleProjectionValidation, 'issues' | 'canonicalRuleCount'>,
+): string {
+  if (leg.issues.length > 0) {
+    return `${leg.canonicalRuleCount} canonical rules (projection leg refused)`;
+  }
+  return leg.canonicalRuleCount === 0
+    ? 'no rules kept, none rendered'
+    : `${leg.canonicalRuleCount} canonical rules with their index and two adapter projections recomputed`;
+}
+
 /**
  * Reports the results of portability validation to stdout/stderr and returns
  * the process exit code.

@@ -87,7 +87,7 @@ correctly. The eval grades the **execution transcript**, not an output file.
 
 ## Plan-body first-principles check
 
-> See [`plan-body-first-principles-check.md`](../../../rules/plan-body-first-principles-check.md)
+> See [`plan-body-first-principles-check.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md)
 
 - **TDD-cycle shape is deliberately N/A here.** Per the evals report, eval authoring
   *inverts* test-first — assertions are written **after** the first run, because you do

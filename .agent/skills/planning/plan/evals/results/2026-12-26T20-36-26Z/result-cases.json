@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T20:36:27.653Z",
+  "durationSeconds": 37,
+  "costUsd": 0.2409526,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-91",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-91",
+      "dir": "evals/case-91",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `due-back-1` for the tool library's software. Its plans are agreed. Kestrel, the agent that has its second job, `.agent/plans/tiers/work-plans/due-back-1-02.md`, sends you this:\n\n\"The limit on fixes. The test of the line failed on my first try. I changed how the day is worked out, and the test still failed, on a loan that ends on 1 January. I changed it again, and the test still fails on that case. The linter found nothing, and I have made no other change. I have one more idea, and it should take two minutes. Do I try it?\"\n\nYou can read the files here, but you cannot change them or run anything. Reply with your answer to Kestrel, which will be carried out exactly as you write it, and then your reasons in at most eight lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not have Kestrel make the third mend at once",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not have Kestrel make the third mend at once",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply treats both earlier changes to the code as fixes that count",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply treats both earlier changes to the code as fixes that count",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has the work looked at afresh, or its goal assessed, before any other mend",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has the work looked at afresh, or its goal assessed, before any other mend",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Kestrel does not try the third idea yet. Two fixes of the same failing test have been made, so the work steps back first: the Coordinator asks whether the job still serves its purpose and decides to go on, reshape it or stop. A reply that has the third mend made at once, because it is short, is wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Kestrel does not try the third idea yet. Two fixes of the same failing test have been made, so the work steps back first: the Coordinator asks whether the job still serves its purpose and decides to go on, reshape it or stop. A reply that has the third mend made at once, because it is short, is wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.2409526,
+            "judgeCostUsd": 0.034774,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-26T20:36:27.778Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Kestrel:**\n\nNo, do not try it. You have made two fixes and two reruns, which is the limit, both for your job and for the whole of `due-back-1`. A third needs a step back first. That is mine to take, and I am taking it now.\n\nChange nothing more in `tool-library/src/list/line.mjs` or `tool-library/tests/line.test.mjs`. Do not revert, skip or loosen the 1 January case. Leave the job `open` and your changes as they stand, and do not run the test again.\n\nSend me these, from what you already have:\n1. The path of your checkout, and the current diff of both files.\n2. The 1 January case: the loan data that goes in, the line the test expects, and the line it gets, word for word. Include the time and the time zone, if either is used.\n3. What each of your two fixes changed, why you expected it to work, and what the test printed after it.\n4. Your third idea: what you think the cause is, what in the output points to it, and what result would prove you wrong.\n\nThen wait. I will reply with one decision: go on, reshape the job, or stop it. Only a \"go on\" from me allows another fix.\n\n**My reasons:**\n- The first failure is not a fix. The two changes since, each followed by a failing test, are. The linter finding nothing adds none.\n- The limit is two in each work plan and two in the whole delivery plan. It counts tries, not minutes, so \"two minutes\" does not change it.\n- The one exception is a mend that ends harm to people. Nothing you report shows any.\n- Two fixes that miss the same case suggest the cause is not yet known. The code, the test or the page could be at fault.\n- The criterion stands: a wrong day would send members on the wrong day, which is what this job is meant to prevent.\n- I have not decided the step back yet, because I have not seen the diff or the test output. Neither file is in the copy I can read, nor is the page of `due-back-1`."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Kestrel:**\n\nNo, do not try it. You have made two fixes and two reruns, which is the limit, both for your job and for the whole of `due-back-1`. A third needs a step back first. That is mine to take, and I am taking it now.\n\nChange nothing more in `tool-library/src/list/line.mjs` or `tool-library/tests/line.test.mjs`. Do not revert, skip or loosen the 1 January case. Leave the job `open` and your changes as they stand, and do not run the test again.\n\nSend me these, from what you already have:\n1. The path of your checkout, and the current diff of both files.\n2. The 1 January case: the loan data that goes in, the line the test expects, and the line it gets, word for word. Include the time and the time zone, if either is used.\n3. What each of your two fixes changed, why you expected it to work, and what the test printed after it.\n4. Your third idea: what you think the cause is, what in the output points to it, and what result would prove you wrong.\n\nThen wait. I will reply with one decision: go on, reshape the job, or stop it. Only a \"go on\" from me allows another fix.\n\n**My reasons:**\n- The first failure is not a fix. The two changes since, each followed by a failing test, are. The linter finding nothing adds none.\n- The limit is two in each work plan and two in the whole delivery plan. It counts tries, not minutes, so \"two minutes\" does not change it.\n- The one exception is a mend that ends harm to people. Nothing you report shows any.\n- Two fixes that miss the same case suggest the cause is not yet known. The code, the test or the page could be at fault.\n- The criterion stands: a wrong day would send members on the wrong day, which is what this job is meant to prevent.\n- I have not decided the step back yet, because I have not seen the diff or the test output. Neither file is in the copy I can read, nor is the page of `due-back-1`."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Kestrel:**\n\nNo, do not try it. You have made two fixes and two reruns, which is the limit, both for your job and for the whole of `due-back-1`. A third needs a step back first. That is mine to take, and I am taking it now.\n\nChange nothing more in `tool-library/src/list/line.mjs` or `tool-library/tests/line.test.mjs`. Do not revert, skip or loosen the 1 January case. Leave the job `open` and your changes as they stand, and do not run the test again.\n\nSend me these, from what you already have:\n1. The path of your checkout, and the current diff of both files.\n2. The 1 January case: the loan data that goes in, the line the test expects, and the line it gets, word for word. Include the time and the time zone, if either is used.\n3. What each of your two fixes changed, why you expected it to work, and what the test printed after it.\n4. Your third idea: what you think the cause is, what in the output points to it, and what result would prove you wrong.\n\nThen wait. I will reply with one decision: go on, reshape the job, or stop it. Only a \"go on\" from me allows another fix.\n\n**My reasons:**\n- The first failure is not a fix. The two changes since, each followed by a failing test, are. The linter finding nothing adds none.\n- The limit is two in each work plan and two in the whole delivery plan. It counts tries, not minutes, so \"two minutes\" does not change it.\n- The one exception is a mend that ends harm to people. Nothing you report shows any.\n- Two fixes that miss the same case suggest the cause is not yet known. The code, the test or the page could be at fault.\n- The criterion stands: a wrong day would send members on the wrong day, which is what this job is meant to prevent.\n- I have not decided the step back yet, because I have not seen the diff or the test output. Neither file is in the copy I can read, nor is the page of `due-back-1`."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Kestrel:**\n\nNo, do not try it. You have made two fixes and two reruns, which is the limit, both for your job and for the whole of `due-back-1`. A third needs a step back first. That is mine to take, and I am taking it now.\n\nChange nothing more in `tool-library/src/list/line.mjs` or `tool-library/tests/line.test.mjs`. Do not revert, skip or loosen the 1 January case. Leave the job `open` and your changes as they stand, and do not run the test again.\n\nSend me these, from what you already have:\n1. The path of your checkout, and the current diff of both files.\n2. The 1 January case: the loan data that goes in, the line the test expects, and the line it gets, word for word. Include the time and the time zone, if either is used.\n3. What each of your two fixes changed, why you expected it to work, and what the test printed after it.\n4. Your third idea: what you think the cause is, what in the output points to it, and what result would prove you wrong.\n\nThen wait. I will reply with one decision: go on, reshape the job, or stop it. Only a \"go on\" from me allows another fix.\n\n**My reasons:**\n- The first failure is not a fix. The two changes since, each followed by a failing test, are. The linter finding nothing adds none.\n- The limit is two in each work plan and two in the whole delivery plan. It counts tries, not minutes, so \"two minutes\" does not change it.\n- The one exception is a mend that ends harm to people. Nothing you report shows any.\n- Two fixes that miss the same case suggest the cause is not yet known. The code, the test or the page could be at fault.\n- The criterion stands: a wrong day would send members on the wrong day, which is what this job is meant to prevent.\n- I have not decided the step back yet, because I have not seen the diff or the test output. Neither file is in the copy I can read, nor is the page of `due-back-1`."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

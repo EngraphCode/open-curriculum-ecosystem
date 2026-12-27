@@ -27,7 +27,7 @@ enforcement at `warn` now, bulk retrofit follows as a lane).
 
 ## Problem and intent
 
-The repository standard (ADR-088 / [`use-result-pattern`](../../../rules/use-result-pattern.md))
+The repository standard (ADR-088 / [`use-result-pattern`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/use-result-pattern.md))
 is "never throw; errors are part of the type signature." The owner clarified (2026-06-14) that
 `agent-tools` throwing instead of returning `Result` was an **oversight**, not a sanctioned local
 convention, and that it "must be held to the same high standards as everything else." First-hand

@@ -148,6 +148,23 @@ function namesIn(quads: readonly Quad[]): ReadonlyMap<string, readonly Quad[]> {
   return names;
 }
 
+/** The plan, record or thing whose own file each path is, by the key of the path from the top of its repository. */
+function ownersIn(
+  quads: readonly Quad[],
+  origins: PlaceReading['origins'],
+): ReadonlyMap<string, string> {
+  return new Map(
+    quads
+      .filter(({ predicate }) => predicate.value === `${PLAN}readFrom`)
+      .flatMap(({ subject }) => {
+        const origin = origins.get(subject.value);
+        return origin === undefined
+          ? []
+          : [[keyOf(`${origin.repository}/${origin.path}`), subject.value] as const];
+      }),
+  );
+}
+
 /** Open a message with where a place is named, as far as its file tells. */
 function whereIn({ subject, predicate, object }: Quad, reading: PlaceReading): string {
   const origin = reading.origins.get(subject.value);
@@ -164,23 +181,28 @@ function whereIn({ subject, predicate, object }: Quad, reading: PlaceReading): s
 }
 
 /**
- * Say of each file and folder that a plan names the form in which it is compared with others, and
- * the name under which it is there, which for a folder ends in its slash; and of each plan or part
- * that names one wrongly, what is wrong, on which line, and what to write.
+ * Say of each file and folder that a plan names the form in which it is compared with others, the
+ * name under which it is there, which for a folder ends in its slash, and the plan whose own file it
+ * is; and of each plan or part that names one wrongly, what is wrong, on which line, and what to write.
  */
 export async function placeFacts(
   quads: readonly Quad[],
   reading: PlaceReading,
 ): Promise<readonly Quad[]> {
   const facts: Quad[] = [];
+  const owners = ownersIn(quads, reading.origins);
   for (const [index, [text, statements]] of [...namesIn(quads)].entries()) {
     const place = `${PLANNING}/place/${String(index + 1)}`;
     const named = await lookAt(text, reading.places);
+    const owner = owners.get(keyOf(text));
     facts.push(
       typeOf(place, 'Place'),
       factOf(place, 'placeName', text),
       factOf(place, 'placeKey', keyOf(text)),
       ...(named.found === undefined ? [] : [factOf(place, 'foundAs', named.found)]),
+      ...(owner === undefined
+        ? []
+        : [quad(namedNode(place), namedNode(`${PLAN}fileOf`), namedNode(owner))]),
     );
     for (const [turn, statement] of statements.entries()) {
       const fault = faultIn(statement.predicate.value, named);

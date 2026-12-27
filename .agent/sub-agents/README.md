@@ -123,10 +123,9 @@ declarations, so a platform a declaration names is the one the probe expects.
 
 ## Roster
 
-The templates under `templates/` are the one source for every adapter. The roster table in
-`.agent/rules/invoke-code-experts.md` (one row per general reviewer, with its trigger) and this
-host's executive catalogue, `.agent/memory/executive/invoke-code-experts.md` (the host's
-triggers and paths), carry the invocation policy:
+The templates under `templates/` are the one source for every adapter. The
+catalogue, `.agent/memory/executive/invoke-code-experts.md`, says when each is invoked, and holds this
+host's triggers and paths:
 
 - The general reviewers, the same in every Practice instance: `accessibility-expert`,
   `architecture-expert` read through the four shared lenses (`components/personas/`),
@@ -146,7 +145,7 @@ triggers and paths), carry the invocation policy:
   job, and none able to start a workflow, or any agent but a job-card runner or a Cricket suite: `implementer` (volume work, commits, pushes and pull
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
   building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
-  (a premise, work, direction or conformance review, in either stance). Each names a
+  (a premise review, a direction review, or a review of work, its conformance included, in either stance). Each names a
   `capability` tier: the adjudicator's is `frontier`, the others' `strong`, and a brief may start
   a reviewer on `frontier`. Where no coordinator runs on the computer, a session starts what it
   wants (`roles.md` §Terms, Who starts an agent); a seat holding a delegate role as a session is

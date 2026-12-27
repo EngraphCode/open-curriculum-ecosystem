@@ -25,6 +25,11 @@ two owned homes — follow them, do not re-derive from memory:
 
 ## The discipline layer this skill adds
 
+**Fetch curriculum content, files and data only through the published API or its SDK,** never straight from the image host
+or another origin without the owner's fresh yes, even where the API itself gave you the address: only the API filters out
+what is not cleared for use
+([Curriculum content sourcing](../../../docs/governance/safety-and-security.md#curriculum-content-sourcing--tpc-filtering-is-the-safety-boundary)).
+
 Worked instance calibrating each step: the 2026-08-03 spec 0.7.x
 alignment (MCP-462, PR #735).
 
@@ -39,8 +44,7 @@ alignment (MCP-462, PR #735).
    the lifecycle signal, not a regression. The cure is re-grounding or
    retiring the correction entry, NEVER a blind expectation re-pin: a
    literal content pin in a test is admissible only as a designed
-   sentinel where a named decision attaches to the value changing
-   (`test-immediate-fails` items 4 and 14). Prefer source-anchored
+   sentinel where a named decision attaches to the value changing. Prefer source-anchored
    differential tests that derive expectations from the schema cache
    (worked exemplar: the meta-examples round-trip test, rewritten
    2026-08-03).
@@ -48,7 +52,7 @@ alignment (MCP-462, PR #735).
    judged against what it does, do not put the new upstream text into the
    correction, do not take the correction out, and do not turn the test
    green: say what you could not check, and leave the test red. For this test
-   alone, that wins over the order in `gates` to fix every issue: name the
+   alone, that wins over the order in `commit-and-push` to fix every issue: name the
    red in your report, and neither push nor merge while it stands. Only the
    person who asked can choose to turn it green unchecked, once you have put
    the risk to them.
@@ -57,7 +61,7 @@ alignment (MCP-462, PR #735).
    layers AND reported by the route for your checkout's line, which
    [`update-bulk-download-schema`](../update-bulk-download-schema/SKILL-CANONICAL.md)
    step 2 gives. Local validation is never
-   loosened to make drift pass (`strict-validation-at-boundary`).
+   loosened to make drift pass.
 4. **Re-attest the agent-facing content audit.** Regeneration moves
    served text, so the MCP content-audit record must be re-trued in the
    same PR: anchor re-pins in `agent-tools/src/mcp-content-current-source/`,
@@ -83,5 +87,3 @@ alignment (MCP-462, PR #735).
   — the non-negotiable generator contract this skill operates under.
 - [`update-bulk-download-schema`](../update-bulk-download-schema/SKILL-CANONICAL.md)
   — the sibling skill for the bulk-download surface (ADR-222 governs).
-- [`generator-first-mindset`](../../rules/generator-first-mindset.md)
-  — fires on the same surfaces; behaviour changes go in templates.

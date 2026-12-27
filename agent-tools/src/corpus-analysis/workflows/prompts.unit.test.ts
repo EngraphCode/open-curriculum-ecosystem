@@ -176,9 +176,9 @@ describe('metaPrompt', () => {
     expect(prompt).toContain('claimedHomePaths');
   });
 
-  it('names the two corroboration roots the post-run check counts a claimed home under', () => {
+  it('names the corroboration roots the post-run check counts a claimed home under', () => {
     expect(prompt).toContain(
-      'on-disk file paths under .agent/memory/active/patterns/ or .agent/rules/ that encode this pattern',
+      'on-disk file paths under .agent/memory/active/patterns/ or .agent/skills/ or .agent/reference/ or .agent/sub-agents/ or docs/ that encode this pattern',
     );
   });
 

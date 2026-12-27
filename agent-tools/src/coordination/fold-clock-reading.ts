@@ -8,7 +8,7 @@ import type { ReviewerEvent } from './fold-clock-rounds.js';
 
 /**
  * The fold clock's read boundary: four GitHub surfaces parsed to the exact
- * shape the clock needs (`strict-validation-at-boundary`), each a pure
+ * shape the clock needs, each a pure
  * function of one JSON value. Shapes verified live on pull request 326,
  * 2026-10-10: the issue timeline carries `ready_for_review`,
  * `review_requested` (with `requested_reviewer.login` "Copilot", type

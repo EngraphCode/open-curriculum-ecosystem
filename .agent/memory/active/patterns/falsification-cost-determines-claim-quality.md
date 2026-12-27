@@ -83,7 +83,7 @@ Access is the first axis. Two more were evidenced in the same window:
   the conscience check never fired. The plainest form of the observation:
   **everything wrong that day was fast; everything right was slow.** Nobody had
   set a deadline; the urgency was self-generated. This is why
-  [`no-speed-pressure`](../../../rules/no-speed-pressure.md) is an error-rate
+  "important is not fast" is an error-rate
   control and not a courtesy.
 
 ## The pessimistic mirror — this is not only about over-claiming
@@ -141,7 +141,7 @@ should survive long enough to reach a durable surface or a colleague.** The
   — the claim-construction failure whose survival time this pattern explains.
 - [`passive-guidance-loses-to-artefact-gravity`](passive-guidance-loses-to-artefact-gravity.md)
   — the general form of "remember at the right moment is not a mechanism".
-- [`verify-dont-trust` § Name the Instrument](../../../rules/verify-dont-trust.md)
+- [`verify-dont-trust` § Name the Instrument](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/verify-dont-trust.md)
   — the action-moment rule surface.
-- [`no-speed-pressure`](../../../rules/no-speed-pressure.md) — the tempo axis as
-  standing doctrine.
+- [`metacognition`](../../../skills/cognition/metacognition/SKILL-CANONICAL.md), "Important is not
+  fast" — the tempo axis as standing doctrine.

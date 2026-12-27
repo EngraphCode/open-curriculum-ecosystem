@@ -260,7 +260,7 @@ describe('canonical policy: acceptance-euphemism group (graduated 2026-08-12)', 
       expect.arrayContaining(['.agent/memory/operational/', '.agent/reports/']),
     );
     // The cataloguing home may name the phrases it forbids.
-    expect(acceptance?.exclude_paths).toEqual(expect.arrayContaining(['no-hedging-vocabulary.md']));
+    expect(acceptance?.exclude_paths).toEqual(expect.arrayContaining(['principles.md']));
     expect(acceptance?.citation).toBeTruthy();
     expect(acceptance?.reappraisal).toBeTruthy();
   });
@@ -316,7 +316,10 @@ describe('canonical policy: SHA-in-permanent-doc regex (WS4)', () => {
     expect(shaGroup?.citation).toContain('Moving targets');
   });
 
-  it('the wired-up guard denies a SHA added on a permanent-doc path and surfaces the citation', async () => {
+  it.each([
+    '/repo/.agent/practice-core/decision-records/PDR-XXX-example.md',
+    '/repo/.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md',
+  ])('the wired-up guard denies a SHA added to %s and surfaces the citation', async (filePath) => {
     const stdoutChunks: string[] = [];
     const stderrChunks: string[] = [];
 
@@ -325,7 +328,7 @@ describe('canonical policy: SHA-in-permanent-doc regex (WS4)', () => {
         tool_input: {
           new_string: 'See commit abc1234 for context.',
           old_string: 'See an unspecified commit for context.',
-          file_path: '/repo/.agent/practice-core/decision-records/PDR-XXX-example.md',
+          file_path: filePath,
         },
       }),
       stdout: {
@@ -348,6 +351,31 @@ describe('canonical policy: SHA-in-permanent-doc regex (WS4)', () => {
     expect(denyPayload.hookSpecificOutput.permissionDecision).toBe('deny');
     expect(denyPayload.hookSpecificOutput.permissionDecisionReason).toContain('Citation:');
     expect(denyPayload.hookSpecificOutput.permissionDecisionReason).toContain('Moving targets');
+  });
+
+  it('the wired-up guard does NOT deny a SHA in the evals of the commit-and-push skill', async () => {
+    const stdoutChunks: string[] = [];
+
+    const result = await runPreToolUseDispatch({
+      stdin: stdinFromJson({
+        tool_input: {
+          new_string: 'See commit abc1234 for context.',
+          old_string: 'See an unspecified commit for context.',
+          file_path: '/repo/.agent/skills/change-custody/commit-and-push/evals/README.md',
+        },
+      }),
+      stdout: {
+        write: (text: string) => {
+          stdoutChunks.push(text);
+        },
+      },
+      stderr: { write: () => undefined },
+      contentPatterns: [],
+      isInOtherRepository: () => false,
+    });
+
+    expect(result).toStrictEqual({ exitCode: 0 });
+    expect(stdoutChunks).toStrictEqual([]);
   });
 
   it('the wired-up guard does NOT deny an all-decimal token on a permanent-doc path (no a-f hex char)', async () => {

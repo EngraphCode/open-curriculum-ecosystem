@@ -92,8 +92,7 @@ function consumeArg(
  * (including embedded newlines) to single spaces and trim the ends, dropping the
  * value when it is absent or blank. The seat brief renders each specific on a
  * single aligned line, so a multi-line value would forge extra brief fields —
- * collapsing at the parse boundary keeps the rendered brief well-formed
- * (strict-validation-at-boundary).
+ * collapsing at the parse boundary keeps the rendered brief well-formed.
  */
 function normaliseOptional(value: string | undefined): string | undefined {
   if (value === undefined) {

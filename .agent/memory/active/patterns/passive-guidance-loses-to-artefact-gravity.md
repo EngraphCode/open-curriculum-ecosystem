@@ -198,9 +198,8 @@ passive guidance and will fail under artefact gravity.
 Convert to a tripwire by choosing at least one layer with a
 concrete firing cadence:
 
-- **Always-applied rule** (`.agent/rules/*.md` + platform
-  adapters in `.claude/`, `.agents/`, `.codex/`) — loaded on
-  every session, checks on action entry.
+- **The skill or page open at that moment** — read as the
+  act begins, checks on action entry.
 - **Pre-commit hook / CI gate** — fires on commit or push, cannot
   be bypassed without explicit authorisation.
 - **Skill / command invocation** — fires when the workflow is
@@ -240,9 +239,9 @@ target.
   plan session that installs the two complementary Family-A
   layers by default (always-applied rule + standing-decision
   register surface); owner may override.
-- **First installed Family-A tripwire**: the always-applied rule
-  at [`.agent/rules/plan-body-first-principles-check.md`](../../../rules/plan-body-first-principles-check.md)
-  was front-loaded in Session 1 Task 1.4 of the staged plan to
+- **First installed Family-A tripwire**: the
+  [questions before a plan](../../../skills/planning/plan/references/special-cases.md)
+  were front-loaded in Session 1 Task 1.4 of the staged plan to
   cover Sessions 2–3 before the full bundle lands.
 - **Related pattern**: [`inherited-framing-without-first-principles-check.md`](inherited-framing-without-first-principles-check.md) —
   the artefact-gravity failure mode this pattern's tripwires are

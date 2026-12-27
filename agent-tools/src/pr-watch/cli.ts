@@ -10,7 +10,7 @@ import { parsePrTarget, readPrSnapshot, type PrTarget } from './gh.js';
  * `--watch` is a legitimate POLL loop: a pull request's CI / review / mergeable
  * state has no event-driven push primitive, so polling is unavoidable. It is
  * meant to run under the platform's background-task supervisor (e.g. a Monitor),
- * which is NOT a `use-monitor-for-event-driven-wake` violation — there is no
+ * which is right here — there is no
  * event source to subscribe to.
  */
 

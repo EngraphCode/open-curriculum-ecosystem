@@ -6,12 +6,12 @@
 # 2026-12-24), then the format and Markdown of the staged files and the lint of
 # the changed workspaces. The branch guard refuses plain and --amend commits
 # on a default branch; merge and sequencer paths are guarded by
-# pre-merge-commit and prepare-commit-msg. Mechanics live in the shared guard
-# (never-commit-to-main rule). The agent-tools aliases carry
+# pre-merge-commit and prepare-commit-msg. Mechanics live in the
+# shared guard. The agent-tools aliases carry
 # --fail-if-no-match: pnpm exits 0 without running anything when a filter
 # matches no project.
 GUARD_BRANCH=""
-GUARD_HINT="In a linked worktree that only you use: git switch -c <branch> (staged changes travel with you). In the primary, or any shared checkout, never switch: cut a worktree (.agent/rules/never-commit-to-main.md)"
+GUARD_HINT="In a linked worktree that only you use: git switch -c <branch> (staged changes travel with you). In the primary, or any shared checkout, never switch: cut a worktree from the remote base and make your change again there (skill set-up-worktree-lane)"
 . .husky/refuse-commit-on-main.sh
 
 export TURBO_UI=0

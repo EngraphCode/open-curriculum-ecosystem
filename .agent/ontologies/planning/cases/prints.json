@@ -401,6 +401,77 @@
       }
     },
     {
+      "says": "a job card takes a request while its work plan is open",
+      "changes": [
+        {
+          "in": "example/job-cards/which-names.md",
+          "from": "title: Find which tools have two names\n",
+          "to": "title: Find which tools have two names\nrequests:\n  - id: {new1}\n    request: {request}\n"
+        }
+      ],
+      "sections": {
+        "requests": [
+          "Requests (2)",
+          "- example: no plan takes 0 of the 1 open. Of the others, 0 hold for all work and 1 is settled"
+        ],
+        "requestList": [
+          "Every request (2)",
+          "",
+          "Open, and no plan takes it (0)",
+          "none",
+          "",
+          "Open, and a plan takes it (1)",
+          "- 2026-01-03T09:00:00Z: \"Every tool stands under its name.\" (01a2b0de-6d9b-7edc-841a-d65c3f4129fa)",
+          "  - 2026-01-05T10:30:00Z: \"Under the name, so that a visitor finds it.\"",
+          "  - taken by Find which tools have two names (example/job-cards/which-names.md)",
+          "",
+          "Settled, or holds for all work (1)",
+          "- 2026-01-02T09:00:00Z: \"Every tool has a number.\" (01a2b0de-6d9b-7a45-83f6-87bd9f5a4ab0)",
+          "  - settled, since 01a2b0de-6d9b-7edc-841a-d65c3f4129fa took its place"
+        ]
+      }
+    },
+    {
+      "says": "the work plan of the job card that took a request was stopped",
+      "changes": [
+        {
+          "in": "example/job-cards/which-names.md",
+          "from": "title: Find which tools have two names\n",
+          "to": "title: Find which tools have two names\nrequests:\n  - id: {new1}\n    request: {request}\n"
+        },
+        {
+          "in": "example/work-plans/list.md",
+          "from": "state: open\n",
+          "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {list-n}\n    criterion: {list-c}\n"
+        },
+        {
+          "in": "example/work-plans/sign.md",
+          "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+          "to": ""
+        }
+      ],
+      "sections": {
+        "requests": [
+          "Requests (2)",
+          "- example: no plan takes 1 of the 1 open. Of the others, 0 hold for all work and 1 is settled"
+        ],
+        "requestList": [
+          "Every request (2)",
+          "",
+          "Open, and no plan takes it (1)",
+          "- 2026-01-03T09:00:00Z: \"Every tool stands under its name.\" (01a2b0de-6d9b-7edc-841a-d65c3f4129fa)",
+          "  - 2026-01-05T10:30:00Z: \"Under the name, so that a visitor finds it.\"",
+          "",
+          "Open, and a plan takes it (0)",
+          "none",
+          "",
+          "Settled, or holds for all work (1)",
+          "- 2026-01-02T09:00:00Z: \"Every tool has a number.\" (01a2b0de-6d9b-7a45-83f6-87bd9f5a4ab0)",
+          "  - settled, since 01a2b0de-6d9b-7edc-841a-d65c3f4129fa took its place"
+        ]
+      }
+    },
+    {
       "says": "a plan names a request, and no register was read",
       "changes": [
         {
@@ -434,6 +505,119 @@
       ],
       "sections": {
         "requestsNotLookedUp": []
+      }
+    },
+    {
+      "says": "each request stands once, in its own words: open, taken, named by a stopped plan, settled, and one for all work",
+      "changes": [
+        {
+          "write": "example/find-by-photo.md",
+          "text": "---\nid: {new1}\ntype: Request\nwordings:\n  - id: {new2}\n    at: 2026-01-06T09:00:00Z\n    text: A tool has a photo.\nstanding: open\n---\n\n# A request\n"
+        },
+        {
+          "write": "example/on-sunday.md",
+          "text": "---\nid: {new3}\ntype: Request\nwordings:\n  - id: {new4}\n    at: 2026-01-04T09:00:00Z\n    text: Open on a Sunday too.\nstanding: open\n---\n\n# A request\n"
+        },
+        {
+          "write": "example/be-kind.md",
+          "text": "---\nid: {new5}\ntype: Request\nwordings:\n  - id: {new6}\n    on: 2026-01-01\n    text: Be kind.\nstanding: holds for all work\n---\n\n# A request\n"
+        },
+        {
+          "in": "example/work-plans/list.md",
+          "from": "title: List the tools\n",
+          "to": "title: List the tools\nrequests:\n  - id: {new7}\n    request: {new1}\n"
+        },
+        {
+          "in": "example/0001-by-name.md",
+          "from": "title: Tools stand by name\n",
+          "to": "title: Tools stand by name\nrequests:\n  - id: {new8}\n    request: {new1}\n"
+        },
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "title: The loans book\n",
+          "to": "title: The loans book\nrequests:\n  - id: {new9}\n    request: {new3}\n"
+        },
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "state: named\n",
+          "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+        }
+      ],
+      "sections": {
+        "requestList": [
+          "Every request (5)",
+          "",
+          "Open, and no plan takes it (2)",
+          "- 2026-01-03T09:00:00Z: \"Every tool stands under its name.\" (01a2b0de-6d9b-7edc-841a-d65c3f4129fa)",
+          "  - 2026-01-05T10:30:00Z: \"Under the name, so that a visitor finds it.\"",
+          "- 2026-01-04T09:00:00Z: \"Open on a Sunday too.\" (01a2b000-0000-7000-8000-000000000f03)",
+          "",
+          "Open, and a plan takes it (1)",
+          "- 2026-01-06T09:00:00Z: \"A tool has a photo.\" (01a2b000-0000-7000-8000-000000000f01)",
+          "  - taken by List the tools (example/work-plans/list.md): open",
+          "  - taken by Tools stand by name (example/0001-by-name.md)",
+          "",
+          "Settled, or holds for all work (2)",
+          "- 2026-01-01: \"Be kind.\" (01a2b000-0000-7000-8000-000000000f05)",
+          "  - holds for all work",
+          "- 2026-01-02T09:00:00Z: \"Every tool has a number.\" (01a2b0de-6d9b-7a45-83f6-87bd9f5a4ab0)",
+          "  - settled, since 01a2b0de-6d9b-7edc-841a-d65c3f4129fa took its place"
+        ]
+      }
+    },
+    {
+      "says": "a plan names a request whose place a later one took, and is told of both",
+      "changes": [
+        {
+          "in": "example/work-plans/list.md",
+          "from": "title: List the tools\n",
+          "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request-old}\n"
+        }
+      ],
+      "sections": {
+        "requestList": [
+          "Every request (2)",
+          "",
+          "Open, and no plan takes it (1)",
+          "- 2026-01-03T09:00:00Z: \"Every tool stands under its name.\" (01a2b0de-6d9b-7edc-841a-d65c3f4129fa)",
+          "  - 2026-01-05T10:30:00Z: \"Under the name, so that a visitor finds it.\"",
+          "",
+          "Open, and a plan takes it (0)",
+          "none",
+          "",
+          "Settled, or holds for all work (1)",
+          "- 2026-01-02T09:00:00Z: \"Every tool has a number.\" (01a2b0de-6d9b-7a45-83f6-87bd9f5a4ab0)",
+          "  - settled, since 01a2b0de-6d9b-7edc-841a-d65c3f4129fa took its place",
+          "  - taken by List the tools (example/work-plans/list.md): open",
+          "  - each plan here names 01a2b0de-6d9b-7a45-83f6-87bd9f5a4ab0. Read 01a2b0de-6d9b-7edc-841a-d65c3f4129fa, which took its place, and name that one if the plan answers it"
+        ]
+      }
+    },
+    {
+      "says": "a plan names the later request, and is told nothing of the one before it",
+      "changes": [
+        {
+          "in": "example/work-plans/list.md",
+          "from": "title: List the tools\n",
+          "to": "title: List the tools\nrequests:\n  - id: {new1}\n    request: {request}\n"
+        }
+      ],
+      "sections": {
+        "requestList": [
+          "Every request (2)",
+          "",
+          "Open, and no plan takes it (0)",
+          "none",
+          "",
+          "Open, and a plan takes it (1)",
+          "- 2026-01-03T09:00:00Z: \"Every tool stands under its name.\" (01a2b0de-6d9b-7edc-841a-d65c3f4129fa)",
+          "  - 2026-01-05T10:30:00Z: \"Under the name, so that a visitor finds it.\"",
+          "  - taken by List the tools (example/work-plans/list.md): open",
+          "",
+          "Settled, or holds for all work (1)",
+          "- 2026-01-02T09:00:00Z: \"Every tool has a number.\" (01a2b0de-6d9b-7a45-83f6-87bd9f5a4ab0)",
+          "  - settled, since 01a2b0de-6d9b-7edc-841a-d65c3f4129fa took its place"
+        ]
       }
     },
     {
@@ -510,6 +694,11 @@
         {
           "write": "example/work-plans/upkeep.md",
           "text": "---\nid: d0000007-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Sharpen the tools, the job\nstate: open\nkind: maintenance\nserves:\n  - id: d0000007-0000-7000-8000-000000000030\n    plan: d0000007-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/upkeep.md\ndecisions:\n  - id: d0000007-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000007-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000007-0000-7000-8000-000000000035\n    path: example/shelf/upkeep.md\ncriteria:\n  - id: d0000007-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000007-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Sharpen the tools, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- A household can read what is on the shelf.\n"
+        },
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "place: 2\n",
+          "to": "place: 4\n"
         },
         {
           "mainHeldThis": true
@@ -766,6 +955,235 @@
           "Goes ahead without an agreement of its own (0)",
           "none"
         ]
+      }
+    },
+    {
+      "says": "a strategic plan has started all that its appetite allows, and one thing was repaired three times",
+      "changes": [
+        {
+          "in": "example/strategic-plans/first-loans.md",
+          "from": "appetite: 3\n",
+          "to": "appetite: 1\n"
+        },
+        {
+          "write": "example/work-plans/hours.md",
+          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- A household knows before it leaves home whether the library is open.\n"
+        },
+        {
+          "in": "example/work-plans/hours.md",
+          "from": "state: open\n",
+          "to": "state: done\n"
+        },
+        {
+          "copy": "example/work-plans/hours.md",
+          "to": "example/work-plans/hours-2.md",
+          "title": "Put back the hours, time 2"
+        },
+        {
+          "copy": "example/work-plans/hours.md",
+          "to": "example/work-plans/hours-3.md",
+          "title": "Put back the hours, time 3"
+        }
+      ],
+      "sections": {
+        "events": [
+          "What has happened (2)",
+          "- The first loans (example/strategic-plans/first-loans.md): it has started 1 delivery plan, and its `appetite` is 1. Whoever runs it steps back, and what is in hand goes on",
+          "- The notice of opening hours (example/opening-hours.md): it was repaired 3 times. Whoever repairs it next steps back, and looks for the cause"
+        ]
+      }
+    },
+    {
+      "says": "an accepted criterion was repaired three times, and the thing in use only once",
+      "changes": [
+        {
+          "write": "example/work-plans/hours.md",
+          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- A household knows before it leaves home whether the library is open.\n"
+        },
+        {
+          "in": "example/work-plans/hours.md",
+          "from": "state: open\n",
+          "to": "state: done\n"
+        },
+        {
+          "copy": "example/work-plans/hours.md",
+          "to": "example/work-plans/hours-2.md",
+          "title": "Put back the hours, time 2"
+        },
+        {
+          "copy": "example/work-plans/hours.md",
+          "to": "example/work-plans/hours-3.md",
+          "title": "Put back the hours, time 3"
+        },
+        {
+          "copy": "example/work-plans/hours.md",
+          "to": "example/work-plans/hours-4.md",
+          "title": "Put back the hours, time 4"
+        },
+        {
+          "in": "example/work-plans/hours.md",
+          "from": "    thing: {thing}\n",
+          "to": "    criterion: {yard-c}\n"
+        },
+        {
+          "in": "example/work-plans/hours-2.md",
+          "from": "    thing: {thing}\n",
+          "to": "    criterion: {yard-c}\n"
+        },
+        {
+          "in": "example/work-plans/hours-3.md",
+          "from": "    thing: {thing}\n",
+          "to": "    criterion: {yard-c}\n"
+        }
+      ],
+      "sections": {
+        "events": [
+          "What has happened (1)",
+          "- The ladder for everybody (example/strategic-plans/yard.md): its criterion \"Every household can take the ladder from the yard.\" was repaired 3 times. Whoever repairs it next steps back, and looks for the cause"
+        ]
+      }
+    },
+    {
+      "says": "a strategic plan has one start left, and one thing was repaired twice, with a third repair open and maintenance done",
+      "changes": [
+        {
+          "in": "example/strategic-plans/first-loans.md",
+          "from": "appetite: 3\n",
+          "to": "appetite: 2\n"
+        },
+        {
+          "write": "example/work-plans/hours.md",
+          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- A household knows before it leaves home whether the library is open.\n"
+        },
+        {
+          "in": "example/work-plans/hours.md",
+          "from": "state: open\n",
+          "to": "state: done\n"
+        },
+        {
+          "copy": "example/work-plans/hours.md",
+          "to": "example/work-plans/hours-2.md",
+          "title": "Put back the hours, time 2"
+        },
+        {
+          "copy": "example/work-plans/hours.md",
+          "to": "example/work-plans/hours-3.md",
+          "title": "Put back the hours, time 3"
+        },
+        {
+          "in": "example/work-plans/hours-3.md",
+          "from": "state: done\n",
+          "to": "state: open\n"
+        },
+        {
+          "copy": "example/work-plans/hours.md",
+          "to": "example/work-plans/hours-4.md",
+          "title": "Put back the hours, time 4"
+        },
+        {
+          "in": "example/work-plans/hours-4.md",
+          "from": "kind: bug fix\n",
+          "to": "kind: maintenance\n"
+        }
+      ],
+      "sections": {
+        "events": []
+      }
+    },
+    {
+      "says": "a strategic plan has ended with its appetite used up",
+      "changes": [
+        {
+          "in": "example/strategic-plans/first-loans.md",
+          "from": "appetite: 3\n",
+          "to": "appetite: 1\n"
+        },
+        {
+          "mainHeldThis": true
+        },
+        {
+          "in": "example/work-plans/list.md",
+          "from": "state: open\n",
+          "to": "state: done\n"
+        },
+        {
+          "in": "example/work-plans/sign.md",
+          "from": "state: open\n",
+          "to": "state: done\n"
+        },
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "state: live\n",
+          "to": "state: done\n"
+        },
+        {
+          "in": "example/strategic-plans/first-loans.md",
+          "from": "state: active\n",
+          "to": "state: done\n"
+        },
+        {
+          "remove": "example/delivery-plans/book.md"
+        },
+        {
+          "keep": "agreement",
+          "of": "example/delivery-plans/shelf.md"
+        }
+      ],
+      "sections": {
+        "events": []
+      }
+    },
+    {
+      "says": "one goal has no delivery plan that advances it",
+      "changes": [
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "  - id: {shelf-advances-2}\n    criterion: {strat-c2}\n",
+          "to": ""
+        },
+        {
+          "remove": "example/delivery-plans/book.md"
+        }
+      ],
+      "sections": {
+        "notAdvanced": [
+          "Goals that no delivery plan advances yet (1)",
+          "- The first loans (example/strategic-plans/first-loans.md): \"A tool that is lent can be found.\""
+        ]
+      }
+    },
+    {
+      "says": "the one delivery plan that advanced a goal was stopped",
+      "changes": [
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "  - id: {shelf-advances-2}\n    criterion: {strat-c2}\n",
+          "to": ""
+        },
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "state: named\n",
+          "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
+        }
+      ],
+      "sections": {
+        "notAdvanced": [
+          "Goals that no delivery plan advances yet (1)",
+          "- The first loans (example/strategic-plans/first-loans.md): \"A tool that is lent can be found.\""
+        ]
+      }
+    },
+    {
+      "says": "each goal has a delivery plan, one of them only named",
+      "changes": [
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "  - id: {shelf-advances-2}\n    criterion: {strat-c2}\n",
+          "to": ""
+        }
+      ],
+      "sections": {
+        "notAdvanced": []
       }
     }
   ]

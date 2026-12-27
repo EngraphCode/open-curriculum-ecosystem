@@ -15,7 +15,7 @@ ruleTester.run('no-agent-substrate-access', noAgentSubstrateAccessRule, {
     // A `.agent/` string asserted as data, not read — not flagged.
     {
       filename: APP_TEST_FILE,
-      code: `expect(citation).toBe('.agent/rules/never-disable-checks.md');`,
+      code: `expect(citation).toBe('.agent/rules/example-rule.md');`,
     },
     // An fs read of a non-substrate path — the rule discriminates on the path,
     // not on "any fs read".
@@ -57,7 +57,7 @@ ruleTester.run('no-agent-substrate-access', noAgentSubstrateAccessRule, {
     // Prose that names a substrate path: a message, a report's text, a comment.
     {
       filename: APP_PRODUCT_FILE,
-      code: `throw new Error('Inject a fake instead. See .agent/rules/test-immediate-fails.md');`,
+      code: `throw new Error('Inject a fake instead. See .agent/directives/testing-strategy.md');`,
     },
     {
       filename: APP_PRODUCT_FILE,

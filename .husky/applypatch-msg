@@ -4,10 +4,10 @@
 # applypatch-msg is the first git-am hook and fires while the tree is still
 # untouched, so the guard that runs is always the committed one (a mailbox
 # patch cannot edit its own guard first; pre-applypatch would run AFTER
-# application and lose that property). Mechanics live in the shared guard
-# (never-commit-to-main rule).
+# application and lose that property). Mechanics live in the
+# shared guard.
 GUARD_BRANCH=""
-GUARD_HINT="Abort this apply (git am --abort), then re-run it on a branch. In a linked worktree that only you use: git switch -c <branch>. In the primary, or any shared checkout, never switch: cut a worktree (.agent/rules/never-commit-to-main.md)"
+GUARD_HINT="Abort this apply (git am --abort), then re-run it on a branch. In a linked worktree that only you use: git switch -c <branch>. In the primary, or any shared checkout, never switch: cut a worktree from the remote base and make your change again there (skill set-up-worktree-lane)"
 . .husky/refuse-commit-on-main.sh
 
 # Refuse an agent's git am that names a person as its committer.

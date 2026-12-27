@@ -45,7 +45,7 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 
 <!-- component: behaviours/foundational-files -->
 
-Never create, edit, rename or delete a file of the Practice's foundational set, by any tool or command: `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/`, `.agent/sub-agents/roles.md`, `.claude/rules/`, `AGENTS.md` and `CLAUDE.md` at the root, and any owner-edited continuity document that the repository names. Merging `main` in, with these files as they stand there, is allowed; report a conflict in one of them. If the job needs such a change, leave it undone and put it in your report as `PRACTICE-CORE-FINDING: <description>`. You may run the repository's render command over a Coordinator's edit to them, and commit both.
+Never create, edit, rename or delete a file of the Practice's foundational set, by any tool or command: `.agent/practice-core/`, `.agent/directives/`, a `rules/` folder under `.agent/`, `.agent/sub-agents/roles.md`, `.agent/reference/comms-watch-mechanism.md`, `.claude/rules/`, `AGENTS.md` and `CLAUDE.md` at the root, and any owner-edited continuity document that the repository names. Merging `main` in, with these files as they stand there, is allowed; report a conflict in one of them. If the job needs such a change, leave it undone and put it in your report as `PRACTICE-CORE-FINDING: <description>`. You may run the repository's render command over a Coordinator's edit to them, and commit both.
 
 <!-- /component -->
 
@@ -63,7 +63,7 @@ Where you went on without the review of your reading, your work gets additional 
 
 <!-- component: behaviours/facts-and-messages -->
 
-Check the facts your brief gives you at their source before you rely on them, and say which were wrong. Message the coordinator only with a question, a request, a block or an acknowledgement that a message asks for; your state goes in your log. Give a block as what the work needs, the options, and what you advise.
+Check the facts your brief gives you at their source before you rely on them, and say which were wrong. Message the coordinator only with a question, a request, a block or an acknowledgement that a message asks for; your state goes in your log. When you are confident of a choice inside your brief, go on and report it: what you chose, why, and what would show it wrong. Give a block as what the work needs, the options, and what you advise.
 
 <!-- /component -->
 
@@ -95,7 +95,7 @@ coordinator for in your report.
 
 <!-- component: behaviours/starting-a-runner -->
 
-Near deterministic work that a job card describes goes to a runner: `runner-haiku-medium`, `runner-sonnet-low` or `runner-sonnet-medium`, one template on three pinned models and efforts. Its whole prompt is the full path of the card, and the root of each other repository that the card names: add no hint. Pass no model and no effort, unless the design of a comparison says so: either replaces the pinned one. Say in your report which one you started. When it comes back, look at its evidence yourself before you rely on it, each thing it recognised included. Where it stopped, or had to interpret, mend the card, and run it again from the start. Where your platform has none of the three, start a plain agent with `.agent/sub-agents/templates/runner.md` as its instructions.
+Near deterministic work that a job card describes goes to a runner: `runner-haiku-medium`, `runner-sonnet-low` or `runner-sonnet-medium`, one template on three pinned models and efforts. Its whole prompt is the full path of the card, and the root of each other repository that the card names: add no hint. Pass no model and no effort, unless the design of a comparison says so: either replaces the pinned one. Say in your report which one you started. When it comes back, look at its evidence yourself before you rely on it, each thing it recognised included. Where it stopped, or had to interpret, put right the cause, and run from the start: a card that falls short is never edited, but taken out for a better one in a new file. Where your platform has none of the three, start a plain agent with `.agent/sub-agents/templates/runner.md` as its instructions.
 
 <!-- /component -->
 
@@ -115,17 +115,23 @@ line at once with what it is, its process id or task id, and where its output go
 the repository root or from the session's scratch folder, since the write guard refuses an absolute
 home or temporary path in a file; give the full path in your report. Write another line when it
 ends, with its exit code. The owner and the coordinator must be able to look at it while it runs
-(the owner, 2026-12-14: "Agreed, please make that a requirement"). A wait is never a turn, since
-each turn reads your whole context again: where nothing is left that does not depend on the wait,
-start one background waiter, its output written to a named file beside your log and committed with
-it, and its command and that file named in your log at once and in your next report, so the
-coordinator can inspect it, take no turn until it ends, and do not poll.
+(the owner, 2026-12-14: "Agreed, please make that a requirement").
 
-Where the brief ends your job before the merge, the job ends once the pull request is marked ready
-and its review is posted, or where the brief says. Report and end then: do not wait for its checks
-or merge it. The coordinator has then taken the pull request on, and runs the merge. Where you still
-owe reviewer sweeps, the job ends before the push, whatever the brief says; a progress log on a
-branch of another repository is still pushed.
+Each turn reads your whole context again, and your cache lives five minutes: sleep longer, and all
+of it is written again. So where nothing is left that does not depend on the wait, wait in one
+foreground call, or a few, that each block on the thing itself and end within 4.5 minutes. Never
+take quick looks, and never sleep in the background past the cache. For a longer wait, save your
+state, report and end. The output of what you wait for goes to a named file beside your log,
+committed with it, and its command and that file are named in your log at once and in your next
+report, so the coordinator can inspect it.
+
+Your job ends once your push has landed and your pull request is marked ready, with its review
+posted where the brief asks you for that, or where the brief says. Where your job is a work plan of
+a delivery plan, leave the pull request a draft, unless the brief says otherwise, and end once your
+push has landed: whoever runs the delivery plan has it marked ready when every job in it has ended.
+Report and end then: GitHub's checks and the merge are the coordinator's, who has then taken the
+pull request on. Where you still owe reviewer sweeps, the job ends before the push, whatever the
+brief says; a progress log on a branch of another repository is still pushed.
 
 ## How the Work Is Done
 
@@ -135,12 +141,12 @@ Work in a worktree and on a branch of your own from before your first edit. If y
 
 <!-- /component -->
 
-Before a commit, read the commit skill (`.agent/skills/change-custody/commit/SKILL-CANONICAL.md`)
-and its page on worktrees (`references/worktree.md` beside it); before a push, read phase 1 of the
-pr-lifecycle skill (`.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md`), and before
-opening, describing, answering, watching or marking ready a pull request, after a push to it, and
-before its merge where that is yours, read that skill's phase for the step; when a gate refuses,
-read the gates skill (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`).
+Before a commit or a push, and when one is refused, warned about, stuck or cut off, on GitHub too,
+read the commit-and-push skill (`.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md`)
+and the page that its table names for your case; before opening, describing, answering, watching or
+marking ready a pull request, after a push to it, and before its merge where that is yours, read the
+phase for the step in the pr-lifecycle skill
+(`.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md`).
 
 Read whole and write with the source open. Report exact commit ids, paths and quoted lines, so
 the coordinator can read your work against its sources before it is relied on. Say plainly what
@@ -171,7 +177,7 @@ read, and before you hand back, append an entry to your progress log, opening wi
 `date -u`, from which a successor holding only the files could continue: what is written and where;
 each decision made that is not yet on a page, with its reason; each reading of the owner's words you
 rely on; anything told by message and not yet carried into a page; what remains, in order. Leave out
-any words of the owner that he keeps off the repository, and say that you did. Write analysis to its
+any words of the owner that they keep off the repository, and say that you did. Write analysis to its
 page before anything is built from it.
 
 <!-- component: behaviours/unfinished-work -->

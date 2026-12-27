@@ -12,11 +12,6 @@ rule:appetite-raised a plan:Rule ;
   rdfs:comment "Compares the appetite of each strategic plan with the one that the main branch has for it." ;
   sh:severity sh:Violation .
 
-rule:appetite-reached a plan:Rule ;
-  dcterms:identifier "01a2ae9d-fa6c-77e8-b938-454a408e2b82" ;
-  rdfs:comment "Compares the number of delivery plans started for an active strategic plan with its appetite, where each of them has ended." ;
-  sh:severity sh:Violation .
-
 rule:cap-active-initiatives a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6c-723f-91c4-22f553013936" ;
   rdfs:comment "Counts the active initiatives over every repository read." ;
@@ -102,7 +97,7 @@ rule:cap-yielded a plan:Rule ;
 
 rule:new-work-while-yielded a plan:Rule ;
   dcterms:identifier "01a2b0b5-074b-7afb-9c3b-026cbf02d0ff" ;
-  rdfs:comment "Looks for a delivery plan that has yielded, for each one of new work that is live in the same strategic plan, or that was not live on the main branch and has a place that the other could take." ;
+  rdfs:comment "Looks for a delivery plan that has yielded, for each one of new work that is live in the same strategic plan, or that was not live on the main branch and has a place that the other could take. It passes over one that conflicts with another live plan, since that one cannot take a place." ;
   plan:meansState plan:live , plan:yielded ;
   sh:severity sh:Violation .
 [] a owl:Axiom ; owl:annotatedSource rule:new-work-while-yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;

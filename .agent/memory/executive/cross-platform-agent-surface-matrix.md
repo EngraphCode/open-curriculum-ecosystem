@@ -31,7 +31,7 @@ evidenced platform limit justifies divergence.
 | Surface | Ratified local-CLI target | Wired and proven in this repository |
 | --- | --- | --- |
 | Identity | Native `sessionStart` adapter returns honest Copilot identity through `additionalContext` | **No** — canonical identity types and persistence do not yet admit Copilot |
-| Deliberate team join | Native bootstrap is useful alone and creates no shared coordination state; any working session, quick-start included, must register a bounded active claim before its first edit under the always-loaded [`register-active-areas-at-session-open`](../../rules/register-active-areas-at-session-open.md) rule, whichever start-right skill ran; `start-right-team` adds only *continuous* team participation — heartbeat emission, the all-channels watcher, and the handoff/retirement lifecycle | **No** — no Copilot launcher or joined/non-joined proof |
+| Deliberate team join | Native bootstrap is useful alone and creates no shared coordination state; any working session, quick-start included, must register a bounded active claim before its first edit under the [page on claims and identity](../../skills/start-right/references/claims-and-identity.md), whichever start-right skill ran; `start-right-team` adds only *continuous* team participation — heartbeat emission, the all-channels watcher, and the handoff/retirement lifecycle | **No** — no Copilot launcher or joined/non-joined proof |
 | Repo instructions | `.github/copilot-instructions.md` imports `AGENT.md`, giving local and cloud Copilot the full canonical rule set | **Partial** — the file links to `AGENT.md`; validated native import and parity proof remain targets |
 | Path-scoped instructions | Generated `.github/instructions/**/*.instructions.md` projections, each with an explicit `cloud-shared` or `cloud-excluded` intent and, where excluded, the documented `excludeAgent: "cloud-agent"` frontmatter — see the `excludeAgent` note below for what that does and does not achieve | **No** |
 | Skills | Use `.agents/skills/` under documented `.github/skills` → `.agents/skills` → `.claude/skills` first-found precedence | **Partial** — the portable wrappers exist; clean local Copilot CLI discovery/invocation is not yet an acceptance gate |
@@ -202,7 +202,7 @@ declaration set yet. Dated observations already on record:
   independently corroborated by the event-driven-wake inquiry,
   `agent-tools-operational-criticality-event-driven-wake-inquiry-2026-08-01.md`).
   The operational procedure lives in
-  [`use-monitor-for-event-driven-wake` § Codex active-turn alert](../../rules/use-monitor-for-event-driven-wake.md#codex-notify-session-relay).
+  [the page on the comms watcher, § Codex NOTIFY](../../reference/comms-watch-mechanism.md#codex-notify-session-relay).
 - **Claude Code 2.1.220 — `NOTIFY`: certified for the armed-Monitor
   path** (observed first-hand 2026-07-30 at the receiving implementer
   seat Possum weaves Midnight; external observers the sitting Directors
@@ -212,8 +212,7 @@ declaration set yet. Dated observations already on record:
   06:11:57Z) woke the receiving seat's reasoning loop through the
   canonical `comms watch` running under the Monitor primitive, with no
   manual poll and no user prompt — the host acceptance test named in
-  [`use-monitor-for-event-driven-wake`](../../rules/use-monitor-for-event-driven-wake.md)
-  §"The liveness class this rule owns". The external observation is the
+  [the page on the comms watcher](../../reference/comms-watch-mechanism.md#notification-path-verification). The external observation is the
   Director-received content-bearing reply
   `640d0a82-3a72-4a79-a935-72d4fd1f4019` at 06:12:30Z (+33 s; per
   PDR-133 §6 instrument 2 a content-engaging reply certifies the whole
@@ -246,7 +245,7 @@ declaration set yet. Dated observations already on record:
   **substituting proxy, a named requirement of Claude Code seats' team
   participation**: the ACK-REQUESTED absorption-ack convention plus the
   outstanding-challenge read in
-  [`directed-routing-requires-absorption-ack`](../../rules/directed-routing-requires-absorption-ack.md)
+  [`team-cadence`](../../skills/start-right/references/team-cadence.md), "Answer what was sent to you"
   (MCP-393 owns the durable cure; its slice B adds the mechanical read
   surface). Residual exposure, both halves named: the proxy detects
   absorption-absence at its threshold but cannot wake the seat; and it

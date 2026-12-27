@@ -68,7 +68,7 @@ Mechanically:
   its own stamp; each caught the other's — the cross-check between two
   seats reading each other's records was the instrument.
 - **Exit codes** run bare on their own line, echo on the next line, no pipe
-  anywhere on the line ([`exit-codes-in-band-never-piped`](../../../rules/exit-codes-in-band-never-piped.md)
+  anywhere on the line ([`exit-codes-in-band-never-piped`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/exit-codes-in-band-never-piped.md)
   is the rule surface; the pattern here is why it must bite at COMPOSE time).
 - **Filters** are built from one observed row of the surface being filtered,
   never from memory of the schema or an assumed baseline.
@@ -98,7 +98,7 @@ toward an action-time gate.
   — the claim-construction sibling: that pattern governs whether an
   observation supports a claim; this one governs whether a value was ever
   observed at all.
-- [`exit-codes-in-band-never-piped`](../../../rules/exit-codes-in-band-never-piped.md)
+- [`exit-codes-in-band-never-piped`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/exit-codes-in-band-never-piped.md)
   — the rule surface for the exit-code instance.
-- [`verify-dont-trust`](../../../rules/verify-dont-trust.md) §Name the
+- [`verify-dont-trust`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/verify-dont-trust.md) §Name the
   Instrument — the durable-surface gate this pattern feeds.

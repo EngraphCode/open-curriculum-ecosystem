@@ -51,4 +51,4 @@ Pre-commit hooks that enforce all gates pass will block RED-phase commits. RED
 and GREEN therefore land in one commit, with every hook running
 ([`testing-strategy.md` § Rules](../../../directives/testing-strategy.md#rules)).
 The hooks are never skipped to commit a RED
-([`no-verify-requires-fresh-authorisation`](../../../rules/no-verify-requires-fresh-authorisation.md)).
+([`no-verify-requires-fresh-authorisation`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/no-verify-requires-fresh-authorisation.md)).

@@ -29,7 +29,7 @@ owner-named reformulation.
 
 - **2026-12-24** (the owner approved the principle that a second consumer makes a
   refactor due, and that this record be brought into line with it): **wording only.**
-  Surface 2 governs how open a shape is, and `consolidate-at-second-consumer` governs
+  Surface 2 governs how open a shape is, and the principle of the second consumer governs
   when a refactor is due. The earlier words said that a second instance forces the
   decomposition, and that the rule governs when to extract, which read as if code
   could not be factored out before one.
@@ -203,7 +203,7 @@ optional surface).
 **Cure**: the closed-shape rule. Author the closed shape that the
 known instances need. The configurable / extensible surface is
 deferred until a real second instance needs it
-(see also the `consolidate-at-second-consumer` discipline;
+(see also the principle that a second consumer makes a refactor due;
 two is not three; speculative configurability is not consolidation).
 
 The landing of this PDR requires the rule sibling for this surface
@@ -357,7 +357,7 @@ authored at host-specific shapes only as evidence forces them.
   Surface 3 and Surface 4 cures. Their active layer is a clause on
   the host's existing authoring-time check, not a new rule file
   (rule-vs-clause routing; always-loaded directive budget).
-- Replace consolidate-at-second-consumer. The second-consumer rule
+- Replace the principle of the second consumer. That principle
   governs *when a refactor is due*; design-optionality governs *how
   open a shape is*. They compose; they do not substitute.
 

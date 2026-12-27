@@ -8,9 +8,7 @@ thread record, and any active plan have been checked for owner-direction
 landing notes or explicit hold-state. Some legitimate slices become visible
 there before a claim or comms event exists.
 
-Apply the
-[`register-active-areas-at-session-open`](../../../../.agent/rules/register-active-areas-at-session-open.md)
-rule before any edit: enumerate the areas you intend to touch, register
+Before any edit, enumerate the areas you intend to touch, register
 your own active claim through the collaboration-state helper when available,
 and leave an artefact proving the registry was
 consulted. When the session is playing a named coordination role
@@ -20,20 +18,36 @@ the registry; the vocabulary is open and honest-by-convention. If no
 entries other than your own exist and the comms log shows no live peer,
 the session is solo: record your claim, read the registry and the log once
 more straight after recording it (seats opened at the same moment see each
-other only then), and proceed without broadcasts
-(`use-agent-comms-log` §Scale ceremony to the audience; bootstrap fast-path).
+other only then), and proceed without broadcasts.
 The solo test and what follows from it are stated once, in
 [`choosing-the-mode.md`](choosing-the-mode.md); a seat making a thorough start applies the same test.
+
+Three moments are missed most. A session that began by only reading records its claim before the first edit
+too: a review turns into edits, and nobody else can see that the files are taken. A new worktree and its claim
+are one step. Work that grows past the claim widens it before that edit. Take a chain of small requests as work
+from the first of them: ground yourself and record your claim then, however small it is.
+
+An area is a path, a plan, a decision record, a workspace or a git surface. Find yours from the landing target
+and the plan that it names, and not from memory; slightly too wide is better than too narrow. Change claims and
+other shared JSON only by their command, or by a small edit where there is none, and never write the whole file.
+When the human engineer closes a claim in an agent's place, write that closure by hand with the kind
+`owner_forced`, and cite their direction: `claims close` records only `explicit`.
+
 On overlap, consult the shared communication log and any
 open decision-thread and escalation files before deciding whether to
 proceed, ping, append a decision thread, request a sidebar, record a
 joint decision, open or close an escalation, or ask the owner (in a
 team with a Coordinator, every other seat takes an escalation or a question for the
-owner to its Coordinator, as
-[`route-blocks-and-questions-to-coordinator`](../../../../.agent/rules/route-blocks-and-questions-to-coordinator.md)
-says). A seat whose live peers can all
-be messaged directly opens its claim with `--direct-messaging`, in place of a live watcher
-([`comms-all-channels-watcher`](../../../../.agent/rules/comms-all-channels-watcher.md)).
+owner to its Coordinator).
+
+An overlap is weighed, and is no lock. Go on with care where the parts do not touch; send a message for a plain question; open a
+conversation where both must keep to the answer; escalate when you cannot agree. The holder of a claim is the authority on the state
+of its lane, and where its branch holds the mend already, no second session works on it. Shared records may be written whoever claims
+them. A clean look is a snapshot: announce a sweep before it starts, and look again just before you act. A claim counts for four hours
+from its last heartbeat unless it says otherwise.
+
+ A seat whose live peers can all
+be messaged directly opens its claim with `--direct-messaging`, in place of a live watcher.
 
 With your first records commit in this repository, on the branch of your work, put yourself
 in the identity table of each thread whose work you do, also in passing; to read a record or
@@ -92,7 +106,11 @@ developer context, but the preflight command remains the correctness check.
 A session's prefix lasts and its name can change. Where the two do not agree in a record or a
 message, say so there or in your hand-back, change no row for it, and go on; the work is the
 prefix's. For a session that is gone and has no id, cite the prefix and not the name.
+Where two live sessions share a first name, everybody writes the full names.
 
-Before staging or committing, which a Coordinator leaves to a delegate, use the always-active commit skill. Commit in a
+Call another agent "they" on every surface, unless that agent has itself declared other pronouns. Keep a
+declaration where later sessions see it, and mend a wrong pronoun wherever you find it.
+
+Before staging or committing, which a Coordinator leaves to a delegate, use the always-active commit-and-push skill. Commit in a
 worktree: the primary checkout stays on the default branch, and the hook refuses
 a commit there.

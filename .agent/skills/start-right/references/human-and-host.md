@@ -2,19 +2,20 @@
 
 Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this in the cases that step 7 of the reading order names.
 
+Before you start several agents for one question, go through "Start a Fleet" in `.agent/sub-agents/roles-and-agents.md`
+too.
+
 ## 6a. Collaborating human (resolve, don't assume)
 
 Nothing in a session may assume who the human collaborator is — the
 estate serves any user on any machine (`principles.md` §Any User, Any
 Machine). Resolve the collaborating human at session open,
-derive-first per
-[`read-before-asking`](../../../rules/read-before-asking.md), with
+from what can be read before you ask, with
 `git config user.name` and `git config user.email`, each in a call of its own.
 
 1. **Local git identity is the default answer** — zero interaction
    cost and present in every checkout. It resolves nothing when it
-   names a bot or shared credential (see
-   [`identify-as-agent-under-shared-credentials`](../../../rules/identify-as-agent-under-shared-credentials.md));
+   names a bot or shared credential;
    and it is config, not authentication, so treat it as a default,
    never proof.
 2. **A per-user-authenticated service is the authoritative
@@ -38,23 +39,26 @@ Run the commands of your platform, each in a call of its own:
 
 | Reading | macOS | Linux |
 | --- | --- | --- |
-| Load averages | `uptime` | `uptime` |
-| Core count, to compare them with | `sysctl -n hw.ncpu` | `nproc` |
-| Swap | `sysctl vm.swapusage` | `free -m` |
+| Load averages, against the core count | not a signal | `uptime` and `nproc` |
+| Swap | not a signal | `free -m` |
 | CPU idle and memory used | `top -l 1 -n 0` | not needed |
 | Memory pressure | `memory_pressure` | not needed |
 
-A load average well above the core count, or heavy swap, is a
-stop-and-surface signal before work starts — a starved host corrupts
+Overload is a
+stop-and-surface signal before you run a build, a test or a gate yourself or start several agents — a starved host corrupts
 gate timings, watcher deadlines, and experiment results, and the cause
-may be leaked processes from an earlier session (see
-[`no-unbounded-host-load`](../../../rules/no-unbounded-host-load.md)).
+may be leaked processes from an earlier session.
 
-**Read the signal correctly for your platform.** The load-avg-vs-cores +
-swap-used reading above is Linux-shaped and **over-reads on macOS** (a healthy
+- **Take the reading fresh,** by the instrument, and let it end before the work starts or a message states it. Never use a number
+  from a note. Before heavy work beside others', take two low readings half a minute apart, and read again after it.
+- **Do not load the computer to provoke a fault:** provoke it inside the process, with an injected clock, scheduler or delay. Load that
+  is truly needed is short, of low priority, leaves cores free, and is announced with its purpose and its end. Fourteen endless loops
+  once held every core for seven hours, and every session with them.
+
+**Read the signal correctly for your platform.** Load average against cores, and swap,
+are Linux signals and **over-read on macOS** (a healthy
 Mac sits above core count with a large swap-"used"). On macOS the saturation
 signal is a **low CPU idle %** (`top -l 1 -n 0`) and a **yellow/red memory-pressure
 colour** (`memory_pressure`), not load-avg or swap; and in a busy multi-agent
 window, watcher drain-step deaths are comms-volume cost, not host starvation.
-Owner-evidenced 2026-06-28; the reasoning is in
-[`no-unbounded-host-load`](../../../rules/no-unbounded-host-load.md) §4.
+Owner-evidenced 2026-06-28.

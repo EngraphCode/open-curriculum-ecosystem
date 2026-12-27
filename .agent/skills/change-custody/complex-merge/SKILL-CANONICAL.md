@@ -30,7 +30,7 @@ Load [`references/complex-merge.md`](references/complex-merge.md) and enforce it
 
 1. Read [`references/complex-merge.md`](references/complex-merge.md).
 2. Resolve and read the referenced documents:
-   - `.agent/rules/pre-merge-divergence-analysis.md`
+   - [before a merge commit](../commit-and-push/references/before-a-merge-commit.md)
    - `.agent/reference/pre-merge-analysis.md`
    - [`semantic-merge` skill](../semantic-merge/SKILL-CANONICAL.md) — MANDATORY for any
      diverged agent memory/state file in the set (`field-notes.md`, `repo-continuity.md`, thread
@@ -40,7 +40,7 @@ Load [`references/complex-merge.md`](references/complex-merge.md) and enforce it
      Where the set is a STACK of pull requests over the same continuity files, no merge
      order lands the later ones unchanged: preserve each PR's accepted outcome, prove
      custody, and rebuild the story as one change on fresh `main`
-     (`pre-merge-divergence-analysis` §stacked pull requests).
+     ([before a merge commit](../commit-and-push/references/before-a-merge-commit.md)).
 3. Execute the 7-phase process from the shared workflow:
    - Phase 1: Measure divergence
    - Phase 2: Identify all conflicts (text and structural)

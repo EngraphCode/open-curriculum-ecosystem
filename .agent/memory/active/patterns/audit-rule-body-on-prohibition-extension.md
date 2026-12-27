@@ -4,7 +4,7 @@ polarity: pattern
 use_this_when: Adding a new "X is forbidden" / "X must not appear" / "do not Y" clause to an existing rule, ADR, governance doc, or directive
 category: agent
 layer: general
-proven_in: .agent/rules/no-moving-targets-in-permanent-docs.md
+proven_in: the rule against moving targets in permanent documents, 2026-05-06
 proven_date: 2026-05-06
 barrier:
   broadly_applicable: true
@@ -59,7 +59,7 @@ prohibition:
 ## Worked Instance
 
 2026-05-06, Hidden Slipping Moth session. Extended
-`no-moving-targets-in-permanent-docs.md` with a new "Citation
+the rule against moving targets in permanent documents with a new "Citation
 Directionality: Permanent → Ephemeral Is Forbidden" section. The
 rule's own `## Source Landing` footer at file end already read
 `WS4 of doctrine-enforcement-quick-wins.plan (2026-05-04)` —

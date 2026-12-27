@@ -30,7 +30,7 @@ Coordinate, do not patch: post the exact failing locations to the owning
 agent and wait event-driven for their atomic cycle to heal the tree.
 Patching their in-flight work is a collision. Multi-developer /
 shared-checkout territory (F-83). Sibling:
-[`respect-active-agent-claims`](../../../rules/respect-active-agent-claims.md).
+[`respect-active-agent-claims`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/respect-active-agent-claims.md).
 
 ## The gate's scope is settled — do not propose narrowing it
 

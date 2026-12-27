@@ -17,6 +17,7 @@
 
 import { join } from 'node:path';
 
+import { PERMANENT_RECORD_ROOTS } from '../collaboration-state/provenance/permanent-record-roots.js';
 import {
   collectKnownEventIds,
   runProvenanceCheck,
@@ -31,18 +32,7 @@ const eventDirs = [
   join(repoRoot, '.agent/state/collaboration/comms'),
   join(repoRoot, '.agent/state/collaboration/comms-archive'),
 ];
-const docRoots = [
-  join(repoRoot, 'docs/architecture/architectural-decisions'),
-  join(repoRoot, '.agent/practice-core/decision-records'),
-  join(repoRoot, '.agent/memory/active/patterns'),
-  // Governance docs — PDR-094 Invariant 3 names "a decision record, a pattern, a
-  // governance doc". Rules and directives govern agent behaviour and cite events
-  // as worked-instance evidence, so they are in scope (an adversarial sweep found
-  // three such citations that the ADR-199 §4 "ADRs/PDRs/patterns" wording missed;
-  // ADR-199's scan-scope wording is amended to match in WS7 Phase 3).
-  join(repoRoot, '.agent/rules'),
-  join(repoRoot, '.agent/directives'),
-];
+const docRoots = PERMANENT_RECORD_ROOTS.map((root) => join(repoRoot, root));
 const digestPath = join(repoRoot, '.agent/reference/comms-cited-events.md');
 
 const io = createNodeProvenanceScanIo();

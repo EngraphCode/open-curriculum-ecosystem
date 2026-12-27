@@ -62,6 +62,6 @@ control — that boundary lives in the sibling pattern. Here "crosswalk" is the
 
 - [`derive-controlled-surface-from-authoritative-data.md`](derive-controlled-surface-from-authoritative-data.md)
   — the sibling that bounds when a built crosswalk is ever legitimate.
-- [`.agent/rules/no-tombstones-for-removed-ideas.md`](../../../rules/no-tombstones-for-removed-ideas.md)
+- The skill [`one-home`](../../../skills/knowledge/one-home/SKILL-CANONICAL.md), "A text that is no longer true"
   — governs the prose left behind by the supersession notes: state the surviving
   design positively.

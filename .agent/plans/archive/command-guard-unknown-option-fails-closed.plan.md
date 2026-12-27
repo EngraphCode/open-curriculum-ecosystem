@@ -46,7 +46,7 @@ option in `GIT_GLOBAL_OPTIONS_WITH_ARGUMENT` or `GIT_GLOBAL_OPTIONS_WITHOUT_ARGU
 (`agent-tools/src/shell/git-global-options.ts`) as git does. It reads an option in neither both
 with and without the next word as its value, and the guard refuses the invocation when either
 reading matches. This is the cure the rule
-[`hook-policy-substring-discipline`](../../rules/hook-policy-substring-discipline.md) states.
+[`hook-policy-substring-discipline`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/hook-policy-substring-discipline.md) states.
 An invocation whose `-c` or `--config-env` sets an `alias.`, `include.` or `includeIf.` key is
 refused whatever it names, because an alias can rename a guarded subcommand.
 

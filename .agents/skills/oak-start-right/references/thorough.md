@@ -15,13 +15,12 @@ Enforce this file's directives in the current session before substantial work. I
    active-claim, shared-comms, active-plan, and git-state checks with a
    smaller directive-only subset.
 3. Resolve referenced directories through their indexes instead of copying
-   their inventories into this skill. In particular, use `RULES_INDEX.md` for
-   the rules and the relevant thread record for thread
+   their inventories into this skill. In particular, use the relevant thread record for thread
    state.
 4. Convert the workflow content into active commitments for this session:
-   - let the hooks run the quality gates, and read and cure a refusal through the `gates` skill;
+   - let the hooks run the quality gates, and read and cure a refusal through the `commit-and-push` skill;
    - read the foundation again at each step back of the plan you work under;
-   - enforce reviewer invocation discipline per `invoke-code-experts`;
+   - have each change that is not trivial reviewed, as §Sub-agent Reviews says;
    - check live claims, comms, and git state before edits or a commit.
 5. Post a concise grounding summary to the user that confirms the thorough
    workflow is active.
@@ -51,11 +50,6 @@ Read and internalise these documents:
 A compaction keeps none of these documents: a thorough start invoked after one reads them again, and a
 summary of a directive is never read in its place.
 
-For Codex or any other platform that does not auto-load canonical
-rules, read every canonical `.agent/rules/*.md` file listed in
-`RULES_INDEX.md` before substantive work. Treat `RULES_INDEX.md` as the live
-inventory rather than copying the rule list here.
-
 Thorough grounding extends the core's grounding. Also apply the core's §Live state (operational memory) and §Live branch state, and `human-and-host.md` §Collaborating human (resolve, don't assume) so the touched thread record,
 active claims, shared comms, decision/escalation state, active plans,
 git status/log, and the resolved human collaborator are part of the same
@@ -64,21 +58,18 @@ grounding pass.
 ## Active-Claims Registry
 
 Before any edit, read `.agent/state/collaboration/active-claims.json` and
-apply the [`register-active-areas-at-session-open`](../../../../.agent/rules/register-active-areas-at-session-open.md)
-rule. Also scan `.agent/state/collaboration/shared-comms-log.md`, any open
+list the areas that you intend to touch. Also scan `.agent/state/collaboration/shared-comms-log.md`, any open
 `.agent/state/collaboration/conversations/*.json` files, and any active
 `.agent/state/collaboration/escalations/*.json` files for the thread
 or areas you will touch. Bootstrap fast-path: if no entries other than
 your own exist and the comms log shows no live peer, the session is solo:
-record your claim and proceed without broadcasts (`use-agent-comms-log`
-§Scale ceremony to the audience).
+record your claim and proceed without broadcasts.
 On overlap, consult the generated log and decision
 threads before deciding how to coordinate (proceed with caution, ping,
 append/open a decision thread, request a sidebar, record a joint
 decision, open or close an escalation, or ask the owner; in a team with a
 Coordinator, every other seat takes an escalation or a question for the owner to its
-Coordinator, as [`route-blocks-and-questions-to-coordinator`](../../../../.agent/rules/route-blocks-and-questions-to-coordinator.md)
-says). Then register
+Coordinator). Then register
 your own claim covering the areas you intend to touch, using the
 collaboration-state helper when available.
 
@@ -105,7 +96,7 @@ Codex sessions with `CODEX_THREAD_ID` available must use the derived
 `SessionStart` hooks may inject the same block as developer context, but the
 preflight command remains the correctness check.
 
-Before staging or committing, use the always-active commit skill. Commit in a
+Before staging or committing, use the always-active commit-and-push skill. Commit in a
 worktree: the primary checkout stays on the default branch, and the hook refuses
 a commit there.
 
@@ -183,7 +174,7 @@ Work leaves behind it, where it applies, and a plan does not repeat it:
 
 ## Sub-agent Reviews
 
-Invoke sub-agent reviewers per the `invoke-code-experts` rule after making changes. The rule contains the full invocation matrix, timing tiers, quick-triage checklist, worked examples, and copy/paste-ready platform-specific invocation examples.
+After a change that is not trivial, have it reviewed: `code-expert` first, which says who else is needed. In a team with a Coordinator, ask the Coordinator to start the reviewers. Which reviewer fits which change, and when, is in `.agent/memory/executive/invoke-code-experts.md`.
 
 ## Quality Gates
 
@@ -194,9 +185,9 @@ gates on a pull request that changes only Markdown (ADR-121). Never run
 them by hand beside the hooks (owner, 2026-09-14, verbatim: "the commit
 triggers the gates, there is no point and a fair amount of cost running the
 gates separately as well, never, ever do that"). The sequence is the
-[gates skill](../../../../.agent/skills/change-custody/gates/SKILL-CANONICAL.md): `pnpm check`
-unrolled one leg per line, then the host's gates outside it; read a failure
-there. Caching details are in @docs/engineering/build-system.md.
+`check` script of the root `package.json`. How a refusal is mended is in the
+[commit-and-push skill](../../../../.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md).
+Caching details are in @docs/engineering/build-system.md.
 
 Practice health, informational and never a gate:
 

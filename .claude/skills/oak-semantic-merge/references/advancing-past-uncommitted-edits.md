@@ -5,20 +5,19 @@ Part of [the `semantic-merge` skill](../SKILL.md). Read this when uncommitted me
 ## Mechanics that respect the repo rules
 
 Do not reach for `git stash`, `git reset`, or `git checkout -- <file>` to clear the working
-tree here: `never-use-git-to-remove-work` forbids all three while the tree holds uncommitted
-work, whatever the purpose. What to do instead depends on whose checkout holds the edits.
+tree here: none of the three is run, whatever the purpose, since what they overwrite was never
+in git and nothing gets it back. What to do instead depends on whose checkout holds the edits.
 
 **A worktree in which you alone run git**, on the branch the edits belong on: commit them
 there, then `git merge --no-commit --no-ff origin/<base>`, which stops before the commit even
 where git finds no conflict. Conflict markers show only the entries git could not combine:
 resolve those as a concept union, review the whole of every memory file that both sides changed,
-then commit (`commit`, `references/merge.md`). This is the path that surfaces the divergence for
+then commit (`commit-and-push`, `references/before-a-merge-commit.md`). This is the path that surfaces the divergence for
 hand-merge rather than hiding it behind a silent auto-merge. The
-coordination worktree is this case for the one seat that runs git in it
-(`coordination-branch-rotation` clause 5).
+coordination worktree is this case for the one seat that runs git in it.
 
 **The primary checkout, or any other that seats share:** never switch its branch or start a
-merge in it (`worktree-hygiene` §5). Carry the edits as a patch to the worktree that holds the
+merge in it. Carry the edits as a patch to the worktree that holds the
 branch they belong on:
 
 ```bash
@@ -38,5 +37,5 @@ git apply --3way <patch>                      # in the worktree
 - Before the commit, read every removed line of `git diff HEAD -- <paths>` in the worktree. Each
   must be a removal that the edits meant.
 
-The edits also stay where they were. Once they have landed, the standing grant in
-`never-use-git-to-remove-work` says how a proven path is cleared.
+The edits also stay where they were. Once they have landed, [the standing
+grant](../../../../.agent/skills/change-custody/commit-and-push/references/when-files-move-or-go.md#to-clear-a-path-that-the-default-branch-already-holds) says how a proven path is cleared.

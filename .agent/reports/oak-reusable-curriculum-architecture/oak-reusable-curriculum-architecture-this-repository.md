@@ -817,7 +817,7 @@ This repository's part is complete when:
 
 - [Decision principles](../../../.agent/directives/principles.md)
 - [Graph doctrine](../../../.agent/skills-under-assessment/working-with-graphs/SKILL-CANONICAL.md)
-- [Verify data supports shape before building](../../../.agent/rules/verify-data-supports-shape-before-building.md)
+- [Verify data supports shape before building](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/verify-data-supports-shape-before-building.md)
 - [Bulk schema snapshot](../../../apps/oak-search-cli/bulk-downloads/schema.json)
 - [Bulk manifest](../../../apps/oak-search-cli/bulk-downloads/manifest.json)
 - [Bulk downloader](../../../apps/oak-search-cli/scripts/download-bulk.ts)

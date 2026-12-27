@@ -7,6 +7,7 @@ Part of [the `checkpoint` skill](../SKILL.md). Read this before any other act wh
 - **Start nothing:** no fleet, monitor or subagent. After "prepare for compaction", this ends when the compaction lands. After the push already in flight, do no outward act of your own: no reply to a reviewer, comment, description edit or review request. Answer the owner's questions; they lift nothing.
 - **Only the owner lifts a stop, a pause or a freeze.** A `start-right` that the owner calls lifts it, unless the owner says that it stays. Your own lifts nothing.
 - **A pause stops every process you started,** reviewers too. Read the task list and the agent list as well as the process table.
+- **A pause closes no claim.** Keep yours, with a handover record where work is under way that says who paused you and when.
 
 **Before a compaction:**
 

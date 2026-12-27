@@ -37,7 +37,7 @@ keyed on it. For a build-tool bump the proof is the task input sets from
 change what every task hashes while the build stays green.
 
 A change to what a production SDK collects or sends is classified under
-[`production-change-sign-off`](../../../../.agent/rules/production-change-sign-off.md)
+[Production Change Sign-Off](../../../../docs/engineering/production-change-sign-off.md)
 before its pull request is marked ready, however small the version step. A
 privacy or redaction claim about such a change is tested on the emitted
 payload with a real value in it; resolved options do not show what is sent.
@@ -64,7 +64,7 @@ vocabulary until the run is warning-free, then **prove the gate still
 fires**: plant a violation the gate must catch, watch it go red, restore
 byte-exact. If the probe reveals the gate was ALREADY dead before the bump,
 the pass may not close on a quiet note — a dead gate behind a green
-aggregate is the exact hole the never-disable-checks doctrine names. Either
+aggregate lets every fault of its kind through unseen. Either
 fix the blindness in-lane when the cure is mechanical and introduces no new
 decisions (wire it, re-probe red, keep it blocking), or escalate it as a
 dedicated, owner-visible remediation item (a decision-register entry or

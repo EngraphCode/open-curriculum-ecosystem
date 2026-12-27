@@ -126,7 +126,7 @@ checkpoints:
     # `after first work plan`: When the first work plan has ended.
     # `tripwire`: When a stopping criterion of the plan is met.
     # `midpoint`: Between the two stages or, in a plan of one stage and more than one work plan, after the work plan that it names.
-    # `before pull request`: When a pull request is ready, and before it opens.
+    # `before pull request`: When all the work of a pull request is there, and before it is marked ready.
     when:
     # The work plan after which the work stops: the first one or, in a plan of one stage, the one whose end is the midpoint.
     # A checkpoint has one `after` at most.
@@ -204,7 +204,7 @@ agreed:
   # The version of what was agreed to: the plan as it stood, without its `state` and its `requests`. Write `new` when the human engineer has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
   # `agreed` has one `version`: that of what was agreed to.
   version:
-# Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one.
+# Each request of the human engineer's that this plan answers, by its `id` in the register of requests. Write none of its words here. The agreement does not cover this field, so a request that is found later is added without a new one. Nor does the version of a job card, which stays the same card.
 # Such as `- request: ...`.
 requests:
   - id: new

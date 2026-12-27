@@ -54,7 +54,7 @@ Then route by domain:
    scripts, external input at a trust boundary, or a dependency upgrade with
    a security bearing -> `security-expert`
 2. The reviewer estate: sub-agent templates, platform adapters, the
-   reviewer-invocation rule, skills, or the platform entry points ->
+   reviewer catalogue, skills, or the platform entry points ->
    `subagent-architect`
 3. Plans marked decision-complete, 3+ agents, asserted blocking
    relationships, a third-party vendor integration, or technology
@@ -139,8 +139,8 @@ boundaries and structure. When two generalists give opposite *lens-correct*
 verdicts, the conflict usually lives in the governing ADR/PDR, not the
 reviewers: amend the decision record to the position the evidence supports
 (where that decides something new in an ADR, the human engineer's word comes
-first: `documentation-hygiene` §6; a PDR changes on the terms of PDR-003 and PDR-104), then re-review against it. An always-applied Practice rule outranks any
-reviewer verdict (`rules-have-no-exceptions`). And when opposing verdicts can be settled by a
+first; a PDR changes on the terms of PDR-003 and PDR-104), then re-review against it. An always-applied Practice rule outranks any
+reviewer verdict. And when opposing verdicts can be settled by a
 cheap first-hand check, run the check before adjudicating — reviewer
 contradiction is a gift (a 2026-07-02 panel's opposite claims about an
 exported function were settled by one direct read of the source).
@@ -299,15 +299,15 @@ Brief-construction disciplines (per PDR-015 reviewer authority):
   findings the owner's own settlement would surface.
 - **The dispatch names the governing doctrine; the reviewer cites what it
   read.** At sites with house doctrine (type predicates →
-  `validation-strategy.md`; Result vs throw → `use-result-pattern`; and so
+  `validation-strategy.md`; Result vs throw → ADR-088; and so
   on), a dispatch that omits the governing doctrine invites an approval of the
   common idiom over the repo's own decision — an OCE code-expert approved a
   "fix" that broke OCE's type-guard decision exactly because the
   dispatch never named it (2026-07-06). Grep the ADRs, PDRs, rules and
   directives for the flagged construct while composing the brief, name what
   governs, and require the reviewer's verdict to cite the doctrine it read.
-  Absorb the verdict per `verify-dont-trust` §Rule (reviewer output is
-  evidence to test) — never adopt a load-bearing claim unverified.
+  The verdict is evidence to test: never adopt a load-bearing claim
+  unverified.
 - **Make the evidence shape cheap to verify.** A locator or verifier brief asks
   for each result as `path:line` with a short quoted fragment and, for a
   finding, the command and an output excerpt that shows it; then checking a
@@ -345,8 +345,7 @@ Brief-construction disciplines (per PDR-015 reviewer authority):
   will find, and on a gate a round's yield is not bounded by the size of its
   last push.
 - **Every reported item gets a decision before the work merges.** The owner's
-  words (2026-11-21; that they hold here is a seat's reading, in line with
-  `review-feedback-defaults-to-triage`): "Subagents DO NOT make decisions, they provide
+  words (2026-11-21; that they hold here is a seat's reading): "Subagents DO NOT make decisions, they provide
   information to be checked, you make decisions, and when you are unsure I
   make decisions"; "we don't wave away issues, if it's a 'won't fix' that is
   fine, with a reason". Each thing a subagent or side agent reports (an
@@ -448,7 +447,7 @@ in §This host's reviewers and triggers.
 | README/TSDoc/ADR/docs updates, documentation structure (SSOT/DRY/god-documents), or expected documentation drift | `docs-adr-expert` |
 | Significant authored prose whose readability matters | `prose-expert` (craft for any doc) |
 | Rendered UI, CSS, design tokens, React components | UI/Frontend cluster: `accessibility-expert`, `design-system-expert`, `react-component-expert` |
-| Sub-agent templates, platform adapters, the reviewer-invocation rule, skills, platform entry points | `subagent-architect` |
+| Sub-agent templates, platform adapters, this catalogue, skills, platform entry points | `subagent-architect` |
 
 Specialist on-demand (not standard roster -- situational trigger only):
 
@@ -477,6 +476,31 @@ play) follow in §This host's reviewers and triggers.
 
 **Test-only change**: Invoke `code-expert` + `test-expert` immediately.
 
+**What a reviewer returns is information to weigh, and never authority.** Check its precondition, and the human
+engineer's earlier rulings, at first hand before it reaches a record, a cure or them. Where a reviewer allows
+something that a directive forbids outright, read the directive's own sentence before you act on it.
+
+**Any change to a test**, alone or beside code: it gets a verdict from `test-expert` before its commit, and the
+commit message or the pull request records it. Tests against the testing directive have landed with every gate
+green.
+
+**A `/loop` cycle that starts implementers**: `code-expert` reviews the plan of the cycle before they start, and
+the result before the commit. Without that, every implementer builds the same mistake.
+
+- Start no implementer before the first review is back, and put its verdicts into their brief. Its own brief gives
+  the planned work, the files, the risk and the depth; for a feature it says what to narrow and which reviewers are
+  missing.
+- Reviewers that the plan names start together and at once, and `code-expert` still reads, for the architecture.
+  Where none is named, ask `code-expert` first which.
+- For a list of findings the reviewer says for each whether it is fixed now or split off, why, and in what order.
+  What is split off goes to the home that it names.
+- No finding leaves the work because the reviewer thinks that the tool is wrong: change the code that sets it off,
+  and never suppress the finding or weaken a test. The two exceptions are in
+  `docs/governance/sonar-disposition-policy.md`: CodeQL `js/missing-rate-limiting`, and Sonar S4036.
+- An agent that may not start others passes the review on, and it still happens.
+- Write a verdict into the record of the work when it arrives.
+- Whether one verdict before the merge is enough is the human engineer's to say.
+
 **Docs/ADR update**: Invoke `code-expert` + `docs-adr-expert` immediately. Add
 `prose-expert` when the readability of the authored prose matters (a long ADR,
 a narrative doc); `docs-adr-expert` reviews structure and accuracy, `prose-expert`
@@ -484,18 +508,20 @@ reviews craft.
 
 **Onboarding docs/path update**: Invoke `code-expert` + `docs-adr-expert` immediately. Add `onboarding-expert` when the change affects onboarding journeys (human and/or AI), `start-right` discoverability, or ADR progressive disclosure.
 
-**Significant documentation or Practice change**: Per the reviewer-invocation
-rule ([`invoke-code-experts`](../../rules/invoke-code-experts.md), the
-significant-change clause under its roster),
-significant doc/Practice changes always pair `docs-adr-expert` with `onboarding-expert`
-(both reviewers, in parallel) — neither alone covers the failure surface the other catches.
-"Significant" includes: any new ADR/PDR/governance doc/rule; any rename or restructure
-across permanent doctrine surfaces; any change to onboarding entry points
+**Significant documentation or Practice change**: Significant doc/Practice changes always pair `docs-adr-expert` with `onboarding-expert`
+(both reviewers, in parallel, before the work is complete) — neither alone covers the failure surface the other catches.
+"Significant" includes: doctrine added, removed, renamed or rewritten (an ADR, a PDR, a governance page); any
+rename or restructure across permanent doctrine surfaces; a command, skill, agent or reviewer renamed across
+files; any change to onboarding entry points
 (`README.md`, `CONTRIBUTING.md`, the platform entry files, `.agent/practice-index.md`).
+Not significant: a typing error, a change of front matter alone, a citation, a change of source alone whose
+pages are generated. In doubt it is.
+Each gets a brief for its own view. A missing or stale permanent page blocks; friction goes on the
+list of things to mend. If code changed too, `code-expert` reads as well.
 
 **Release go/no-go**: Invoke `release-readiness-expert` (on-demand, situational trigger).
 
-**Reviewer estate change** (sub-agent templates, platform adapters, the reviewer-invocation rule, skills, platform entry points): Invoke `code-expert` + `subagent-architect` immediately, plus the architecture persona whose lens covers Practice governance; a significant change also takes the `docs-adr-expert` and `onboarding-expert` pair above.
+**Reviewer estate change** (sub-agent templates, platform adapters, this catalogue, skills, platform entry points): Invoke `code-expert` + `subagent-architect` immediately, plus the architecture persona whose lens covers Practice governance; a significant change also takes the `docs-adr-expert` and `onboarding-expert` pair above.
 
 **UI/Frontend change**: Invoke `code-expert` + relevant UI/Frontend cluster specialist(s) immediately. Add an architecture reviewer when routes, navigation or layout composition change.
 
@@ -723,7 +749,7 @@ standing requirement, 2026-06-10):
 ## This host's reviewers and triggers
 
 The reviewers and triggers this host adds to the general layer above, for this
-host (OCE). This section is the home of the reviewer-invocation rule's triggers
+host (OCE). This section is the home of the triggers
 for this host.
 
 ### The voice reviewer (P20)

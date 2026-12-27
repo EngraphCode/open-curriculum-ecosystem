@@ -9,8 +9,8 @@
  * (`repo-check-files.ts` carries why); the contents are read from the working
  * tree.
  *
- * The shebang classification is closed, following the closed-shape rule
- * (`.agent/rules/closed-shape-design-optionality.md`). The first line, less a
+ * The shebang classification is closed: a form that nobody foresaw fails
+ * loudly and is never guessed at. The first line, less a
  * trailing carriage return, is matched exactly against the forms the tracked
  * files use (`SHEBANG_FORMS`), never parsed. Any other first line starting
  * `#!` fails the gate, and so does a non-shell form on a file whose path makes

@@ -149,6 +149,49 @@ describe('validateRuleProjections', () => {
     expect(empty.files.has('.claude/rules/_every-session.md')).toBe(true);
   });
 
+  it('accepts no rules where nothing is rendered, for an absent and an empty rules directory, touching nothing', async () => {
+    const whole = { issues: [], canonicalRuleCount: 0, written: [], removed: [] };
+    const absent = fakeProjectionRepo(new Map([['README.md', 'a repository without rules\n']]));
+    const empty = fakeProjectionRepo(
+      new Map([['README.md', 'a repository without rules\n']]),
+      new Map([['.agent/rules', { kind: 'files', files: [], stray: [] }]]),
+    );
+    for (const repo of [absent, empty]) {
+      const before = new Map(repo.files);
+      expect(await validateRuleProjections(false, repo)).toStrictEqual(whole);
+      expect(await validateRuleProjections(true, repo)).toStrictEqual(whole);
+      expect(repo.files).toStrictEqual(before);
+    }
+  });
+
+  it.each([
+    'RULES_INDEX.md',
+    '.claude/rules/_every-session.md',
+    '.claude/rules/README.txt',
+    '.agents/rules/alpha.md',
+  ])('refuses no rules while %s is left, and removes nothing', async (left) => {
+    const repo = fakeProjectionRepo(new Map([[left, 'left behind\n']]));
+    const refused = {
+      issues: ['.agent/rules: no such directory; refusing to regenerate the rule projections'],
+      canonicalRuleCount: 0,
+      written: [],
+      removed: [],
+    };
+    expect(await validateRuleProjections(false, repo)).toStrictEqual(refused);
+    expect(await validateRuleProjections(true, repo)).toStrictEqual(refused);
+    expect(repo.files.has(left)).toBe(true);
+  });
+
+  it('refuses no rules where a surface cannot be read', async () => {
+    const repo = fakeProjectionRepo(
+      new Map(),
+      new Map([['.claude/rules', { kind: 'unreadable', cause: 'EACCES: permission denied' }]]),
+    );
+    expect((await validateRuleProjections(true, repo)).issues).toStrictEqual([
+      '.agent/rules: no such directory; refusing to regenerate the rule projections',
+    ]);
+  });
+
   it('refuses a regular file on the canonical surface that is not a rule, touching nothing', async () => {
     const repo = bareRepo();
     await validateRuleProjections(true, repo);

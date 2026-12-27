@@ -166,7 +166,7 @@ Inputs the design step reads before it is written.
   (`.agent/research/agent-capacities-2026-09-09/report.md`), which designs experiments for
   revising a learning policy and for retiring a rule, and asks for an inconclusive outcome
   beside promote and kill.
-- The estate's rules for unattended seats (`.agent/rules/unattended-seats-never-prompt.md`),
+- The estate's limits for unattended seats (`.agent/reference/running-commands-writing-the-command.md`),
   and its standing doctrine on who decides a graduation and a merge (PDR-100, PDR-101, the
   merge step of the `pr-lifecycle` skill).
 

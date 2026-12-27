@@ -1,6 +1,6 @@
 ---
 name: oak-plan
-description: "Write a valid plan: vision, initiative, strategic, delivery or work plan, job card, or older *.plan.md node or runbook. Use when work needs a plan, or a plan or planning rule is revised, split or closed. Not for usefulness (user-value)."
+description: "Write or run a plan: vision, initiative, strategic, delivery or work plan, job card, or older *.plan.md node or runbook. Use when work needs a plan, or a plan or planning rule is run, revised, split or closed. Not for usefulness (user-value)."
 ---
 
 <!-- Generated from `.agent/skills/planning/plan/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -9,7 +9,7 @@ description: "Write a valid plan: vision, initiative, strategic, delivery or wor
 
 ## Applicability
 
-- **Use when**: work, a repair included, needs a plan before it starts; or a plan is changed, made live, full or ended.
+- **Use when**: work, a repair included, needs a plan first; or a plan is run, changed, made live, full or ended.
 - **Not for**: what a thing is good for, and to whom (`user-value`); what a thing must do or can promise (`specification`); tickets (`ticket-management`).
 - **Right looks like**: a new file that truly serves its parent or restores something, and from which a stranger to it can start; a changed plan that nowhere says the old thing; an ended plan that says how; or no file, and the reason told.
 - **Wrong looks like**: an initiative invented so that a job can have a file; a choice of design left to whoever builds.
@@ -31,7 +31,8 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 ## Before You Start
 
 - **Is anybody being harmed now?** Ending that comes before any plan. Whoever must approve a change to the live thing still does.
-- **New to the framework, or about to run the work under a plan?** Read [the planning ontology's page](../../../.agent/skills/planning/plan/references/planning-ontology.md): its first part for the one, its limits for the other.
+- **New to the framework?** Read the first part of [the planning ontology](../../../.agent/skills/planning/plan/references/planning-ontology.md).
+- **Running a plan?** Read [the page on it](../../../.agent/skills/planning/plan/references/running-a-plan.md).
 - **In another repository,** read its own rules first, in its `AGENTS.md` or `CLAUDE.md`: they decide whether you may write there, and how.
 - **Changing a term, a field, a limit, a check, a message or a template of the planning framework itself?** Plan that work like any other, and make the change by [its own page](../../../.agent/skills/planning/plan/references/changing-the-framework.md). What the owner set or agreed changes only on the owner's word.
 
@@ -41,14 +42,14 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 
 **A repair, an advisory or maintenance goes by [the page on upkeep](../../../.agent/skills/planning/plan/references/upkeep.md) first.**
 
-**For a work plan under a given delivery plan, or a job card under a given work plan,** read what that plan links to, and no more. Where a fact that the work needs is not there, look for it as below, the record of the owner's answers first, before you ask. Then go to step 2. For all other work:
+**For a work plan under a given delivery plan, or a job card under a given work plan,** read what that plan links to and the register of requests, and no more. If a fact you need is not there, look for it as below, the record of the owner's answers first, before you ask. Then go to step 2. For all other work:
 
-1. Search the plans, ended ones too, the decision records, the skills, the rules and the record of the owner's answers for the plan's central noun, not for your own words for the idea. **If the thing is there already, was declined, or stopped and what would reopen it has not happened, write no plan:** tell whoever asked, with the place. Else cite what is agreed, and add only what it lacks. The owner's word now beats an old plan or refusal: name it, dated, and go on. Safety limits and standing bans hold.
+1. Search the plans, ended ones too, the decision records, the skills and the record of the owner's answers for the plan's central noun, not your own words for the idea. **If the thing is there, was declined, or stopped and what would reopen it has not happened, write no plan:** tell whoever asked, with the place. Else cite what is agreed, and add only what it lacks. The owner's word now beats an old plan or refusal: name it, dated, and go on. Safety limits and standing bans hold.
 2. For a vision, an initiative or a strategic plan, and for any request that names a solution ("we need X"), first write down the gap, whom it harms, why you think it happens, and what success looks like.
-3. Where it is not settled what the work is good for, go to `user-value`; where it is not settled what a thing that a step relies on must do, go to `specification`. Never invent the answer in the plan. Only the steps that rest on it wait.
+3. If it is not settled what the work is good for, go to `user-value`; if it is not settled what a thing that a step relies on must do, go to `specification`. Never invent the answer in the plan. Only the steps that rest on it wait.
 4. Take each question that is left through the decision lenses of `principles.md`, and write the answer into the plan with the lens that gave it. Ask the owner only what they leave open, or what is the owner's alone.
 
-**For any plan but a vision or a job card, first [look up the owner's requests](../../../.agent/skills/planning/plan/references/requests.md) that it answers.**
+**For any plan or decision record, first [look up the owner's requests](../../../.agent/skills/planning/plan/references/requests.md) that it answers.**
 
 ### 2. Find where the work belongs
 
@@ -69,9 +70,9 @@ Where a plan needs a parent, none exists that it can truly serve, and it restore
 
 A **bet** is an outcome pursued because it is expected to serve the initiative. Its `appetite` is how many delivery plans it may start, and is never raised.
 
-A delivery plan takes the name of its strategic plan, with the next number that none has had. A work plan takes the name of its delivery plan, with the next number unused there, in two digits. Every other plan, and one that `restores` something, is named by a few words. None is named `README.md`. A file keeps its name for good. "Most" is the page's lines and characters. The front matter has its own limit.
+A delivery plan takes the name of its strategic plan, with the next number that none has had. A work plan takes the name of its delivery plan, with the next number unused there, in two digits. Every other plan, and one that `restores` something, is named by a few words. None is named `README.md`. A file keeps its name for good. "Most" is the page's lines and characters.
 
-A job card asks for one thing to be recognised, never for a choice. Only the `state` of a repair by itself is ever edited: a better card is a new file, and the old one is taken out. No two cards of one work plan write the same file.
+A job card asks for one thing to be recognised, never for a choice. Only its `requests`, and the `state` of a repair by itself, are ever edited: a better card is a new file, and the old one is taken out. No two cards of one work plan write the same file.
 
 Where a request could mean plans at two tiers, say which you take, and why. Never take the higher one by default.
 
@@ -80,20 +81,20 @@ Where a request could mean plans at two tiers, say which you take, and why. Neve
 ### 3. Make the file
 
 1. Copy the tier's template from `assets/`, beside this file, and fill it in, as its comments say. Add no field or heading: the command refuses them. `--stamp` writes each `id: new` and the `version`: run it after each change. Never write an id by hand.
-2. **A delivery plan stays `named`,** with no `checkpoints` and no `stages`, until it is the next one and its first work plan can have a file. Then write it in full, and make that work plan with it.
-3. **A work plan gets its file only when each thing that it waits for has one,** so that `waits_for` can name it. [The page on waiting](../../../.agent/skills/planning/plan/references/waiting.md) says why, and where the work stands until then.
-4. **Where a new work plan `serves` a delivery plan, write its `id` there too,** in `stages`, under the pull request that carries it. With one stage, choose the `midpoint` again at each work plan that is added.
+2. **A delivery plan stays `named`,** with no `checkpoints` and no `stages`, until it is the next one and its first work plan can have a file. Then write it in full, and make that work plan with it. It is next to write when none before it, by `place`, is still `named`.
+3. **A work plan gets its file only when each thing that it waits for has one,** so that `waits_for` can name it. Until then, see [the page on waiting](../../../.agent/skills/planning/plan/references/waiting.md).
+4. **Where a new work plan `serves` a delivery plan, write its `id` there too,** in `stages`, under the pull request that carries it. With one stage, choose the `midpoint` again, near the middle, at each work plan that is added.
 
 ### 4. Write what no check can see
 
-- **Ask the six questions** of the rule `plan-body-first-principles-check` before you write.
+- **[Put these questions to a plan](../../../.agent/skills/planning/plan/references/special-cases.md#before-you-write)** before you write it.
 - **Leave no choice of mechanism to the builder.** Design comes first, then the plan, then the building. A plan that would have to choose one goes back to the plan above it.
 - **Ask of each criterion what result would fail it.** If none would, it is a record and not a criterion. Read it against `testing-strategy.md` and `validation-strategy.md` too.
 - **Name no later phase, cycle or follow-on that nobody asked for.** One that was asked for cites where. "Later" stands only with a named event that somebody can observe.
 - **An open question** stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Work that needs the answer has no file yet.
 - **Once the plan exists, it is the source.** The page it was written from links to it, and keeps only what the plan has no place for.
 
-**Some work needs [one thing more in its plan](../../../.agent/skills/planning/plan/references/special-cases.md):** a job card, and work that builds something, joins with a vendor, delivers data, applies "all of" a list, or changes a live setting or shared state.
+**Some work needs [one thing more in its plan](../../../.agent/skills/planning/plan/references/special-cases.md):** a job card, and work that gives anybody a command to run, builds something, joins with a vendor, delivers data, applies "all of" a list, or changes a live setting or shared state.
 
 ### 5. Estimate
 
@@ -109,13 +110,13 @@ Before each commit that changes a plan, stage every change under that repository
 
 ### 7. Have it agreed
 
-**Show the owner only a new strategic plan, one with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first, as the rule `invoke-code-experts` says. Write `agreed` only from the owner's answer, with `version: new`: the yes covers the text as it stands, so a changed text asks for a new one. Only `state` and `requests` may change without one. An agreed outline that is on `main` may gain `checkpoints` and `stages`. Work under a new strategic plan waits for it. Work under an agreed strategic or delivery plan needs no yes of its own.
+**Show the owner only a new strategic plan, one with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first. Write `agreed` only from the owner's answer, with `version: new`: the yes covers the text as it stands, so a changed text asks for a new one. Only `state` and `requests` may change without one. An agreed outline that is on `main` may gain `checkpoints` and `stages`, and nothing else. A sketch that becomes `active`, and an `inactive` initiative that does, need a new yes: the earlier one started nothing. Work under a new strategic plan waits for it. Work under an agreed strategic or delivery plan needs no yes of its own.
 
 ### 8. Change it, and end it
 
 When a decision changes a plan, change the plan in the pull request that carries the decision, and never in a later one. Search the whole plan for what rested on the old one, and tell whoever asked what else moved. Before you rewrite a plan that no longer matches what it describes, read the thing itself: the plan's own claims may be wrong.
 
-**To end a plan, or loosen a criterion, follow [the page on ending](../../../.agent/skills/planning/plan/references/ending-a-plan.md).** Put any design that other work will rest on in a decision record that the plan cites. A plan under `tiers/` stays where it is.
+**To end a plan, or loosen a criterion, follow [the page on ending](../../../.agent/skills/planning/plan/references/ending-a-plan.md).** Put any design that other work will rest on in a decision record that the plan cites.
 
 ## Invariants
 
@@ -137,6 +138,5 @@ When a decision changes a plan, change the plan in the pull request that carries
 - **The plans command** is `pnpm agent-tools:plans`, run in this checkout. It needs `pnpm agent-tools:build` first, and again after a pull.
 - **For another repository's plans,** give `--root <repository>=<path>`: its name without its owner, and the whole path of its `tiers` folder, such as `--root seed-library=/work/seed-library/.agent/plans/tiers`.
 - **The estate validator** is `pnpm --filter @oaknational/agent-tools validate-plan-corpus`.
-- **`--files` and `--records`** give it another repository's checkout, and the folders of decision records and things in use: see `--help`.
 - **Where the table of tiers differs** from `.agent/ontologies/planning/planning.ttl`, that file is right.
-- **In `.agent/`:** `tiers/` is in `plans/`; `principles.md` and the two strategies in `directives/`; the rules in `rules/`.
+- **In `.agent/`:** `tiers/` is in `plans/`; `principles.md` and the two strategies in `directives/`; reviewers in `memory/executive/invoke-code-experts.md`.

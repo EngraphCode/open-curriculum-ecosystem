@@ -26,8 +26,8 @@ const positiveInt = z.number().int().positive();
 
 /**
  * Qualitative confidence an agent attaches to a single judgment. Exported at its second
- * consumer (`ledger-rows.ts` embeds it as row severity), per
- * `consolidate-at-second-consumer`.
+ * consumer (`ledger-rows.ts` embeds it as row severity), so that
+ * the shape has one owner.
  */
 export const confidenceSchema = z.enum(['low', 'med', 'high']);
 
@@ -35,7 +35,7 @@ export const confidenceSchema = z.enum(['low', 'med', 'high']);
  * The eight restatement classes the fleet hunts (plan Deliverable 2). A `factKey` is
  * `(factClass, subject, predicate)` — deterministic and exact-joinable once the
  * gazetteer has resolved `subject` to a canonical id. Exported at its second consumer
- * (`ledger-rows.ts` restates it as row identity), per `consolidate-at-second-consumer`.
+ * (`ledger-rows.ts` restates it as row identity).
  */
 export const factClassSchema = z.enum([
   'status-assertion',
@@ -76,7 +76,7 @@ const assertionKindSchema = z.enum(['authored', 'citation', 'history', 'generate
  * delimiter is BANNED inside components — `(subject:"a:b", predicate:"c")` and
  * `(subject:"a", predicate:"b:c")` would otherwise collide into one false cluster.
  * Exported at its second consumer (`gazetteer-schema.ts` binds it to canonical subject
- * ids), per `consolidate-at-second-consumer`.
+ * ids).
  */
 export const factKeyComponent = z
   .string()
@@ -105,8 +105,8 @@ export type FinderInstance = z.infer<typeof finderInstanceSchema>;
 
 /**
  * The two restatement shapes code detects by grouping instances on their fact-key.
- * Exported at its second consumer (`ledger-rows.ts` restates it as row identity), per
- * `consolidate-at-second-consumer`; `join.ts` names the type directly.
+ * Exported at its second consumer (`ledger-rows.ts` restates it as row identity);
+ * `join.ts` names the type directly.
  */
 export const clusterVerdictSchema = z.enum(['conflict', 'latent']);
 export type ClusterVerdict = z.infer<typeof clusterVerdictSchema>;

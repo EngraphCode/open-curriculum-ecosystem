@@ -95,8 +95,8 @@ OCE's `eslint-plugin-standards` package enforces this structurally:
   deletes a line per file.
 - Subject-under-test exceptions declared per-file at workspace level.
 
-The pattern also appears in `.agent/rules/test-immediate-fails.md`
-item 1 (Boundary Immediate Fails).
+The skill `write-code`, page `tests`, asks the same: import the unit
+under test alone.
 
 ## The Discipline Generalises
 
@@ -108,8 +108,8 @@ test-expert applies this broadly.
 
 ## Related
 
-- `.agent/rules/test-immediate-fails.md` — the checklist that
-  encodes this principle as rule #1.
+- The skill `write-code`, page `tests` — "Import the unit under test
+  alone".
 - `.agent/plans/architecture-and-infrastructure/current/test-ceremony-production-factory-audit.plan.md`
   — tracks the repo-wide migration.
 - `patterns/explicit-di-over-ambient-state.md` — the same discipline

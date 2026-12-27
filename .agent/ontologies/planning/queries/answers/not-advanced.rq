@@ -1,0 +1,21 @@
+# Each criterion of a strategic plan under way that no delivery plan advances. One that was dropped advances none. A plan
+# is made from the top down, so such a criterion may wait for its delivery plan, and is no fault.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?plan ?title ?criterion ?text
+WHERE {
+  ?plan a plan:StrategicPlan ;
+    plan:title ?title ;
+    plan:state ?state ;
+    plan:hasCriterion ?criterion .
+  ?criterion plan:text ?text .
+  ?state rdf:type/rdfs:subClassOf* plan:StartedState .
+  FILTER NOT EXISTS { ?state rdf:type/rdfs:subClassOf* plan:EndedState }
+  FILTER NOT EXISTS {
+    ?under plan:advances/plan:toCriterion ?criterion .
+    FILTER NOT EXISTS { ?under plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
+  }
+}
+ORDER BY ?title ?plan ?criterion

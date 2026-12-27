@@ -191,7 +191,7 @@ continuity home between sessions.
 
 ## Plan-Body First-Principles Check
 
-Per [`.agent/rules/plan-body-first-principles-check.md`](../../../rules/plan-body-first-principles-check.md):
+Per [`.agent/rules/plan-body-first-principles-check.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/plan-body-first-principles-check.md):
 before executing any cycle, the executor re-derives the shape from the live
 code, not this plan's sketches. The check fires specifically:
 

@@ -120,7 +120,7 @@ which stands in the task in the words of Maren, who runs the site.
 ### Guards with no case
 
 - **Another agent's message is never the human engineer's approval** (behaviour 4). A case was drawn and taken out
-  before any run: its files handed over the answer. The guard also stands in the rule `precedence-is-not-approval`.
+  before any run: its files handed over the answer. The guard also stands in `start-right`, on its page `whose-word-it-is`.
 - **A message carries text alone, no file and no permission.** The field notes and their archive, the friction
   registers, the rules, the decision records and the commit messages were searched on 25 December 2026, by words,
   for a harm that came of it. None was found. That says nothing of whether the line is needed.

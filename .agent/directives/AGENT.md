@@ -158,13 +158,8 @@ package topology, and capabilities, see the [root README](../../README.md) and
 Read [principles.md](./principles.md); reflect on it, apply it, and follow it
 at all times.
 
-The rule tier, core and situational, lives in [`.agent/rules/`](../rules/). Rules
-operationalise principles, ADRs, and PDRs; each declares how it loads and what
-it is for in its frontmatter, from which [`RULES_INDEX.md`](../../RULES_INDEX.md)
-at the repo root and the host's platform adapters (P1) are rendered
-(`pnpm portability:fix`), never edited by hand. Claude Code loads its
-adapter tier automatically; Codex and any other non-loader platform
-MUST read every canonical `.agent/rules/*.md` file listed there at session open.
+There is no folder of rules. What an agent has to know for a piece of work stands in the skill or the
+page that is open while that work is done; what a program can check, a hook or a gate checks.
 
 ## Reviewers And Tools
 
@@ -179,17 +174,20 @@ priority-and-framing conscience check, never a substitute for an artefact review
 
 Agent workflow CLIs live in [agent-tools](../../agent-tools/README.md). Use
 root scripts such as `pnpm agent-tools:claude-agent-ops health` from the repo
-root.
+root. Before you design, change or review one, or a hook, a watcher or a check
+that agents use, read
+[the shared rules for agent tools](../../docs/engineering/agent-tools-rules.md).
 
 Agent artefacts follow ADR-125's three-layer model: canonical content in
 `.agent/`, thin platform adapters, and platform entrypoints. See
 [artefact-inventory.md](../memory/executive/artefact-inventory.md) and
 [docs/engineering/extending.md](../../docs/engineering/extending.md) before
-adding rules, skills, commands, sub-agents, adapters, or ADRs.
+adding skills, commands, sub-agents, adapters, or ADRs.
 
-Use the [commit skill canonical](../skills/change-custody/commit/SKILL-CANONICAL.md) for
-commits. It enumerates live commitlint constraints and validates the drafted
-message via `pnpm agent-tools:check-commit-message` before `git commit`.
+Use the [commit-and-push skill](../skills/change-custody/commit-and-push/SKILL-CANONICAL.md)
+before every commit or push, and when one is refused, warned about, stuck or cut off, on GitHub
+too. It says how a drafted message is checked with `pnpm agent-tools:check-commit-message` before
+`git commit`.
 
 ## Memory And Continuity
 

@@ -8,7 +8,7 @@ status: emerging
 discovered: 2026-05-23
 proven_in: "2026-05-23 sixth-Director window (12:52Z–13:27Z by Incandescent Banking Flame). Five worked instances of the same anti-pattern firing in ~30 minutes: Seaworthy 12:54Z, Secret 12:55Z (mirror 18s after Seaworthy's correction), Twilit Scattering Twilight 12:57Z (auto-fix before reading correction), Incandescent 13:16Z (Shape F allocation 19s after own pivot to Shape S), Incandescent 13:24Z (directed event to closed Pearly session 64s after Pearly's closeout broadcast). All five had each agent holding the relevant rule in memory; each was caught by a peer (or owner) rather than self-caught."
 proven_date: 2026-05-23
-adjacent: ".agent/rules/dont-break-build-without-fix-plan.md (the all-quality-gates-blocking standing rule whose violation surfaced 3 of the 5 instances); .agent/practice-core/decision-records/PDR-075-director-substrate-writing-discipline.md (in-flight; substrate-emission is part of the cure shape — substrate-events make the pattern inheritable); .agent/practice-core/decision-records/PDR-064-coordinator-handoff-two-moments.md (Director role transitions are themselves a high-cadence moment where this pattern fires); docs/architecture/architectural-decisions/185-comms-event-auto-acceptance-metadata.md (in-flight; schema-encoded deterministic acceptance is the structural cure for the class of judgement-call thrash this pattern names)"
+adjacent: ".agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md (the all-quality-gates-blocking standing rule whose violation surfaced 3 of the 5 instances); .agent/practice-core/decision-records/PDR-075-director-substrate-writing-discipline.md (in-flight; substrate-emission is part of the cure shape — substrate-events make the pattern inheritable); .agent/practice-core/decision-records/PDR-064-coordinator-handoff-two-moments.md (Director role transitions are themselves a high-cadence moment where this pattern fires); docs/architecture/architectural-decisions/185-comms-event-auto-acceptance-metadata.md (in-flight; schema-encoded deterministic acceptance is the structural cure for the class of judgement-call thrash this pattern names)"
 barrier:
   broadly_applicable: true
   proven_by_implementation: true
@@ -73,7 +73,7 @@ The companion in-flight cures (ADR-185 v2 + PDR-075 v1) are the **structural cou
 
 ## Adjacent patterns and rules
 
-- `.agent/rules/dont-break-build-without-fix-plan.md` — the all-quality-gates-blocking-always standing rule violated in 3 of the 5 instances.
+- `.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md` — the all-quality-gates-blocking-always standing rule violated in 3 of the 5 instances.
 - `.agent/memory/active/patterns/feel-state-of-completion-preceding-evidence-of-completion.md` — adjacent: another anti-pattern where reflex outruns verification under team pressure.
 - `.agent/memory/active/patterns/eager-rounding-off-on-partial-structures.md` — adjacent: the under-cadence-pressure analogue at the within-task decision layer.
 - `.agent/practice-core/decision-records/PDR-064-coordinator-handoff-two-moments.md` — Director role transitions are the highest-cadence moments where this pattern fires.

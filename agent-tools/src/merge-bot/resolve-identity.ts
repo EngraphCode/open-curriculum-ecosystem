@@ -19,7 +19,7 @@ import {
  * resolution tier. The file is read at the clone's PRIMARY checkout, so a
  * linked worktree, which holds no copy of an untracked file, reads the same
  * one every other worktree does. Split from `resolve-config.ts` when the
- * `merge` action became the second consumer (`consolidate-at-second-consumer`):
+ * `merge` action became the second consumer:
  * scope handling stays with each action (mint-token requires `--scope`;
  * `merge` fixes its scope internally), identity resolution lives once here.
  */

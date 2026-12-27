@@ -12,14 +12,9 @@ const PROJECTION = `## Codex team-session alert bootstrap
 
 Load \`$oak-start-right\` for coordinated Codex work.
 `;
-const BASE_AGENTS = [
-  '# AGENTS.md',
-  '',
-  'Read [AGENT.md](.agent/directives/AGENT.md)',
-  '',
-  'See [RULES_INDEX.md](RULES_INDEX.md) for the canonical rules list.',
-  '',
-].join('\n');
+const BASE_AGENTS = ['# AGENTS.md', '', 'Read [AGENT.md](.agent/directives/AGENT.md)', ''].join(
+  '\n',
+);
 
 describe('renderAgentsWithTeamAlertProjection', () => {
   it('appends a delimited projection while preserving the static entry points', () => {
@@ -102,7 +97,6 @@ describe('renderAgentsWithTeamAlertProjection', () => {
       '',
       AGENTS_PROJECTION_START,
       'Read [AGENT.md](.agent/directives/AGENT.md)',
-      'See [RULES_INDEX.md](RULES_INDEX.md) for the canonical rules list.',
       AGENTS_PROJECTION_END,
       '',
     ].join('\n');

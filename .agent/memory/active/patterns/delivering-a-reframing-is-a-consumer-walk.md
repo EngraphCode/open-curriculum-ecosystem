@@ -32,7 +32,7 @@ through and verifying each lands on the new model.
    **Completeness criterion:** *no consumer, arriving through any entry point,
    encounters the old model.* Deriving that entry-point set from the goal (not from
    the surface you were pointed at) is the trigger — see
-   [`scope-from-goal-before-approach`](../../../rules/scope-from-goal-before-approach.md) (PDR-103).
+   question 5 of [`commitments`](../../../skills/start-right/references/commitments.md) (PDR-103).
 2. **Partition LIVE vs HISTORICAL before sweeping.** Update live navigational refs
    — and the display-text labels, not only the link targets; leave archives, raw
    data, evidence, napkins, and other-platform surfaces untouched (archive
@@ -66,11 +66,11 @@ because the phrases they checked are gone.
 
 ## Related
 
-- [`no-tombstones-for-removed-ideas`](../../../rules/no-tombstones-for-removed-ideas.md)
+- The skill [`one-home`](../../../skills/knowledge/one-home/SKILL-CANONICAL.md), "A text that is no longer true"
   — the extract-and-archive corollary; the live doc states only the present design.
 - [`passive-guidance-loses-to-artefact-gravity.md`](passive-guidance-loses-to-artefact-gravity.md)
   — a live wrong doc has gravity a banner cannot fix.
-- [`scope-from-goal-before-approach`](../../../rules/scope-from-goal-before-approach.md)
+- [`commitments`](../../../skills/start-right/references/commitments.md), question 5
   (PDR-103) — derive the full entry-point set from the goal, not the pointer; the trigger
   that finds the surfaces to walk.
 - [`audit-sweep-filters-against-live-referent.md`](audit-sweep-filters-against-live-referent.md)

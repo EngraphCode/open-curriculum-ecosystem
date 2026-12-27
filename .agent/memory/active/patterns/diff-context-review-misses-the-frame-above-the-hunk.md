@@ -51,6 +51,6 @@ from its first line**, not from the edit site. Concretely:
 
 - `stage-what-you-commit` — the staging-time sibling (the contract is
   the whole bundle, not the remembered edits).
-- `.agent/rules/no-moving-targets-in-permanent-docs.md` — frames that
+- [a text that stays](../../../skills/change-custody/pr-lifecycle/references/a-text-that-stays.md), "Nothing in it that drifts" — frames that
   state volatile facts are moving targets by construction; where the
   frame can be made derivation-anchored instead, do that.

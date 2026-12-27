@@ -20,6 +20,9 @@ is never discarded before it has merged, and a change whose intent is unclear
 is asked about. Before either is reported to the owner as a block, the diff is
 read.
 
+**Where a coordination branch is live, read the date in its name when the session opens.** Past 72 hours, decide by the skill
+`coordination-fold` whether it folds, before any new work goes on it.
+
 ## 8. Worktree / fresh-checkout build
 
 Every fresh git worktree or clone must install **and build** before any gate or

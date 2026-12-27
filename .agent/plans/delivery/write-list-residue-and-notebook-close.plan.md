@@ -91,20 +91,20 @@ Finished within one day of the resume.
      (W84): "Requesting a Copilot review is an ordinary call any seat may make on a tip that needs
      one; it needs no owner request and is verified on the pull request's timeline, never on the
      call's response."
-   - `.agent/rules/review-feedback-defaults-to-triage.md`, after the action steps (W12): "Where the
+   - `.agent/skills/change-custody/pr-lifecycle/references/phase-4-triage.md`, after the action steps (W12): "Where the
      cure is cheaper than the argument against it, cure; a disposition that costs more than the fix
      is the wrong instrument. A second raising of the same finding by an independent reviewer tips
      any disposition to a cure."
-   - `.agent/rules/validators-must-recompute-not-just-record.md` (the Director's finding, the
+   - `.agent/skills/change-custody/commit-and-push/references/changing-a-check.md` (the Director's finding, the
      eleventh entry's count line, the content proof: three instances on 2026-10-02): "A count
      stands only where a reader at the default tip can recompute it: the script that produced a
      tracked count lands beside its output, and a record cites only what the tip can read, or
      quotes the content. A generator in a gitignored session directory makes its report's count a
      number, not a count."
-   - `.agent/rules/invoke-code-experts.md`, after the consult paragraph (W37): "Each test change
+   - `.agent/memory/executive/invoke-code-experts.md`, beside "Test-only change" (W37): "Each test change
      gets a `test-expert` verdict before it is committed, and the commit message or the
      pull-request body records the verdict."
-   - `.agent/rules/verify-dont-trust.md`, its evidence-handling section (W32, verbatim): "A review
+   - `.agent/skills/cognition/reason/references/relying-on-a-claim.md`, its section "What you pass on" (W32, verbatim): "A review
      request for a durable local capture carries metadata only: its path, byte size, hash, run
      times, tool version and the shape of the command. A reviewer who asks for the payload is
      routed to the Director. Originals behind test fixtures are never published: redacted

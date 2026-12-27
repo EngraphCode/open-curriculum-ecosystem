@@ -6,7 +6,7 @@ import type { PrStateReading } from './state-types.js';
  * The settled-PR reading the `pr state` verdict specs start from: green
  * checks anchored at 12:00Z, one tip-bound Copilot review at 12:05Z, no
  * threads open. Variation is expressed through `overrides` at call sites,
- * never by editing this base (consolidate-at-second-consumer: the settlement
+ * never by editing this base (one owner: the settlement
  * suites share one premise). The merge-bot suites carry their own base in
  * `merge-bot/test-helpers/pr-state-reading.ts`, anchored to their own clock.
  */

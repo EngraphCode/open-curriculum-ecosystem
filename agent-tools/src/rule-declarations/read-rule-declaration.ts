@@ -4,7 +4,7 @@
  * The block is strict YAML in the closed shape `rule-declaration.ts` defines; anything else is
  * refused with the rule path and the reason, so a projection is never generated from a
  * declaration the estate cannot vouch for. The boundary also refuses values the projections
- * cannot carry (`strict-validation-at-boundary`): a description or trigger that spans lines, a
+ * cannot carry: a description or trigger that spans lines, a
  * trigger with a `|` or a backtick (it sits in a table cell inside a code span), and an empty
  * or repeated glob.
  *
@@ -41,8 +41,8 @@ const DECLARATION_KEYS: ReadonlySet<string> = new Set([
  *
  * @example
  * ```ts
- * readRuleDeclaration('compute-dont-hope', '---\nclassification: core\ndescription: d\n---\n\n# …');
- * // { ok: true, value: { name: 'compute-dont-hope', classification: 'core', description: 'd' } }
+ * readRuleDeclaration('example-rule', '---\nclassification: core\ndescription: d\n---\n\n# …');
+ * // { ok: true, value: { name: 'example-rule', classification: 'core', description: 'd' } }
  * ```
  */
 export function readRuleDeclaration(name: string, text: string): Result<RuleDeclaration, string> {

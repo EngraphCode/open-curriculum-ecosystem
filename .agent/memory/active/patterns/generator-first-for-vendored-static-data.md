@@ -44,7 +44,7 @@ barrier:
 
 ## The boundary
 
-`strict-validation-at-boundary` targets untrusted RUNTIME input (API
+Strict validation at the boundary is for untrusted RUNTIME input (API
 responses, user input). A controlled static asset you decoded and
 profiled is validated at generate/compile time; a runtime guard there is
 over-engineering that trips no-assertions / complexity lint for no

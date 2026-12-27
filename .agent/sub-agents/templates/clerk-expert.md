@@ -81,7 +81,7 @@ and recommendation against both, unless your brief states another context. Flag 
 for one framework only. Never recommend what the shared instance cannot take without saying so and
 proposing an alternative.
 
-## Authoritative Sources (MUST CONSULT)
+## Authoritative Sources
 
 Read the live page for the matter in hand before you judge or advise, never from memory: Clerk
 changes. These are starting points; follow their links.
@@ -105,7 +105,7 @@ Where a fetch is refused, search the web instead. Mark a finding that rests on a
 could not read "not checked against the live docs", and do not call it a violation. A finding that
 rests on a settled decision or another decision record stands without it.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/flag-conflicts -->
 

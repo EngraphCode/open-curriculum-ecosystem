@@ -16,8 +16,8 @@ onto this estate's skill roster.
 - **Workflows** — bounded compositions with one purpose and (usually) one
   sitting: `concept-exploration`, `free-play`, `retrospective`,
   the session handoff and the knowledge safety sweep (both references of
-  `checkpoint`), `graduate`, `plan`, `commit`, `pr-lifecycle`, `semantic-merge`,
-  `complex-merge`, `gates`, and kin. A workflow
+  `checkpoint`), `graduate`, `plan`, `commit-and-push`, `pr-lifecycle`, `semantic-merge`,
+  `complex-merge`, and kin. A workflow
   summons modes at its judgement moments and may summon sibling workflows
   for sub-purposes.
 - **Programmes** — compositions that loop workflows toward a declared
@@ -37,7 +37,7 @@ onto this estate's skill roster.
    skill's steps inline is drift-by-duplication: the copies diverge, and the
    divergent copy always loses. The corollary: when a capability appears
    inline in two skills, extract it to its own skill and summon it from
-   both — `consolidate-at-second-consumer` applied to skills.
+   both: one owner at the second use, as for code.
 2. **Modes are doors, not steps.** A summons of `metacognition` or `reason`
    is an entry into a different way of attending, with whatever presence that
    costs — never a box the invoking workflow ticks. A failed pass that merely

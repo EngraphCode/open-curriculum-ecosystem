@@ -22,8 +22,10 @@ Before the first plan of a new repository can be checked, that repository needs 
 - **Links point upwards only.** A plan names the one it serves, by `id`, and what serves what is worked out from that. The one exception: a delivery plan names its own work plans in its `stages`, so that their order and their pull requests can be read. From every plan the links lead up to a vision, and the command refuses one from which they do not.
 - **A bet is taken one delivery plan at a time.** Only the next is written in full, and the later ones are only `named`. Each delivers something that people can use, or evidence that changes what is decided next. So a bet that fails is found early, with little built on it.
 - **Upkeep needs no bet of its own.** A repair points to what it `restores`, a criterion of a strategic plan or a thing in use, in place of a parent that it would only pretend to serve. A thing in use belongs to a repository, and leads to its vision.
-- **The size of a pull request and its review rounds** are PDR-132's, and bind when the plan is written.
+- **The review rounds of a pull request** are PDR-132's, and bind when the plan is written. Its size is cut then too: [small by design](special-cases.md#small-by-design).
 - **A theme is no tier.** It is a label for finding plans, and nothing serves it.
+- **The front matter has a size limit of its own,** beside the lines and characters of the page in the skill's table. The command says when it is passed.
+- **`--files` and `--records`** give the plans command another repository's checkout, and the folders of decision records and things in use: see `--help`.
 - **A plan holds the present intent alone.** Who takes the work, who reviews it, how it went and what it said before stand on the pull request and in git.
 
 ## Limits that no program checks

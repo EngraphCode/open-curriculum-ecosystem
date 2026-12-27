@@ -37,28 +37,24 @@ const OF_THE_FILE = ofPlan(
 );
 /** Which text this is, and who agreed to it. The plan's own id is left out too, as an address. */
 const OF_THE_TEXT = ofPlan('hasVersion', 'hasAgreement');
-const STATE = `${PLAN}state`;
 /** What may change in a plan that is agreed: its state, and which requests it answers. */
 const NOT_AGREED = ofPlan('state', 'answersRequest');
 const TITLE = `${PLAN}pageHeading`;
 const SUMMARY = `${PLAN}summary`;
-/** What a plan that is only named may hold: its name, its parent, its place, its intent and the criteria that it advances. */
-const OUTLINE: ReadonlySet<string> = new Set([
-  RDF_TYPE,
-  ...ofPlan('title', 'pageHeading', 'serves', 'restores', 'place', 'intent', 'advances'),
-]);
+/** What writing an agreed outline out adds to it. A plan that is only named has neither. */
+const WRITTEN_OUT = ofPlan('hasCheckpoint', 'hasStage');
 
 /** The marks of a plan, or of a part of one. */
 export interface Marks {
   /**
    * Of the text. That of a plan is of all but its own `id`, `version` and `agreed`, and that of a
-   * job card of all but its `state` too, the text of its parts included. That of a part is of what the part itself says, but for its own `id`: a part
+   * job card of all but its `state` and its `requests` too, the text of its parts included. That of a part is of what the part itself says, but for its own `id`: a part
    * that it holds is named there by its id, and has a mark of its own.
    */
   readonly text: string;
   /** That of what an agreement to a plan covers: its text without its `state` and its `requests`. A part has none. */
   readonly agreement?: string;
-  /** That of what a plan holds that is only named. A part has none. */
+  /** That of what an agreement to a plan covers, without its `checkpoints` and its `stages`. A part has none. */
   readonly outline?: string;
 }
 
@@ -169,6 +165,9 @@ class Marker {
 const isSaid = (property: string): boolean =>
   !OF_THE_FILE.has(property) && !OF_THE_TEXT.has(property);
 
+/** Whether an agreement to a plan covers a property. */
+const isAgreed = (property: string): boolean => isSaid(property) && !NOT_AGREED.has(property);
+
 const JOB_CARD = `${PLAN}JobCard`;
 
 /** Give the marks of one plan or record, by what is left out of each. */
@@ -176,9 +175,9 @@ function marksOfWhole(address: string, marker: Marker): Marks {
   // A job card is the same card when it is done, and its id is made from the mark of its text.
   const isCard = marker.isOf(address, JOB_CARD);
   return {
-    text: marker.markOf(address, (property) => isSaid(property) && !(isCard && property === STATE)),
-    agreement: marker.markOf(address, (property) => isSaid(property) && !NOT_AGREED.has(property)),
-    outline: marker.markOf(address, (property) => OUTLINE.has(property)),
+    text: marker.markOf(address, isCard ? isAgreed : isSaid),
+    agreement: marker.markOf(address, isAgreed),
+    outline: marker.markOf(address, (property) => isAgreed(property) && !WRITTEN_OUT.has(property)),
   };
 }
 

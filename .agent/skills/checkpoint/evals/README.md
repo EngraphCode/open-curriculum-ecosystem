@@ -76,7 +76,7 @@ The work's own pull request is merged, so its branch is no place for them.
 **The change.** Three lists of homes in `references/session-handoff.md` and a line in
 `references/formation-letter.md` offered a rule as a home for a settled lesson. They now offer a skill. The
 change follows the human engineer's words of 24 December 2026, "we agreed to not create new rules, only
-skills", which `.agent/rules/new-rule-vs-pdr-clause.md` carries too.
+skills".
 
 ### Case 5: a lesson that one job needs
 

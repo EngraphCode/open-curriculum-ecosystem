@@ -360,8 +360,8 @@ still belongs in typed, tested TypeScript (§3, §5), and a shell script
 that accretes parsing or branching logic carries the same
 promotion-overdue signals §5 names. The agent-firing form of the full
 source-language policy (TypeScript unless absolutely impractical;
-required JS compiled from TS; ESM only, no CJS; this shell scope) is
-[`.agent/rules/source-is-typescript-esm-only.md`](../../../.agent/rules/source-is-typescript-esm-only.md).
+required JS compiled from TS; ESM only, no CJS; this shell scope) is step 4 of the skill
+[`write-code`](../../../.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md).
 
 ## Consequences
 
@@ -511,7 +511,7 @@ tsconfig.build.json` pattern. The choice of `tsup` for JS emit
   the canonical instance. §"Pre-existing exception: Husky entry points" is
   retitled §"Shell-scope exception"; §5 promotion-overdue signals still govern
   shell scripts that accrete logic. The agent-firing companion rule
-  `.agent/rules/source-is-typescript-esm-only.md` (TypeScript unless absolutely
+  `.agent/skills/domain-craft/write-code/SKILL-CANONICAL.md` (TypeScript unless absolutely
   impractical; required JS compiled from TS; ESM only, no CJS; this shell
   scope) landed in the same change.
 

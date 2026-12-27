@@ -155,4 +155,4 @@ named blocker.
   external structure compensates for inherited self-trust).
 
 [rule-elab]:
-  ../../../rules/re-apply-first-question-at-elaboration-boundaries.md
+  https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/re-apply-first-question-at-elaboration-boundaries.md

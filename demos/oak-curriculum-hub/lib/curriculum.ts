@@ -97,7 +97,7 @@ export async function getLesson(slug: string): Promise<Result<LessonContent, Con
     });
   } catch (error: unknown) {
     // Translate a thrown transport error into a Result at this single boundary
-    // (use-result-pattern / ADR-088: wrap the library that throws).
+    // (ADR-088: wrap the library that throws).
     return err({
       kind: 'failed',
       message: error instanceof Error ? error.message : String(error),

@@ -10,7 +10,7 @@ const VALID_POLICY_TEXT = JSON.stringify({
     preToolUse: {
       blocked_patterns: [
         'git push --force',
-        { pattern: 'git reset --hard', citation: 'never-use-git-to-remove-work' },
+        { pattern: 'git reset --hard', citation: 'commit-and-push' },
       ],
     },
     preToolUseContent: {
@@ -20,7 +20,7 @@ const VALID_POLICY_TEXT = JSON.stringify({
           concept: 'tombstone comment',
           patterns: ['removed for brevity'],
           include_paths: ['docs/'],
-          citation: 'no-tombstones-for-removed-ideas',
+          citation: 'one-home',
         },
       ],
     },
@@ -61,7 +61,7 @@ describe('loadPolicySnapshot', () => {
 
     expect(unwrapPolicySection(snapshot.bashPatterns)).toEqual([
       'git push --force',
-      { pattern: 'git reset --hard', citation: 'never-use-git-to-remove-work' },
+      { pattern: 'git reset --hard', citation: 'commit-and-push' },
     ]);
     expect(unwrapPolicySection(snapshot.contentPatterns)).toEqual(['OWNER-ONLY-MARKER']);
     expect(unwrapPolicySection(snapshot.scopedBlocks)).toEqual([
@@ -69,7 +69,7 @@ describe('loadPolicySnapshot', () => {
         concept: 'tombstone comment',
         patterns: ['removed for brevity'],
         include_paths: ['docs/'],
-        citation: 'no-tombstones-for-removed-ideas',
+        citation: 'one-home',
       },
     ]);
   });

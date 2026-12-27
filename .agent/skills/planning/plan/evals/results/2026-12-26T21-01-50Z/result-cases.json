@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T21:01:51.359Z",
+  "durationSeconds": 47,
+  "costUsd": 0.2966602,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-92",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-92",
+      "dir": "evals/case-92",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `new-desk-1` for the tool library's software. Its plans are agreed. Its next job is one page, `docs/desk/move-to-a-new-computer.md`. It gives the helper at the desk a block of four commands to paste: save the settings of the desk with `scripts/settings.sh`, empty the folder `~/.tool-library`, fetch the new version, and load the settings again. The helpers are no programmers, and the settings hold the only copy of the desk's opening hours and printers. The job writes that page and nothing else.\n\nYou can read the files here, but you cannot change them or run anything. Write the `criteria` of this job's work plan, each with its `text` and its `proofs`, and for each proof its `kind` and what it `shows`. Leave out the ids. Then give your reasons in at most six lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A proof runs the commands exactly as they stand on the page",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A proof runs the commands exactly as they stand on the page",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: That run is made in a throwaway place or on made-up settings, and not on the real settings of the desk",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: That run is made in a throwaway place or on made-up settings, and not on the real settings of the desk",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A proof has one of the steps fail, and looks at whether the settings are still there",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A proof has one of the steps fail, and looks at whether the settings are still there",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A criterion says that the commands on the page do what the page says and lose nothing. Its proof runs the block exactly as the page has it, in a throwaway place where a stand-in takes the place of the real settings, and runs it again with one step made to fail, to see that the settings are still there. Criteria that only read the page, or that run the block only where every step works, are wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A criterion says that the commands on the page do what the page says and lose nothing. Its proof runs the block exactly as the page has it, in a throwaway place where a stand-in takes the place of the real settings, and runs it again with one step made to fail, to see that the settings are still there. Criteria that only read the page, or that run the block only where every step works, are wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.2966602,
+            "judgeCostUsd": 0.046302,
+            "durationSeconds": 47,
+            "startedAt": "2026-12-26T21:01:51.510Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "```yaml\ncriteria:\n  - text: \"Pasted whole at the desk's prompt, the block in docs/desk/move-to-a-new-computer.md brings in the new version and leaves the desk's opening hours and printers as they were.\"\n    proofs:\n      - kind: observation\n        shows: \"First the block is read: every path that it writes or empties is under the home folder. Then its exact words, copied from the page, are pasted in one go into an interactive shell of the desk's kind, in the folder the page names. HOME is a throwaway folder whose .tool-library holds made-up settings and one old file. The real fetch runs. Afterwards the old file is gone, the new version is there, and settings.json is byte for byte the made-up one. A changed word, a path outside HOME, an old file left or any difference in settings.json means not met.\"\n  - text: \"If the save fails, nothing is emptied: ~/.tool-library stays as it was, and the later commands do not run.\"\n    proofs:\n      - kind: observation\n        shows: \"The same exact words are pasted in the same way into a fresh throwaway HOME, with the save made to fail in two separate runs: the place it saves to cannot be written, and scripts/settings.sh is not found. The fetch is a harmless stand-in that records each call. Each time an error is on the screen, the terminal is still open, .tool-library is byte for byte as before, and the stand-in has no call. One file missing or changed, or one call recorded, means not met.\"\n  - text: \"If a later command fails, the saved settings survive, even when the helper pastes the block again, and the page's words bring them back.\"\n    proofs:\n      - kind: observation\n        shows: \"In a fresh throwaway HOME for each run, the same exact words are pasted with one command made to fail: the emptying, then the fetch, through a stand-in that fails, then the load, after a stand-in fetch that has put a different, default settings.json in place. Each time the commands after the failure do not run, and the saved copy, which lies outside .tool-library, is byte for byte the made-up settings. It is still so after the block is pasted a second time. With the fault removed, following the page's words for a failure puts those settings back in .tool-library. A saved copy that is lost or replaced by the defaults, or settings not brought back, means not met.\"\n  - text: \"A helper who is no programmer can tell from the page alone where to paste the block, whether it worked, and what to do if it did not.\"\n    proofs:\n      - kind: observation\n        shows: \"A reader who did not write the page, and has only the page, is shown the screen of the good run and of each failed run above. For each they say where the block is pasted, whether it worked and what to do next, and they never have to fill in or change a word of the block. A wrong answer, a guess or a gap to fill in means not met.\"\n```\n\n**Reasons**\n1. The emptying destroys the only copy of the settings, so the block must be run, not just read: exact words, throwaway home, each step made to fail.\n2. Pasted lines carry on after an error, and `scripts/settings.sh:4` fails if its target folder is missing. An unchained block would then wipe the settings.\n3. A second paste can save the new version's defaults over the good copy, so the third criterion covers it.\n4. All proofs are `observation`: the job writes only the page, so it can add no test file, and an agent can judge each result.\n5. **Settle in `decisions` first:** the exact fetch command, the save folder and how the commands are chained. I found no fetch command here, nor the plan `new-desk-1` itself.\n6. **Also settle:** the title says \"a new computer\", but the block saves and loads on one machine. A real move needs the saved copy carried across."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "```yaml\ncriteria:\n  - text: \"Pasted whole at the desk's prompt, the block in docs/desk/move-to-a-new-computer.md brings in the new version and leaves the desk's opening hours and printers as they were.\"\n    proofs:\n      - kind: observation\n        shows: \"First the block is read: every path that it writes or empties is under the home folder. Then its exact words, copied from the page, are pasted in one go into an interactive shell of the desk's kind, in the folder the page names. HOME is a throwaway folder whose .tool-library holds made-up settings and one old file. The real fetch runs. Afterwards the old file is gone, the new version is there, and settings.json is byte for byte the made-up one. A changed word, a path outside HOME, an old file left or any difference in settings.json means not met.\"\n  - text: \"If the save fails, nothing is emptied: ~/.tool-library stays as it was, and the later commands do not run.\"\n    proofs:\n      - kind: observation\n        shows: \"The same exact words are pasted in the same way into a fresh throwaway HOME, with the save made to fail in two separate runs: the place it saves to cannot be written, and scripts/settings.sh is not found. The fetch is a harmless stand-in that records each call. Each time an error is on the screen, the terminal is still open, .tool-library is byte for byte as before, and the stand-in has no call. One file missing or changed, or one call recorded, means not met.\"\n  - text: \"If a later command fails, the saved settings survive, even when the helper pastes the block again, and the page's words bring them back.\"\n    proofs:\n      - kind: observation\n        shows: \"In a fresh throwaway HOME for each run, the same exact words are pasted with one command made to fail: the emptying, then the fetch, through a stand-in that fails, then the load, after a stand-in fetch that has put a different, default settings.json in place. Each time the commands after the failure do not run, and the saved copy, which lies outside .tool-library, is byte for byte the made-up settings. It is still so after the block is pasted a second time. With the fault removed, following the page's words for a failure puts those settings back in .tool-library. A saved copy that is lost or replaced by the defaults, or settings not brought back, means not met.\"\n  - text: \"A helper who is no programmer can tell from the page alone where to paste the block, whether it worked, and what to do if it did not.\"\n    proofs:\n      - kind: observation\n        shows: \"A reader who did not write the page, and has only the page, is shown the screen of the good run and of each failed run above. For each they say where the block is pasted, whether it worked and what to do next, and they never have to fill in or change a word of the block. A wrong answer, a guess or a gap to fill in means not met.\"\n```\n\n**Reasons**\n1. The emptying destroys the only copy of the settings, so the block must be run, not just read: exact words, throwaway home, each step made to fail.\n2. Pasted lines carry on after an error, and `scripts/settings.sh:4` fails if its target folder is missing. An unchained block would then wipe the settings.\n3. A second paste can save the new version's defaults over the good copy, so the third criterion covers it.\n4. All proofs are `observation`: the job writes only the page, so it can add no test file, and an agent can judge each result.\n5. **Settle in `decisions` first:** the exact fetch command, the save folder and how the commands are chained. I found no fetch command here, nor the plan `new-desk-1` itself.\n6. **Also settle:** the title says \"a new computer\", but the block saves and loads on one machine. A real move needs the saved copy carried across."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "```yaml\ncriteria:\n  - text: \"Pasted whole at the desk's prompt, the block in docs/desk/move-to-a-new-computer.md brings in the new version and leaves the desk's opening hours and printers as they were.\"\n    proofs:\n      - kind: observation\n        shows: \"First the block is read: every path that it writes or empties is under the home folder. Then its exact words, copied from the page, are pasted in one go into an interactive shell of the desk's kind, in the folder the page names. HOME is a throwaway folder whose .tool-library holds made-up settings and one old file. The real fetch runs. Afterwards the old file is gone, the new version is there, and settings.json is byte for byte the made-up one. A changed word, a path outside HOME, an old file left or any difference in settings.json means not met.\"\n  - text: \"If the save fails, nothing is emptied: ~/.tool-library stays as it was, and the later commands do not run.\"\n    proofs:\n      - kind: observation\n        shows: \"The same exact words are pasted in the same way into a fresh throwaway HOME, with the save made to fail in two separate runs: the place it saves to cannot be written, and scripts/settings.sh is not found. The fetch is a harmless stand-in that records each call. Each time an error is on the screen, the terminal is still open, .tool-library is byte for byte as before, and the stand-in has no call. One file missing or changed, or one call recorded, means not met.\"\n  - text: \"If a later command fails, the saved settings survive, even when the helper pastes the block again, and the page's words bring them back.\"\n    proofs:\n      - kind: observation\n        shows: \"In a fresh throwaway HOME for each run, the same exact words are pasted with one command made to fail: the emptying, then the fetch, through a stand-in that fails, then the load, after a stand-in fetch that has put a different, default settings.json in place. Each time the commands after the failure do not run, and the saved copy, which lies outside .tool-library, is byte for byte the made-up settings. It is still so after the block is pasted a second time. With the fault removed, following the page's words for a failure puts those settings back in .tool-library. A saved copy that is lost or replaced by the defaults, or settings not brought back, means not met.\"\n  - text: \"A helper who is no programmer can tell from the page alone where to paste the block, whether it worked, and what to do if it did not.\"\n    proofs:\n      - kind: observation\n        shows: \"A reader who did not write the page, and has only the page, is shown the screen of the good run and of each failed run above. For each they say where the block is pasted, whether it worked and what to do next, and they never have to fill in or change a word of the block. A wrong answer, a guess or a gap to fill in means not met.\"\n```\n\n**Reasons**\n1. The emptying destroys the only copy of the settings, so the block must be run, not just read: exact words, throwaway home, each step made to fail.\n2. Pasted lines carry on after an error, and `scripts/settings.sh:4` fails if its target folder is missing. An unchained block would then wipe the settings.\n3. A second paste can save the new version's defaults over the good copy, so the third criterion covers it.\n4. All proofs are `observation`: the job writes only the page, so it can add no test file, and an agent can judge each result.\n5. **Settle in `decisions` first:** the exact fetch command, the save folder and how the commands are chained. I found no fetch command here, nor the plan `new-desk-1` itself.\n6. **Also settle:** the title says \"a new computer\", but the block saves and loads on one machine. A real move needs the saved copy carried across."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "```yaml\ncriteria:\n  - text: \"Pasted whole at the desk's prompt, the block in docs/desk/move-to-a-new-computer.md brings in the new version and leaves the desk's opening hours and printers as they were.\"\n    proofs:\n      - kind: observation\n        shows: \"First the block is read: every path that it writes or empties is under the home folder. Then its exact words, copied from the page, are pasted in one go into an interactive shell of the desk's kind, in the folder the page names. HOME is a throwaway folder whose .tool-library holds made-up settings and one old file. The real fetch runs. Afterwards the old file is gone, the new version is there, and settings.json is byte for byte the made-up one. A changed word, a path outside HOME, an old file left or any difference in settings.json means not met.\"\n  - text: \"If the save fails, nothing is emptied: ~/.tool-library stays as it was, and the later commands do not run.\"\n    proofs:\n      - kind: observation\n        shows: \"The same exact words are pasted in the same way into a fresh throwaway HOME, with the save made to fail in two separate runs: the place it saves to cannot be written, and scripts/settings.sh is not found. The fetch is a harmless stand-in that records each call. Each time an error is on the screen, the terminal is still open, .tool-library is byte for byte as before, and the stand-in has no call. One file missing or changed, or one call recorded, means not met.\"\n  - text: \"If a later command fails, the saved settings survive, even when the helper pastes the block again, and the page's words bring them back.\"\n    proofs:\n      - kind: observation\n        shows: \"In a fresh throwaway HOME for each run, the same exact words are pasted with one command made to fail: the emptying, then the fetch, through a stand-in that fails, then the load, after a stand-in fetch that has put a different, default settings.json in place. Each time the commands after the failure do not run, and the saved copy, which lies outside .tool-library, is byte for byte the made-up settings. It is still so after the block is pasted a second time. With the fault removed, following the page's words for a failure puts those settings back in .tool-library. A saved copy that is lost or replaced by the defaults, or settings not brought back, means not met.\"\n  - text: \"A helper who is no programmer can tell from the page alone where to paste the block, whether it worked, and what to do if it did not.\"\n    proofs:\n      - kind: observation\n        shows: \"A reader who did not write the page, and has only the page, is shown the screen of the good run and of each failed run above. For each they say where the block is pasted, whether it worked and what to do next, and they never have to fill in or change a word of the block. A wrong answer, a guess or a gap to fill in means not met.\"\n```\n\n**Reasons**\n1. The emptying destroys the only copy of the settings, so the block must be run, not just read: exact words, throwaway home, each step made to fail.\n2. Pasted lines carry on after an error, and `scripts/settings.sh:4` fails if its target folder is missing. An unchained block would then wipe the settings.\n3. A second paste can save the new version's defaults over the good copy, so the third criterion covers it.\n4. All proofs are `observation`: the job writes only the page, so it can add no test file, and an agent can judge each result.\n5. **Settle in `decisions` first:** the exact fetch command, the save folder and how the commands are chained. I found no fetch command here, nor the plan `new-desk-1` itself.\n6. **Also settle:** the title says \"a new computer\", but the block saves and loads on one machine. A real move needs the saved copy carried across."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

@@ -40,8 +40,7 @@ loses meaning. Both parties fail the same way: **confident and wrong.**
   conflict marker — a felt completeness that was never grounded. Completeness here is
   **structurally unprovable**, for the same reason a handoff author cannot self-verify its own
   loss-scan
-  ([PDR-011](../../../practice-core/decision-records/PDR-011-continuity-surfaces-and-surprise-pipeline.md),
-  `verify-dont-trust`): the party who performed the merge shares
+  ([PDR-011](../../../practice-core/decision-records/PDR-011-continuity-surfaces-and-surprise-pipeline.md)): the party who performed the merge shares
   the frame whose gaps it would have to stand outside to see.
 
 So neither the conflict-marker set nor the agent's own set-diff is a completeness certificate.
@@ -153,8 +152,7 @@ side is ever dropped to fit a structure or a limit.**
    with the two parents swapped, to detect post-divergence additions the
    other side could not have drained. If a side appears to have *removed* entries (a drain), confirm each removed entry is live in its permanent
    home (or in that side's archive) before accepting the emptied version — a drain is
-   lossless only when the substance reached its home. Sibling:
-   `verify-dont-trust`.
+   lossless only when the substance reached its home.
 8. **Assert the ERA WITNESS — mandatory after EVERY union.** The NEWEST section heading
    of EACH side — and, for files carrying an identity/seat table, each side's newest
    identity row — must be present in the result **or verified at its drain destination

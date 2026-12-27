@@ -11,7 +11,7 @@ proven_in: >-
   session: three instances where one agent's untracked work-in-progress
   blocked another agent's whole-tree pre-commit or push checks.
 proven_date: 2026-05-23
-adjacent: ".agent/rules/local-broken-code-never-leaves.md; .agent/rules/dont-break-build-without-fix-plan.md; .agent/memory/active/patterns/honest-restructure-over-band-aid.md"
+adjacent: ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md; .agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md; .agent/memory/active/patterns/honest-restructure-over-band-aid.md"
 barrier:
   broadly_applicable: true
   proven_by_implementation: true
@@ -72,8 +72,8 @@ Sparking's untracked
 carried four TSDoc errors and one type-assertion lint error. SVW's t10
 first commit attempt failed on that untracked WIP. Foamy sent a directed
 diagnostic with concrete fix shapes; Sparking resolved the issue by
-deleting the premature binding test per the `no-conditional-tests`
-doctrine and amending the plan.
+deleting the premature binding test, which was conditional, and
+amending the plan.
 
 **Instance 3 — Sparking's WS2.3 parser WIP blocked later pushes.**
 
@@ -104,10 +104,10 @@ rather than adding a superficial bypass.
 
 ## Composition
 
-- [`local-broken-code-never-leaves`](../../../rules/local-broken-code-never-leaves.md)
+- [`local-broken-code-never-leaves`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/local-broken-code-never-leaves.md)
   names the invariant that broken code is not an acceptable resting
   state.
-- [`dont-break-build-without-fix-plan`](../../../rules/dont-break-build-without-fix-plan.md)
+- [`dont-break-build-without-fix-plan`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/dont-break-build-without-fix-plan.md)
   names the cross-agent coupling: whole-tree breakage blocks peers.
 - [`honest-restructure-over-band-aid`](honest-restructure-over-band-aid.md)
   names the positive response shape when the gate is surfacing a real

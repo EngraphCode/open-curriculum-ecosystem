@@ -81,7 +81,7 @@ class sweep. Two composing moves:
 ## Composition
 
 This pattern composes with
-[`verify-dont-trust`](../../../rules/verify-dont-trust.md) — convergence
+[`verify-dont-trust`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/verify-dont-trust.md) — convergence
 across independent verifiers does not waive verification, and a convergent
 negative finding can still be a convergent scope-bounded miss, not a
 convergent truth.

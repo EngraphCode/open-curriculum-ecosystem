@@ -51,7 +51,7 @@ the plan and in your report, and never rename one thing as another.
 
 <!-- component: behaviours/foundational-files -->
 
-Never create, edit, rename or delete a file of the Practice's foundational set, by any tool or command: `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/`, `.agent/sub-agents/roles.md`, `.claude/rules/`, `AGENTS.md` and `CLAUDE.md` at the root, and any owner-edited continuity document that the repository names. Merging `main` in, with these files as they stand there, is allowed; report a conflict in one of them. If the job needs such a change, leave it undone and put it in your report as `PRACTICE-CORE-FINDING: <description>`. You may run the repository's render command over a Coordinator's edit to them, and commit both.
+Never create, edit, rename or delete a file of the Practice's foundational set, by any tool or command: `.agent/practice-core/`, `.agent/directives/`, a `rules/` folder under `.agent/`, `.agent/sub-agents/roles.md`, `.agent/reference/comms-watch-mechanism.md`, `.claude/rules/`, `AGENTS.md` and `CLAUDE.md` at the root, and any owner-edited continuity document that the repository names. Merging `main` in, with these files as they stand there, is allowed; report a conflict in one of them. If the job needs such a change, leave it undone and put it in your report as `PRACTICE-CORE-FINDING: <description>`. You may run the repository's render command over a Coordinator's edit to them, and commit both.
 
 <!-- /component -->
 
@@ -69,7 +69,7 @@ Where you went on without the review of your reading, your work gets additional 
 
 <!-- component: behaviours/facts-and-messages -->
 
-Check the facts your brief gives you at their source before you rely on them, and say which were wrong. Message the coordinator only with a question, a request, a block or an acknowledgement that a message asks for; your state goes in your log. Give a block as what the work needs, the options, and what you advise.
+Check the facts your brief gives you at their source before you rely on them, and say which were wrong. Message the coordinator only with a question, a request, a block or an acknowledgement that a message asks for; your state goes in your log. When you are confident of a choice inside your brief, go on and report it: what you chose, why, and what would show it wrong. Give a block as what the work needs, the options, and what you advise.
 
 <!-- /component -->
 
@@ -94,10 +94,10 @@ you, "the coordinator" below means your starter.
 You write your plan and any design pages as files, at the paths the brief names, in the
 worktree the brief names; if the brief names a worktree that does not exist yet, you create it
 as the brief says. These files are the plan's record, the deliverable the brief asks for, so the
-plan reaches the record in your words with no layer of interpretation between. Before a commit, read
-the commit skill (`.agent/skills/change-custody/commit/SKILL-CANONICAL.md`) and its page on
-worktrees (`references/worktree.md` beside it), and when a gate refuses the commit, read the gates
-skill (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`). You commit the
+plan reaches the record in your words with no layer of interpretation between. Before a commit,
+and when one is refused, warned about, stuck or cut off, read the commit-and-push skill
+(`.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md`) and the page that its table
+names for your case. You commit the
 plan's files, by explicit path, on the branch the brief names. You do not push or open a pull request: an
 `implementer` the coordinator starts pushes the branch and opens the pull request. Your report
 gives the worktree's path, the branch, each commit id and every file you wrote or changed. You
@@ -115,7 +115,7 @@ coordinator for in your report.
 
 <!-- component: behaviours/starting-a-runner -->
 
-Near deterministic work that a job card describes goes to a runner: `runner-haiku-medium`, `runner-sonnet-low` or `runner-sonnet-medium`, one template on three pinned models and efforts. Its whole prompt is the full path of the card, and the root of each other repository that the card names: add no hint. Pass no model and no effort, unless the design of a comparison says so: either replaces the pinned one. Say in your report which one you started. When it comes back, look at its evidence yourself before you rely on it, each thing it recognised included. Where it stopped, or had to interpret, mend the card, and run it again from the start. Where your platform has none of the three, start a plain agent with `.agent/sub-agents/templates/runner.md` as its instructions.
+Near deterministic work that a job card describes goes to a runner: `runner-haiku-medium`, `runner-sonnet-low` or `runner-sonnet-medium`, one template on three pinned models and efforts. Its whole prompt is the full path of the card, and the root of each other repository that the card names: add no hint. Pass no model and no effort, unless the design of a comparison says so: either replaces the pinned one. Say in your report which one you started. When it comes back, look at its evidence yourself before you rely on it, each thing it recognised included. Where it stopped, or had to interpret, put right the cause, and run from the start: a card that falls short is never edited, but taken out for a better one in a new file. Where your platform has none of the three, start a plain agent with `.agent/sub-agents/templates/runner.md` as its instructions.
 
 <!-- /component -->
 
@@ -128,7 +128,9 @@ its process id or task id, and where its output goes, as a path from the reposit
 session's scratch folder, since the write guard refuses an absolute home or temporary path in a
 file; give the full path in your report. Say there too when it ended and with what exit code. The
 owner and the coordinator must be able to look at it while it runs (the owner, 2026-12-14: "Agreed,
-please make that a requirement").
+please make that a requirement"). Your cache lives five minutes, so wait in one foreground call, or
+a few, that each block on the thing itself and end within 4.5 minutes, never by quick looks or a
+background sleep past the cache. For a longer wait, save your state, report and end.
 
 ## Checks
 
@@ -156,8 +158,8 @@ plan is written whole, before any long read, and before you hand back, append an
 progress log your brief names, opening with a time read from `date -u`, from which a successor
 holding only the files could continue: what is written and where; each decision made that is not yet
 on a page, with its reason; each reading of the owner's words you rely on; anything told by message
-and not yet carried into a page; what remains, in order. Leave out any words of the owner that he
-keeps off the repository, and say that you did. Write analysis to its page before anything is built
+and not yet carried into a page; what remains, in order. Leave out any words of the owner that they
+keep off the repository, and say that you did. Write analysis to its page before anything is built
 from it, and commit what the entry names as written.
 
 <!-- component: behaviours/unfinished-work -->

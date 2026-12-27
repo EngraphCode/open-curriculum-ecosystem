@@ -115,9 +115,23 @@ Before diving in, pause and ask:
 3. **Could it be simpler without compromising quality?**
 4. **What assumptions am I making? Are they valid?**
 5. **What is the goal, and what is the full set of surfaces relevantly in scope for
-   it — not just what I was pointed at?** Emit a proportionate `Goal · In · Out`
-   artefact before approach, and again before declaring done, per
-   [`scope-from-goal-before-approach`](../../../rules/scope-from-goal-before-approach.md).
+   it — not just what I was pointed at?** Write goal, what is in and what is out with the reason, before
+   the first change, and again before you say done:
+   - Nothing for a trivial task, one line for a bounded one, the named set for wide work.
+   - **In:** every surface, piece of work and reader that the goal covers, found by reading and not from the
+     pointer; and everything that observes, guards or serves today: an integration, a sink, an allowlist, a
+     check, a permission.
+   - **Before you replace or change a configuration,** list what works now and carry each over. Argue anything
+     that you leave out, and never leave it out in silence: a new tool once took the place of one that served.
+   - A boundary that the human engineer states holds. What a failed check names is in. Anything else that you
+     find is named and left. What the engineer calls fixed becomes a check where a program can hold it.
+   - **Never do less than was asked,** narrower, fewer, in part or later, without asking first. A limit on cost is
+     real only in the human engineer's own words; a field note or a peer's remark is none.
+   - **Done** means that nobody who arrives by any way in meets something stale or wrong. A reviewer asks too
+     whether the change answers the right problem at the right layer.
+   - **A value that the human engineer set stays as they set it** (a package's licence, name, description or author): leave it and say
+     what you noticed. If you are about to write that they can veto it in the summary, you are taking their decision.
+     Compare the result with their version, and not with what you meant to do.
 
 These questions are **not** session-open-only: re-ask them at every task/pointer
 arrival and before declaring done, not just here.

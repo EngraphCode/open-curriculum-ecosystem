@@ -29,5 +29,5 @@ read** — do not reason over the filtered text.
 
 Use Read for any source content a decision rests on; reserve grep/Bash
 for locating, not for the authoritative content read. Sibling:
-[`verify-dont-trust`](../../../rules/verify-dont-trust.md),
+[`verify-dont-trust`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/verify-dont-trust.md),
 [`feedback_credential_file_tool_choice`].

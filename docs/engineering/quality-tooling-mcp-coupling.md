@@ -15,7 +15,7 @@ This document captures the operational knowledge for driving repo quality up usi
 1. **SonarCloud** is the canonical static-analysis surface for this repo. The default Quality Gate ("Sonar way") fails on rating thresholds + coverage + duplication; the project's _active_ Quality Gate may also fail on raw `new_violations > 0` (which it does for this repo). **Always query the live QG conditions before scoping work** — different conditions need different fixes.
 2. **CodeQL** is GitHub's deep dataflow / taint-tracking analysis. It complements Sonar by catching cross-function flows that Sonar's per-rule heuristics miss (and vice versa). Both are cured at source, with two exceptions: the CodeQL query `js/missing-rate-limiting`, excluded by tracked configuration under ADR-219 (§Dismissal), and Sonar's S4036 at a binary invoked by name, marked per site under the policy's §S4036, or ignored under `agent-tools/` by one project criterion on each analyser project (§Disposition mechanics). No other finding from either analyser is dismissed.
 3. **Sentry** is the runtime observability surface. It tells you which static-analysis findings actually matter in production by correlating issue locations with real error/perf events. Use Sentry MCP to ground severity rankings against runtime impact.
-4. **The cardinal sin**: silencing a finding without investigating the architectural tension it surfaces. Per `principles.md` "NEVER disable any quality gates" and the `no-warning-toleration` rule. The drift pattern that produces violation: investigation-mode → disposition-mode under context pressure. Mitigations are structural (one finding/site = one commit) not just textual.
+4. **The cardinal sin**: silencing a finding without investigating the architectural tension it surfaces. Per `principles.md` "NEVER disable any quality gates" and "No warning toleration, anywhere". The drift pattern that produces violation: investigation-mode → disposition-mode under context pressure. Mitigations are structural (one finding/site = one commit) not just textual.
 
 ---
 
@@ -23,7 +23,7 @@ This document captures the operational knowledge for driving repo quality up usi
 
 ### Invocation patterns
 
-The Sonar MCP server (`mcp__sonarqube__*`) provides read-only inspection plus per-issue and per-hotspot status changes. The project key resolution discipline is documented in MCP server instructions; for this repo it is `oaknational_oak-open-curriculum-ecosystem` (default project for the MCP integration).
+The Sonar MCP server (`mcp__sonarqube__*`) provides read-only inspection plus per-issue and per-hotspot status changes. The project key is the fork's: `oaknational_oak-open-curriculum-ecosystem` (organisation `oaknational`) on Oak's fork, `EngraphCode_open-curriculum-ecosystem` (organisation `engraphcode`) on the Engraph fork.
 
 ### Codex / Docker MCP fallback
 
@@ -59,6 +59,17 @@ mcp__sonarqube__search_security_hotspots({
 ```
 
 The QG status for a PR returns _only_ the conditions that apply to new code. The default `Sonar way` gate checks new ratings + coverage + duplication; the project-specific gate (e.g. `Sonar way for AI Code`) may add `new_violations > 0`. Read the full conditions object — `status: ERROR` alone does not tell you which condition is failing.
+
+### Reading the service
+
+Read what a figure means before you act on it: findings that exist have been reported as phantoms, and the other fork's have been mended.
+
+- **There is one project for each fork.** Confirm which one answered, and look a key up rather than guess it. Give the pull request's number. A mend shows only after the next pushed scan.
+- **Where the gate counts more than the search shows,** search again with the statuses named (`issueStatuses=OPEN,CONFIRMED,…`). A severity condition gives the highest severity and no sum, so read the gate's definition: `sonar api get "/api/qualitygates/get_by_project?project=<key>&organization=<org>"` under a signed-in command line. The public API gives only the values that the gate worked out. The analysis of a snippet clears no gate.
+- **A warning that names no file** is found in the log of a local verbose scan. That scan needs a throwaway project, which is the human engineer's to authorise. One known cause of "Architecture analysis executed with errors": a call is given a string literal that names a member of `Object.prototype`, such as `'constructor'`, `'__proto__'` or `'toString'`. A named predicate, or a constant typed `: string`, loads cleanly.
+- **A hotspot closes by the next analysis.** Where one is marked, check that the reason was kept in the REST `changelog`.
+- **Never rename or remove the entry `sonarqube` in `~/.claude.json`.** The Sonar plugin's skills rest on it, and stop working without a word.
+- **Before you call a tool missing,** read the server's entry, its connection, its address and its organisation; two can be wrong at once. "Not authorized" means a project's token where a user's is needed. The hosted server has fewer tools than the local one. That a logout ended well proves nothing: ask for the status.
 
 ### Mapping QG conditions to action
 
@@ -323,7 +334,7 @@ When fixing a Sonar finding (especially a hotspot), instrument the fix with Sent
 
 ## Anti-pattern: the metacognitive drift
 
-This document was written in part because of an incident on 2026-04-27 where Vining Bending Root's session drifted from per-site investigation to per-rule disposition labelling under context pressure, producing commit `03a58787` (a `sonar.issue.ignore.multicriteria` block). The drift mechanism is recorded in `.agent/memory/active/archive/napkin-2026-04-28.md`, and its standing form is the `no-warning-toleration` rule.
+This document was written in part because of an incident on 2026-04-27 where Vining Bending Root's session drifted from per-site investigation to per-rule disposition labelling under context pressure, producing commit `03a58787` (a `sonar.issue.ignore.multicriteria` block). The drift mechanism is recorded in `.agent/memory/active/archive/napkin-2026-04-28.md`, and its standing form is `principles.md` §Code Quality, "No warning toleration, anywhere".
 
 ### Triggers to detect drift early
 
@@ -422,7 +433,7 @@ At natural session boundaries:
 
 ### 10. Push
 
-Push as the change-custody skills route it: `pr-lifecycle` Phase 1 and `bot-identity-on-third-party-systems` name the push route, and the pre-push gates run on every push whose hook runs; a `HUSKY=0` push (the ChatGPT Work cloud profile, Claude cloud sessions by the owner's 2026-08-31 ruling, and [a Markdown-only push](../../.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md#a-markdown-only-push)) runs none and proves nothing local. `--no-verify` needs fresh owner authorisation each time (`no-verify-requires-fresh-authorisation`).
+Push as the change-custody skills route it: `pr-lifecycle` Phase 1 names the push route, and the pre-push gates run on every push whose hook runs; a `HUSKY=0` push (the ChatGPT Work cloud profile, Claude cloud sessions by the owner's 2026-08-31 ruling, and [a Markdown-only push](../../.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md#a-markdown-only-push)) runs none and proves nothing local. `--no-verify` needs fresh owner authorisation each time.
 
 ---
 
@@ -431,9 +442,7 @@ Push as the change-custody skills route it: `pr-lifecycle` Phase 1 and `bot-iden
 - `principles.md` §Code Quality — the authoritative ban on disabling checks.
 - `.agent/memory/active/archive/napkin-2026-04-28.md` — the drift-pattern lesson.
 - `.agent/plans-old-archive/observability/archive/superseded/pr-87-quality-finding-resolution.plan.md` — the superseded plan with its corrected disposition table, kept for history.
-- `.agent/rules/no-warning-toleration.md` — never ignore a signal.
-- `.agent/rules/no-verify-requires-fresh-authorisation.md` — hook bypass needs fresh owner authorisation.
-- `.agent/rules/strict-validation-at-boundary.md` — boundary validation discipline (informs how to investigate `js/incomplete-sanitization` and `js/regex/missing-regexp-anchor` style alerts).
-- `.agent/rules/use-result-pattern.md` — the Result-pattern discipline for error handling (informs when "throw `Error`" vs "throw `TypeError`" vs "return `Result<T, E>`" applies).
+- `.agent/directives/validation-strategy.md` — boundary validation discipline (informs how to investigate `js/incomplete-sanitization` and `js/regex/missing-regexp-anchor` style alerts).
+- `docs/architecture/architectural-decisions/088-result-pattern-for-error-handling.md` — the Result-pattern discipline for error handling (informs when "throw `Error`" vs "throw `TypeError`" vs "return `Result<T, E>`" applies).
 - ADR index (`docs/architecture/architectural-decisions/`) — for architectural reasoning at boundary changes.
 - `apps/oak-curriculum-mcp-streamable-http/docs/observability.md` — Sentry coupling for the HTTP MCP server.

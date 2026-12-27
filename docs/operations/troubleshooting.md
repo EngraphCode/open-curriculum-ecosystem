@@ -40,9 +40,7 @@ synthesise-and-conclude reflex:
   emulator → host renderer → surface; client → transport → server → store) and
   never let one layer's result stand in for another's. Draw the layer stack
   once, up front.
-- **Apply the timestamp-zone discipline** —
-  [`verify-dont-trust`](../../.agent/rules/verify-dont-trust.md)
-  §Timestamp-Zone Discipline: UTC is the canonical analysis clock, every
+- **Label every timestamp's zone:** UTC is the canonical analysis clock, every
   timestamp's zone labelled, conversions shown, and never a timeline
   inferred from a truncated log view.
 - **Hand over the exact command you verified**, never a retyped approximation
@@ -471,6 +469,9 @@ Reading the outcomes honestly:
   `agent-tools/dist` silently predates the feature —
   `grep -c PRACTICE_STATUSLINE_LOG_FILE agent-tools/dist/src/claude/statusline-identity.js`
   returning `0` means rebuild (`pnpm --filter @oaknational/agent-tools build`).
+  After a pull that changes the packages below it, run
+  `pnpm turbo run build --filter=@oaknational/agent-tools...`, since
+  `pnpm agent-tools:build` builds only its own workspace.
   A current adapter can also produce no-file-and-no-warning when the
   destination refuses (unwritable parent, a symlink or non-regular file
   at the path, a file the invoking user cannot own, denied append) or

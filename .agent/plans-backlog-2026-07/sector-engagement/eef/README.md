@@ -25,7 +25,7 @@ plans are recoverable from git history.
 
 **Authoring discipline**: when writing any document or code that claims something
 about the EEF corpus, follow the cite-or-tag rule at
-[`.agent/rules/eef-corpus-grounding.md`](../../../rules/eef-corpus-grounding.md)
+[`.agent/rules/eef-corpus-grounding.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/eef-corpus-grounding.md)
 — every corpus claim cites an `EEF_TOOLKIT_DATA` source path or is tagged
 agent-side. It is a trigger-loaded rule (RULES_INDEX), loaded for EEF work.
 

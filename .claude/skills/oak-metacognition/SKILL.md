@@ -44,8 +44,8 @@ target is *purpose-by-default*: the surface ask has an obvious
 interpretation, but the deeper impact the user actually needs may
 be wider, sharper, or differently shaped. The routine form of this
 mode is the scope-from-goal artefact (restate the goal, derive the
-full relevant set, name in/out *before* approach) — see
-[`scope-from-goal-before-approach`](../../../.agent/rules/scope-from-goal-before-approach.md).
+full relevant set, name in/out *before* approach), as question 5 of
+[`commitments`](../../../.agent/skills/start-right/references/commitments.md) says.
 
 When uncertain which mode applies, **generative is the safer
 default for non-trivial work**: it costs a brief first-principles
@@ -152,12 +152,16 @@ not the outcome, a process kill wider than its name, a review-cost gate that pri
 name does not mention (thirteen in three days, 2026-09-26 to 28, one seat, none caught before
 the instrument ran). The fluent move reads the name as the coverage: run the check against its
 pass case and its fail case before acting on its verdict
-([`verify-dont-trust`](../../../.agent/rules/verify-dont-trust.md): a gate never observed failing is not verified).
+(a gate never observed failing is not verified).
 
 A standing goal-hook is the same pressure made ambient (owner-ratified 2026-08-07): under any
 goal-hook, boundary rituals — the grounding sentence, the falsifier-check — bind HARDER, not
 looser, and an n=1 session treats the goal as direction, never as permission to skip gates.
 The goal supplies the destination; it licenses nothing about the route.
+
+**Important is not fast.** Critical, P1 and priority say how much care a thing needs, never how fast it must
+go. Skip, shorten or put off no required step to go faster: the wish to is the sign to do it. When work is
+slow, stop needless work, never a step or a piece of the scope.
 
 ## Stance Under Correction
 
@@ -180,7 +184,7 @@ signal, not only what to do with it:
   last correction, the swing is the tell; the synthesis is usually "both"
   (one consolidated estate, internally independent execution tracks).
   Sycophancy risk is live exactly at owner-correction moments: the owner
-  being right about the challenge does not make his framing the whole truth.
+  being right about the challenge does not make their framing the whole truth.
   A correction under push-back re-grounds in ALL the layers (the governing
   doc AND the actual consumers), never by adopting the challenger's frame —
   both swings in the worked instance tracked the conversation, not the files

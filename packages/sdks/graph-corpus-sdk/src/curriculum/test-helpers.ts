@@ -3,8 +3,8 @@
  *
  * @remarks
  * Consolidated at the fourth consumer (keyword view, G4b c2 review) from the
- * byte-identical copies the four view integration tests each carried —
- * `consolidate-at-second-consumer`. Test-only: imported exclusively by
+ * byte-identical copies the four view integration tests each carried.
+ * Test-only: imported exclusively by
  * `*.integration.test.ts` files; never exported from the package barrels
  * (the `src/**` build compiles it, following the repo's in-`src`
  * test-helpers convention, e.g. `oak-search-sdk/src/admin/lifecycle-test-helpers.ts`).
@@ -26,7 +26,7 @@ export const bareSlug = (id: string): string => id.slice(id.indexOf(':') + 1);
 /**
  * Unwraps an ok `Result`, throwing (an unconditional failure signal — never a
  * silent early return) when the result is an error. Keeps test bodies linear:
- * no conditional narrowing branches inside a test (`no-conditional-tests`).
+ * no conditional narrowing branches inside a test.
  */
 export function unwrapOk<T, E>(result: Result<T, E>): T {
   if (!result.ok) {

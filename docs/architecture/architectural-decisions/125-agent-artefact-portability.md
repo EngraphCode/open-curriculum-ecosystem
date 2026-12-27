@@ -152,7 +152,7 @@ Codex reads skills from `.agents/skills/` per its current docs (with parent-walk
 to repo root); `.codex/skills/` is not used.
 
 Codex skills are invoked with `$skill-name` syntax (e.g. `$oak-plan`,
-`$oak-gates`) or selected through Codex's `/skills` built-in; repo-defined
+`$oak-commit-and-push`) or selected through Codex's `/skills` built-in; repo-defined
 workflows are not custom `/` commands. This follows the official
 [Codex skills](https://developers.openai.com/codex/skills) and
 [Codex CLI slash commands](https://developers.openai.com/codex/cli/slash-commands)
@@ -306,7 +306,7 @@ Rules have two conceptually distinct layers:
 
 2. **Activation triggers** (`.claude/rules/*.md`, `RULES_INDEX.md`, entry-point chains) — platform-specific mechanisms that determine _when_ and _how_ policies surface during a session. These are not thin wrappers for `principles.md` in the way command wrappers point at commands. They are a separate artefact type: a trigger mechanism that activates specific policies, directives, or skills at the right moment.
 
-Some triggers activate policies from `principles.md` via a canonical rule (e.g., a line of `.claude/rules/_every-session.md` → `.agent/rules/apply-architectural-principles.md` → `principles.md`). Others activate standalone directives (e.g., the list's line → `.agent/rules/invoke-code-experts.md` → `.agent/memory/executive/invoke-code-experts.md`). Every trigger targets its canonical rule under `.agent/rules/`; a rule may itself point onward to a skill (e.g., the list's line → `.agent/rules/field-notes-always-active.md` → `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`). Generated adapter files are projections for platform discovery, never trigger targets.
+Some triggers activate policies from `principles.md` via a canonical rule (e.g., a line of `.claude/rules/_every-session.md` → `.agent/rules/apply-architectural-principles.md` → `principles.md`). Others activate standalone directives. Every trigger targets its canonical rule under `.agent/rules/`; a rule may itself point onward to a skill (e.g., the list's line → `.agent/rules/field-notes-always-active.md` → `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`). Generated adapter files are projections for platform discovery, never trigger targets.
 
 #### Many-to-One Consolidation Pattern
 
@@ -346,14 +346,12 @@ portable thin-wrapper rule surface for platforms that scan `.agents/` directly.
 
 **Triggers that activate skills or directives:**
 
-| Trigger                          | What it activates                                                                                                                                 |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apply-architectural-principles` | All architectural principles via `.agent/rules/apply-architectural-principles.md`                                                                 |
-| `field-notes-always-active`      | `.agent/rules/field-notes-always-active.md`, a canonical rule that points onward to `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`      |
-| start-right at session open      | `AGENT.md`'s sentence ("All work MUST start with" a start-right skill), always loaded through `read-agent-md`; the former rule retired 2026-10-04 |
-| `follow-the-practice`            | Practice reading, which leads to skills                                                                                                           |
-| `invoke-code-experts`            | All registered reviewers via `.agent/memory/executive/invoke-code-experts.md`                                                                     |
-| `lint-after-edit`                | Lint checking                                                                                                                                     |
+| Trigger                          | What it activates                                                                                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apply-architectural-principles` | All architectural principles via `.agent/rules/apply-architectural-principles.md`                                                                                   |
+| `field-notes-always-active`      | `.agent/rules/field-notes-always-active.md`, a canonical rule that points onward to `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`                        |
+| start-right at session open      | `AGENT.md`'s sentence ("All work MUST start with" a start-right skill), which each platform's entry file sends every session to; the former rule retired 2026-10-04 |
+| `lint-after-edit`                | Lint checking; retired, see `.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md`                                                       |
 
 #### Trigger Content Contract
 
@@ -711,7 +709,7 @@ updated to `Skill(oak-*)` to match the new adapter names.
 Rationale: the owner-personal `jc-` namespace bled into a repo asset
 visible to every contributor. The `oak-` namespace matches the
 workspace prefix (`@oaknational/...`) and the organisation identity.
-Per `.agent/rules/replace-dont-bridge.md` the migration is a hard
+Per `.agent/skills/domain-craft/write-code/references/design.md` the migration is a hard
 cut-over; no transition shim or compatibility alias exists. Discovery
 of new adapter names is via `ls .claude/skills/`.
 

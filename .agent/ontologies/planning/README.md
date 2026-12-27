@@ -29,6 +29,8 @@ You need nothing else on this page to write a plan. A plan is a Markdown file, a
    prints which work is ready.
 
 The commands are run from the root of this repository, and need `pnpm agent-tools:build` first, and again after a pull.
+After a pull that changes the packages below it, run `pnpm turbo run build --filter=@oaknational/agent-tools...`
+instead, since `pnpm agent-tools:build` builds only its own workspace.
 For the plans of another repository, add `--root <its name>=<whole path of its folder of plans>` to both.
 
 **A new repository first needs three things,** before the first stamp: a git checkout, as `git init -b main` makes; the
@@ -56,7 +58,7 @@ anything here, follow
 | `queries/answers/`   | The queries that the command prints the answers of                                                  |
 | `themes.ttl`         | The themes of this repository                                                                       |
 | `version.ttl`        | The version, of the text of every file above but the answers and the themes                         |
-| `cases/`             | For each rule, sets of plans that it refuses, and near twins that pass                              |
+| `cases/`             | For each rule, sets of plans that it refuses, and near twins that pass. In `made-up-project/`, a whole example to read, from a vision to a job card, which no rule's cases use. Two things there are laid out as cases are: in a repository, an ended plan stays in its folder, and requests stand in the register, not in pages. |
 
 All that a plan names, and each term, rule, shape and theme that the ontology names, has a UUIDv7, and the rule
 `ontology-ids` refuses one of the ontology's without it. A term borrowed from another vocabulary keeps its own name, and a note on an
@@ -208,7 +210,9 @@ It does not say:
 Each path that a plan names is a `plan:Place`, with its `plan:placeName` as it is typed. To ask whether two paths lead to
 one place, or one into the other, compare their `plan:placeKey`: a folder has the same key with its slash and without it,
 and so has a path in another letter case. The key of what lies in a folder starts with the key of the folder.
-`plan:foundAs` says that the place is there, in the letter case that it is typed in. What is wrong with a path is said by
+`plan:foundAs` says that the place is there, in the letter case that it is typed in. `plan:fileOf` leads to the plan whose
+own file the place is. Never compare a place with `plan:filePath`, which starts at the folder of plans, while a place
+starts at the name of the repository. What is wrong with a path is said by
 the program, as a `plan:PlaceFault`, and refused by the one rule `path-form`, so no shape has a pattern for a path. A rule
 that looks for the place passes over a path that is wrong, so that a person is told the cause alone.
 
@@ -217,7 +221,8 @@ that looks for the place passes over a path that is wrong, so that a person is t
 A command and the words of a step are text, and a query cannot tell a path in them. So the program reads each word that may be one, as a
 `plan:SaidWord`: `plan:saidBy` is the step or the proof, `plan:saidIn` the field, `plan:saidText` the word, and `plan:mayMean` each
 `plan:placeKey` that it could have, with the name of the card's own repository before it or as it stands. `plan:isPath` is true
-where the word is written as a path is: in a command, one with a slash and no quotes, which after an option must also end as a file does; in a step, one between backticks.
+where the word is written as a path is: in a command, one with a slash and no quotes, which after an option must also end as a file does; in a step, one between backticks. Where
+what stands between backticks holds a space, it is read as a command, and a word of it counts only where it also ends as a file does, since it may be prose.
 `path-not-named` asks about those alone. The rules that look for a file in a command, `command-runs-script` and `proofs-cover-writes`,
 take every word.
 
@@ -296,6 +301,9 @@ SELECT ?plan WHERE {
   FILTER NOT EXISTS { ?plan plan:hasAgreement ?now }
 }
 ```
+
+In a case, the plans lie at the top of their repository, until a change such as
+`{ "plansOf": "example", "lieIn": ".agent/plans/tiers/" }` puts them in the folder that a real repository has.
 
 In a case, main held nothing until a change says `"mainHeldThis": true`. It then held the plans and the lists as the changes
 before that one leave them, and the changes after it are today's.

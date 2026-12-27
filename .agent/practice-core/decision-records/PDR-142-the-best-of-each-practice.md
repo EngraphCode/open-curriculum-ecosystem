@@ -463,7 +463,7 @@ repo", and refers to no particular instance by name, label or code. What an act 
 instance teaches is written as a truth of the Practice in general, or left out. Castr is named:
 it will be integrated into OCE (the owner, 2026-12-15: "Castr is a unique case, it will be
 integrated into OCE"). The
-documentation-hygiene rule's Practice-exchange clause holds citations to the same rule.
+text on naming a source holds citations to the same rule.
 
 **Falsifier.** A Core record whose doctrine cannot be followed by its reader unless a particular
 instance is in it. One such case reopens this clause with the owner, and this log says so.

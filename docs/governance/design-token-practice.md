@@ -15,6 +15,22 @@ workspace READMEs and reviewer reading requirements link to.
 **Architectural decision**:
 [ADR-148](../architecture/architectural-decisions/148-design-token-architecture.md)
 
+## Every Value Comes From the System
+
+On a surface that people see, every design value comes from the design
+system: colour, spacing, typography, radius, elevation, motion,
+breakpoint. Use a token, a role class or a CSS custom property, and
+write no value by hand. Every value that
+we use comes from the design system, and none is hard-coded.
+Otherwise the surface drifts from the system, one exact copy at a time.
+
+- **Literals inside the design system's own package are the
+  definitions,** and stay. Ports, timeouts and addresses are no design
+  values.
+- **Replace a literal that is there already by a role.** One is kept only
+  by the human engineer's named word, with a record.
+- **In review a literal is a finding,** however exactly it matches.
+
 ## Source Format: DTCG JSON (transitioning per ADR-213)
 
 The W3C Design Tokens Community Group (DTCG) JSON format is the

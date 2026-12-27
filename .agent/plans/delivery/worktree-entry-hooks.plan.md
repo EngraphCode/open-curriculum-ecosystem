@@ -84,7 +84,7 @@ hooks make mechanical.
   built after its session opens has no statusline (residency clause 2; the lane-cut skill's
   own order): the launch waits the minutes the build takes, once per lane, rather than open
   a session whose gates cannot be trusted.
-- **`WorktreeRemove`**: apply `worktree-hygiene` §6's proof whole — the porcelain listing
+- **`WorktreeRemove`**: apply the proof of `set-up-worktree-lane`, "Leaving a worktree", whole — the porcelain listing
   WITH `--ignored`, because a lane worktree holds ignored state (the create hook's install
   and build, and any `.env.local` copied on demand) that plain porcelain omits and
   `git worktree remove` deletes with exit 0 — and refuse with the proof table when any
@@ -154,7 +154,7 @@ PDR-140 intake contract where the changeset carries prose.
   its session opens has no statusline, and that requirement outranks launch speed.
 - A per-fork re-identification tool or any hard-coded branch or directory name: ADR-231
   forbids both; everything here is derived.
-- The dirty-but-proven clearing of a worktree: the seat's, under `worktree-hygiene` §6 and
+- The dirty-but-proven clearing of a worktree: the seat's, under `set-up-worktree-lane`, "Leaving a worktree", and
   the standing grant for proven paths; the remove hook only refuses what is unproven.
 
 ## Amendment trail

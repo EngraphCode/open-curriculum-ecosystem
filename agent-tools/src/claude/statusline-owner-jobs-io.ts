@@ -1,49 +1,47 @@
 /**
- * Filesystem adapter for the owner-jobs register.
+ * Finds and reads `owner-jobs.md` for the statusline's bell.
  *
  * @remarks
- * The impure half of the owner-attention indicator: reads the register from
- * the primary checkout and resolves the pure module's count and link. Split
- * from `statusline-identity.ts` so the orchestrator stays within its size
- * budget and `statusline-owner-jobs.ts` stays IO-free.
+ * The file is in the primary checkout of the folder that the session was started
+ * in, as `lead.txt` is (see `statusline-session-marks-io.ts`): in the folder it
+ * works in now, another repository has no such file.
+ * `statusline-owner-jobs.ts` says what the file holds and what is shown.
  *
  * @packageDocumentation
  */
 
-import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { countOpenOwnerJobs, parseOwnerJobsLink } from './statusline-owner-jobs.js';
-
-/** The register's open count and link URL, both absent-tolerant. */
-export interface OwnerJobsParts {
-  readonly ownerJobsOpen: number | undefined;
-  readonly ownerJobsLink: string | undefined;
-}
-
-const ABSENT: OwnerJobsParts = { ownerJobsOpen: undefined, ownerJobsLink: undefined };
+import { primaryCheckoutAt } from '../hook-policy/primary-checkout.js';
+import { diskRepositoryProbe, type RepositoryProbe } from '../hook-policy/repository-probe.js';
+import {
+  readOwnerAttention,
+  UNKNOWN_WITHOUT_LINK,
+  type OwnerAttention,
+} from './statusline-owner-jobs.js';
 
 /**
- * Read the owner-jobs register from the primary checkout. Absence and
- * unreadability both resolve to the absent shape (no register, no bell) —
- * the register is untracked-by-design, so a fresh clone simply has none
- * until an agent renders one.
+ * Gather what the bell shows. Once the bell is on, a file that cannot be found or
+ * read gives the mark, since silence would read as nothing waiting.
+ *
+ * @param setting - `PRACTICE_STATUSLINE_ENABLE_BELL`: only `true`, to the letter, turns the bell on.
+ * @param projectDir - `CLAUDE_PROJECT_DIR`: the folder the session was started in.
+ * @param now - The time to judge the file's own times by.
+ * @param probe - Reads the disk; injected in tests.
  */
-export function gatherOwnerJobs(primaryRoot: string | undefined): OwnerJobsParts {
-  if (primaryRoot === undefined) {
-    return ABSENT;
+export function gatherOwnerJobs(
+  setting: string | undefined,
+  projectDir: string | undefined,
+  now: Date,
+  probe: RepositoryProbe = diskRepositoryProbe,
+): OwnerAttention | undefined {
+  if (setting !== 'true') {
+    return undefined;
   }
-  const registerPath = join(primaryRoot, '.agent/state/collaboration/owner-jobs.md');
-  if (!existsSync(registerPath)) {
-    return ABSENT;
+  const primary = projectDir === undefined ? undefined : primaryCheckoutAt(projectDir, probe);
+  if (primary === undefined) {
+    return UNKNOWN_WITHOUT_LINK;
   }
-  try {
-    const content = readFileSync(registerPath, 'utf8');
-    return {
-      ownerJobsOpen: countOpenOwnerJobs(content),
-      ownerJobsLink: parseOwnerJobsLink(content),
-    };
-  } catch {
-    return ABSENT;
-  }
+  const reading = probe.readText(join(primary, '.agent/state/collaboration/owner-jobs.md'));
+  return readOwnerAttention(reading.kind === 'text' ? reading.text : undefined, now);
 }

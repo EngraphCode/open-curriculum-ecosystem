@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-# Shared committer guard (.agent/rules/bot-identity-on-third-party-systems.md):
+# Shared committer guard:
 # the agent is a commit's committer, under the bot's name, and the person is its
 # author. It refuses a commit made in an agent's shell whose committer is not a
 # bot, in a clone whose primary checkout names a bot in .github/merge-bot.json.

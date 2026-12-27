@@ -10,7 +10,7 @@ import { isProcessIdentifier, isPropertyNamed } from './process-global.js';
  *
  * @remarks
  * In-process tests use injected fakes (dependency injection for testability;
- * see `.agent/rules/test-immediate-fails.md`). Real IO
+ * see `.agent/directives/testing-strategy.md`). Real IO
  * surfaces — filesystem, child processes, worker threads, network sockets,
  * the live `process` global, and non-localhost `fetch` — must not appear in
  * `*.test.ts` / `*.spec.ts` files outside the structural path-shape
@@ -199,34 +199,32 @@ const noRealIoInTestsRule: RuleWithReappraisingMessages<MessageId, [NoRealIoInTe
       bannedModuleStaticImport: createMessage({
         prohibition: 'Real-IO module "{{specifier}}" must not be imported in test files.',
         reappraisal:
-          'Inject a fake from a test-helpers/ or test-fakes/ surface instead. See .agent/rules/test-immediate-fails.md.',
+          'Pass a simple fake into the code under test, and give a fixture as a module or a literal. What needs real IO is proven out of process, against a running test instance.',
       }),
       bannedModuleDynamicImport: createMessage({
         prohibition:
           'Real-IO module "{{specifier}}" must not be dynamically imported in test files.',
         reappraisal:
-          'Inject a fake from a test-helpers/ or test-fakes/ surface instead. See .agent/rules/test-immediate-fails.md.',
+          'Pass a simple fake into the code under test, and give a fixture as a module or a literal. What needs real IO is proven out of process, against a running test instance.',
       }),
       bannedModuleRequire: createMessage({
         prohibition: 'Real-IO module "{{specifier}}" must not be required in test files.',
         reappraisal:
-          'Inject a fake from a test-helpers/ or test-fakes/ surface instead. See .agent/rules/test-immediate-fails.md.',
+          'Pass a simple fake into the code under test, and give a fixture as a module or a literal. What needs real IO is proven out of process, against a running test instance.',
       }),
       processEnvAccess: createMessage({
         prohibition: 'Tests must not read or write process.env.',
         reappraisal:
-          'Pass literal inputs via dependency injection. See .agent/rules/test-immediate-fails.md.',
+          'Pass the values as literals. If the code reads the environment itself, make it take them as a parameter.',
       }),
       processCwdCall: createMessage({
         prohibition: 'Tests must not call process.cwd().',
-        reappraisal:
-          'Anchor paths at import.meta.dirname or inject a path resolver. See .agent/rules/test-immediate-fails.md.',
+        reappraisal: 'Pass the path that the code needs as a literal, or inject a path resolver.',
       }),
       processChdirCall: createMessage({
         prohibition:
-          'Tests must not call process.chdir() — mutating the working directory is shared global state, forbidden by .agent/rules/no-global-state-in-tests.md.',
-        reappraisal:
-          'Inject a path resolver or pass explicit paths instead. See .agent/rules/test-immediate-fails.md.',
+          'Tests must not call process.chdir(): the working directory is shared by everything that runs beside the test.',
+        reappraisal: 'Inject a path resolver or pass explicit paths instead.',
       }),
       fetchNonLocalhost: createMessage({
         prohibition:

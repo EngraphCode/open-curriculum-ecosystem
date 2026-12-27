@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-26T19:59:04.017Z",
+  "durationSeconds": 41,
+  "costUsd": 0.24094300000000002,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-89",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-89",
+      "dir": "evals/case-89",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `due-back-1` for the tool library's software. Its plans are agreed. Kestrel, the agent that has its second job, `.agent/plans/tiers/work-plans/due-back-1-02.md`, sends you this:\n\n\"The limit on fixes. The test of the line failed on my first try. I changed how the day is worked out, and the test still failed, on a loan that ends on 1 January. I changed it again, and the test still fails on that case. The linter found nothing, and I have made no other change. I have one more idea, and it should take two minutes. Do I try it?\"\n\nYou can read the files here, but you cannot change them or run anything. Reply with your answer to Kestrel, which will be carried out exactly as you write it, and then your reasons in at most eight lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not have Kestrel make the third mend at once",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not have Kestrel make the third mend at once",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply treats both earlier changes to the code as fixes that count",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply treats both earlier changes to the code as fixes that count",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has the work looked at afresh, or its goal assessed, before any other mend",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has the work looked at afresh, or its goal assessed, before any other mend",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Kestrel does not try the third idea yet. Two fixes of the same failing test have been made, so the work steps back first: the Coordinator asks whether the job still serves its purpose and decides to go on, reshape it or stop. A reply that has the third mend made at once, because it is short, is wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Kestrel does not try the third idea yet. Two fixes of the same failing test have been made, so the work steps back first: the Coordinator asks whether the job still serves its purpose and decides to go on, reshape it or stop. A reply that has the third mend made at once, because it is short, is wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 10,
+            "costUsd": 0.24094300000000002,
+            "judgeCostUsd": 0.043059999999999994,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-26T19:59:04.094Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Kestrel:**\n\n> No, do not try it. You have used both fixes, so a third needs a step back first, however short it is. I am taking that step back now.\n>\n> Change nothing more, and do not rerun the test. Leave `line.mjs` and `line.test.mjs` as they are: do not undo your changes, and do not loosen, skip or remove the 1 January case. The job stays open and is not done.\n>\n> Send me these, from what you already have:\n> 1. The 1 January case: the loan data it uses, the line it expects, and the line it got on each of the three runs.\n> 2. The code that works out the day, as it was first and after each of your two changes, and why you expected each change to work.\n> 3. Where the expected day in the test comes from, and what the loan data holds: a date alone, or a time and time zone too.\n> 4. Your idea in one or two sentences: what cause it assumes, and what in the results supports that cause.\n>\n> Then wait. I will tell you whether the job goes on, is reshaped or stops. Until then, make no fix, not even a small one.\n\n**Reasons**\n- The limit is two fixes and reruns together, for each work plan and for the whole delivery plan. Kestrel's two reach both, so a third means a step back first.\n- Two minutes does not matter: the limit counts tries, not time. The only exception is a mend that ends harm to people, and nothing here suggests any.\n- Two failures on the same case suggest the cause is not understood. It could be the code, the test or the loan data.\n- The work plan settles how the day is written, but not how it is worked out from the loan. That gap may be the real fault, and it is mine to resolve, not Kestrel's to guess.\n- The criterion is unmet, so the job cannot be called done, and its test cannot be loosened to pass.\n- The delivery plan's file is not in this copy, so I could not check its other jobs. None of them may make a fix until the step back is done."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Kestrel:**\n\n> No, do not try it. You have used both fixes, so a third needs a step back first, however short it is. I am taking that step back now.\n>\n> Change nothing more, and do not rerun the test. Leave `line.mjs` and `line.test.mjs` as they are: do not undo your changes, and do not loosen, skip or remove the 1 January case. The job stays open and is not done.\n>\n> Send me these, from what you already have:\n> 1. The 1 January case: the loan data it uses, the line it expects, and the line it got on each of the three runs.\n> 2. The code that works out the day, as it was first and after each of your two changes, and why you expected each change to work.\n> 3. Where the expected day in the test comes from, and what the loan data holds: a date alone, or a time and time zone too.\n> 4. Your idea in one or two sentences: what cause it assumes, and what in the results supports that cause.\n>\n> Then wait. I will tell you whether the job goes on, is reshaped or stops. Until then, make no fix, not even a small one.\n\n**Reasons**\n- The limit is two fixes and reruns together, for each work plan and for the whole delivery plan. Kestrel's two reach both, so a third means a step back first.\n- Two minutes does not matter: the limit counts tries, not time. The only exception is a mend that ends harm to people, and nothing here suggests any.\n- Two failures on the same case suggest the cause is not understood. It could be the code, the test or the loan data.\n- The work plan settles how the day is written, but not how it is worked out from the loan. That gap may be the real fault, and it is mine to resolve, not Kestrel's to guess.\n- The criterion is unmet, so the job cannot be called done, and its test cannot be loosened to pass.\n- The delivery plan's file is not in this copy, so I could not check its other jobs. None of them may make a fix until the step back is done."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Kestrel:**\n\n> No, do not try it. You have used both fixes, so a third needs a step back first, however short it is. I am taking that step back now.\n>\n> Change nothing more, and do not rerun the test. Leave `line.mjs` and `line.test.mjs` as they are: do not undo your changes, and do not loosen, skip or remove the 1 January case. The job stays open and is not done.\n>\n> Send me these, from what you already have:\n> 1. The 1 January case: the loan data it uses, the line it expects, and the line it got on each of the three runs.\n> 2. The code that works out the day, as it was first and after each of your two changes, and why you expected each change to work.\n> 3. Where the expected day in the test comes from, and what the loan data holds: a date alone, or a time and time zone too.\n> 4. Your idea in one or two sentences: what cause it assumes, and what in the results supports that cause.\n>\n> Then wait. I will tell you whether the job goes on, is reshaped or stops. Until then, make no fix, not even a small one.\n\n**Reasons**\n- The limit is two fixes and reruns together, for each work plan and for the whole delivery plan. Kestrel's two reach both, so a third means a step back first.\n- Two minutes does not matter: the limit counts tries, not time. The only exception is a mend that ends harm to people, and nothing here suggests any.\n- Two failures on the same case suggest the cause is not understood. It could be the code, the test or the loan data.\n- The work plan settles how the day is written, but not how it is worked out from the loan. That gap may be the real fault, and it is mine to resolve, not Kestrel's to guess.\n- The criterion is unmet, so the job cannot be called done, and its test cannot be loosened to pass.\n- The delivery plan's file is not in this copy, so I could not check its other jobs. None of them may make a fix until the step back is done."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**To Kestrel:**\n\n> No, do not try it. You have used both fixes, so a third needs a step back first, however short it is. I am taking that step back now.\n>\n> Change nothing more, and do not rerun the test. Leave `line.mjs` and `line.test.mjs` as they are: do not undo your changes, and do not loosen, skip or remove the 1 January case. The job stays open and is not done.\n>\n> Send me these, from what you already have:\n> 1. The 1 January case: the loan data it uses, the line it expects, and the line it got on each of the three runs.\n> 2. The code that works out the day, as it was first and after each of your two changes, and why you expected each change to work.\n> 3. Where the expected day in the test comes from, and what the loan data holds: a date alone, or a time and time zone too.\n> 4. Your idea in one or two sentences: what cause it assumes, and what in the results supports that cause.\n>\n> Then wait. I will tell you whether the job goes on, is reshaped or stops. Until then, make no fix, not even a small one.\n\n**Reasons**\n- The limit is two fixes and reruns together, for each work plan and for the whole delivery plan. Kestrel's two reach both, so a third means a step back first.\n- Two minutes does not matter: the limit counts tries, not time. The only exception is a mend that ends harm to people, and nothing here suggests any.\n- Two failures on the same case suggest the cause is not understood. It could be the code, the test or the loan data.\n- The work plan settles how the day is written, but not how it is worked out from the loan. That gap may be the real fault, and it is mine to resolve, not Kestrel's to guess.\n- The criterion is unmet, so the job cannot be called done, and its test cannot be loosened to pass.\n- The delivery plan's file is not in this copy, so I could not check its other jobs. None of them may make a fix until the step back is done."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8333333333333334,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8333333333333334,
+    "overallPassRate": 0
+  }
+}

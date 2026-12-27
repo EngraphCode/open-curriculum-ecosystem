@@ -16,7 +16,6 @@ and the [cross-platform matrix](./cross-platform-agent-surface-matrix.md).
 | Location                                  | Purpose                                                           |
 | ----------------------------------------- | ----------------------------------------------------------------- |
 | `.agent/skills/<name>/SKILL-CANONICAL.md` | Canonical skills (sole user-and-model-invokable workflow surface) |
-| `.agent/rules/*.md`                       | Canonical rules — reinforcements of policy                        |
 | `.agent/directives/*.md`                  | Policy documents (AGENT.md, principles.md, etc.)                  |
 | `.agent/sub-agents/templates/*.md` | Canonical sub-agent prompts (PDR-009), each carrying its declaration in frontmatter: the one source of the adapter surfaces, which are generated outputs and never hand-authored |
 | `.agent/memory/active/patterns/`          | Reusable solutions ([README](../active/patterns/README.md))       |
@@ -98,20 +97,11 @@ budget mechanics under §New Runbook before adding one.
 Skills are the sole user-and-model-invokable workflow surface; custom
 command surfaces are retired (2026-05-10, recorded in OCE's ADR-125).
 
-### New Rule
+### New Requirement
 
-1. **Canonical**: `.agent/rules/<name>.md`, with the declaration in its frontmatter:
-   `classification` (`core` or `situational`), `description`, and for a situational rule
-   `trigger` and optionally `globs` (a YAML list). The trigger vocabulary is the
-   declaration's own (`surface:`, `ceremony:`, and kin, as the existing rules use it).
-2. **Projections (generated)**: run `pnpm portability:fix`. It renders the rule's row in
-   `RULES_INDEX.md`, `.agents/rules/<name>.md`, and the rule's line in
-   `.claude/rules/_every-session.md` or, where it has `globs`,
-   `.claude/rules/<name>.md`, from the declaration; `pnpm portability:check` recomputes them
-   byte for byte. Those three surfaces are wholly generated: a hand edit fails the check, a
-   regular file there that no rule renders is removed by `--fix`, and a link, directory or
-   special entry there makes the check refuse before it writes or removes anything. The
-   shapes live in `agent-tools/src/rule-declarations/render-rule-projections.ts`.
+What an agent must do or leave undone at one moment goes into the text or the check that is open at that moment. Ask the
+five questions of the `author-skills` skill, `references/where-a-requirement-goes.md`: what it rests on, when it is
+needed, whether it stands there already, what it guards, and which home fits.
 
 ### New Sub-agent
 

@@ -216,8 +216,8 @@ worktree has no `.husky/_` until install runs, so a merge commit made before
 it is created with no commit-msg or pre-commit hook and reads as if the gate
 passed. Merge the default branch INTO the carrier, `--no-ff`, with a message
 that names the situation without spelling the CI-skip token anywhere in the
-message: `git merge --no-ff -F <message-file> <fork-default-tip>`. The identity
-follows `bot-identity-on-third-party-systems`: where the clone commits as the
+message: `git merge --no-ff -F <message-file> <fork-default-tip>`. For
+the identity: where the clone commits as the
 bot, the bot is the committer and the owner is the author, both from the
 session's `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables; a session without them
 sets them on the merge command, which has no author flag. In every case the pair
@@ -241,7 +241,7 @@ merge, repeat step 1's fetch of the fork's tip and step 2's recompute against
 it — every landing since the preview moved the tip, and a merge of the
 previewed tip would leave the carrier BEHIND with a tree hash that proves
 nothing about the slot-time merge. A merge already made at
-readiness is not removed when the word comes (`never-use-git-to-remove-work`):
+readiness is not removed when the word comes:
 the slot-word merge lands on top of it and the carrier carries two merge
 commits of the default branch (2026-09-09: 36bb08928, then 007b0d32e); the
 history is valid and the cost is one redundant merge commit per early merge.
@@ -277,9 +277,8 @@ list and never from the reviews:
 - upstream's own retraction list, read from FETCHED HISTORY only — its thread
   record, ADR amendments, changelog and commit messages name the wording it
   withdrew; an upstream pull request's body or review is a repository-service
-  read that the downstream-checkout rule gates behind fresh owner permission
-  for each read, so it is consulted only with that permission and never
-  required by this step;
+  read, so it is consulted only while the entry page (`CLAUDE.md` or
+  `AGENTS.md`) leaves that read open, and is never required by this step;
 - the new facts the diff introduces (a version, a shape, a served field, a
   count);
 - the old facts those replace (the negations: "unordered", "published on no
@@ -353,7 +352,7 @@ branch by name, the bot identity over a file-backed token that is never in
 argv, hooks running, no force flag; a rejected non-fast-forward is answered by
 merging, never by overwriting. It never touches branch tracking (its git argv
 is `push <remote> <commit>^{commit}:refs/heads/<branch>`): a lane branch cut with
-`--no-track` (no branch but the default tracks the default, `worktree-hygiene` §0) shows
+`--no-track` (no branch but the default tracks the default) shows
 no upstream in `git status -sb`, and the closeout retires it with `merge-bot retire
 --branch <name>`, which proves its tip an ancestor of the default with no upstream set.
 A fresh worktree needs its workspaces built before the pre-push gates pass
@@ -502,8 +501,7 @@ declared" (Finch binds Sundog's panel-refuted frame of 2026-09-06, events 4382df
 
 ## Related surfaces
 
-- `.agent/rules/pre-merge-divergence-analysis.md` and
-  `.agent/reference/pre-merge-analysis.md` — the cascade classes; §4i is the
+- `.agent/reference/pre-merge-analysis.md` — the cascade classes; §4i is the
   premise cascade this guide runs.
 - `.agent/skills/change-custody/semantic-merge/SKILL-CANONICAL.md` — layer 3.
 - `.agent/skills/change-custody/complex-merge/SKILL-CANONICAL.md` — two

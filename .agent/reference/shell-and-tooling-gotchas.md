@@ -13,9 +13,7 @@ guides: [writing the command](running-commands-writing-the-command.md),
 
 - **Unquoted leading-`=` words abort compound commands** (3 instances,
   2026-07-20; recurred 2026-09-09 at a seat running five chained reads —
-  the cure that holds is one plain command per call, the
-  `worktree-residency` rule's working shape, which PR #100's pending
-  unattended-seats rule restates for every seat). `echo ===X===` in a chained command errors and kills the
+  the cure that holds is one plain command per call). `echo ===X===` in a chained command errors and kills the
   REMAINING chained commands invisibly: zsh's default `EQUALS` option
   performs command-path expansion on an unquoted word beginning with
   `=` (the `=cmd` form). Quote the separator or emit it with `printf`.
@@ -108,8 +106,7 @@ guides: [writing the command](running-commands-writing-the-command.md),
   (2026-07-29): the substitution yields an empty string, `gh` treats an empty
   `GH_TOKEN` as unset, and it falls back to the keyring — silently executing
   as the signed-in, possibly bypass-capable account. Assign first and stop on
-  failure (`token=$(…) || exit 1`); never the prefix form. See
-  `.agent/rules/bot-identity-on-third-party-systems.md`.
+  failure (`token=$(…) || exit 1`); never the prefix form.
 - **Workflow-resume caches can serve degenerate results** (2026-07-25): a
   quota-wall degradation produced literal placeholder schema-fills
   ("test") that a later resume would have cache-served as valid — inspect
@@ -127,6 +124,18 @@ guides: [writing the command](running-commands-writing-the-command.md),
   appeared after ~15 min. Working cure: `on: push` scoped to its own
   scratch ref — the push event runs the file at that ref immediately.
   Scaffold → evidence → delete-ref, proven on the Slack alert test.
+
+## The signed-in browser session
+
+- **The browser session on Oak's official claude.ai account is metered: use it last,** after APIs,
+  command-line tools, MCP tools and local reads. It is kept for key
+  interactions with Oak's systems. Read a page once and whole for each step, with no
+  scrolling about. Where filling a gap would cost quota, report the unknown and its price, and
+  spend nothing in silence.
+- **It opens no system that is otherwise closed.** What the human engineer has named as closed for
+  confidentiality is only read there: to fetch or change it is their own act, which they offer and
+  no agent begins.
+- Browsing that does not use that session is not meant.
 
 ## GitHub credential
 
@@ -183,7 +192,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   2026-07-21): a commit-msg failure (e.g. a >100-char subject) reads
   like a gate failure until the final `husky - <hook> script failed`
   line is read literally. Read that line before diagnosing; the
-  pre-draft `check-commit-message` step in the commit skill collapses
+  pre-draft `check-commit-message` step in the commit-and-push skill collapses
   the whole layer.
 
 ## 2026-07-30 consolidation batch (each measured first-hand in the 07-24→30 window)
@@ -524,8 +533,8 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **`apt` fetching Google's chrome-stable index returned "Hash Sum mismatch" at
   the Playwright install step** — three consecutive `browser-tests` reds in
   sixteen minutes (2026-09-09): an external-mirror class; re-run after it
-  settles, never a push to fix; the OS-deps step is the surface to make resilient
-  if it recurs.
+  settles, never a push to fix. The proper fix is to make the OS-deps step resilient,
+  and it waits for no further failure.
 - **The statusline log path resolves relative to the session's persistent cwd**
   (2026-09-09): after a `cd … && sed` left the cwd under `.agent/skills/cognition`,
   the log wrote `.agent/skills/cognition/.logs/statusline.log` every ten seconds
@@ -719,7 +728,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   them). The call binds the seat's registered platform and model, and a mismatch refusal
   reads like an identity collision (2026-07-29).
 - **`comms send` can exit 1 after a durable write, or print usage and write nothing**: run
-  the `comms list` sweep of `comms-all-channels-watcher` before any retry, and never judge by the
+  the `comms list` sweep of `comms-watch-mechanism.md` before any retry, and never judge by the
   exit code alone (2026-07-30).
 - **macOS's `patch` with no terminal reverses a hunk the target already holds**: its prompt
   "Assume -R? [y]" defaults to yes (patch 2.0-12u11-Apple; GNU patch defaults to no and skips
@@ -732,8 +741,8 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **HTTP 403 from a publisher to a scripted client is a refusal, never a dead link**: record
   "unverified by probe" (2026-09-07).
 - **A harness classifier's error is transient, and its refusal is not**: an error retries once
-  (2026-07-15); a refused act is refused for every session
-  (`.agent/rules/route-blocks-and-questions-to-coordinator.md`).
+  (2026-07-15); a refused act is refused for every session,
+  so report it and go on with what does not need it.
 - **After GitHub Code Quality is re-enabled, a head minted before it is refused at
   all-green** ("base branch policy prohibits"): update the branch to mint a fresh head
   (2026-07-20).
@@ -881,7 +890,7 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **Putting a file back without a blocked git command.** The hook refuses the git commands that
   overwrite a working-tree file from a commit (the path form of checkout, `restore`, and a
   `show` redirected onto the same path). The sanctioned route is the standing grant for proven
-  paths in `.agent/rules/never-use-git-to-remove-work.md`: the path's content is first proved
+  paths (`.agent/skills/change-custody/commit-and-push/references/when-files-move-or-go.md`): the path's content is first proved
   on the freshly fetched base and the proof recorded per path; the committed content is then
   written to a new sibling file and renamed over the path, never redirected or copied into the
   existing file, which writes through its inode to any second hard link. A file the owner has
@@ -1136,6 +1145,10 @@ Director's landing record of 2026-09-06, event f05a54da).
   every skill any case expects is carried with `--also` (2026-12-09).
 - **`claude plugin install --scope project` run in a worktree writes that worktree's tracked
   settings file** and records the worktree's path as the project (2026-12-09).
+- **After a vendor's plugin, or the program that hosts it, was installed, switched or updated,
+  read `git status` before the next commit.** Put back what it took out of tracked settings, and
+  never let that rewrite ride in another change: four hook and settings files lost their own
+  content without a word.
 - **Eval traces are ignored files and stay in the checkout that ran the eval.** A lane that ran
   an eval copies its traces out before its worktree is removed; a worktree with copies still in
   it is cured by moving them out, never by forced removal, which the hook refuses

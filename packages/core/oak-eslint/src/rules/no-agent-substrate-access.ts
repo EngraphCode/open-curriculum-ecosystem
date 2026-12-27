@@ -57,7 +57,7 @@ import { createMessage, type RuleWithReappraisingMessages } from '../reappraisin
  * const report = resolve(here, '../../.agent/reports/summary.md');
  *
  * // Valid — a `.agent/` string asserted as data in a test, not read.
- * expect(citation).toBe('.agent/rules/never-disable-checks.md');
+ * expect(citation).toBe('.agent/rules/example-rule.md');
  *
  * // Valid — prose that mentions the substrate.
  * const hint = 'See .agent/rules/index.md.';

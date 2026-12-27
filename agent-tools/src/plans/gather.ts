@@ -15,17 +15,18 @@ import { readMain, type Reading } from './main-plans.js';
 import type { OnMain } from './on-main.js';
 import { eachIdOnce } from './one-id-on-main.js';
 import { foldersNotRead } from './plan-lists.js';
+import type { ReadRegisters } from './plan-line.js';
 import type { ReadLists } from './print-lists.js';
 import type { Asked } from './read-flags.js';
 import type { Sources as TodaysSources } from './read-lists.js';
 import { readRecords } from './read-records.js';
-import { readRequests } from './read-requests.js';
+import { readRequests, type RequestsRead } from './read-requests.js';
 import { planIn, type PlanSet, type Root } from './read-roots.js';
 
 /** What today's plans and those of main are read from. */
 type Sources = TodaysSources & Reading;
 
-export interface Gathered {
+export interface Gathered extends ReadRegisters {
   readonly plans: PlanSet;
   readonly places: PlaceFinder;
   readonly lists: readonly ReadLists[];
@@ -39,8 +40,8 @@ interface Read {
   readonly top: string;
   readonly lists: ReadLists;
   readonly plans: PlanSet['plans'];
-  /** Each request of its register. */
-  readonly requests: PlanSet['records'];
+  /** Its requests, and the register that holds them. */
+  readonly asked: RequestsRead;
   readonly main: OnMain;
 }
 
@@ -57,9 +58,9 @@ async function withMain(
     return main;
   }
   const { top } = checkout;
-  const requests = await readRequests({ repository, top, lists: lists.lists }, sources.fileSystem);
-  if (!requests.ok) {
-    return requests;
+  const asked = await readRequests({ repository, top, lists: lists.lists }, sources.fileSystem);
+  if (!asked.ok) {
+    return asked;
   }
   const { ids } = main.value;
   const then = main.value.lists;
@@ -70,7 +71,7 @@ async function withMain(
     return idBefore === undefined ? plan : { ...plan, idBefore };
   });
   const read = { ...lists, onMain: folders, leftOnMain: main.value.leftToAnother };
-  return ok({ repository, top, lists: read, plans, requests: requests.value, main: main.value });
+  return ok({ repository, top, lists: read, plans, asked: asked.value, main: main.value });
 }
 
 /** Read all that is asked for. Nothing is judged while any of it is missing. */
@@ -107,7 +108,7 @@ export async function gather(
     plans: {
       repositories: all.map(({ repository }) => repository),
       plans: all.flatMap(({ plans }) => plans),
-      records: [...records.value, ...all.flatMap(({ requests }) => requests)],
+      records: [...records.value, ...all.flatMap(({ asked: { requests } }) => requests)],
       registers: all.flatMap(({ repository, lists: { lists } }) =>
         lists.register_of_requests === undefined ? [] : [repository],
       ),
@@ -115,6 +116,10 @@ export async function gather(
     },
     places: placesIn(checkouts, fileSystem),
     lists: all.map(({ lists }) => lists),
+    registers: all.flatMap(({ asked: { register } }) => register ?? []),
+    withoutRegister: all.flatMap(({ repository, asked: { register } }) =>
+      register === undefined ? [repository] : [],
+    ),
     main: all.map(({ main }) => main),
   });
 }

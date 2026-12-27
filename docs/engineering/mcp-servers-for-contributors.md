@@ -3,7 +3,7 @@ fitness_line_target: 140
 fitness_line_limit: 200
 fitness_char_limit: 9000
 fitness_line_length: 100
-split_strategy: 'Keep this surface concise. Per-server detail belongs in the linked rule files (.agent/rules/) or vendor docs. Add a server only when it is part of the sanctioned working set; remove when retired.'
+split_strategy: 'Keep this surface concise. Per-server detail belongs in the linked reference pages or vendor docs. Add a server only when it is part of the sanctioned working set; remove when retired.'
 ---
 
 # MCP Servers for Contributors
@@ -47,8 +47,7 @@ contributor installs for themselves, so the vendor's updates reach it directly.
 - **Clerk Backend API requests**: the Clerk connector's MCP tools, with
   Clerk's API reference for anything they do not cover.
 - **Skill authoring**: `skill-creator@claude-plugins-official`. This
-  repository's own standard is the rule
-  `.agent/rules/skill-naming-and-description-quality.md` and the template
+  repository's own standard is the skill `author-skills` and the template
   `.agent/skills/skill-canonical-template.md`.
 - **MCP server and app development**: `mcp-server-dev@claude-plugins-official`,
   enabled by the tracked settings.
@@ -82,4 +81,4 @@ first action is to re-authenticate that server, not to bypass it.
 Add a server when it becomes part of the sanctioned working set. Remove a
 server when it is retired or replaced. Per-server _operational_ detail
 (token rotation, troubleshooting, advanced flags) belongs in the relevant
-rule file, vendor docs, or a dedicated runbook — not here.
+reference page, vendor docs, or a dedicated runbook — not here.

@@ -15,9 +15,7 @@ and the [Oak Curriculum Ontology](https://github.com/oaknational/oak-curriculum-
 read from its public GitHub repository at a pinned revision
 ([ADR-157](architectural-decisions/157-multi-source-open-education-integration.md);
 [ADR-173](architectural-decisions/173-graph-stack-topology.md)). Asset files come only
-through the API's documented asset endpoints, never from the raw CDN (the
-[`source-curriculum-content-via-api-not-cdn`](../../.agent/rules/source-curriculum-content-via-api-not-cdn.md)
-rule).
+through the API's documented asset endpoints, never from the raw CDN ([why](../governance/safety-and-security.md#curriculum-content-sourcing--tpc-filtering-is-the-safety-boundary)).
 
 The owner restated the boundary on 2026-10-13, verbatim: "all Oak systems are no go",
 "GitHub is read only", and everything else stays off limits "unless I say otherwise".

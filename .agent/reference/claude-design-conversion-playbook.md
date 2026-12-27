@@ -50,8 +50,8 @@ localise but never substitute (the probe-said-match-while-pixels-differed
 incident is recorded in the reference-first rule).
 
 Before anything is built against the export, RENDER the export and look
-at it (the `render-the-reference-before-reproducing` rule fires on all of
-this pipeline's work; this section is its application here):
+at it. The skill `visual-verification` asks this of all work that is to match something, and
+this section is its application here:
 
 1. Serve the export demo statically and open its pages — the finished
    thing is the specification, and no amount of reading its source
@@ -239,7 +239,6 @@ repeated blocks), live regions as native `<output>` where content is phrasing.
 
 Every PR review comment gets fixed in code or explicitly rejected with
 written rationale, and every thread resolved. Scanner findings resolve to
-a cure at source under the one-outcome rule in
-`.agent/rules/no-warning-toleration.md` — never bulk-accepted, never
+a cure at source — never bulk-accepted, never
 excluded to make a red check green. Check-scope changes
 of any kind are the owner's to authorise, ahead of time, every time.

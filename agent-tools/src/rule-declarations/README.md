@@ -2,7 +2,7 @@
 
 A canonical rule under `.agent/rules/` declares how it is loaded and what it is for in its
 frontmatter (`classification`, `description`, `trigger`, `globs`). The declaration is the one
-source for the rules index and the Claude and `.agents` adapters (`compute-dont-hope`):
+source for the rules index and the Claude and `.agents` adapters:
 `pnpm portability:fix` renders them from it and `pnpm portability:check` recomputes them byte
 for byte, so none is ever edited by hand. This module owns the declaration shape, its reader
 and the renderers; the validator leg and its drift check live in `validators/portability/`.

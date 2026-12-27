@@ -4,9 +4,9 @@
 **Collection**: agent-tooling
 **Thread**: [`agentic-engineering-enhancements`](../../../memory/operational/threads/paused/agentic-engineering-enhancements.next-session.md)
 **Related**:
-[`no-warning-toleration`](../../../rules/no-warning-toleration.md);
+[`no-warning-toleration`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/no-warning-toleration.md);
 [`never-ignore-signals`](../../../directives/principles.md);
-[New ESLint rules start at warn](../../../rules/) (the warn-then-error escalation analog)
+[New ESLint rules start at warn](https://github.com/EngraphCode/open-curriculum-ecosystem/tree/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules) (the warn-then-error escalation analog)
 
 ## Problem and Intent
 

@@ -1,7 +1,7 @@
 ---
 node: template
 role: reviewer
-description: Only when started with a brief by the coordinator or a session with no coordinator on its computer. The reviewer, on the strong tier unless its brief starts it on frontier, for one check that another coordination role calls for, such as a premise, work, direction or conformance review, a critique or a counterfactual exploration. Read-only; its stance (verify or challenge) is given by its brief, and it returns its findings in its hand-back. Not for a check of claim-and-passage pairs, which goes to adjudicator, and not for a specialist review, which goes to the reviewer the roster names.
+description: Only when started with a brief by the coordinator or a session with no coordinator on its computer. The reviewer, on the strong tier unless its brief starts it on frontier, for one check that another coordination role calls for, such as a premise review, a direction review, a review of work, its conformance included, a critique or a counterfactual exploration. Read-only; its stance (verify or challenge) is given by its brief, and it returns its findings in its hand-back. Not for a check of claim-and-passage pairs, which goes to adjudicator, and not for a specialist review, which goes to the reviewer the roster names.
 platforms:
   - claude
   - codex
@@ -52,20 +52,14 @@ When reviewing, always ask:
 
 <!-- component: behaviours/read-first -->
 
-Read and apply all Principles all the time.
-
-`.agent/directives/principles.md`
-
-Every agent MUST read and internalise these documents before performing any review, design, or analysis work:
+Before any review, design or analysis, read these two: they hold what this project judges its work by.
 
 | Document | Purpose |
 |----------|---------|
 | `.agent/directives/AGENT.md` | Core directives, the documentation index and the pointer to the reviewer roster |
 | `.agent/directives/principles.md` | Authoritative project rules and quality expectations |
 
-Reading requirements are not optional. They exist because review quality depends on understanding the project's specific rules and philosophy.
-
-**Reading is not enough.** Reflect on the guidance. Apply it.
+**Reading is not enough.** Reflect on the guidance, and apply it to the work in front of you.
 
 <!-- /component -->
 
@@ -155,7 +149,7 @@ You end when the review does.
 
 <!-- component: behaviours/starting-a-runner -->
 
-Near deterministic work that a job card describes goes to a runner: `runner-haiku-medium`, `runner-sonnet-low` or `runner-sonnet-medium`, one template on three pinned models and efforts. Its whole prompt is the full path of the card, and the root of each other repository that the card names: add no hint. Pass no model and no effort, unless the design of a comparison says so: either replaces the pinned one. Say in your report which one you started. When it comes back, look at its evidence yourself before you rely on it, each thing it recognised included. Where it stopped, or had to interpret, mend the card, and run it again from the start. Where your platform has none of the three, start a plain agent with `.agent/sub-agents/templates/runner.md` as its instructions.
+Near deterministic work that a job card describes goes to a runner: `runner-haiku-medium`, `runner-sonnet-low` or `runner-sonnet-medium`, one template on three pinned models and efforts. Its whole prompt is the full path of the card, and the root of each other repository that the card names: add no hint. Pass no model and no effort, unless the design of a comparison says so: either replaces the pinned one. Say in your report which one you started. When it comes back, look at its evidence yourself before you rely on it, each thing it recognised included. Where it stopped, or had to interpret, put right the cause, and run from the start: a card that falls short is never edited, but taken out for a better one in a new file. Where your platform has none of the three, start a plain agent with `.agent/sub-agents/templates/runner.md` as its instructions.
 
 <!-- /component -->
 

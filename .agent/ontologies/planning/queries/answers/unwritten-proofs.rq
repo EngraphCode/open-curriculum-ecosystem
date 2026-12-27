@@ -21,17 +21,19 @@ WHERE {
     # A proof of a job card may give its `command` alone, whose files the card names.
     FILTER NOT EXISTS { ?plan a plan:JobCard . ?proof plan:command ?line }
   } UNION {
+    # What names the plan here, and asks who writes the file here, keeps the question to the few files that are not there.
+    ?plan plan:hasCriterion/plan:hasProof ?proof .
     ?proof plan:proofKind ?way ;
       plan:runs ?file .
     ?place plan:placeName ?file .
     FILTER NOT EXISTS { ?place plan:foundAs ?found }
-  }
-  FILTER NOT EXISTS {
-    ?plan (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
-    ?maker plan:writes ?made .
-    # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
-    FILTER NOT EXISTS { ?maker (plan:serves/plan:toPlan)?/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
-    FILTER(STRSTARTS(CONCAT(?file, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
+    FILTER NOT EXISTS {
+      ?plan (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
+      ?maker plan:writes ?made .
+      # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
+      FILTER NOT EXISTS { ?maker (plan:serves/plan:toPlan)?/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+      FILTER(STRSTARTS(CONCAT(?file, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
+    }
   }
 }
 ORDER BY ?plan ?criterion ?file

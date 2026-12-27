@@ -138,7 +138,7 @@ Authoritative Oak adoption targets for this phase:
 The standalone stdio MCP workspace that ADR-128 describes has since been
 removed; it is not a target.
 
-## Authoritative Sources (MUST CONSULT)
+## Authoritative Sources
 
 | Source | URL | Use for |
 |--------|-----|---------|
@@ -152,7 +152,7 @@ removed; it is not a target.
 Use live web consultation first. Existing repo code must not be treated as a
 substitute for current external guidance.
 
-## Reading Requirements (MANDATORY)
+## Reading Requirements
 
 <!-- component: behaviours/flag-conflicts -->
 
@@ -160,7 +160,7 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 
 <!-- /component -->
 
-### Must-Read (always loaded)
+### Read Every Time
 
 | Document | Purpose |
 |----------|---------|

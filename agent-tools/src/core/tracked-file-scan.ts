@@ -7,8 +7,8 @@
  * same two things: one tracked path's scannable text, and the binary/generated
  * skip policy deciding which paths carry scannable content at all. The
  * tracked-path list itself comes from `repository-paths.ts`. That plumbing was
- * duplicated across the two entry files; it is single-sourced here
- * (`consolidate-at-second-consumer`). Validators are the security-critical
+ * duplicated across the two entry files; it is single-sourced here.
+ * Validators are the security-critical
  * floor, and a skip set that drifts between two gates is a silent hole in
  * whichever one falls behind.
  *

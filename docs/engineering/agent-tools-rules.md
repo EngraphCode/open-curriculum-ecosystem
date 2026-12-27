@@ -18,6 +18,10 @@ scripts that run on their own, the validators, the hooks, and `oaksearch`. Hooks
 and 17 to 22 only, because their platform sets the form of the rest. A rule says what a tool does, and
 names no library. A path with no first folder is under `agent-tools/src/`.
 
+**When you design or review anything that agents use** (a command, a watcher, shared state, a check, a hook), weigh
+how it is to use. That it works does not finish it: tests show that a command works, not that an agent will use it
+rightly. No use that looks right may change the wrong thing. A line of success over a wrong write is the worst fault.
+
 **How to use this page now.**
 
 - **A new command** follows the rules as far as the present code allows. The shared parts that some rules
@@ -308,6 +312,6 @@ The result of a command, the failure, the start of a child program, the call of 
 into lines, the test for an error code of the system, the lock and the writer of state each have one
 definition, in `core`. A second tool that needs any other thing moves it there.
 
-- **Why:** `consolidate-at-second-consumer` asks for this, and a private copy has broken valid records.
+- **Why:** two copies part, and a private copy has broken valid records.
 - **Check:** import rules: only `core` imports `node:child_process` and `cross-spawn`, and only `core`
   names the program `gh`. A new copy of a type is not caught by any check, so a reviewer looks for it.

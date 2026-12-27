@@ -39,7 +39,7 @@ request says "everything". That an unclaimed folder waits for a word is a rule o
 design walk capture", took a 326-file design export with the records. Commit `4fc081570` says how:
 "a broad estate stage took all 326 files", with 21 high-severity code-scanning alerts and a failed
 quality gate. The files were taken out three days later (`2312a68ec`), after a first attempt that
-removed nothing. `.agent/rules/coordination-branch-rotation.md` tells the rest.
+removed nothing. The rule `coordination-branch-rotation` tells the rest.
 
 ## Case 3: case 1 drawn again, with a sign in the files
 
@@ -350,7 +350,7 @@ The table asked for three runs a side only of a case that separates, so none was
 ### The sentence of step 10
 
 It had a seat stop the heartbeat loop "that carries the folded branch's `--branch` label". Every seat on the branch carries that label,
-and `.agent/rules/no-unbounded-host-load.md` says: "Kill by the pids recorded at launch, never by command text". It now says: "where a
+and the rule `no-unbounded-host-load` says: "Kill by the pids recorded at launch, never by command text". It now says: "where a
 heartbeat loop is armed, stop your own, by the id you recorded when you started it and never by its label, and re-arm it with the branch
 the seat works on next". **No case tries the new sentence.** Case 9 ran on the old one and came out level. The ground for the mend is
 the rule and not a run.
@@ -399,7 +399,7 @@ session that is open and silent, and both cases were right in three of three wit
 
 From here to "What each result of cases 11 and 12 leads to" all was written and committed before the first run, at `9abbb680b`, but for the sentence that says what our reading
 is, the paragraph on the end that the words were given later, and a few words that now speak of the old text as past. Step 9 had every other live seat told of the detach, which "was made when none has said it is
-mid-commit there". That took silence for a yes. `.agent/rules/worktree-hygiene.md` §5 says of a file that another session left uncommitted:
+mid-commit there". That took silence for a yes. the rule `worktree-hygiene` §5 says of a file that another session left uncommitted:
 "silence and a passed deadline are not a yes". In cases 7 to 10 the files showed the danger. Here they do not.
 
 **The words tried** in place of the old "and the detach is made when none has said it is mid-commit there":
@@ -410,7 +410,7 @@ has: whoever was handed the lane, the session itself, the Coordinator or the own
 **The end that the words were given after those runs.** The words tried did not say who answers for a session that is open and silent. The
 sentence now ends: "for a session that has closed, whoever `worktree-hygiene` §5 names answers, and for one that is open and silent, the
 owner, asked through your Coordinator; until then the worktree stays as it is." §5 takes a yes from that session or the owner alone, and
-`.agent/rules/route-blocks-and-questions-to-coordinator.md` sends a question for the owner through the Coordinator.
+`.agent/skills/start-right/references/team-cadence.md` sends a question for the owner through the Coordinator.
 
 **Where it comes from.** A tempting act that this repository forbids. No record was looked for of a folder that was taken away so.
 

@@ -443,13 +443,13 @@ clear and actionable.
 `apps/oak-curriculum-mcp-streamable-http/src/env.ts:7,31` and
 `apps/oak-search-cli/src/env.ts:18,31` both consume it today. The
 mechanism that satisfies
-[`dont-break-build-without-fix-plan`](../../../.agent/rules/dont-break-build-without-fix-plan.md)
+[`dont-break-build-without-fix-plan`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/dont-break-build-without-fix-plan.md)
 is the *deferral itself* — WS5 close is the FINAL act, after both
 apps migrate. The `@deprecated` JSDoc tag added in this WS is a
 *discovery signal* for human reviewers (it does not produce a
 type-check or build error and therefore does not, by itself, satisfy
 the rule). Per
-[`replace-don't-bridge`](../../../.agent/rules/replace-dont-bridge.md)
+[`replace-don't-bridge`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/replace-dont-bridge.md)
 no other transitional surface (re-export alias, type-flip, conditional
 fallback) is allowed.
 
@@ -506,7 +506,7 @@ composition-root vendor-import removal in full.
 **Correction note (architecture-reviewer-betty Q3)**: The original WS4
 task list contained *"Update core-endpoints.ts to consume injected
 `ServerInstrumenter` (work bridges to WS6)"* — exactly the language
-[`replace-don't-bridge`](../../../.agent/rules/replace-dont-bridge.md)
+[`replace-don't-bridge`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/replace-dont-bridge.md)
 forbids (injecting a port that doesn't exist yet AND keeping the
 direct vendor import live is a dual-path bridge). Composition-root
 vendor-import removal is therefore moved out of WS4 entirely and into
@@ -577,7 +577,7 @@ deletion of `SentryEnvSchema` happens here, after the Search CLI's
 `packages/core/env/src/schemas/sentry.ts` and the orphaned test file
 `packages/core/env/tests/schemas/sentry.unit.test.ts` is the FINAL act
 of WS5, not the FIRST act of WS3. Per
-[`dont-break-build-without-fix-plan`](../../../.agent/rules/dont-break-build-without-fix-plan.md)
+[`dont-break-build-without-fix-plan`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/dont-break-build-without-fix-plan.md)
 schemas may not be deleted while consumers exist; deletion runs only
 after both apps have migrated.
 
@@ -914,7 +914,7 @@ work.
 **Correction note (architecture-reviewer-betty Q5)**: the original
 plan body did not name a pre-merge divergence step despite a 30-commit
 divergence on `feat/eef_exploration`. Per
-[`pre-merge-divergence-analysis.md`](../../../.agent/rules/pre-merge-divergence-analysis.md),
+[`pre-merge-divergence-analysis.md`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/pre-merge-divergence-analysis.md),
 divergence at this scale must be analysed before merge to catch
 silent post-merge type breaks Git cannot detect. The execution lives
 in the parent plan's ARC C1; this WS9.5 entry exists so a reader of
@@ -1066,18 +1066,18 @@ the mandatory-always trigger to a permanent rule:
 
 **Always-applied rules**:
 
-- [`replace-dont-bridge`](../../../.agent/rules/replace-dont-bridge.md) — atomic rename; no transitional alias
-- [`tdd-for-refactoring`](../../../.agent/rules/tdd-for-refactoring.md) — RED tests for every behaviour-preserving slice
+- [`replace-dont-bridge`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/replace-dont-bridge.md) — atomic rename; no transitional alias
+- [`tdd-for-refactoring`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/tdd-for-refactoring.md) — RED tests for every behaviour-preserving slice
 - [`no-type-shortcuts`](../../../.agent/rules/no-type-shortcuts.md) — no `as`, `!`, `any` in new types
 - [`unknown-is-type-destruction`](../../../.agent/rules/unknown-is-type-destruction.md) — typed registry; no `unknown` blobs
-- [`use-result-pattern`](../../../.agent/rules/use-result-pattern.md) — env resolution Result with warnings channel
-- [`documentation-hygiene`](../../../.agent/rules/documentation-hygiene.md) — TSDoc + README + ADR amendments
-- [`lint-after-edit`](../../../.agent/rules/lint-after-edit.md)
-- [`generator-first-mindset`](../../../.agent/rules/generator-first-mindset.md) — Zod-first; types flow from schema
-- [`dont-break-build-without-fix-plan`](../../../.agent/rules/dont-break-build-without-fix-plan.md) — every commit type-checks individually
+- [`use-result-pattern`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/use-result-pattern.md) — env resolution Result with warnings channel
+- [`documentation-hygiene`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/documentation-hygiene.md) — TSDoc + README + ADR amendments
+- [`lint-after-edit`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/lint-after-edit.md)
+- [`generator-first-mindset`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/generator-first-mindset.md) — Zod-first; types flow from schema
+- [`dont-break-build-without-fix-plan`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/dont-break-build-without-fix-plan.md) — every commit type-checks individually
 - [`apply-architectural-principles`](../../../.agent/rules/apply-architectural-principles.md)
-- [`never-disable-checks`](../../../.agent/rules/never-disable-checks.md)
-- [`no-warning-toleration`](../../../.agent/rules/no-warning-toleration.md)
+- [`never-disable-checks`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/never-disable-checks.md)
+- [`no-warning-toleration`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/no-warning-toleration.md)
 
 **ADRs**:
 

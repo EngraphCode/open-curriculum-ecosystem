@@ -168,6 +168,26 @@
             "from": "place: 2\n",
             "to": "place: 7\n"
           }
+        ],
+        [
+          {
+            "copy": "example/initiatives/borrowing.md",
+            "to": "example/initiatives/more-1.md",
+            "title": "Neighbours lend 1"
+          },
+          {
+            "in": "example/initiatives/more-1.md",
+            "from": "state: active\n",
+            "to": "state: retired\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\n"
+          },
+          {
+            "in": "example/initiatives/more-1.md",
+            "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+            "to": "  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n"
+          },
+          {
+            "agree": "example/initiatives/more-1.md"
+          }
         ]
       ]
     },

@@ -8,7 +8,7 @@ status: proven
 discovered: 2026-05-22
 proven_in: "2026-05-22 → 2026-05-23 multi-agent gate-1a session (Foamy graph-view module split; Sparking binding-test deletion); promoted to proven 2026-06-28 by 5 further distinct cross-agent extractions of the max-lines-cap facet in the team-tooling session (Avocet, Ingot, Bandicoot, Quasar, Peregrine — the last on a test file)."
 proven_date: 2026-06-28
-adjacent: ".agent/rules/local-broken-code-never-leaves.md (the principle); .agent/rules/dont-break-build-without-fix-plan.md (the doctrine); both establish WHAT must hold — this pattern names the response shape WHEN those rules fire mid-authoring"
+adjacent: ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md, step 9 (the principle); .agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md (the doctrine); both establish WHAT must hold — this pattern names the response shape WHEN those rules fire mid-authoring"
 barrier:
   broadly_applicable: true
   proven_by_implementation: true
@@ -31,8 +31,8 @@ template, and the gateway review endorsed it.
 # Honest Restructure Over Band-aid
 
 When a quality-gate fires mid-authoring — `max-lines` on a growing
-file, a `no-conditional-tests` violation on an external-resource
-guard, a lint-rule signal at a real conceptual seam — the emergent
+file, a conditional test that guards an external resource,
+a lint-rule signal at a real conceptual seam — the emergent
 team response was **honest architectural restructure rather than
 band-aid to pass the gate**. The cure is taking the gate's signal
 seriously as a load-bearing design observation; the anti-pattern is
@@ -94,10 +94,8 @@ expected location. The test used `describe.runIf(...)` for file-
 existence gating.
 
 The test-expert pre-execution dispatch surfaced that the file
-violated `no-conditional-tests.md` §Forbidden mechanisms (the
-`describe.runIf` shape) and §Diagnosis #3 "External-resource gating"
-(the file-existence guard pattern is the exact anti-pattern the rule
-forbids).
+held a conditional test: a `describe.runIf` that asked whether a
+file exists, which gates a test on an outside resource.
 
 **Band-aid response would have been**: refactor the guard to a
 manual `it.skip` or `if (!fs.existsSync(...)) return` early-exit;
@@ -110,7 +108,7 @@ plan §Phase G narrative to reflect the gate's two-phase activation
 (*structurally active* via synthetic unit tests + *operationally
 active* when t2 lands the data file via the typed loader).
 
-The `no-conditional-tests` rule's signal exposed a real test-shape
+The ban on conditional tests exposed a real test-shape
 mismatch — the binding test wanted runtime resources that didn't
 exist yet, and the cleanest cure was to acknowledge the temporal
 dependency in the plan + delete the premature test, not gate the
@@ -209,11 +207,11 @@ discipline it encodes, then absorb that discipline into the design.
 
 ## Adjacent rules + patterns
 
-- [`local-broken-code-never-leaves`](../../../rules/local-broken-code-never-leaves.md):
+- [`local-broken-code-never-leaves`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/local-broken-code-never-leaves.md):
   the rule establishing that broken local state must be cured before
   push. This pattern is the response-shape when the cure has more
   than one viable path.
-- [`dont-break-build-without-fix-plan`](../../../rules/dont-break-build-without-fix-plan.md):
+- [`dont-break-build-without-fix-plan`](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/6a160f6f9bd9d8961ae4b3f5b261b3ba9ca95a0c/.agent/rules/dont-break-build-without-fix-plan.md):
   the doctrine that all quality gates are blocking always. This
   pattern is how to respond to the gates without paying the
   band-aid debt later.
