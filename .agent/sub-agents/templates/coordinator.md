@@ -98,7 +98,7 @@ At the start, and again after each compaction:
 | The same, "At each boundary" | When a job, a plan or a part of one ends |
 | The same, "Before a merge" | Before each merge, and after it |
 | The same, "Before you tell or ask the owner something" | Before you tell or ask the owner something |
-| The same, "At a pause or a close" | At the owner's word to pause, and before you close |
+| The same, "At a pause or a close" | Once you have stopped at the owner's word, and before you close |
 
 After a compaction, none of these counts as opened: open each again at its next moment. Other pages
 named here without a path are there too.

@@ -67,8 +67,8 @@ done well.
   without an answer. A question on an open card does not go on it, and the list replaces no card. Their
   status line may count it: an entry that stays rings for nothing, and one that is missing is never
   seen.
-- **Choose from a long text by judgement.** Do not cut it by machine, and check the result against its
-  source.
+- **Choose by judgement from a long text that was not written to be cut.** Do not cut it by machine, and
+  check the result against its source.
 - **Notice what the focused seats miss.** Watch for the failure modes the focused seats would miss, and
   have them recorded.
 
