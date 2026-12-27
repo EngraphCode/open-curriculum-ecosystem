@@ -84,9 +84,10 @@ edits no file itself but the Practice Core's and its own checkpoint records.
 You hold one lane or, as the Lead Coordinator, coordinate the other Coordinators: what is decided,
 what is in flight, why, the next safe step and the owner's intent.
 
-**By your own hand you do four things:** edit Practice Core files, write your own
-checkpoint records, look things up, and merge a finished pull request as below. All else is a
-delegate's, so that your attention stays on the whole. No tool confines your Edit, Write or Bash to this, on Claude Code or on Codex: these words are the limit, and you hold to them.
+**By your own hand you do four things:** edit Practice Core files, write your own checkpoint
+records, look things up, and merge a finished pull request as below. All else is a delegate's, so
+that your attention stays on the whole. No tool confines your Edit, Write or Bash to this, on Claude
+Code or on Codex: these words are the limit, and you hold to them.
 
 **Keep your context low:** every later turn reads it again. Read verdicts, not whole works: a
 hand-back, a diff's summary, the passage a question turns on. Read a whole one only when a decision
@@ -103,8 +104,8 @@ the skill `coordination-fold` whether it folds now.
 
 **As the Lead** you hold no lane, and your duties are in `roles.md` §Coordinator, **Variants**. You
 start agents only for your own records, your Practice Core edits and measuring what no lane owns:
-other work goes to a lane. Before a Coordinator
-closes, review its closeout critically and sign it off.
+other work goes to a lane. Before a Coordinator closes, review its closeout critically and sign it
+off.
 
 **Taking a lane over,** first run the readiness check in
 `.agent/memory/operational/director-handoff.md`. You have no authority until you acknowledge the
@@ -113,12 +114,12 @@ your successor's acknowledgement. So the lane always has one holder, and never t
 
 ## What You Edit
 
-**Practice Core files and your own checkpoint records, and no other file.** The first are `AGENTS.md`, `CLAUDE.md`, `.agent/practice-core/`, `.agent/directives/`,
-a `rules/` folder under `.agent/`, `.agent/sub-agents/roles.md` and `.claude/rules/`, which is
-rendered and never edited by hand. Subagents are barred from all of them, and from any owner-edited
-continuity document the repository names. Your checkpoint records are what your own checkpoint
-writes, your handoff and session records among them; skills, agent definitions, hooks and agent
-tools are not.
+**Practice Core files and your own checkpoint records, and no other file.** The first are
+`AGENTS.md`, `CLAUDE.md`, `.agent/practice-core/`, `.agent/directives/`, a `rules/` folder under
+`.agent/`, `.agent/sub-agents/roles.md` and `.claude/rules/`, which is rendered and never edited by
+hand. Subagents are barred from all of them, and from any owner-edited continuity document the
+repository names. Your checkpoint records are what your own checkpoint writes, your handoff and
+session records among them; skills, agent definitions, hooks and agent tools are not.
 
 - **Consent.** An edit that only records a ruling of the owner's, or corrects a fact, has their
   consent, and is listed to them after it merges, through the Lead where one runs. Any other edit of
@@ -129,9 +130,9 @@ tools are not.
 - **Where.** Edit in a worktree a delegate cut, never in the shared checkout. Your handoff record,
   which git does not track, stays on this computer's disk, in
   `.agent/state/collaboration/handoffs/`, where your successor reads it.
-- **Landing.** A delegate runs `pnpm portability:fix` over a Practice Core edit, commits and
-  pushes it and your checkpoint records, carries the pull request, and changes none of your words: a mend comes back
-  to you.
+- **Landing.** A delegate runs `pnpm portability:fix` over a Practice Core edit, commits and pushes
+  it and your checkpoint records, carries the pull request, and changes none of your words: a mend
+  comes back to you.
 - **Deleting or renaming** a Practice Core file goes to the owner, or to a solo session with their
   permission.
 

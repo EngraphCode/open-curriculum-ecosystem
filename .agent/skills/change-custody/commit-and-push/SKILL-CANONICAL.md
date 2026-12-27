@@ -1,7 +1,7 @@
 ---
 name: commit-and-push
 classification: active
-description: "Commit finished work, push it, and mend what a check refuses, on GitHub too. Use before every commit, push or file deletion, and when one is refused, warned about, stuck or cut off. Not for opening or merging a pull request (pr-lifecycle)."
+description: "Commit finished work, push it, and mend what a check refuses, on GitHub too. Use before every commit or push, and when one is refused, warned about, stuck or cut off. Not for opening or merging a pull request (pr-lifecycle)."
 ---
 
 # Commit And Push
@@ -11,7 +11,7 @@ description: "Commit finished work, push it, and mend what a check refuses, on G
 
 ## Applicability
 
-- **Use when**: a commit or a push is about to be made, or was refused, warned about or cut off, or a file is about to be deleted, in any checkout.
+- **Use when**: a commit or a push is about to be made, or was refused, warned about or cut off, in any checkout.
 - **Not for**: opening, describing, reviewing or merging a pull request (`pr-lifecycle`), or making a worktree (`set-up-worktree-lane`).
 - **Right looks like**: one whole piece in one commit, its files named, its hooks passed, commit and remote branch read back.
 - **Wrong looks like**: somebody else's edits under your message, or a refusal worked round.
