@@ -21,7 +21,7 @@ for the operational-memory surfaces and authority order within them.
 
 | Layer | Purpose | Surfaces | Read trigger |
 | --- | --- | --- | --- |
-| **Doctrine** | Read-and-internalise; sets stance for every session | `.agent/directives/` (`AGENT.md` is the index, and the rest are read by trigger per its §Essential Links) | Session open for `AGENT.md` and `principles.md`; the rest at the moments that Ground First step 1 and §Essential Links name |
+| **Doctrine** | Read-and-internalise; sets stance for every session | `.agent/directives/` (`AGENT.md` is the index, and the rest are read by trigger per its §Open the page at its moment) | Session open for `AGENT.md` and `principles.md`; the rest at the moments that Ground First step 1 and §Open the page at its moment name |
 | **Portable Doctrine** | Cross-repo Practice doctrine; travels with Practice Core | `.agent/practice-core/` (trinity, PDRs, patterns) | Orientation + when Practice questions arise |
 | **Active Memory** | Knowledge loop — capture, distil, graduate, enforce | `.agent/memory/active/` (field notes, patterns, archive) | As Ground First step 3 says: the field notes are searched, not read at session open; the patterns when that step or `AGENT.md` names their moment |
 | **Operational Memory** | Continuity / session-resume state | `.agent/memory/operational/` (repo-continuity, threads) | At the moments that Ground First step 4 names |
