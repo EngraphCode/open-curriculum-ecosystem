@@ -45,14 +45,6 @@ hand-back, and do not take it to the human engineer. What you have sent or commi
 in a new message or with your next change, never by rewriting history. Write the lesson in the field
 notes at once, as the paragraph on them says.
 
-## The present limit on Oak's systems
-
-A present state, not a way of working. By the human engineer's decision, until they lift it, there is
-no access to Oak's systems by default. Oak's GitHub may be read and is never written to: no push,
-pull request, comment, review, issue or label. All work goes to the Engraph fork. Oak's tracker,
-documents and chat (its Linear, Notion and Slack) are neither read nor written. Oak's public web
-pages are outside this limit.
-
 ## Code review
 
 Review against the pull request description's `## Scope` section. A finding whose remedy
