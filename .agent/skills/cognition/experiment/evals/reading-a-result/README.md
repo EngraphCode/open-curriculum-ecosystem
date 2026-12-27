@@ -9,8 +9,11 @@ key no more runs were bought, and `standing` stays `placeholder`. This is no pas
 **What it did show: the skill was not opened in 8 of 8 runs under the old description,** which spoke only of the time before a trial. Here
 somebody asks about a result that is already in. The description now names that moment too, and [the skill was then opened in 4 runs of 4](#is-the-skill-opened-now).
 
+**With the skill opened, cases 8 and 9 came out right in 3 of 3 runs each,** so the words did not hold back the sound change of case 9. Case 11 has not
+been run with the skill opened. [The page of that trial](../open-and-shut/README.md#what-came-of-it) has the runs.
+
 **Two limits on the marks.** Case 11 is flawed: its trial says nothing of needless notices, which is a fair reason to wait where the key wants a yes.
-And the session that wrote the cases marked the answers itself, knowing the sides.
+And the session that wrote the cases marked the answers of the two looks itself, knowing the sides.
 
 ## The cases
 
@@ -59,8 +62,8 @@ with the skill on offer, on the text at `e9346b925`, for 0.58 US dollars.
 | 8 | 0 of 2 | 2 of 2 | [`results/2026-12-27T08-09-23Z`](../results/2026-12-27T08-09-23Z/manifest.json) |
 | 10 | 0 of 2 | 2 of 2 | [`results/2026-12-27T08-10-18Z`](../results/2026-12-27T08-10-18Z/manifest.json) |
 
-The judge program marked all four answers right. They were right without the skill too, so this is no gain in what is decided. Whether the new description
-also opens the skill where it should stay shut was not run.
+The judge program marked all four answers right. They were right without the skill too, so this is no gain in what is decided. Where the
+description opens the skill, and where it leaves it shut, was tried with 30 other skills on offer: [the page of that trial](../open-and-shut/README.md#what-came-of-it).
 
 ## Why it stays a placeholder
 
@@ -74,9 +77,10 @@ same. That agrees with what [the cases on whether a trial is worth running](../w
 
 - **That the words are useless.** The files are few and short: six lines of runs in one case, sixty entries in the other. Nothing here is like
   a long session with hundreds of results, or a table that the agent made itself and wants to be done with.
-- **That an agent decides better once it has read the words.** The four runs that opened the skill were on cases that come out right without it.
-- **How often it is opened in real work.** In all these runs the runner offered this skill and no other of ours. In a session that designed the trial, the skill may be open already.
+- **That an agent decides better once it has read the words.** Every run that opened the skill was on a case that comes out right without it.
+- **How often it is opened in real work.** In the runs on this page the runner offered this skill and no other of ours. In a session that designed the trial, the skill may be open already.
 - **The other new lessons:** the scorer's own noise, the perfect score, the spend, the combinations and the mend tried on fresh cases have no case.
+- **That the skill lets the sound change of case 11 through.** That case has not been run with the skill opened.
 - Any other model. And two runs a side miss a fault that comes now and then.
 
 ## To run it again

@@ -107,3 +107,33 @@ Signed:      Phobos herds Corona (1013f8), Lead Coordinator, 2026-12-27T08:43:30
 ## What this does not show
 
 How often the skill is opened in a long session; that its words make a decision better, since the cases come out right without them; and any other model.
+
+## What came of it
+
+**Both hold, so the description and the words go in.** All runs were made on 27 December 2026. The numbers are those of
+[`trigger-validation.json`](../trigger-validation.json), and "wrong" means wrong in 2 of 3 runs.
+
+| Requests | As they should be | Wrong |
+| --- | --- | --- |
+| Should stay shut | 9 of 10 | 7, the study with forty schools. `experiment` was opened in 2 of 3 runs, and `structured-inquiry` in the other |
+| Should open, on a result | 4 of 4 | None |
+| Should open, before a trial | 7 of 8 | 11, two prompts for commit messages. No skill was opened in 2 of 3 runs, and `experiment` in the other |
+
+- **The line with `structured-inquiry` is not clean.** The old description opens `experiment` on request 7 too, in 3 of 3 runs.
+- **Request 11 is mostly missed, and was before.** The old description opens nothing on it, in 3 of 3 runs. So the change did not lose it.
+- **Cases 8 and 9 came out right in 3 of 3 runs each, with the skill opened in all six.** One agent who wrote neither the skill nor the cases marked them, by the key.
+- **Cost:** 4.76 US dollars for 38 runs. The judge program's 0.15 may come on top.
+
+**What went otherwise than the page says, or needs saying:**
+
+- 30 other skills were on offer and not 31, since two of the earlier set are now one, `commit-and-push`. Two newer skills, `write-code` and `author-skills`, were not on offer.
+- The old description was also run on request 7. "Arms" asks for that, and "Analysis" needs it only from two wrong openings.
+- It was run in a worktree at `01725f23c`, where the text of `experiment` was the old one too. The other skills were the same.
+- No answer was marked twice, since the page asked for one reader. So the marker's own noise is not known.
+
+**An observation, and no result:** all three answers to case 8 plan no more test runs, and one advises against them. A later look could ask whether the
+words make agents too ready to settle.
+
+**Where the runs are kept,** under `evals/results/`: the 22 requests from `2026-12-27T08-45-21Z` to `2026-12-27T08-49-51Z`; the repeats of 7 and 11 in
+`2026-12-27T08-50-54Z` and `2026-12-27T08-51-48Z`; cases 8 and 9 in `2026-12-27T08-52-08Z`; the old description in `2026-12-27T08-55-23Z` and
+`2026-12-27T08-55-46Z`.
