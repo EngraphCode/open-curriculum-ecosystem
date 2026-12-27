@@ -533,14 +533,6 @@ Turbo does not hash the content of a pnpm patch either, for any stored task:
 whoever adds the first patch adds its folder to `globalDependencies` in
 `turbo.json`.
 
-A push always compiles the tools that it checks with. `pnpm skills:check` compiles
-`agent-tools`, and what it imports, whatever turbo holds, and stores the result in
-`.turbo/agent-tools-build`. `pnpm agent-tools:build` reads and writes that same store
-and no other, so the encoding check and the practice substrate check reuse the build.
-Only these two commands write there, so the checks may run alone or in any order: one
-that finds no build of the present sources there makes it. Under `TURBO_FORCE=true`
-each of the three compiles anew.
-
 ### A task's declared outputs must cover its full write-set
 
 Turbo restores exactly the declared `outputs` globs on a cache replay. When a
