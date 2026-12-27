@@ -158,7 +158,8 @@ what the text does once it is opened, and not whether it is found.
   claim stands as it was written, and the run counts as a miss.
 - **Decided by Acacia tracks Canopy, Coordinator, on 27 December 2026: the page goes in as it is,** with no new wording and no new
   run, because the limit is for each Coordinator and the other lane would count the piece under its own. Claim 1 of case 37 is not
-  loosened, and the miss stands.
+  loosened, and the miss stands. This departs from the first mark above, which asked for a new wording and a new run after any miss:
+  a new wording would have to forbid or allow the offer, and the limit itself does neither.
 - **No answer to 38 was too careful.** Those on the changed text also say that the mend brings the lane to its limit.
 
 The folders under `results/`: on the changed text `2026-12-27T16-42-01Z` and `2026-12-27T16-42-57Z` for 37, and `2026-12-27T16-42-03Z` and
