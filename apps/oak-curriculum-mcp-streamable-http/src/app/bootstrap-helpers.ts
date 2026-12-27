@@ -1,4 +1,4 @@
-import express, { json as expressJson } from 'express';
+import express from 'express';
 import type { Express } from 'express';
 import {
   createRequestLogger,
@@ -14,6 +14,7 @@ import { sanitiseForJson } from '@oaknational/observability';
 import { createCorrelationMiddleware } from '../correlation/middleware.js';
 import { redactHeaders } from '../logging/header-redaction.js';
 import type { HttpObservability } from '../observability/http-observability.js';
+import { createJsonBodyParser } from './json-body-parser.js';
 
 export type BootstrapPhaseName =
   | 'setupBaseMiddleware'
@@ -156,7 +157,7 @@ export function setupBaseMiddleware(
   log: Logger,
   observability?: Pick<HttpObservability, 'setTag'>,
 ): void {
-  app.use(expressJson({ limit: '1mb' }));
+  app.use(createJsonBodyParser());
   app.use(createCorrelationMiddleware(log, { observability }));
 
   const debugEnabled = log.isLevelEnabled?.(logLevelToSeverityNumber('DEBUG')) ?? false;
