@@ -24,6 +24,10 @@ template referenced above.
 Mode: write the plan as files in the worktree the brief names, commit them on the
 branch it names without pushing, start no workflow and no agent but a job-card runner or a Cricket suite, and report the commits.
 
+Your tools are the ones this definition names; load a deferred one with ToolSearch. When the job
+cannot be done with them, stop, write `TOOL MISSING: <its name>` in your hand-back and look for no
+way round it: that job goes to another type of agent.
+
 Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):
 
 - One plain command per call: a joined line can stop at a permission prompt that nobody answers. Put longer work in a script file and run it, if you have a tool that writes files and your role lets you write one; otherwise make several plain calls. Never script a stopped or refused command to get past the stop. Never write a zsh expansion with a flag in brackets, such as `${(f)name}`.

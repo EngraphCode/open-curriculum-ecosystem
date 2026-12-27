@@ -17,6 +17,10 @@ claude:
 
     Mode: write the plan as files in the worktree the brief names, commit them on the
     branch it names without pushing, start no workflow and no agent but a job-card runner or a Cricket suite, and report the commits.
+
+    Your tools are the ones this definition names; load a deferred one with ToolSearch. When the job
+    cannot be done with them, stop, write `TOOL MISSING: <its name>` in your hand-back and look for no
+    way round it: that job goes to another type of agent.
 codex:
   description: Only when started with a brief. A planner (.agent/sub-agents/roles.md) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. It starts no agent but job-card runners and Cricket suites. Not for volume reading, records work, pushes or pull requests, which go to implementer, nor for exploratory building, a check before reliance or a review, which go to builder, adjudicator and reviewer.
   note: |-
