@@ -73,7 +73,7 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    half the owner's ten-minute bound before the ready-mark); it is bounded
    to the fold's own diff
    (`git diff origin/<default>...HEAD --stat`), briefed with the finding
-   classes of the last three folds from their review-cost ledger rows (the
+   classes of the last three folds from the reviews on their pull requests (the
    retrospective of 2026-10-10 §Reconstruction names six: stale state a
    successor would act on, confidential material, a record's contract
    against practice, scope, arithmetic, doctrine contradiction; a seventh

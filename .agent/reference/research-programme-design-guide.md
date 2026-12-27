@@ -45,8 +45,7 @@ The corresponding master principles:
   verification phase.** Nothing load-bearing rests on one unverified
   agent's say-so.
 - Against drift: **phase gates with owner-visible boundary reports
-  (verdict + spend), computed budget baselines with an escalation
-  trigger, and same-window encoding of every owner direction.**
+  (the verdict, and what it now lets somebody do), and same-window encoding of every owner direction.**
 - Against loss: **land work at every green boundary** (in git terms:
   committed AND pushed AND on a pull request — all three, every time),
   and treat the orchestration journal as a first-class recovery
@@ -186,8 +185,8 @@ moments. End with the programme write-up (Part VI §The write-up).
 Every phase ends at a stop-point with standalone value: if the
 programme halted there, what exists is landed, coherent, and useful.
 Every boundary produces an owner-visible report: VERDICT (what was
-established), SPEND (against the baseline), and what launches next
-with its ETA. The owner can halt at any boundary; steering decisions
+established), WORTH (what somebody can now do with it), and what launches
+next. The owner can halt at any boundary; steering decisions
 are presented as concise option cards with a recommendation, never as
 open questions.
 
@@ -198,8 +197,7 @@ Its required sections: the end goal (one falsifiable paragraph); the
 consumed-inputs slot (filled before activation); per-phase todos with
 ACCEPTANCE CRITERIA and proof class (artefact / witnessed / attested);
 the execution contract (safety rules, evidence rules, orchestration
-expectations, boundary protocol); budget order-of-magnitude WITH
-per-phase baseline shares (making the escalation guard computable);
+expectations, boundary protocol); what each phase lets somebody do;
 non-goals; risks with mitigations; and a first-principles clause
 listing what the executor must RE-DERIVE rather than trust (dimension
 lists, tool call shapes, register validity). Have the plan reviewed
@@ -258,33 +256,14 @@ instruments whose output will be trusted at scale.
 
 ## Part IV — Fleet mechanics
 
-### Pricing (measure, then re-price)
+### Worth and limits
 
-Rules of thumb (re-price from your own harness's actuals after wave
-one — that is the real rule):
+Before a phase starts, say what somebody will be able to do afterwards
+that they cannot do now. Limits on spending, and the end of a run, are in
+"Start a Fleet" in `.agent/sub-agents/roles-and-agents.md`.
 
-| Agent kind                                           | All-in cost (tokens)                 |
-| ---------------------------------------------------- | ------------------------------------ |
-| Web-research stream (search+fetch heavy)             | 60–100k                              |
-| Full-document critic/refuter (strong model)          | ~80k                                 |
-| Image/vision judge                                   | ~42k each; escalations ×1.4          |
-| Build/experiment agent (installs, runs, diarises)    | 100–130k                             |
-| Mechanical sweeps (HTTP checks, greps, fold scripts) | ~0 (no agents)                       |
-| Custody synthesis                                    | main-seat context; no fan-out budget |
-
-Two hard-won corollaries: image-heavy phases cost 3–5× text phases of
-equal agent count; and shared session caps on external calls (search
-APIs) are real — design streams to degrade gracefully and DISCLOSE
-when a cap bites mid-pass.
-
-### Budget governance
-
-Give every phase a baseline share of the total envelope at plan time.
-The guard: any phase wanting >2× its share triggers an owner card
-BEFORE proceeding. When an estimate misses, the miss goes to the owner
-AS a card with the miss named — never silently absorbed. Present
-options with a recommendation (extend / trim scope with named costs /
-stop at the standing stop-point).
+Shared session caps on external calls (search APIs) are real. Design
+streams to degrade gracefully, and DISCLOSE when a cap bites mid-pass.
 
 ### Brief design (the decision-complete unit)
 
@@ -327,7 +306,7 @@ Rules that earned their place:
   tiebreak on disagreement or self-flagged hard calls. Make judges
   self-flag ("escalate_recommended") — it works.
 - **Calibrate with the tiers you will actually use at scale**, so
-  calibration prices the real instrument.
+  calibration tests the real instrument.
 
 ### Folding (agent output → durable artefacts)
 
@@ -393,7 +372,7 @@ launches after this twenty-minute calibration gate"), not with the
 internals of the preparatory step — a programme front-loading
 instrument work READS as navel-gazing from outside unless the report
 says otherwise (an owner correction earned this rule). Then: verdict,
-spend vs baseline, what launches next. Cards for genuine steering
+what it lets somebody do, what launches next. Cards for genuine steering
 decisions only, always with a recommended option.
 
 ### Owner words are amendments
@@ -422,7 +401,7 @@ Conserve four complementary layers, in this order of durability:
 
 1. **The corpus itself** — the phase artefacts, already landed.
 2. **The programme record** — the process narrative a successor needs:
-   method rules that transferred, the priced cost model, tooling
+   method rules that transferred, tooling
    knowledge, the first-person experience layer (including the misses
    and corrections), and an explicit do-differently list.
 3. **The distilled rules** — the few cross-session durable lessons,
@@ -581,18 +560,6 @@ highlighted); supersession is executed only at the owner's word, with
 the old corpus archived read-only, never deleted. The programme
 write-up follows (Part VI).
 
-### Sizing sketch (for a corpus of ~20–60 plans)
-
-P0 inventory + 3 critics: ~0.3M tokens. P1 taxonomy in-seat +
-calibration probe: ~0.2M. P2: one extractor per plan at ~40–80k each
-(plans are smaller than websites) + cross-reference + reality arms:
-~1.5–3M. P3 canon + baseline transfer test: ~0.5M. P4 verification +
-owner batch + structure refuters: ~0.8M. P5 custody synthesis +
-transfer re-test + plan refuters: ~0.5M agents (writing is in-seat).
-P6 in-seat. Total order-of-magnitude 4–6M with the same >2× per-phase
-guard — and re-price everything after wave one from your harness's
-actuals.
-
 ---
 
 ## Part VIII — Checklists
@@ -601,7 +568,7 @@ actuals.
 
 - [ ] End goal falsifiable; non-goals explicit; risks with mitigations.
 - [ ] Phases with acceptance criteria + proof class; stop-point value
-      per phase; budget baseline shares; escalation guard defined.
+      per phase; what each phase lets somebody do.
 - [ ] Execution contract: evidence rules, safety rules, boundary
       protocol, re-derivation obligations for the executor.
 - [ ] Plan reviewed by 2–3 disjoint-lens reviewers; verdicts folded.
@@ -613,7 +580,7 @@ actuals.
       strong-pass preferred); sampling frame declared; briefs
       decision-complete; schemas shallow with coverage_notes.
 - [ ] Close: artefacts landed (committed+pushed+PR); boundary report
-      (outward milestone first, verdict, spend vs baseline); cards for
+      (outward milestone first, verdict, its worth); cards for
       real decisions only; owner words written into the plan (into a
       `*.plan.md` node as dated amendments).
 
@@ -692,11 +659,10 @@ know before applying Part VII:
    and emit the in-place supersession mappings FROM it as a projection,
    satisfying both.
 3. **Sizing, revised against the real census**: the corpus is 637
-   markdown files (~11.5MB) across 25 collections — several times
-   Part VII's 20–60-plan sketch, though a substantial fraction are
+   markdown files (~11.5MB) across 25 collections, though a substantial fraction are
    lifecycle indexes and templates rather than plan bodies. Re-derive
    the extraction unit (probably per-collection clusters with per-file
-   anchors, not per-file agents), re-price after the first collection,
+   anchors, not per-file agents), look again after the first collection,
    and let the collection READMEs — which are genuine pre-aggregated
    indexes — serve as P0 accelerants that the extraction VERIFIES
    rather than trusts.

@@ -11,6 +11,7 @@
     "build:restatement-audit-workflows": "tsx src/restatement-audit/workflows/build/build-workflows.ts",
     "restatement-audit-build-run-artefact": "tsx src/restatement-audit/workflows/build/build-run-artefact.ts",
     "restatement-audit-render-ledger": "tsx src/restatement-audit/render-ledger-cli.ts",
+    "concept-extraction": "tsx src/concept-extraction/cli.ts",
     "post-run-driver": "tsx src/corpus-analysis/post-run/post-run-driver.ts",
     "salvage-driver": "tsx src/corpus-analysis/post-run/salvage-driver.ts",
     "clean": "rm -rf dist .turbo",

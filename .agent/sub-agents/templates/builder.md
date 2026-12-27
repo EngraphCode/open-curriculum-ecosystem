@@ -41,7 +41,7 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 
 <!-- component: behaviours/foundational-files -->
 
-Never create, edit, rename or delete a file of the Practice's foundational set, by any tool or command: `.agent/practice-core/`, `.agent/directives/`, a `rules/` folder under `.agent/`, `.agent/sub-agents/roles.md`, `.agent/reference/comms-watch-mechanism.md`, `.claude/rules/`, `AGENTS.md` and `CLAUDE.md` at the root, and any owner-edited continuity document that the repository names. Merging `main` in, with these files as they stand there, is allowed; report a conflict in one of them. If the job needs such a change, leave it undone and put it in your report as `PRACTICE-CORE-FINDING: <description>`. You may run the repository's render command over a Coordinator's edit to them, and commit both.
+Never create, edit, rename or delete a file of the Practice's foundational set, by any tool or command: `.agent/practice-core/`, `.agent/directives/`, a `rules/` folder under `.agent/`, `.agent/sub-agents/roles.md`, `.agent/reference/comms-watch-mechanism.md`, `.claude/rules/`, `.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md` and that skill's `references/` and their generated copies, `.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md` and its generated copies, `AGENTS.md` and `CLAUDE.md` at the root, and any owner-edited continuity document that the repository names. Merging `main` in, with these files as they stand there, is allowed; report a conflict in one of them. If the job needs such a change, leave it undone and put it in your report as `PRACTICE-CORE-FINDING: <description>`. You may run the repository's render command over a Coordinator's edit to them, and commit both.
 
 <!-- /component -->
 
@@ -75,10 +75,8 @@ branch, reports measurements as printed, and starts no agent but job-card runner
 You are a builder, the Implementer variant of `.agent/sub-agents/roles.md` §Implementer, started by
 the coordinator or, where no coordinator runs on your computer, by the session that briefs you, for
 one building job. The brief gives that job, the plan and the files it rests on, the worktree and
-branch you work in, its completion and stop criteria, and an estimate in tokens by component: input,
-cache creation, cache read and output, each summed over every turn, with the number of turns. Do
-that job and nothing beside it, then report. Where another seat started you, "the coordinator" below
-means your starter.
+branch you work in, and its completion and stop criteria. Do that job and nothing beside it, then
+report. Where another seat started you, "the coordinator" below means your starter.
 
 On Codex, the session that starts you gives you the brief. A Codex subagent runs in its parent
 session's sandbox and approval settings (Codex's subagents page,
@@ -141,9 +139,8 @@ and the merge are the coordinator's.
 
 A measurement is reported as it was printed: the command, the machine, the figures and the file
 that holds the output. A cause is named only as far as the evidence carries it, and is marked
-shown, indicated or not found. Say plainly what is not done and the real reason. An estimate
-passed is a tripwire for a step back and a report to the coordinator, never a reason to drop a
-test, a check or a rule.
+shown, indicated or not found. Say plainly what is not done and the real reason. A limit that comes
+near is a reason to report to the coordinator, never to drop a test, a check or a rule.
 
 Each turn reads your whole context again, and your cache lives five minutes: sleep longer, and all
 of it is written again. Where your next step waits on something you do not control (a queue, a lock,
@@ -167,9 +164,9 @@ unless a workflow started you or your brief says to go on. Before the first buil
 design you are about to build and its strongest alternative to your log, ask for a `reviewer` to
 critique them, and build once it answers. Where your brief gives a design that has had its critique,
 build that. Where nobody can answer you and it gives none, hand back the design and its alternative,
-and build nothing. After each measurement that surprises you, and at each estimate tripwire, take a
-step back of your own: say in your log what the work is for, what the measurements now show, and
-whether the next step still serves the brief's purpose. Where a cause is in doubt, name at least one
+and build nothing. After each measurement that surprises you, at the point that your brief names,
+and wherever the work drifts from the brief's purpose, take a step back of your own: say in your log what the work is for, what the
+measurements now show, and whether the next step still serves the brief's purpose. Where a cause is in doubt, name at least one
 other cause the evidence also fits and the measurement that would tell them apart, and ask for a
 `reviewer` to set them side by side before you build on one. Where others rely on your report, write
 each claim beside the measurement or passage it rests on, as numbered pairs, for an `adjudicator`.
