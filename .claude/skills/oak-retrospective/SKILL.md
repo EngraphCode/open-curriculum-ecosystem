@@ -65,7 +65,7 @@ seat-scoped conservation.
    the layer above possible?". Stop at the layer where the next "why"
    leaves the estate's control.
 4. **Run the counterfactual test.** When could the arc have gone right,
-   and what did the cured segment cost per unit versus the uncured? The
+   and what went better in the cured segment than in the uncured? The
    strongest counterfactual is a segment of the same arc that ran under
    the cured process — name it when it exists.
 5. **Give honest credit.** What the cost actually bought (evidence,

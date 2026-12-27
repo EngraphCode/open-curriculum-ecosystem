@@ -1,6 +1,6 @@
 ---
 name: subagent-architect
-description: 'Reviews and designs agent definitions for the platforms the host renders adapters for (Claude Code and Codex), and reviews their adapters, the reviewer roster, skills, rule adapters and the platform entry points. Use when one of these is added, changed or moved to another platform, when an agent routes wrongly or returns poor work, or to audit the whole estate. Read-only; it gives the exact words of each mend. Not for product code (code-expert), a one-field fix, or questions about Claude Code.'
+description: 'Reviews and designs agent definitions for the platforms the host renders adapters for (Claude Code and Codex), and reviews their adapters, the reviewer roster, skills and the platform entry points. Use when one of these is added, changed or moved to another platform, when an agent routes wrongly or returns poor work, or to audit the whole estate. Read-only; it gives the exact words of each mend. Not for product code (code-expert), a one-field fix, or questions about Claude Code.'
 tools: Read, Grep, Glob, Bash
 disallowedTools: Write, Edit
 color: purple

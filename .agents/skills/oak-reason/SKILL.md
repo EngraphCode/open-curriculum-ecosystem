@@ -81,8 +81,8 @@ Prefer evidence in this order:
 A proxy earns precedence only when it is materially cheaper than the real trial **and** can change
 the decision, or when the real trial cannot yet be safely contained. Never build an assurance
 apparatus to decide whether to build something when the minimal build-and-observe path is cheaper.
-If cumulative inquiry reaches the estimated cost or elapsed time of the direct trial, it has
-already lost its warrant: RUN, STOP, or ESCALATE immediately.
+If the inquiry has already taken as long as the direct trial would, it has
+lost its warrant: RUN, STOP, or ESCALATE immediately.
 
 For adversarial pairing, the checker asks one question before first contact with reality: **name a
 concrete stop-risk or a materially cheaper decision-flipping proxy; otherwise say RUN**. It may

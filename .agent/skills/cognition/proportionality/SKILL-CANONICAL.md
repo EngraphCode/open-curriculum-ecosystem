@@ -122,7 +122,7 @@ names as a real defect.
   where the estate carries that gate (OCE's `agent-tools review-cost`) — is
   `pr-lifecycle`'s (the same item 2), as PDR-140 clause 8 requires of every in-loop
   checkpoint; the gate is cited there and never invoked out of band to correct a running
-  loop. The checkpoint's survey and the review-cost ledger audit every answer with hindsight.
+  loop.
 - **Changeset size** —
   [PDR-132](../../../practice-core/decision-records/PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md)
   owns the round budget and binds it at authoring time.

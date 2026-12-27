@@ -47,7 +47,6 @@ host-local.
 | Surface    | Claude Code                          | Codex CLI                                         |
 | ---------- | ------------------------------------ | ------------------------------------------------- |
 | Skills     | `.claude/skills/<prefix>*/SKILL.md`  | `.agents/skills/<prefix>*/SKILL.md`               |
-| Rules      | `.claude/rules/*.md`                 | entry-point chain; the host's exec-policy rules where wired |
 | Sub-agents | `.claude/agents/*.md`                | `.codex/agents/*.toml`                            |
 | Hooks      | `.claude/settings.json` `PreToolUse` | `.codex/config.toml` identity-only `SessionStart` |
 | MCP        | user-local                           | `.codex/config.toml` `[mcp_servers]` where the host tracks servers |
@@ -68,7 +67,7 @@ Other standards-compliant agent harnesses read the portable skills under
 ## How to Create New Artefacts
 
 Always create the canonical file first; its platform adapters are generated
-(`pnpm portability:fix` for a rule or a sub-agent, `pnpm skills:generate` for a skill) and
+(`pnpm portability:fix` for a sub-agent, `pnpm skills:generate` for a skill) and
 never edited by hand; `pnpm portability:check` recomputes them and refuses drift.
 
 ### New Skill
@@ -112,7 +111,7 @@ needed, whether it stands there already, what it guards, and which home fits.
    `.codex/agents/<name>.toml` with its `.codex/config.toml` block from the declaration;
    `pnpm portability:check` recomputes them, so none is written by hand.
 3. **What changes together**: a sub-agent's template, its adapters, its roster row and any
-   rule or skill that names it are one unit. When one changes, trace the change through the
+   skill that names it are one unit. When one changes, trace the change through the
    others. `.agent/sub-agents/templates/subagent-architect.md` §Current Agent Ecosystem has
    the whole list of what must agree.
 
@@ -127,7 +126,7 @@ A **runbook** (repeatable operational procedure + verification) is a content kin
 a new surface — [PDR-120](../../practice-core/decision-records/PDR-120-runbooks-are-a-content-kind-not-a-surface.md).
 Route by the skill-load-budget triage: a **skill** (invocable + frequent), a **reference
 doc** under `.agent/reference/` (read on demand; list it in that directory's README), or
-**embedded** in the rule/directive it enacts.
+**embedded** in the skill/directive it enacts.
 
 The budget is empirical, not theoretical: every active skill's frontmatter
 costs discovery tokens, and past roughly a hundred active skills Claude

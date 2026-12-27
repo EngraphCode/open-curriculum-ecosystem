@@ -319,6 +319,7 @@ describe('canonical policy: SHA-in-permanent-doc regex (WS4)', () => {
   it.each([
     '/repo/.agent/practice-core/decision-records/PDR-XXX-example.md',
     '/repo/.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md',
+    '/repo/.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md',
   ])('the wired-up guard denies a SHA added to %s and surfaces the citation', async (filePath) => {
     const stdoutChunks: string[] = [];
     const stderrChunks: string[] = [];
