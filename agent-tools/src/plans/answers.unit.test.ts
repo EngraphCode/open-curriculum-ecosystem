@@ -11,12 +11,12 @@ import { at, originsOf, planRow, rowOf, rowsOf } from './test-helpers/answer-row
 const origins = originsOf('a', 'b', 'c', 'd', 'e', 't');
 
 const print = (rows: Partial<AnswerRows>): AnswerSections =>
-  printAnswers(unwrapOrThrow(answersOf(rowsOf(rows), origins)));
+  printAnswers(unwrapOrThrow(answersOf(rowsOf(rows), origins)), []);
 
 const beside = (reason: string, plan: string, other: string): Row =>
   planRow(plan, { reason, other: at(other), otherTitle: `The ${other}` });
-const request = (repository: string, standing: string, isTaken: boolean): Row =>
-  rowOf({ repository, standing, isTaken: String(isTaken) });
+const request = (repository: string, standing: string, isNamed: boolean): Row =>
+  rowOf({ repository, standing, isNamed: String(isNamed) });
 const live = (plan: string, open: string, done = '0', stopped = '0'): Row =>
   planRow(plan, { open, done, stopped });
 
@@ -78,7 +78,7 @@ describe('what is ready and what is not', () => {
     });
   });
 
-  it('says of each register how many of its open requests no plan takes', () => {
+  it('says of each register how many of its open requests are named by no plan that was read', () => {
     const { requests } = print({
       requests: [
         request('beta', 'open', false),
@@ -91,8 +91,8 @@ describe('what is ready and what is not', () => {
 
     expect(requests).toStrictEqual([
       'Requests (5)',
-      '- alpha: no plan takes 1 of the 2 open. Of the others, 1 holds for all work and 1 is settled',
-      '- beta: no plan takes 1 of the 1 open. Of the others, 0 hold for all work and 0 are settled',
+      '- alpha: of the 2 open, 1 is named by no plan that was read, or only by plans that were stopped or retired. Of the others, 1 holds for all work and 1 is settled',
+      '- beta: of the 1 open, 1 is named by no plan that was read, or only by plans that were stopped or retired. Of the others, 0 hold for all work and 0 are settled',
     ]);
   });
 
