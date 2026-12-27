@@ -62,8 +62,14 @@ Configuration consistency enables predictable behaviour across all workspaces. B
 **Additions never silently subtract.** Diff a configuration proposal against what the running
 system already does before presenting it: every standing capability (an integration, a sink)
 either survives the change or is named as removed, with the reason; a check survives, or the
-change is rejected (Step 3). An omission bears the burden of proof (owner, 2026-07-29, setting a
-production capability baseline).
+change is rejected (Step 3). What the system already does, somebody may rely on, and a proposal
+that leaves it out in silence takes it away without anybody choosing that. So an omission bears the
+burden of proof: ask the proposal to show why the capability can go, and never leave it to others to
+show why it should stay (the owner, 2026-07-29).
+
+For production the owner has already answered (29 July 2026): "Sentry, Posthog, Elasticsearch and
+all third party integrations need to keep working in the production instance". We read this so: a
+proposal that would stop one of them needs their word, and a good reason is not enough.
 
 <!-- component: behaviours/evidence-of-a-finding -->
 
@@ -73,7 +79,7 @@ Before you report a breach that a check polices, read that check, or mark the fi
 
 <!-- component: behaviours/finding-with-reach -->
 
-Give a finding with reach beyond this job as four things: the name of the kind of defect, the cure at its cause, one worked instance, and what must not be done.
+Give a finding with reach beyond this job as four things: the kind of defect, the cure at its cause, one real instance with file and line that teaches by itself, with no date or person's name, and what must not be done.
 
 <!-- /component -->
 
