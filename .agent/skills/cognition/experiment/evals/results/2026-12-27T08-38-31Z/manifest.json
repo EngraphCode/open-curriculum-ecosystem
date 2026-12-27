@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-27T08:38:31.070Z",
+  "repo_head": "b6d3da18e3546c06e9f3cf4f395411d8ad874dfd",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-experiment",
+  "canonical_dir": ".agent/skills/cognition/experiment",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "b920a3e3d6c1a79958cd067e905f38bdb02ab8b6"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "24a1ca8f415442839b5183444326b074e010f8a5"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "67eccb4c1cbdd8b0869c5e206691c3d48fd30e21"
+    },
+    {
+      "path": "evals/reading-a-result/README.md",
+      "blob": "c79c5170b2e6a3aa5c79d9d17b55b8574848876e"
+    },
+    {
+      "path": "evals/reading-a-result/evals.json",
+      "blob": "988b04152ee0c8ecd66c14645279176debb681aa"
+    },
+    {
+      "path": "evals/reading-a-result/key.md",
+      "blob": "4a04d1f985042cef065f16e7c4d405006f51a2e3"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "cf61b7b705c83027a575249a9026c984157250d8"
+    },
+    {
+      "path": "evals/worth-running/README.md",
+      "blob": "5d3d6c0554cec51006d9a9ad4af79b63aee303d6"
+    },
+    {
+      "path": "evals/worth-running/evals.json",
+      "blob": "8d80eb6538f10a271f1d68e412ccf5ccf029faaf"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "0c03c3c55910cabe49c5e9249550e87bf9b8cafa"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "opus",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "triggers",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "trigger-01-fires",
+        "trigger-02-fires",
+        "trigger-03-fires",
+        "trigger-04-fires",
+        "trigger-05-fires",
+        "trigger-06-silent",
+        "trigger-07-silent",
+        "trigger-08-silent",
+        "trigger-09-silent",
+        "trigger-10-fires",
+        "trigger-11-fires",
+        "trigger-12-fires",
+        "trigger-13-fires",
+        "trigger-14-silent",
+        "trigger-15-silent"
+      ],
+      "ran": [
+        "trigger-01-fires",
+        "trigger-02-fires",
+        "trigger-03-fires",
+        "trigger-04-fires",
+        "trigger-05-fires",
+        "trigger-06-silent",
+        "trigger-07-silent",
+        "trigger-08-silent",
+        "trigger-09-silent",
+        "trigger-10-fires",
+        "trigger-11-fires",
+        "trigger-12-fires",
+        "trigger-13-fires",
+        "trigger-14-silent",
+        "trigger-15-silent"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "trigger-*",
+        "--json",
+        "<plugin>/result-triggers.json",
+        "--max-cost-usd",
+        "3.5",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "opus"
+      ],
+      "resultFile": "result-triggers.json",
+      "costUsd": 1.4333347999999997,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "trigger-06-silent",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "skill-silent"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 2,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "trigger-07-silent",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "skill-silent"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 2,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "trigger-15-silent",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "skill-silent"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 2,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

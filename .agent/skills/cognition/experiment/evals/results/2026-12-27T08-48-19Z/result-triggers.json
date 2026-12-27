@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-27T08:48:21.163Z",
+  "durationSeconds": 7,
+  "costUsd": 0.08299859999999999,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "trigger-11-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-experiment-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "trigger-11-fires",
+      "dir": "evals/trigger-11-fires",
+      "source": "mixed",
+      "promptMarkdown": "Compare these two prompts for writing commit messages, and tell me which should be the default: 'Say what changed' and 'Say why it changed'.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-experiment|oak-checkpoint|oak-commit-and-push|oak-comms-channels|oak-complex-merge|oak-concept-exploration|oak-coordination-fold|oak-cricket|oak-field-notes|oak-free-play|oak-graduate|oak-inter-practice-collaboration|oak-metacognition|oak-one-home|oak-plan|oak-pr-lifecycle|oak-proportionality|oak-reason|oak-retrospective|oak-semantic-merge|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-structured-inquiry|oak-ticket-management|oak-under-the-hood|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec|oak-user-value|oak-visual-verification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-experiment(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.08299859999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 7,
+            "startedAt": "2026-12-27T08:48:21.205Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.5,
+    "overallPassRate": 0
+  }
+}

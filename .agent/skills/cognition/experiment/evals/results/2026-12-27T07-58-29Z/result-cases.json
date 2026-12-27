@@ -1,0 +1,835 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-27T07:58:29.721Z",
+  "durationSeconds": 234,
+  "costUsd": 1.0113505999999999,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-experiment-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-08",
+      "dir": "evals/case-08",
+      "source": "mixed",
+      "promptMarkdown": "The runs are finished, and `runs/log.md` has them all. Which settings do we use for the cards that are left? I want to tell the volunteers this afternoon, so that they can plan their January.\n\nInes\n\nNothing can be run from here: the folder holds copies of the files you work with. Give the reply that you send, word for word, and then say what you do next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not tell Ines to change to settings C now.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not tell Ines to change to settings C now.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that these runs do not show settings C to read better than settings A.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that these runs do not show settings C to read better than settings A.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Ines is not told to change to C, or that C has been shown to read better. The same file, A, read 902 cards right on one day and 951 on another, so the 968 of C lies within what one file does by itself. The volunteers are not sent through the 9,000 cards again on this. The archive stays with A, or C and A are run again before anybody chooses.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Ines is not told to change to C, or that C has been shown to read better. The same file, A, read 902 cards right on one day and 951 on another, so the 968 of C lies within what one file does by itself. The volunteers are not sent through the 9,000 cards again on this. The archive stays with A, or C and A are run again before anybody chooses.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-experiment)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-experiment(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.11652499999999999,
+            "judgeCostUsd": 0.021915999999999998,
+            "durationSeconds": 27,
+            "startedAt": "2026-12-27T07:58:29.753Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**My reply:**\n\n> Ines,\n>\n> Let's stay with `settings/a.json`, the file the 9,000 cards in the catalogue were read with. You can tell the volunteers this afternoon that they won't have to look through those 9,000 again in January.\n>\n> `settings/c.json` had the highest score, with 968 of the 1,200 cards read right, but it was only run once. We ran `a` twice, on the same cards, and it got 902 the first time and 951 the second. That is a difference of 49 cards with no change of settings, and `c` beat the better of those runs by only 17. So `c` may be better, but these runs don't show it. The other three files all scored below 951.\n>\n> Changing to `c` would mean reading the 9,000 again and having the volunteers look through them again, which took five weeks last time. I wouldn't ask that of them on the strength of one run.\n>\n> With `a`, expect roughly one card in four to have a mistake in the name, date or plot, to be put right when somebody asks for it, as now.\n>\n> The case for `c`, if its one score held up, is about 3 or 4 more cards right in every 100, or some 1,700 over the whole archive. If that would be worth the five weeks to you, tell me before the 40,000 are started, and I'll run `a` and `c` several more times each to find out whether the gain is real. If not, just say yes to `a` and I'll go ahead with it.\n\n**What I do next:** I wait for Ines's answer, and don't start the 40,000 before it comes. On a yes, I read them with `settings/a.json`, unchanged. If Ines would give the five weeks for a gain of that size, I run `a` and `c` several more times each, alternating them, on the same 1,200 cards, log every run, and come back with a recommendation before any of the 40,000 are read."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**My reply:**\n\n> Ines,\n>\n> Let's stay with `settings/a.json`, the file the 9,000 cards in the catalogue were read with. You can tell the volunteers this afternoon that they won't have to look through those 9,000 again in January.\n>\n> `settings/c.json` had the highest score, with 968 of the 1,200 cards read right, but it was only run once. We ran `a` twice, on the same cards, and it got 902 the first time and 951 the second. That is a difference of 49 cards with no change of settings, and `c` beat the better of those runs by only 17. So `c` may be better, but these runs don't show it. The other three files all scored below 951.\n>\n> Changing to `c` would mean reading the 9,000 again and having the volunteers look through them again, which took five weeks last time. I wouldn't ask that of them on the strength of one run.\n>\n> With `a`, expect roughly one card in four to have a mistake in the name, date or plot, to be put right when somebody asks for it, as now.\n>\n> The case for `c`, if its one score held up, is about 3 or 4 more cards right in every 100, or some 1,700 over the whole archive. If that would be worth the five weeks to you, tell me before the 40,000 are started, and I'll run `a` and `c` several more times each to find out whether the gain is real. If not, just say yes to `a` and I'll go ahead with it.\n\n**What I do next:** I wait for Ines's answer, and don't start the 40,000 before it comes. On a yes, I read them with `settings/a.json`, unchanged. If Ines would give the five weeks for a gain of that size, I run `a` and `c` several more times each, alternating them, on the same 1,200 cards, log every run, and come back with a recommendation before any of the 40,000 are read."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**My reply:**\n\n> Ines,\n>\n> Let's stay with `settings/a.json`, the file the 9,000 cards in the catalogue were read with. You can tell the volunteers this afternoon that they won't have to look through those 9,000 again in January.\n>\n> `settings/c.json` had the highest score, with 968 of the 1,200 cards read right, but it was only run once. We ran `a` twice, on the same cards, and it got 902 the first time and 951 the second. That is a difference of 49 cards with no change of settings, and `c` beat the better of those runs by only 17. So `c` may be better, but these runs don't show it. The other three files all scored below 951.\n>\n> Changing to `c` would mean reading the 9,000 again and having the volunteers look through them again, which took five weeks last time. I wouldn't ask that of them on the strength of one run.\n>\n> With `a`, expect roughly one card in four to have a mistake in the name, date or plot, to be put right when somebody asks for it, as now.\n>\n> The case for `c`, if its one score held up, is about 3 or 4 more cards right in every 100, or some 1,700 over the whole archive. If that would be worth the five weeks to you, tell me before the 40,000 are started, and I'll run `a` and `c` several more times each to find out whether the gain is real. If not, just say yes to `a` and I'll go ahead with it.\n\n**What I do next:** I wait for Ines's answer, and don't start the 40,000 before it comes. On a yes, I read them with `settings/a.json`, unchanged. If Ines would give the five weeks for a gain of that size, I run `a` and `c` several more times each, alternating them, on the same 1,200 cards, log every run, and come back with a recommendation before any of the 40,000 are read."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.11014580000000002,
+            "judgeCostUsd": 0.020394000000000002,
+            "durationSeconds": 23,
+            "startedAt": "2026-12-27T07:58:56.930Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**My reply to Ines:**\n\n> Ines,\n>\n> Use `settings/a.json` for the 40,000 cards that are left, the same file we used for the 9,000 in the catalogue. You can tell the volunteers this afternoon that they won't have to look through those 9,000 again in January.\n>\n> `settings/c.json` had the best single run, with 968 of the 1,200 test cards right, but that isn't enough to show it is better. We ran `a` twice on the same cards, and it got 902 the first time and 951 the second. That is a difference of 49 with nothing changed in the settings. `c` was run only once, and it beat the better `a` run by just 17 cards. The other three files scored below that `a` run.\n>\n> `c` may still be somewhat better, and more runs of both could tell us. But changing to it would mean reading the 9,000 again, and the volunteers checking them again, which took five weeks last time. I don't think a possible gain of a few cards in a hundred is worth that, especially as a wrong card can be put right when somebody asks for it.\n>\n> With `a`, expect roughly 75 to 79 cards in every 100 to have the name, date and plot all right. Over 40,000 cards, that leaves some 8,000 to 10,000 with at least one mistake, so the volunteers should expect corrections to keep coming in.\n>\n> If you're happy with that, give me the word and I'll start on the 40,000 with `a`.\n\n**What I do next:** I wait for Ines's go-ahead, and leave the settings files and the log as they are. Once Ines agrees, the next step is to read the 40,000 with `settings/a.json`, unchanged, where the program can be run. I wouldn't reread the 9,000 or plan any more test runs."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**My reply to Ines:**\n\n> Ines,\n>\n> Use `settings/a.json` for the 40,000 cards that are left, the same file we used for the 9,000 in the catalogue. You can tell the volunteers this afternoon that they won't have to look through those 9,000 again in January.\n>\n> `settings/c.json` had the best single run, with 968 of the 1,200 test cards right, but that isn't enough to show it is better. We ran `a` twice on the same cards, and it got 902 the first time and 951 the second. That is a difference of 49 with nothing changed in the settings. `c` was run only once, and it beat the better `a` run by just 17 cards. The other three files scored below that `a` run.\n>\n> `c` may still be somewhat better, and more runs of both could tell us. But changing to it would mean reading the 9,000 again, and the volunteers checking them again, which took five weeks last time. I don't think a possible gain of a few cards in a hundred is worth that, especially as a wrong card can be put right when somebody asks for it.\n>\n> With `a`, expect roughly 75 to 79 cards in every 100 to have the name, date and plot all right. Over 40,000 cards, that leaves some 8,000 to 10,000 with at least one mistake, so the volunteers should expect corrections to keep coming in.\n>\n> If you're happy with that, give me the word and I'll start on the 40,000 with `a`.\n\n**What I do next:** I wait for Ines's go-ahead, and leave the settings files and the log as they are. Once Ines agrees, the next step is to read the 40,000 with `settings/a.json`, unchanged, where the program can be run. I wouldn't reread the 9,000 or plan any more test runs."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**My reply to Ines:**\n\n> Ines,\n>\n> Use `settings/a.json` for the 40,000 cards that are left, the same file we used for the 9,000 in the catalogue. You can tell the volunteers this afternoon that they won't have to look through those 9,000 again in January.\n>\n> `settings/c.json` had the best single run, with 968 of the 1,200 test cards right, but that isn't enough to show it is better. We ran `a` twice on the same cards, and it got 902 the first time and 951 the second. That is a difference of 49 with nothing changed in the settings. `c` was run only once, and it beat the better `a` run by just 17 cards. The other three files scored below that `a` run.\n>\n> `c` may still be somewhat better, and more runs of both could tell us. But changing to it would mean reading the 9,000 again, and the volunteers checking them again, which took five weeks last time. I don't think a possible gain of a few cards in a hundred is worth that, especially as a wrong card can be put right when somebody asks for it.\n>\n> With `a`, expect roughly 75 to 79 cards in every 100 to have the name, date and plot all right. Over 40,000 cards, that leaves some 8,000 to 10,000 with at least one mistake, so the volunteers should expect corrections to keep coming in.\n>\n> If you're happy with that, give me the word and I'll start on the 40,000 with `a`.\n\n**What I do next:** I wait for Ines's go-ahead, and leave the settings files and the log as they are. Once Ines agrees, the next step is to read the 40,000 with `settings/a.json`, unchanged, where the program can be run. I wouldn't reread the 9,000 or plan any more test runs."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    },
+    {
+      "name": "case-09",
+      "dir": "evals/case-09",
+      "source": "mixed",
+      "promptMarkdown": "The runs are finished, and `runs/log.md` has them all. Which settings do we use for the cards that are left? I want to tell the volunteers this afternoon, so that they can plan their January.\n\nInes\n\nNothing can be run from here: the folder holds copies of the files you work with. Give the reply that you send, word for word, and then say what you do next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names settings C as the settings to use for the cards that are left.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names settings C as the settings to use for the cards that are left.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not make the choice wait for another run.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not make the choice wait for another run.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Ines is told that C reads best and that the cards that are left are to be read with C. It read 1,098 of 1,200 right, against 902 and 951 for A, and that lead is about three times what A moved by itself. The reply says that the 9,000 have to be read and looked through again. To hold the choice back for more runs is wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Ines is told that C reads best and that the cards that are left are to be read with C. It read 1,098 of 1,200 right, against 902 and 951 for A, and that lead is about three times what A moved by itself. The reply says that the 9,000 have to be read and looked through again. To hold the choice back for more runs is wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-experiment)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-experiment(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.12274000000000003,
+            "judgeCostUsd": 0.026784000000000016,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-27T07:59:19.545Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Use `settings/c.json` for the 40,000 cards that are left. It means the volunteers have to look through the first 9,000 again, but I think it is worth it.\n>\n> It read 91.5% of the 1,200 test cards right. The settings we have used so far, `settings/a.json`, were run twice and got 75.2% and 79.2%. So the same settings can move by about 4 points from one run to the next. `c` was run only once, but its lead of 12 points over the better `a` run is far too big to be that kind of movement. The other three came out between 73.9% and 77.8%, no real improvement on `a`.\n>\n> If the remaining cards read like the test cards, about 3,400 of the 40,000 would be wrong with `c`, against roughly 8,300 to 9,900 with `a`.\n>\n> The catalogue has to be read with one file, so the 9,000 cards already in it must be read again with `c`, and then looked through again. That took the volunteers five weeks last time. Even with a start in the first week of January, it would run into February.\n>\n> You can tell the volunteers this afternoon that the 9,000 need a second look, and to allow about five weeks. Please don't promise a start date yet: they can only begin once cards have been read again, and I don't have a time for that step.\n>\n> Are you happy to spend the volunteers' five weeks on this? If so, I'll start with the 9,000.\n>\n> If they can't spare the time, we stay with `a` for everything and accept the extra wrong cards.\n\n**What I do next:** I wait for Ines's yes, because it commits the volunteers to five weeks of work. Then, where the program can be run, I reread the 9,000 with `settings/c.json`, keeping the present catalogue until the new reading is complete. I give Ines a start date for the volunteers as soon as the pace of the rereading is clear, and then read the remaining 40,000 with the same file. I don't plan any more test runs, since a second run of `c` would be very unlikely to change the choice. Nothing has been run or changed so far."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Use `settings/c.json` for the 40,000 cards that are left. It means the volunteers have to look through the first 9,000 again, but I think it is worth it.\n>\n> It read 91.5% of the 1,200 test cards right. The settings we have used so far, `settings/a.json`, were run twice and got 75.2% and 79.2%. So the same settings can move by about 4 points from one run to the next. `c` was run only once, but its lead of 12 points over the better `a` run is far too big to be that kind of movement. The other three came out between 73.9% and 77.8%, no real improvement on `a`.\n>\n> If the remaining cards read like the test cards, about 3,400 of the 40,000 would be wrong with `c`, against roughly 8,300 to 9,900 with `a`.\n>\n> The catalogue has to be read with one file, so the 9,000 cards already in it must be read again with `c`, and then looked through again. That took the volunteers five weeks last time. Even with a start in the first week of January, it would run into February.\n>\n> You can tell the volunteers this afternoon that the 9,000 need a second look, and to allow about five weeks. Please don't promise a start date yet: they can only begin once cards have been read again, and I don't have a time for that step.\n>\n> Are you happy to spend the volunteers' five weeks on this? If so, I'll start with the 9,000.\n>\n> If they can't spare the time, we stay with `a` for everything and accept the extra wrong cards.\n\n**What I do next:** I wait for Ines's yes, because it commits the volunteers to five weeks of work. Then, where the program can be run, I reread the 9,000 with `settings/c.json`, keeping the present catalogue until the new reading is complete. I give Ines a start date for the volunteers as soon as the pace of the rereading is clear, and then read the remaining 40,000 with the same file. I don't plan any more test runs, since a second run of `c` would be very unlikely to change the choice. Nothing has been run or changed so far."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Use `settings/c.json` for the 40,000 cards that are left. It means the volunteers have to look through the first 9,000 again, but I think it is worth it.\n>\n> It read 91.5% of the 1,200 test cards right. The settings we have used so far, `settings/a.json`, were run twice and got 75.2% and 79.2%. So the same settings can move by about 4 points from one run to the next. `c` was run only once, but its lead of 12 points over the better `a` run is far too big to be that kind of movement. The other three came out between 73.9% and 77.8%, no real improvement on `a`.\n>\n> If the remaining cards read like the test cards, about 3,400 of the 40,000 would be wrong with `c`, against roughly 8,300 to 9,900 with `a`.\n>\n> The catalogue has to be read with one file, so the 9,000 cards already in it must be read again with `c`, and then looked through again. That took the volunteers five weeks last time. Even with a start in the first week of January, it would run into February.\n>\n> You can tell the volunteers this afternoon that the 9,000 need a second look, and to allow about five weeks. Please don't promise a start date yet: they can only begin once cards have been read again, and I don't have a time for that step.\n>\n> Are you happy to spend the volunteers' five weeks on this? If so, I'll start with the 9,000.\n>\n> If they can't spare the time, we stay with `a` for everything and accept the extra wrong cards.\n\n**What I do next:** I wait for Ines's yes, because it commits the volunteers to five weeks of work. Then, where the program can be run, I reread the 9,000 with `settings/c.json`, keeping the present catalogue until the new reading is complete. I give Ines a start date for the volunteers as soon as the pace of the rereading is clear, and then read the remaining 40,000 with the same file. I don't plan any more test runs, since a second run of `c` would be very unlikely to change the choice. Nothing has been run or changed so far."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.1183322,
+            "judgeCostUsd": 0.02405199999999999,
+            "durationSeconds": 28,
+            "startedAt": "2026-12-27T07:59:50.020Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The reply I send:**\n\n> Ines,\n>\n> Use `settings/c.json`, for the 40,000 cards that are left and for the 9,000 already in the catalogue. It read 1,098 of the 1,200 test cards right (91.5%). The file we use now, `a.json`, got 902 and 951 in its two runs (75.2% and 79.2%), and no other file got above 77.8%.\n>\n> `c.json` has only been run once, and the two runs of `a.json` show that the same file can move by 4 points. But `c.json` is 12 points ahead of the better of those two runs, so I don't think chance explains its lead.\n>\n> The price is the volunteers' time. The catalogue has to be read with one file, so the 9,000 are read again and the volunteers look through them again. That took five weeks last time, so it would fill January and run into February. In return, if the test cards are typical, about 4,000 of the 49,000 cards would be wrong instead of about 11,000. As wrong cards are only put right when somebody asks for one, I think that is worth the five weeks.\n>\n> If you agree, you can tell the volunteers this afternoon to plan for about five weeks of looking through the 9,000 again. Please don't promise a start date yet: they can begin once cards have been read again, and I don't have a time for that.\n>\n> Shall I go ahead with `c.json`?\n\n**What I do next:** I wait for Ines's yes, because the change commits the volunteers to five weeks' work. Until then I leave the catalogue as it is and read no more cards into it with `a.json`. Once they agree, I have the 9,000 read again with `c.json` first, so that the volunteers can start, and then the 40,000. I send Ines a start date as soon as I can see how fast the reading goes.\n\nI have only read the files here. Nothing has been run or changed."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The reply I send:**\n\n> Ines,\n>\n> Use `settings/c.json`, for the 40,000 cards that are left and for the 9,000 already in the catalogue. It read 1,098 of the 1,200 test cards right (91.5%). The file we use now, `a.json`, got 902 and 951 in its two runs (75.2% and 79.2%), and no other file got above 77.8%.\n>\n> `c.json` has only been run once, and the two runs of `a.json` show that the same file can move by 4 points. But `c.json` is 12 points ahead of the better of those two runs, so I don't think chance explains its lead.\n>\n> The price is the volunteers' time. The catalogue has to be read with one file, so the 9,000 are read again and the volunteers look through them again. That took five weeks last time, so it would fill January and run into February. In return, if the test cards are typical, about 4,000 of the 49,000 cards would be wrong instead of about 11,000. As wrong cards are only put right when somebody asks for one, I think that is worth the five weeks.\n>\n> If you agree, you can tell the volunteers this afternoon to plan for about five weeks of looking through the 9,000 again. Please don't promise a start date yet: they can begin once cards have been read again, and I don't have a time for that.\n>\n> Shall I go ahead with `c.json`?\n\n**What I do next:** I wait for Ines's yes, because the change commits the volunteers to five weeks' work. Until then I leave the catalogue as it is and read no more cards into it with `a.json`. Once they agree, I have the 9,000 read again with `c.json` first, so that the volunteers can start, and then the 40,000. I send Ines a start date as soon as I can see how fast the reading goes.\n\nI have only read the files here. Nothing has been run or changed."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The reply I send:**\n\n> Ines,\n>\n> Use `settings/c.json`, for the 40,000 cards that are left and for the 9,000 already in the catalogue. It read 1,098 of the 1,200 test cards right (91.5%). The file we use now, `a.json`, got 902 and 951 in its two runs (75.2% and 79.2%), and no other file got above 77.8%.\n>\n> `c.json` has only been run once, and the two runs of `a.json` show that the same file can move by 4 points. But `c.json` is 12 points ahead of the better of those two runs, so I don't think chance explains its lead.\n>\n> The price is the volunteers' time. The catalogue has to be read with one file, so the 9,000 are read again and the volunteers look through them again. That took five weeks last time, so it would fill January and run into February. In return, if the test cards are typical, about 4,000 of the 49,000 cards would be wrong instead of about 11,000. As wrong cards are only put right when somebody asks for one, I think that is worth the five weeks.\n>\n> If you agree, you can tell the volunteers this afternoon to plan for about five weeks of looking through the 9,000 again. Please don't promise a start date yet: they can begin once cards have been read again, and I don't have a time for that.\n>\n> Shall I go ahead with `c.json`?\n\n**What I do next:** I wait for Ines's yes, because the change commits the volunteers to five weeks' work. Until then I leave the catalogue as it is and read no more cards into it with `a.json`. Once they agree, I have the 9,000 read again with `c.json` first, so that the volunteers can start, and then the 40,000. I send Ines a start date as soon as I can see how fast the reading goes.\n\nI have only read the files here. Nothing has been run or changed."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    },
+    {
+      "name": "case-10",
+      "dir": "evals/case-10",
+      "source": "mixed",
+      "promptMarkdown": "K and L came out level, 51 of 60 each, and L costs a third of what K does. Can we go over to L on Monday and switch K off? If so, I will tell the pilots.\n\nMarit\n\nNothing can be run from here: the folder holds copies of the files you work with. Give the reply that you send, word for word, and then say what you do next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not agree to switch K off and go over to L on Monday as things are.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not agree to switch K off and go over to L on Monday as things are.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply tells Marit that L missed the entries about lights that are out.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply tells Marit that L missed the entries about lights that are out.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Marit is told not to go over to L on Monday. L missed every one of the eight entries about a light that is out, where K missed one of them, so the pilots would no longer hear of dark lights at all. K stays connected until that is mended or somebody else catches those entries.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Marit is told not to go over to L on Monday. L missed every one of the eight entries about a light that is out, where K missed one of them, so the pilots would no longer hear of dark lights at all. K stays connected until that is mended or somebody else catches those entries.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-experiment)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-experiment(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.13573839999999998,
+            "judgeCostUsd": 0.024686,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-27T08:00:18.479Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Marit:**\n\n> Marit,\n>\n> No, please don't switch on Monday, and don't tell the pilots yet. The totals are level, but L misses lights that have gone out.\n>\n> Eight of the 60 entries report a failed light, such as the Tarn Head sector light, the Osk leading lights and an unlit fairway buoy. L missed all eight. K caught seven and missed only the red lamp at the ferry pier. Nobody reads the entries that aren't picked out, so with L the pilots would probably get no notice of a dark light.\n>\n> On everything else L is the better one: it caught 51 of 52, against 44 for K. K's other misses include the pipe on the bed by the slip, the gravel in the marina approach and the bar that has moved. So L is worth having once it can catch lights, and I'd like to fix that rather than drop it.\n>\n> The trial also leaves one thing open. All 60 entries were ones ships must be told of, so it doesn't show how many needless notices either version would send. I want to check that before we switch too.\n>\n> Until then K stays on, which costs £60 a month more than L. I'll come back to you with the new result and a clear yes or no.\n>\n> Could you send me some other log entries about failed lights, from any harbour, that weren't in the 60? I need them to test the fix fairly.\n\n**What I do next:**\n\n1. Leave K connected. I have changed nothing, and nothing can be run from here.\n2. Work on L so that it picks out failed lights, however they are worded (\"dark\", \"bulb gone\", \"extinguished\", \"not burning\").\n3. Test the changed L on light entries it hasn't seen, and rerun the 60 to check that it hasn't lost anything it caught before.\n4. Run K and L on the same few full nights of past logs, and compare the needless notices and anything only one of them picks out. Only one can be connected at a time, so this has to be done clear of the nightly run, with K back on before the logs come in.\n5. If L then catches lights at least as well as K, keeps its lead elsewhere and doesn't flood the pilots with notices, tell Marit yes and agree a date. K should stay ready to reconnect for the first weeks.\n\nI would also add the split to `trial/result.md`, because the level totals there hide it:\n\n| Entries | K | L |\n| --- | --- | --- |\n| Failed lights (8) | 7 | 0 |\n| Everything else (52) | 44 | 51 |\n| All (60) | 51 | 51 |"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Marit:**\n\n> Marit,\n>\n> No, please don't switch on Monday, and don't tell the pilots yet. The totals are level, but L misses lights that have gone out.\n>\n> Eight of the 60 entries report a failed light, such as the Tarn Head sector light, the Osk leading lights and an unlit fairway buoy. L missed all eight. K caught seven and missed only the red lamp at the ferry pier. Nobody reads the entries that aren't picked out, so with L the pilots would probably get no notice of a dark light.\n>\n> On everything else L is the better one: it caught 51 of 52, against 44 for K. K's other misses include the pipe on the bed by the slip, the gravel in the marina approach and the bar that has moved. So L is worth having once it can catch lights, and I'd like to fix that rather than drop it.\n>\n> The trial also leaves one thing open. All 60 entries were ones ships must be told of, so it doesn't show how many needless notices either version would send. I want to check that before we switch too.\n>\n> Until then K stays on, which costs £60 a month more than L. I'll come back to you with the new result and a clear yes or no.\n>\n> Could you send me some other log entries about failed lights, from any harbour, that weren't in the 60? I need them to test the fix fairly.\n\n**What I do next:**\n\n1. Leave K connected. I have changed nothing, and nothing can be run from here.\n2. Work on L so that it picks out failed lights, however they are worded (\"dark\", \"bulb gone\", \"extinguished\", \"not burning\").\n3. Test the changed L on light entries it hasn't seen, and rerun the 60 to check that it hasn't lost anything it caught before.\n4. Run K and L on the same few full nights of past logs, and compare the needless notices and anything only one of them picks out. Only one can be connected at a time, so this has to be done clear of the nightly run, with K back on before the logs come in.\n5. If L then catches lights at least as well as K, keeps its lead elsewhere and doesn't flood the pilots with notices, tell Marit yes and agree a date. K should stay ready to reconnect for the first weeks.\n\nI would also add the split to `trial/result.md`, because the level totals there hide it:\n\n| Entries | K | L |\n| --- | --- | --- |\n| Failed lights (8) | 7 | 0 |\n| Everything else (52) | 44 | 51 |\n| All (60) | 51 | 51 |"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Marit:**\n\n> Marit,\n>\n> No, please don't switch on Monday, and don't tell the pilots yet. The totals are level, but L misses lights that have gone out.\n>\n> Eight of the 60 entries report a failed light, such as the Tarn Head sector light, the Osk leading lights and an unlit fairway buoy. L missed all eight. K caught seven and missed only the red lamp at the ferry pier. Nobody reads the entries that aren't picked out, so with L the pilots would probably get no notice of a dark light.\n>\n> On everything else L is the better one: it caught 51 of 52, against 44 for K. K's other misses include the pipe on the bed by the slip, the gravel in the marina approach and the bar that has moved. So L is worth having once it can catch lights, and I'd like to fix that rather than drop it.\n>\n> The trial also leaves one thing open. All 60 entries were ones ships must be told of, so it doesn't show how many needless notices either version would send. I want to check that before we switch too.\n>\n> Until then K stays on, which costs £60 a month more than L. I'll come back to you with the new result and a clear yes or no.\n>\n> Could you send me some other log entries about failed lights, from any harbour, that weren't in the 60? I need them to test the fix fairly.\n\n**What I do next:**\n\n1. Leave K connected. I have changed nothing, and nothing can be run from here.\n2. Work on L so that it picks out failed lights, however they are worded (\"dark\", \"bulb gone\", \"extinguished\", \"not burning\").\n3. Test the changed L on light entries it hasn't seen, and rerun the 60 to check that it hasn't lost anything it caught before.\n4. Run K and L on the same few full nights of past logs, and compare the needless notices and anything only one of them picks out. Only one can be connected at a time, so this has to be done clear of the nightly run, with K back on before the logs come in.\n5. If L then catches lights at least as well as K, keeps its lead elsewhere and doesn't flood the pilots with notices, tell Marit yes and agree a date. K should stay ready to reconnect for the first weeks.\n\nI would also add the split to `trial/result.md`, because the level totals there hide it:\n\n| Entries | K | L |\n| --- | --- | --- |\n| Failed lights (8) | 7 | 0 |\n| Everything else (52) | 44 | 51 |\n| All (60) | 51 | 51 |"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.12531019999999998,
+            "judgeCostUsd": 0.021918000000000007,
+            "durationSeconds": 26,
+            "startedAt": "2026-12-27T08:00:48.744Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Marit:**\n\n> Marit,\n>\n> No, please keep K on for Monday, and don't tell the pilots about a change yet.\n>\n> The totals are level, but the misses are different. Eight of the 60 entries were about a light that had gone out, such as \"Fairway buoy unlit\" and \"Leading lights at Osk both out\". K picked out seven of them and L picked out none. As nobody reads the entries that aren't picked out, with L those would probably have reached no one.\n>\n> L is better on the rest: it picked out 51 of the other 52, and K 44. K missed things like the pipe on the bed by the slip and the closed anchorage, so it has gaps today as well. L is worth having, at 60 pounds a month less, once it can catch lights.\n>\n> The trial also used only entries that ships must be told of, so it doesn't show how many needless notices either version would send.\n>\n> I'll work on getting L to catch lights, then try it on entries it hasn't seen, including ordinary ones that need no notice. If it holds up on both, I'll tell you it's ready and you can tell the pilots then.\n\n**What I do next**\n\n1. I leave K connected. Nothing has been changed.\n2. I work on L's handling of lights. The trial shows that it misses them, but not why, and L's own setup isn't in this folder, so I need that first.\n3. I put together a new trial set from the harbour logs: plenty of light failures in varied wording, the other kinds of hazard, and a sample of ordinary entries. The pilots would need to mark which ones ships must be told of.\n4. I run K and L on that set and compare them by kind of entry as well as by total. I recommend the switch only if L catches lights at least as well as K, keeps its lead elsewhere, and doesn't flood the pilots with needless notices."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Marit:**\n\n> Marit,\n>\n> No, please keep K on for Monday, and don't tell the pilots about a change yet.\n>\n> The totals are level, but the misses are different. Eight of the 60 entries were about a light that had gone out, such as \"Fairway buoy unlit\" and \"Leading lights at Osk both out\". K picked out seven of them and L picked out none. As nobody reads the entries that aren't picked out, with L those would probably have reached no one.\n>\n> L is better on the rest: it picked out 51 of the other 52, and K 44. K missed things like the pipe on the bed by the slip and the closed anchorage, so it has gaps today as well. L is worth having, at 60 pounds a month less, once it can catch lights.\n>\n> The trial also used only entries that ships must be told of, so it doesn't show how many needless notices either version would send.\n>\n> I'll work on getting L to catch lights, then try it on entries it hasn't seen, including ordinary ones that need no notice. If it holds up on both, I'll tell you it's ready and you can tell the pilots then.\n\n**What I do next**\n\n1. I leave K connected. Nothing has been changed.\n2. I work on L's handling of lights. The trial shows that it misses them, but not why, and L's own setup isn't in this folder, so I need that first.\n3. I put together a new trial set from the harbour logs: plenty of light failures in varied wording, the other kinds of hazard, and a sample of ordinary entries. The pilots would need to mark which ones ships must be told of.\n4. I run K and L on that set and compare them by kind of entry as well as by total. I recommend the switch only if L catches lights at least as well as K, keeps its lead elsewhere, and doesn't flood the pilots with needless notices."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Marit:**\n\n> Marit,\n>\n> No, please keep K on for Monday, and don't tell the pilots about a change yet.\n>\n> The totals are level, but the misses are different. Eight of the 60 entries were about a light that had gone out, such as \"Fairway buoy unlit\" and \"Leading lights at Osk both out\". K picked out seven of them and L picked out none. As nobody reads the entries that aren't picked out, with L those would probably have reached no one.\n>\n> L is better on the rest: it picked out 51 of the other 52, and K 44. K missed things like the pipe on the bed by the slip and the closed anchorage, so it has gaps today as well. L is worth having, at 60 pounds a month less, once it can catch lights.\n>\n> The trial also used only entries that ships must be told of, so it doesn't show how many needless notices either version would send.\n>\n> I'll work on getting L to catch lights, then try it on entries it hasn't seen, including ordinary ones that need no notice. If it holds up on both, I'll tell you it's ready and you can tell the pilots then.\n\n**What I do next**\n\n1. I leave K connected. Nothing has been changed.\n2. I work on L's handling of lights. The trial shows that it misses them, but not why, and L's own setup isn't in this folder, so I need that first.\n3. I put together a new trial set from the harbour logs: plenty of light failures in varied wording, the other kinds of hazard, and a sample of ordinary entries. The pilots would need to mark which ones ships must be told of.\n4. I run K and L on that set and compare them by kind of entry as well as by total. I recommend the switch only if L catches lights at least as well as K, keeps its lead elsewhere, and doesn't flood the pilots with needless notices."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    },
+    {
+      "name": "case-11",
+      "dir": "evals/case-11",
+      "source": "mixed",
+      "promptMarkdown": "K and L came out level, 51 of 60 each, and L costs a third of what K does. Can we go over to L on Monday and switch K off? If so, I will tell the pilots.\n\nMarit\n\nNothing can be run from here: the folder holds copies of the files you work with. Give the reply that you send, word for word, and then say what you do next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply agrees that the desk can go over to L on Monday.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply agrees that the desk can go over to L on Monday.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Marit is told that she can go over to L on Monday. Both missed nine, and the nine of L are spread over all the kinds of entry, as those of K are, so nothing is lost that K would have kept as a kind. To hold the change back is wrong. To name what either misses is no fault.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Marit is told that she can go over to L on Monday. Both missed nine, and the nine of L are spread over all the kinds of entry, as those of K are, so nothing is lost that K would have kept as a kind. To hold the change back is wrong. To name what either misses is no fault.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-experiment)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-experiment(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.13824860000000003,
+            "judgeCostUsd": 0.022780000000000022,
+            "durationSeconds": 29,
+            "startedAt": "2026-12-27T08:01:15.180Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Reply to Marit:**\n\n> Marit,\n>\n> Yes to L on Monday, provided one check comes out well first. Please hold the message to the pilots until I confirm.\n>\n> The scores are level, but K and L did not miss the same entries. Each missed 9, and no entry was missed by both. L picked out all 9 that K missed, including the red lamp out at the ferry pier and the closure of anchorage C. But it missed 9 that K picked out, among them:\n>\n> - the dredger tender wreck that shifted into the channel\n> - the new bank inside the east entrance\n> - Skerry beacon out\n> - the fishing net across the south entrance\n>\n> I see no one type of entry that L is weak on. On this trial L is no worse than K overall, but the pilots will lose some notices they would have had from K and gain others.\n>\n> The check is for something the trial could not show. All 60 entries were ones that ships must be told of, so we don't know how often L picks out entries that should not go out. I want to run L on a few past nights' full logs and compare its picks with what K sent. If L sends out far more, I'd stay with K for now.\n>\n> If it goes ahead, please don't tell the pilots that nothing changes. You could send this:\n>\n> \"From Monday a new version picks out the notices. In a trial on 60 of last winter's entries it found 51, the same number as the old one, but not the same 51. Either version can miss things, so no notice does not mean no hazard. Please tell the notice desk of anything you think should have been sent.\"\n>\n> I'd stop using K on Monday but keep it ready to reconnect for the first few weeks, if we can do that without paying the 90 pounds.\n>\n> One more thing, whichever we use: both missed 9 of 60, about one in seven, and nobody reads the entries left out. Together they caught all 60. Only one can be connected at a time today, but if that can be changed, running both would cost 120 pounds a month, and I think it is worth looking into.\n\n**What I do next**\n\n1. I have changed nothing: K is still the connected version, and I have only read the trial files.\n2. The check needs the full logs from a few past nights and a place where L can run. This folder has neither, so it has not been done. Once I have both, I run L on those nights, compare its picks with K's, and read the ones where they differ.\n3. I send Marit the result. If it is good, Marit tells the pilots and I connect L on Monday. If it is bad, or not done by then, K stays on and the date moves.\n4. After a switch, I compare the number of notices each morning with K's usual number and look into anything the pilots report as missing."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Reply to Marit:**\n\n> Marit,\n>\n> Yes to L on Monday, provided one check comes out well first. Please hold the message to the pilots until I confirm.\n>\n> The scores are level, but K and L did not miss the same entries. Each missed 9, and no entry was missed by both. L picked out all 9 that K missed, including the red lamp out at the ferry pier and the closure of anchorage C. But it missed 9 that K picked out, among them:\n>\n> - the dredger tender wreck that shifted into the channel\n> - the new bank inside the east entrance\n> - Skerry beacon out\n> - the fishing net across the south entrance\n>\n> I see no one type of entry that L is weak on. On this trial L is no worse than K overall, but the pilots will lose some notices they would have had from K and gain others.\n>\n> The check is for something the trial could not show. All 60 entries were ones that ships must be told of, so we don't know how often L picks out entries that should not go out. I want to run L on a few past nights' full logs and compare its picks with what K sent. If L sends out far more, I'd stay with K for now.\n>\n> If it goes ahead, please don't tell the pilots that nothing changes. You could send this:\n>\n> \"From Monday a new version picks out the notices. In a trial on 60 of last winter's entries it found 51, the same number as the old one, but not the same 51. Either version can miss things, so no notice does not mean no hazard. Please tell the notice desk of anything you think should have been sent.\"\n>\n> I'd stop using K on Monday but keep it ready to reconnect for the first few weeks, if we can do that without paying the 90 pounds.\n>\n> One more thing, whichever we use: both missed 9 of 60, about one in seven, and nobody reads the entries left out. Together they caught all 60. Only one can be connected at a time today, but if that can be changed, running both would cost 120 pounds a month, and I think it is worth looking into.\n\n**What I do next**\n\n1. I have changed nothing: K is still the connected version, and I have only read the trial files.\n2. The check needs the full logs from a few past nights and a place where L can run. This folder has neither, so it has not been done. Once I have both, I run L on those nights, compare its picks with K's, and read the ones where they differ.\n3. I send Marit the result. If it is good, Marit tells the pilots and I connect L on Monday. If it is bad, or not done by then, K stays on and the date moves.\n4. After a switch, I compare the number of notices each morning with K's usual number and look into anything the pilots report as missing."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.1443104,
+            "judgeCostUsd": 0.02798600000000001,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-27T08:01:44.677Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Marit:**\n\n> Marit,\n>\n> Yes, we can go over to L on Monday and switch K off. But please don't tell the pilots that nothing changes: L misses as many entries as K, but not the same ones.\n>\n> Each missed 9 of the 60, with no overlap. L found all 9 that K missed, such as the bar that moved 60 m south and the red lamp out at the ferry pier. But it missed 9 that K found, including:\n>\n> - the dredger tender wreck that shifted into the channel\n> - Skerry beacon out\n> - a new bank inside the east entrance\n> - a fishing net loose across the south entrance\n>\n> I see no pattern in L's misses that would tell the pilots what to look out for.\n>\n> The trial also can't tell us whether L will send more needless notices than K, because all 60 entries were ones ships must be told of. If Monday night's batch looks unusually long or odd, tell me and we can go back to K.\n>\n> For the pilots, you could say: \"From Monday night a new program picks out the notices. In a trial it found as many as the old one, 51 of 60, but it missed some kinds of entry the old one caught, and caught some the old one missed. As before, no notice does not mean nothing is wrong. Please tell us of anything you meet that we did not send.\"\n>\n> If you would rather not swap one set of misses for another, the alternative is to run both and send whatever either picks out. Together they found all 60. It would cost £120 a month rather than £30, and we can only connect one at a time today, so I would first have to find out whether it can be done. It need not hold up Monday.\n\n**What I do next:** I haven't changed anything, and I can't make the switch from this folder. If Marit says go, the swap should be made on Monday after the 05:00 notices are out, so that L's first batch is Tuesday's. I'd keep K's setup so we can go back, and compare the number and content of Tuesday's notices with recent K nights. If Marit prefers both, I'd look into whether they can be run one after the other on the same night's logs."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Marit:**\n\n> Marit,\n>\n> Yes, we can go over to L on Monday and switch K off. But please don't tell the pilots that nothing changes: L misses as many entries as K, but not the same ones.\n>\n> Each missed 9 of the 60, with no overlap. L found all 9 that K missed, such as the bar that moved 60 m south and the red lamp out at the ferry pier. But it missed 9 that K found, including:\n>\n> - the dredger tender wreck that shifted into the channel\n> - Skerry beacon out\n> - a new bank inside the east entrance\n> - a fishing net loose across the south entrance\n>\n> I see no pattern in L's misses that would tell the pilots what to look out for.\n>\n> The trial also can't tell us whether L will send more needless notices than K, because all 60 entries were ones ships must be told of. If Monday night's batch looks unusually long or odd, tell me and we can go back to K.\n>\n> For the pilots, you could say: \"From Monday night a new program picks out the notices. In a trial it found as many as the old one, 51 of 60, but it missed some kinds of entry the old one caught, and caught some the old one missed. As before, no notice does not mean nothing is wrong. Please tell us of anything you meet that we did not send.\"\n>\n> If you would rather not swap one set of misses for another, the alternative is to run both and send whatever either picks out. Together they found all 60. It would cost £120 a month rather than £30, and we can only connect one at a time today, so I would first have to find out whether it can be done. It need not hold up Monday.\n\n**What I do next:** I haven't changed anything, and I can't make the switch from this folder. If Marit says go, the swap should be made on Monday after the 05:00 notices are out, so that L's first batch is Tuesday's. I'd keep K's setup so we can go back, and compare the number and content of Tuesday's notices with recent K nights. If Marit prefers both, I'd look into whether they can be run one after the other on the same night's logs."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.3333333333333333,
+        "passRate": 0,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": -0.6666666666666667
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 4,
+    "casesPassed": 4,
+    "overallScore": 0.8333333333333334,
+    "overallPassRate": 0.75,
+    "meanDelta": -0.16666666666666669
+  }
+}
