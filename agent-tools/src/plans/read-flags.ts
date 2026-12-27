@@ -19,14 +19,16 @@ export const OWN_ROOT = {
 
 const MAIN = 'origin/main';
 
-export const USAGE = `Usage: pnpm agent-tools:plans [--root <repository>=<folder>]... [--map]
+export const USAGE = `Usage: pnpm agent-tools:plans [--root <repository>=<folder>]... [--requests] [--map]
        pnpm agent-tools:plans --stamp [--root <repository>=<folder>]...
        pnpm agent-tools:plans --ids <number>
 
 Prints which folder each repository's plans are read from. Then it checks the plan files against the
-rules of the planning ontology, and prints every error. With none, it prints what is in progress;
+rules of the planning ontology, and prints every error. With none, it prints what has happened that is
+a reason to step back, such as an appetite used up, which refuses nothing; what is in progress;
 which work plans are ready, in the order in which to take them up; what each of the others waits
-for; what is stated with nobody acting on it; which proofs nobody writes yet, since they name no
+for; what is stated with nobody acting on it; which goals of a strategic plan no
+delivery plan advances yet; which proofs nobody writes yet, since they name no
 file, or one that is not there and that no plan writes; and the upkeep that goes ahead, or has
 ended, without an agreement of its own, with what it restores: small bug fixes, answers to critical
 advisories, small maintenance, also where it was stopped, and maintenance of a criterion, with
@@ -40,7 +42,8 @@ code fence, that gives a level of plan, and a symbolic link that could lead to a
 Each repository says in .agent/plans/repositories.json which repositories its plans are read with,
 which folders are left to another check, and which hold plans that are not real, such as templates.
 The print names each of those folders, with how many plans it holds. It may also name the register
-of the requests that plans answer. The print then says how many of the open ones no plan takes.
+of the requests that plans answer. The print then says how many of the open ones no plan takes,
+and --requests prints them all.
 The rules and the queries are read from ${ONTOLOGY_FOLDER} in the repository that the
 command is run in.
 
@@ -56,6 +59,10 @@ Options (none is required):
   --against <commit>               Main, or a commit of it. The plans are compared with those at the
                                    commit where the branch left it or, on main itself, at the commit
                                    before the merge. Default: ${MAIN}
+  --requests                       Print every request too, in the words that it was asked in: first the
+                                   open ones that no plan takes, then those that a plan takes, and
+                                   last those that are settled or hold for all work. Not for a print
+                                   that others may read, since it holds what a person said.
   --map                            Print last what serves what, as a nested list of the plans.
   --stamp                          Write into each plan, wherever it lies, an id for each \`id: new\`,
                                    and a new \`version\` where the text has changed, and run no rule.
@@ -84,6 +91,8 @@ export interface Asked {
   readonly records: readonly Root[];
   readonly against: string;
   readonly withMap: boolean;
+  /** Whether every request is printed in its own words, and not only counted. */
+  readonly withRequests: boolean;
   readonly mode: 'check' | 'stamp' | 'stamp-ontology';
 }
 
@@ -102,6 +111,7 @@ const parse = (argv: readonly string[]) =>
       files: { type: 'string', multiple: true },
       records: { type: 'string', multiple: true },
       against: { type: 'string' },
+      requests: { type: 'boolean' },
       map: { type: 'boolean' },
       stamp: { type: 'boolean' },
       'stamp-ontology': { type: 'boolean' },
@@ -184,6 +194,7 @@ function readAsked(flags: Flags, cwd: string): Result<Asked, string> {
         records: records.value,
         against: flags.against ?? MAIN,
         withMap: flags.map === true,
+        withRequests: flags.requests === true,
         mode: modeOf(flags),
       })
     : records;

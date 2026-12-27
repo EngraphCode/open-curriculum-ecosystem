@@ -54,6 +54,13 @@
             "from": "## Decision",
             "to": "## Context\n\nMany tools.\n\n## Decision"
           }
+        ],
+        [
+          {
+            "in": "example/0001-by-name.md",
+            "from": "title: Tools stand by name\n",
+            "to": "title: Tools stand by name\nrequests:\n  - id: {new1}\n    request: {request}\n"
+          }
         ]
       ]
     }

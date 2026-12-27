@@ -188,18 +188,6 @@
               "to": "title: The vision of the tool library\nstopping_criteria:\n  - id: {new1}\n    text: Nobody borrows for a year.\n"
             }
           ]
-        },
-        {
-          "at": [
-            "example/planning-vision.md"
-          ],
-          "changes": [
-            {
-              "in": "example/planning-vision.md",
-              "from": "title: The vision of the tool library\n",
-              "to": "title: The vision of the tool library\nrequests:\n  - id: {new1}\n    request: {request}\n"
-            }
-          ]
         }
       ],
       "twins": [
@@ -208,6 +196,13 @@
             "in": "example/planning-vision.md",
             "from": "title: The vision of the tool library\n",
             "to": "title: The vision of the tool library\nthemes: [lending]\n"
+          }
+        ],
+        [
+          {
+            "in": "example/planning-vision.md",
+            "from": "title: The vision of the tool library\n",
+            "to": "title: The vision of the tool library\nrequests:\n  - id: {new1}\n    request: {request}\n"
           }
         ]
       ]

@@ -33,14 +33,16 @@ beside them in `queries/rules/`. What they decide:
    itself may have an agreement of its own instead. A job card can hold none.
 3. **The agreement is a time and a mark.** The mark is worked out from what the plan states, not from how its file
    is typed. It covers everything but the `state` and the `requests`. For a delivery plan agreed as an outline,
-   it covers only what point 5 lists.
+   it leaves out two fields more, which point 5 names.
 4. **A changed text ends the agreement.** Either the old text is put back, or the human engineer agrees to the new
    one. A new agreement has a later time and an `id` of its own, and none moves to another plan.
 5. **An outline can be agreed.** A delivery plan that is only `named` may be agreed as it is. Once `main` has that
-   agreement, the plan may be written out under it, as long as the outline stays the same: its title, its parent, its
-   place, its intent and the criteria that it advances.
+   agreement, the plan may be written out under it: it may gain its `checkpoints` and its `stages`. All else that
+   was seen stays the same, its kind, its summary, its criteria, its waits and the pictures on its page among it.
 6. **Some steps ask again, though the text is the same.** To stop an agreed plan, to set it aside, or to make it
-   a sketch again, takes a new agreement. So does ending an initiative, or opening a strategic plan again that was done.
+   a sketch again, takes a new agreement. So does ending an initiative, or opening a strategic plan again that was
+   done. And so does a start: a sketch that becomes `active`, and an `inactive` initiative that does. A yes to
+   something that stood idle did not start it.
 7. **The check refuses, and work stops.** It refuses started work with no agreement, finished work too, a text that
    does not fit its mark, and an agreement that was removed, altered or moved.
 
@@ -75,10 +77,8 @@ beside them in `queries/rules/`. What they decide:
   to agreed plans.
 - Upkeep names a thing in use by its `id`, so a change to that thing's own file is not in the mark. Whoever reviews
   such a change looks at the agreed upkeep that names the thing.
-- What is written out under an agreed outline is not compared with the agreement. Nor is the rest of what a `named` plan
-  has to state already, such as its kind, its summary and its own criteria. The check passes a change to
-  the summary at any time, to the kind until the plan has started, and to its own criteria until it has ended, so a
-  reader has to look for one.
+- The `checkpoints` and the `stages` that are written out under an agreed outline are not compared with the agreement,
+  so a reader has to look at them.
 - The check sees a time and a mark. It cannot see who gave the agreement, or whether they saw this text. A reader
   compares it with the record of their words.
 - The check cannot tell a repair from new work that is called one from the start. The Coordinator says which it is,

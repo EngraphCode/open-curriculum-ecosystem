@@ -32,6 +32,8 @@ const FIELDS = JSON.stringify({
   restores: { '@id': `${PLAN}restores`, '@context': { of: `${PLAN}toCriterion` } },
   requests: { '@id': `${PLAN}answersRequest`, '@context': { request: `${PLAN}toRequest` } },
   place: `${PLAN}place`,
+  checkpoints: { '@id': `${PLAN}hasCheckpoint`, '@context': { when: `${PLAN}when` } },
+  stages: { '@id': `${PLAN}hasStage` },
   writes: `${PLAN}writes`,
   themes: {
     '@id': `${PLAN}hasTheme`,
@@ -50,6 +52,8 @@ plan:hasProof rdfs:subPropertyOf plan:holds .
 plan:hasAgreement rdfs:subPropertyOf plan:holds .
 plan:restores rdfs:subPropertyOf plan:holds .
 plan:answersRequest rdfs:subPropertyOf plan:holds .
+plan:hasCheckpoint rdfs:subPropertyOf plan:holds .
+plan:hasStage rdfs:subPropertyOf plan:holds .
 plan:whoGains rdfs:label "Who gains"@en ; rdfs:subPropertyOf plan:section .
 plan:Mark a owl:Class .
 plan:markOf a owl:ObjectProperty .
@@ -253,6 +257,13 @@ describe('what the marks of a plan leave out', () => {
     expect(await markOf(card.replace('state: open', 'state: done'))).toStrictEqual(
       await markOf(card),
     );
+  });
+
+  it('stays that of a job card when a request is found later that it answers', async () => {
+    const card = changed('type: WorkPlan', 'type: JobCard');
+    const more = `state: open\nrequests:\n  - id: ${REQUEST_LINK}\n    request: a list`;
+
+    expect(await markOf(card.replace('state: open', more))).toStrictEqual(await markOf(card));
   });
 
   it.each([
@@ -466,18 +477,23 @@ place: 1
 restores:
   - id: ${LINK}
     of: a list
+criteria:
+  - id: ${CRITERION}
+    text: They load
 ---
 
 # The terms
 
+One list of them.
+
 ## Intent
 
-They agree.
+They agree. ![The list](list.png)
 `;
-  const writtenOut = outline
-    .replace('state: named', `state: written\ncriteria:\n  - id: ${CRITERION}\n    text: They load`)
-    .replace('# The terms\n', '# The terms\n\nOne list of them.\n')
-    .concat('\n## Who gains\n\n- Each reader.\n');
+  const writtenOut = outline.replace(
+    'state: named',
+    `state: written\ncheckpoints:\n  - id: ${PROOF}\n    when: midpoint\nstages:\n  - id: ${OTHER_CRITERION}\n    place: 7`,
+  );
 
   it('stays when the outline that was agreed to is written out, and nothing in it changes', async () => {
     const agreed = (await markOf(outline))?.agreement;
@@ -489,6 +505,10 @@ They agree.
     ['its intent', 'They agree.', 'They differ.'],
     ['its place', 'place: 1', 'place: 2'],
     ['its parent', 'of: a list', 'of: a page'],
+    ['its criterion', 'They load', 'They are read'],
+    ['its summary', 'One list of them.', 'Two lists of them.'],
+    ['a picture on its page', 'list.png', 'other.png'],
+    ['who gains by it', 'They agree.', 'They agree.\n\n## Who gains\n\n- Each reader.\n\n'],
   ])('is another when %s changes', async (_what, from, to) => {
     const agreed = (await markOf(outline))?.agreement;
 

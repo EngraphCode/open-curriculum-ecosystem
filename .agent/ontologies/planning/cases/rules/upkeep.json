@@ -177,6 +177,14 @@
           ],
           "changes": [
             {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {shelf-advances-2}\n    criterion: {strat-c2}\n",
+              "to": ""
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            },
+            {
               "mainHeldThis": true
             },
             {
@@ -252,7 +260,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
               "to": ""
             },
             {
@@ -440,7 +448,7 @@
         [
           {
             "in": "example/delivery-plans/shelf.md",
-            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-82ec-2e7eb86b5631\n",
+            "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
             "to": ""
           },
           {

@@ -143,7 +143,7 @@ host's triggers and paths:
   job, and none able to start a workflow, or any agent but a job-card runner or a Cricket suite: `implementer` (volume work, commits, pushes and pull
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
   building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
-  (a premise, work, direction or conformance review, in either stance). Each names a
+  (a premise review, a direction review, or a review of work, its conformance included, in either stance). Each names a
   `capability` tier: the adjudicator's is `frontier`, the others' `strong`, and a brief may start
   a reviewer on `frontier`. Where no coordinator runs on the computer, a session starts what it
   wants (`roles.md` §Terms, Who starts an agent); a seat holding a delegate role as a session is

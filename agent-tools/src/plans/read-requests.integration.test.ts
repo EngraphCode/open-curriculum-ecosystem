@@ -65,7 +65,7 @@ WHERE { ?subject plan:readsRequestsOf ?message }
 /** Run over `alpha`, whose register has this text, or is not there. */
 async function runWith(
   register: string | undefined,
-  { lists = LISTS, more = {} }: { lists?: object; more?: Tree } = {},
+  { lists = LISTS, more = {}, argv = [] }: { lists?: object; more?: Tree; argv?: string[] } = {},
 ): Promise<CommandResult> {
   const files = {
     ...ontologyTree,
@@ -76,11 +76,11 @@ async function runWith(
     ...more,
   };
   const result = await runPlansCommand({
-    argv: ['--root', 'alpha=/alpha/.agent/plans/tiers'],
+    argv: ['--root', 'alpha=/alpha/.agent/plans/tiers', ...argv],
     cwd: '/repo',
     mint: { now: Date.parse(NOW), digits: (count) => '0'.repeat(count) },
     fileSystem: { ...treeOf(files), writeFile: async () => undefined },
-    runGit: gitOver({ tops: ['/alpha/'], files }),
+    runGit: gitOver({ tops: ['/alpha/', '/beta/'], files }),
   });
   return { ...result, errors: result.errors.map(withSlashes) };
 }
@@ -163,6 +163,32 @@ describe('the register of requests', () => {
     ]);
   });
 
+  it.each([
+    [
+      'names those of one time and not of another',
+      [
+        { source: 'letters', from: '2026-01-01', to: '2026-01-03', goneThrough: true },
+        { source: 'visits', from: '2026-01-01', to: '2026-01-02T09:00:00Z', goneThrough: false },
+      ],
+      'Nobody has gone through all of these messages, so a request in them may be missing:\n- visits, from 2026-01-01 to 2026-01-02T09:00:00Z',
+    ],
+    [
+      'names those of every time',
+      [{ source: 'letters', from: '2026-01-01', goneThrough: true }],
+      'It names no messages that nobody has gone through.',
+    ],
+    ['names none', undefined, 'It does not say which messages have been gone through.'],
+  ])('says which messages were not gone through, where it %s', async (_, stretches, said) => {
+    const register = JSON.stringify({ stretches, requirements: [byName] });
+
+    const { exitCode, output } = await runWith(register, { argv: ['--requests'] });
+
+    expect(exitCode).toBe(0);
+    expect(output.join('\n')).toContain(
+      `Every request (1)\nThe register of alpha holds 1. ${said}\n\nOpen, `,
+    );
+  });
+
   it('is not spoken of where the lists name none', async () => {
     const { exitCode, output } = await runWith(undefined, { lists: NO_REGISTER });
 
@@ -238,4 +264,42 @@ describe('the register of requests', () => {
       expect(errors.join('\n')).toMatch(/^bad-lists: .*register_of_requests/su);
     },
   );
+});
+
+describe('the list of every request, where a repository names no register', () => {
+  it('says that no register was read, and not that nothing was asked', async () => {
+    const { exitCode, output } = await runWith(undefined, {
+      lists: NO_REGISTER,
+      argv: ['--requests'],
+    });
+
+    expect(exitCode).toBe(0);
+    expect(output.join('\n')).toContain(
+      '\nEvery request\nNo register of requests was read: no `repositories.json` that was read names one in `register_of_requests`.\n\nIn progress',
+    );
+  });
+
+  it('names each repository without one, beside the register that was read', async () => {
+    const { errors, output } = await runWith(registerOf(byName), {
+      lists: { ...LISTS, read_with: ['alpha', 'beta'] },
+      more: {
+        '/beta/.agent/plans/tiers/delivery-plan.md': deliveryPlanText.replaceAll(
+          '-8000-',
+          '-9000-',
+        ),
+        '/beta/.agent/plans/tiers/work-plan.md': workPlanText().replaceAll('-8000-', '-9000-'),
+        '/beta/.agent/plans/repositories.json': JSON.stringify({
+          ...NO_REGISTER,
+          read_with: ['alpha', 'beta'],
+        }),
+      },
+      argv: ['--root', 'beta=/beta/.agent/plans/tiers', '--requests'],
+    });
+
+    expect(errors).toStrictEqual([]);
+    expect(output.join('\n')).toContain(
+      'beta names no register of requests, so what was asked there is not in this list.\n\nOpen, and no plan takes it (1)',
+    );
+    expect(output.join('\n')).not.toContain('alpha names no register');
+  });
 });

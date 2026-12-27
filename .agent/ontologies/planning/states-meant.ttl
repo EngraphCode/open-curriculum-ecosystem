@@ -23,6 +23,10 @@ answer:candidates plan:meansState plan:live .
 [] a owl:Axiom ; owl:annotatedSource answer:candidates ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
   plan:meansStateBecause "Only a plan that has its live place gives out work." .
 
+answer:events plan:meansState plan:done .
+[] a owl:Axiom ; owl:annotatedSource answer:events ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:done ;
+  plan:meansStateBecause "Only a repair that is `done` has been made. One that is open or was stopped is not counted." .
+
 answer:live-plans plan:meansState plan:live , plan:open , plan:reopened , plan:done , plan:stopped .
 [] a owl:Axiom ; owl:annotatedSource answer:live-plans ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
   plan:meansStateBecause "The print has a line for each live place." .

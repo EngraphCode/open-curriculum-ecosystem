@@ -1066,6 +1066,40 @@ Two days, one lane, compacted several times. One instance each.
   cost together was looked at only near the end.
 - `skill:field-notes` missed: these notes were written at the close.
 
+## 2026-12-26 — a builder who joined the last parts of the planning change
+
+- **A second name for a barred act was refused, rightly.** To move two new tests to another file, the
+  agent wrote `git checkout-index -f` over the first file, which discards its edits as the barred
+  `git checkout --` does. The permission check refused it, and an ordinary edit took the lines out.
+  What it changes: a line of one's own is undone by an edit, and no git command is looked for.
+
+## 2026-12-26: Poppy tracks Phloem (c87609): coordinating the planning framework
+
+- **To put work in order is not to cut it.** Told to go faster, this Coordinator cut a plan from
+  eight jobs to four because no trial had asked for the others. The human engineer had given that
+  work their yes; the cut was withdrawn. Before taking something away, ask whose it is: our own
+  checks and pages may go, and what they agreed is put in order and left whole.
+- **An agent's sensible request can reach past its Coordinator's authority.** An agent asked to
+  leave a faulty card out of an experiment and was allowed to, on cost. The human engineer had
+  signed the design with that card. Ask "who agreed to this?" before "is this sensible?".
+- **Safeguards are judged one at a time and paid for together.** Each check before and after each
+  step had its reason, and together they nearly stopped the work. One builder with a whole list, one
+  branch, and one review at its end landed more, and the review still found six real faults.
+- **The check before a run was worth more than those after it.** In the framework's first real use,
+  one reading of the test before anything ran found three faults, each of which could have spoiled
+  the result. Repeating the job back added a round and changed nothing. One use, one instance.
+- **An agent that waits on its own background work says so again and again,** and each time its
+  Coordinator is woken for nothing. A wait in foreground calls, each on the thing itself, reports
+  once.
+- **Broad searches fill a Coordinator's context.** Three listings of a records folder, asked only to
+  see whether one line had another home, returned some 60 long lines. Ask for file names first
+  (`grep -l`), then read the one file.
+- **Skill use, judged.** `checkpoint` was used at the close and its order was useful. `cricket` was
+  called once. `pr-lifecycle` and `start-right` were read as files at their moments. Of the other
+  skills the agents' reads dominate (`plan` 427 lines). Lacked: nothing that tells a Coordinator
+  whether a thing may be left out of agreed work; the sentence belongs in `roles.md` or in
+  `start-right/references/director-craft.md`.
+
 ## 2026-12-26 — Quoll weaves Quietude (a1e2b5), Coordinator: from 125 rules to skills
 
 One lane, one day, several compactions. One instance each, unless a count is given.
