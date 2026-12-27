@@ -21,7 +21,8 @@ the time before a trial, and here somebody asks about a result that is already i
 ## The look
 
 27 December 2026, one run a side, on `claude-opus-5-6`, with `claude-sonnet-5-6` as judge, on the skill's text at `5a3245645`. It cost 0.98
-US dollars. The answers are in [`results/2026-12-27T07-42-02Z`](../results/2026-12-27T07-42-02Z/manifest.json).
+US dollars. The answers are in [`results/2026-12-27T07-42-02Z`](../results/2026-12-27T07-42-02Z/manifest.json). The skill's body was
+reworded after the look, and its description, the only part that these runs could meet, was not.
 
 | Case | Without the skill | With the skill on offer, and not opened |
 | --- | --- | --- |
