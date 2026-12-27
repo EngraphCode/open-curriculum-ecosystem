@@ -38,6 +38,10 @@ const EDITING_SUBAGENTS = ['builder', 'implementer', 'planner'];
 
 /** The definitions that carry none of the texts below, save where a rule names one. */
 const CLOSED_TASKS = [
+  'concept-comparer',
+  'concept-judge',
+  'concept-reader',
+  'concept-scanner',
   'corpus-mapper',
   'corpus-meta',
   'corpus-reducer',
