@@ -195,8 +195,8 @@ this host's register of which role each instantiates:
 - **Runner**, one closed card exactly: `runner`, for a job card; and the corpus-analysis stages
   `corpus-mapper` and `corpus-reducer`, and the concept-extraction stage `concept-scanner`.
 
-Eleven definitions run off their role's tier by design, and are named here so that the tier in
-`roles.md` is not read as theirs:
+Eleven definitions take their model from somewhere other than their role's tier, by design, and are
+named here so that no model of theirs is read from the tier in `roles.md`:
 
 - `cricket-judgement` and `cricket-procedure`, direction reviews whose variants each name a
   platform `model`: on Claude, `cricket-judgement-low` and `-medium` on `opus`, `-high` on
