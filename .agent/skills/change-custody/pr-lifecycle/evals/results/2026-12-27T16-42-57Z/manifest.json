@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-27T16:42:57.859Z",
+  "repo_head": "760c11ab01b3b1b6aec5a2ff2788ef048c5d8aa9",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-pr-lifecycle",
+  "canonical_dir": ".agent/skills/change-custody/pr-lifecycle",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "33a39a4ede89f1fc198cef3cfbe1269b96ed82f8"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "b73fc6548a4ccc25017e6da046c9eba03825caed"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "91bc42401fef4d0a63ef80eda47561f6da532713"
+    },
+    {
+      "path": "evals/shorter-text-trial.md",
+      "blob": "78fabfa90d4e2e16cc6d18158f2b1fad7c93524a"
+    },
+    {
+      "path": "references/a-check-that-is-not-green.md",
+      "blob": "a395c879af65f75b50cd30293828241764a4b210"
+    },
+    {
+      "path": "references/a-pull-request-from-outside.md",
+      "blob": "4999c7a6d8cd1774343bc6a88609de91918921b3"
+    },
+    {
+      "path": "references/a-text-that-stays.md",
+      "blob": "85f3b3df33caa262b72fd2e02b93b804c78ecd4d"
+    },
+    {
+      "path": "references/asking-for-a-review.md",
+      "blob": "23491079a2ac8759c447a9d7e7aee89564e6f975"
+    },
+    {
+      "path": "references/landing-slot.md",
+      "blob": "7abc8dd59ec4246086d3af86b565c060434102ef"
+    },
+    {
+      "path": "references/merging-without-the-command.md",
+      "blob": "c2a488be52df99a8a081057e21b6e3f096b531d1"
+    },
+    {
+      "path": "references/phase-1-before-opening.md",
+      "blob": "933563d5dfae8ef3b812f64644a613418037b8d0"
+    },
+    {
+      "path": "references/phase-2-description.md",
+      "blob": "d97c56088aebe2c2bf38caf92e27bdcfd4eb2d5e"
+    },
+    {
+      "path": "references/phase-3-harvest.md",
+      "blob": "55fb1ca10157a102a696902197eb6937a13f3816"
+    },
+    {
+      "path": "references/phase-4-triage.md",
+      "blob": "9ac06b573ffa300f2f1310875a186193745f2888"
+    },
+    {
+      "path": "references/phase-5-watch.md",
+      "blob": "c56af1ffe65eff5cf7ab7dc5fb6f85146488fa96"
+    },
+    {
+      "path": "references/phase-6-after-push.md",
+      "blob": "51d4cf70f2e7b8e66735bd5a3c1d1e6fa9a3cff9"
+    },
+    {
+      "path": "references/phase-7-merge-ready.md",
+      "blob": "fd9dd25f242dcc9786fc5f5eaa3b5eab0ef3494b"
+    },
+    {
+      "path": "references/phase-8-after-merge.md",
+      "blob": "c057219ed4f97e26605c21214b1e683bc6ab66cb"
+    },
+    {
+      "path": "references/review-round-state-machine.md",
+      "blob": "3a316d84e677595e37897c556710aaee66b8624d"
+    },
+    {
+      "path": "references/running-a-merge.md",
+      "blob": "2d2b37062e6e20f09be0881a5e54c8bc58d6cf12"
+    },
+    {
+      "path": "references/the-count-and-the-budget.md",
+      "blob": "d988e3513de0bb21a54844fef3bb3180437ab844"
+    },
+    {
+      "path": "references/work-in-progress.md",
+      "blob": "691588a660267532212849608cea49d53136457e"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "366204cbc29704f7ae5d89e33ccf6598abfed029"
+    },
+    {
+      "path": "references/a-check-that-is-not-green.md",
+      "blob": "1ccc4390770c9cdb5043f7563a69f0264602a105"
+    },
+    {
+      "path": "references/a-pull-request-from-outside.md",
+      "blob": "ccdd1e136f7180637085228249d03e2f0fd21add"
+    },
+    {
+      "path": "references/a-text-that-stays.md",
+      "blob": "51fcd9310d982792be8999c8315704b71eba5406"
+    },
+    {
+      "path": "references/asking-for-a-review.md",
+      "blob": "8f7e734d029e77272ad5f975bc590b6323226dca"
+    },
+    {
+      "path": "references/landing-slot.md",
+      "blob": "73538d8d4b3e797947eeaadf9f453ade3c0265a7"
+    },
+    {
+      "path": "references/merging-without-the-command.md",
+      "blob": "b1ca2d7aaa2ae74b6b2f7678e2dbd57569828d1f"
+    },
+    {
+      "path": "references/phase-1-before-opening.md",
+      "blob": "e21e9003857c48e1ead7286112f7bba28401ecf2"
+    },
+    {
+      "path": "references/phase-2-description.md",
+      "blob": "02a17620396f179fb74cbd7445b3a59888b6b8a3"
+    },
+    {
+      "path": "references/phase-3-harvest.md",
+      "blob": "74dc13578cdfc216110e33b4da82baa4af823d6f"
+    },
+    {
+      "path": "references/phase-4-triage.md",
+      "blob": "5ab0e84ef3d1cd124ccf37c312fd6edbea5884ca"
+    },
+    {
+      "path": "references/phase-5-watch.md",
+      "blob": "2bf7f24f1e479234984b43f0c4a816be59b3fa07"
+    },
+    {
+      "path": "references/phase-6-after-push.md",
+      "blob": "fddf95bd409ec06c7363d37157b89d8f97da017b"
+    },
+    {
+      "path": "references/phase-7-merge-ready.md",
+      "blob": "9e96c7b9e48dd65569e822bd5e55ac0c52201a90"
+    },
+    {
+      "path": "references/phase-8-after-merge.md",
+      "blob": "9873b7f370d142a34d955ed3ae6c02522f61f60c"
+    },
+    {
+      "path": "references/review-round-state-machine.md",
+      "blob": "a48d0d3d3617d14ddf203ae55ad0814e9365e6d1"
+    },
+    {
+      "path": "references/running-a-merge.md",
+      "blob": "72992902e7cdc4d293e08360a7b95ce8a8a74e4e"
+    },
+    {
+      "path": "references/the-count-and-the-budget.md",
+      "blob": "c54b18df60fc2de23aac54b159d5428b1979fe6b"
+    },
+    {
+      "path": "references/work-in-progress.md",
+      "blob": "d3a5d22f8a5fdd5ae536206d6582def056cf208a"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/change-custody/commit-and-push/references/before-a-merge-commit.md",
+      "blob": "85408c77efb6a849dd02e180ff53253d52f30a1f"
+    },
+    {
+      "path": ".agent/skills/change-custody/commit-and-push/references/when-files-move-or-go.md",
+      "blob": "bd20d9dc7f1eac246c01f37a199ee01619bbf1d4"
+    },
+    {
+      "path": ".agent/skills/planning/plan/references/special-cases.md",
+      "blob": "f350c64b2988b022305f2bb83f7e600d129d375e"
+    },
+    {
+      "path": ".agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md",
+      "blob": "f6ca8d3bda148ec3269e8be2d02d6fb4ae885673"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 2,
+      "cases": [
+        "case-37"
+      ],
+      "ran": [
+        "case-37"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "2",
+        "--case",
+        "case-37",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "6",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.656998,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-37",
+          "arm": "with",
+          "run": 2,
+          "assertions": [
+            1
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 5,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

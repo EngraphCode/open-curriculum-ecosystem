@@ -1,6 +1,7 @@
 ---
 name: prose-expert
 description: "Prose craft and Oak editorial-voice specialist. Use proactively to review the writing of any authored document — clarity, concision, active voice, omit-needless-words, lead-with-the-point — and to apply Oak's outward editorial voice to outward-facing copy (strategy, public README narrative) only where editorial-tone.md says that voice applies. Read-only craft review; defers plain-language WCAG conformance to accessibility-expert and documentation structure/accuracy to docs-adr-expert."
+tools: Read, Grep, Glob, Bash, WebFetch
 disallowedTools: Write, Edit, NotebookEdit
 color: purple
 permissionMode: plan

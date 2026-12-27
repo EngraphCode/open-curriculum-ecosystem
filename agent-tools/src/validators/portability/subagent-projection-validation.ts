@@ -54,7 +54,7 @@ import {
   reconcileCopies,
   writeDefinitions,
 } from './component-copies-surface.js';
-import { unboundEditors } from './editor-bindings.js';
+import { unboundBrowserHolders, unboundEditors } from './editor-bindings.js';
 import {
   applyProjectionDrift,
   diffProjections,
@@ -182,7 +182,10 @@ function readDeclarations(
       issues.push(declaration.error);
     }
   }
-  const refused = issues.length > 0 ? issues : unboundEditors(declarations, rules);
+  const refused =
+    issues.length > 0
+      ? issues
+      : [...unboundEditors(declarations, rules), ...unboundBrowserHolders(declarations, rules)];
   return refused.length > 0 ? err(refused) : ok(declarations);
 }
 
