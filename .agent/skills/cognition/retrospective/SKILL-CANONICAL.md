@@ -55,9 +55,8 @@ seat-scoped conservation.
    whole-corpus retrospective, find the last run of the same task class in
    the field-notes archives and the corpus-analysis records, and read how it
    went: the way that seems to follow from the prompt's words may be one that
-   already failed. Do not read huge, old notes files whole, one after another,
-   since that can use up your entire context window before the analysis starts (the owner,
-   2026-09-02).
+   already failed. Do not read huge, old notes files whole: the owner said of
+   such a run (2026-09-02), "you used up the entire context window reading huge, old napkins".
    Read in windows, and write the analysis to a ledger on disk as each window
    is read.
 3. **Build the causal stack, ordered by depth.** Technical root, process
@@ -65,7 +64,8 @@ seat-scoped conservation.
    the layer above possible?". Stop at the layer where the next "why"
    leaves the estate's control.
 4. **Run the counterfactual test.** When could the arc have gone right,
-   and what went better in the cured segment than in the uncured? The
+   and how did the cured segment compare
+   with the uncured, per unit of work (rounds, faults, time from the record), better or worse? The
    strongest counterfactual is a segment of the same arc that ran under
    the cured process — name it when it exists.
 5. **Give honest credit.** What the cost actually bought (evidence,
