@@ -13,7 +13,7 @@ impact_areas:
   - served-surface
 tickets: []
 depends_on: []
-last_updated: 2026-12-17
+last_updated: 2026-12-27
 ---
 
 # Reunify the OCE forks
@@ -58,6 +58,22 @@ back to being a plain mirror of Oak: one line of development again.
 4. The fork's mirror branch equals Oak's `main`, with the carrier off. Proof:
    `owner-held`, the fork's settings and variables read through the API by a seat at the owner's
    word and recorded in the thread record.
+5. Before the pull request to Oak's `main` is merged, the answers of every tool of the app are
+   compared, Oak's `main` against the branch. None has changed; if one has, the human engineer sees
+   it and decides before the merge. Somebody signs in on the preview, against the development Clerk
+   instance, and calls a tool. Proof: `owner-held`, the comparison and the sign-in, made by a seat
+   at the human engineer's word and recorded on the pull request.
+
+Criterion 5 was added on 2026-12-27, after the merge of 2026-11-18, and holds for any later pull
+request that takes the fork's work into Oak's `main`. What there is for it:
+
+- **No program that compares the answers was found on 2026-12-27.** Nothing is built for it until
+  the human engineer says that the work on Oak starts.
+- **The comparison before the merge of 2026-11-18 was made with single commands.** Its
+  [report](../../reports/reunification-production-preview-consistency-2026-11-16.md) gives the
+  calls, how the answers were made comparable, and the result of each call.
+- **`pnpm mcp:conformance --drive` does a part of it.** It calls every read-only tool that one
+  server offers and keeps each raw answer, but compares no two servers.
 
 ## Todos
 
