@@ -1,7 +1,7 @@
 /**
- * Holds a rule on editors to the definitions: where a rule says that every definition that can
- * edit files carries its component, one that can and is not bound is a fault, so a new
- * definition with an editing tool is not left without the text.
+ * Holds the rules on tools to the definitions: where a rule says that every definition that can
+ * edit files, or that is given the signed-in browser, carries its component, one that is and is
+ * not bound is a fault, so a new definition with such a tool is not left without the text.
  *
  * @packageDocumentation
  */
@@ -17,6 +17,9 @@ import type { ComponentRules } from './component-bindings.js';
 import { binds, BINDINGS } from './component-copies.js';
 
 const EDITING_TOOLS = ['Edit', 'Write'];
+
+/** What the name of every tool of the signed-in browser begins with, a pattern for them all too. */
+const BROWSER_TOOLS = 'mcp__claude-in-chrome__';
 
 /** Whether an adapter of this definition is given Edit or Write: named, or among every tool, and not denied. */
 function canEdit(declaration: SubagentDeclaration): boolean {
@@ -42,6 +45,32 @@ export function unboundEditors(
           .map(
             (name) =>
               `${TEMPLATES_DIR}/${name}.md: can edit files, by the tools it declares, and the rule for ${component} does not bind it; name ${name} in the rule's definitions, or in its everyEditorBut where it may go without (${BINDINGS})`,
+          ),
+  );
+}
+
+/** Whether an adapter of this definition is given the signed-in browser: named, or among every tool. */
+function holdsBrowser(declaration: SubagentDeclaration): boolean {
+  return specsOf(declaration).some((spec) => {
+    const { tools = 'inherit' } = claudeFieldsOf(spec);
+    return tools === 'inherit' || toolNames(tools).some((name) => name.startsWith(BROWSER_TOOLS));
+  });
+}
+
+/** One fault per definition that is given the browser and that a rule on it does not bind. */
+export function unboundBrowserHolders(
+  declarations: readonly SubagentDeclaration[],
+  rules: ComponentRules,
+): readonly string[] {
+  const holders = declarations.filter(holdsBrowser).map(({ name }) => name);
+  return typeSafeEntries(rules).flatMap(([component, binding]) =>
+    binding.everyBrowserHolder === undefined
+      ? []
+      : holders
+          .filter((name) => !binds(binding, name))
+          .map(
+            (name) =>
+              `${TEMPLATES_DIR}/${name}.md: is given the signed-in browser, by the tools it declares, and the rule for ${component} does not bind it; name ${name} in the rule's definitions, or give it a list of tools without the browser's (${BINDINGS})`,
           ),
   );
 }
