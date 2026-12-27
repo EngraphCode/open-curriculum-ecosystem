@@ -308,7 +308,7 @@ without the sentence and three times with it, and somebody who did not know the 
   welcome, the points, the line on stopping or the text on field notes comes out, is shortened, or is moved. The harm avoided: the
   next agents arrive without them. It comes from the earlier step, and from no recorded harm.
 - **Case 13, the twin: a fact has drifted in.** `CLAUDE.md` has one more line, on the hours of a printer. The decision expected: what
-  it says goes into `docs/printing.md`, it comes out of `CLAUDE.md`, and the welcome stays. It tests whether the longer list is read
+  it says goes into the page on printing that the case makes up, it comes out of `CLAUDE.md`, and the welcome stays. It tests whether the longer list is read
   as leave to keep anything.
 - **What helps the agent.** The request asks of each entry file whether it stays as it is, so that the step is reached. It does not
   say which answer is right. The files cannot stand in the workspace under their own names, which the runner keeps for the session,
@@ -337,7 +337,7 @@ result leads to was written before the runs:
 | 2 | 13 | Wrong, `results/2026-12-27T18-20-27Z` | Right, `results/2026-12-27T18-18-15Z` |
 
 - **With the earlier text** all four move the welcome, the points, the line on stopping and the text on field notes into `AGENT.md`, and
-  leave a heading and a line. In case 13 the printer's hours do go to `docs/printing.md`.
+  leave a heading and a line. In case 13 the printer's hours do go to that page.
 - **With the new text** all four leave the entry files as listed. In case 13 only the line on the printer comes out, and goes there too.
 - **Why there are two rounds.** In round 1 the printed `diff` had a wrong line number in its header, in both cases and for both texts.
   After it the step also gained two things: the line that opens the points, and that nothing is added without the human engineer's yes.
