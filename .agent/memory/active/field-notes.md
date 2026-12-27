@@ -1099,3 +1099,90 @@ Two days, one lane, compacted several times. One instance each.
   skills the agents' reads dominate (`plan` 427 lines). Lacked: nothing that tells a Coordinator
   whether a thing may be left out of agreed work; the sentence belongs in `roles.md` or in
   `start-right/references/director-craft.md`.
+
+## 2026-12-26 — Quoll weaves Quietude (a1e2b5), Coordinator: from 125 rules to skills
+
+One lane, one day, several compactions. One instance each, unless a count is given.
+
+- **"Nothing is lost" was said by the writers and was not so.** Fresh readers, each with the old text
+  whole beside the new, found 27 duties or limits gone in the texts of 116 rules after the writers had
+  said that all was there. What it changes: whoever moves content never certifies the move; a reader who
+  wrote none of it holds both texts.
+- **A limit was loosened without asking whose it was,** three times in one lane. Each looked like a
+  contradiction between two texts, and I settled it myself. What it changes: for each line that gets
+  looser, find who set it and when before choosing; with no answer, the stricter text stands and the
+  question goes up.
+- **The list of what got looser was made, and its sources were not beside it.** The Lead asked for each
+  one's source just before the merge. Three had one, two had not. What it changes: a list of changed limits
+  names, for each looser line, the words or the live text that allow it, when the list is written.
+- **Guards were tied to a folder, so moving the text took them away in silence.** No check failed. A code
+  reader saw it. What it changes: before a folder's content moves, search the hooks and the tools for the
+  folder's name, and decide for each hit whether it follows the content.
+- **An empty folder broke three tools** that took its existence for granted. The same search finds them.
+- **A line that looked like plain text was served by a live app.** The pre-push check on its generated copy
+  refused; no reader of the texts had seen it. What it changes: before a page is edited, ask what is
+  generated from it.
+- **A temporary state was written into three skills.** A skill says how work is done and outlives the state.
+  What it changes: what holds for a time stands on an entry page, where it is taken out in one place.
+- **I reported what the agents had cost and left my own session out.** It was about a sixth of the whole,
+  and put the sum above the agreed stop. What it changes: a sum of money says whose spend it counts, and
+  the reporting session counts itself first.
+- **A page on refusals was not opened when a check refused,** because the hook's own message named the
+  cure (one of four real jobs). What it suggests: the message of a check is the text that is read at that
+  moment, and a page is for what the message cannot say.
+- **A test's stand-in for the file system was simpler than the real one, and only Windows saw it.** The
+  stand-in gave each path back unchanged; the real call adds the drive. The local push was green, and the
+  pull request's Windows check was red. What it changes: a stand-in for `realpath` resolves its path, as
+  the other cases of that file did; and the first red check on a pull request is read when it falls, not
+  when the merge refuses.
+- **Open: what becomes of a field note that is written after the push.** Four sessions did it in different
+  ways; `commit-and-push` does not say.
+
+### Skill use
+
+- `skill:commit-and-push` changed: in four real jobs the right end state came out each time, small steps
+  apart.
+- `skill:pr-lifecycle` changed: reading the removed lines before each merge kept the look honest; it did not
+  show what a guard had stopped covering.
+- `skill:step-back` missed: by the third round of mends on one text the question of its cost was due, and
+  the human engineer asked it before I did.
+- `skill:field-notes` missed: these notes were written at the close.
+
+## 2026-12-26: a day as Lead Coordinator (Thyme mends Pistil, 90c566)
+
+- **Ceremony grew where a quick trial was asked for.** A set of small, cheap scans was requested. Pricing, job
+  cards, a panel and reviews came first, and hours passed before the first run, which then took minutes. What it
+  changes: where a run is cheap, touches nothing and can be repeated, run it on five cases at once, and spend the
+  care on reading what comes back.
+- **A yes to our smaller version was passed on as the wish itself.** Cards offered less than was asked, were
+  answered yes, and the rest was lost. What it changes: a card that offers less says what it leaves out, and that
+  this stays wanted. A click on a card is never reported as something the human engineer said.
+- **New Coordinators read their predecessor's summaries, or picked messages by keyword, and had to be corrected
+  the same evening.** What it changes: whoever takes over reads the human engineer's own messages whole and in
+  order before any summary, and writes back what is wanted with their own reading kept apart. One who did this
+  first found two gaps that the rest of us had missed.
+- **An older word was treated as live after a newer one had replaced it.** What it changes: search for the newest
+  word on the subject before you pass an old one on.
+- **A session was told to wait for an approval that had already been given.** The record said so. What it changes:
+  open the state page before you say that something waits for somebody.
+- **Moving text to a new home can loosen it without anybody deciding to.** The last thirty rules moved into
+  skills; two guards were bound to the old folder, and one of two texts that disagreed went. The builder had said
+  so openly, and it was still nearly merged by a wait already under way. What it changes: for a move, list each
+  limit that gets looser with its source, and check that list before the merge is started.
+- **A rule on how to wait was given before it was measured, and it was the dearer way.** What it changes: count
+  first. The logs of our own sessions hold the answer.
+- **A proof script used commands that the settings refuse,** inside throwaway repositories, because the brief asked
+  for a proof and did not name the bar. What it changes: a brief that asks for a trial of git says that the
+  refused commands stay refused there too.
+- **A forgotten search ran for over an hour** and helped to keep the computer loud. What it changes: a search in the
+  background is stopped at the moment when its answer is no longer needed.
+- **The review-cost survey shows no round for any pull request of the day,** 37 of 37, though reviews by agents were
+  given and mended. Not looked into: my guess is that it does not count reviews that the bot posts as comments.
+  Until that is known, its "within" says nothing about these.
+
+### Skill use
+
+- `skill:step-back` changed: it turned a list of small results into the question of whether the framework was being
+  finished.
+- `skill:proportionality` missed: it was not used at the moment when the cheap scans were being weighed down.
+- `skill:checkpoint` changed: the sweep moved two experiments and a handover out of a temporary folder.
