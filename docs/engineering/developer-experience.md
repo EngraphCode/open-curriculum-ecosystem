@@ -305,3 +305,4 @@ including the Codex statusline item allowlist note, is tracked in
   command and gate estate.
 - [Troubleshooting](../operations/troubleshooting.md) — when a surface
   disagrees with you.
+- [Workflow](workflow.md) — how a change goes from a branch to `main`.
