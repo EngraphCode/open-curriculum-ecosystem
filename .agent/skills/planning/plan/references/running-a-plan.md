@@ -15,7 +15,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when you hold a del
 2. **See that nobody has it.** A started job is still printed, so look at the open branches and pull requests.
 3. **Start one agent for the job. Its brief is the page of the work plan:** the path of the file and the checkout or commit that holds it, with what `roles.md` asks of every brief, and nothing that adds to the job. If the job needs more, mend the page and commit it first. If you may start no Implementer, do the job yourself.
 4. **Test a job card before its first run.** It gives a made-up example of each mark or outcome, and somebody who did not write it answers [its five questions](special-cases.md). Where nobody else can, run a copy on a few of the things and read what comes back.
-5. **A job card goes to a runner,** once what it needs is there. The whole prompt is the path of the card, and the root of each other repository that it names. Take `runner-haiku-medium`. Whoever has the work plan starts it, or you where they cannot.
+5. **A job card goes to a runner,** once what it needs is there. The whole prompt is the path of the card, and the root of each other repository that it names. Take `runner-sonnet-low`, or, for a large job of many cards, the runner that does well on a few of them. Whoever has the work plan starts it, or you where they cannot.
 
 ## While a job runs
 
