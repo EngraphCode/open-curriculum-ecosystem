@@ -1,0 +1,20 @@
+# Looks for a delivery plan of the older form, with neither `## Why` nor `## Impact`, that the main branch does not have in that form.
+# A repository whose main branch has no vision yet is passed over, since its first plans are only now coming in.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:DeliveryPlan ;
+    plan:readFrom ?repository .
+  FILTER NOT EXISTS { ?subject plan:why|plan:impact ?said }
+  FILTER EXISTS { GRAPH plan:onMain { ?vision a plan:Vision ; plan:readFrom ?repository } }
+  FILTER NOT EXISTS {
+    GRAPH plan:onMain {
+      ?subject a plan:DeliveryPlan .
+      FILTER NOT EXISTS { ?subject plan:why|plan:impact ?was }
+    }
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND("A delivery plan says why, who, when, impact and value. Write why the work is done under `## Why`, and what changes by it under `## Impact`. Under `## Who gains`, write an entry for each who: `- **who**`, and under it, two spaces in, `- **When:** the situation`, `- **Value:** what they can then do`, and `- **Happened:** a time when it was so` or `- **Not yet:** why it is expected`." AS ?message)
+}

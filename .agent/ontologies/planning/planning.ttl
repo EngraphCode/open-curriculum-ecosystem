@@ -879,9 +879,9 @@ plan:appetite a owl:DatatypeProperty ;
   rdfs:domain plan:StrategicPlan ;
   rdfs:range xsd:integer .
 
-plan:why a owl:DatatypeProperty ;
+plan:whyDropped a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-7dc1-9c9e-44f061e4def0" ;
-  rdfs:label "why"@en ;
+  rdfs:label "why dropped"@en ;
   skos:definition "Why the plan was dropped."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range xsd:string ;
@@ -1116,6 +1116,22 @@ plan:job a owl:DatatypeProperty ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf plan:section .
 
+plan:why a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b83a-2797-792d-8924-e22f2c884d85" ;
+  rdfs:label "Why"@en ;
+  skos:definition "Why this work is done, for a reader who does not know. What it brings about stands under `Impact`, and what somebody can then do under `Who gains`."@en ;
+  rdfs:domain plan:DeliveryPlan ;
+  rdfs:range xsd:string ;
+  rdfs:subPropertyOf plan:section .
+
+plan:impact a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b83a-2797-7b31-8084-c8405233d785" ;
+  rdfs:label "Impact"@en ;
+  skos:definition "What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it."@en ;
+  rdfs:domain plan:DeliveryPlan ;
+  rdfs:range xsd:string ;
+  rdfs:subPropertyOf plan:section .
+
 # ---------------- what the program says of a file and of its text
 
 plan:summary a owl:DatatypeProperty ;
@@ -1264,7 +1280,7 @@ plan:hasTheme plan:onlyInPlans true .
 plan:state plan:onlyInPlans true .
 plan:place plan:onlyInPlans true .
 plan:appetite plan:onlyInPlans true .
-plan:why plan:onlyInPlans true .
+plan:whyDropped plan:onlyInPlans true .
 plan:reconsiderWhen plan:onlyInPlans true .
 plan:advisory plan:onlyInPlans true .
 plan:estimateMinutes plan:onlyInPlans true .
@@ -1449,6 +1465,60 @@ plan:mayMean a owl:DatatypeProperty ;
   rdfs:label "may mean"@en ;
   skos:definition "A place that the word may mean, in the form of a place key. A word that no card can name as a place has none."@en ;
   rdfs:domain plan:SaidWord ;
+  rdfs:range xsd:string .
+
+plan:Gain a owl:Class ;
+  dcterms:identifier "01a2b83a-2797-7573-83da-c6c745b9219c" ;
+  rdfs:label "Gain"@en ;
+  skos:definition "One entry under `Who gains`: somebody who gains, in what situation, and what they can then do. The program reads it from the page."@en .
+
+plan:hasGain a owl:ObjectProperty ;
+  dcterms:identifier "01a2b83a-2797-7f63-8723-c3c4ba097eeb" ;
+  rdfs:label "has gain"@en ;
+  skos:definition "An entry under `Who gains`. The program says it."@en ;
+  rdfs:domain plan:DeliveryPlan ;
+  rdfs:range plan:Gain .
+
+plan:gainNotRead a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b83a-2797-7d95-854f-26d9c43b3cdf" ;
+  rdfs:label "gain not read"@en ;
+  skos:definition "A line under `Who gains` that belongs to no entry, as it was typed. The program says it."@en ;
+  rdfs:domain plan:DeliveryPlan ;
+  rdfs:range xsd:string .
+
+plan:who a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b83a-2797-76dc-8c5b-8af8dda182a6" ;
+  rdfs:label "who"@en ;
+  skos:definition "Somebody to whom the work gives its value, a person or an agent. It is the bold line that opens an entry."@en ;
+  rdfs:domain plan:Gain ;
+  rdfs:range xsd:string .
+
+plan:when a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b83a-2797-7166-8dea-bdbcf1e8b2e4" ;
+  rdfs:label "When"@en ;
+  skos:definition "The situation in which the work gives its value to them."@en ;
+  rdfs:domain plan:Gain ;
+  rdfs:range xsd:string .
+
+plan:value a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b83a-2797-7387-8e9b-c1c71a87ed07" ;
+  rdfs:label "Value"@en ;
+  skos:definition "What they can then do, which they could not do before, or not so well."@en ;
+  rdfs:domain plan:Gain ;
+  rdfs:range xsd:string .
+
+plan:happened a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b83a-2797-771e-8d39-4e2c4faa7551" ;
+  rdfs:label "Happened"@en ;
+  skos:definition "A time when somebody was in that situation, as it was seen."@en ;
+  rdfs:domain plan:Gain ;
+  rdfs:range xsd:string .
+
+plan:notYet a owl:DatatypeProperty ;
+  dcterms:identifier "01a2b83a-2797-7003-8a1e-f03494a0a82f" ;
+  rdfs:label "Not yet"@en ;
+  skos:definition "That nobody has been seen in that situation yet, and why it is expected."@en ;
+  rdfs:domain plan:Gain ;
   rdfs:range xsd:string .
 
 plan:onMain a sd:Graph ;
@@ -1848,7 +1918,7 @@ plan:placeStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7617-8be8-fb3
   plan:staysBecause "It is set again when a plan comes, goes or is moved in the order." .
 plan:appetiteStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-796b-8924-40019568d771" ; plan:ofProperty plan:appetite ; plan:staysFrom plan:never ;
   plan:staysBecause "It may be lowered at any time. `appetite-raised` refuses one that is raised." .
-plan:whyStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7b4a-be5b-3b67102806fd" ; plan:ofProperty plan:why ; plan:staysFrom plan:never ;
+plan:whyDroppedStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7b4a-be5b-3b67102806fd" ; plan:ofProperty plan:whyDropped ; plan:staysFrom plan:never ;
   plan:staysBecause "The reason may be made clearer, and goes when work is taken up again." .
 plan:reconsiderWhenStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7bb5-9080-ff9e971a0e53" ; plan:ofProperty plan:reconsiderWhen ; plan:staysFrom plan:never ;
   plan:staysBecause "What would change the decision may be seen better later." .
@@ -1872,6 +1942,14 @@ plan:whoGainsStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-7647-a981-
   plan:staysBecause "More people may be found who gain. Where the human engineer agreed to the plan, the agreement covers it." .
 plan:intentStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-79ea-8741-380339814a71" ; plan:ofProperty plan:intent ; plan:staysFrom plan:never ;
   plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
+plan:whyStays a plan:Staying ; dcterms:identifier "01a2b83a-2797-7212-806f-cab720b8cdc7" ; plan:ofProperty plan:why ; plan:staysFrom plan:never ;
+  plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
+plan:impactStays a plan:Staying ; dcterms:identifier "01a2b83a-2797-76aa-8389-0b0a29346d5f" ; plan:ofProperty plan:impact ; plan:staysFrom plan:never ;
+  plan:staysBecause "The words may be made clearer. Where the human engineer agreed to the plan, the agreement covers them." .
+plan:hasGainStays a plan:Staying ; dcterms:identifier "01a2b83a-2797-7d5d-8c0d-b41c61041e49" ; plan:ofProperty plan:hasGain ; plan:staysFrom plan:never ;
+  plan:staysBecause "The program reads it from `Who gains`. More people may be found who gain, and the words may be made clearer." .
+plan:gainNotReadStays a plan:Staying ; dcterms:identifier "01a2b83a-2797-7df9-83f6-2ce799276217" ; plan:ofProperty plan:gainNotRead ; plan:staysFrom plan:never ;
+  plan:staysBecause "The program reads it from `Who gains`, and `delivery-plan-gain-not-read` refuses it." .
 plan:jobStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-76cc-b379-bf4a52409ae3" ; plan:ofProperty plan:job ; plan:staysFrom plan:never ;
   plan:staysBecause "The words may be made clearer. What the job promised stands in its criteria." .
 plan:summaryStays a plan:Staying ; dcterms:identifier "01a2b15f-8f59-722b-a8da-dbb446c0345e" ; plan:ofProperty plan:summary ; plan:staysFrom plan:never ;

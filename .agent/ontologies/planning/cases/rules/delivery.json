@@ -689,7 +689,7 @@
           {
             "in": "example/delivery-plans/book.md",
             "from": "state: named\n",
-            "to": "state: stopped\nwhy: The shelf is enough.\nreconsider_when: A tool is lost.\nunmet:\n  - id: {new1}\n    criterion: {book-c}\n"
+            "to": "state: stopped\nwhy_dropped: The shelf is enough.\nreconsider_when: A tool is lost.\nunmet:\n  - id: {new1}\n    criterion: {book-c}\n"
           }
         ],
         [
@@ -764,7 +764,7 @@
           {
             "in": "example/delivery-plans/book.md",
             "from": "state: named\n",
-            "to": "state: stopped\nwhy: The shelf is enough.\nreconsider_when: A tool is lost.\nunmet:\n  - id: {new1}\n    criterion: {book-c}\n"
+            "to": "state: stopped\nwhy_dropped: The shelf is enough.\nreconsider_when: A tool is lost.\nunmet:\n  - id: {new1}\n    criterion: {book-c}\n"
           }
         ],
         [

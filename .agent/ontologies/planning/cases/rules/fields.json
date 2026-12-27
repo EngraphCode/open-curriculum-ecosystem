@@ -29,6 +29,13 @@
       {
         "agree": "example/strategic-plans/first-loans.md"
       }
+    ],
+    "the book says all five": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "## Who gains\n\n- A household can see what may be borrowed.\n",
+        "to": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+      }
     ]
   },
   "cases": [
@@ -623,7 +630,7 @@
           {
             "in": "example/strategic-plans/first-loans.md",
             "from": "state: active\n",
-            "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {strat-n}\n    criterion: {strat-c}\n"
+            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {strat-n}\n    criterion: {strat-c}\n"
           },
           {
             "in": "example/strategic-plans/first-loans.md",
@@ -731,6 +738,290 @@
             "in": "example/work-plans/list.md",
             "from": "    answer: By name.\n",
             "to": "    answer: \"By name, as list # 2 has it.\"\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "five-say-five",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "See which drills are in, and book one.",
+              "to": "FEWER TRIPS ARE WASTED, SO MEMBERS TRY AGAIN NEXT TIME"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` and `Value` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "They need a drill tonight, and would travel across town without knowing.",
+              "to": "FEWER TRIPS ARE WASTED, SO MEMBERS TRY AGAIN NEXT TIME"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` and `When` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "A member who works in the daytime",
+              "to": "Fewer trips are wasted, so members try again next time"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` and `who` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "FEWER TRIPS ARE WASTED, SO MEMBERS TRY AGAIN NEXT TIME"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Impact` and `Why` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "They need a drill tonight, and would travel across town without knowing.",
+              "to": "SEE WHICH DRILLS ARE IN, AND BOOK ONE"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Value` and `When` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "A member who works in the daytime",
+              "to": "See which drills are in, and book one"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Value` and `who` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "SEE WHICH DRILLS ARE IN, AND BOOK ONE"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`Value` and `Why` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "A member who works in the daytime",
+              "to": "They need a drill tonight, and would travel across town without knowing"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`When` and `who` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "THEY NEED A DRILL TONIGHT, AND WOULD TRAVEL ACROSS TOWN WITHOUT KNOWING"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`When` and `Why` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "Nobody can see from home what is in, and more members give up each month.",
+              "to": "A MEMBER WHO WORKS IN THE DAYTIME"
+            }
+          ],
+          "says": {
+            "example/delivery-plans/book.md": "`who` and `Why` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers."
+          }
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n",
+            "to": "- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n- **A neighbour who works in the daytime**\n  - **When:** They need a drill in the morning, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "new-plan-says-five",
+      "refused": [
+        {
+          "changes": [
+            {
+              "mainHeldThis": true
+            },
+            {
+              "copy": "example/delivery-plans/book.md",
+              "to": "example/delivery-plans/more.md",
+              "title": "One more book"
+            },
+            {
+              "in": "example/delivery-plans/more.md",
+              "from": "place: 2\n",
+              "to": "place: 3\n"
+            }
+          ],
+          "at": [
+            "example/delivery-plans/more.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
+              "to": "## Who gains\n\n- A household can see what may be borrowed.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "One thing that",
+            "to": "Something that"
+          }
+        ],
+        [
+          {
+            "mainHeldThis": true
+          },
+          {
+            "copy": "example/delivery-plans/book.md",
+            "to": "example/delivery-plans/more.md",
+            "title": "One more book"
+          },
+          {
+            "in": "example/delivery-plans/more.md",
+            "from": "place: 2\n",
+            "to": "place: 3\n"
+          },
+          {
+            "in": "example/delivery-plans/more.md",
+            "from": "## Who gains\n\n- A household can see what may be borrowed.\n",
+            "to": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+          }
+        ],
+        [
+          {
+            "copy": "example/delivery-plans/book.md",
+            "to": "example/delivery-plans/more.md",
+            "title": "One more book"
+          },
+          {
+            "in": "example/delivery-plans/more.md",
+            "from": "place: 2\n",
+            "to": "place: 3\n"
           }
         ]
       ]

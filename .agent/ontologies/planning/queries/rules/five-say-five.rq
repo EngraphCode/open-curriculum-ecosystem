@@ -1,0 +1,20 @@
+# Compares the texts of the five within one delivery plan: its why, its impact, and the who, the when and the value of each entry under `## Who gains`.
+# Only letters and digits count, and a capital is the same as a small letter. Two entries may have the same who, when or value.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:DeliveryPlan .
+  { ?subject ?first ?one . FILTER(?first IN (plan:why, plan:impact)) }
+  UNION { ?subject plan:hasGain ?gain . ?gain ?first ?one . FILTER(?first IN (plan:who, plan:when, plan:value)) }
+  { ?subject ?second ?other . FILTER(?second IN (plan:why, plan:impact)) }
+  UNION { ?subject plan:hasGain ?another . ?another ?second ?other . FILTER(?second IN (plan:who, plan:when, plan:value)) }
+  FILTER(STR(?first) < STR(?second))
+  FILTER(LCASE(REPLACE(?one, "[^\\p{L}\\p{N}]+", "")) = LCASE(REPLACE(?other, "[^\\p{L}\\p{N}]+", "")))
+  ?first rdfs:label ?firstName .
+  ?second rdfs:label ?secondName .
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("`", ?firstName, "` and `", ?secondName, "` say the same. Why, who, when, impact and value are five answers, and none stands in for another. Say in each what it alone answers.") AS ?message)
+}

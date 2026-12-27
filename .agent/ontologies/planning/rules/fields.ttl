@@ -16,6 +16,11 @@ rule:field-datatype a plan:Rule ;
   rdfs:comment "Compares the type of the value of each field with the one that the ontology gives it." ;
   sh:severity sh:Violation .
 
+rule:five-say-five a plan:Rule ;
+  dcterms:identifier "01a2b83a-2797-7766-834b-8e7eba377669" ;
+  rdfs:comment "Compares the texts of the why, the impact, and the who, the when and the value of each entry of a delivery plan, by their letters and digits alone." ;
+  sh:severity sh:Violation .
+
 rule:human-proof-below a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6f-7a2a-9f71-9fff0f2e9f63" ;
   rdfs:comment "Reads the kind of each proof of a work plan. That of a job card is read by `job-card-proof-kind`." ;
@@ -24,6 +29,11 @@ rule:human-proof-below a plan:Rule ;
 rule:known-level a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa70-7143-bb58-df236f503c55" ;
   rdfs:comment "Counts the levels of each file, from its `type`, against the six levels of the ontology and the three other kinds of file: a decision record, a thing in use and a request." ;
+  sh:severity sh:Violation .
+
+rule:new-plan-says-five a plan:Rule ;
+  dcterms:identifier "01a2b83a-2797-77bd-83ac-2574fa6d7d65" ;
+  rdfs:comment "Looks for a delivery plan with neither `Why` nor `Impact` that the main branch does not have in that form. A repository whose main branch has no vision yet is passed over." ;
   sh:severity sh:Violation .
 
 rule:page-title a plan:Rule ;

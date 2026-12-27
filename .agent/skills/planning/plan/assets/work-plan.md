@@ -24,9 +24,9 @@ themes:
 # `stopped`: Ended before every criterion was met.
 state:
 # Why the plan was dropped.
-# A plan with `state: stopped` or `state: retired` has exactly one `why`, and any other plan has none.
+# A plan with `state: stopped` or `state: retired` has exactly one `why_dropped`, and any other plan has none.
 # Such as `The service that it was for has closed.`.
-why:
+why_dropped:
 # What would change the decision to drop the plan, as something that a reader could see has happened.
 # A plan with `state: stopped` or `state: retired` has exactly one `reconsider_when`, and any other plan has none.
 # Such as `The service opens again.`.

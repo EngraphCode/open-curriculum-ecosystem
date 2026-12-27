@@ -21,6 +21,20 @@ Before the first plan of a new repository can be checked, that repository needs 
 
 - **Links point upwards only.** A plan names the one it serves, by `id`, and what serves what is worked out from that. The one exception: a delivery plan names its own work plans in its `stages`, so that their order and their pull requests can be read. From every plan the links lead up to a vision, and the command refuses one from which they do not.
 - **A bet is taken one delivery plan at a time.** Only the next is written in full, and the later ones are only `named`. Each delivers something that people can use, or evidence that changes what is decided next. So a bet that fails is found early, with little built on it.
+- **A delivery plan says why, who, when, impact and value,** each once, in the text of its page and in no field. A new one that lacks any of them is refused, and so is one in which two of them say the same. One that main has in the older form, with neither `## Why` nor `## Impact`, is left as it is.
+  - **Why** stands under `## Why`: the reason for the work.
+  - **Who, when and value** stand together in each entry under `## Who gains`: somebody, the situation they are in, and what they can then do. The entry ends with a time when that happened, or with why it is expected. Nothing but entries stands there.
+  - **Impact** stands under `## Impact`: what changes because they can do it.
+
+  ```markdown
+  ## Who gains
+
+  - **A member who works in the daytime**
+    - **When:** They need a drill tonight, and would travel across town without knowing.
+    - **Value:** See which drills are in, and book one.
+    - **Happened:** Nine members came for a drill in October, and it was out.
+  ```
+
 - **Upkeep needs no bet of its own.** A repair points to what it `restores`, a criterion of a strategic plan or a thing in use, in place of a parent that it would only pretend to serve. A thing in use belongs to a repository, and leads to its vision.
 - **The review rounds of a pull request** are PDR-132's, and bind when the plan is written. Its size is cut then too: [small by design](special-cases.md#small-by-design).
 - **A theme is no tier.** It is a label for finding plans, and nothing serves it.

@@ -1,0 +1,571 @@
+{
+  "steps": {
+    "the book says all five": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "## Who gains\n\n- A household can see what may be borrowed.\n",
+        "to": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "rule": "gain-who",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "- **A member who works in the daytime**\n",
+              "to": "- ****\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "- **A member who works in the daytime**\n",
+              "to": "- **...**\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "- **A member who works in the daytime**\n",
+              "to": "- ****\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "delivery-plan-section-why at example/delivery-plans/book.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "- **A member who works in the daytime**\n",
+              "to": "- ****\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "delivery-plan-section-impact at example/delivery-plans/book.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{book}/gain/1> plan:who \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "- **A member who works in the daytime**\n",
+            "to": "- **An agent that lends out the tools**\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "- A household can see what may be borrowed.\n",
+            "to": "- **A household**\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "gain-when",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n",
+              "to": "  - **When:**\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n",
+              "to": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **When:** They have a wall to drill.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n",
+              "to": "  - **When:** 2027-02-03\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "delivery-plan-section-why at example/delivery-plans/book.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "delivery-plan-section-impact at example/delivery-plans/book.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "  - **When:** They need a drill tonight, and would travel across town without knowing.\n",
+            "to": "  - **When:** On 2027-02-03 they need a drill, and the shop is shut.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "- A household can see what may be borrowed.\n",
+            "to": "- **A household**\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "gain-value",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **Value:** See which drills are in, and book one.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **Value:** See which drills are in, and book one.\n",
+              "to": "  - **Value:**\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **Value:** See which drills are in, and book one.\n",
+              "to": "  - **Value:** See which drills are in, and book one.\n  - **Value:** Bring one back.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **Value:** See which drills are in, and book one.\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "delivery-plan-section-why at example/delivery-plans/book.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **Value:** See which drills are in, and book one.\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "delivery-plan-section-impact at example/delivery-plans/book.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "  - **Value:** See which drills are in, and book one.\n",
+            "to": "  - **Value:** Know that a drill is there.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "- A household can see what may be borrowed.\n",
+            "to": "- **A household**\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "gain-happened",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
+              "to": "  - **Happened:** Nine members came for a drill in October, and it was out.\n  - **Not yet:** The page is new.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
+              "to": "  - **Happened:**\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
+              "to": "  - **Not yet:**\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
+              "to": "  - **Happened:** Nine members came for a drill in October, and it was out.\n  - **Happened:** Two came in May.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
+              "to": "  - **Not yet:** The page is new.\n  - **Not yet:** Nobody has asked.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "delivery-plan-section-why at example/delivery-plans/book.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "\n## Impact\n\nFewer trips are wasted, so members try again next time.\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "delivery-plan-section-impact at example/delivery-plans/book.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
+            "to": "  - **Not yet:** The page is new.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "- A household can see what may be borrowed.\n",
+            "to": "- **A household**\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "gain-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "do": "the book says all five"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Gain a owl:Class ;",
+              "to": "<https://example.org/oce/planning/{book}/gain/1> plan:text \"Something more\" .\n\nplan:Gain a owl:Class ;"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "  - **Happened:** Nine members came for a drill in October, and it was out.\n",
+            "to": "  - **Not yet:** The page is new.\n"
+          }
+        ]
+      ]
+    }
+  ]
+}
