@@ -512,8 +512,8 @@ Then one of these. Give `labels[]` once for each label.
   GH_TOKEN="$token" gh api -X PATCH repos/<owner>/<name>/issues/<n> -f state=closed -f state_reason=completed --jq .state
   ```
 
-**Before the act,** read the issue that you name: a pull request takes its number from the same sequence, and has its own
-commands. Read the repository's labels too. GitHub's pages on issues and labels, read on 2026-12-27, do not say what happens
+**Before the act,** read the issue that you name, with the last command below: a pull request takes its number from the
+same sequence, and has its own commands, so go on only where `is_pull_request` is `false`. Read the repository's labels too. GitHub's pages on issues and labels, read on 2026-12-27, do not say what happens
 to a label that does not exist yet, so it is not known here: use only those that this lists.
 
 ```bash
@@ -524,7 +524,7 @@ gh api --paginate repos/<owner>/<name>/labels --jq '.[].name'
 drops them in silence from a new issue whose opener may not set them.
 
 ```bash
-gh api repos/<owner>/<name>/issues/<n> --jq '{title, body, labels: [.labels[].name], opened_by: .user.login, state, state_reason, closed_by: .closed_by.login}'
+gh api repos/<owner>/<name>/issues/<n> --jq '{is_pull_request: (.pull_request != null), title, body, labels: [.labels[].name], opened_by: .user.login, state, state_reason, closed_by: .closed_by.login}'
 ```
 
 ### On a pull request
