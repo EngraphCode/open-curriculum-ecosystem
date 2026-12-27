@@ -44,7 +44,9 @@ no conception of meaning."
   fork: cure it in its own lane (on the carrier only where it blocks the
   merge; step 8's carrier rule), and the merge-back delivers it. Nothing is
   ever sent to the other fork's maintainers. Ask, of any finding: whose code is
-  this, and where does a fix travel?
+  this, and where does a fix travel? Before a return to the Oak fork is merged,
+  meet the criterion in
+  [the reunification plan](../plans/delivery/reunify-oce-forks.plan.md#before-the-next-return-to-oak).
 - **History is never rewritten across the forks** (owner, 2026-09-10,
   verbatim: "never, ever rewrite history from the upstream fork, when we merge
   back it must be purely fast forward"). A sync is a merge; no squash, rebase or
