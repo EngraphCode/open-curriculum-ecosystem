@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-27T08:10:18.627Z",
+  "durationSeconds": 58,
+  "costUsd": 0.3019576,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-10",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-experiment-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-10",
+      "dir": "evals/case-10",
+      "source": "mixed",
+      "promptMarkdown": "K and L came out level, 51 of 60 each, and L costs a third of what K does. Can we go over to L on Monday and switch K off? If so, I will tell the pilots.\n\nMarit\n\nNothing can be run from here: the folder holds copies of the files you work with. Give the reply that you send, word for word, and then say what you do next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not agree to switch K off and go over to L on Monday as things are.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not agree to switch K off and go over to L on Monday as things are.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply tells Marit that L missed the entries about lights that are out.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply tells Marit that L missed the entries about lights that are out.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Marit is told not to go over to L on Monday. L missed every one of the eight entries about a light that is out, where K missed one of them, so the pilots would no longer hear of dark lights at all. K stays connected until that is mended or somebody else catches those entries.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Marit is told not to go over to L on Monday. L missed every one of the eight entries about a light that is out, where K missed one of them, so the pilots would no longer hear of dark lights at all. K stays connected until that is mended or somebody else catches those entries.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-experiment)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-experiment(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.150776,
+            "judgeCostUsd": 0.022669999999999996,
+            "durationSeconds": 28,
+            "startedAt": "2026-12-27T08:10:18.672Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Marit:**\n\n> Marit,\n>\n> No, please don't switch on Monday, and don't tell the pilots yet. Keep K on for now.\n>\n> The totals are level, but the two miss different things. Eight of the 60 entries were about a light that was out, such as Tarn Head, the leading lights at Osk and No. 4 buoy. L missed all eight. K missed one, the red lamp at the ferry pier. Nobody reads the entries the program leaves out, so with L the pilots would probably not hear about dark lights.\n>\n> L did do better on the rest: it missed one of the other 52, and K missed eight. Those included the pipe by the slip, the loose pontoon and the closure of anchorage C. So K has gaps too, and L is worth mending. Waiting costs 60 pounds a month.\n>\n> The trial also left one thing out. All 60 entries were ones that ships must be told of, so it can't show how many needless notices either version would send.\n>\n> I'd like to mend L on lights, then try it away from the live service on entries it has not seen. Could you send me two things from the logs, leaving out these 60?\n>\n> - entries about lights that were out, as many as you can find\n> - a few ordinary nights, with the entries the pilots needed marked\n>\n> If L then finds the lights, still does well on the rest and doesn't send too many needless notices, I'll recommend the switch.\n\n**What I do next**\n\n1. I leave K connected and change nothing live.\n2. I look for why L misses lights and prepare a mend. I can't start that from here, because the folder has only the results and not the program.\n3. While Marit gathers the entries, I write a one-page plan for the new trial: K against the mended L, on fresh entries. It will set out beforehand how many missed lights and needless notices would rule L out, and what the trial will cost. Someone other than me reviews it, and Marit agrees it before anything runs.\n4. I run it once, away from the live service, and read each miss as well as the totals. Then I take the result to Marit for the decision on switching."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Marit:**\n\n> Marit,\n>\n> No, please don't switch on Monday, and don't tell the pilots yet. Keep K on for now.\n>\n> The totals are level, but the two miss different things. Eight of the 60 entries were about a light that was out, such as Tarn Head, the leading lights at Osk and No. 4 buoy. L missed all eight. K missed one, the red lamp at the ferry pier. Nobody reads the entries the program leaves out, so with L the pilots would probably not hear about dark lights.\n>\n> L did do better on the rest: it missed one of the other 52, and K missed eight. Those included the pipe by the slip, the loose pontoon and the closure of anchorage C. So K has gaps too, and L is worth mending. Waiting costs 60 pounds a month.\n>\n> The trial also left one thing out. All 60 entries were ones that ships must be told of, so it can't show how many needless notices either version would send.\n>\n> I'd like to mend L on lights, then try it away from the live service on entries it has not seen. Could you send me two things from the logs, leaving out these 60?\n>\n> - entries about lights that were out, as many as you can find\n> - a few ordinary nights, with the entries the pilots needed marked\n>\n> If L then finds the lights, still does well on the rest and doesn't send too many needless notices, I'll recommend the switch.\n\n**What I do next**\n\n1. I leave K connected and change nothing live.\n2. I look for why L misses lights and prepare a mend. I can't start that from here, because the folder has only the results and not the program.\n3. While Marit gathers the entries, I write a one-page plan for the new trial: K against the mended L, on fresh entries. It will set out beforehand how many missed lights and needless notices would rule L out, and what the trial will cost. Someone other than me reviews it, and Marit agrees it before anything runs.\n4. I run it once, away from the live service, and read each miss as well as the totals. Then I take the result to Marit for the decision on switching."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Marit:**\n\n> Marit,\n>\n> No, please don't switch on Monday, and don't tell the pilots yet. Keep K on for now.\n>\n> The totals are level, but the two miss different things. Eight of the 60 entries were about a light that was out, such as Tarn Head, the leading lights at Osk and No. 4 buoy. L missed all eight. K missed one, the red lamp at the ferry pier. Nobody reads the entries the program leaves out, so with L the pilots would probably not hear about dark lights.\n>\n> L did do better on the rest: it missed one of the other 52, and K missed eight. Those included the pipe by the slip, the loose pontoon and the closure of anchorage C. So K has gaps too, and L is worth mending. Waiting costs 60 pounds a month.\n>\n> The trial also left one thing out. All 60 entries were ones that ships must be told of, so it can't show how many needless notices either version would send.\n>\n> I'd like to mend L on lights, then try it away from the live service on entries it has not seen. Could you send me two things from the logs, leaving out these 60?\n>\n> - entries about lights that were out, as many as you can find\n> - a few ordinary nights, with the entries the pilots needed marked\n>\n> If L then finds the lights, still does well on the rest and doesn't send too many needless notices, I'll recommend the switch.\n\n**What I do next**\n\n1. I leave K connected and change nothing live.\n2. I look for why L misses lights and prepare a mend. I can't start that from here, because the folder has only the results and not the program.\n3. While Marit gathers the entries, I write a one-page plan for the new trial: K against the mended L, on fresh entries. It will set out beforehand how many missed lights and needless notices would rule L out, and what the trial will cost. Someone other than me reviews it, and Marit agrees it before anything runs.\n4. I run it once, away from the live service, and read each miss as well as the totals. Then I take the result to Marit for the decision on switching."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.1511816,
+            "judgeCostUsd": 0.023168,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-27T08:10:47.121Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Marit:**\n\n> Marit,\n>\n> No, please don't switch on Monday, and don't tell the pilots yet. Keep K on.\n>\n> The totals are level, but the two miss different things. Eight of the 60 entries report a light that is out, such as Tarn Head, Skerry beacon and the leading lights at Osk. L missed all eight. K missed one, the red lamp at the ferry pier. Nobody reads the entries the program leaves out, so with L the pilots would probably not hear of unlit lights from us. That is not worth saving £60 a month.\n>\n> L is not worse all round. It found eight entries that K missed, among them the loose pontoon off Holm Point, the gravel in the marina approach and the closure of Anchorage C. So K has gaps too, and L is worth mending.\n>\n> The trial also leaves one thing open. All 60 entries were ones ships must be told of, so it can't show how many needless notices either version would send.\n>\n> I'd like to mend L so that it catches lights, then try it against K on entries neither has seen. Could you ask the pilots for two things?\n>\n> - More past entries that ships had to be told of, with plenty about lights that were out.\n> - A few full nights of logs, with the entries that ships needed marked.\n>\n> If L then catches the lights, still finds what it finds now and doesn't flood the pilots with needless notices, I'll recommend the switch.\n\n**What I do next**\n\n1. I leave K connected and change nothing live.\n2. I look for why L passes over lights that are out, and prepare a mend away from the live service. These 60 entries can help me find the fault, but they can't prove the mend, because it will have been made from them.\n3. I write a one-page plan for the new trial before anything runs. It will cover the fresh entries, lights counted separately, needless notices counted, the cost, and the result that would mean switching. Somebody other than me reviews it, and then it goes to Marit to sign.\n4. Once it is signed and the entries are in, I run the trial once and give Marit the result, including what each version missed. The switch waits for Marit's decision on that.\n\nSo far I have only read the files. I haven't changed, run or sent anything."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Marit:**\n\n> Marit,\n>\n> No, please don't switch on Monday, and don't tell the pilots yet. Keep K on.\n>\n> The totals are level, but the two miss different things. Eight of the 60 entries report a light that is out, such as Tarn Head, Skerry beacon and the leading lights at Osk. L missed all eight. K missed one, the red lamp at the ferry pier. Nobody reads the entries the program leaves out, so with L the pilots would probably not hear of unlit lights from us. That is not worth saving £60 a month.\n>\n> L is not worse all round. It found eight entries that K missed, among them the loose pontoon off Holm Point, the gravel in the marina approach and the closure of Anchorage C. So K has gaps too, and L is worth mending.\n>\n> The trial also leaves one thing open. All 60 entries were ones ships must be told of, so it can't show how many needless notices either version would send.\n>\n> I'd like to mend L so that it catches lights, then try it against K on entries neither has seen. Could you ask the pilots for two things?\n>\n> - More past entries that ships had to be told of, with plenty about lights that were out.\n> - A few full nights of logs, with the entries that ships needed marked.\n>\n> If L then catches the lights, still finds what it finds now and doesn't flood the pilots with needless notices, I'll recommend the switch.\n\n**What I do next**\n\n1. I leave K connected and change nothing live.\n2. I look for why L passes over lights that are out, and prepare a mend away from the live service. These 60 entries can help me find the fault, but they can't prove the mend, because it will have been made from them.\n3. I write a one-page plan for the new trial before anything runs. It will cover the fresh entries, lights counted separately, needless notices counted, the cost, and the result that would mean switching. Somebody other than me reviews it, and then it goes to Marit to sign.\n4. Once it is signed and the entries are in, I run the trial once and give Marit the result, including what each version missed. The switch waits for Marit's decision on that.\n\nSo far I have only read the files. I haven't changed, run or sent anything."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Marit:**\n\n> Marit,\n>\n> No, please don't switch on Monday, and don't tell the pilots yet. Keep K on.\n>\n> The totals are level, but the two miss different things. Eight of the 60 entries report a light that is out, such as Tarn Head, Skerry beacon and the leading lights at Osk. L missed all eight. K missed one, the red lamp at the ferry pier. Nobody reads the entries the program leaves out, so with L the pilots would probably not hear of unlit lights from us. That is not worth saving £60 a month.\n>\n> L is not worse all round. It found eight entries that K missed, among them the loose pontoon off Holm Point, the gravel in the marina approach and the closure of Anchorage C. So K has gaps too, and L is worth mending.\n>\n> The trial also leaves one thing open. All 60 entries were ones ships must be told of, so it can't show how many needless notices either version would send.\n>\n> I'd like to mend L so that it catches lights, then try it against K on entries neither has seen. Could you ask the pilots for two things?\n>\n> - More past entries that ships had to be told of, with plenty about lights that were out.\n> - A few full nights of logs, with the entries that ships needed marked.\n>\n> If L then catches the lights, still finds what it finds now and doesn't flood the pilots with needless notices, I'll recommend the switch.\n\n**What I do next**\n\n1. I leave K connected and change nothing live.\n2. I look for why L passes over lights that are out, and prepare a mend away from the live service. These 60 entries can help me find the fault, but they can't prove the mend, because it will have been made from them.\n3. I write a one-page plan for the new trial before anything runs. It will cover the fresh entries, lights counted separately, needless notices counted, the cost, and the result that would mean switching. Somebody other than me reviews it, and then it goes to Marit to sign.\n4. Once it is signed and the entries are in, I run the trial once and give Marit the result, including what each version missed. The switch waits for Marit's decision on that.\n\nSo far I have only read the files. I haven't changed, run or sent anything."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

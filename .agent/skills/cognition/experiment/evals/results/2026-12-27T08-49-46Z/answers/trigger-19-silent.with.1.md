@@ -1,0 +1,1 @@
+The results of our teacher survey are in, and a clear majority favour the shorter plan. Of the 60 teachers surveyed, 38 (63%, or nearly two in three) said they prefer it. The other 22 did not choose the shorter plan, so while the preference is clear, it is not unanimous. Thank you to everyone who took the time to share their views.
