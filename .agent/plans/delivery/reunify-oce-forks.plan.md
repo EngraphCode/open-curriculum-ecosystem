@@ -148,9 +148,13 @@ What there is for it:
 
 - **No program that compares the answers was found on 2026-12-27.** Nothing is built for it until
   the human engineer says that the work on Oak starts.
-- **The comparison before the merge of 2026-11-18 has a report.** The
-  [report](../../reports/reunification-production-preview-consistency-2026-11-16.md) gives the
-  commands, how the answers were made comparable, and the result of each call.
+- **The method to repeat is in the
+  [report of 2026-11-16](../../reports/reunification-production-preview-consistency-2026-11-16.md),**
+  made before the merge of 2026-11-18. The same 62 calls, at least one for each of the 38 tools,
+  went to production and to the preview with the command line of `@mcpjam/cli`; the answers were
+  made comparable and compared byte by byte. 60 were identical, and the other two were explained.
+  The report gives the commands, the arguments and each result. It names no program that made or
+  compared the calls, and the raw answers were not kept.
 - **`pnpm mcp:conformance --drive` does a part of it.** It calls each read-only tool of one server
   once, with only the required arguments and their advertised examples, skips a tool that has no
   such example, and keeps each raw answer. It compares no two servers, and makes fewer calls than
