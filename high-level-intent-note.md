@@ -14,7 +14,7 @@ Oak's mission is to
 > _"improve pupil outcomes and close the disadvantage gap by supporting
 > teachers to teach, and enabling pupils to access, a high-quality curriculum."_
 
-Oak has built a fully sequenced, openly licensed curriculum.
+Oak has built a fully sequenced and resourced, openly licensed curriculum.
 This repository turns that curriculum into AI-native infrastructure — for the
 teachers and the wider ecosystem who use it — and it's where we're learning to
 build and curate everything we make, agent-first, so we can.
