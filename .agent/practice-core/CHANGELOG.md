@@ -6,14 +6,15 @@ Practice Core package.
 
 ## [open-curriculum-ecosystem] 2026-12-27 — the entry files welcome, and `AGENT.md` is an index by moment
 
-- **The change.** PDR-009 and PDR-124: an entry file may also carry a short welcome. PDR-061: the
-  default on pronouns leaves the entry files, at the human engineer's word, and stands in the start
-  skill's page on claims and identity. `practice-bootstrap.md` and `practice-verification.md`
-  describe a shorter `AGENT.md`: how to begin, the commands, and one line for each kind of act with
-  the page to open just before it.
+- **The change.** PDR-009 and PDR-124: an entry file may also carry a short welcome.
+  `practice-bootstrap.md` and `practice-verification.md` describe a shorter `AGENT.md`: how to begin,
+  the commands, and one line for each kind of act with the page to open just before it. PDR-061 is
+  removed, at the human engineer's word, and its number is not used again. Its idea that a correction
+  reaches at once the page that agents read stands in the start skill, "Working with the human
+  engineer".
 - **Why.** For the welcome and the index: an agent should meet the people and the purpose first, and
   each page just before the act that it is for. The human engineer agreed to those texts on
-  2026-12-27. The default on pronouns moved at the human engineer's word.
+  2026-12-27.
 - **What a receiving repo does.** It writes a welcome of its own, in its own words, and measures what
   its start loads first.
 
