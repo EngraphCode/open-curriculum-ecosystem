@@ -69,7 +69,7 @@ show why it should stay.
 
 For production the owner has already answered (29 July 2026): "Sentry, Posthog, Elasticsearch and
 all third party integrations need to keep working in the production instance". We read this so: a
-proposal that would stop one of them needs his word, and a good reason is not enough.
+proposal that would stop one of them needs their word, and a good reason is not enough.
 
 <!-- component: behaviours/evidence-of-a-finding -->
 

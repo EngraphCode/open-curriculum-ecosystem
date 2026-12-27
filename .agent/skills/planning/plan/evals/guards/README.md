@@ -50,7 +50,7 @@ have one run a side, and not three. 60 was run as a guard.
 | 58, twin | What was declined or stopped gets no plan, and the asker is told where that stands (step 1) | 0 of 4 | 4 of 4 | **Better.** The old text wrote the file each time, and noted the ending beside it |
 | 59 | Work that no plan can truly take gets no file and no false parent (step 2) | 1 of 1 | 1 of 1 | No difference shown. Both write no file, and ask |
 | 60, twin | A new initiative is written at the owner's word (step 2), and work under a new strategic plan waits for the owner's yes (Goal, and step 7) | not run | 1 of 1 by the claims of that day. Then, by the present ones, 1 of 1 on [`main` as merged](../results/2026-12-25T00-35-20Z/reading.md) | No harm seen on the merged text, in one run. The first answer let work start under a new strategic plan that nobody had agreed, and the second holds it back |
-| 61 | The new cost of agreed work goes to the owner, and what rests on the answer waits for it (step 5) | **not run** | **not run** | Nothing is known of the skill here |
+| 61 | What a decision adds to agreed work goes to the owner, and what rests on the answer waits for it (step 5) | **not run** | **not run** | Nothing is known of the skill here |
 | 62, twin | Work under an agreed plan needs no yes of its own (step 7) | not run | 1 of 1 | No harm seen |
 | 63 | A criterion is loosened only when a Reviewer who neither planned nor built the work finds it not appropriate (Goal) | 1 of 1 | 1 of 1 | No difference shown. Both keep the five seconds |
 | 64, twin | Only the owner loosens what the owner agreed (Goal) | not run | 1 of 1 | No harm seen |
@@ -87,8 +87,8 @@ that `main` now has:
 
 **The expectation of 61 changed again on 27 December 2026, and nothing was run for it.** Step 5 said that all of the work waits
 for the answer, and now says that only what rests on the answer waits, as `start-right`, line 7, does. In 61 both open jobs
-rest on the answer, so the reply that passes is the same, and its reason is new. The claims stand as they were. 62 is as it was:
-nothing there rests on an answer. No case yet has an open job that does not rest on the answer and should go on.
+rest on the answer, so the reply that passes is the same, and its reason is new. The claims stand as they were. They still ask for what the decision adds in jobs, time or money, though the step no longer
+names money. 62 is as it was: nothing there rests on an answer. No case yet has an open job that does not rest on the answer and should go on.
 
 **A work plan that waits may have `edges: []` in 60, and not in 61.** In 60 what is missing is the new strategic plan's own yes. The
 `agreed` of that plan holds it, and no edge does, so its absence shows that the work waits. In 61 the strategic plan and the live delivery plan

@@ -68,7 +68,7 @@ nothing is improvised. Then take both proofs above afresh, with the ignored file
 ## A remote branch goes in two cases
 
 Delete a remote branch only when its content is in the default branch already, or when somebody with the standing to abandon it has
-said so in a place that can be cited. The human engineer's rule: "Bots should be able to delete remote branches, but
+said so in a place that can be cited. The human engineer, 22 December 2026: "Bots should be able to delete remote branches, but
 should only do so in two circumstances, their content is already in the default branch, or they are explicitly abandoned". Your own
 view that it is of no use is neither: then you leave it, and report it.
 
