@@ -43,7 +43,7 @@ iterates as a living document (PDR-018).
 
 - **APP-1 — Meet teachers inside the assistants they already use.** Bring Oak to where
   planning already happens, rather than building a destination. _Advantage:_ teachers are
-  already there — we join an existing behaviour, not introduce a new one.
+  already there — we raise the quality of an existing behaviour, not introduce a new one.
 - **APP-2 — Keep Oak recognisable in the host's output.** Grounding, attribution, and
   provenance, so what the teacher sees is traceably Oak, not paraphrase. _Advantage:_
   Oak's curriculum is fully sequenced, and an answer drawn from it can link to its source,
