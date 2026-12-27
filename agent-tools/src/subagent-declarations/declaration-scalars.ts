@@ -31,7 +31,7 @@ export const line = z
  * Prose an adapter body carries beyond the standard shape, verbatim: what follows the
  * template path inside the pointer paragraph, and the closing paragraphs after it. A role
  * declares them only where they deviate from the platform's standard closing; a variant
- * declares every note it carries.
+ * declares every note it carries, or takes it from the variant it extends.
  */
 export const prose = {
   pointerTail: z.string().min(1).optional(),

@@ -20,7 +20,7 @@ import {
   type AdapterSpec,
 } from './adapter-spec.js';
 import { PRE_POINTER } from './standard-adapter-body.js';
-import type { CodexFields } from './subagent-declaration.js';
+import type { CodexFields } from './variant-schema.js';
 
 // A TOML basic string carries no double quote, backslash or control character verbatim;
 // the multi-line form of the instructions block carries newlines but no backslash or `"""`.

@@ -12,7 +12,7 @@
  * @packageDocumentation
  */
 
-import { ADAPTER_NAME } from './subagent-declaration.js';
+import { ADAPTER_NAME } from './variant-schema.js';
 
 const NOT_A_BASENAME =
   'lowercase letters and digits in single-hyphen groups: one path segment, no dot segment, no suffix';

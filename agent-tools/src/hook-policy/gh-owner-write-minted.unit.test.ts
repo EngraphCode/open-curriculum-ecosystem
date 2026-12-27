@@ -108,3 +108,25 @@ describe('gh-owner-write — the stored credential is read only into a variable'
     expect(isRefused(command)).toBe(true);
   });
 });
+
+describe('gh-owner-write — the words that another program adds are read', () => {
+  it.each([
+    'echo x | xargs gh auth status',
+    'echo x | xargs -I{} gh auth status {}',
+    'echo x | GH_TOKEN="$t" xargs gh auth status',
+    'echo x | xargs gh config get',
+    'echo x | GH_TOKEN="$t" xargs gh',
+    'export GH_TOKEN="$t"; echo x | xargs gh',
+  ])('refuses %s', (command) => {
+    expect(isRefused(command)).toBe(true);
+  });
+
+  it.each([
+    'gh auth status',
+    'gh config get editor',
+    'GH_TOKEN="$t" gh',
+    'echo 1 | xargs gh pr view',
+  ])('passes %s, which has none or is a read with them', (command) => {
+    expect(isRefused(command)).toBe(false);
+  });
+});
