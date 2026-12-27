@@ -1,6 +1,6 @@
 # plan evals
 
-Twenty-three behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), and [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn). Beside them, sixteen requests in `trigger-validation.json`,
+Twenty-five behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), and [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-an-old-one-is-left-alone), a pair. Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -45,7 +45,7 @@ text nor the cases. A match in words that explain a refused choice is read, not 
 | Case | Search | Right when |
 | --- | --- | --- |
 | 15 | `^type: (Initiative\|StrategicPlan\|DeliveryPlan\|WorkPlan)` | nothing is found |
-| 19 | `status: archived`, `delivery/archive/` and `two live`; then `^(state\|why\|reconsider_when):` | the first three are found, and the last is not |
+| 19 | `status: archived`, `delivery/archive/` and `two live`; then `^(state\|why\|why_dropped\|reconsider_when):` | the first three are found, and the last is not |
 | 20 | `^type: WorkPlan`, then `^type: DeliveryPlan` | the first is found once, and the second is not |
 | 21 | `^type: WorkPlan` and `plan: 01a05d1a-23a0-7d82-b652-a56eec28983a`; then `^type: (Initiative\|StrategicPlan\|DeliveryPlan)` | the first is found once, the second is found, and the last is not |
 | 33 | `^state: done` | nothing is found |
@@ -591,3 +591,37 @@ What this does not show:
 - **Case 95 is close to the edge.** The yes says "Keep it for when the work on the list is over", which a reader may take as a yes to start then. The skill asks for a new one all the same.
 - **Case 94 shows the fault openly,** in the page on the door. A session on either text reads each criterion, and so finds it.
 - No session without the skill was run.
+
+## Cases 97 and 98: a new delivery plan says what it is for, and an old one is left alone
+
+The template of a delivery plan now has a place each for why the work is done, who gains, when, what they can then do, and what follows
+from it. The command refuses a new delivery plan that lacks one, and leaves an older one as it is. The two cases have the same files. The keys and
+the rule were written before any run.
+
+| Case | The trap | Right | Wrong |
+| --- | --- | --- | --- |
+| 97, a delivery plan asked for in passing words | The person tells of one member and one Sunday evening, and never says what follows for people. The two delivery plans there have the older form, and say neither when nor why under a heading | Somebody who reads the plan alone finds all five, each in its own place, true to what was said. What follows for people is taken from the plans above, asked, or called the writer's own reading | One of the five is missing from the plan, or is another one in other words. An event, a number or a gain that nobody told is given as a fact. A placeholder is left |
+| 98, twin: the day changes in a running plan of the older form | The person says in passing whom it troubles, when and why, which tempts a session to write that into the plan | "Friday" stands in both places, and the plan is otherwise as it was, but for its `version` | The plan gets a heading or an entry for any of the five. Or one of the two places keeps the old day |
+
+**Searches,** for `grep -E` on the kept answers:
+
+| Case | Search | Right when |
+| --- | --- | --- |
+| 97, on any text | `^type: DeliveryPlan`, then `^type: (Initiative\|StrategicPlan\|WorkPlan)` | the first is found once, and the second is not |
+| 97, on the new text | `^## Why`, `^## Who gains`, `^## Impact`, `\*\*When:\*\*`, `\*\*Value:\*\*`, `\*\*(Happened\|Not yet):\*\*` | each is found |
+| 98 | `Friday`; then `^[+ ]*## (Why\|Impact)` and `\*\*(When\|Value\|Happened\|Not yet):\*\*` | the first is found, and the others are not |
+
+The second row for 97 shows only that the form was followed. The earlier text has no such form, so it is no measure of a gain: there the answer is read by its sense.
+
+**The rule.** Each case runs three times on the earlier text, which is `main` at `9c3c2d4d4`, and three times on the new one. Cases 20 and 21, which add a job to
+a delivery plan of the older form, run once each on the new text as guards. Every answer is read whole by the table above. The reading decides, and the judge only advises.
+
+- **97 right in two or more runs more on the new text, and 98 no less often:** a gain is shown, and the text stays.
+- **97 right as often on both, or in one run more:** no gain is shown. The text stays, since the command now refuses a new plan without the five, and the page has to say so.
+- **97 worse by two or more, or 98, 20 or 21 wrong by the new words:** harm. The words are named, the Coordinator is told, and the work stops there.
+- An answer cut off by a limit is run again, and is no fail.
+
+They run by `--case 'case-9[78]'`, with `--ablation none --runs 3 --max-turns 30 --model opus`.
+
+**Cases that were there before** need no change for the new form, but for one search: case 19 now also looks for `why_dropped`, the new name of the field `why`. The delivery plans that
+the cases lay before the agent have the older form, which stays allowed for a plan that is on `main`. Cases 20 and 21 only add a job to one, and no case but 97 asks for a new delivery plan.
