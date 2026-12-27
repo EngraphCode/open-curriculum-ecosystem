@@ -5,7 +5,8 @@
  * `data-collection.integration.test.ts` proves what the SDK resolves from the
  * options. These tests prove what two of its collectors then do with that:
  * the request data attached to an error event, and the attributes on the span
- * the SDK's MCP server wrapper records for a tool call. Each uses a real
+ * the SDK's MCP server wrapper records for a tool call. The last proves what the
+ * barrier leaves in the header of an envelope. Each uses a real
  * `NodeClient` whose transport never sends, bound to a scope that ends with
  * the test, so nothing leaves the process and no global client is set.
  */
@@ -64,6 +65,7 @@ interface FakeTransport {
 
 const TOOL_ARGUMENT = 'tool-argument-marker';
 const TOOL_RESULT = 'tool-result-marker';
+const TRACE_ID = '0123456789abcdef0123456789abcdef';
 
 /**
  * Wrap a minimal MCP server, pass one `tools/call` request and its response
@@ -200,5 +202,65 @@ describe('what the Sentry SDK attaches under the init options', () => {
     expect(spans).toHaveLength(1);
     expect(spans[0]).toContain(TOOL_ARGUMENT);
     expect(spans[0]).toContain(TOOL_RESULT);
+  });
+});
+
+/**
+ * Continue a trace whose baggage names a transaction with an address in it,
+ * capture one error and one transaction, and return the `trace` part of each
+ * envelope's header: what Sentry samples by.
+ */
+async function sendContinuedTrace(): Promise<readonly unknown[]> {
+  const headers: unknown[] = [];
+  const client = new NodeClient({
+    ...createSentryInitOptions(LIVE_CONFIG, { serviceName: 'oak-http' }),
+    integrations: [],
+    includeServerName: false,
+    stackParser: defaultStackParser,
+    transport: (options) =>
+      createTransport(options, ({ body }) => {
+        const header: unknown = JSON.parse(body.toString().split('\n')[0] ?? '');
+        headers.push(header);
+        return Promise.resolve({});
+      }),
+  });
+  const dynamicSamplingContext = {
+    trace_id: TRACE_ID,
+    public_key: 'key',
+    release: 'release-123',
+    environment: 'production',
+    sampled: 'true',
+    sample_rate: '1',
+    sample_rand: '0.25',
+    transaction: 'GET /users/jane@example.org',
+  };
+  const event = { sdkProcessingMetadata: { dynamicSamplingContext } };
+
+  client.init();
+  client.captureEvent({ ...event, message: 'refused' });
+  client.captureEvent({ ...event, type: 'transaction', transaction: 'GET /users/:id' });
+  await client.flush();
+
+  return headers;
+}
+
+describe('what the envelope header holds', () => {
+  it('has no address in the sampling context, and every other value as it was', async () => {
+    const headers = await sendContinuedTrace();
+
+    const trace = {
+      trace_id: TRACE_ID,
+      public_key: 'key',
+      release: 'release-123',
+      environment: 'production',
+      sampled: 'true',
+      sample_rate: '1',
+      sample_rand: '0.25',
+      transaction: 'GET /users/[redacted-email]',
+    };
+    expect(headers).toEqual([
+      expect.objectContaining({ trace }),
+      expect.objectContaining({ trace }),
+    ]);
   });
 });

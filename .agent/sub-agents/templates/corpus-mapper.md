@@ -42,13 +42,14 @@ The restatement audit also dispatches this role, to extract restatement
 instances; there an empty window counts as clean, and only a dead or rejected
 window as incomplete.
 
-## Capability envelope (least privilege, 2026-07-02)
+## Capability envelope (least privilege)
 
 - `tools: Read` — the stage's entire purpose is reading the window's named
   corpus files; nothing else is granted.
 - `disallowedTools` belts everything else by name (no Bash, no mutation, no
-  network, no search, no sub-spawning) — the docs define `tools` omission as
-  inherit-all and an empty list was observed live to fall back the same way.
+  network, no search, no sub-spawning). Keep both lists: the docs define
+  `tools` omission as inherit-all, and an empty list, tried live on 2 July
+  2026, falls back the same way.
 - `maxTurns: 16` — the largest partition window carries 10 files (one Read
   turn each) plus the structured-output answer and retry headroom. A capped
   mapper returns null; the stage records the window as incomplete rather
