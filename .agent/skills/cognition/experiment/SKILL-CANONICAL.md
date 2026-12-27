@@ -43,7 +43,8 @@ a judgement. The page below makes them visible; it does not make them.
    Question:    does changing <one thing> change <measure> by at least
                 <the smallest difference that would change the decision>?
    Arms:        the one thing varied, its levels, and why the decision
-                turns on it; everything else the same in every arm
+                turns on it; everything else the same in every arm.
+                One arm is run twice, unchanged, as the control
    Cases:       which cases, how many, and why they are fair ones (none
                 was used to build the design); every case goes through
                 every arm
@@ -51,9 +52,10 @@ a judgement. The page below makes them visible; it does not make them.
                 separates good from bad on cases already known
    Size:        the working that shows this many cases can show that
                 difference
-   Analysis:    the one comparison; which result means which action; what
-                counts as no answer
-   Spend:       the cost in tokens and money, and the ceiling
+   Analysis:    the one comparison, with its range; which result means which
+                action; what counts as no answer
+   Spend:       the cost in tokens and money, the scoring as a part of its
+                own, and the ceiling
    Verdict:     yours: run or do not run, and the weakest field above
    Signed:      by whom, as step 4 says, and when
    ```
@@ -71,6 +73,12 @@ a judgement. The page below makes them visible; it does not make them.
      arm, only the cases on which the arms disagree count, and fewer
      than six of those, even all one way, show nothing. If the cases do
      not exist, do not run: decide by judgement and say so.
+   - Could a plain second run give the same gain? Two runs of one thing
+     differ too, and two looks find more than one. So one arm is run twice,
+     unchanged, and a difference between arms, or a gain from joining them,
+     counts only where it goes beyond what that second run gives. Without
+     it, you would credit the change with what chance or a second look did.
+     The second run is on the page from the start, and is no rerun.
    - Is the answer worth the spend, against what the same spend would
      build?
    - Is this the smallest run that answers the question?
@@ -95,6 +103,25 @@ a judgement. The page below makes them visible; it does not make them.
    rerun bigger, add arms or change the measure. Read the outputs, and
    report what you see as observation, never as a result. A further
    experiment is a new page.
+   - **Add up the spend before each step that may reach the ceiling,** the
+     scoring too, and not after it: a ceiling read afterwards has stopped
+     nothing.
+   - **Give each result its range, and call a tie a tie.** An order in a table
+     looks like a finding even where chance made it. Get the range by drawing
+     the cases again, and never the points within a case, which hang together.
+     Where the range of a difference holds nought, say "no difference shown",
+     and neither that one is better nor that they are the same. The line on
+     the page answers "do we switch", and not "which is better".
+   - **Read each thing that was missed, and not only how many.** Two arms with
+     one score can miss different things, one sort of thing can be missing from
+     every arm, and it may be the one that matters. When somebody whom we
+     instructed goes wrong, look first at what we told them.
+   - **Ask what the arms hold together before you choose one.** Keep the result
+     of each case, and not only the totals, and a program can work out
+     every combination at no further cost. The best answer may be two arms
+     joined, and not a winner.
+   - **Try a mend that came from the misses on fresh cases,** as a new page.
+     On the cases it was made from it nearly always looks good.
 
 ## Done When
 
