@@ -13,7 +13,7 @@ impact_areas:
   - served-surface
 tickets: []
 depends_on: []
-last_updated: 2026-12-17
+last_updated: 2026-12-27
 ---
 
 # Reunify the OCE forks
@@ -133,6 +133,45 @@ and it reads the two live configuration files only, because this record names th
 - **Names in test data and records, not live configuration:** `engraph` and `engraphcode` in
   agent-tools tests, the pull-request tally fixtures and the operator-profile scope key
   `engraphcode--open-curriculum-ecosystem`.
+
+## Before the next return to Oak
+
+The merge that this plan was written for is done (Todos 4 and 5). A later return of the fork's work
+to Oak's `main` has no plan yet. Whoever writes one takes this criterion in, and this page stays out
+of the archive until a later plan has done so:
+
+> Before the pull request to Oak's `main` is merged, every tool of
+> `apps/oak-curriculum-mcp-streamable-http` is called with the same arguments on production (record
+> its release, and whether Oak's `main` has moved past it) and on the branch's preview, and the
+> answers are compared, once made comparable as step 3 of the method in the report below says. They
+> are the same, but for the preview's own address in `download-asset` links. Any other difference,
+> or a tool on one side only, goes to the human engineer, who decides before the merge.
+>
+> The human engineer, or a person they name who has an account there, signs in on the preview
+> (development Clerk instance) as the
+> [manual UAT guide](../../../apps/oak-curriculum-mcp-streamable-http/docs/manual-uat-guide.md)
+> says, and calls `get-key-stages`; it returns the key stages. Whoever carries the pull request
+> makes the comparison and records both results on it.
+
+What there is for the criterion:
+
+- **No program that compares the answers was found on 2026-12-27.** Nothing is built for it before
+  that return is planned.
+- **The method to repeat is in the
+  [report of 2026-11-16](../../reports/reunification-production-preview-consistency-2026-11-16.md),**
+  made before the merge of 2026-11-18. The same 62 calls, at least one for each of the 38 tools,
+  went to production and to the preview with the command line of `@mcpjam/cli`; the answers were
+  made comparable and compared byte by byte. 60 were identical, and the other two were explained.
+  The report gives the commands, the arguments and each result. It names no script that ran the
+  calls or compared the answers, and the raw answers were not kept.
+- **Each call needs a credentials file, one for each server.** Make it with
+  `pnpm exec mcpjam oauth login --url <server> --credentials-out <file>`, where a person with an
+  account on that server signs in. The file holds a secret and is kept out of the repository: git
+  ignores it under the name `.agent/state/<name>-credentials.json`. The report used `@mcpjam/cli`
+  6.3.1, and the repository now pins 7.2.0, so read each command's `--help` before you repeat it.
+- **`pnpm mcp:conformance --drive` does a part of it.** It calls each read-only tool of one server
+  once, with only the required arguments and their advertised examples, skips a tool that has no
+  such example, and keeps each raw answer. It compares no two servers.
 
 ## Out of scope
 

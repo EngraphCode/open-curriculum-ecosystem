@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { comparedIn, findingsOf, readJournals, scansIn } from './journals.js';
+import { joinFindings } from './join-findings.js';
+import { comparedIn, findingsInSections, findingsOf, readJournals, scansIn } from './journals.js';
 
 const scan = (section: string): string =>
   JSON.stringify({
@@ -40,6 +41,24 @@ describe('scansIn', () => {
       { section: 's001', kind: 'duty', finding: 'Sweep.', appliesWhen: 'always' },
     ]);
     expect(scans[1]?.first_words).toBe('Sweep. Then');
+  });
+});
+
+describe('findingsInSections', () => {
+  it('keeps the two scans of a section apart, so that the join folds what both found', () => {
+    const swept = { finding: 'Sweep.', limit: 'none stated', lead_in: 'none', quotes: ['Sweep.'] };
+    const one = { section: 's001', kind: 'duty', first_words: 'Sweep.', findings: [swept] };
+    const elsewhere = { ...one, section: 's002' };
+
+    const findings = findingsInSections([one, elsewhere, one], new Set(['s001']));
+    const joined = joinFindings({
+      text: 'Sweep.\n',
+      sections: [{ id: 's001', set: 1, ranges: [{ first: 1, last: 1 }] }],
+      findings,
+    });
+
+    expect(joined).toHaveLength(1);
+    expect(joined[0]?.alsoSaid).toHaveLength(1);
   });
 });
 

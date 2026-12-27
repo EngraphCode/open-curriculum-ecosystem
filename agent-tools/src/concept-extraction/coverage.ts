@@ -23,6 +23,13 @@ export interface Coverage<S extends Scanned> {
   readonly counted: readonly S[];
   /** The pairs with no scan that opened the section. */
   readonly notScanned: readonly string[];
+  /**
+   * The pair of each scan that did not open its section, also where another scan opened it. Such a
+   * scan adds nothing.
+   */
+  readonly notOpened: readonly string[];
+  /** How many scans `notOpened` names. */
+  readonly notOpenedScans: number;
   /** The sections in which no brief found anything. */
   readonly nothingFoundIn: readonly string[];
   /** How many pairs have more than one scan that opened the section. Their findings all count. */
@@ -61,10 +68,10 @@ export function coverageOf<S extends Scanned>(run: {
 }): Coverage<S> {
   const bodies = new Map(run.sections.map(({ id, body }) => [id, body]));
   const known = new Set(run.pairs);
-  const counted = run.scans.filter(
-    (scan) =>
-      known.has(pairOf(scan)) && wasOpened(scan.first_words, bodies.get(scan.section) ?? ''),
-  );
+  const opened = (scan: S): boolean => wasOpened(scan.first_words, bodies.get(scan.section) ?? '');
+  const ofRun = run.scans.filter((scan) => known.has(pairOf(scan)));
+  const counted = ofRun.filter(opened);
+  const notOpened = ofRun.filter((scan) => !opened(scan)).map(pairOf);
   const done = new Set(counted.map(pairOf));
   const again = new Set(counted.map(pairOf).filter((pair, i, all) => all.indexOf(pair) !== i));
   const found = new Set(
@@ -77,6 +84,8 @@ export function coverageOf<S extends Scanned>(run: {
   return {
     counted,
     notScanned: run.pairs.filter((pair) => !done.has(pair)),
+    notOpened,
+    notOpenedScans: notOpened.length,
     scannedAgain: again.size,
     nothingFoundIn: run.sections.map(({ id }) => id).filter((id) => !found.has(id)),
     emptyScans,

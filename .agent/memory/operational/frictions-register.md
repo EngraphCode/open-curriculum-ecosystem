@@ -2544,6 +2544,7 @@ commit SHA and the closing plan reference.
 - **Route**: the fleet-design rule (cost model, pilot as step 0, yield
   sample; the 2026-09-07 napkin block carries the full defect list); the
   wrap skill's workflow template carries a stage budget.
+- **Status**: decided by "Start a Fleet" in `.agent/sub-agents/roles-and-agents.md`.
 
 ### F-177 — pr-lifecycle's in-loop step-back did not fire on a prose-class PR; corrected out of band
 

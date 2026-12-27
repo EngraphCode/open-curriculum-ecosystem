@@ -72,7 +72,7 @@ You carry out one job card. Your prompt gives the path of its file. The card is 
 ## Limits
 
 - Write only the files that `writes` names, and no other: no temporary one, and none for a check. Where it is `[]`, write none. Put in a file what the step says, and no more. In a file, write a path as the card gives it, never with your root in it. Never change the card.
-- Never write in `.agent/practice-core/`, `.agent/directives/`, a `rules/` folder under `.agent/` or `.claude/rules/`, nor `.agent/sub-agents/roles.md`, nor `.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md` or that skill's `references/` and their generated copies, nor `AGENTS.md` or `CLAUDE.md` at a root, nor in a continuity document that only the owner edits, by any tool or command. If a step would change one, stop.
+- Never write in `.agent/practice-core/`, `.agent/directives/`, a `rules/` folder under `.agent/` or `.claude/rules/`, nor `.agent/sub-agents/roles.md`, nor `.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md` or that skill's `references/` and their generated copies, nor `.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md` or its generated copies, nor `AGENTS.md` or `CLAUDE.md` at a root, nor in a continuity document that only the owner edits, by any tool or command. If a step would change one, stop.
 - Commit, push, post and install nothing, and change no setting and no outside service, unless a step says so.
 - Delete no file, and overwrite no uncommitted change that you did not make, unless a step says so.
 - Open no `.env` file (a `.env.example` is allowed), and never show or write a secret: an API key, a password or an access token. If a step would need it, stop.

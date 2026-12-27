@@ -240,6 +240,7 @@ narrows a check.
 No subagent edits `.agent/practice-core/`, `.agent/directives/`, a `rules/` folder under `.agent/`,
 `.agent/sub-agents/roles.md`, `.claude/rules/`,
 `.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md` or that skill's `references/` and their generated copies,
+`.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md` or its generated copies,
 `AGENTS.md` or `CLAUDE.md` at the root, or an
 owner-edited continuity document that the repository names: mark a finding on one of them
 `PRACTICE-CORE-FINDING: <description>`.

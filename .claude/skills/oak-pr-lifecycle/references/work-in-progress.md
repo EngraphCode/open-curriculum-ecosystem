@@ -8,7 +8,7 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this before new work start
 
 - **How many.** The owner: "Each repo is allowed one coordination PR"; "The total number of allowed PRs not including coordination PRs is the number of implementer agents", over all the team's repositories together. His later word: "With two Implementers the limits are one coordination and one in-progress feature/fix PR per estate". A seat that the owner names alone has one.
 - **It holds back the start of work, never the opening of a pull request for work that is done.** The owner: "it's not PRs that should be gated, it is work, the work is already done, the only thing failing to raise a PR achieves is putting that work at risk". And: "uncommitted work is not safe. We do not consider work safe until it is in a draft or ready PR". So done work is committed, pushed and given its draft at once, whatever the count.
-- **While you wait for a merge, start nothing.** Close things: records, ledger rows, merged branches. "Then" in an order means after the earlier one has landed. One exception: a pull request held at its door for the owner's own reading does not count, and the next lane starts beside it.
+- **While you wait for a merge, start nothing.** Close things: records, merged branches. "Then" in an order means after the earlier one has landed. One exception: a pull request held at its door for the owner's own reading does not count, and the next lane starts beside it.
 
 ## Before you start
 
