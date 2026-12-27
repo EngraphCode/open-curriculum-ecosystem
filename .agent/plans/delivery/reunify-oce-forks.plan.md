@@ -144,9 +144,8 @@ of the fork's work to Oak's `main` has no plan yet. Whoever writes one takes thi
 > it and decides before the merge. Somebody signs in on the preview, against the development Clerk
 > instance, and calls a tool.
 
-Two repairs that the human engineer has agreed to are built on this fork first and travel with that
-return: a privacy change in the MCP server's logs, and new words for the answer on whether Oak
-complies with the law.
+One repair that the human engineer has agreed to is built on this fork first and travels with that
+return: a privacy change in the MCP server's logs.
 
 What there is for the criterion:
 
