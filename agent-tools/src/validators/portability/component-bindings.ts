@@ -125,9 +125,10 @@ export const COMPONENT_RULES: ComponentRules = {
   },
   'behaviours/unfinished-work': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },
   // The definitions given the tools of the browser: by name, or because they inherit every tool.
+  // Of the coordinator's two variants only the Lead has them; both read the one template.
   'behaviours/signed-in-browser': {
     carriedBy: 'only',
-    definitions: [...EDITING_SUBAGENTS, 'prose-expert'],
+    definitions: [...EDITING_SUBAGENTS, 'coordinator', 'prose-expert'],
   },
   // The coordinator goes without, since it may edit the foundational set. The runner
   // says it in its own words, since it stops there, and does not go on and report.

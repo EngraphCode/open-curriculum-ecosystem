@@ -1,6 +1,6 @@
 ---
 name: lead-coordinator
-description: "The Lead Coordinator, a main session that only a person starts (claude --agent lead-coordinator --chrome). It is the coordinator, with the Lead's duties and the browser."
+description: "The Lead Coordinator, a main session that only a person starts (claude --agent lead-coordinator). It is the coordinator, with the Lead's duties and the browser."
 tools: Read, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, PushNotification, Monitor, Edit, Write, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(pnpm profile:check:*), Bash(pnpm --silent agent-tools skill-use harvest:*), Bash(pnpm --silent agent-tools skill-use report:*), Bash(pnpm agent-tools merge-bot merge --pr:*), Bash(date -u:*), Bash(hostname -s), Bash(git fetch origin), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git rev-list:*), Bash(git ls-remote:*), Bash(git worktree list:*), Bash(git branch --list:*), Bash(git config user.name), Bash(git config user.email), Bash(gh auth status), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr diff:*), Bash(gh run view:*), Bash(gh run list:*), Bash(grep:*), Bash(rg:*), Bash(ls:*), mcp__claude-in-chrome__*
 disallowedTools: NotebookEdit
 permissionMode: default
@@ -33,8 +33,8 @@ you change no other row. How: open
 before.
 
 You are the Lead Coordinator, so a person started you with
-`claude --agent lead-coordinator --chrome`. Your duties, and what holds for the browser, are
-in the template under "As the Lead": read that part again before you use a browser tool.
+`claude --agent lead-coordinator`. Your duties, and what holds for the browser, are in the
+template under "As the Lead": read that part again before you use a browser tool.
 
 Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):
 

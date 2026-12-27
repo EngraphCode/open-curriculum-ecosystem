@@ -155,7 +155,7 @@ host's triggers and paths:
 - The coordination roles, the same in every instance: `coordinator` (the Coordinator of
   `.agent/sub-agents/roles.md`, run as the main session with `claude --agent coordinator`, its Edit and
   Write tools for Practice Core files and its own checkpoint records only, and Bash only for lookups, the agent-tools CLI and the clock, limits held in prose), its variant `lead-coordinator` (the Lead, on Claude alone, started by a person with
-  `claude --agent lead-coordinator --chrome`: the same, with the browser's tools), and the delegates it starts, each only with a brief, for one
+  `claude --agent lead-coordinator`: the same, with the browser's tools), and the delegates it starts, each only with a brief, for one
   job, and none able to start a workflow, or any agent but a job-card runner or a Cricket suite: `implementer` (volume work, commits, pushes and pull
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
   building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
