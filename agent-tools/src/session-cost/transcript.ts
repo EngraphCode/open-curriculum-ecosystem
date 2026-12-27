@@ -1,5 +1,5 @@
 /**
- * One transcript of the platform: the named fields that a count needs, and nothing of its text.
+ * One transcript of the platform: the named fields that a count needs.
  *
  * @packageDocumentation
  */
@@ -12,6 +12,7 @@ import { z } from 'zod';
 import { errorCodeOf } from '../core/error-code.js';
 import { parseJsonLine } from '../core/parse-json-line.js';
 import type { SkillUseFileSystem } from '../skill-use/file-system.js';
+import { toolCallsIn, toolResultsIn, type ToolCall, type ToolResult } from './tool-calls.js';
 import { platformName, time, usage, usedBy, type Used } from './usage.js';
 
 interface Placed {
@@ -29,12 +30,14 @@ export type Row =
       readonly key: string;
       /** None where the row gives no usage. */
       readonly used: Used | undefined;
+      readonly tools: readonly ToolCall[];
     })
   | (Placed & {
       readonly kind: 'user';
       readonly isMeta: boolean;
-      /** The size of its text, in Unicode code points. */
-      readonly characters: number;
+      /** Its text, which is searched and never printed. */
+      readonly text: string;
+      readonly results: readonly ToolResult[];
       /** The agent whose start or end it tells of. A teammate, which is a session, is none. */
       readonly agent: string | undefined;
     })
@@ -61,7 +64,12 @@ const assistantRow = z
   .object({
     ...placed,
     requestId: z.string().nullish(),
-    message: z.object({ id: z.string(), model: platformName, usage: usage.nullish() }),
+    message: z.object({
+      id: z.string(),
+      model: platformName,
+      usage: usage.nullish(),
+      content: z.unknown().optional(),
+    }),
   })
   .transform((row): Row => {
     const { id, model, usage: given } = row.message;
@@ -72,10 +80,11 @@ const assistantRow = z
           ...placeOf(row),
           key: `${id} ${row.requestId ?? ''}`,
           used: usedBy(model, given),
+          tools: toolCallsIn(row.message.content),
         };
   });
 
-const blocks = z.array(z.object({ type: z.string(), text: z.string().optional() }));
+const blocks = z.array(z.looseObject({ type: z.string(), text: z.string().optional() }));
 
 const userRow = z
   .object({
@@ -89,14 +98,20 @@ const userRow = z
   })
   .transform((row): Row => {
     const { content } = row.message;
-    const texts =
+    const text =
       typeof content === 'string'
-        ? [content]
-        : content.filter(({ type }) => type === 'text').map(({ text }) => text ?? '');
-    const characters = texts.reduce((sum, text) => sum + [...text].length, 0);
+        ? content
+        : content.flatMap((block) => (block.type === 'text' ? (block.text ?? '') : [])).join('');
     const told = row.toolUseResult;
     const agent = told?.status === 'teammate_spawned' ? undefined : told?.agentId;
-    return { kind: 'user', ...placeOf(row), isMeta: row.isMeta === true, characters, agent };
+    return {
+      kind: 'user',
+      ...placeOf(row),
+      isMeta: row.isMeta === true,
+      text,
+      results: toolResultsIn(content),
+      agent,
+    };
   });
 
 const cutRow = z.object(placed).transform((row): Row => ({ kind: 'cut', ...placeOf(row) }));
