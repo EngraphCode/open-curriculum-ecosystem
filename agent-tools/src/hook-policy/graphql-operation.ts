@@ -5,8 +5,14 @@
  * @packageDocumentation
  */
 
-/** Text that names nothing: a comment, a block string, a string. */
-const IGNORED = /#[^\n]*|"""[^]*?(?:"""|$)|"(?:\\.|[^"\\\n])*"?/gu;
+const COMMENT = /#[^\n\r]*/u;
+const BLOCK_STRING = /"""(?:\\"""|[^])*?(?:"""|$)/u;
+const STRING = /"(?:\\.|[^"\\\n])*"?/u;
+/** Text that names nothing: whichever of the three begins first is read to its end. */
+const IGNORED = new RegExp(
+  [COMMENT, BLOCK_STRING, STRING].map(({ source }) => source).join('|'),
+  'gu',
+);
 /** One token: a spread, a name with its `$` or `@`, or one other character. */
 const TOKEN = /\.\.\.|[$@]?\w+|[^\s,]/gu;
 const OPENERS = '{([';
