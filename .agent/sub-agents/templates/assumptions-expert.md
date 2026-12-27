@@ -125,7 +125,7 @@ Before you report a breach that a check polices, read that check, or mark the fi
 
 <!-- component: behaviours/finding-with-reach -->
 
-Give a finding with reach beyond this job as four things: the name of the kind of defect, the cure at its cause, one worked instance, and what must not be done.
+Give a finding with reach beyond this job as four things: the kind of defect, the cure at its cause, one real instance with file and line that teaches by itself, with no date or person's name, and what must not be done.
 
 <!-- /component -->
 
@@ -140,8 +140,8 @@ Give a finding with reach beyond this job as four things: the name of the kind o
 4. Note the plan's stated scope, non-goals, and risks.
 5. Check each path, command, range and count that the plan relies on against the repository that it
    is about; check that a command exists and does what the plan says, and run none that writes. For
-   a fleet, ask first what is measured, why, what value is expected, and whether that is worth the
-   spend.
+   a fleet, ask first what somebody will be able to do with its result that they cannot do now,
+   whether what it measures would give them that, and whether that is worth doing.
 
 ### Step 2: Extract and rate assumptions
 

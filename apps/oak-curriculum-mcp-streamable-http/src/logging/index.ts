@@ -16,6 +16,7 @@ import {
 } from '@oaknational/observability';
 import type { Response, ErrorRequestHandler } from 'express';
 
+import { readErrorStatus } from '../error-status.js';
 import type { RuntimeConfig } from '../runtime-config.js';
 
 interface HttpLoggingLocals {
@@ -138,7 +139,7 @@ function buildErrorLogContext(
     durationMs: duration?.ms,
     method,
     path: requestPath,
-    statusCode: statusCode || 500,
+    statusCode,
   };
 }
 
@@ -146,7 +147,9 @@ function buildErrorLogContext(
  * Creates an enriched error logging middleware for Express.
  *
  * Captures errors, enriches them with correlation IDs, timing information,
- * and request context, then logs them with full debugging information.
+ * and request context, then logs them with full debugging information. The
+ * status logged is the one that was sent, or the error's own (`readErrorStatus`)
+ * where no headers are sent yet.
  *
  * @param logger - Logger instance for error logging
  * @returns Express error request handler middleware
@@ -174,7 +177,7 @@ export function createEnrichedErrorLogger(
       duration,
       req.method,
       req.path,
-      res.statusCode,
+      res.headersSent ? res.statusCode : readErrorStatus(err),
     );
 
     observability?.captureHandledError(err, logContext);

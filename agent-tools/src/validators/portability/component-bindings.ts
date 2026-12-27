@@ -38,6 +38,10 @@ const EDITING_SUBAGENTS = ['builder', 'implementer', 'planner'];
 
 /** The definitions that carry none of the texts below, save where a rule names one. */
 const CLOSED_TASKS = [
+  'concept-comparer',
+  'concept-judge',
+  'concept-reader',
+  'concept-scanner',
   'corpus-mapper',
   'corpus-meta',
   'corpus-reducer',
@@ -79,6 +83,10 @@ export const COMPONENT_RULES: ComponentRules = {
   'behaviours/own-worktree-and-proof': {
     carriedBy: 'only',
     definitions: ['builder', 'implementer'],
+  },
+  'behaviours/working-from-outside-a-worktree': {
+    carriedBy: 'only',
+    definitions: EDITING_SUBAGENTS,
   },
   'behaviours/evidence-of-a-finding': {
     carriedBy: 'only',

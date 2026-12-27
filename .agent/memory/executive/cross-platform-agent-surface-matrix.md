@@ -67,7 +67,7 @@ state and sensitive details.
 | -------------- | ------------------------------------------------------ | ---------------------------------------------------- | -------------------------------------------------------- | ---------------------- |
 | **Skills**     | `.claude/skills/`                                      | `.agents/skills/` exists; acceptance target above    | `.agents/skills/oak-*/` loaded as native Codex skills    | `.agents/skills/`      |
 | **Commands**   | workflows use `.claude/skills/` | workflows use `.agents/skills/` | built-in slash commands; repo workflows use skills | repo workflows use `.agents/skills/oak-*/` |
-| **Rules**      | `.claude/rules/`                                       | full canonical rule chain via `AGENT.md`; supplemental modular projection target | entry-point chain; project exec-policy rules in `.codex/rules/` allow the landing commands | `.agents/rules/`       |
+| **Rules**      | none: the rule files have been removed                 | full canonical rule chain via `AGENT.md`; supplemental modular projection target | entry-point chain; project exec-policy rules in `.codex/rules/` allow the landing commands | none                   |
 | **Sub-agents** | `.claude/agents/`                                      | native custom agents documented; repo target unwired | `.codex/config.toml` → `.codex/agents/*.toml`             | unsupported            |
 | **Hooks**      | `.claude/settings.json` (tracked soft `SessionStart` identity, `PreToolUse` guards, and a never-blocking `PreCompact` observer) | native hooks documented; Copilot-only adapters target unwired; content policy uses inherited activation | tracked project `SessionStart`; no `PreToolUse` guard | unsupported |
 | **MCP**        | user-local / MCP config                                | repository config documented; tracked projection target | two tracked project servers in `.codex/config.toml`       | `.agents/mcp_config.json` target |
@@ -341,11 +341,8 @@ contract: re-read it against the running CLI before a design rests on it.
 
 ## Notes
 
-- `.agents/skills/` and `.agents/rules/` are portable skill/command and
-  rule-adapter layers, not evidence for blanket `.agents/` parity with
-  every platform-native surface.
+- `.agents/skills/` is a portable skill/command layer, not evidence for
+  blanket `.agents/` parity with every platform-native surface.
 - Other standards-compliant harnesses load the repo's portable skills from
-  `.agents/skills/`. The files under `.agents/rules/` are rule wrappers, not
-  skills, and are not treated as a native auto-scan surface here unless a
-  future verification proves that behaviour. Directory contents and
+  `.agents/skills/`. Directory contents and
   `pnpm portability:check`, rather than frozen counts here, are authoritative.

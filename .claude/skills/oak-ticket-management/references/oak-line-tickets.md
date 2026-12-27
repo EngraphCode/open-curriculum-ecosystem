@@ -1,6 +1,7 @@
 # Tickets on Oak's line
 
-Read this before you write on Oak's tracker, and only where the entry page, `CLAUDE.md` or `AGENTS.md`, leaves it open to us.
+Read this before you write on Oak's tracker, and only where the instructions that this computer gives you at the start
+say that it is open to us.
 It holds nothing for the Engraph fork, where no ticket is made.
 
 - **Work of a delivery lane opens with its ticket,** made before the work starts, whatever its pull request changes, doctrine

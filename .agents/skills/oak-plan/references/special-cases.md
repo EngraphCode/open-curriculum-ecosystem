@@ -8,6 +8,7 @@ Put these questions to the plan. A record against the owner's standing word once
 
 - Is each thing that it records as decided in line with the owner's standing word?
 - Does a standing limit forbid it? The author asks, and the reviewer again, before it is called complete. A plan is never looser than the policy that it cites, at any step.
+- Could the work, or what a later decision adds to it, reach the project's limit for asking about spending? Say so in the plan: the owner decides before it starts.
 - Does each proof show our own behaviour, and not that a vendor's product works or that a setting is set?
 - Does each outcome name a signal that can be seen? If nothing exists to see it, say so, and simulate nothing.
 - Will the hooks, CI, lint and the test runner find each new file under its name and in its place?

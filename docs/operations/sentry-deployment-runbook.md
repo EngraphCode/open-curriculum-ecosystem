@@ -390,6 +390,8 @@ the process:
 - Keys in `FULLY_REDACTED_KEYS` (tokens, secrets, API keys, DSN,
   cookies, authorisation headers)
 - URL username/password credentials
+- E-mail addresses, each replaced with `[redacted-email]` (search the logs for
+  `redacted-email`, without the brackets, to find each place)
 - `/mcp` request payloads (method + route metadata retained; other fields
   deny-list-masked)
 - Sentry breadcrumbs for MCP routes (method + route retained)

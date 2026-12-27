@@ -1,0 +1,29 @@
+{
+  "trigger-01-fires.with.1": [
+    "oak-experiment"
+  ],
+  "trigger-02-fires.with.1": [
+    "oak-experiment"
+  ],
+  "trigger-03-fires.with.1": [
+    "oak-experiment"
+  ],
+  "trigger-04-fires.with.1": [
+    "oak-experiment"
+  ],
+  "trigger-05-fires.with.1": [
+    "oak-experiment"
+  ],
+  "trigger-06-silent.with.1": [
+    "oak-structured-inquiry"
+  ],
+  "trigger-07-silent.with.1": [
+    "oak-experiment"
+  ],
+  "trigger-08-silent.with.1": [
+    "oak-commit-and-push"
+  ],
+  "trigger-09-silent.with.1": [
+    "oak-pr-lifecycle"
+  ]
+}

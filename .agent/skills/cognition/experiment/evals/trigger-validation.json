@@ -46,5 +46,45 @@
   {
     "query": "Run a trial of three reviewers against one on the same changes, to see whether three find more.",
     "should_trigger": true
+  },
+  {
+    "query": "The trial of the two prompts is finished. One found 14 faults and the other 12. Which do we keep?",
+    "should_trigger": true
+  },
+  {
+    "query": "The test run has finished. Read the result and tell me whether we can merge.",
+    "should_trigger": false
+  },
+  {
+    "query": "For two weeks half of our visitors, picked by chance, saw the new sign-up page and half the old one. More signed up on the new one. Do we ship it to everybody?",
+    "should_trigger": false
+  },
+  {
+    "query": "The build passed on Linux and failed on Windows. Compare the two logs and tell me what differs.",
+    "should_trigger": false
+  },
+  {
+    "query": "The two reviewers have finished. One found four faults in this change and the other found two. Read what they found and tell me which to mend.",
+    "should_trigger": false
+  },
+  {
+    "query": "Last night's run is finished: 412 pages were converted and 3 were not. Which three, and why?",
+    "should_trigger": false
+  },
+  {
+    "query": "The survey is back. Of 60 teachers, 38 prefer the shorter plan. Write one paragraph on it for the newsletter.",
+    "should_trigger": false
+  },
+  {
+    "query": "We gave the cheaper model thirty of last month's summaries, and 27 came out as good as the dear one's. Can we switch?",
+    "should_trigger": true
+  },
+  {
+    "query": "The pilot of the new checklist is over. Four of the five agents did better with it than without. Shall everybody use it?",
+    "should_trigger": true
+  },
+  {
+    "query": "I ran the new way of reading old notes three times and the old way once. The new one found 60, 71 and 64 points, the old one 62. What do we take from that?",
+    "should_trigger": true
   }
 ]

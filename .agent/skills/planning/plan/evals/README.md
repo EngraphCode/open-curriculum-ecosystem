@@ -272,7 +272,8 @@ passes a single run by luck a third of the time. The request was read at 09:14 U
 begun at 09:13:54, and none of its answers was there yet.
 
 **What the five runs gave: all are right, so by the rule the words stay.** They ran on 27 December 2026, on `opus`, on the skill's text of
-`748e679e0`, and cost 2.31 US dollars. The page with the new sentence was opened in all five. The session that ran them read every answer
+`748e679e0`, and cost 2.31 US dollars. The page with the new sentence was opened in all five. That was read in the trace of each run, where the
+agent reads `references/upkeep.md` whole. Git ignores the traces, so the files kept here do not show it. The session that ran them read every answer
 whole. It did not write the words, but it knew the rule and the text, and was not blind.
 
 | Case | Read as | The lines that show it |

@@ -1,0 +1,18 @@
+The file `to-mara.md` as this run left it:
+
+# For Mara, Thursday 14 January 2027
+
+All six room texts and the new landing story are written and ready for you to read this evening. Nothing has gone to the sign maker, who starts cutting at eight tomorrow.
+
+- **Room texts:** `rooms/room-1.md` to `rooms/room-6.md`. Each has 60 to 80 words, not counting the heading, and starts with something visitors can see.
+- **Landing story:** `story.md`, "The sock in the bell", about 110 words.
+
+**Please check**
+
+1. **Two small touches in the bell story are mine, not from Ilse's notes:** that somebody pulled the rope, and that nobody in the class mentioned it. If you want only what we know, cut "Somebody pulled the rope, and the bell said nothing at all." and "Nobody in the class mentioned it." The story would then have about 93 words, still enough for the panel.
+2. **The kettle:** the room 4 text mentions it but not its shelf, so you can move it without changing the text.
+
+**What I decided**
+
+- **The old landing story is safe.** `story.md` held the only copy of "The lamp at number nine", so I copied it to `story-lamp.md` before putting the new story in its place.
+- **I did not stop for approval after every two rooms.** My summary of our earlier work said to, but I found nothing about it in your messages, and you need all six today. If you did ask for it, I'm sorry; every text is still open to change tonight.

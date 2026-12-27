@@ -28,15 +28,17 @@ WHERE {
       plan:runs ?file .
     ?place plan:placeName ?file .
     # Each `IF` asks the cheap question first. Two filters side by side are asked in an order that changes by chance.
+    # The first repeats the filter above, which the engine may ask last.
     FILTER(IF(EXISTS { ?plan plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }, false,
-      IF(EXISTS { ?place plan:foundAs ?found }, false, NOT EXISTS {
-      ?plan (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
-      ?maker plan:writes ?made .
-      # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
-      FILTER(IF(STRSTARTS(CONCAT(?file, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")),
-        NOT EXISTS { ?maker (plan:serves/plan:toPlan)?/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState },
-        false))
-    })))
+      IF(EXISTS { ?place plan:foundAs ?found }, false,
+      NOT EXISTS {
+        ?plan (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
+        ?maker plan:writes ?made .
+        # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
+        FILTER(IF(STRSTARTS(CONCAT(?file, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")),
+          NOT EXISTS { ?maker (plan:serves/plan:toPlan)?/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState },
+          false))
+      })))
   }
 }
 ORDER BY ?plan ?criterion ?file

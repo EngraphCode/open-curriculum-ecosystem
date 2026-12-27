@@ -69,11 +69,11 @@ push. When a foreign index lock appears in the coordination worktree, read
     `pnpm --silent agent-tools coordination fold-clock --pr <fold PR>`
     prints one line (the ready-mark, checks green on the same required
     contexts the door reads, each vendor round, the merge, every interval in
-    minutes from the ready-mark); paste it into the fold's
-    review-cost ledger row's Notes (a seat's reading of the push gate was
-    wrong by three times, the retrospective of 2026-10-10; the owner's bound
-    on a fold is ten minutes of wall time, his word of that day). The ledger row
-    goes with the seat's next records, on the branch of its work. A
+    minutes from the ready-mark). A seat's reading of the push gate was
+    wrong by three times (the retrospective of 2026-10-10). The owner's bound
+    on a fold is ten minutes of wall time, his word of that day: where the fold
+    passed it, put the line in the field notes with what held the fold up, in
+    the seat's next records, on the branch of its work. A
     broadcast filled from a template by substitution is re-read whole
     before posting, not only at its placeholders; a template keeps every
     sentence that was true when it was written ("one review round" survived

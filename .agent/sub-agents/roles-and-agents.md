@@ -108,52 +108,58 @@ Practice change.
 
 ### Start a Fleet
 
-A fleet is several agents started for one question, by hand or by a workflow. About thirteen million tokens once went on
-a survey whose worth nobody had asked about.
+A fleet is several agents started for one question, by hand or by a workflow. One once ran a
+long survey whose worth nobody had asked about.
 
-1. **Write why before how,** in one short block and before any spend above the trivial: what is measured, why, what
-   value you expect, and the end that the human engineer wants, in one sentence. Say it again at each boundary, held
-   against the words of the first request, and have somebody outside the fleet read it. This holds for a ceremony, a
-   queue or a mechanism as for a fleet. What the engineer intends is looked up in the records or asked, and never
-   found out by a fleet: many agents guess alike, and their agreement decides nothing.
+1. **Say why before how,** in a few words: what will somebody be able to do afterwards that they cannot do now? Go ahead,
+   change the work or leave it on that ground. Ask again at each boundary, held against the words of the first request,
+   and have somebody outside the fleet read the answer. This holds for a ceremony, a queue or a mechanism as for a fleet.
+   What the engineer intends is looked up in the records or asked, and never found out by a fleet: many agents guess
+   alike, and their agreement decides nothing.
 2. **Read three to five units yourself** before you build an instrument for all of them. If a fleet is still warranted,
    prefer a few agents with sharp questions to many with broad ones, and put cheap checks together as a list for one
    agent; the several judges that a drop for good needs stay. Name the model and the effort of each, as "When You Start
    Several Agents" in `templates/coordinator.md` says.
-3. **Write the script, then run one agent for each phase and measure it.** This pilot comes before a fleet of any size,
-   on any platform. Multiply by the number of agents in the phase, and price what each agent reads.
-   - Give input, cache writes, cache reads and output each by itself, summed over every turn, with the number of turns,
-     from the run's record. The figure shown when an agent stops is only its last context.
-   - A resumed run and an added phase are priced afresh, and each brief carries its own estimate.
-   - Size each share in tokens (bytes divided by four), at about 8,000 each, and count each tool result once for every
-     turn that follows it, since all of it is sent again.
+3. **Write the script, then run one agent for each phase and read what comes back.** This pilot comes before a fleet of any
+   size, on any platform. If its answers would not let anybody do what step 1 says, change the design or stop.
+   - Give each agent a share that it can read with care.
    - Where agents search for each item, name in the brief the search command, the most to read for each item and the
-     largest result, from what the pilot measured. A limit on the number of calls does not limit what a call returns.
-   - Put a ceiling in the script, as a check before each spend, and name who watches the estimate. The harness's own
-     `budget` counts output only, and is not that ceiling.
-4. **Have the design read before the human engineer, or whoever holds the work, prices it.** A fault in the design is
-   paid for by every agent in the fleet.
-   - **A fleet that is estimated to cost more than the reading of its design has three to six readers,** both priced from
-     the pilot. They are chosen by substance: always `assumptions-expert` and one who challenges the frame, and others as
-     the design asks, such as for architecture, test method or the script's mechanics. From 100 dollars, a step back comes
-     first.
-   - **A repeat of a form that ran without a fault, or a fleet that costs less than the reading, needs none.**
-   - They start from step 1's block, and only then look at the instrument.
+     largest result. A limit on the number of calls does not limit what a call returns.
+   - Put an end in the script that stops the run by itself: the ceiling where one was set for the work, everything
+     counted, or else a number of agents or a time. A ceiling is checked before each spend. The harness's own `budget`
+     counts output only, and is not that ceiling.
+   - **Before the run starts, look up the project's limit for asking.** Where none is written, the run is the human
+     engineer's to decide, whatever its size (`roles.md` §Owner). Then ask whether the whole could come near 100 dollars,
+     that limit, or a ceiling set for the work: many agents, the top model, or hours of work. If plainly not, go on, and
+     write no figure. If it could, make one rough sum for that decision alone: what the pilot's agents used, over all
+     their turns and from the run's record (the figure shown when an agent stops is only its last context), times the
+     number of agents, with your own session. From 100 dollars a step back comes first. What reaches the project's limit
+     is the human engineer's to decide before the run starts.
+4. **Have the design read before the human engineer, or whoever holds the work, says go.** A fault in the design is
+   repeated by every agent in the fleet.
+   - **A fleet that is plainly more work than the reading of its design has three to six readers.** They are chosen by
+     substance: always `assumptions-expert` and one who challenges the frame, and others as the design asks, such as for
+     architecture, test method or the script's mechanics.
+   - **A repeat of a form that ran without a fault, or a fleet smaller than the reading, needs none.** In doubt, it has them.
+   - They start from the answer to step 1, and only then look at the instrument.
    - The readers check the plan's facts in the real environment. Whether an agent can start agents on this harness and
      version is proved by one call.
-   - Cure or refute each serious finding, and show findings, cures and estimate together. The committed design is then
+   - Cure or refute each serious finding, and show findings and cures together. The committed design is then
      the specification.
    - Where the fleet is an experiment, its design is reviewed and signed, as step 4 of the skill `experiment` says, before
      any agent runs, a pilot included.
 5. **Before launch, name in each prompt the kinds of command that wait for a yes, such as recursive deletes and network
    writes, and forbid them: nobody can answer the prompt.** One such call held a run of fifteen agents at the last one.
 6. **Launch in separate runs that save their output,** on a named commit, and move results by script. The record of the
-   launch holds the estimate, the pilot, the hand sample, the tiers and the ceiling.
+   launch holds the answer to step 1, what the pilot showed, the hand sample, the tiers, and the ceiling
+   where one was set.
 7. **How the computer sleeps is the human engineer's to set.** On a Mac, each run of a fleet or a workflow goes under
    `caffeinate -dims`, started and stopped with that run: a computer that sleeps ends every monitor in the middle. No
    agent changes a power setting.
-8. **At the estimate, start no further agent** until whoever priced it has decided. At the ceiling the run ends.
-9. **Report at the end** tokens, calls, mean and largest, and say how much was left out.
+8. **At its ceiling, or the other end that the script sets, the run ends.** Before more is started, an added
+   phase or a resumed run included, ask step 1 again of what is left, and step 3's question about limits of the whole,
+   with what is already used. Never split work to stay below a limit.
+9. **Report at the end** what somebody can now do that they could not do before, and what was left out.
 
 ### Add or Change a Role
 

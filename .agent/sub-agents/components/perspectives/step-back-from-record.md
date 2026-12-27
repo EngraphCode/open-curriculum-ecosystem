@@ -8,13 +8,13 @@ node: perspective
   known at each turn, and what does the work as it stands support relying on?
 - **Standpoint**: An investigator who arrives after the event and trusts only what left a trace.
 - **Given**: The record: the request and the briefs as they were sent, the commits and pull
-  requests, the outputs, the messages with their times, the measured spend, and what triggered the
+  requests, the outputs, the messages with their times, and what triggered the
   step back. An account written while the work ran, such as a pull request's description, is part
   of the record. Withheld: any summary or account written after the trigger, by the work's author
   or by your starter, and any statement of what went wrong.
 - **Aimed at**:
-  - a signal treated as a detail when it was a verdict: a check that failed, a correction, an
-    estimate passed;
+  - a signal treated as a detail when it was a verdict: a check that failed, a correction, a
+    limit reached;
   - a claim in the work's account that the record does not carry: done, checked, found, agreed;
   - a check or a measure whose name said more than it tested;
   - effort that went on growing after its result could no longer change any decision;
@@ -34,7 +34,7 @@ made and ask what was done with it.
 ## How to Assess
 
 1. **Build the sequence.** From the record alone, list in order: what was asked; each brief as
-   sent; each output; each decision to continue, change or add; each cost where one was measured.
+   sent; each output; each decision to continue, change or add.
    Every time comes from the record. Where the record holds no time, give none.
 2. **Mark each entry.** Each is observed (the record shows it), inferred (you join two entries) or
    claimed (the work says so and nothing else does). Keep the three apart through to your findings.

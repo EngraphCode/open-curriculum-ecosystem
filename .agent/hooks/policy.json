@@ -375,7 +375,7 @@
           "pattern": "gh <write to a closed repository>",
           "match": "gh-closed-write",
           "concept": "closed-repository-write",
-          "citation": "AGENTS.md",
+          "citation": ".agent/skills/inter-practice-collaboration/references/upstream-repository.md",
           "reappraisal": "This command would write to a repository that this clone closes for writes, because its surfaces belong to somebody else. To write to this clone's own repository, name it, `--repo <owner>/<name>`, or run `pnpm agent-tools merge-bot pull-request <verb>` (open, comment, reply, resolve, ready, close, request-review). Where the command names no repository, `gh` can take the closed one from the clone's remotes, so name the one you mean. A listed read of it passes here, such as `gh pr view <n> --repo <owner>/<name>`; the page cited below says who may read there. A write there is the owner's to allow: report what you would have written, and go on with the rest. The human engineer lifts it, in `.github/closed-repositories.json` at the clone's primary checkout."
         },
         {
@@ -400,9 +400,14 @@
           ".agent/reference/comms-watch-mechanism.md",
           ".claude/rules/",
           ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
-          ".agent/skills/change-custody/commit-and-push/references/"
+          ".agent/skills/change-custody/commit-and-push/references/",
+          ".claude/skills/oak-commit-and-push/",
+          ".agents/skills/oak-commit-and-push/",
+          ".agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md",
+          ".claude/skills/oak-set-up-worktree-lane/references/leaving-a-worktree.md",
+          ".agents/skills/oak-set-up-worktree-lane/references/leaving-a-worktree.md"
         ],
-        "message": "It is one of the texts that steer every agent, and only the Coordinator or, where none runs, a solo session with the owner's permission changes them, because a subagent sees one slice of the work. Leave the file as it is. If it is wrong, missing something or out of date, say so in your final report on a line of its own: `PRACTICE-CORE-FINDING: <what is wrong, and the words you propose>`. If your task needs this change, hand it to the Coordinator, who makes it in your worktree, and go on with the rest. Rendering and committing the Coordinator's own edit is allowed.",
+        "message": "It is one of the texts that steer every agent, and only the Coordinator or, where none runs, a solo session with the owner's permission changes them, because a subagent sees one slice of the work. Leave the file as it is. If it is wrong, missing something or out of date, say so in your final report on a line of its own: `PRACTICE-CORE-FINDING: <what is wrong, and the words you propose>`. If your task needs this change, hand it to the Coordinator, who makes it in your worktree, and go on with the rest. For the page on leaving a worktree (`leaving-a-worktree.md` of `set-up-worktree-lane`) and its copies, hand it to the Coordinator, who takes it to the Lead. Rendering and committing the Coordinator's own edit is allowed.",
         "citation": "PDR-003"
       },
       "blocked_patterns": ["-- jc:", "-- JC:"],
@@ -490,7 +495,8 @@
             "principles.md",
             "testing-strategy.md",
             ".agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md",
-            ".agent/skills/change-custody/commit-and-push/references/"
+            ".agent/skills/change-custody/commit-and-push/references/",
+            ".agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md"
           ],
           "exclude_paths": ["provenance.yml", "archive/", "fixtures/", "/tests/", ".test.ts"],
           "excludes_inline_code": true,

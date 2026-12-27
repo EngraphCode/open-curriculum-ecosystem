@@ -24,7 +24,7 @@ WHERE {
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT(
     "This delivery plan is `", REPLACE(STR(?now), "^.*#", ""), "`, and one that comes before it in the order of their strategic plan is still `", REPLACE(STR(?then), "^.*#", ""), "`: ", STR(?earlier),
-    ". Put the `state` of this one back to what it was, or, where the main branch does not have this one as started, make this one `named`, and take up that one first.",
+    ". Put the `state` of this one back to what it was, or, where the main branch does not have this one as started, make this one `named` and take out its `checkpoints`, its `stages` and its work plans, and take up that one first.",
     IF(?then = plan:written, " This one starts when that one is `done` or `stopped`, and may be `written` once that one is `live`.", ""),
-    " Where the main branch already has this one as started, give that one a later `place` instead. Where this one truly has to come first, change the `place` of each: an agreed plan then needs a new yes. Where that one is no longer wanted, take its file out, with the reason in a decision record: as `stopped` it would count against the `appetite`. If the human engineer agreed to it, ask them first, and with their new agreement make it `stopped`.") AS ?message)
+    " Where the main branch already has this one as started, give that one a free `place` after this one instead. Where this one truly has to come first, change the `place` of each. Either way, an agreed plan whose `place` changes needs a new yes. Where that one is no longer wanted, take its file out, with the reason in a decision record: as `stopped` it would count against the `appetite`. If the human engineer agreed to it, ask them first, and with their new agreement make it `stopped`.") AS ?message)
 }

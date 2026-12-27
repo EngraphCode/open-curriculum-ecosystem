@@ -48,7 +48,7 @@ Only add. Append the waypoint and commit ids to the thread record. Tell any live
 3. **Run the [session handoff](../../../.agent/skills/checkpoint/references/session-handoff.md),** read in full.
 4. **Consolidate** with [`graduate`](../../../.agent/skills/knowledge/graduate/SKILL-CANONICAL.md) if the handoff's step 9 or 10 says so.
 5. **If the arc's cost, length or shape surprised anyone,** offer the owner a [`retrospective`](../../../.agent/skills/cognition/retrospective/SKILL-CANONICAL.md). Give each graduation its PDR-130 prediction line.
-6. **For each pull request you touched,** run `pnpm agent-tools review-cost survey --since <YYYY-MM-DD>` and add a row to `.agent/memory/operational/review-cost-ledger.md`: its numbers, the round where the loop should have stopped, and whether the gate agreed. With no gate, report that round.
+6. **Where a review went on after it had stopped being useful, or the gate held a push wrongly or let a useless one through,** say so in the field notes: where it should have ended, and what showed it.
 
    6a. **Record skill use:** `pnpm --silent agent-tools skill-use harvest`, then `pnpm --silent agent-tools skill-use report --session "$CLAUDE_CODE_SESSION_ID"` (no id: say so). Report a missing `checkpoint` row: the harvest is broken. By [`skill-use-evidence.md`](../../../.agent/skills/references/skill-use-evidence.md#reading-a-line), report each `text not read` only after checking whether the session opened what the skill points to; then judge the uses, and name any skill you lacked (§Judging effect).
 7. **Scan the scan,** and write what you find in the field notes.

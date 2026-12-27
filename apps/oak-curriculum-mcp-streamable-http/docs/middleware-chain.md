@@ -58,9 +58,22 @@ For any incoming HTTP request, middleware executes in this order, until one of t
    ↓
    [For any path with no route, GET / among them:]
    16. Not-found refusal (404 JSON)
-
-If a step raises an error, the error handlers run. They are registered last.
 ```
+
+If a step raises an error, the error handlers run. They are registered last:
+
+1. Sentry's handler, which reports a 5xx (when Sentry is on).
+2. The enriched error logger, which logs the error, sends it to Sentry whatever
+   its status, a 4xx included (when Sentry is on), and sets `X-Correlation-ID`.
+3. The last error handler (`app/last-error-handler.ts`), which answers with the
+   error's own status where it is from 400 to 599, else 500, and
+   `{"error":"<the status's standard phrase>"}`.
+   It passes nothing on, so the logger is the one place that writes an error.
+   If the response had already begun, it cuts the connection.
+
+A JSON body that cannot be parsed is reported by its type and status alone:
+the parser (`app/json-body-parser.ts`) passes on an error that holds no text of
+the body.
 
 ### Host header validation
 
@@ -258,7 +271,7 @@ not-found refusal (`app/not-found.ts`) answers `404` with `{"error":"Not found"}
 | mcpAuthClerk                  | Auth     | Validates OAuth tokens                                       | Yes (if invalid)         | req.auth            |
 | MCP Request Handler           | MCP      | Handles MCP requests                                         | Yes                      | -                   |
 | Not-found refusal             | Routing  | Answers unmatched paths with 404                             | Yes                      | -                   |
-| Error handlers                | Base     | Report and log errors with context                           | No                       | -                   |
+| Error handlers                | Base     | Report and log errors with context, then answer              | Yes                      | headers             |
 
 **Terminates?** = Whether the middleware sends a response and ends the request lifecycle
 
@@ -368,7 +381,7 @@ The diagram leaves out the 403 answers described in
 8. **Phase 8**: Finalisation (`finalizeApp`)
    - Diagnostic route, when `TEST_ERROR_SECRET` is set
    - Not-found refusal
-   - Error handlers (Sentry, then the error logger)
+   - Error handlers (Sentry, then the error logger, then the last handler, which answers)
 
 ### Execution Order (at runtime)
 

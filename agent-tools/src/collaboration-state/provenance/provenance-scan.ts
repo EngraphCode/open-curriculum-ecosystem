@@ -8,8 +8,8 @@
  *
  * - **known events** — 8-hex id prefixes of the files in `comms/` plus
  *   `comms-archive/` (so a re-run after a partial move still recognises events);
- * - **cited events** — 8-hex tokens in permanent records (ADRs / PDRs / patterns,
- *   the ADR-199 default scope) intersected with the known set, dropping
+ * - **cited events** — 8-hex tokens in permanent records (by default the folders of
+ *   `PERMANENT_RECORD_ROOTS`) intersected with the known set, dropping
  *   coincidental tokens and full-length git SHAs;
  * - **covered events** — events whose provenance survives a clean checkout, read
  *   from the git-tracked digest `.agent/reference/comms-cited-events.md`.
@@ -95,7 +95,7 @@ export interface ProvenanceScanIo {
 export interface ProvenanceCheckRequest {
   /** Directories whose filenames define the known-event set (`comms/`, `comms-archive/`). */
   readonly eventDirs: readonly string[];
-  /** Permanent-record roots scanned for citations (ADRs / PDRs / patterns by default). */
+  /** Permanent-record roots scanned for citations (`PERMANENT_RECORD_ROOTS` by default). */
   readonly docRoots: readonly string[];
   /** Path to the git-tracked cited-events digest (the coverage ledger). */
   readonly digestPath: string;

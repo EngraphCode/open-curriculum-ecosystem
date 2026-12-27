@@ -746,6 +746,18 @@
         [
           {
             "in": "example/work-plans/list.md",
+            "from": "{{the page that the list writes}}",
+            "to": "  - example/new/\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "title: Put up the sign\n",
+            "to": "title: Put up the sign\ndocuments:\n  - id: {new1}\n    path: example/new/page.md\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
             "from": "{{the title of the list}}",
             "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/shelf/list.md\n"
           }
