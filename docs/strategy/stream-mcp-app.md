@@ -2,7 +2,7 @@
 title: 'Strategy — Stream: the MCP app (teachers)'
 type: strategy
 status: active
-last_updated: 2026-09-03
+last_updated: 2026-12-27
 governed_by:
   - docs/strategy/README.md
 ---
@@ -17,7 +17,7 @@ AI assistants; the channels reinforce rather than compete, and AI has a place in
 This repository delivers the AI-assistant channel — a [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) (MCP) [app](https://modelcontextprotocol.io/extensions/apps/overview)
 putting Oak inside the assistants teachers already choose — **ChatGPT, Claude, Copilot, and
 Gemini** (the canonical target platforms, in alphabetical order; _Copilot_ here is
-Microsoft's assistant, not GitHub Copilot), and others — bringing Oak's standards into the
+Microsoft's assistant, not GitHub Copilot), and others — bringing Oak's curriculum into the
 planning and preparation teachers already do there. Which assistant is the teacher's
 choice, not ours — as a public body we serve the public good, not any one provider, so we
 support the major assistants even-handedly and never partner with one over another. These
@@ -46,7 +46,7 @@ iterates as a living document (PDR-018).
   already there — we raise the quality of an existing behaviour, not introduce a new one.
 - **APP-2 — Keep Oak recognisable in the host's output.** Grounding, attribution, and
   provenance, so what the teacher sees is traceably Oak, not paraphrase. _Advantage:_
-  Oak's sequenced, evidence-informed curriculum is rigour no ungrounded model can achieve.
+  Oak's fully sequenced and resourced curriculum is rigour no ungrounded model can achieve.
 - **APP-3 — The teacher is the expert; we inform, never decide.** _Advantage:_ aligns
   with the Optional pillar and the teacher-as-expert boundary
   ([ADR-194](../architecture/architectural-decisions/194-teacher-as-expert-product-boundary.md)).
