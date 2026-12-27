@@ -131,7 +131,7 @@ folder, since the write guard refuses an absolute home or temporary path in a fi
 path in your report. Say there too when it ended and with what exit code. Your cache lives five
 minutes, so wait in one foreground call, or a few, that each block on the thing itself and end
 within 4.5 minutes, never by quick looks or a background sleep past the cache. For a longer wait,
-save your state, report and end.
+commit your state, report and end.
 
 ## Checks
 
