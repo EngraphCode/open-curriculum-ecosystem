@@ -46,8 +46,7 @@ iterates as a living document (PDR-018).
   already there — we raise the quality of an existing behaviour, not introduce a new one.
 - **APP-2 — Keep Oak recognisable in the host's output.** Grounding, attribution, and
   provenance, so what the teacher sees is traceably Oak, not paraphrase. _Advantage:_
-  Oak's curriculum is fully sequenced, and an answer drawn from it can link to its source,
-  which an ungrounded model cannot do.
+  Oak's fully sequenced and resourced curriculum is rigour no ungrounded model can achieve.
 - **APP-3 — The teacher is the expert; we inform, never decide.** _Advantage:_ aligns
   with the Optional pillar and the teacher-as-expert boundary
   ([ADR-194](../architecture/architectural-decisions/194-teacher-as-expert-product-boundary.md)).
