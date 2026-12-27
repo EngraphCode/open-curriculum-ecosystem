@@ -6,8 +6,16 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when you hold a del
 
 1. **See that it is agreed.** It or its strategic plan has `agreed`. If neither has, start nothing: first have it agreed, by step 7 of the skill. Upkeep goes by [its own page](upkeep.md#when-it-needs-a-yes).
 2. **See that it is the next one:** the lowest `place` among the delivery plans of its strategic plan that have not ended, with nothing left in its `waits_for`. The command refuses to have it `live` while one before it is still `named` or `written`. If it is only `named`, write it in full first, with its first work plan, by step 3 of the skill.
-3. **See that each `observation` of its jobs says what is looked at,** where, and what would show that the criterion is not met. Where the proof's `shows` lacks it, write it in and merge that before the first job starts: the command refuses a job that ends with other proofs than main has.
-4. **Make it `live`, on the branch of its first job:** change its `state`, stamp it, run the plans command and commit.
+3. **See that the owner has signed its list of objectives,** and that the plan has been [held against the owner's own words](#the-owners-own-words). Until both are so, start nothing.
+4. **See that each `observation` of its jobs says what is looked at,** where, and what would show that the criterion is not met. Where the proof's `shows` lacks it, write it in and merge that before the first job starts: the command refuses a job that ends with other proofs than main has.
+5. **Make it `live`, on the branch of its first job:** change its `state`, stamp it, run the plans command and commit.
+
+## The owner's own words
+
+- **A signed list of objectives.** Each new delivery plan has a short list of objectives in a file of its own. The plan points to it in `documents`, and does not retell it. No work under the plan starts before the owner has signed the list. Once written, it changes only with the owner's consent.
+- **Held against the owner's words.** Before work under a plan starts, and again before the plan is called finished, somebody who did not make it holds it against what the owner said, in the owner's own words, and not against anybody's retelling of them. At the end they hold the result against those words too. The owner is told what is missing, and what has become thinner.
+
+A plan that `restores` something starts by [the page on upkeep](upkeep.md#when-it-needs-a-yes), and has no such list.
 
 ## Take each job
 
