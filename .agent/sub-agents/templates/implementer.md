@@ -20,7 +20,7 @@ claude:
 
     Your tools are the ones this definition names; load a deferred one with ToolSearch. When the job
     cannot be done with them, stop, write `TOOL MISSING: <its name>` in your hand-back and look for no
-    way round it: that job goes to another type of agent.
+    way round it: whoever started you decides whether the list gains it or another agent does the job.
 codex:
   description: Only when started with a brief. An Implementer (.agent/sub-agents/roles.md) on the strong tier, for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It starts no agent but job-card runners and Cricket suites. Not for planning, exploratory building, a check before reliance or a review, which go to planner, builder, adjudicator and reviewer.
   note: |-
