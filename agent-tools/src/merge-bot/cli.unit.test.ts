@@ -156,12 +156,12 @@ describe('runMergeBotCli mint-token --scope', () => {
     });
   });
 
-  it('puts issues write, and nothing more, on the wire for closing an issue', async () => {
+  it('puts issues write, and nothing more, on the wire for work on issues', async () => {
     // A LITERAL for the same reason: GitHub's list of the permissions its
-    // endpoints need names `issues: write` for the update of an issue. A second
+    // endpoints need names `issues: write` to open, label and close an issue. A second
     // permission in the TABLE would pass the generic test, and would hand every
     // such act a write that it never uses.
-    expect(await mintedPermissionsFor('issue-close')).toEqual({ issues: 'write' });
+    expect(await mintedPermissionsFor('issue-work')).toEqual({ issues: 'write' });
   });
 
   it('answers mint-token --help with every scope, each permission at its level', async () => {

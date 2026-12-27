@@ -201,11 +201,11 @@ export const TOKEN_SCOPES = {
   },
 
   /**
-   * Closing an issue: GitHub's permission list, read 2026-12-27, names
-   * `issues: write` for it. Named for the act, though the permission also
-   * edits, comments and labels.
+   * The bot's work on issues: opening, labelling and closing one. GitHub's
+   * permission list, read 2026-12-27, names `issues: write` for each. Named
+   * for the whole span: the permission also edits and comments.
    */
-  'issue-close': {
+  'issue-work': {
     issues: 'write',
   },
 
