@@ -72,12 +72,16 @@ const ELSEWHERE: readonly string[] = ['    start: in another session'];
 
 /**
  * The lines of the main session's start. One that holds a copy of another's calls, or was compacted
- * out of another, began in that one.
+ * out of another, began in that one. Where only the other says so, the start may be the other's.
  */
-export const mainStartLines = ({ main, origins }: SessionCount): readonly string[] =>
-  origins.some(({ via, isCopied }) => isCopied || via === 'compact')
-    ? ELSEWHERE
-    : startLines(startOf(main.work));
+export function mainStartLines({ main, origins, claimedBy }: SessionCount): readonly string[] {
+  if (origins.some(({ via, isCopied }) => isCopied || via === 'compact')) {
+    return ELSEWHERE;
+  }
+  const [start = '', ...files] = startLines(startOf(main.work));
+  const doubt = claimedBy.length === 0 ? '' : '; may be the start of another session';
+  return [`${start}${doubt}`, ...files];
+}
 
 /** The lines of an agent's start. One that this session carried on began in another. */
 export function agentStartLines(agent: CountedAgent, { page }: StartsAsked): readonly string[] {

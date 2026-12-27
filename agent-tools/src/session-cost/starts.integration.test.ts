@@ -320,6 +320,21 @@ describe('session-cost --starts', () => {
     expect(linesUnder(output, 'Main session: ')[0]).toContain('9,000 tokens at the first request');
   });
 
+  it('says that a start may be of another session, where only that one says so', async () => {
+    const { output } = await run(
+      {
+        [`${EARLIER}.jsonl`]: lines([{ type: 'continued-in', continuedInSessionId: SESSION }]),
+        [`${SESSION}.jsonl`]: lines([call('m1', '02', held(9000))]),
+      },
+      '--starts',
+    );
+
+    expect(linesUnder(output, 'Main session: ')).toEqual([
+      '    start: 9,000 tokens at the first request; no act; 9,000 at the last request, after 0 cuts; may be the start of another session',
+      '    read to the end: no file',
+    ]);
+  });
+
   it('gives what was held by the last part of a call', async () => {
     const parts = [
       { type: 'message', ...held(1000) },
