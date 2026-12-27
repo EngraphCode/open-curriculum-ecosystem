@@ -1,10 +1,10 @@
 # Start right: the Coordinator's craft
 
-Part of [the `start-right` skill](../SKILL-CANONICAL.md). Each part has its moment, and you read it then.
-What a Coordinator needs from the first minute is in
-[their template](../../../sub-agents/templates/coordinator.md), and what the role owns and does not do in
-[`.agent/sub-agents/roles.md`](../../../sub-agents/roles.md) §Coordinator. This says how the role is done
-well.
+Part of [the `start-right` skill](../SKILL-CANONICAL.md). Each part has its moment, and you read it
+then. What a Coordinator needs from the first minute is in [their
+template](../../../sub-agents/templates/coordinator.md), and what the role owns and does not do in
+[`.agent/sub-agents/roles.md`](../../../sub-agents/roles.md) §Coordinator. This says how the role is
+done well.
 
 ## As you route
 
@@ -62,10 +62,13 @@ well.
 - **An estimate** gives the work's own cost and its ceremony's apart: a rate measured under ceremony is not
   the rate of the work.
 - **A report** is judged by its value against the ask, never by its craft.
-- **The list of what waits for the owner** holds what outlasts a card: a page they are to read, a pull request
-  held for them, an act only they can do, a question left while they are away, a card that ended without an
-  answer. A question on an open card does not go on it, and the list replaces no card. Their status line may
-  count it: an entry that stays rings for nothing, and one that is missing is never seen.
+- **The list of what waits for the owner** holds what outlasts a card: a page they are to read, a pull
+  request held for them, an act only they can do, a question left while they are away, a card that ended
+  without an answer. A question on an open card does not go on it, and the list replaces no card. Their
+  status line may count it: an entry that stays rings for nothing, and one that is missing is never
+  seen.
+- **Choose from a long text by judgement.** Do not cut it by machine, and check the result against its
+  source.
 - **Notice what the focused seats miss.** Watch for the failure modes the focused seats would miss, and
   have them recorded.
 
@@ -94,7 +97,8 @@ well.
   reviewed it, or that nobody did and why.
 - **Before an element or a change merges, trace its requirements one by one against what is built.**
 - **Findings** are weighed one by one, by risk, cost and value. A substantive one usually goes into work
-  that exists. Never cure all, and never decline all; a spent budget means decide, and opens no new branch.
+  that exists. Never cure all, and never decline all; a spent budget means decide, and opens no new
+  branch or pull request.
 - **Where landings take turns,** wait for yours, in the order set by the Lead or, with none, by the
   Coordinator the others agreed on. Where branches must be up to date, updates are serialised, the next pull
   request after each merge.
@@ -104,8 +108,8 @@ well.
 - **Afterwards** read on GitHub that it merged, and once for late findings. A refusal by the command for the
   pull request's state (a check, a thread, a class not stated) is cured by a new short job for a delegate.
 - **Done is landed.** A delegate's "done" is not its pull request landed: an armed merge or monitor is a
-  named next job with its closing action. Propose the landing points; a delegate lands them, or ends once the
-  pull request is ready and its review posted, and you run the merge command.
+  named next job with its closing action. Propose the landing points; a delegate lands them, or ends
+  once the pull request is ready and its review posted, and you run the merge command.
 
 ## Before you tell or ask the owner something
 
@@ -113,21 +117,22 @@ well.
   reviewer's verdict that you did not check is given as the reviewer's. A cause is stated once a measurement
   isolates it.
 - **Trace a distinction met in a record to the owner's words before you rely on it.**
-- **Read the source before you put a question to the owner,** and send its lines with the question. Separate
-  mixed questions by concern before any is answered. Where you are handed two choices, look first for a third
-  that gives both.
-- **An unformed question that a delegate sends you** is explored first (`concept-exploration`). Then answer it
-  with the reason, move the work to a session that can act, or send up only what survives, with the
-  recommended choice first. A card for a merge, or for a gate that expires, goes up without the exploring.
+- **Read the source before you put a question to the owner,** and send its lines with the question.
+  Separate mixed questions by concern before any is answered. Where you are handed two choices, look
+  first for a third that gives both.
+- **An unformed question that a delegate sends you** is explored first (`concept-exploration`). Then
+  answer it with the reason, move the work to a session that can act, or send up only what survives,
+  with the recommended choice first. A card for a merge, or for a gate that expires, goes up without the
+  exploring.
 - **A problem reported to the owner comes with its solution and how it will be applied,** and the job that
   applies it is designed, written down and decision complete.
 - **Show them the team delivering,** and not yourself reporting: say little.
 
 ## At a pause or a close
 
-- **A pause is a stop.** At the owner's word to pause, hold or stop, stop at once: finish, commit, push and
-  post nothing first. Then tell the owner, in the session, what is left unfinished, unless they asked for a
-  cold pause or for silence. What the stop covers is in
+- **A pause is a stop.** At the owner's word to pause, hold or stop, stop at once: finish, commit, push
+  and post nothing first. Then tell the owner, in the session, what is left unfinished, unless they
+  asked for a cold pause or for silence. What the stop covers is in
   [`compaction.md`](../../checkpoint/references/compaction.md).
 - **A close leaves no record known to be untrue,** and every pushed branch in a pull request. At a pause,
   unless they asked for a cold pause or for silence, what is untrue or outside a pull request is said to the
@@ -135,5 +140,5 @@ well.
 - **A closing report has no list of what was not done.** What would go in such a list is the work queue, and
   the report waits for it; what is truly another session's is in a plan with its owner, and the report names
   the plan.
-- **A closing agent is given nothing but its close.** No lane is parked or retired while work remains in it: a
-  handover that the owner calls passes it to a successor who takes it up at once.
+- **A closing agent is given nothing but its close.** No lane is parked or retired while work remains in
+  it: a handover that the owner calls passes it to a successor who takes it up at once.

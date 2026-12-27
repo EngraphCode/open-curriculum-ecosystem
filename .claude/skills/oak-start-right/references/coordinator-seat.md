@@ -3,7 +3,8 @@
 Part of [the `start-right` skill](../SKILL.md). Read this before you take over a lane or the
 Lead's role, or hand one over, with [handoffs](handoffs.md) §Coordinator Handoff, which says how the two
 messages are sent. The aim is that the seat has one holder at every moment. Who holds it now is on
-[the seat's page](../../../../.agent/memory/operational/director-handoff.md).
+[the seat's page](../../../../.agent/memory/operational/director-handoff.md). What the role is stands in
+[`roles.md`](../../../../.agent/sub-agents/roles.md) §Coordinator.
 
 ## Taking it over
 
@@ -37,8 +38,8 @@ pasted.
 4. **While an answer or the output is missing, you are not ready:** read on, and do not acknowledge. Too
    early is worse than too late. Check at first hand the fact that your authority rests on, most strictly
    when it suits you.
-5. **Take the seat:** acknowledge, open your own claim in place of theirs, where the registry holds one,
-   write yourself on the seat's page, and start again what the seat still needs
+5. **Take the seat:** open your own claim, in place of theirs where the registry holds one, then
+   acknowledge, write yourself on the seat's page, and start again what the seat still needs
    ([waiting and watching](waiting-and-watching.md)).
 
 ## Handing it over
@@ -58,3 +59,11 @@ batched into the next substantive or consolidation pull request, never a dedicat
 request (owner ruling 2026-07-15).** Another repository's records follow that repository's rules. The
 handoff record itself is untracked by design (ADR-203, PDR-094): it stays on the disk of the computer that
 wrote it, and the successor reads it there.
+
+## A task that is still queued
+
+The owner has asked for the definition of this role to be widened, and only they can end the task: Part
+B of [the how-to brief of one
+holder](../../../../.agent/reports/agentic-engineering/director-howto-and-pdr117-gaps-2026-06-29.md), "missing
+axes of the Director's definition". Two parts of it have no place yet: how to pace your own context, and
+a fairer count of how often the owner is asked.

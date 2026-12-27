@@ -1,15 +1,13 @@
 # Start right: a Coordinator gives a job
 
 Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when you are a Coordinator, before
-your first brief. It holds for any session that starts an agent. What comes back is read by
-[the page on the hand-back](coordinator-hand-back.md), and for several agents at once there is
-[one more page](coordinator-several-agents.md).
+your first brief. It holds for any session that starts an agent.
 
 ## Who gets it
 
-First check the live claims and the open pull requests. Read an agent's state just before you send them more work, and send none to one that was told
-to close or whose context is nearly spent, but to a fresh one: starting such a session again does not
-refresh it.
+First check the live claims and the open pull requests. Read an agent's state just before you send them
+more work, and send none to one that was told to close or whose context is high, but to a fresh one:
+starting such a session again does not refresh it.
 
 - `implementer`: volume work, such as long reading, mending files and records not yours, commits,
   pushes, pull requests and gates.
@@ -37,8 +35,8 @@ there. Before new work, read the work-in-progress count (`pr-lifecycle` phase 7)
   the other repositories that it names.
 - **Every other brief** holds one job, where to look, when it is done and when to stop (a subagent: 30
   minutes or two compactions, `roles.md` §The Governing Principle), the size, form and length of the
-  answer, your name, and that you run on its computer, where you do. For a build it names the owner's
-  planning word: a resource provided or a constraint agreed is none.
+  answer, your name, and that you run on its computer, where you do. A resource provided or a constraint
+  agreed is no planning word.
 - **Write out each limit in words,** not a rule's name: what it may not touch, what it may only read,
   whose name it writes under. A limit set by the owner, the repository or a refusal binds it as it binds
   you; the limits of your own role do not.
@@ -55,10 +53,10 @@ there. Before new work, read the work-in-progress count (`pr-lifecycle` phase 7)
   point settled. Say: if something named here is missing, or the job or a limit proves wrong, stop and
   report, and make nothing like it; if only a fact is wrong, go on by the true one and say so.
 
-**The say-back is where a misunderstanding is cheapest to put right.** An Implementer, a builder, and any
-other agent that will write or act outwardly or whose report others will rely on, says the job back
-first and changes nothing: open the brief with that. A Runner says nothing back; a planner, a reviewer or
-an adjudicator only where its brief asks. Have a `reviewer` check the say-back from the `goal`
+**The say-back is where a misunderstanding is cheapest to put right.** An Implementer, a builder, and
+any other agent that will write or act outwardly or whose report others will rely on, says the job back
+first and changes nothing: open the brief with that. A Runner says nothing back; a planner, a reviewer
+or an adjudicator only where its brief asks. Have a `reviewer` check the say-back from the `goal`
 perspective, given it and the owner's words, not your brief. Your answer, with the verdict, starts the
 work. Where nobody will be able to answer, the brief tells the agent to go on without waiting, that this
 approves nothing and that every other order to stop still holds, and you start the reviews it is then
@@ -68,6 +66,4 @@ owed (`nobody-can-answer.md` and `sweeps-when-unreviewed.md` in
 ## The checks it owes
 
 A check is a second pair of eyes for the person who did the work. `roles.md` §Coordinator, **Checks**,
-lists what a job and a delivery plan owe: go down it when either starts, after each work plan, when a
-delivery plan's order changes, when a tripwire fires or a premise is corrected, before each pull request,
-at a handover, before a compaction and at the end.
+lists what a job and a delivery plan owe: go down it at each of its moments.
