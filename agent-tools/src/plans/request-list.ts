@@ -1,6 +1,7 @@
 /**
- * Every request of the registers in its own words: first the open ones that no plan takes, then those that a plan
- * takes, and last those that are settled or hold for all work.
+ * Every request of the registers in its own words: first the open ones that no plan that was read names, or only
+ * plans that were stopped or retired, then those that a plan or a decision record names, and last those that are
+ * settled or hold for all work.
  *
  * @packageDocumentation
  */
@@ -16,17 +17,17 @@ import {
   type Origins,
   type PlanName,
 } from './answer-rows.js';
-import { LIST_UNDER_ERRORS, planText, type ListContext } from './plan-line.js';
+import { LIST_UNDER_ERRORS, notReadLines, planText, type ListContext } from './plan-line.js';
 import { onOneLine, section } from './print.js';
 import type { RegisterRead, Stretch } from './read-requests.js';
 
-/** A plan that takes a request. A vision and a decision record have no state. */
-interface Taker {
+/** A plan or a decision record that names a request, which does not say that it does all of it. A vision and a decision record have no state. */
+interface Naming {
   readonly plan: PlanName;
   readonly state: string | undefined;
 }
 
-/** One wording of a request, beside one of the plans that take it, where any does. */
+/** One wording of a request, beside one of those that name it, where any does. */
 export interface RequestLine {
   readonly id: string;
   /** The word for its standing, such as `open`. */
@@ -36,7 +37,7 @@ export interface RequestLine {
   readonly words: string;
   /** The id of the request that took its place. */
   readonly later: string | undefined;
-  readonly taker: Taker | undefined;
+  readonly naming: Naming | undefined;
 }
 
 const QUERY = 'request-list.rq';
@@ -46,7 +47,7 @@ const EVERY = 'Every request';
 const NO_REGISTER =
   'No register of requests was read: no `repositories.json` that was read names one in `register_of_requests`.';
 
-function readTaker(row: Row, origins: Origins): Result<Taker | undefined, AnswerError> {
+function readNaming(row: Row, origins: Origins): Result<Naming | undefined, AnswerError> {
   if (textOf(row, 'plan') === undefined) {
     return ok(undefined);
   }
@@ -58,20 +59,20 @@ export function readRequestLine(row: Row, origins: Origins): Result<RequestLine,
   const [id, standing, at, words] = ['id', 'standing', 'at', 'words'].map((column) =>
     textOf(row, column),
   );
-  const taker = readTaker(row, origins);
-  if (!taker.ok) {
-    return taker;
+  const naming = readNaming(row, origins);
+  if (!naming.ok) {
+    return naming;
   }
   return id === undefined || standing === undefined || at === undefined || words === undefined
     ? badRow(QUERY, 'no ?id, no ?standing, no ?at or no ?words')
-    : ok({ id, standing, at, words, later: textOf(row, 'later'), taker: taker.value });
+    : ok({ id, standing, at, words, later: textOf(row, 'later'), naming: naming.value });
 }
 
 /** A request, with all its rows together. */
 interface ListedRequest {
   readonly id: string;
   readonly standing: string;
-  readonly isTaken: boolean;
+  readonly isNamed: boolean;
   /** Its lines, the first wording first. */
   readonly lines: readonly string[];
 }
@@ -80,9 +81,9 @@ interface ListedRequest {
 const saidAt = ({ at, words }: RequestLine): string =>
   `${at}: "${words.trim().replaceAll(/\s+/gu, ' ')}"`;
 
-function takerLine({ plan, state }: Taker): string {
+function namingLine({ plan, state }: Naming): string {
   const where = state === undefined ? '' : `: ${state}`;
-  return `taken by ${planText(plan)}${where}`;
+  return `named by ${planText(plan)}${where}`;
 }
 
 const standingLine = (standing: string, later: string | undefined): string =>
@@ -94,20 +95,20 @@ const replacedLine = (id: string, later: string): string =>
 
 function listed(id: string, rows: readonly RequestLine[]): ListedRequest {
   const { standing = '', later: replacing } = rows[0] ?? {};
-  const takers = new Set(
-    rows.flatMap(({ taker }) => (taker === undefined ? [] : takerLine(taker))),
+  const namings = new Set(
+    rows.flatMap(({ naming }) => (naming === undefined ? [] : namingLine(naming))),
   );
   const [first, ...others] = new Set(rows.map(saidAt));
   const under = [
     ...others,
     ...(standing === OPEN ? [] : [standingLine(standing, replacing)]),
-    ...takers,
-    ...(replacing === undefined || takers.size === 0 ? [] : [replacedLine(id, replacing)]),
+    ...namings,
+    ...(replacing === undefined || namings.size === 0 ? [] : [replacedLine(id, replacing)]),
   ];
   return {
     id,
     standing,
-    isTaken: takers.size > 0,
+    isNamed: namings.size > 0,
     lines: [`- ${String(first)} (${id})`, ...under.map((line) => `  - ${line}`)].map(onOneLine),
   };
 }
@@ -163,7 +164,7 @@ const withoutLine = (repository: string): string =>
 /** Print every request once, in the order in which each was first asked. */
 export function printRequestList(
   rows: readonly RequestLine[],
-  { isUnderErrors, registers, withoutRegister }: ListContext,
+  { isUnderErrors, registers, withoutRegister, leftOut }: ListContext,
 ): readonly string[] {
   const requests = [...byRequest(rows)].map(([id, own]) => listed(id, own));
   if (requests.length === 0 && registers.length === 0) {
@@ -176,16 +177,17 @@ export function printRequestList(
     ...registers.flatMap(registerLines),
     ...withoutRegister.map(withoutLine),
     ...part(
-      'Open, and no plan takes it',
-      open.filter(({ isTaken }) => !isTaken),
+      'Open, and no plan that was read names it, or only plans that were stopped or retired. A plan may still do it without saying so',
+      open.filter(({ isNamed }) => !isNamed),
     ),
     ...part(
-      'Open, and a plan takes it',
-      open.filter(({ isTaken }) => isTaken),
+      'Open, and a plan or a decision record names it. Each may do only a part of it, or leave it out: read its page',
+      open.filter(({ isNamed }) => isNamed),
     ),
     ...part(
       'Settled, or holds for all work',
       requests.filter(({ standing }) => standing !== OPEN),
     ),
+    ...(leftOut.length === 0 ? [] : ['', ...notReadLines(leftOut)]),
   ];
 }

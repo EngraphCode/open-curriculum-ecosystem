@@ -6,7 +6,7 @@
       "sections": {
         "requests": [
           "Requests (2)",
-          "- example: no plan takes 1 of the 1 open. Of the others, 0 hold for all work and 1 is settled"
+          "- example: of the 1 open, 1 is named by no plan that was read, or only by plans that were stopped or retired. Of the others, 0 hold for all work and 1 is settled"
         ],
         "inProgress": [
           "In progress (1)",
@@ -364,7 +364,7 @@
       }
     },
     {
-      "says": "a plan takes the one open request",
+      "says": "a plan names the one open request",
       "changes": [
         {
           "in": "example/delivery-plans/book.md",
@@ -375,12 +375,12 @@
       "sections": {
         "requests": [
           "Requests (2)",
-          "- example: no plan takes 0 of the 1 open. Of the others, 0 hold for all work and 1 is settled"
+          "- example: of the 1 open, 0 are named by no plan that was read, or only by plans that were stopped or retired. Of the others, 0 hold for all work and 1 is settled"
         ]
       }
     },
     {
-      "says": "the plan that took a request was stopped",
+      "says": "the plan that names a request was stopped",
       "changes": [
         {
           "in": "example/delivery-plans/book.md",
@@ -396,12 +396,65 @@
       "sections": {
         "requests": [
           "Requests (2)",
-          "- example: no plan takes 1 of the 1 open. Of the others, 0 hold for all work and 1 is settled"
+          "- example: of the 1 open, 1 is named by no plan that was read, or only by plans that were stopped or retired. Of the others, 0 hold for all work and 1 is settled"
         ]
       }
     },
     {
-      "says": "a job card takes a request while its work plan is open",
+      "says": "only an initiative that was retired names the open request",
+      "changes": [
+        {
+          "copy": "example/initiatives/borrowing.md",
+          "to": "example/initiatives/more.md",
+          "title": "More neighbours"
+        },
+        {
+          "in": "example/initiatives/more.md",
+          "from": "priority: 1",
+          "to": "priority: 2"
+        },
+        {
+          "in": "example/initiatives/more.md",
+          "from": "title: More neighbours\n",
+          "to": "title: More neighbours\nrequests:\n  - id: {new1}\n    request: {request}\n"
+        },
+        {
+          "in": "example/initiatives/more.md",
+          "from": "state: active\n",
+          "to": "state: retired\nwhy: Nobody came.\nreconsider_when: Three households ask for it.\n"
+        },
+        {
+          "in": "example/initiatives/more.md",
+          "from": "  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n",
+          "to": "  - id: {new2}\n    at: 2026-01-09T09:00:00Z\n"
+        },
+        {
+          "agree": "example/initiatives/more.md"
+        }
+      ],
+      "sections": {
+        "requests": [
+          "Requests (2)",
+          "- example: of the 1 open, 1 is named by no plan that was read, or only by plans that were stopped or retired. Of the others, 0 hold for all work and 1 is settled"
+        ],
+        "requestList": [
+          "Every request (2)",
+          "",
+          "Open, and no plan that was read names it, or only plans that were stopped or retired. A plan may still do it without saying so (1)",
+          "- 2026-01-03T09:00:00Z: \"Every tool stands under its name.\" (01a2b0de-6d9b-7edc-841a-d65c3f4129fa)",
+          "  - 2026-01-05T10:30:00Z: \"Under the name, so that a visitor finds it.\"",
+          "",
+          "Open, and a plan or a decision record names it. Each may do only a part of it, or leave it out: read its page (0)",
+          "none",
+          "",
+          "Settled, or holds for all work (1)",
+          "- 2026-01-02T09:00:00Z: \"Every tool has a number.\" (01a2b0de-6d9b-7a45-83f6-87bd9f5a4ab0)",
+          "  - settled, since 01a2b0de-6d9b-7edc-841a-d65c3f4129fa took its place"
+        ]
+      }
+    },
+    {
+      "says": "a job card names a request while its work plan is open",
       "changes": [
         {
           "in": "example/job-cards/which-names.md",
@@ -412,18 +465,18 @@
       "sections": {
         "requests": [
           "Requests (2)",
-          "- example: no plan takes 0 of the 1 open. Of the others, 0 hold for all work and 1 is settled"
+          "- example: of the 1 open, 0 are named by no plan that was read, or only by plans that were stopped or retired. Of the others, 0 hold for all work and 1 is settled"
         ],
         "requestList": [
           "Every request (2)",
           "",
-          "Open, and no plan takes it (0)",
+          "Open, and no plan that was read names it, or only plans that were stopped or retired. A plan may still do it without saying so (0)",
           "none",
           "",
-          "Open, and a plan takes it (1)",
+          "Open, and a plan or a decision record names it. Each may do only a part of it, or leave it out: read its page (1)",
           "- 2026-01-03T09:00:00Z: \"Every tool stands under its name.\" (01a2b0de-6d9b-7edc-841a-d65c3f4129fa)",
           "  - 2026-01-05T10:30:00Z: \"Under the name, so that a visitor finds it.\"",
-          "  - taken by Find which tools have two names (example/job-cards/which-names.md)",
+          "  - named by Find which tools have two names (example/job-cards/which-names.md)",
           "",
           "Settled, or holds for all work (1)",
           "- 2026-01-02T09:00:00Z: \"Every tool has a number.\" (01a2b0de-6d9b-7a45-83f6-87bd9f5a4ab0)",
@@ -432,7 +485,7 @@
       }
     },
     {
-      "says": "the work plan of the job card that took a request was stopped",
+      "says": "the work plan of the job card that names a request was stopped",
       "changes": [
         {
           "in": "example/job-cards/which-names.md",
@@ -453,16 +506,16 @@
       "sections": {
         "requests": [
           "Requests (2)",
-          "- example: no plan takes 1 of the 1 open. Of the others, 0 hold for all work and 1 is settled"
+          "- example: of the 1 open, 1 is named by no plan that was read, or only by plans that were stopped or retired. Of the others, 0 hold for all work and 1 is settled"
         ],
         "requestList": [
           "Every request (2)",
           "",
-          "Open, and no plan takes it (1)",
+          "Open, and no plan that was read names it, or only plans that were stopped or retired. A plan may still do it without saying so (1)",
           "- 2026-01-03T09:00:00Z: \"Every tool stands under its name.\" (01a2b0de-6d9b-7edc-841a-d65c3f4129fa)",
           "  - 2026-01-05T10:30:00Z: \"Under the name, so that a visitor finds it.\"",
           "",
-          "Open, and a plan takes it (0)",
+          "Open, and a plan or a decision record names it. Each may do only a part of it, or leave it out: read its page (0)",
           "none",
           "",
           "Settled, or holds for all work (1)",
@@ -508,7 +561,7 @@
       }
     },
     {
-      "says": "each request stands once, in its own words: open, taken, named by a stopped plan, settled, and one for all work",
+      "says": "each request stands once, in its own words: open, named by a plan, named by a stopped plan alone, settled, and one for all work",
       "changes": [
         {
           "write": "example/find-by-photo.md",
@@ -547,15 +600,15 @@
         "requestList": [
           "Every request (5)",
           "",
-          "Open, and no plan takes it (2)",
+          "Open, and no plan that was read names it, or only plans that were stopped or retired. A plan may still do it without saying so (2)",
           "- 2026-01-03T09:00:00Z: \"Every tool stands under its name.\" (01a2b0de-6d9b-7edc-841a-d65c3f4129fa)",
           "  - 2026-01-05T10:30:00Z: \"Under the name, so that a visitor finds it.\"",
           "- 2026-01-04T09:00:00Z: \"Open on a Sunday too.\" (01a2b000-0000-7000-8000-000000000f03)",
           "",
-          "Open, and a plan takes it (1)",
+          "Open, and a plan or a decision record names it. Each may do only a part of it, or leave it out: read its page (1)",
           "- 2026-01-06T09:00:00Z: \"A tool has a photo.\" (01a2b000-0000-7000-8000-000000000f01)",
-          "  - taken by List the tools (example/work-plans/list.md): open",
-          "  - taken by Tools stand by name (example/0001-by-name.md)",
+          "  - named by List the tools (example/work-plans/list.md): open",
+          "  - named by Tools stand by name (example/0001-by-name.md)",
           "",
           "Settled, or holds for all work (2)",
           "- 2026-01-01: \"Be kind.\" (01a2b000-0000-7000-8000-000000000f05)",
@@ -578,17 +631,17 @@
         "requestList": [
           "Every request (2)",
           "",
-          "Open, and no plan takes it (1)",
+          "Open, and no plan that was read names it, or only plans that were stopped or retired. A plan may still do it without saying so (1)",
           "- 2026-01-03T09:00:00Z: \"Every tool stands under its name.\" (01a2b0de-6d9b-7edc-841a-d65c3f4129fa)",
           "  - 2026-01-05T10:30:00Z: \"Under the name, so that a visitor finds it.\"",
           "",
-          "Open, and a plan takes it (0)",
+          "Open, and a plan or a decision record names it. Each may do only a part of it, or leave it out: read its page (0)",
           "none",
           "",
           "Settled, or holds for all work (1)",
           "- 2026-01-02T09:00:00Z: \"Every tool has a number.\" (01a2b0de-6d9b-7a45-83f6-87bd9f5a4ab0)",
           "  - settled, since 01a2b0de-6d9b-7edc-841a-d65c3f4129fa took its place",
-          "  - taken by List the tools (example/work-plans/list.md): open",
+          "  - named by List the tools (example/work-plans/list.md): open",
           "  - each plan here names 01a2b0de-6d9b-7a45-83f6-87bd9f5a4ab0. Read 01a2b0de-6d9b-7edc-841a-d65c3f4129fa, which took its place, and name that one if the plan answers it"
         ]
       }
@@ -606,13 +659,13 @@
         "requestList": [
           "Every request (2)",
           "",
-          "Open, and no plan takes it (0)",
+          "Open, and no plan that was read names it, or only plans that were stopped or retired. A plan may still do it without saying so (0)",
           "none",
           "",
-          "Open, and a plan takes it (1)",
+          "Open, and a plan or a decision record names it. Each may do only a part of it, or leave it out: read its page (1)",
           "- 2026-01-03T09:00:00Z: \"Every tool stands under its name.\" (01a2b0de-6d9b-7edc-841a-d65c3f4129fa)",
           "  - 2026-01-05T10:30:00Z: \"Under the name, so that a visitor finds it.\"",
-          "  - taken by List the tools (example/work-plans/list.md): open",
+          "  - named by List the tools (example/work-plans/list.md): open",
           "",
           "Settled, or holds for all work (1)",
           "- 2026-01-02T09:00:00Z: \"Every tool has a number.\" (01a2b0de-6d9b-7a45-83f6-87bd9f5a4ab0)",

@@ -75,8 +75,8 @@ export interface RequestRow {
   readonly repository: string;
   /** The word for its standing, such as `open`. */
   readonly standing: string;
-  /** Whether a plan that was not dropped names it. */
-  readonly isTaken: boolean;
+  /** Whether a plan that was not dropped, or a decision record, names it. */
+  readonly isNamed: boolean;
 }
 
 /** A request that a plan names, where no register was read. */
@@ -209,10 +209,10 @@ export function readWithoutAgreement(
 export function readRequest(row: Row): Result<RequestRow, AnswerError> {
   const repository = textOf(row, 'repository');
   const standing = textOf(row, 'standing');
-  const isTaken = textOf(row, 'isTaken');
-  return repository === undefined || standing === undefined || isTaken === undefined
-    ? badRow('requests.rq', 'no ?repository, no ?standing or no ?isTaken')
-    : ok({ repository, standing, isTaken: isTaken === 'true' });
+  const isNamed = textOf(row, 'isNamed');
+  return repository === undefined || standing === undefined || isNamed === undefined
+    ? badRow('requests.rq', 'no ?repository, no ?standing or no ?isNamed')
+    : ok({ repository, standing, isNamed: isNamed === 'true' });
 }
 
 export function readUnknownRequest(
