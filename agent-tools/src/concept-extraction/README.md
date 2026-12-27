@@ -107,6 +107,11 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
    - `notScanned` names each section and kind that no scan came back for, or none that opened the section. Each
      scanner copies the first words of its section, and the join looks for them there. A scan without them adds
      nothing. Start the scan again with that list as `only`, then join again with every journal.
+   - `notOpened` names the section and kind of each scan whose first words did not match, and `notOpenedScans`
+     counts them. Such a scan adds nothing, also where another scan opened the same section, and `notScanned` does
+     not name it then. To get that look, start the scan again with those as `only`, and join again with every
+     journal. A scan that failed stays in the list while its journal is named, so the new look counted where the
+     list did not grow.
    - The first words show that a scanner opened its section, and not that it read it to the end.
    - `nothingFoundIn` names the sections in which no brief found anything, and `emptyScans` counts for each kind
      the scans that opened their section and found nothing. Open such a section yourself before you take it for empty.
@@ -229,9 +234,10 @@ After a change:
 
 The default brief is close to one that was compared with others, and not word for word the same.
 
-The code was tried once with a model, before the join kept what every scan of a section found: one decision record in
-eight sections, scanned with Haiku at medium effort. The check on the first words took all eight sections as opened, and the words of every quotation stood in the
-text. The try did not test what was missed.
+This form of the scan was tried once with a model, before the join kept what every scan of a section found: one decision
+record in eight sections, scanned with Haiku at medium effort. The check on the first words took all eight sections as
+opened, and the words of every quotation stood in the text. The try did not test what was missed. The readers, judges
+and comparers were not part of that try.
 
 These defaults of the kit are not settled: the size of a section, the second set of sections, the eight briefs and
 the size of a file for a reader. The scanner's model and effort in the call above are the default way to scan. Those of
