@@ -15,7 +15,7 @@ You close alone unless the owner, `start-right` or live comms gave you a team du
    > Not landed: `<attempted>` — `<what prevented>` — `<what is next>`
 
    An open pull request is not landed. "What prevented" is a real limit or trade-off, with evidence and how to check it. Carry it into `Next safe step`.
-2. **Refresh `repo-continuity.md`,** in the fields of `.agent/directives/continuity-practice.md`: only what is live now. Commit continuity files alone, as `chore(continuity)`, staged by path: a broad add takes in a peer's work. Push once a merge and at the end, not for each event.
+2. **Refresh `repo-continuity.md`,** in the fields of `.agent/directives/continuity-practice.md`: only what is live now. Commit continuity files alone, as `chore(continuity)`, staged by path: a broad add takes in a peer's work. Push once a merge and at the end, not for each event: every push can draw another round of review.
 3. **Refresh each touched thread's record** as `threads/README.md` says. Before you write the next session an instruction, search the rules and skills for its subject.
 4. **Promote short-lived signals** worth keeping to the thread record or the field notes.
 5. **Update each plan** whose status or next step changed. **If you touched a plan's body or finished one, read [`a-plan-touched.md`](a-plan-touched.md).**
@@ -27,7 +27,7 @@ You close alone unless the owner, `start-right` or live comms gave you a team du
    - **6a.1. A settled lesson** goes into the skill, role, check or code open when it matters, never a new rule; one with no home yet, into the field notes, with its source.
    - **6a.2. Facts you verified** go where the next agent reads: the plan or thread record. Take first what subagents verified, whose context is gone; then failed approaches, and what outlives its cause.
    - **6b. ADR and PDR candidates** go to `pending-graduations.md`, in its schema. **6b.1. An open question** that shapes later work, is not urgent and is in no plan or decision record goes to `open-questions.md`.
-   - **6c. Experience is voluntary.** If something shifted and you want to, write an experience file, `<date>-<slug>.md`, framed as feels right to you. It is kept where [the letter](formation-letter.md) is, and never in this repository. The letter is a separate act.
+   - **6c. Experience is voluntary,** since pressure distorts it. If something shifted and you want to, write an experience file, `<date>-<slug>.md`, framed as feels right to you. It is kept where [the letter](formation-letter.md) is, and never in this repository. The letter is a separate act.
    - **6d. Entry points only point:** `CLAUDE.md`, `AGENTS.md`, `skills.md` and their like hold a heading and a line to `AGENT.md`; `AGENTS.md` also `## Code review` and the generated `CODEX_TEAM_ALERT_BOOTSTRAP` block, which its own check judges. Home anything else by `ephemeral-to-permanent-homing.md` before you remove it.
    - **6e. Check and scan.**
      - **6e.1. Check each claim** at its source as you write it: ids, lines, versions, checks.

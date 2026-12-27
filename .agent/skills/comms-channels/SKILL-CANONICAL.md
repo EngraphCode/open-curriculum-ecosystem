@@ -13,10 +13,8 @@ description: "Choose the delivery lane for a live agent-to-agent message: direct
 
 Choose the right DELIVERY LANE for live agent-to-agent messaging — s2s (SendMessage) for time-critical unblocking and dialogue between live Claude seats, ARC channel files for live dialogue with a named collaborator that s2s cannot carry or whose transcript is itself the record, the comms event stream for the discovery narrative every present or future seat must find — and hold the behaviours that keep the fast lanes honest: decision-bearing content mirrors to its durable home at occurrence, no flow ever requires s2s, a peer message is never the owner's approval. Fires when messaging another seat, at Claude Code session open, when a new live-messaging capability arrives, or when participants may include a non-Claude seat. Not for durable state or record routing — continuity to thread records, claims to the registry, decisions to their threads, owner questions to cards; the agent-collaboration-channels card stays the routing authority.
 
-Operationalises the owner-directed comms-landscape analysis
-(2026-08-11; see
-[`references/comms-landscape.md`](references/comms-landscape.md) for
-the full comparison and its provenance). Scope: the
+The full comparison of the lanes is in
+[`references/comms-landscape.md`](references/comms-landscape.md). Scope: the
 DELIVERY/LATENCY lanes for live agent-to-agent messaging — one slice
 of the estate's channel model, not the whole of it. The canonical
 routing card
@@ -39,8 +37,8 @@ below keep the fast lanes from hollowing out the record.
 | Canonical STATE, which the stream announces but never stores: an active work claim (the claims CLI → `active-claims.json`, with a stream announcement where required), a structured async decision (`conversations/`), an unresolved owner-facing case (conversation + `escalations/`) | **The state surface + a stream event** |
 | Cross-session narrative continuity, a durable multi-session hand-off, structured evidence for a decision, specialist review, or a question only the owner can answer | **Not a delivery lane** — route per the [canonical card](../../memory/executive/agent-collaboration-channels.md): thread record, decision thread/sidebar, reviewer dispatch, or an owner card |
 
-The test that separates the first row from the next two (owner ruling 2026-09-03, verbatim:
-"for quick questions it makes sense to use the native inter-agent communication, for anything
+The test that separates the first row from the next two, in the owner's words (2026-09-03: "for
+quick questions it makes sense to use the native inter-agent communication, for anything
 that might eventually be or lead to institutional knowledge, the comms and ARC systems are
 appropriate"): ask whether the content could become, or lead to, institutional knowledge. A
 quick question, an ack, a nudge that a record has landed — s2s. A boundary, a split, a
@@ -52,7 +50,7 @@ When in doubt the content is knowledge-bearing. Prediction (PDR-130): with this 
 SHA-bearing fact or ruling relay travels s2s-only within the review window; if a later seat has
 to reconstruct one from a peer's transcript, the test is not biting and the s2s row narrows.
 
-The cost side of the same choice (owner direction 2026-09-13, verbatim: "native s2s comms are
+The cost side of the same choice, in the owner's words (2026-09-13: "native s2s comms are
 much, much faster and cheaper and efficient that Practice comms for communication, Practice
 comms on the other hand preserve history and knowledge and institutional understanding which
 is bought with expensive ceremony, Arc channel comms are in-between but really only have the
@@ -96,21 +94,21 @@ The split, in one line each:
   workflow.
 
 A ruling another seat must cite is an event on the stream; a direct message may carry it as
-the tap on the shoulder (the mirroring obligation below), never as its only copy. A ruling
-sent by direct message alone could not be found on either stream by the seat that had to
-cite it, which then waited on a relay (2026-09-29). The ruling lands in its canonical home
+the tap on the shoulder (the mirroring obligation below), never as its only copy. A seat
+that has to cite a ruling cannot find one that went by direct message alone, and is left
+waiting for somebody to relay it (one instance). The ruling lands in its canonical home
 where one exists (the registry, a conversation, the attention surface), and the stream event
 is its citable copy. A peer's bare name from the session listing may not resolve for
 `SendMessage`; reply with the socket path carried in the incoming message's sender attribute,
-which always does (2026-10-02).
+which always does.
 
 When two live seats share a first name, everybody writes the full display name of each in every message, commit and record.
 
 ## The behaviours
 
 1. **Sanctioned s2s uses** — unblocking pings, short questions and
-   acks, stream/ARC nudges, between live Claude seats. Encouraged
-   (owner word, 2026-08-11). Dialogue between two live Claude seats goes
+   acks, stream/ARC nudges, between live Claude seats. Encouraged,
+   by the owner's word (2026-08-11). Dialogue between two live Claude seats goes
    here too.
 2. **The mirroring obligation.** Any s2s content carrying a decision,
    ruling, routing, or claim another agent may act on is mirrored to
@@ -148,15 +146,15 @@ When two live seats share a first name, everybody writes the full display name o
    ephemeral but its claims get acted on.
 
 The test for a peer message is usefulness to the receiver: it changes what they
-would do, or tells them something the artefact does not already show. The owner,
-2026-09-24, verbatim: "do you really need to spend time and tokens informing
+would do, or tells them something the artefact does not already show. In the
+owner's words (2026-09-24): "do you really need to spend time and tokens informing
 another agent that a file got bigger? … tools like git don't need 'telling'",
-then "it is also reasonable to send information to a fellow agent, sometimes
+and "it is also reasonable to send information to a fellow agent, sometimes
 that is important and is neither a question not a request, but it should be
 useful information". Git and the file already record edits to a shared file.
 A Coordinator that has posted nothing on the canonical stream and holds no claim shows
 no id to route by, so `comms direct` cannot reach it: the question goes as a narrative event (the
-record) plus a native message (the delivery) (2026-09-24).
+record) plus a native message (the delivery).
 
 Before writing an awaiting-direction status, read what arrived since your last read (the watcher
 stream, or the foreground `comms list` sweep of `comms-watch-mechanism.md`, with your last read as
@@ -182,5 +180,5 @@ record) rather than minting per-platform behaviours.
 - [what every handoff says](../start-right/references/writing-a-handoff-what-every-handoff-says.md)
   — how to write anything that carries a decision, so that its reader needs nothing else.
 - [`references/comms-landscape.md`](references/comms-landscape.md) —
-  the full lane-by-lane comparison, what the channels learn from each
-  other, and the analysis provenance.
+  the full lane-by-lane comparison, and what the channels learn from each
+  other.

@@ -47,8 +47,7 @@ alignment (MCP-462, PR #735).
    literal content pin in a test is admissible only as a designed
    sentinel where a named decision attaches to the value changing. Prefer source-anchored
    differential tests that derive expectations from the schema cache
-   (worked exemplar: the meta-examples round-trip test, rewritten
-   2026-08-03).
+   (the meta-examples round-trip test is the exemplar).
    When the service cannot be reached, so that the correction cannot be
    judged against what it does, do not put the new upstream text into the
    correction, do not take the correction out, and do not turn the test
@@ -66,9 +65,9 @@ alignment (MCP-462, PR #735).
 4. **Re-attest the agent-facing content audit.** Regeneration moves
    served text, so the MCP content-audit record must be re-trued in the
    same PR: anchor re-pins in `agent-tools/src/mcp-content-current-source/`,
-   green under `validate-mcp-content-current-source`. The 2026-08-03
-   instance re-pinned 21 anchors — budget for this; it is part of the
-   alignment, not an afterthought.
+   green under `validate-mcp-content-current-source`. One alignment can
+   need twenty or so anchors re-pinned, so budget for it; it is part of
+   the alignment, not an afterthought.
 5. **Verify the served surface, not just the gates.** Regenerate the
    served tool table
    (`pnpm --filter @oaknational/oak-curriculum-mcp-streamable-http generate:tool-table`),

@@ -72,9 +72,10 @@ A push slot is a turn, never a notice. A message naming a sequencing point
 ("tell me before you push", a shared port, a gate the host can run once) is a
 request for the turn: the seat asks, waits for the one-word confirmation,
 pushes, and the holder releases the slot by word; the forcing fact (the port,
-the host load, the gate) is named each time the slot changes hands (2026-09-13:
-two seats read "tell me before you push" as notify-and-go; the hazard was a
-shared end-to-end port, and it stays as host load after the port cure).
+the host load, the gate) is named each time the slot changes hands. "Tell me
+before you push" can be read as notify-and-go (two seats did), and then two
+pushes can meet on the thing the slot protects. Curing one such hazard, such as a shared
+end-to-end port, does not end the need for the slot while the host load stays.
 
 With exactly two sessions the state line goes to the partner, a Coordinator included. Otherwise send
 the Coordinator a question or a request, and never the state of your work. State goes into the
@@ -122,7 +123,7 @@ engineer, and go on with the rest.**
 - Ask about a limit in one line before you spend effort on measuring round it. A suppression that must be put back
   after every change is a fault in the code, and not in the tool.
 - **Send one message for each question,** with the question as its first line, then the facts and your verdict. A
-  question inside a status report was once read thirty-five minutes late. Send it directly where that reaches the
+  question inside a status report can be read too late (seen once). Send it directly where that reaches the
   Coordinator, else as an event to it. A block, and a question whose answer others will act on, go on the stream as
   well, and your message points there.
 - **No answer after one interval: one message more, and keep working.** Silence gives no leave. What cannot be put
@@ -167,9 +168,8 @@ n=2 owner-visible mode, explicit owner opt-in aside), and the right move is
 to propose dissolving it yourself rather than waiting for the owner to make
 the call. The trigger is the WORK SHAPE, not the calendar: when the
 remaining work serialises onto one seat, the other proposes its own
-dissolution before the owner has to (2026-09-03: the owner dissolved the
-second seat by word — "the overhead of coordinating two agents is greater
-than the benefit" — before either seat proposed it).
+dissolution before the owner has to. Of one such case the owner said (2026-09-03):
+"the overhead of coordinating two agents is greater than the benefit".
 
 If multiple viable routes remain, use a bounded proposal:
 

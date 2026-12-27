@@ -15,8 +15,8 @@ Create and verify a lane worktree: the branch cut explicitly from origin/<base>,
 
 Three things meet when a lane is cut: where you work, how the lane reaches the default
 branch, and who commits, on whose authority. This skill takes them in order and checks
-them together, because every defect in `failure-shapes.md` was found in a worktree that
-looked right on each one alone.
+them together, because a worktree can look right on each one alone and still hold one of the
+defects in `failure-shapes.md`.
 
 ## Use When
 
@@ -66,8 +66,9 @@ git fetch origin
 git worktree add --no-track .claude/worktrees/<lane> -b <branch> origin/<base>
 ```
 
-`<path>` below is that nested directory, `.claude/worktrees/<lane>` (owner ruling
-2026-09-30): git ignores its contents, every root check tool ignores it, and entering
+`<path>` below is that nested directory, `.claude/worktrees/<lane>`. The owner decided that
+lanes live there (2026-09-30): git ignores its contents, every root check tool ignores it, and
+entering
 it never prompts.
 
 `<base>` is the repository's default branch (refreshed with `git remote set-head origin --auto`, then
@@ -93,8 +94,9 @@ riding under the story. That cost a close-and-recreate cycle once already
 This step applies to standard and separately provisioned profiles only. In a
 detected ChatGPT Work cloud session, step 0 replaces it completely.
 
-Who is author and who is committer rests on the owner's word (OCE, 2026-12-22: "The human engineer is the author, the agent is
-the committer using the bot credentials"). An agent's session holds both, in the
+Who is author and who is committer rests on the owner's word (OCE, 2026-12-22): "The human engineer
+is the
+author, the agent is the committer using the bot credentials". An agent's session holds both, in the
 variables `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` and
 `GIT_COMMITTER_EMAIL`, which its settings give it and which git reads before any
 `user.*`. The clone's `user.*` names the person, for the person's own commands. The
@@ -129,8 +131,7 @@ pnpm --dir <path> --filter <app> exec playwright install chromium-headless-shell
 After the install, confirm the hooks exist: `ls <path>/.husky/_` (this repository's
 `core.hooksPath` is `.husky/_`, created only by husky's `prepare` script, per worktree). A
 worktree whose install failed part-way has no hooks and commits and pushes ungated in silence;
-run `pnpm --dir <path> prepare` before the first commit if the directory is missing
-(2026-09-27).
+run `pnpm --dir <path> prepare` before the first commit if the directory is missing.
 
 Run all three before any gate, work or entry. If the install says that its bootstrap was
 skipped, or that the pinned shellcheck was not installed or was left to another surface, run
@@ -172,8 +173,8 @@ The arm shapes and the guard's checks are in
 
 The second row is not optional, and a green first row cannot stand in for it: the
 session's variables hide a `--worktree` value, which then names the person's own
-commits, and keeps a stale value the day the shared config is corrected — which is how
-a single wrong id came to sit in nine places at once.
+commits, and keeps a stale value the day the shared config is corrected. That is how one
+wrong id can come to sit in many places at once (seen once).
 
 ### 6. First push carries a draft PR
 

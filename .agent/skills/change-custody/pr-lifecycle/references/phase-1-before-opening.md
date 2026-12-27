@@ -54,13 +54,15 @@ waits on its ticket (on the Engraph fork, its plan). Branch, first commit and dr
 
 ## A Markdown-only push
 
-The owner's standing ruling of 23 December 2026 lets a push of Markdown alone skip the pre-push hook: "for low-risk
+By the owner's standing ruling of 23 December 2026, a push of Markdown alone may skip the pre-push hook: "for low-risk
 pushes, such as markdown files only, we run the formatter, then commit and push with HUSKY=0 and let the GitHub CI
 checks be the guards". The same day he said yes to "May a push that changes only Markdown still skip the local checks
 when main has been merged into the branch without conflicts?" The ruling allows `HUSKY=0` and nothing else, and only
 where every file in every commit that the push sends is Markdown; a generated file of another kind goes through the
-hooks. It opens again when CI covers less than the local gates. Commit as usual, with the commit hooks on. Then run this block whole, as one command, in the worktree
-and on the branch to push:
+hooks. It opens again when CI covers less than the local gates.
+
+Commit as usual, with the commit hooks on. Then run this block whole, as one command, in the worktree and on the branch to
+push:
 
 ```bash
 bash -c '
