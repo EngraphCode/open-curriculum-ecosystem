@@ -1,90 +1,27 @@
 import { describe, expect, it } from 'vitest';
 
-import type { CommandResult } from '../plans/command-result.js';
 import { harness } from '../skill-use/test-helpers/in-memory-seams.js';
 import { runSessionCost } from './command.js';
-
-const PROJECT = '/invented/projects/alpha';
-const SESSION = '00000000-0000-4000-8000-000000000001';
-const EARLIER = '00000000-0000-4000-8000-000000000002';
-const SUBAGENTS = `${SESSION}/subagents`;
-const PRIVATE = 'PRIVATE WORDS';
-const M = 1_000_000;
-
-const at = (minute: string): string => `2027-01-04T10:${minute}:00.000Z`;
-
-/** Usage in the order input, write of an hour, write of five minutes, read, output. */
-const usage = ([input, hour, five, read, output]: readonly number[]): object => ({
-  input_tokens: input,
-  cache_creation: { ephemeral_1h_input_tokens: hour, ephemeral_5m_input_tokens: five },
-  cache_read_input_tokens: read,
-  output_tokens: output,
-});
-
-const call = (id: string, minute: string, used: object | undefined, over: object = {}): object => ({
-  type: 'assistant',
-  uuid: `row-${id}-${minute}`,
-  requestId: `request-${id}`,
-  timestamp: at(minute),
-  message: { id, model: 'claude-opus-5-6', usage: used, content: PRIVATE, ...over },
-});
-/** A call of 4 dollars. */
-const four = (id: string, minute: string): object => call(id, minute, usage([M, 0, 0, 0, 0]));
-/** A session's word on the others that it comes from. */
-const derived = (...sessions: (readonly [string, string])[]): object => ({
-  type: 'derived-from',
-  sessions: sessions.map(([id, via]) => ({ id, via })),
-});
-const user = (id: string, minute: string, content: unknown): object => ({
-  type: 'user',
-  uuid: `user-${id}`,
-  timestamp: at(minute),
-  message: { content },
-});
-const cut = (id: string, minute: string): object => ({
-  type: 'system',
-  subtype: 'compact_boundary',
-  uuid: `cut-${id}`,
-  timestamp: at(minute),
-});
-
-/** A compaction call: what was sent, a step between, and what came. */
-const compaction = (id: string, minute: string, runs: object[], used?: object): object[] => [
-  {
-    uuid: `sent-${id}`,
-    timestamp: at(minute),
-    attachment: { sent: { model: 'claude-opus-5-6', from: { runs }, text: PRIVATE } },
-  },
-  { uuid: `step-${id}`, parentUuid: `sent-${id}`, timestamp: at(minute) },
-  {
-    uuid: `came-${id}`,
-    parentUuid: `step-${id}`,
-    timestamp: at(minute),
-    attachment: { came: { requestId: `request-${id}`, usage: used } },
-  },
-];
-
-const lines = (rows: readonly object[]): string =>
-  rows.map((row) => `${JSON.stringify(row)}\n`).join('');
-
-async function runFor(
-  session: string,
-  files: Record<string, string>,
-  ...flags: string[]
-): Promise<CommandResult> {
-  const seed = Object.entries(files).map(([file, text]): [string, string] => [
-    `${PROJECT}/${file}`,
-    text,
-  ]);
-  const argv = [session, '--project', PROJECT, ...flags];
-  return runSessionCost({ argv, fs: harness(seed).fs });
-}
-
-const run = async (files: Record<string, string>, ...flags: string[]): Promise<CommandResult> =>
-  runFor(SESSION, files, ...flags);
-
-const sumOf = async (files: Record<string, string>, ...flags: string[]): Promise<string> =>
-  (await run(files, ...flags)).output.find((line) => line.startsWith('Sum: ')) ?? 'no sum';
+import {
+  at,
+  call,
+  compaction,
+  cut,
+  derived,
+  EARLIER,
+  four,
+  lines,
+  M,
+  PRIVATE,
+  PROJECT,
+  run,
+  runFor,
+  SESSION,
+  SUBAGENTS,
+  sumOf,
+  usage,
+  user,
+} from './test-helpers/made-up-logs.js';
 
 const starterCalls = [
   call('a1', '10', usage([M, 0, 0, 0, 0])),
