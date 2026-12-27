@@ -73,7 +73,9 @@ alignment (MCP-462, PR #735).
    read at least one changed descriptor end-to-end, and run the UAT smoke subset
    (`apps/oak-curriculum-mcp-streamable-http/docs/manual-uat-guide.md`)
    against a running instance of the changed head, checking the
-   specific changed behaviours live.
+   specific changed behaviours live (the 2026-08-03 instance verified
+   the keywords server-side pagination default first-hand before
+   shipping the description that documents it).
 6. **Record consumer-breaking changes** in the PR description with a
    one-line migration note even when the in-repo blast radius is zero
    (the MCP transport self-heals; pinned SDK consumers do not).
