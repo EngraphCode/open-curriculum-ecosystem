@@ -18,31 +18,14 @@
  */
 import { STATUS_CODES } from 'node:http';
 
+import { readErrorStatus } from '../error-status.js';
+
 /** What the handler writes to. */
 export interface ErrorAnswerResponse {
   readonly headersSent: boolean;
   destroy(): unknown;
+  setHeader(name: string, value: string): unknown;
   status(code: number): { type(name: string): { json(body: unknown): unknown } };
-}
-
-const DEFAULT_STATUS = 500;
-
-function isErrorStatus(value: unknown): value is number {
-  return typeof value === 'number' && Number.isInteger(value) && value >= 400 && value <= 599;
-}
-
-/** The error's own `status` or `statusCode` where that is a 4xx or 5xx, else 500. */
-function readErrorStatus(error: unknown): number {
-  if (typeof error !== 'object' || error === null) {
-    return DEFAULT_STATUS;
-  }
-  if ('status' in error && isErrorStatus(error.status)) {
-    return error.status;
-  }
-  if ('statusCode' in error && isErrorStatus(error.statusCode)) {
-    return error.statusCode;
-  }
-  return DEFAULT_STATUS;
 }
 
 /**
@@ -66,6 +49,8 @@ export function lastErrorHandler(
     return;
   }
   const status = readErrorStatus(error);
+  // The body parser runs before the security headers, so an error of its own has none yet.
+  res.setHeader('X-Content-Type-Options', 'nosniff');
   // The type is set by name: a route that failed may have left its own.
   res
     .status(status)

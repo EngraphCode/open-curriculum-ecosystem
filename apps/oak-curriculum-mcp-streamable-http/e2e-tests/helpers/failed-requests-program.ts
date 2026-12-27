@@ -8,6 +8,9 @@
  * route of the server can be made to. Its stdout and stderr are left to the app: the answers
  * and the envelopes go to the parent over the IPC channel.
  */
+// First, so that nothing the app loads can reach an outside service.
+import './loopback-only.js';
+
 import { once } from 'node:events';
 import http from 'node:http';
 import express, { type Express } from 'express';

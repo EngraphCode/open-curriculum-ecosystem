@@ -54,6 +54,17 @@ describe('a request that fails', () => {
     expect(run.envelopes.join('\n')).not.toContain(ADDRESS);
   });
 
+  it('answers an unsupported charset with 415, and writes and sends its address nowhere', () => {
+    const { charset } = run.answers;
+    // The parser puts the charset into its message in capitals.
+    const everything = [run.stdout, run.stderr, ...run.envelopes].join('\n').toLowerCase();
+
+    expect(charset.status).toBe(415);
+    expect(charset.body).toBe('{"error":"Unsupported Media Type"}');
+    expect(run.stdout).toMatch(/unsupported charset [^\n]*\[redacted-email\]/);
+    expect(everything).not.toContain(ADDRESS);
+  });
+
   it('answers an ordinary thrown error with 500 in JSON, without its message', () => {
     const { thrown } = run.answers;
 

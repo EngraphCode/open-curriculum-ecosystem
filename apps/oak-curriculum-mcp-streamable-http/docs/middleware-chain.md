@@ -63,9 +63,11 @@ For any incoming HTTP request, middleware executes in this order, until one of t
 If a step raises an error, the error handlers run. They are registered last:
 
 1. Sentry's handler, which reports a 5xx (when Sentry is on).
-2. The enriched error logger, which logs the error and sets `X-Correlation-ID`.
+2. The enriched error logger, which logs the error, sends it to Sentry whatever
+   its status, a 4xx included (when Sentry is on), and sets `X-Correlation-ID`.
 3. The last error handler (`app/last-error-handler.ts`), which answers with the
-   error's own status, or 500, and `{"error":"<the status's standard phrase>"}`.
+   error's own status where it is from 400 to 599, else 500, and
+   `{"error":"<the status's standard phrase>"}`.
    It passes nothing on, so the logger is the one place that writes an error.
    If the response had already begun, it cuts the connection.
 

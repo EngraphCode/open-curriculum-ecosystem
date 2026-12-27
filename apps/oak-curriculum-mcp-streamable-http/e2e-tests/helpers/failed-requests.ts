@@ -35,7 +35,7 @@ interface FailedRequest {
   readonly body: string;
 }
 
-type RequestName = 'malformed' | 'thrown' | 'refused' | 'late';
+type RequestName = 'malformed' | 'charset' | 'thrown' | 'refused' | 'late';
 
 export const FAILED_REQUESTS: Readonly<Record<RequestName, FailedRequest>> = {
   malformed: {
@@ -47,6 +47,12 @@ export const FAILED_REQUESTS: Readonly<Record<RequestName, FailedRequest>> = {
       baggage: PARENT_BAGGAGE,
     },
     body: `{"a": ${BODY_WORD} ${ADDRESS}}`,
+  },
+  charset: {
+    target: 'server',
+    path: '/mcp',
+    headers: { 'content-type': `application/json; charset="${ADDRESS}"` },
+    body: '{}',
   },
   thrown: {
     target: 'server',
@@ -73,6 +79,7 @@ export type Answer = z.infer<typeof AnswerSchema>;
 export const ReportSchema = z.object({
   answers: z.object({
     malformed: AnswerSchema,
+    charset: AnswerSchema,
     thrown: AnswerSchema,
     refused: AnswerSchema,
     late: AnswerSchema,

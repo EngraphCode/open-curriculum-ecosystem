@@ -4,13 +4,20 @@ import { lastErrorHandler, type ErrorAnswerResponse } from './last-error-handler
 
 /** A response that records the answer it is given, and whether it was cut off. */
 function recordingResponse(headersSent: boolean) {
-  const recorded: { status?: number; type?: string; body?: unknown; destroyed: boolean } = {
-    destroyed: false,
-  };
+  const recorded: {
+    status?: number;
+    type?: string;
+    body?: unknown;
+    headers: Record<string, string>;
+    destroyed: boolean;
+  } = { headers: {}, destroyed: false };
   const res: ErrorAnswerResponse = {
     headersSent,
     destroy() {
       recorded.destroyed = true;
+    },
+    setHeader(name, value) {
+      recorded.headers[name] = value;
     },
     status(code) {
       recorded.status = code;
@@ -54,6 +61,7 @@ describe('the last error handler', () => {
       status,
       type: 'json',
       body: { error: phrase },
+      headers: { 'X-Content-Type-Options': 'nosniff' },
       destroyed: false,
     });
   });
@@ -65,6 +73,6 @@ describe('the last error handler', () => {
       throw new Error('The last error handler passed the error on');
     });
 
-    expect(recorded).toStrictEqual({ destroyed: true });
+    expect(recorded).toStrictEqual({ headers: {}, destroyed: true });
   });
 });
