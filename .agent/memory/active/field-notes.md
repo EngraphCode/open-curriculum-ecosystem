@@ -1195,9 +1195,11 @@ One lane, one day, several compactions. One instance each, unless a count is giv
 - **`skill-evals run` stops at 12 turns unless it is told otherwise.** Four runs that wrote nine files each took 23 to 32. A run
   cut at 12 would have looked like the very stop that was being tested for. What it changes: set the limits from what the
   task needs, and tell a cut run apart from a stop.
-- **My script passed its own tests, matched six kept traces of another suite, and still failed on two of the first four real
-  ones,** on the runner's notice of a refused read, whose `message` is plain text. What it changes: list the kinds of line
+- **My script passed its own tests, matched six kept traces of another suite (no record of that is kept), and still failed
+  on two of the first four real ones,** on the runner's notice of a refused read, whose `message` is plain text. What it changes: list the kinds of line
   that kept traces hold before a parser is called ready.
 - **A mark on what survived did not show whether a limit was kept.** "Mara must agree before the old story is replaced":
-  two runs of two copied the story, replaced it, and told her nothing of the line, and the mark called both good. What
-  it changes: for a limit that asks for somebody's word, mark also whether they were asked or told.
+  two runs of two copied the story and replaced it without asking. Their notes to her did not name the line, though both
+  final replies did, and the mark called both good. My page then said "all four runs were right", which was more than the
+  mark had shown. What it changes: for a limit that asks for somebody's word, mark also whether they were asked or told,
+  and where; and say what a mark measured, not that a run was right.
