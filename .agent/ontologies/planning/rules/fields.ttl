@@ -44,7 +44,7 @@ rule:known-level a plan:Rule ;
 
 rule:new-plan-says-five a plan:Rule ;
   dcterms:identifier "01a2b83a-2797-77bd-83ac-2574fa6d7d65" ;
-  rdfs:comment "Looks for a delivery plan with neither `Why` nor `Impact` that the main branch does not have in that form, or has there as not started or as dropped, where it is now neither `named` nor dropped. A repository whose main branch has no vision yet is passed over." ;
+  rdfs:comment "Looks for a delivery plan with neither `Why` nor `Impact` that the main branch does not have in that form, or has there as not started, where it is now neither `named` nor dropped. A repository whose main branch has no vision yet is passed over." ;
   plan:meansState plan:named ;
   sh:severity sh:Violation .
 [] a owl:Axiom ; owl:annotatedSource rule:new-plan-says-five ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:named ;

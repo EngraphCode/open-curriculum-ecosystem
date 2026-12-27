@@ -1,6 +1,6 @@
 # Compares each of the five, and what is said beside them of whether it happened, with words that answer nothing: a short list, the words of the form that the messages of the shapes print, and the definitions that the template prints.
 # The words of the form are read from the messages themselves, so a new wording there is held at once. A message that holds none of them is compared whole, and no answer is that. Only letters and digits count, and a capital is the same as a small letter.
-# A text is refused when each of its words is on the list, so digits and signs beside them change nothing, and one other word lets it pass.
+# A text is refused when each of its words is on the list, so signs beside them change nothing. One other word lets it pass, and a number is one: "14 pending → 0 pending" is an answer.
 # It is a comparison of whole texts. A short answer passes, and whether an answer is a good one is for a person to judge.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -43,7 +43,7 @@ WHERE {
     BIND(STRBEFORE(STR(?whole), ".") AS ?words)
   }
   BIND(IF(BOUND(?pattern),
-    REGEX(LCASE(REPLACE(STR(?text), "[^\\p{L}]+", "-")), ?pattern),
+    REGEX(LCASE(REPLACE(STR(?text), "[^\\p{L}\\p{N}]+", "-")), ?pattern),
     LCASE(REPLACE(STR(?text), "[^\\p{L}\\p{N}]+", "")) = LCASE(REPLACE(STR(?words), "[^\\p{L}\\p{N}]+", ""))) AS ?same)
   FILTER(?same)
   BIND(sh:Violation AS ?severity)

@@ -1,5 +1,5 @@
 # Looks for a delivery plan of the older form, with neither `## Why` nor `## Impact`, that the main branch does not have in that form, or whose work was not started there and is written out or started now.
-# One that the main branch has in the older form is passed over while it is `named`, when it is dropped, and where it had started there and was not dropped.
+# One that the main branch has in the older form is passed over while it is `named`, when it is dropped, and where it had started there.
 # A repository whose main branch has no vision yet is passed over, since its first plans are only now coming in.
 # The words of the message come from the shapes, so that the form is worded in one place.
 PREFIX plan: <https://example.org/oce/planning#>
@@ -19,10 +19,7 @@ WHERE {
       ?subject a plan:DeliveryPlan ; plan:state ?before .
       FILTER NOT EXISTS { ?subject plan:why|plan:impact ?was }
     }
-    {
-      ?before rdf:type/rdfs:subClassOf* plan:StartedState .
-      FILTER NOT EXISTS { ?before rdf:type/rdfs:subClassOf* plan:DroppedState }
-    }
+    { ?before rdf:type/rdfs:subClassOf* plan:StartedState }
     UNION { ?subject plan:state plan:named }
     UNION { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
   }
@@ -30,5 +27,5 @@ WHERE {
   rule:delivery-plan-section-impact sh:message ?impact .
   rule:delivery-plan-gain sh:message ?gains .
   BIND(sh:Violation AS ?severity)
-  BIND(CONCAT("A delivery plan says why, who, when, impact and value. One in the older form stays as it is only while it is `named`, once it is dropped, or where its work had started on the main branch. One that was dropped there and is taken up again says all five. ", ?why, " ", ?impact, " ", ?gains) AS ?message)
+  BIND(CONCAT("A delivery plan says why, who, when, impact and value. One in the older form stays as it is only while it is `named`, once it is dropped, or where its work had started on the main branch. ", ?why, " ", ?impact, " ", ?gains) AS ?message)
 }

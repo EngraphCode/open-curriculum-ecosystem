@@ -1389,30 +1389,12 @@
             },
             {
               "in": "example/delivery-plans/book.md",
-              "from": "They need a drill tonight, and would travel across town without knowing.",
-              "to": "TBD 1"
-            }
-          ],
-          "says": {
-            "example/delivery-plans/book.md": "`When` says \"TBD 1\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
-          }
-        },
-        {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
-          "changes": [
-            {
-              "do": "the book says all five"
-            },
-            {
-              "in": "example/delivery-plans/book.md",
               "from": "See which drills are in, and book one.",
-              "to": "1. T.B.D. (to be written)"
+              "to": "T.B.D. (to be written)"
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Value` says \"1. T.B.D. (to be written)\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
+            "example/delivery-plans/book.md": "`Value` says \"T.B.D. (to be written)\", which answers nothing: its words only hold the place of an answer, or are those of the form itself. Write the answer in its place. If nobody knows it yet, find it out first."
           }
         }
       ],
@@ -1507,6 +1489,26 @@
             "in": "example/delivery-plans/book.md",
             "from": "They need a drill tonight, and would travel across town without knowing.",
             "to": "At night,&nbsp;with none in."
+          }
+        ],
+        [
+          {
+            "do": "the book says all five"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Nobody can see from home what is in, and more members give up each month.",
+            "to": "The date is unknown."
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "Fewer trips are wasted, so members try again next time.",
+            "to": "14 pending → 0 pending"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "They need a drill tonight, and would travel across town without knowing.",
+            "to": "रात में, जब दुकान बंद हो।"
           }
         ]
       ]
@@ -1725,6 +1727,13 @@
             "from": "**Happened:** Nine members came for a drill in October, and it was out.",
             "to": "**Not yet:** Fewer trips are wasted, so members try again next time."
           }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "- A household can see what may be borrowed.\n",
+            "to": "- **See the list**\n  - **Value:** See the list.\n"
+          }
         ]
       ]
     },
@@ -1746,7 +1755,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Why` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and none of the five is that. Say in `Why` what it alone answers."
+            "example/delivery-plans/book.md": "`Why` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and that is not what `Why` is for. Say in `Why` what it alone answers."
           }
         },
         {
@@ -1764,7 +1773,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Impact` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and none of the five is that. Say in `Impact` what it alone answers."
+            "example/delivery-plans/book.md": "`Impact` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and that is not what `Impact` is for. Say in `Impact` what it alone answers."
           }
         },
         {
@@ -1782,7 +1791,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`who` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and none of the five is that. Say in `who` what it alone answers."
+            "example/delivery-plans/book.md": "`who` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and that is not what `who` is for. Say in `who` what it alone answers."
           }
         },
         {
@@ -1800,7 +1809,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`When` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and none of the five is that. Say in `When` what it alone answers."
+            "example/delivery-plans/book.md": "`When` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and that is not what `When` is for. Say in `When` what it alone answers."
           }
         },
         {
@@ -1818,7 +1827,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Value` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and none of the five is that. Say in `Value` what it alone answers."
+            "example/delivery-plans/book.md": "`Value` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and that is not what `Value` is for. Say in `Value` what it alone answers."
           }
         },
         {
@@ -1836,7 +1845,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Happened` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and none of the five is that. Say in `Happened` what it alone answers."
+            "example/delivery-plans/book.md": "`Happened` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and that is not what `Happened` is for. Say in `Happened` what it alone answers."
           }
         },
         {
@@ -1854,7 +1863,7 @@
             }
           ],
           "says": {
-            "example/delivery-plans/book.md": "`Not yet` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and none of the five is that. Say in `Not yet` what it alone answers."
+            "example/delivery-plans/book.md": "`Not yet` says the same as `Intent`. `Intent` says what will be there when the delivery is done, and that is not what `Not yet` is for. Say in `Not yet` what it alone answers."
           }
         }
       ],
@@ -1877,6 +1886,13 @@
             "in": "example/delivery-plans/book.md",
             "from": "See which drills are in, and book one.",
             "to": "See that one thing that a household can use by itself."
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "- A household can see what may be borrowed.\n",
+            "to": "- **One thing that a household can use by itself**\n"
           }
         ]
       ]
@@ -1960,57 +1976,6 @@
             "delivery-plan-stages at example/delivery-plans/book.md",
             "cap-live-in-strategic-plan at example/strategic-plans/first-loans.md"
           ]
-        },
-        {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
-          "changes": [
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "state: named\n",
-              "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
-            },
-            {
-              "mainHeldThis": true
-            },
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n",
-              "to": "state: written\n"
-            }
-          ],
-          "also": [
-            "delivery-plan-checkpoints at example/delivery-plans/book.md",
-            "delivery-plan-stages at example/delivery-plans/book.md",
-            "step-not-declared at example/delivery-plans/book.md"
-          ]
-        },
-        {
-          "at": [
-            "example/delivery-plans/book.md"
-          ],
-          "changes": [
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "state: named\n",
-              "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
-            },
-            {
-              "mainHeldThis": true
-            },
-            {
-              "in": "example/delivery-plans/book.md",
-              "from": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n",
-              "to": "state: live\n"
-            }
-          ],
-          "also": [
-            "delivery-plan-checkpoints at example/delivery-plans/book.md",
-            "delivery-plan-stages at example/delivery-plans/book.md",
-            "step-not-declared at example/delivery-plans/book.md",
-            "cap-live-in-strategic-plan at example/strategic-plans/first-loans.md"
-          ]
         }
       ],
       "twins": [
@@ -2064,21 +2029,6 @@
             "in": "example/delivery-plans/book.md",
             "from": "state: named\n",
             "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
-          }
-        ],
-        [
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "state: named\n",
-            "to": "state: stopped\nwhy_dropped: Nobody came.\nreconsider_when: Three households ask for it.\nunmet:\n  - id: {book-n}\n    criterion: {book-c}\n"
-          },
-          {
-            "mainHeldThis": true
-          },
-          {
-            "in": "example/delivery-plans/book.md",
-            "from": "Nobody came.",
-            "to": "Nobody came for it."
           }
         ]
       ]

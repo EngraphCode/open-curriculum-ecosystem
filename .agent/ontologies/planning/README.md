@@ -229,13 +229,13 @@ that belongs to no entry is a `plan:gainNotRead` of the plan, and is refused: pr
 its order. The address of a gain ends in its place on the page, so a message that says `gain/2` speaks of the second entry.
 
 A plan with neither `Why` nor `Impact` is of the older form, and the shapes pass over it. `new-plan-says-five` refuses that form where the
-main branch does not have the plan in it, so no plan comes in the older form or goes back to it. One that was only `named` there is refused too, once it is written out or started, and so is one that was dropped there and is taken up again.
+main branch does not have the plan in it, so no plan comes in the older form or goes back to it. One that was only `named` there is refused too, once it is written out or started.
 
 `five-not-answered` refuses a text that holds the place of an answer. It reads the words of the form from the messages of the shapes, so a message that shows the form
 keeps its spelling: `` `- **When:** the situation` ``, or a sentence that opens with ``Under `## Why`, write``. A case goes red when the words can no longer be found.
-Its list of words is matched word by word: `TBD, TODO` and `TBD 1` are refused, and one word that is not on the list lets a text pass.
+Its list of words is matched word by word: `TBD, TODO` is refused, and one word that is not on the list lets a text pass. A number is such a word.
 
-`five-say-five` compares the five with each other, and `five-say-intent` compares each of them, and `Happened` and `Not yet`, with `Intent`.
+`five-say-five` compares the five with each other, and `five-say-intent` compares each of them, and `Happened` and `Not yet`, with `Intent`. These three pass over a plan of the older form.
 
 ## Which files a job card speaks of
 
