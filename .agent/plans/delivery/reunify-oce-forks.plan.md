@@ -13,7 +13,7 @@ impact_areas:
   - served-surface
 tickets: []
 depends_on: []
-last_updated: 2026-12-17
+last_updated: 2026-12-27
 ---
 
 # Reunify the OCE forks
@@ -133,6 +133,32 @@ and it reads the two live configuration files only, because this record names th
 - **Names in test data and records, not live configuration:** `engraph` and `engraphcode` in
   agent-tools tests, the pull-request tally fixtures and the operator-profile scope key
   `engraphcode--open-curriculum-ecosystem`.
+
+## Before the next return to Oak
+
+Added on 2026-12-27. The merge that this plan was written for is done (Todos 4 and 5). A later return
+of the fork's work to Oak's `main` has no plan yet. Whoever writes one takes this criterion in:
+
+> Before the pull request to Oak's `main` is merged, the answers of every tool of the app are
+> compared, Oak's `main` against the branch. None has changed; if one has, the human engineer sees
+> it and decides before the merge. Somebody signs in on the preview, against the development Clerk
+> instance, and calls a tool.
+
+What there is for the criterion:
+
+- **No program that compares the answers was found on 2026-12-27.** Nothing is built for it until
+  the human engineer says that the work on Oak starts.
+- **The method to repeat is in the
+  [report of 2026-11-16](../../reports/reunification-production-preview-consistency-2026-11-16.md),**
+  made before the merge of 2026-11-18. The same 62 calls, at least one for each of the 38 tools,
+  went to production and to the preview with the command line of `@mcpjam/cli`; the answers were
+  made comparable and compared byte by byte. 60 were identical, and the other two were explained.
+  The report gives the commands, the arguments and each result. It names no script that ran the
+  calls or compared the answers, and the raw answers were not kept.
+- **`pnpm mcp:conformance --drive` does a part of it.** It calls each read-only tool of one server
+  once, with only the required arguments and their advertised examples, skips a tool that has no
+  such example, and keeps each raw answer. It compares no two servers, and makes fewer calls than
+  the comparison above.
 
 ## Out of scope
 
