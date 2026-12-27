@@ -4,7 +4,7 @@ TypeScript SDK for accessing Oak National Academy's Curriculum API. Generated, n
 
 ## Why This Exists
 
-The SDK makes Oak's openly licenced, fully sequenced and resourced curriculum
+The SDK makes Oak's openly licensed, fully sequenced and resourced curriculum
 usable by internal Oak teams and the wider education and technology sectors. It
 is the typed foundation for direct API integration, generated MCP tools, and
 the OpenAPI-to-MCP server pipeline. The aim is to provide a world-class
