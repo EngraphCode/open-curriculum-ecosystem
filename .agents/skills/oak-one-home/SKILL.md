@@ -72,7 +72,7 @@ holds the history.
    - A limit or fact stays only if it is simple, is not stated in its
      home already, and fits in a sentence or two. It moves to where the
      acting agent meets it: a limit on one thing, as data on that thing;
-     a rule, in the entry file or the rule set; a procedure, in a skill;
+     a rule, in the entry file or as a line in a skill, on a page or in a check; a procedure, in a skill;
      where the work stands, in the state record.
 4. **Bring the verdict to the owner before changing anything**: the kinds
    with rough counts, the few lines that move and where to, what was read

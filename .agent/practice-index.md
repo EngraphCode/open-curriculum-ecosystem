@@ -427,7 +427,7 @@ Representative execution surfaces:
 | [`.agent/reference/`](reference/)                                                             | The Practice's reference documents                                          |
 | [`.agent/collaboration/`](collaboration/)                                                     | Rapid-comms channels                                                        |
 | [`.claude/`](../.claude/)                                                                     | Claude Code platform adapters (thin wrappers)                               |
-| [`.agents/`](../.agents/)                                                                     | Portable skill and rule adapters (thin wrappers)                            |
+| [`.agents/`](../.agents/)                                                                     | Portable skill adapters (thin wrappers)                                     |
 | [`.codex/`](../.codex/)                                                                       | Codex project-agent configuration (reviewer sub-agents)                     |
 | [`agent-tools/`](../agent-tools/)                                                             | The Practice tooling: validators, collaboration state, comms                |
 | [`docs/architecture/architectural-decisions/`](../docs/architecture/architectural-decisions/) | Permanent architectural decision records                                    |

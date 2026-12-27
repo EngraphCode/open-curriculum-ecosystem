@@ -68,7 +68,7 @@ description = "Tooling configuration reviewer (TypeScript, ESLint, Vitest, Prett
 config_file = "agents/config-expert.toml"
 
 [agents."coordinator"]
-description = "The Coordinator of .agent/sub-agents/roles.md, for one lane or as the Lead. It is a main session that takes the role by reading the template, not a subagent, and is never started by another agent. It coordinates, looks things up, and does three kinds of work itself, which are editing Practice Core files, writing its own checkpoint records, and merging a finished pull request with `merge-bot merge`. Every commit, push, gate and other merge goes to a delegate. These limits are held in words."
+description = "The Coordinator of .agent/sub-agents/roles.md, for one lane or as the Lead. It is a main session that takes the role by reading the template, not a subagent, and is never started by another agent. It coordinates, looks things up, and does three kinds of work itself, which are editing Practice Core files and correcting `commit-and-push`, writing its own checkpoint records, and merging a finished pull request with `merge-bot merge`. Every commit, push, gate and other merge goes to a delegate. These limits are held in words."
 config_file = "agents/coordinator.toml"
 
 [agents."corpus-mapper"]
