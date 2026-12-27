@@ -30,7 +30,7 @@ Part of [the `plan` skill](../SKILL.md). Read this when you hold a delivery plan
 
 ## Step back, and take the next
 
-1. **Step back after each job, and at each of the plan's `checkpoints`:** one answers for all that fall on one moment. Does the work still serve what the plan is for? Decide: go on, reshape it or stop. Write the decision and its reason on the pull request. The plans command helps you here: `What has happened` names an appetite that is used up, an initiative that has ended and a thing under its third repair, and `Goals that no delivery plan advances yet` names what a next delivery plan has still to take up.
+1. **Step back after each job, and at each of the plan's `checkpoints`:** one answers for all that fall on one moment. Does the work still serve what the plan is for? Decide: go on, reshape it or stop. Write the decision and its reason on the pull request. The plans command helps you here: `What has happened` names an appetite that is used up, an initiative that has ended and a thing repaired for the third time, and `Goals that no delivery plan advances yet` names what a next delivery plan has still to take up.
 2. **Open the pull request as a draft at its first job,** and mark it ready when every work plan that it carries in `stages` has ended. Carry it to its merge by the skill `pr-lifecycle`.
 3. **Go on with the next job,** from the command again.
 4. **When no job is left, end the delivery plan** by [the page on ending](ending-a-plan.md), in the pull request of the last job if the command allows it. Its own criteria are read as those of a job are.

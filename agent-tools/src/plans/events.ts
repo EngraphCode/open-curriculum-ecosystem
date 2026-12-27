@@ -27,7 +27,7 @@ type Happened =
   | {
       readonly event: 'repaired';
       readonly done: number;
-      readonly underWay: number;
+      readonly inHand: number;
       /** The words of the criterion that is repaired, where the thing is one. */
       readonly criterion: string | undefined;
     };
@@ -47,10 +47,10 @@ function readEnded(row: Row): Happened | undefined {
 
 function readRepaired(row: Row): Happened | undefined {
   const done = Number(textOf(row, 'done'));
-  const underWay = Number(textOf(row, 'count')) - done;
-  return Number.isNaN(underWay)
+  const inHand = Number(textOf(row, 'count')) - done;
+  return Number.isNaN(inHand)
     ? undefined
-    : { event: 'repaired', done, underWay, criterion: textOf(row, 'criterion') };
+    : { event: 'repaired', done, inHand, criterion: textOf(row, 'criterion') };
 }
 
 function readAppetite(row: Row): Happened | undefined {
@@ -87,15 +87,15 @@ export function readEvent(row: Row, origins: Origins): Result<EventRow, AnswerEr
 
 function repairedWords({
   done,
-  underWay,
+  inHand,
   criterion,
 }: Extract<Happened, { event: 'repaired' }>): string {
   const what = criterion === undefined ? 'it' : `its criterion "${criterion}"`;
-  if (underWay === 0) {
+  if (inHand === 0) {
     return `${what} was repaired ${String(done)} times. Whoever repairs it next steps back, and looks for the cause`;
   }
   const repairs = done === 1 ? 'repair' : 'repairs';
-  return `${what} has ${String(done)} ${repairs} done and ${String(underWay)} under way. What is under way goes on. Whoever runs it steps back now, and looks for the cause`;
+  return `${what} has ${String(done)} ${repairs} done and ${String(inHand)} in hand. What is in hand goes on. Whoever runs it steps back now, and looks for the cause`;
 }
 
 function wordsOf(row: Happened): string {
@@ -104,7 +104,7 @@ function wordsOf(row: Happened): string {
   }
   if (row.event === 'ended') {
     const impact = row.isDropped ? 'has not come about' : 'has come about';
-    return `it has ended as \`${row.as}\`, and its impact ${impact}. Its \`priority\` is free for another initiative`;
+    return `it has ended as \`${row.as}\`, and its impact ${impact}. It no longer holds its \`priority\``;
   }
   const plans = row.count === 1 ? 'delivery plan' : 'delivery plans';
   return `it has started ${String(row.count)} ${plans}, and its \`appetite\` is ${row.appetite}. Whoever runs it steps back, and what is in hand goes on`;

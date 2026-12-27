@@ -204,6 +204,7 @@ It does not say:
 - **whether a plan is named, or follows from its delivery plan or a stage.** `waits-for-dropped` and
   `one-relation-each` ask for what is named, so they read `waits_for` and `measured_by` themselves;
 - **the order by `place`** of delivery plans, or of the pull requests of one stage. `wait-cycle` compares it with both.
+  `written-out-of-turn` holds the turn of delivery plans.
 
 ## Comparing two places
 

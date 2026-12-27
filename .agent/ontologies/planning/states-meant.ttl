@@ -27,9 +27,9 @@ answer:events plan:meansState plan:open , plan:reopened , plan:live , plan:yield
 [] a owl:Axiom ; owl:annotatedSource answer:events ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:open ;
   plan:meansStateBecause "A repair that is `open` is to be carried out now, so a third is told while there is time to ask why." .
 [] a owl:Axiom ; owl:annotatedSource answer:events ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:reopened ;
-  plan:meansStateBecause "A repair that is opened again is under way." .
+  plan:meansStateBecause "A repair that is opened again is in hand." .
 [] a owl:Axiom ; owl:annotatedSource answer:events ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
-  plan:meansStateBecause "A repair as large as a delivery plan is under way when it is `live`. One that is only `named` or `written` has not begun." .
+  plan:meansStateBecause "A repair as large as a delivery plan is in hand when it is `live`. One that is only `named` or `written` has not begun." .
 [] a owl:Axiom ; owl:annotatedSource answer:events ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;
   plan:meansStateBecause "A repair that gave up its live place was begun, and goes on." .
 [] a owl:Axiom ; owl:annotatedSource answer:events ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:done ;

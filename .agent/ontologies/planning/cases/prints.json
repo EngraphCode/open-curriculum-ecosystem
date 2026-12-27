@@ -377,7 +377,7 @@
         {
           "in": "example/delivery-plans/shelf.md",
           "from": "        kind: observation\n        shows: A household uses it.\n",
-          "to": "        kind: test\n        shows: A household uses it.\n        command: node scripts/in-use.ts\n"
+          "to": "        kind: lint\n        shows: A household uses it.\n        command: node scripts/in-use.ts\n"
         },
         {
           "agree": "example/delivery-plans/shelf.md"
@@ -386,7 +386,7 @@
       "sections": {
         "unwrittenProofs": [
           "Proofs that nobody writes yet (1)",
-          "- The shelf and its list (example/delivery-plans/shelf.md): the `test` of \"The result of this delivery is in use.\" names no file in `runs` yet"
+          "- The shelf and its list (example/delivery-plans/shelf.md): the `lint` of \"The result of this delivery is in use.\" names no file in `runs` yet"
         ]
       }
     },
@@ -1054,7 +1054,7 @@
       }
     },
     {
-      "says": "a strategic plan has started all that its appetite allows, and one thing was repaired three times",
+      "says": "a strategic plan has started all that its appetite allows, and one thing was repaired three times, the last for a critical advisory",
       "changes": [
         {
           "in": "example/strategic-plans/first-loans.md",
@@ -1079,6 +1079,11 @@
           "copy": "example/work-plans/hours.md",
           "to": "example/work-plans/hours-3.md",
           "title": "Put back the hours, time 3"
+        },
+        {
+          "in": "example/work-plans/hours-3.md",
+          "from": "kind: bug fix\n",
+          "to": "kind: critical advisory\nadvisory: https://github.com/advisories/GHSA-c2qf-rxjj-qqgw\n"
         }
       ],
       "sections": {
@@ -1086,6 +1091,27 @@
           "What has happened (2)",
           "- The first loans (example/strategic-plans/first-loans.md): it has started 1 delivery plan, and its `appetite` is 1. Whoever runs it steps back, and what is in hand goes on",
           "- The notice of opening hours (example/opening-hours.md): it was repaired 3 times. Whoever repairs it next steps back, and looks for the cause"
+        ]
+      }
+    },
+    {
+      "says": "a strategic plan has started two delivery plans, one of them stopped, and its appetite allows two",
+      "changes": [
+        {
+          "in": "example/strategic-plans/first-loans.md",
+          "from": "appetite: 3\n",
+          "to": "appetite: 2\n"
+        },
+        {
+          "in": "example/delivery-plans/book.md",
+          "from": "state: named\n",
+          "to": "state: stopped\nwhy: The shelf is enough.\nreconsider_when: A tool is lost.\nunmet:\n  - id: {new1}\n    criterion: {book-c}\n"
+        }
+      ],
+      "sections": {
+        "events": [
+          "What has happened (1)",
+          "- The first loans (example/strategic-plans/first-loans.md): it has started 2 delivery plans, and its `appetite` is 2. Whoever runs it steps back, and what is in hand goes on"
         ]
       }
     },
@@ -1185,7 +1211,7 @@
       "sections": {
         "events": [
           "What has happened (1)",
-          "- The notice of opening hours (example/opening-hours.md): it has 2 repairs done and 1 under way. What is under way goes on. Whoever runs it steps back now, and looks for the cause"
+          "- The notice of opening hours (example/opening-hours.md): it has 2 repairs done and 1 in hand. What is in hand goes on. Whoever runs it steps back now, and looks for the cause"
         ]
       }
     },
@@ -1286,8 +1312,47 @@
       "sections": {
         "events": [
           "What has happened (1)",
-          "- The ladder for everybody (example/strategic-plans/yard.md): its criterion \"Every household can take the ladder from the yard.\" has 1 repair done and 3 under way. What is under way goes on. Whoever runs it steps back now, and looks for the cause"
+          "- The ladder for everybody (example/strategic-plans/yard.md): its criterion \"Every household can take the ladder from the yard.\" has 1 repair done and 3 in hand. What is in hand goes on. Whoever runs it steps back now, and looks for the cause"
         ]
+      }
+    },
+    {
+      "says": "of four repairs of one criterion two are done, one is only written and one is only named",
+      "changes": [
+        {
+          "write": "example/work-plans/hours.md",
+          "text": "---\nid: {hours}\nversion: new\ntype: WorkPlan\ntitle: Put back the hours of Saturday\nstate: open\nkind: bug fix\nrestores:\n  - id: {hours-r}\n    thing: {thing}\nestimate_minutes: 6\nwrites:\n  - example/docs/guide.md\ndecisions:\n  - id: {hours-d}\n    question: Which hours go back?\n    answer: Those that stood there before the line was lost.\nfind_first:\n  - id: {hours-f}\n    path: example/docs/guide.md\nupdate_after:\n  - id: {hours-u}\n    path: example/docs/guide.md\nconflicts_with:\n  - id: {hours-k1}\n    plan: {list}\n  - id: {hours-k2}\n    plan: {sign}\ncriteria:\n  - id: {hours-c}\n    text: The notice says when the library is open on a Saturday.\n    proofs:\n      - id: {hours-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Put back the hours of Saturday\n\nThe notice has lost its line on Saturday. Households stand before a closed door. The line goes back as it was.\n\n## Job\n\nFind the last text of the guide that has the line. Put the line back under that of Friday.\n\n## Who gains\n\n- A household knows before it leaves home whether the library is open.\n"
+        },
+        {
+          "in": "example/work-plans/hours.md",
+          "from": "state: open\n",
+          "to": "state: done\n"
+        },
+        {
+          "in": "example/work-plans/hours.md",
+          "from": "    thing: {thing}\n",
+          "to": "    criterion: {yard-c}\n"
+        },
+        {
+          "copy": "example/work-plans/hours.md",
+          "to": "example/work-plans/hours-2.md",
+          "title": "Put back the hours, time 2"
+        },
+        {
+          "write": "example/delivery-plans/mend-1.md",
+          "text": "---\nid: d0000001-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the first tool\nstate: written\nkind: bug fix\nrestores:\n  - id: d0000001-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000001-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000001-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000001-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\ncheckpoints:\n  - id: d0000001-0000-7000-8000-000000000016\n    when: after first work plan\n    after:\n      id: d0000001-0000-7000-8000-000000000017\n      plan: d0000001-0000-7000-8000-000000000018\n  - id: d0000001-0000-7000-8000-000000000019\n    when: tripwire\n    limit:\n      id: d0000001-0000-7000-8000-00000000001a\n      stopping_criterion: d0000001-0000-7000-8000-000000000015\n  - id: d0000001-0000-7000-8000-00000000001c\n    when: before pull request\n    before:\n      id: d0000001-0000-7000-8000-00000000001d\n      pull_request: d0000001-0000-7000-8000-00000000001e\nstages:\n  - id: d0000001-0000-7000-8000-000000000022\n    place: 1\n    pull_requests:\n      - id: d0000001-0000-7000-8000-00000000001e\n        place: 1\n        work_plans:\n          - id: d0000001-0000-7000-8000-000000000023\n            plan: d0000001-0000-7000-8000-000000000018\n---\n\n# Mend the first tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- A household can see what may be borrowed.\n"
+        },
+        {
+          "write": "example/work-plans/mend-1.md",
+          "text": "---\nid: d0000001-0000-7000-8000-000000000018\nversion: 01a2b014-6a93-77dc-8fe7-34fb94132c8e\ntype: WorkPlan\ntitle: Mend the first tool, the job\nstate: open\nkind: bug fix\nserves:\n  - id: d0000001-0000-7000-8000-000000000030\n    plan: d0000001-0000-7000-8000-000000000010\nestimate_minutes: 8\nwrites:\n  - example/shelf/mend-1.md\ndecisions:\n  - id: d0000001-0000-7000-8000-000000000031\n    question: In which order do the tools stand?\n    answer: By name.\nfind_first:\n  - id: d0000001-0000-7000-8000-000000000032\n    path: example/docs/guide.md\nupdate_after:\n  - id: d0000001-0000-7000-8000-000000000035\n    path: example/shelf/mend-1.md\ncriteria:\n  - id: d0000001-0000-7000-8000-000000000036\n    text: The page holds every tool.\n    proofs:\n      - id: d0000001-0000-7000-8000-000000000034\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n---\n\n# Mend the first tool, the job\n\nThe shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n## Job\n\nWrite the page from the list of tools, by name.\n\n## Who gains\n\n- A household can read what is on the shelf.\n"
+        },
+        {
+          "write": "example/delivery-plans/mend-2.md",
+          "text": "---\nid: d0000002-0000-7000-8000-000000000010\nversion: 01a2b279-c1e3-7558-86fd-a36563b89951\ntype: DeliveryPlan\ntitle: Mend the second tool\nstate: named\nkind: bug fix\nrestores:\n  - id: d0000002-0000-7000-8000-000000000011\n    criterion: {yard-c}\ncriteria:\n  - id: d0000002-0000-7000-8000-000000000013\n    text: The result of this delivery is in use.\n    proofs:\n      - id: d0000002-0000-7000-8000-000000000014\n        kind: observation\n        shows: A household uses it.\nstopping_criteria:\n  - id: d0000002-0000-7000-8000-000000000015\n    text: Nobody has used it after two open mornings.\n---\n\n# Mend the second tool\n\nA loan needs a place and a record. Without both, tools are lost. This delivery makes one of the two, and shows it in use.\n\n## Intent\n\nOne thing that a household can use by itself.\n\n## Who gains\n\n- A household can see what may be borrowed.\n"
+        }
+      ],
+      "sections": {
+        "events": []
       }
     },
     {
@@ -1387,7 +1452,7 @@
       "sections": {
         "events": [
           "What has happened (1)",
-          "- Neighbours borrow before they buy (example/initiatives/borrowing.md): it has ended as `met`, and its impact has come about. Its `priority` is free for another initiative"
+          "- Neighbours borrow before they buy (example/initiatives/borrowing.md): it has ended as `met`, and its impact has come about. It no longer holds its `priority`"
         ]
       }
     },
@@ -1418,7 +1483,7 @@
       "sections": {
         "events": [
           "What has happened (1)",
-          "- Neighbours mend together (example/initiatives/repair.md): it has ended as `retired`, and its impact has not come about. Its `priority` is free for another initiative"
+          "- Neighbours mend together (example/initiatives/repair.md): it has ended as `retired`, and its impact has not come about. It no longer holds its `priority`"
         ]
       }
     },
