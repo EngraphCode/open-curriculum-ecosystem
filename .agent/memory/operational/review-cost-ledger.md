@@ -15,9 +15,10 @@ landed 2026-09-12 in PR #141 after PR #139 ran seven settlement pushes against a
 declared budget of two). No session adds rows any longer (2026-12-27): where a
 review went on too long, the session says so in the field notes. The rows below
 give the seat's reading of where each loop should have stopped and whether the
-gate's verdict agreed. The weights (`DEFAULT_POLICY` in
-`agent-tools/src/review-cost/cost.ts`) change only against this ledger, and every
-change is a row in the changes table below. Post-merge reviews and comments are
+gate's verdict agreed. The gate's weights
+(`DEFAULT_POLICY` in `agent-tools/src/review-cost/cost.ts`) are an experiment, not a
+constant. They change only on the rows below and on what sessions have said since in
+the field notes, and every change is a row in the changes table below. Post-merge reviews and comments are
 in the survey's count — the recording GitHub holds is read at survey time, never
 at merge time.
 
