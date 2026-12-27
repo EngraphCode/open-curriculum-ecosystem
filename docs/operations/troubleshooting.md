@@ -336,8 +336,10 @@ the job.
 
 A sibling runner-side signature: the secret-scan job failing on a curl
 connection reset while a local gitleaks run over the whole history reports no
-leaks. Re-run the job; a real finding names a commit and a rule, a reset names
-neither.
+leaks. Re-run the job. A real finding ends with `leaks found:` and a number, a reset
+does not. CI's log is public, so it does not say where a finding is. To find it, run
+`pnpm secrets:scan --verbose` in a checkout of that commit: it names the commit, the
+file, the line and the rule, with the secret itself redacted.
 
 ### CI job cancelled at its timeout inside a late step
 

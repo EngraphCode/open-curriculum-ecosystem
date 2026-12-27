@@ -1,7 +1,8 @@
 /**
- * The one call of gitleaks that CI's script (`scan-new-commits.sh`) has to hold:
- * that of the push's scan, option for option and git setting for git setting. CI
- * scans before it installs anything, so it cannot run the push's command itself.
+ * What CI's script (`scan-new-commits.sh`) has to read from its call of gitleaks to
+ * its end: the call of the push's scan, option for option and git setting for git
+ * setting, and the lines that judge the result. The CI job installs nothing before
+ * it scans, so it cannot run the push's command itself.
  */
 import path from 'node:path';
 
@@ -22,21 +23,31 @@ function environmentWords(): string[] {
   );
 }
 
-/** The lines of the call, as they stand in the script. */
-export function ciScanCall(): string {
+/** The lines that judge the result: they pass only a clean, whole and readable log. */
+const JUDGEMENT = String.raw` 2> "$log" > /dev/null || status=$?
+report='^[^[:space:]]+ [^[:space:]]*((INF|WRN|ERR|FTL)\b|DBG[^[:space:]]* [^[:space:]]*command aborted)'
+error='^[^[:space:]]+ [^[:space:]]*(ERR\b|DBG[^[:space:]]* [^[:space:]]*command aborted)'
+scanned='^[^[:space:]]+ [^[:space:]]*INF\b.*[0-9]+ commits scanned'
+grep -aE "$report" "$log" || true
+[ "$status" -eq 0 ] ||
+  refuse 'The secret scan found a secret, or did not run: the lines above say which.'
+found=0
+grep -qaE "$error" "$log" || found=$?
+[ "$found" -eq 1 ] ||
+  refuse 'The secret scan met an error, so it did not read every commit.'
+grep -qaE "$scanned" "$log" ||
+  refuse 'The secret scan does not say how many commits it read, so it did not finish.'
+`;
+
+/** The lines from the call of gitleaks to the end of the script. */
+export function ciScanEnding(): string {
   const options = pushedRangeArgs('$range').map((word) =>
     /[ $]/u.test(word) ? `"${word}"` : word,
   );
-  return ['env', ...environmentWords(), '"$gitleaks"', ...options].join(' \\\n  ');
+  return ['env', ...environmentWords(), '"$gitleaks"', ...options].join(' \\\n  ') + JUDGEMENT;
 }
 
-/** Whether the script makes that call, with nothing added to it, and no other call of gitleaks. */
-export function holdsCiScanCall(script: string): boolean {
-  const [, after, ...further] = script.split(`\n${ciScanCall()}`);
-  return (
-    after !== undefined &&
-    further.length === 0 &&
-    after.startsWith(' 2> "$log"') &&
-    script.split('"$gitleaks"').length === 2
-  );
+/** Whether the script ends with those lines, and calls gitleaks nowhere else. */
+export function holdsCiScanEnding(script: string): boolean {
+  return script.endsWith(`\n${ciScanEnding()}`) && script.split('"$gitleaks"').length === 2;
 }

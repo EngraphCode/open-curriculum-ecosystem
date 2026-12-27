@@ -1,16 +1,18 @@
 #!/usr/bin/env sh
 # The secret scan of the commits that CI is given, with git and gitleaks alone.
 #
-#   sh scan-new-commits.sh <gitleaks> <base>
+#   sh scan-new-commits.sh <gitleaks> <base> [<merges>]
 #
 # It scans the commits of HEAD that <base> does not have, each two-parent
-# merge's own changes included. It refuses whatever would leave a commit unread:
+# merge's own changes included. With <merges> it starts that many first-parent
+# commits before HEAD, if <base> is newer, so that a push also reads what
+# earlier pushes brought whose run did not start or did not succeed. It refuses whatever would leave a commit unread:
 # a shallow clone, a base that git cannot resolve, a range with no commit, and a
 # merge of three or more parents, of which git's --remerge-diff shows nothing.
 #
 # The push hook makes the same scan (run-push-secret-scan.ts). The call of
-# gitleaks below is that scan's, word for word: validate-check-ci-parity compares
-# the two, and prints the lines that belong here when they differ.
+# gitleaks below is that scan's, word for word. validate-check-ci-parity holds
+# this file from that call to its end, and prints the lines that belong here.
 set -eu
 
 gitleaks="$1"
@@ -26,15 +28,25 @@ refuse() {
 base="$(git rev-parse --verify --quiet "$2^{commit}")" ||
   refuse 'The secret scan cannot tell which commits are new.'
 head="$(git rev-parse --verify HEAD)"
-range="$base..$head"
+[ "$(git rev-list --count "$base..$head")" -gt 0 ] ||
+  refuse 'The secret scan was given no commit to read.'
 
-count="$(git rev-list --count "$range")"
-[ "$count" -gt 0 ] || refuse 'The secret scan was given no commit to read.'
+if [ -n "${3:-}" ]; then
+  # The first commit of all, where the branch is shorter than that.
+  earlier="$(git rev-list --first-parent --max-count="$(($3 + 1))" "$head" | tail -n 1)"
+  if git merge-base --is-ancestor "$earlier" "$base"; then base="$earlier"; fi
+fi
+range="$base..$head"
 wide="$(git rev-list --min-parents=3 --abbrev-commit --abbrev=9 "$range")"
 [ -z "$wide" ] ||
   refuse "The secret scan cannot read a merge of three or more parents: $(echo "$wide" | tr '\n' ' ')"
 
-echo "Scanning $count new commits."
+echo "Scanning the $(git rev-list --count "$range") commits of $range."
+
+# The debug level also logs text decoded from the files, so only the lines that
+# report on the run are shown. gitleaks's exit code speaks of leaks alone: an
+# error of git shows only in the log. For that search only grep's 1, "not found",
+# is a pass: its 2 says that it could not read the log.
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
 status=0
@@ -57,13 +69,15 @@ env \
   --source \
   . \
   "--log-opts=--remerge-diff --text --no-color $range" 2> "$log" > /dev/null || status=$?
-
-# The debug level also logs text decoded from the files, so only the lines that
-# report on the run are shown. gitleaks's exit code speaks of leaks alone: an
-# error of git shows only in the log.
+report='^[^[:space:]]+ [^[:space:]]*((INF|WRN|ERR|FTL)\b|DBG[^[:space:]]* [^[:space:]]*command aborted)'
 error='^[^[:space:]]+ [^[:space:]]*(ERR\b|DBG[^[:space:]]* [^[:space:]]*command aborted)'
-grep -aE '^[^[:space:]]+ [^[:space:]]*((INF|WRN|ERR|FTL)\b|DBG[^[:space:]]* [^[:space:]]*command aborted)' "$log" || true
-[ "$status" -eq 0 ] || refuse 'The secret scan found a secret, or did not run: the lines above say which.'
-if grep -qaE "$error" "$log"; then
+scanned='^[^[:space:]]+ [^[:space:]]*INF\b.*[0-9]+ commits scanned'
+grep -aE "$report" "$log" || true
+[ "$status" -eq 0 ] ||
+  refuse 'The secret scan found a secret, or did not run: the lines above say which.'
+found=0
+grep -qaE "$error" "$log" || found=$?
+[ "$found" -eq 1 ] ||
   refuse 'The secret scan met an error, so it did not read every commit.'
-fi
+grep -qaE "$scanned" "$log" ||
+  refuse 'The secret scan does not say how many commits it read, so it did not finish.'

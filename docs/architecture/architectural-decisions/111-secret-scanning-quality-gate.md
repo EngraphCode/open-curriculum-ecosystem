@@ -56,15 +56,17 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
   that file, is this repository's own.
 - Refuse a shallow clone in the three scripts, which read history.
 - Scan the new commits in CI on every push to `main` and every pull request, since
-  a hook can be left out and GitHub's web editor has none. The job calls gitleaks as
-  the push hook does, from a script that needs git and gitleaks alone
-  (`agent-tools/src/secret-scan/scan-new-commits.sh`), so that nothing is installed
-  before the scan; `validate-check-ci-parity` fails when the two calls differ. On a pull request they are the commits of its merge with its base that the
-  base does not have; on a push, those since the commit that `main` was at. The job
-  fails when the scan finds a secret or meets an error, when it cannot tell which
-  commits are new or is given none, and in a shallow clone. Each run reads the
-  commits of its own push or pull request alone, so a run on `main` whose scan did
-  not succeed is run again until it does.
+  a hook can be left out and GitHub's web editor has none. The job calls gitleaks
+  as the push hook does, from a script that needs git and gitleaks alone
+  (`agent-tools/src/secret-scan/scan-new-commits.sh`), so that nothing is
+  installed before the scan; `validate-check-ci-parity` fails when the two calls
+  differ. On a pull request the new commits are those of its merge with its base
+  that the base does not have; on a push, those since the commit that `main` was
+  at. The job fails when the scan finds a secret or meets an error, when it cannot
+  tell which commits are new or is given none, and in a shallow clone. On a push
+  it also reads the last 50 merges of `main`, so that a push whose run did not
+  start, or whose scan did not succeed, is read by the pushes after it. A run on
+  `main` whose scan did not succeed is still run again until it does.
 - Scan what is staged in the pre-commit Husky hook, before it is in a commit, where a
   secret is easily taken out. The scan reads the index git commits from, that of
   `git commit <path>` and `git commit -a` included. A finding, a scan error or a
@@ -113,7 +115,7 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
 - Add CI step to run secret scan before build/test.
 - Add the staged scan in `.husky/pre-commit` and the scan of the pushed commits in
   `.husky/pre-push`: two modes of one command, in `agent-tools/src/secret-scan/`. CI
-  runs the second.
+  makes the scan of the second with a script beside it, `scan-new-commits.sh`.
 - Document policy and workflow in README, CONTRIBUTING, agent security guidance,
   and environment documentation.
 - Update WS1 in
