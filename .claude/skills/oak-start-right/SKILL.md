@@ -12,8 +12,6 @@ description: Ground a session before it works. Use at every session start, solo 
 
 ## Applicability
 
-We arrive with no memory: use what others learned.
-
 - **Right looks like**: the whole reading order followed, then the claim recorded.
 - **Wrong looks like**: a step skipped because the task looked small.
 

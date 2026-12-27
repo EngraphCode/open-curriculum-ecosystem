@@ -11,9 +11,8 @@ Part of [the `set-up-worktree-lane` skill](../SKILL.md). Read this when a commit
   hold copies of their own, some are right and the rest broken, and nothing in git reports the
   split. The first sign can come days later and from outside, as a Vercel deployment warning:
   "Invalid git email address / No matching user / Vercel Account: Unavailable".
-- **The contaminated base.** Cut from `origin/<base>`, as step 1 says. A branch that fresh mode
-  makes from the principal's HEAD carries the coordination commits into the lane's pull request,
-  which then has to be closed and made again.
+- **The contaminated base** (PR #673). Fresh-mode branch creation from the
+  principal's HEAD; the lane PR carried coordination commits; cost a close-recreate.
 - **The gate that blames the wrong thing.** If a gate blames formatting on a file you have just
   formatted, read the gate's own output before believing it: a hook's *nested* pnpm call can fail
   for an environment reason while the pre-commit gate reports "formatting issues" for a checker

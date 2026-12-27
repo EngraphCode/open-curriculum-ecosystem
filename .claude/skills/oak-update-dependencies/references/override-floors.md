@@ -38,11 +38,12 @@ These are steps 3 to 5 of the tree.
 
 ## The comment on each floor
 
-Each floor's comment gives its reachability, the rationale of its bound, and
-its lift condition, so that whoever meets the floor next can tell whether it is
-still needed. The commented floors in `pnpm-workspace.yaml` are the pattern to
-follow. Not every older entry there meets it yet, so do not take a bare one as
-the model.
+The override
+comment discipline is modelled by `pnpm-workspace.yaml`'s commented
+floors (the shape set by OCE's MCP-549 wave) — reachability, bound rationale, and a lift condition on each;
+the pre-lane floors converge to that shape through the routed
+bounds-and-comments sweep, so read the commented floors as the
+pattern, not every entry as already compliant.
 
 The comment also names the manifests that the override rewrites. The override and
 those manifests move in one change, with the lockfile made again. A manifest

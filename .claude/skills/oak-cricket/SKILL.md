@@ -150,8 +150,9 @@ model power beside effort: `Cricket judgement: highest power, low effort, <stanc
 (opus), `highest power, medium effort` (opus), `mid power, high effort` (sonnet), and `Cricket
 procedure: lowest power, xhigh effort, compiled procedure, <stance> frame` (haiku).
 
-A return that has not arrived by one cadence is UNDELIVERED. Never report it as in progress or
-"still running": whoever reads that waits for a verdict that may never come (the owner, 2026-09-07).
+A return that has not arrived by one cadence is UNDELIVERED and is never reported as in progress: "a
+missing Cricket return is UNDELIVERED at one cadence, never "still running"" (the owner's correction
+of 2026-09-07 as Jackal wakes Nocturne recorded it, event 58b01caa).
 
 ## Codex dispatch
 
@@ -192,13 +193,13 @@ shared-runtime admission failure. Never silently replace it with Sol, Terra, or 
 - Adopt only findings that are correct, relevant to the current story, and proportionate.
   Route adjacent valid work instead of expanding the current loop.
 - Two legs that agree are a verdict; on any opposite pair from a reduced suite, the remaining
-  legs of the full suite run before either verdict is acted on. In the owner's words (2026-10-04):
-  "when
+  legs of the full suite run before either verdict is acted on (the owner, 2026-10-04: "when
   we run a reduced Cricket suite and they give opposite results, follow up with the remainder
-  of the full Cricket suite".
-- A question that survives the lenses goes to the owner through your Coordinator where there is
-  one, and through the Lead Coordinator where one runs, as a card and, when they may be away, as
-  a push notification of one line (the owner, 2026-10-04).
+  of the full Cricket suite"). A question that survives the lenses goes to the owner through
+  your Coordinator where there is one, and through the Lead Coordinator where one runs, as a
+  card and, when they may be away, as a push notification of one line (the owner, the same day: "I
+  have enabled push notifications, so next time you have a question it should reach my mobile
+  device").
 - In a team session, send a split panel to your Coordinator with the complete verdicts and
   evidence. In a standalone session, surface the split to the user at the decision boundary.
 - Finish with a concise synthesis: convergence, divergence, accepted redirection, rejected

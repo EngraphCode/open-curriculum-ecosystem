@@ -73,20 +73,18 @@ not write it can find their way.
   branch exists, and the closing word before the pull request opens. An issue that needs a second one is
   broken down first: by repository, work inside a repository from work outside it, and deciding from
   building. Otherwise it is half done, and nobody can see which half.
-- **Milestone homes are proposed to the owner and agreed with them.** Do suggest changes: what is
-  ruled out is setting or changing a milestone without their agreement, or leaving a ticket
-  dangling. The owner's words (2026-07-26): "Milestones are not mine only, they require my
-  agreement, you can
-  suggest changes".
-- **Put the proposal on a card that says in words what each ticket is about.** A number alone tells
-  the owner nothing: "I don't know what MCP-121 is about … you need to complement ticket numbers
-  with actual prose".
-- **Work may leave a window only for a named milestone that has a date and carriers.** "Later" is a
-  place and never a state: "we never leave work dangling, never" (the owner, 2026-07-26).
-- **Control surfaces, such as allowlists and gates, are living capabilities and never freezes:** "we
-  want that ability to turn things on and off, not feature freeze, this isn't a CAB" (the owner,
-  2026-07-26). Audit
-  milestone names and descriptions for freeze vocabulary.
+- Milestone homes are
+  PROPOSE-AND-AGREE with the owner, on a card that says in words what each ticket is about —
+  never set unilaterally, never dangled.
+  Three owner rulings from one milestone-reshape sitting (2026-07-26): "Milestones are not
+  mine only, they require my agreement, you can suggest changes" — the guard bans unilateral
+  changes, not proposals, and a proposal complements every ticket number with prose ("I
+  don't know what MCP-121 is about … you need to complement ticket numbers with actual
+  prose"); "we never leave work dangling, never" — moving work out of a window is legitimate
+  only when it lands in a named milestone with a date and carriers, so "later" is a place,
+  never a state; and control surfaces (allowlists, gates) are living capabilities, never
+  freezes ("we want that ability to turn things on and off, not feature freeze, this isn't a
+  CAB") — audit milestone names and descriptions for freeze vocabulary.
 - **A milestone is simple and can be completed, and reflects a change that is visible outside the
   team.** The owner's words: "milestones should be simple and completable, and they should reflect
   externally visible changes". A theme is a label, never a milestone.

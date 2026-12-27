@@ -87,7 +87,8 @@ The explicit `origin/<base>` is load-bearing. `EnterWorktree`'s fresh mode docum
 branching from the remote's default branch but, with `worktree.baseRef` set to `"head"`
 in any settings layer, bases the branch on the **principal's checked-out HEAD**,
 whatever branch that is, so the lane PR can ship another branch's commits
-riding under the story. Such a pull request has to be closed and made again.
+riding under the story. That cost a close-and-recreate cycle once already
+(PR #673 → #674).
 
 ### 2. Verify the commit identity — given to the session, never set here
 

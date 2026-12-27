@@ -70,5 +70,5 @@ modes        metacognition, reason (entered everywhere above; owned nowhere
              but their own canonical files)
 ```
 
-The map is descriptive. Refresh it when composition changes; where it lags,
-the summoning skills' own text is authoritative at each edge.
+The map is descriptive, refreshed when composition changes; the summoning
+skills' own text is authoritative at each edge.

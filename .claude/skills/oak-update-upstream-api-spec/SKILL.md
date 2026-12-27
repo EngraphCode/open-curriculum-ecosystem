@@ -31,6 +31,9 @@ or another origin without the owner's fresh yes, even where the API itself gave 
 what is not cleared for use
 ([Curriculum content sourcing](../../../docs/governance/safety-and-security.md#curriculum-content-sourcing--tpc-filtering-is-the-safety-boundary)).
 
+Worked instance calibrating each step: the 2026-08-03 spec 0.7.x
+alignment (MCP-462, PR #735).
+
 1. **Characterise before regenerating.** Normalised diff of live spec
    vs committed cache; separate documentation drift from structural
    drift; classify structural drift additive vs consumer-breaking

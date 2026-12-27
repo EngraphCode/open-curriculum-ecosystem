@@ -45,8 +45,8 @@ Review of a bump also asks of the code around the diff: where does a trust
 decision rest on the vendor's behaviour, and would a test catch a silent
 change in it?
 
-A new lint rule enabled by a plugin bump is adopted now, by fixing the sites,
-**unless it contradicts a standing decision record**
+A new lint rule enabled by a plugin bump is adopted by fixing the sites
+(precedent: adopt-now) **unless it contradicts a standing decision record**
 — then resolve the conflict with the gate kept active, in this order:
 (1) **compatible scoping** — confine the new rule's off to exactly the
 surface the decision record's own enforcement governs (same files/ignores
