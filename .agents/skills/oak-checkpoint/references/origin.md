@@ -23,7 +23,7 @@ Part of [the `checkpoint` skill](../SKILL.md). Read this before you change the s
 | 2026-07-28 | Every session closes with `checkpoint` | Applicability |
 | 2026-08-17 | "nope, you have to compact first" | Compaction: start nothing |
 | 2026-09-03 | "begin your wrap, this is not the end of your session" | The programme with the seat live |
-| 2026-09-13 | "there is no constant right answer, it's a try and see situation — keep notes, give it a go, and make sure that we regularly review" | Step 6; the gate's weights change only against its ledger |
+| 2026-09-13 | "there is no constant right answer, it's a try and see situation — keep notes, give it a go, and make sure that we regularly review" | Step 6, in words since 2026-12-27; the gate's weights change only against its ledger |
 | 2026-09-14 | "the commit triggers the gates, there is no point and a fair amount of cost running the gates separately as well, never, ever do that" | Handoff 11 |
 | 2026-09-15 | "the whole point of coordination branches is to have a common home for things like wraps" | Step 2 |
 | 2026-10-03 | "As a standing rule, if I invoke a start right skill and do not explicitly say that the freeze remains then the freeze/pause is lifted" | Compaction |

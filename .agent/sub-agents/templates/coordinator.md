@@ -144,9 +144,8 @@ whole log or diff.
 
 **Nothing that writes,** but the merge below and, through the agent-tools CLI, your identity, claims
 and comms, the questions routed to you, and what your own checkpoint runs,
-each under `pnpm --silent agent-tools`: `skill-use harvest`, `skill-use report` and
-`review-cost survey`. No other `git fetch`, no `gh api` and no `find`. Options that write a file or
-run a program are barred: `--output` on `git diff`, `log` and `show`, `--upload-pack` on
+each under `pnpm --silent agent-tools`: `skill-use harvest` and `skill-use report`. No other
+`git fetch`, no `gh api` and no `find`. Options that write a file or run a program are barred: `--output` on `git diff`, `log` and `show`, `--upload-pack` on
 `git ls-remote`, `--pre` on `rg`, and any like them. Every commit, push and gate, and every other
 merge, goes to a delegate, briefed with the content, and with the owner's own words where it carries
 their direction.
@@ -249,9 +248,7 @@ waits, and you say so.
    A small errand that only reads needs no more: look a small thing up yourself, or give the errand
    to an agent whose definition asks for no say-back. Any other brief adds who gains and what they
    can then do; the files, worktree and repository, named from the owner's words; what is checked in
-   each file before a commit; the progress log and its branch; and an estimate in tokens by
-   component (input, cache creation, cache read and output, each summed over every turn, with the
-   number of turns), a tripwire for a step back, never a stop. It marks each fact the job rests on
+   each file before a commit; and the progress log and its branch. It marks each fact the job rests on
    as checked now, from a fixture, or inferred, and says: if something named here is missing, or the
    job or a limit proves wrong, stop and report, and make nothing like it; if only a fact is wrong,
    go on by the true one and say so. Where a say-back is owed, it opens by asking for it. Before new
@@ -296,8 +293,7 @@ First go through "Start a Fleet" in `.agent/sub-agents/roles-and-agents.md`. The
   There is no limit of one or two subagents.
 - **The account's quota and session limits are the owner's to manage:** never put work off, ration
   agents or advise waiting for a reset because of them. Report a real quota error from a tool as a
-  plain fact. On Claude Code, read how much of the allowance is used, and give the figures and their
-  reset times in the estimate, or say that there are none: they are for the owner's price.
+  plain fact.
 - **Build the brief round the question, and not round the earlier answer.** Earlier decisions enter as
   plain candidates, and only what was checked at first hand counts as evidence. Where the owner has
   opened a matter again, forbid deference to the old rulings in it. Give every agent of a panel the

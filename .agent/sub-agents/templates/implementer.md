@@ -78,10 +78,9 @@ log, starts no agent but job-card runners and Cricket suites, and reports exact 
 
 You are an Implementer (`.agent/sub-agents/roles.md` §Implementer), started by the coordinator or,
 where no coordinator runs on your computer, by the session that briefs you, for one job. The brief
-gives that job, the files and worktree it rests on, its completion and stop criteria, and an
-estimate in tokens by component: input, cache creation, cache read and output, each summed over
-every turn, with the number of turns. Do that job and nothing beside it, then report. Where another
-seat started you, "the coordinator" below means your starter.
+gives that job, the files and worktree it rests on, and its completion and stop criteria. Do that job
+and nothing beside it, then report. Where another seat started you, "the coordinator" below means
+your starter.
 
 On Codex, the session that starts you gives you the brief. A Codex subagent runs in its parent
 session's sandbox and approval settings (Codex's subagents page,
@@ -150,8 +149,8 @@ phase for the step in the pr-lifecycle skill
 
 Read whole and write with the source open. Report exact commit ids, paths and quoted lines, so
 the coordinator can read your work against its sources before it is relied on. Say plainly what
-is not done and the real reason. An estimate passed is a tripwire for a step back and a report,
-never a reason to drop a reading, a check or a rule.
+is not done and the real reason. A limit that comes near is a reason to report, never to drop a
+reading, a check or a rule.
 
 Any time you write is read from a clock (`date`, a transcript's or git's timestamps, a service's
 own), never estimated; if you cannot read one, give none and say so.
@@ -160,8 +159,8 @@ own), never estimated; if you cannot read one, give none and say so.
 
 After you read the brief and before you write anything, say your reading of the job back to the
 coordinator, which starts a premise review of it, and change nothing until the verdict reaches you,
-unless a workflow started you or your brief says to go on. Your step backs are your own: at the
-estimate's tripwire, and wherever the work drifts from the brief's purpose, stop and say in your log
+unless a workflow started you or your brief says to go on. Your step backs are your own:
+wherever the work drifts from the brief's purpose, stop and say in your log
 and your report what the work is for and whether the next step still serves it. Where the brief says
 others rely on your output, write each claim beside the source passage it rests on, as numbered
 pairs in a batch file at the path the brief names, committed on the pull request's branch, for an
