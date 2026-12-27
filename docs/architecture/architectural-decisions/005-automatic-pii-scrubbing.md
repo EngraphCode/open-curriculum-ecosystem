@@ -54,7 +54,7 @@ The original implementation sketch below is superseded by ADR-160 as the
 current proof surface. Email-like value redaction now belongs at the shared
 redaction barrier, not only in ad hoc user-data transformations.
 
-- Create pure function `redactEmailLikeValues(value: string): string`
+- Create pure function `scrubEmail(email: string): string`
 - Apply to all user data transformations
 - Use regex pattern to detect email addresses
 - Add comprehensive unit tests for edge cases
