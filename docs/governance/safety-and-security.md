@@ -90,19 +90,9 @@ payloads that would otherwise leave the process must pass through the shared
 redaction policy before any sink receives them.
 
 Current proven coverage includes sensitive keys, bearer tokens, OAuth fields,
-and IP-like headers in the telemetry redaction paths. ADR-160 records
-arbitrary email-like value scrubbing as implementation debt unless a data-flow
-proof shows those values cannot enter the path under test.
-
-### Implementation Direction
-
-```typescript
-// Pattern only: concrete coverage belongs at the ADR-160 redaction barrier.
-export function scrubEmailLikeValue(value: string): string {
-  // Redact the local part before an email-like value leaves the process.
-  return value.replace(/[^@\s]{1,64}@[^@\s]+/g, '[redacted-email]');
-}
-```
+IP-like headers and e-mail addresses in the telemetry redaction paths. Each
+address is replaced, whole, with the mark `[redacted-email]`, by
+[`redaction-email.ts`](../../packages/core/observability/src/redaction-email.ts).
 
 ### PII in the Repository Estate
 
@@ -478,8 +468,7 @@ envelope. Conversations are not observed or stored: ADR-218 keeps
 PostHog's conversation mechanism disabled.
 
 PII scrubbing applies at the ADR-160 redaction barrier, with the proven
-coverage and the recorded gap both described in §Privacy Protection
-above.
+coverage described in §Privacy Protection above.
 
 ## Security Incident Response
 

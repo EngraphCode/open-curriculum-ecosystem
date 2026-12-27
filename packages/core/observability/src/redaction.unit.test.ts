@@ -169,6 +169,60 @@ describe('redactTelemetryValue', () => {
   });
 });
 
+describe('e-mail addresses', () => {
+  it.each([
+    ['jane@example.org', '[redacted-email]'],
+    ['Hello <jane.doe+x@mail.example.org>, bye.', 'Hello <[redacted-email]>, bye.'],
+    ["mailto:o'brien@example.org.", 'mailto:[redacted-email].'],
+    ['{"email":"jane@example.org","n":1}', '{"email":"[redacted-email]","n":1}'],
+    [
+      'https://example.test/a?email=jane@example.org&safe=1',
+      'https://example.test/a?email=[redacted-email]&safe=1',
+    ],
+    [
+      'https://example.test/a?email=jane%40example.org&code=x',
+      'https://example.test/a?email=[redacted-email]&code=%5BREDACTED%5D',
+    ],
+    ['josé@exämple.org', '[redacted-email]'],
+    ['a@example.org,b@example.org', '[redacted-email],[redacted-email]'],
+    ['/healthz?e=jane@example.org%20john@example.org', '/healthz?e=[redacted-email]'],
+    ['/a?to=jane@example.org%2Cjohn%40example.org&safe=1', '/a?to=[redacted-email]&safe=1'],
+    ['q=jane@example.org+john@example.org+ann@example.org', 'q=[redacted-email]'],
+    ['jane@example.org%0Ajohn@example.org', '[redacted-email]'],
+    ['jane@example.org_john@example.org', '[redacted-email]'],
+    ["jane@example.org'john@example.org", '[redacted-email]'],
+    ['/a?next=%2Fa%3Fe%3Djane%2540example.org', '/a?next=[redacted-email]'],
+    ['/a?next=%2Fa%3Fe%3Djane%252540example.org', '/a?next=[redacted-email]'],
+  ])('replaces each whole address in %s', (text, expected) => {
+    expect(redactTelemetryValue(text)).toBe(expected);
+  });
+
+  it.each([
+    'at x (/app/node_modules/@oaknational/logger/dist/index.js:3:1)',
+    'node_modules/.pnpm/@sentry+node@10.1.0_abc@1.2.3/node_modules/@sentry/node/x.js',
+    'vitest@4.0.0-beta.next',
+    'pnpm@10.1.0',
+    'https://%5BREDACTED%5D:%5BREDACTED%5D@example.test/callback?safe=value',
+    '[redacted-email]',
+  ])('leaves %s as it is', (text) => {
+    expect(redactTelemetryValue(text)).toBe(text);
+  });
+
+  it('replaces an address as a value, in a list and as the name of a field', () => {
+    expect(
+      redactTelemetryObject({
+        contact: 'jane@example.org',
+        copies: ['a@example.org', 'no address'],
+        'b@example.org': { seen: true },
+      }),
+    ).toStrictEqual({
+      contact: '[redacted-email]',
+      copies: ['[redacted-email]', 'no address'],
+      '[redacted-email]': { seen: true },
+    });
+  });
+});
+
 describe('redactHeaderValue', () => {
   it('fully redacts sensitive header values', () => {
     expect(redactHeaderValue('authorization', 'Bearer abc123')).toBe(REDACTED_VALUE);
