@@ -12,7 +12,7 @@ public body whose mission is to improve pupil outcomes and close the
 disadvantage gap by supporting teachers to teach, and enabling pupils to access,
 a high-quality curriculum.
 
-Oak publishes a **fully open curriculum**: openly licenced, free of third-party
+Oak publishes a **fully open curriculum**: openly licensed, free of third-party
 copyright (where possible), and organised for reuse. The curriculum is
 accessible through the
 [Open Curriculum API](https://open-api.thenational.academy/), and this
@@ -120,11 +120,10 @@ qualifications work in England.
 
 ## What This Means for Search and Discovery
 
-### Why threads matter for teachers
+### What teachers can do with threads
 
-Teachers don't just want a single lesson — they want to understand how a topic
-develops. Threads let them find the progression path for a concept, see what
-comes before and after a unit, and plan across year groups.
+Threads let teachers find the progression path for a concept, see what comes
+before and after a unit, and plan across year groups.
 
 ### Why transcript availability varies
 
