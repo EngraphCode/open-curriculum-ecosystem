@@ -1192,11 +1192,11 @@ One lane, one day, several compactions. One instance each, unless a count is giv
 - **A query that took 0.02 seconds in one run took 160 in the next, on the same plans.** The engine orders filters in a
   row, and the sides of `&&` and `||`, by a hash that can hold random names. What it changes: one asking of a query proves
   nothing. Ask 20 times, each in a new process, and go by the worst.
-- **An `IF` that asks the cheap question first cured each of the four queries,** also one that was slow every time: its
+- **An `IF` that asks the cheap question first cured each of the five queries,** also one that was slow every time: its
   text holds no random name, so its bad order was fixed. What it changes: when a query is slow, look at which condition
   is asked first before you look at the plans.
 - **A comparison of old and new words on the real plans was weak:** the rules found no fault there, so both gave no rows.
-  Graphs altered by chance (states, files that are there, writers) gave rows to compare. For one of the four even those
+  Graphs altered by chance (states, files that are there, writers) gave rows to compare. For one of the five even those
   gave none, and only its cases show that it is the same.
 - **A reviewer found one of those `IF`s not equal to the old words:** an error in the condition of an `IF` drops the row,
   where `||` could still be true. No case can hold it, since the loader refuses such a title before any rule runs. A
