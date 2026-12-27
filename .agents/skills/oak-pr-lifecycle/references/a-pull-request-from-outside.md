@@ -21,8 +21,8 @@ has the reason, and what holds for a head of your own in another repository.
 
 ## A colleague's pull request is theirs to merge
 
-- **Review it, approve it where it earns that, and never merge it.** The owner: "Don't merge [a colleague's] PRs for [them], ever, but do review and if appropriate approve". This holds for one that their agents opened.
-- The review says that it is an agent's review on the owner's behalf, and goes out under the operator's own sign-in as a comment, and the approval is left to the owner, as [asking for a review](asking-for-a-review.md) says. The merge is the author's own act: one that is approved, green and clean needs nothing more from us. If the author asks for the owner himself, stop and tell him; never argue the point with them.
+- **Review it, say whether it earns an approval, and never merge it.** The owner: "Don't merge [a colleague's] PRs for [them], ever, but do review and if appropriate approve". This holds for one that their agents opened.
+- The review says that it is an agent's, and goes out as the bot. The approval is the owner's own to give, as [asking for a review](asking-for-a-review.md) says. The merge is the author's own act: one that is approved, green and clean needs nothing more from us. If the author asks for the owner himself, stop and tell him; never argue the point with them.
 - If the code-owner gate still wants the owner's own approval, report that one click is left.
 
 ## Reading one

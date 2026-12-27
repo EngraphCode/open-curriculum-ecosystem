@@ -6,7 +6,7 @@ platforms:
   - claude
   - codex
 claude:
-  tools: inherit
+  tools: Read, Grep, Glob, Bash, WebFetch
   disallowedTools: Write, Edit, NotebookEdit
   color: purple
   note: |-

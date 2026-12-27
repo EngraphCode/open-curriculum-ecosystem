@@ -444,7 +444,12 @@ the bot, and never under a person's own sign-in unless the human engineer has ex
 "if we have a bot identity created to represent us on that system, then we MUST always use that identity". A comment, a label or a
 resolved thread counts as much as a merge, also where a guard runs.
 
-- **What he has allowed already:** a submitted review, and a request to Copilot where the bot's own does not register
+- **A review under a person's name is that person's to give,** whatever its state, and so is its dismissal
+  (the owner's decision of 27 December 2026). No agent gives, submits or
+  dismisses one for them, with their sign-in on the command line or in their signed-in browser. An agent's review goes out as the bot, with
+  [`merge-bot pull-request local-review`](#writing-on-a-pull-requests-conversation), or with `gh pr review --comment` and
+  [a minted token](#a-write-that-no-command-makes). Where a person's approval is needed, ask them for it and wait.
+- **What he has allowed already:** a request to Copilot where the bot's own does not register
   ([asking for a review](../skills/change-custody/pr-lifecycle/references/asking-for-a-review.md)); and [the ChatGPT Work
   cloud](../skills/references/cloud-environment-routing.md). [Who commits](../skills/set-up-worktree-lane/references/who-commits.md)
   is the repository's own setting; a push goes out as the bot.
@@ -507,7 +512,7 @@ it, so without this a person is held to words that an agent wrote.
   "Agent-authored on behalf of `<account>` by <agent-name> (<platform>, <model>)".
 - A quotation block at the top will do where an ending would be missed, and never the
   middle. `[Agent: …]` may open a comment, since short lists show it. An act without
-  text, such as a bare approval, is marked in the comment beside it.
+  text, such as a label, is marked in the comment beside it.
 - **Mend an unmarked post as soon as you see it.** Commits have their trailer and
   internal messages their identity: mark neither twice.
 - **Learn who did a thing from the message stream and the claims,** and never from the

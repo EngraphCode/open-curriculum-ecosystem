@@ -1106,7 +1106,7 @@ records a cure, its Status line says so.
 - **Cure**: built on 2026-12-23 (pull request 546). The Bash guard's
   `owner-credential-write` entry (`.agent/hooks/policy.json`; how it reads a command is in
   `.agent/hooks/README.md`, the `gh-owner-write` match kind) refuses a `gh` command that
-  carries no token, unless it is a listed read or a review submission, and names the bot
+  carries no token, unless it is a listed read, and names the bot
   route. It follows the design the Director ruled on 2026-09-24, with two narrowings: a
   token that a command substitution gives in place (`GH_TOKEN="$(…)" gh …`, or the same
   in an `export`) counts as none, and so does one minted into a variable whose length the

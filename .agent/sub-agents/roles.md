@@ -75,6 +75,7 @@ Every role is written with the fields below, in this order, so that roles compar
 | --- | --- | --- |
 | **For** | The purpose the role exists for. | Required. Every act of the role is judged against it. |
 | **Owns** | The outputs and decisions only this role makes. | Required. No two roles own one thing. |
+| **Holds at most** | A limit on what one seat may have open at once. | Optional: only where the owner has set one. |
 | **Does not** | What the role leaves to others. | Required. It is the line that stops a role absorbing work. |
 | **Started by** | The roles that may start a seat in it. | Required, but for the owner. Within §Terms, Depth. |
 | **Starts** | The roles it may start. | Required; "none" means it asks its starter. A subagent starts only what §Terms, Depth, allows. |
@@ -116,6 +117,10 @@ Every role is written with the fields below, in this order, so that roles compar
   delivery plans, with their work plans and the edges between them, their briefs, every step back
   and the pull requests, each plan revised only within the planner's outcome; the check of its
   output against the owner's goals.
+- **Holds at most**: two open pull requests, and preferably none. It is a universal limit (the owner,
+  2026-12-27), so we count drafts, and every repository together. With two open, it finishes one
+  before it starts more work, on a branch without a pull request too. It has a delegate push each
+  finished piece of work, and always before it stops, hands over or waits.
 - **Does not**: hold disparate areas (§The Governing Principle), or carry out work (the owner,
   2026-12-19): commits, pushes, other record and memory edits, gate runs and reviews go to
   delegates; it writes only routing artefacts, the foundational documents (PDR-003) and its own
@@ -162,7 +167,9 @@ Every role is written with the fields below, in this order, so that roles compar
   fact that favour the lane. It starts
   agents only for its own records, its foundational edits and those measurements; work on anything
   else goes to a lane. How a lane plans, builds and reviews stays with its Coordinator, and the
-  priorities stay the owner's.
+  priorities stay the owner's. It keeps every repository of the project up to date on its computer
+  and, where its platform gives it the owner's browser, may use that for them: how, and within what
+  limits, is in `.agent/sub-agents/templates/coordinator.md`, "As the Lead".
 - **Craft**: `.agent/skills/start-right/references/director-craft.md`.
 - **Tier**: `strong`; the checks it starts run on the tiers §Reviewer gives them.
 
