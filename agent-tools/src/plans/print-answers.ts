@@ -14,7 +14,7 @@ import type {
 } from './answer-rows.js';
 import type { Answers, AnswersUnderErrors, MapNode, NobodyActing, NotReady } from './answers.js';
 import { inOrder } from './in-order.js';
-import { headOf, lineOf, LIST_UNDER_ERRORS, planText } from './plan-line.js';
+import { headOf, lineOf, LIST_UNDER_ERRORS, notReadLines, planText } from './plan-line.js';
 import { onOneLine, section } from './print.js';
 
 const REASON_WORDS = {
@@ -72,23 +72,26 @@ const some = (count: number, one: string, more: string): string =>
   `${String(count)} ${count === 1 ? one : more}`;
 
 /**
- * The requests of one register in one line: first how many no plan names, since a list of them all
+ * The requests of one register in one line: first how many no plan that was read names, or only plans that were dropped, since a list of them all
  * would hide every other answer.
  */
 function requestsLine(repository: string, requests: readonly RequestRow[]): string {
   const having = (word: string): readonly RequestRow[] =>
     requests.filter(({ standing }) => standing === word);
   const open = having('open');
-  const untaken = open.filter(({ isTaken }) => !isTaken).length;
+  const unnamed = some(open.filter(({ isNamed }) => !isNamed).length, 'is', 'are');
   const forAll = some(having('holds for all work').length, 'holds', 'hold');
   const settled = some(having('settled').length, 'is', 'are');
   return onOneLine(
-    `- ${repository}: no plan names ${String(untaken)} of the ${String(open.length)} open. Of the others, ${forAll} for all work and ${settled} settled`,
+    `- ${repository}: of the ${String(open.length)} open, ${unnamed} named by no plan that was read, or only by plans that were stopped or retired. Of the others, ${forAll} for all work and ${settled} settled`,
   );
 }
 
-/** A line for each register. Where none has a request there is no section, since none may have been read. */
-function requestsSection(requests: readonly RequestRow[]): readonly string[] {
+/** A line for each register, and one for the folders that were not read. Where none has a request there is no section, since none may have been read. */
+function requestsSection(
+  requests: readonly RequestRow[],
+  leftOut: readonly string[],
+): readonly string[] {
   const repositories = [...new Set(requests.map(({ repository }) => repository))].toSorted(inOrder);
   const lines = repositories.map((name) =>
     requestsLine(
@@ -96,7 +99,9 @@ function requestsSection(requests: readonly RequestRow[]): readonly string[] {
       requests.filter(({ repository }) => repository === name),
     ),
   );
-  return lines.length === 0 ? [] : section('Requests', lines, String(requests.length));
+  return lines.length === 0
+    ? []
+    : [...section('Requests', lines, String(requests.length)), ...notReadLines(leftOut)];
 }
 
 const NOT_LOOKED_UP = 'Requests that could not be looked up, since no register was read';
@@ -105,11 +110,11 @@ const NOT_LOOKED_UP = 'Requests that could not be looked up, since no register w
 type RequestAnswers = Omit<AnswersUnderErrors, 'withoutAgreement'>;
 
 /** The sections on the requests, each empty where there is nothing to say. */
-const printRequests = ({
-  requests,
-  requestsNotLookedUp: unknown,
-}: RequestAnswers): Record<keyof RequestAnswers, readonly string[]> => ({
-  requests: requestsSection(requests),
+const printRequests = (
+  { requests, requestsNotLookedUp: unknown }: RequestAnswers,
+  leftOut: readonly string[],
+): Record<keyof RequestAnswers, readonly string[]> => ({
+  requests: requestsSection(requests, leftOut),
   requestsNotLookedUp:
     unknown.length === 0
       ? []
@@ -120,11 +125,11 @@ const withoutAgreementSection = (upkeep: readonly WithoutAgreement[]): readonly 
   section('Goes ahead without an agreement of its own', upkeep.map(withoutAgreementLine));
 
 /** The sections that stand under errors. */
-export const printUnderErrors = ({
-  withoutAgreement,
-  ...requests
-}: AnswersUnderErrors): Record<keyof AnswersUnderErrors, readonly string[]> => ({
-  ...printRequests(requests),
+export const printUnderErrors = (
+  { withoutAgreement, ...requests }: AnswersUnderErrors,
+  leftOut: readonly string[],
+): Record<keyof AnswersUnderErrors, readonly string[]> => ({
+  ...printRequests(requests, leftOut),
   withoutAgreement: [...withoutAgreementSection(withoutAgreement), LIST_UNDER_ERRORS],
 });
 
@@ -151,8 +156,12 @@ export interface AnswerSections {
   readonly map: readonly string[];
 }
 
-/** The answers, each section by itself. */
-export function printAnswers(answers: Answers): AnswerSections {
+/**
+ * The answers, each section by itself.
+ *
+ * @param leftOut - the folders of plans that were not read, for the count of the requests
+ */
+export function printAnswers(answers: Answers, leftOut: readonly string[]): AnswerSections {
   const {
     requests,
     requestsNotLookedUp,
@@ -166,7 +175,7 @@ export function printAnswers(answers: Answers): AnswerSections {
     map,
   } = answers;
   return {
-    ...printRequests({ requests, requestsNotLookedUp }),
+    ...printRequests({ requests, requestsNotLookedUp }, leftOut),
     inProgress: section('In progress', inProgress.map(progressLine).toSorted(inOrder)),
     ready: section('Ready', ready.map(headOf)),
     notReady: section('Not ready', notReady.flatMap(notReadyLines), String(notReady.length)),

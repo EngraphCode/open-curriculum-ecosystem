@@ -18,12 +18,18 @@ export const lineOf = (plan: PlanName, text: string): string =>
 export const LIST_UNDER_ERRORS =
   'A plan with an error may be missing from this list, or be on it although it is refused.';
 
-/** The registers of requests of the repositories that were read. */
+/** The line that names the folders in which a plan may name a request unseen, where there is any. */
+export const notReadLines = (leftOut: readonly string[]): readonly string[] =>
+  leftOut.length === 0 ? [] : [onOneLine(`Not read here: ${leftOut.join(', ')}`)];
+
+/** The registers of requests of the repositories that were read, and where a plan may name a request unseen. */
 export interface ReadRegisters {
   /** Each register that was read, with what it does not hold. */
   readonly registers: readonly RegisterRead[];
   /** The name of each repository that names no register. */
   readonly withoutRegister: readonly string[];
+  /** Each folder of plans that is left to another check, with its repository before it. */
+  readonly leftOut: readonly string[];
 }
 
 /** What a list is printed with, beside its rows. */

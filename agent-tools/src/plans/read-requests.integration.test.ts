@@ -131,7 +131,7 @@ describe('the register of requests', () => {
     expect(output.filter((line) => line.includes('registers-asked'))).toStrictEqual(said);
   });
 
-  it('is told by its file, and by how many of the open requests no plan names', async () => {
+  it('is told by its file, and by how many of the open requests are named by no plan that was read', async () => {
     const { exitCode, output } = await runWith(registerOf(byName, byNumber, always, met));
 
     expect(exitCode).toBe(0);
@@ -139,7 +139,7 @@ describe('the register of requests', () => {
     expect(output.join('\n')).toContain(
       [
         'Requests (4)',
-        '- alpha: no plan names 1 of the 1 open. Of the others, 1 holds for all work and 2 are settled',
+        '- alpha: of the 1 open, 1 is named by no plan that was read, or only by plans that were stopped or retired. Of the others, 1 holds for all work and 2 are settled',
         '',
         'In progress',
       ].join('\n'),
@@ -155,7 +155,7 @@ describe('the register of requests', () => {
     expect(output.slice(output.indexOf('Errors (1)') + 2)).toStrictEqual([
       '',
       'Requests (1)',
-      '- alpha: no plan names 1 of the 1 open. Of the others, 0 hold for all work and 0 are settled',
+      '- alpha: of the 1 open, 1 is named by no plan that was read, or only by plans that were stopped or retired. Of the others, 0 hold for all work and 0 are settled',
       '',
       'Goes ahead without an agreement of its own (0)',
       'none',
@@ -188,6 +188,35 @@ describe('the register of requests', () => {
       `Every request (1)\nThe register of alpha holds 1. ${said}\n\nOpen, `,
     );
   });
+
+  it.each([
+    ['is counted', [], '\n\nIn progress', 'test'],
+    ['is listed', ['--requests'], '\n\nIn progress', 'test'],
+    ['is counted under errors', [], '\n\nGoes ahead', 'reading'],
+  ])(
+    'says which folders were not read, where the plan that names a request lies in one, and it %s',
+    async (_, argv, next, proofKind) => {
+      const naming = `title: Lend one tool\nrequests:\n  - id: ${id(50)}\n    request: ${id(10)}\n`;
+
+      const { output } = await runWith(registerOf(byName), {
+        lists: {
+          ...LISTS,
+          left_to_another_check: [{ folder: 'plans/older/', check: 'the check of last year' }],
+        },
+        more: {
+          '/alpha/.agent/plans/tiers/work-plan.md': workPlanText({ proofKind }),
+          '/alpha/plans/older/a.md': `---\ntype: WorkPlan\n${naming}---\n`,
+        },
+        argv,
+      });
+
+      const said = output.join('\n');
+      expect(said).toContain(
+        '- alpha: of the 1 open, 1 is named by no plan that was read, or only by plans that were stopped or retired. Of the others, 0 hold for all work and 0 are settled\nNot read here: alpha/plans/older/',
+      );
+      expect(said).toContain(`Not read here: alpha/plans/older/${next}`);
+    },
+  );
 
   it('is not spoken of where the lists name none', async () => {
     const { exitCode, output } = await runWith(undefined, { lists: NO_REGISTER });
@@ -298,7 +327,7 @@ describe('the list of every request, where a repository names no register', () =
 
     expect(errors).toStrictEqual([]);
     expect(output.join('\n')).toContain(
-      'beta names no register of requests, so what was asked there is not in this list.\n\nOpen, and no plan names it. A plan may still do it without saying so (1)',
+      'beta names no register of requests, so what was asked there is not in this list.\n\nOpen, and no plan that was read names it, or only plans that were stopped or retired. A plan may still do it without saying so (1)',
     );
     expect(output.join('\n')).not.toContain('alpha names no register');
   });
