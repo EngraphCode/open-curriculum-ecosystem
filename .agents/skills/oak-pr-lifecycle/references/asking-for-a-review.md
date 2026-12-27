@@ -19,7 +19,7 @@ The owner: "There is no automatic requirement for a review, GitHub reviews are r
 
 ## When you review
 
-**A review under a person's name is that person's to give,** in any state, in their signed-in browser too. Yours goes out as the bot, as [the bot's page](../../../../.agent/reference/merge-bot.md#agent-actions-run-as-the-bot--attribution-by-identity) says. Every other write there goes out as the bot too, but for a request to Copilot where [the bot's page](../../../../.agent/reference/merge-bot.md) records that the bot's own request does not register, and for the ChatGPT Work cloud.
+**A review under a person's name is that person's to give,** in any state. Yours goes out as the bot, as [the bot's page](../../../../.agent/reference/merge-bot.md#agent-actions-run-as-the-bot--attribution-by-identity) says. Every other write there goes out as the bot too, but for a request to Copilot where [the bot's page](../../../../.agent/reference/merge-bot.md) records that the bot's own request does not register, and for the ChatGPT Work cloud.
 
 - **Review first-hand,** and say in the review that an agent wrote it, and which. It clears no gate that waits for a person's approval: where one is needed, ask that person for it and wait.
 - **The account that opened a pull request can neither approve it nor ask for changes on it.** Where that is the bot's, its review is a comment. An approval then needs another account: send that case on, and do not work round it.

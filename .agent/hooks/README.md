@@ -237,7 +237,9 @@ Failure semantics:
   `gh auth`, only `status` and a `token` captured so pass: any other is for the
   signed-in person to run. `gh config get oauth_token` is not a listed read.
   `gh` counts only as the command word, after assignments, shell keywords and
-  wrappers such as `env` and `xargs`. Nothing is refused in a clone with no
+  wrappers such as `env` and `xargs`. A `gh api` request that `xargs` adds words
+  to is a write; with `-I`, it is a read where the mark stands inside a word, as in
+  `xargs -I{} gh api repos/<owner>/<repo>/pulls/{}`. Nothing is refused in a clone with no
   `.github/merge-bot.json` at its primary checkout, which has no bot to write
   as. The pattern is a label, which an older build finds in no command.
 - `gh-closed-write` — a `gh` command that writes to a repository that this clone
