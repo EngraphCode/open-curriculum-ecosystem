@@ -79,7 +79,7 @@ Where a request could mean plans at two tiers, say which you take, and why. Neve
 
 ### 3. Make the file
 
-1. Copy the tier's template from `assets/`, beside this file, and fill it in, as its comments say. Add no field or heading: the command refuses them. `--stamp` writes each `id: new` and the `version`: run it after each change. Never write an id by hand.
+1. Copy the tier's template from `assets/`, and fill it in as its comments say. Add no field or heading: the command refuses them. `--stamp` writes each `id: new` and the `version`: run it after each change. Never write an id by hand.
 2. **A delivery plan stays `named`,** with no `checkpoints` and no `stages`, until it is the next one and its first work plan can have a file. Then write it in full, and make that work plan with it. It is next to write when none before it, by `place`, is still `named`.
 3. **A work plan gets its file only when each thing that it waits for has one,** so that `waits_for` can name it. Until then, see [the page on waiting](references/waiting.md).
 4. **Where a new work plan `serves` a delivery plan, write its `id` there too,** in `stages`, under the pull request that carries it. With one stage, choose the `midpoint` again, near the middle, at each work plan that is added.
@@ -97,23 +97,23 @@ Where a request could mean plans at two tiers, say which you take, and why. Neve
 
 ### 5. Estimate
 
-- **Base it on the working time of like work, waits left out:** a pace measured with its waits is not that of the work. A tested module copied with its tests is sized in minutes, not as fresh code. With no like work to go by, say so.
+- **Base it on the working time of like work, waits left out.** A tested module copied with its tests is sized in minutes, not as fresh code. With no like work to go by, say so.
 - Count first the pull requests, and the files that use what is to change.
 - A work plan whose estimate is over ten minutes is split before it starts. A run that passes ten finishes what is in hand. Then comes a **step back**: the Coordinator who runs the work asks whether it still serves its purpose, and decides to go on, reshape it or stop.
-- The owner's guide to the time is a yardstick and never a deadline. Estimate what is left as you go: past twice the guide, stop and reshape the work, since its shape is wrong, not its speed.
+- The owner's guide to the time is a yardstick, never a deadline. Estimate what is left as you go: past twice the guide, stop and reshape the work, since its shape is wrong, not its speed.
 - Where a decision widens agreed work, tell the owner what it adds and lets somebody do. All of it waits for the answer. Record it in the plan, with its bound.
 
 ### 6. Check it
 
-Before each commit that changes a plan, stage every change under that repository's `tiers/`, so that what is checked is what is committed. Then run [the plans command](#only-in-this-repository). Mend each error.
+Before each commit that changes a plan, stage every change under its `tiers/`: what is checked is then what is committed. Then run [the plans command](#only-in-this-repository). Mend each error.
 
 ### 7. Have it agreed
 
-**Show the owner only a new strategic plan, one with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first. Write `agreed` only from the owner's answer, with `version: new`: the yes covers the text as it stands, so a changed text asks for a new one. Only `state` and `requests` may change without one. An agreed outline that is on `main` may gain `checkpoints` and `stages`, and nothing else. A sketch that becomes `active`, and an `inactive` initiative that does, need a new yes: the earlier one started nothing. Work under a new strategic plan waits for it. Work under an agreed strategic or delivery plan needs no yes of its own.
+**Show the owner only a new strategic plan, one with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first. Write `agreed` only from the owner's answer, with `version: new`: the yes covers the text as it stands, so a changed text asks for a new one. Only `state` and `requests` may change without one. An agreed outline that is on `main` may gain `checkpoints` and `stages`, and nothing else. A sketch that becomes `active`, and an `inactive` initiative that does, need a new yes: the earlier one started nothing. Work under a new strategic plan waits for it. Work under an agreed strategic or delivery plan needs no yes of its own, once [the owner has signed the plan's objectives](references/running-a-plan.md#the-owners-own-words).
 
 ### 8. Change it, and end it
 
-When a decision changes a plan, change the plan in the pull request that carries the decision, and never in a later one. Search the whole plan for what rested on the old one, and tell whoever asked what else moved. Before you rewrite a plan that no longer matches what it describes, read the thing itself: the plan's own claims may be wrong.
+When a decision changes a plan, change the plan in the pull request that carries the decision, and never in a later one. Search the plan for what rested on the old one, and tell whoever asked what else moved. Before you rewrite a plan that no longer matches what it describes, read the thing itself: the plan may be wrong.
 
 **To end a plan, or loosen a criterion, follow [the page on ending](references/ending-a-plan.md).** Put any design that other work will rest on in a decision record that the plan cites.
 
