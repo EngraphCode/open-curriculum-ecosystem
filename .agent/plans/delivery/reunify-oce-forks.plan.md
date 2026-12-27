@@ -69,11 +69,13 @@ request that takes the fork's work into Oak's `main`. What there is for it:
 
 - **No program that compares the answers was found on 2026-12-27.** Nothing is built for it until
   the human engineer says that the work on Oak starts.
-- **The comparison before the merge of 2026-11-18 was made with single commands.** Its
+- **The comparison before the merge of 2026-11-18 has a report.** The
   [report](../../reports/reunification-production-preview-consistency-2026-11-16.md) gives the
-  calls, how the answers were made comparable, and the result of each call.
-- **`pnpm mcp:conformance --drive` does a part of it.** It calls every read-only tool that one
-  server offers and keeps each raw answer, but compares no two servers.
+  commands, how the answers were made comparable, and the result of each call.
+- **`pnpm mcp:conformance --drive` does a part of it.** It calls each read-only tool of one server
+  once, with only the required arguments and their advertised examples, skips a tool that has no
+  such example, and keeps each raw answer. It compares no two servers, and makes fewer calls than
+  the comparison above.
 
 ## Todos
 
