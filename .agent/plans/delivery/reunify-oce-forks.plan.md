@@ -144,7 +144,11 @@ of the fork's work to Oak's `main` has no plan yet. Whoever writes one takes thi
 > it and decides before the merge. Somebody signs in on the preview, against the development Clerk
 > instance, and calls a tool.
 
-What there is for it:
+Two repairs that the human engineer has agreed to are built on this fork first and travel with that
+return: a privacy change in the MCP server's logs, and new words for the answer on whether Oak
+complies with the law.
+
+What there is for the criterion:
 
 - **No program that compares the answers was found on 2026-12-27.** Nothing is built for it until
   the human engineer says that the work on Oak starts.
