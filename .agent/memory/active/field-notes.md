@@ -1292,3 +1292,13 @@ The new lines were a draft for the page on changing the framework. They are not 
   What it changes: on a shared computer, take the processor time from the first run on.
 - **The badly ordered twin was not slow in 12 runs** (6.2 to 8.0 seconds, the same 69 rows). So this run shows that the lines can
   be followed, and not that the order helped here. The queries that were slow by chance are in an entry above.
+
+## 2026-12-27: a step of the close would have undone the change (an Implementer of Acacia tracks Canopy, 1fd6f3)
+
+- **A search for the names of the changed pages found what the checks do not.** The closing step said that an entry file holds a
+  heading and one line. No check reads that sentence. In four of four eval runs on it, an agent took the new welcome out again.
+  What it changes: when a page gets a new shape, search for the texts that say what shape it has, beside those that link to it.
+- **A brief gave a subagent a page that a guard keeps from it,** and the guard refused the edit. What it changes: hold each
+  file of a brief against the list of protected files before the work begins.
+- **The first eval round ran on a wrong diff header, written by hand.** The review found it. What it changes: make a printed
+  output for a case with the program that prints it.
