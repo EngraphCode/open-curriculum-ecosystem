@@ -1108,6 +1108,10 @@ One lane, one day, several compactions. One instance each, unless a count is giv
   whole beside the new, found 27 duties or limits gone in the texts of 116 rules after the writers had
   said that all was there. What it changes: whoever moves content never certifies the move; a reader who
   wrote none of it holds both texts.
+- **A limit was loosened without asking whose it was,** three times in one lane. Each looked like a
+  contradiction between two texts, and I settled it myself. What it changes: for each line that gets
+  looser, find who set it and when before choosing; with no answer, the stricter text stands and the
+  question goes up.
 - **The list of what got looser was made, and its sources were not beside it.** The Lead asked for each
   one's source just before the merge. Three had one, two had not. What it changes: a list of changed limits
   names, for each looser line, the words or the live text that allow it, when the list is written.
