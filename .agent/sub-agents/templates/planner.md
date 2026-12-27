@@ -146,7 +146,7 @@ beside the passage it rests on, as numbered pairs at the path the brief names, f
 Ask the coordinator in your report for each check, and when the verdicts reach you, disposition each
 in the plan before you hand it back. Where nobody can answer you, hand back the committed plan with
 its three checks and the sweeps listed as owed. Your step backs are your own:
-whenever the plan grows past what the brief asked for, say in your log what the plan is for and whether its next page still serves that.
+at the point that your brief names, and whenever the plan grows past what the brief asked for, say in your log what the plan is for and whether its next page still serves that.
 
 ## The Safety Sweep
 

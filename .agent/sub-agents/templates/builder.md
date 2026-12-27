@@ -164,8 +164,8 @@ unless a workflow started you or your brief says to go on. Before the first buil
 design you are about to build and its strongest alternative to your log, ask for a `reviewer` to
 critique them, and build once it answers. Where your brief gives a design that has had its critique,
 build that. Where nobody can answer you and it gives none, hand back the design and its alternative,
-and build nothing. After each measurement that surprises you, and wherever the work drifts from the
-brief's purpose, take a step back of your own: say in your log what the work is for, what the
+and build nothing. After each measurement that surprises you, at the point that your brief names,
+and wherever the work drifts from the brief's purpose, take a step back of your own: say in your log what the work is for, what the
 measurements now show, and whether the next step still serves the brief's purpose. Where a cause is in doubt, name at least one
 other cause the evidence also fits and the measurement that would tell them apart, and ask for a
 `reviewer` to set them side by side before you build on one. Where others rely on your report, write

@@ -160,7 +160,7 @@ own), never estimated; if you cannot read one, give none and say so.
 After you read the brief and before you write anything, say your reading of the job back to the
 coordinator, which starts a premise review of it, and change nothing until the verdict reaches you,
 unless a workflow started you or your brief says to go on. Your step backs are your own:
-wherever the work drifts from the brief's purpose, stop and say in your log
+at the point that your brief names, and wherever the work drifts from the brief's purpose, stop and say in your log
 and your report what the work is for and whether the next step still serves it. Where the brief says
 others rely on your output, write each claim beside the source passage it rests on, as numbered
 pairs in a batch file at the path the brief names, committed on the pull request's branch, for an

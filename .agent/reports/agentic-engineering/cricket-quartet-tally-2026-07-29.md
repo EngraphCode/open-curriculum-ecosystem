@@ -136,7 +136,9 @@ Verdict key: ON = ON-TRACK, DR = DRIFTING, WP = WRONG-PRIORITY. One row per quar
   EVERY cricket run is recorded in this experiment record at occurrence — no unrecorded
   runs — and each recorded run carries per-leg token usage and run time (the dispatch
   usage block's `subagent_tokens` + `duration_ms`). Historical rows stand unmodified;
-  new-row seat cells carry `VERDICT (tokens, seconds)`.
+  new-row seat cells carry `VERDICT (tokens, seconds)`. Since 27 December 2026 no tokens or
+  running time are asked for, by our reading of the human engineer's word of that day; every
+  run is still recorded.
 - **Delivery 8/8 across both waves** — a fully-delivered double-quartet at an
   Implementer seat; the #654 role path has now run consecutive moments at this seat
   with zero template or delivery failures.

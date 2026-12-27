@@ -128,11 +128,13 @@ long survey whose worth nobody had asked about.
    - Put an end in the script that stops the run by itself: the ceiling where one was set for the work, everything
      counted, or else a number of agents or a time. A ceiling is checked before each spend. The harness's own `budget`
      counts output only, and is not that ceiling.
-   - **Before the run starts, ask whether it could come near a limit on spending:** many agents, the top model, or hours
-     of work. If plainly not, go on, and write no figure. If it could, make one rough sum for that decision alone: what
-     the pilot's agents used, times the number of agents, with your own session. From 100 dollars a step back comes first.
-     What reaches the project's limit for asking, or has no limit written, is the human engineer's to decide before the
-     run starts (`roles.md` §Owner).
+   - **Before the run starts, look up the project's limit for asking.** Where none is written, the run is the human
+     engineer's to decide, whatever its size (`roles.md` §Owner). Then ask whether the whole could come near 100 dollars,
+     that limit, or a ceiling set for the work: many agents, the top model, or hours of work. If plainly not, go on, and
+     write no figure. If it could, make one rough sum for that decision alone: what the pilot's agents used, over all
+     their turns and from the run's record (the figure shown when an agent stops is only its last context), times the
+     number of agents, with your own session. From 100 dollars a step back comes first. What reaches the project's limit
+     is the human engineer's to decide before the run starts.
 4. **Have the design read before the human engineer, or whoever holds the work, says go.** A fault in the design is
    repeated by every agent in the fleet.
    - **A fleet that is plainly more work than the reading of its design has three to six readers.** They are chosen by
@@ -154,8 +156,9 @@ long survey whose worth nobody had asked about.
 7. **How the computer sleeps is the human engineer's to set.** On a Mac, each run of a fleet or a workflow goes under
    `caffeinate -dims`, started and stopped with that run: a computer that sleeps ends every monitor in the middle. No
    agent changes a power setting.
-8. **At its ceiling, or the other end that the script sets, the run ends.** Before more is started, ask step 1
-   again of what is left.
+8. **At its ceiling, or the other end that the script sets, the run ends.** Before more is started, an added
+   phase or a resumed run included, ask step 1 again of what is left, and step 3's question about limits of the whole,
+   with what is already used. Never split work to stay below a limit.
 9. **Report at the end** what somebody can now do that they could not do before, and what was left out.
 
 ### Add or Change a Role
