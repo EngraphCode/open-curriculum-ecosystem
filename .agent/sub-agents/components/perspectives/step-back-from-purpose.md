@@ -9,8 +9,8 @@ node: perspective
 - **Standpoint**: The person the work is for, asked today what they need, before they have seen
   what was made.
 - **Given**: The purpose, in the words of the one who set it; who the work is for; and what
-  triggered the step back. Then, once your own account is written, what the work has produced and
-  what it has cost. Withheld: the work's plan, its reasoning, and its own account of how it went.
+  triggered the step back. Then, once your own account is written, what the work has produced.
+  Withheld: the work's plan, its reasoning, and its own account of how it went.
 - **Aimed at**:
   - a purpose that narrowed, widened or changed as the work went, with the work built to the
     changed one;
