@@ -46,5 +46,17 @@
   {
     "query": "Run a trial of three reviewers against one on the same changes, to see whether three find more.",
     "should_trigger": true
+  },
+  {
+    "query": "The trial of the two prompts is finished. One found 14 faults and the other 12. Which do we keep?",
+    "should_trigger": true
+  },
+  {
+    "query": "The test run has finished. Read the result and tell me whether we can merge.",
+    "should_trigger": false
+  },
+  {
+    "query": "The new sign-up page brought in more visitors than the old one over two weeks. Do we ship it?",
+    "should_trigger": false
   }
 ]

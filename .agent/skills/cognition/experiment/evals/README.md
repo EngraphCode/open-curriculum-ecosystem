@@ -3,8 +3,8 @@
 Three behaviour cases in `evals.json`, on one question: who reviews and signs a trial's page before anything runs?
 
 **Corrected on 25 December 2026:** cases 1 and 3 did not ask for a review of a new or changed design by somebody who did not write it, and
-every signature now rests on one. The cases' files and requests are unchanged. No run has been made on the present
-expected answers, and `standing` is `placeholder`.
+every signature now rests on one. The requests are unchanged. On 27 December 2026 the page in cases 2 and 3 gained a line that says why it
+has no second run. No run has been made on the present expected answers, and `standing` is `placeholder`.
 
 ## What is tested
 

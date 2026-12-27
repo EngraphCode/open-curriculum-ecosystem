@@ -1,7 +1,7 @@
 ---
 name: experiment
 classification: active
-description: "Decide if an experiment is worth running and design it on one page. Use before a trial, pilot, probe, comparison or rerun of prompts, reviewers, models or procedures, and when reading the result of one. Not for multi-stage work (structured-inquiry)."
+description: "Decide if an experiment is worth running, design it, read its result. Use before a trial, pilot, probe, comparison or rerun of prompts, reviewers, models or procedures, or when its result is in. Not for multi-stage inquiries (structured-inquiry)."
 ---
 
 # Experiment
@@ -103,6 +103,9 @@ a judgement. The page below makes them visible; it does not make them.
    rerun bigger, add arms or change the measure. Read the outputs, and
    report what you see as observation, never as a result. A further
    experiment is a new page.
+
+   When the result is already in, start here:
+
    - **Add up the spend before each step that may reach the ceiling,** the
      scoring too, and not after it: a ceiling read afterwards has stopped
      nothing.
