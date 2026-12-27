@@ -72,7 +72,7 @@ const some = (count: number, one: string, more: string): string =>
   `${String(count)} ${count === 1 ? one : more}`;
 
 /**
- * The requests of one register in one line: first how many wait for a plan, since a list of them all
+ * The requests of one register in one line: first how many no plan names, since a list of them all
  * would hide every other answer.
  */
 function requestsLine(repository: string, requests: readonly RequestRow[]): string {
@@ -83,7 +83,7 @@ function requestsLine(repository: string, requests: readonly RequestRow[]): stri
   const forAll = some(having('holds for all work').length, 'holds', 'hold');
   const settled = some(having('settled').length, 'is', 'are');
   return onOneLine(
-    `- ${repository}: no plan takes ${String(untaken)} of the ${String(open.length)} open. Of the others, ${forAll} for all work and ${settled} settled`,
+    `- ${repository}: no plan names ${String(untaken)} of the ${String(open.length)} open. Of the others, ${forAll} for all work and ${settled} settled`,
   );
 }
 

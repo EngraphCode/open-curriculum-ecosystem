@@ -1,6 +1,6 @@
 /**
- * Every request of the registers in its own words: first the open ones that no plan takes, then those that a plan
- * takes, and last those that are settled or hold for all work.
+ * Every request of the registers in its own words: first the open ones that no plan names, then those that a plan
+ * names, and last those that are settled or hold for all work.
  *
  * @packageDocumentation
  */
@@ -20,13 +20,13 @@ import { LIST_UNDER_ERRORS, planText, type ListContext } from './plan-line.js';
 import { onOneLine, section } from './print.js';
 import type { RegisterRead, Stretch } from './read-requests.js';
 
-/** A plan that takes a request. A vision and a decision record have no state. */
+/** A plan that names a request, which does not say that it does all of it. A vision and a decision record have no state. */
 interface Taker {
   readonly plan: PlanName;
   readonly state: string | undefined;
 }
 
-/** One wording of a request, beside one of the plans that take it, where any does. */
+/** One wording of a request, beside one of the plans that name it, where any does. */
 export interface RequestLine {
   readonly id: string;
   /** The word for its standing, such as `open`. */
@@ -82,7 +82,7 @@ const saidAt = ({ at, words }: RequestLine): string =>
 
 function takerLine({ plan, state }: Taker): string {
   const where = state === undefined ? '' : `: ${state}`;
-  return `taken by ${planText(plan)}${where}`;
+  return `named by ${planText(plan)}${where}`;
 }
 
 const standingLine = (standing: string, later: string | undefined): string =>
@@ -176,11 +176,11 @@ export function printRequestList(
     ...registers.flatMap(registerLines),
     ...withoutRegister.map(withoutLine),
     ...part(
-      'Open, and no plan takes it',
+      'Open, and no plan names it. A plan may still do it without saying so',
       open.filter(({ isTaken }) => !isTaken),
     ),
     ...part(
-      'Open, and a plan takes it',
+      'Open, and a plan names it. The plan may do only a part of it, or leave it out: read its page',
       open.filter(({ isTaken }) => isTaken),
     ),
     ...part(

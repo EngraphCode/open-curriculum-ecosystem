@@ -131,7 +131,7 @@ describe('the register of requests', () => {
     expect(output.filter((line) => line.includes('registers-asked'))).toStrictEqual(said);
   });
 
-  it('is told by its file, and by how many of the open requests no plan takes', async () => {
+  it('is told by its file, and by how many of the open requests no plan names', async () => {
     const { exitCode, output } = await runWith(registerOf(byName, byNumber, always, met));
 
     expect(exitCode).toBe(0);
@@ -139,7 +139,7 @@ describe('the register of requests', () => {
     expect(output.join('\n')).toContain(
       [
         'Requests (4)',
-        '- alpha: no plan takes 1 of the 1 open. Of the others, 1 holds for all work and 2 are settled',
+        '- alpha: no plan names 1 of the 1 open. Of the others, 1 holds for all work and 2 are settled',
         '',
         'In progress',
       ].join('\n'),
@@ -155,7 +155,7 @@ describe('the register of requests', () => {
     expect(output.slice(output.indexOf('Errors (1)') + 2)).toStrictEqual([
       '',
       'Requests (1)',
-      '- alpha: no plan takes 1 of the 1 open. Of the others, 0 hold for all work and 0 are settled',
+      '- alpha: no plan names 1 of the 1 open. Of the others, 0 hold for all work and 0 are settled',
       '',
       'Goes ahead without an agreement of its own (0)',
       'none',
@@ -298,7 +298,7 @@ describe('the list of every request, where a repository names no register', () =
 
     expect(errors).toStrictEqual([]);
     expect(output.join('\n')).toContain(
-      'beta names no register of requests, so what was asked there is not in this list.\n\nOpen, and no plan takes it (1)',
+      'beta names no register of requests, so what was asked there is not in this list.\n\nOpen, and no plan names it. A plan may still do it without saying so (1)',
     );
     expect(output.join('\n')).not.toContain('alpha names no register');
   });

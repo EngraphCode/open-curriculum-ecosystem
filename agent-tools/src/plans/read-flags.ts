@@ -42,7 +42,7 @@ code fence, that gives a level of plan, and a symbolic link that could lead to a
 Each repository says in .agent/plans/repositories.json which repositories its plans are read with,
 which folders are left to another check, and which hold plans that are not real, such as templates.
 The print names each of those folders, with how many plans it holds. It may also name the register
-of the requests that plans answer. The print then says how many of the open ones no plan takes,
+of the requests that plans answer. The print then says how many of the open ones no plan names,
 and --requests prints them all.
 The rules and the queries are read from ${ONTOLOGY_FOLDER} in the repository that the
 command is run in.
@@ -60,7 +60,7 @@ Options (none is required):
                                    commit where the branch left it or, on main itself, at the commit
                                    before the merge. Default: ${MAIN}
   --requests                       Print every request too, in the words that it was asked in: first the
-                                   open ones that no plan takes, then those that a plan takes, and
+                                   open ones that no plan names, then those that a plan names, and
                                    last those that are settled or hold for all work. Not for a print
                                    that others may read, since it holds what a person said.
   --map                            Print last what serves what, as a nested list of the plans.

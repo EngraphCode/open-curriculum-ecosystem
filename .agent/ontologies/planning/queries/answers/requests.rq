@@ -1,5 +1,5 @@
-# Each request of the registers that were read, with its standing, and whether a plan takes it. A plan that was dropped
-# answers nothing, nor does a job card of it, so what they named is taken by no plan until another names it.
+# Each request of the registers that were read, with its standing, and whether a plan names it. A plan that was dropped
+# answers nothing, nor does a job card of it, so what they named counts as named by no plan until another names it.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

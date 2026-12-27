@@ -78,7 +78,7 @@ describe('what is ready and what is not', () => {
     });
   });
 
-  it('says of each register how many of its open requests no plan takes', () => {
+  it('says of each register how many of its open requests no plan names', () => {
     const { requests } = print({
       requests: [
         request('beta', 'open', false),
@@ -91,8 +91,8 @@ describe('what is ready and what is not', () => {
 
     expect(requests).toStrictEqual([
       'Requests (5)',
-      '- alpha: no plan takes 1 of the 2 open. Of the others, 1 holds for all work and 1 is settled',
-      '- beta: no plan takes 1 of the 1 open. Of the others, 0 hold for all work and 0 are settled',
+      '- alpha: no plan names 1 of the 2 open. Of the others, 1 holds for all work and 1 is settled',
+      '- beta: no plan names 1 of the 1 open. Of the others, 0 hold for all work and 0 are settled',
     ]);
   });
 

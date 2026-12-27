@@ -12,8 +12,9 @@ Read this before you write any plan or decision record. "The owner" is the human
    nobody is told.
 
 **To read them all,** run the command of the check with `--requests`. It prints each request once, in the owner's own
-words: first the open ones that no plan takes, which wait for a plan; then those that a plan takes, with that plan and
-where it stands; and last those that are settled or hold for all work. A plan that was stopped takes none, nor does a
+words: first the open ones that no plan names, though a plan may still do one without saying so; then those that a plan
+names, with that plan and where it stands; and last those that are settled or hold for all work. A plan that names a
+request may do only a part of it, or leave it out, so read its page. A plan that was stopped is not counted, nor is a
 job card of it, so its requests stand in the first part again. The head of the list says how many requests the register holds and which messages
 nobody has gone through, so do not take the list for all that was asked: look in those messages too. Under a request whose
 place a later one took stands the later one, and each plan that still names the older. Read the later one, and have the
