@@ -1269,3 +1269,13 @@ One lane, one day, several compactions. One instance each, unless a count is giv
 - `skill:concept-exploration` changed: it turned "is it right yet" into "who was stopped, doing what", and gave the
   repairs an end.
 - `skill:checkpoint` changed: it found five branches that were on one computer alone.
+
+## 2026-12-27: the first query written by the new lines (an Implementer of Ferret lifts Footfall, f94ffa)
+
+- **The lines gave a right query at the first try, and no way to time it.** They asked for 20 runs and named no command.
+  What it changes: a page that asks for a measurement names what makes it.
+- **By the wait, the worst of 20 runs was no sign of a slow query.** 18 runs took 5.8 to 7.5 seconds, and two took 13.8 and
+  17.2, while other sessions had heavy programs running. The processor time was not taken in that run, so the cause is inferred.
+  What it changes: on a shared computer, take the processor time from the first run on.
+- **The badly ordered twin was not slow in 12 runs** (6.2 to 8.0 seconds, the same 69 rows). So this run shows that the lines can
+  be followed, and not that the order helped here. The queries that were slow by chance are in an entry above.
