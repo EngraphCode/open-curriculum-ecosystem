@@ -184,8 +184,9 @@ structure, not a freeze.
 
 ## Architectural Excellence Over Expediency
 
+We choose excellence over convenience.
 We **always, ALWAYS** choose long-term architectural excellence
-over cheap, fast, or "good enough". This is absolute. The
+over cheap, fast, convenient, or "good enough". This is absolute. The
 cheap-fast option is not a respectable third choice next to "do
 it right" — it is categorically excluded from consideration.
 Decide between architectural-excellence shapes only.
