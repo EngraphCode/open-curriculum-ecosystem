@@ -527,6 +527,9 @@ that pass while the task's hash is the same, and runs the cases when the hash
 differs or no store is found. Turbo does not hash `ci.yml` or the setup action,
 so a change to either asks for a new store and the cases run. A pull request
 stores nothing: one that changes what the cases read runs them at each push.
+Turbo does not hash the content of a pnpm patch either, for any stored task:
+whoever adds the first patch adds its folder to `globalDependencies` in
+`turbo.json`.
 
 ### A task's declared outputs must cover its full write-set
 
