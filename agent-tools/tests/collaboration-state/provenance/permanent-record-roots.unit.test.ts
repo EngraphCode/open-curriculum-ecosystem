@@ -30,6 +30,7 @@ describe('PERMANENT_RECORD_ROOTS', () => {
     'docs/engineering/build-system.md',
     '.agent/practice-core/decision-records/a-decision.md',
     '.agent/memory/active/patterns/a-pattern.md',
+    '.agent/memory/executive/a-contract.md',
     '.agent/directives/principles.md',
     '.agent/skills/cognition/reason/references/a-page.md',
     '.agent/reference/merge-bot.md',

@@ -345,7 +345,7 @@ pnpm i && turbo run build type-check lint:fix && pnpm subagents:check && pnpm po
    - `lint:fix` - auto-fix linting issues
 3. Root-only fixes:
    - `subagents:check` - validate the sub-agent templates and the rendered adapters' frontmatter; refuse a shared component over its size limit, and print each definition's size
-   - `portability:check` - recompute the rule projections and the sub-agent adapters from their declarations; validate hook parity
+   - `portability:check` - recompute the sub-agent adapters from their declarations; validate hook parity
    - `practice:fitness:informational` — four-zone report (ADR-144), always exits 0
    - `markdownlint:root` - fix markdown in root
    - `format:root` - format root files
@@ -548,26 +548,23 @@ cache's `info.version` moved. The full runbook lives in the
 
 Turbo invalidates a task's cache from its declared inputs. The root `test`
 task declares package-local inputs (`$TURBO_DEFAULT$`, `**/*.ts`,
-`vitest.config.ts`), so a test that reads a ROOT file — the rules index, the
-patterns index, the plan corpus — is not re-run when only that root file
+`vitest.config.ts`), so a test that reads a ROOT file — the patterns index,
+the plan corpus — is not re-run when only that root file
 changes: the pre-push hook runs `turbo run … test …`, prints
 `cache hit, replaying logs`, and replays the earlier pass. On 2026-09-07 an
-explaining cell on a new core row of `RULES_INDEX.md` passed every local
-gate this way and failed CI's classification test cold (a core row's trigger
-cell must be exactly the em dash); the 100 ms dedicated test would have
-caught it before the push. Two disciplines follow:
+explaining cell on a new core row of the rules index of that time, since
+removed, passed every local gate this way and failed CI's classification test
+cold (a core row's trigger cell had to be exactly the em dash); the 100 ms
+dedicated test would have caught it before the push. Two disciplines follow:
 
 - **Before pushing an edit to a registry or index file that has a test
   directory named after it, run that directory directly** (`pnpm exec vitest
 run tests/<name>/` from `agent-tools/`), and read the hook's turbo summary
-  for `replaying logs` on the package whose tests cover the file. (The rules
-  index is a generated projection — `pnpm portability:fix` renders it and the
-  pre-push `portability:check` recomputes it — so the 2026-09-07 class cannot
-  recur there by hand edit.)
+  for `replaying logs` on the package whose tests cover the file.
 - **The structural cure is declaring the root file among the task's
-  inputs** (`$TURBO_ROOT$/RULES_INDEX.md`, the form `tsconfig.base.json`
+  inputs** (`$TURBO_ROOT$/<file>`, the form `tsconfig.base.json`
   already uses) — a one-line `turbo.json` change per root file a test
-  reads, landed as its own config change with the classification test as
+  reads, landed as its own config change with the test that reads it as
   the proof.
 
 The rule behind both disciplines: **a task is
@@ -931,8 +928,8 @@ failed, then commit or push again.
   Hand-trimming generated output causes regeneration footguns.
   When knip or depcruise flags a generated file, fix the generator that
   produced it and regenerate (`pnpm skills:generate` for the skill adapters,
-  `pnpm portability:fix` for the rules index, the rule adapters, the sub-agent adapters
-  and the `.codex/config.toml` registry tail).
+  `pnpm portability:fix` for the sub-agent adapters and the `.codex/config.toml` registry
+  tail).
 
 ## Related Documentation
 
