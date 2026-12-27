@@ -56,12 +56,19 @@ before printing. The same discipline applies to sub-agent briefs: never ask a su
 
 ## Secret scanning
 
-The repo is scanned with `gitleaks`, and each new commit is scanned three times. The commit hook
-scans what is staged, before it is in a commit. The push hook scans the commits that are pushed. CI
-scans, on every pull request and every push to `main`, the commits that it brings. The last two also
-read what each two-parent merge commit itself changed. The history before them has been scanned, and
-no hook, CI run or `pnpm check` reads it all again as routine (the owner, 2026-12-27). A push that
-cannot tell which commits are new says so, and may read more.
+The repo is scanned with `gitleaks`. New commits meet a scan at three points:
+
+- **At the commit,** a hook scans what is staged, before it is in a commit.
+- **At the push,** a hook scans the commits that are pushed. If it cannot tell which are new, it
+  says so, and scans those that no remote-tracking branch of any remote has: more than are sent, or
+  fewer.
+- **In CI,** every pull request to `main` and every push to `main` has the commits that it brings
+  scanned, whether or not a hook ran: a hook can be left out, and a commit made on GitHub meets
+  none. This scan fails when it cannot tell which commits are new, and in a clone without the full
+  history.
+
+The last two also read what each two-parent merge commit itself changed. The older history has been
+scanned, and no hook, CI run or `pnpm check` reads it all again as routine (the owner, 2026-12-27).
 
 The scan catches accidental credentials but does not detect PII or psychological content — the rules
 in [privacy.md](privacy.md) cover those categories.
