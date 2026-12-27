@@ -3,7 +3,9 @@
 Durable reference for the comms-channels skill (this directory's
 sibling skill entry — the link-free naming survives byte-identical
 projection beside either entry filename). This reference carries the
-durable comparison; the skill body carries the operational rules.
+durable comparison; the skill body carries the operational rules. The
+skill's behaviours were taken from this analysis on the owner's word
+(2026-08-12).
 
 ## The comparison
 
@@ -17,7 +19,8 @@ durable comparison; the skill body carries the operational rules.
 | Observability | invisible to watchers and to everyone but the receiver | tailable, human-readable in place | the watched surface; tags and threading |
 | Ceremony | near zero | low (append + tail) | highest (CLI flags, identity seeds) |
 
-**Every lane earns its place** — the latency × durability × audience split is not covered by
+The verdict of the analysis (2026-08-11): **every lane earns its
+place** — the latency × durability × audience split is not covered by
 any single channel, so retiring one would either slow unblocking
 (without s2s), flatten working narratives into event soup (without
 ARC), or lose the lane an absent or later agent sweeps (without the

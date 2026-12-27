@@ -166,4 +166,5 @@ Moment 2 at pickup — the claimless path never bypasses the owner's
 call.
 
 The Coordinator's snapshot is a record, never a roster: it can still name seats that have since
-closed. Read the live roster from the comms stream and the claims registry (one instance).
+closed. So the live roster is read from the comms stream and the claims registry (one seat's
+reading, from one instance).

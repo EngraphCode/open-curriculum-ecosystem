@@ -42,7 +42,7 @@ rules that make it an architecture rather than a taxonomy.
    restates its inputs is the named failure (each mode's own success test
    governs).
 
-## Current composition map
+## Current composition map (2026-09-24)
 
 ```text
 programmes   checkpoint ──────────────▶ modes; work-safety evidence;

@@ -56,8 +56,8 @@ waits on its ticket (on the Engraph fork, its plan). Branch, first commit and dr
 
 By the owner's standing ruling of 23 December 2026, a push of Markdown alone may skip the pre-push hook: "for low-risk
 pushes, such as markdown files only, we run the formatter, then commit and push with HUSKY=0 and let the GitHub CI
-checks be the guards". The same day we asked whether a push that changes only Markdown may still do so when `main` has been
-merged into the branch without conflicts, and they said yes. The ruling allows `HUSKY=0` and nothing else, and only
+checks be the guards". The same day he said yes to "May a push that changes only Markdown still skip the local checks
+when main has been merged into the branch without conflicts?" The ruling allows `HUSKY=0` and nothing else, and only
 where every file in every commit that the push sends is Markdown; a generated file of another kind goes through the
 hooks. It opens again when CI covers less than the local gates.
 

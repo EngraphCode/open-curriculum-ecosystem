@@ -5,7 +5,7 @@ you or who did it; and before you recommend a mechanism of this project. Part of
 
 **Open the thing that makes it true, yourself and in this session, and name it in the same sentence; else mark the statement
 `[unverified]`.** This holds whoever said it: your own earlier note, a peer's line, a subagent's correction of your finding and a tool's
-summary too. A guess that is copied from text to text without its mark soon reads as a requirement.
+summary too. A guess that is copied from text to text without its mark can come to read as a requirement (seen once).
 
 ## What to open
 
@@ -72,7 +72,7 @@ failed try does not show that the bot cannot do the thing, since the cause may b
 
 ## What really happened?
 
-Read a record of that time first: the refusal's text, the difference, the log. Without one, it is easy to blame another
+Read a record of that time first: the refusal's text, the difference, the log. Without one, you can blame another
 session for your own edits.
 
 - Show that the tool existed and was wired then.

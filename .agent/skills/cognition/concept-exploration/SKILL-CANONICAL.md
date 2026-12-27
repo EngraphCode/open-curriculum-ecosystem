@@ -28,9 +28,9 @@ malformed question sizes the wrong thing.
 
 ## Loop Dynamics
 
-These principles, which the owner ratified (2026-07-27), lie beneath every iterative loop this
-estate runs:
-exploration movements, review rounds, cure cycles.
+These principles lie beneath every iterative loop this estate runs: exploration movements,
+review rounds, cure cycles. The owner ratified them (2026-07-27), and they were drawn from one
+case.
 
 - **State and dynamics are separate disciplines.** An artefact's correctness is a state question;
   a process's convergence is a dynamics question. A loop can be composed entirely of individually

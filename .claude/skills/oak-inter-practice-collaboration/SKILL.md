@@ -66,8 +66,8 @@ Three situations have their own file. When one applies, read its file in full be
    one estate already carries starts from the carrying estate's bytes: a
    rename-mapped diff against its default branch comes before any write,
    shows which files differ only by host content, and shared text travels
-   as bytes. Text re-authored in your own words has to be brought back
-   together afterwards, at the cost of another push and another review. Before authoring a
+   as bytes. Text re-authored in your own words may have to be brought back
+   together afterwards, at the cost of another push and another review (seen once). Before authoring a
    NEW Core file (a pattern, a rule), list each estate of the exchange for
    the same name: a same-named file with different substance is a divergence only
    `git apply --check` finds, and the cure is one merged file carrying

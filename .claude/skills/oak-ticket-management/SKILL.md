@@ -92,7 +92,8 @@ not write it can find their way.
   CAB") — audit milestone names and descriptions for freeze vocabulary.
 - **A milestone is simple and can be completed, and reflects a change that is visible outside the
   team.** The owner's words: "milestones should be simple and completable, and they should reflect
-  externally visible changes". A theme is a label, never a milestone.
+  externally visible changes". A theme is a label, never a milestone: of themes the owner said
+  "we have labels for that".
 
 ## The repo holds the knowledge; the ticket holds the work
 
@@ -186,7 +187,7 @@ ticket is a false signal.
 
 ## Definition-of-Done Ceremony
 
-By the owner's rule, a ticket's Definition of Done changes only by PROPOSAL COMMENT
+By the owner's rule (MCP-356), a ticket's Definition of Done changes only by PROPOSAL COMMENT
 followed by owner ratification — never by direct edit. A DoD is the owner's acceptance
 contract; editing it in place moves the goalposts invisibly. Propose the
 change as a comment naming old text, new text, and reason; the owner's

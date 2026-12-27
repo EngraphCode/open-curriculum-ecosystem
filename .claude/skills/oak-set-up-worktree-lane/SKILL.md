@@ -175,7 +175,7 @@ The arm shapes and the guard's checks are in
 The second row is not optional, and a green first row cannot stand in for it: the
 session's variables hide a `--worktree` value, which then names the person's own
 commits, and keeps a stale value the day the shared config is corrected. That is how one
-wrong id comes to sit in many places at once.
+wrong id can come to sit in many places at once (seen once).
 
 ### 6. First push carries a draft PR
 

@@ -12,10 +12,11 @@ Part of [the `inter-practice-collaboration` skill](../SKILL-CANONICAL.md). Read 
 **Joint text**
 
 - **Before amending a peer's joint text, open your own estate's home for the same concept.** From
-  memory it is easy to tighten a sentence until it says the opposite of what your own page says.
+  memory you can tighten a sentence until it says the opposite of what your own page says (seen
+  once).
 - **Where both copies are open at once, hold each door until both copies' review legs have
-  settled.** A review of either copy is a review of the shared bytes, so a copy merged early has to
-  be re-taken when the other one's findings arrive.
+  settled.** A review of either copy is a review of the shared bytes, so a copy merged early may
+  have to be re-taken when the other one's findings arrive (seen once).
 - **Where one seat's single slot makes the copies sequential, plan the first copy's follow-up
   before the twin opens.** The review of the second copy is a second reading of the first copy's
   bytes.

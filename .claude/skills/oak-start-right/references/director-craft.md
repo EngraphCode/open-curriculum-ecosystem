@@ -59,8 +59,8 @@ stands.
 
 ## Conduct
 
-Other seats build on what you say and do, so a slip of yours travels further than one of theirs.
-These habits keep it from travelling. Where the Practice already holds the rule, it is named.
+Each of these cures a mistake a Coordinator has made. Where the Practice already holds the rule,
+it is named.
 
 - **Put one act in a command, and read its result back.** Brief no act to run after an act it
   depends on without the read between them: the dependent act is a separate command.

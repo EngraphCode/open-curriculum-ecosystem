@@ -96,7 +96,7 @@ The split, in one line each:
 A ruling another seat must cite is an event on the stream; a direct message may carry it as
 the tap on the shoulder (the mirroring obligation below), never as its only copy. A seat
 that has to cite a ruling cannot find one that went by direct message alone, and is left
-waiting for somebody to relay it. The ruling lands in its canonical home
+waiting for somebody to relay it (one instance). The ruling lands in its canonical home
 where one exists (the registry, a conversation, the attention surface), and the stream event
 is its citable copy. A peer's bare name from the session listing may not resolve for
 `SendMessage`; reply with the socket path carried in the incoming message's sender attribute,
@@ -159,7 +159,7 @@ record) plus a native message (the delivery).
 Before writing an awaiting-direction status, read what arrived since your last read (the watcher
 stream, or the foreground `comms list` sweep of `comms-watch-mechanism.md`, with your last read as
 `--since`). A status ping written blind can cross a directed
-assignment already sent to you and forces a corrective round trip.
+assignment already sent to you and forces a corrective round trip (OCE friction F-24, settled 2026-05-26).
 
 ## Non-Claude seats are first-class
 

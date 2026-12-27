@@ -10,8 +10,8 @@ last_updated: 2026-03-31
 
 Structured process for merging significantly diverged branches. This workflow
 wraps the [Pre-Merge Divergence Analysis](../../../../.agent/reference/pre-merge-analysis.md)
-guide into an agent-executable process, and adds the operational patterns that
-find what conflict resolution alone does not show.
+guide into an agent-executable process, and adds operational patterns learned
+from one merge.
 
 ## Prerequisites
 

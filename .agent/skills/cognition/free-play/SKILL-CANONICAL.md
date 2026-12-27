@@ -20,8 +20,9 @@ play. This estate's founding worked instance is the free-play pass inside the
 2026-07-20 merge-drive retrospective (three kept seeds, one visible discard).
 Play matters here for two reasons. We have many instruments that select,
 and selection needs a deliberate source of variation to work on
-(variation–selection–retention). And putting a thing into form too early
-shuts out what our words cannot yet say.
+(variation–selection–retention). And there is the sensemaking caution
+that putting a thing into form too early shuts out what our words cannot yet
+say.
 
 ## Use When
 

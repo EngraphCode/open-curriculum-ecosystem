@@ -124,8 +124,9 @@ miss, and cannot show effect. End each skill in exactly one of:
   or a `none` becomes a behaviour case, or a should-not-load case where the skill fired wrongly.
   Rewrite each so it stands alone and carries no private detail. Every Practice skill is to have
   evals: for a skill with none, these are its first. A trigger case run in a bare session can
-  fail for want of the material its request names: the session asks for that material first, and
-  loads no skill.
+  fail for want of the material its request names: on 2026-12-03, 22 of 61 should-trigger cases
+  loaded nothing in either shape compared; the session had asked for that material first,
+  which the seat that read them took as the cause.
   Read what each miss looked like before reporting the count as a verdict on the description.
   Prediction: a trigger count reaches the owner only with its misses read; falsifier: one
   count reported as a verdict on a description and then found to be the workspace's lack.

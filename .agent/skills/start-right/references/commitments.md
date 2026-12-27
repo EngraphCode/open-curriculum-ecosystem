@@ -124,7 +124,7 @@ Before diving in, pause and ask:
      pointer; and everything that observes, guards or serves today: an integration, a sink, an allowlist, a
      check, a permission.
    - **Before you replace or change a configuration,** list what works now and carry each over. Argue anything
-     that you leave out, and never leave it out in silence: whoever relied on it finds out only when it is gone.
+     that you leave out, and never leave it out in silence: whoever relied on it may find out only when it is gone.
    - A boundary that the human engineer states holds. What a failed check names is in. Anything else that you
      find is named and left. What the engineer calls fixed becomes a check where a program can hold it.
    - **Never do less than was asked,** narrower, fewer, in part or later, without asking first. A limit on cost is

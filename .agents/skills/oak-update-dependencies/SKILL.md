@@ -97,7 +97,7 @@ the mechanism-decision tree below and is proved by the verification tail.
    One instrument's zero is never done, and forcing an incompatible
    version to make a census read zero is the failure, not the cure.
 3. **Diff the live advisory set against the existing override floors.**
-   Floors drift silently between sweeps: a fresh patch release leaves a
+   Floors drift silently between sweeps: a fresh patch release can leave a
    standing floor one micro-version too low, and nothing says so.
    This drift-check is the standing refresh loop; it fires on every
    summon, whichever door opened it.

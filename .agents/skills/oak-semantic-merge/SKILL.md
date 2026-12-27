@@ -130,7 +130,7 @@ side is ever dropped to fit a structure or a limit.**
    Heading-level proofs structurally cannot see WITHIN-LINE edits: when you choose one
    side of an index-class file, diff the REJECTED side against base for line-level edits
    outside the region that superseded it, and re-apply each. Otherwise an ours-wins
-   resolution silently reverts small corrections that the other side made, such as a link
+   resolution can silently revert small corrections that the other side made, such as a link
    put right from `current/` to `active/`.
 5. **Respect fitness limits.** These files carry line/char limits in frontmatter. If the
    union overflows, land it whole: the cure is a separate `graduate` pass, per the file's
@@ -174,8 +174,8 @@ side is ever dropped to fit a structure or a limit.**
     outside main ∪ ours" (nothing invented); "main lines absent from the result" read line
     by line; the era witness; `git diff --stat <side> <result> -- <files that should equal
     that side>`. Both the tool and the merger can be confident and wrong (above). This read
-    takes little time, and it finds wrong facts, such as a release number, and dropped ones
-    that git and the merger both read as clean. For a ROTATED
+    can take little time, and can find wrong facts, such as a release number, and dropped ones
+    that git and the merger both read as clean (seen once). For a ROTATED
     append-only surface met at a fold, add the archive-coverage check: diff the incoming
     side's entry HEADINGS against the rotation archive, content-grep before declaring a gap,
     since an entry may be there under a corrected heading, and carry only the genuinely absent

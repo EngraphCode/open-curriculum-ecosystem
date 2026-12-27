@@ -7,5 +7,5 @@ re-sequenced step, a re-scoped rule — read every surface that carries it (the 
 files' siblings, the rules and skills they cite, the adapters and index rows) and cure
 them in the same push; derive the terms from the change's own before→after words,
 never from a reviewer's. This is the review-round tally instrument's practice half.
-Without it the review goes round after round, each one finding the next surface that the
-reviewer happens to sample.
+Without it the review can go round after round, each one finding the next surface that the
+reviewer happens to sample (seen once).
