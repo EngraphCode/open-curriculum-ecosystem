@@ -4,8 +4,8 @@ This kit takes the concepts out of any set of texts with a fleet of small models
 they found. A program cuts long texts into overlapping sections, a small model reads each section
 with one question at a time, a program joins what they found, and stronger models judge it.
 
-Use it when the texts are too many or too long for one reader and nothing in them may be lost. For a
-few short texts, read them.
+Use it when the texts are too many or too long for one reader, and it matters what that reader would miss.
+It gives no promise that nothing is lost. For a few short texts, read them.
 
 ## The parts
 
@@ -144,8 +144,15 @@ above it and the words that lead in to the list that it begins inside.
 
 The default is 8,000 characters; `--size` sets another.
 
-In one trial on four texts, from which the briefs had been written, the kit found all 51 things that an earlier
-scan had missed. Which parts are needed is being tested.
+## What is not settled
+
+The defaults of the kit are not settled: the size of a section, the second set of sections, the eight briefs and
+the size of a file for a reader. Nor are the models and efforts in the calls above, which are examples. A trial on
+other texts is to settle them.
+
+In one trial on four texts, the kit found all 51 things that an earlier scan of them had missed. The briefs had
+been written from those misses, so this shows only that the kit can find those things in those texts. It says
+nothing about other texts, or about which parts are needed.
 
 ## What the joiner does
 
