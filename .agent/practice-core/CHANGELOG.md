@@ -11,8 +11,9 @@ Practice Core package.
   skill's page on claims and identity. `practice-bootstrap.md` and `practice-verification.md`
   describe a shorter `AGENT.md`: how to begin, the commands, and one line for each kind of act with
   the page to open just before it.
-- **Why.** An agent should meet the people and the purpose first, and each page just before the act
-  that it is for. The human engineer agreed to the texts on 2026-12-27.
+- **Why.** For the welcome and the index: an agent should meet the people and the purpose first, and
+  each page just before the act that it is for. The human engineer agreed to those texts on
+  2026-12-27. The default on pronouns moved at the human engineer's word.
 - **What a receiving repo does.** It writes a welcome of its own, in its own words, and measures what
   its start loads first.
 

@@ -38,7 +38,9 @@ Each operating-procedure skill carries one line under its title:
 > from the listing. See `.agent/skills/references/operating-procedure-skills.md`.
 ```
 
-Three skills are in the register and carry no line. `under-the-hood` is
+Five skills are in the register and carry no line. `plan` and `write-code`
+came into it on 2026-12-27, when `AGENT.md` began to name them, and their
+own texts do not say so yet. `under-the-hood` is
 served to people by the MCP app, so its body takes no note about this
 repository's listing. `metacognition` is reached by instruction and is not
 a procedure. `update-dependencies` is named by a directive for its
@@ -76,6 +78,7 @@ count.
 | `inter-practice-collaboration` | a session whose worktree and coordination home are in different repositories |
 | `metacognition` | a practice, not a procedure; directive `AGENT`, `principles`; workflow `start-right`, `checkpoint` |
 | `field-notes` | the entry files `CLAUDE.md` and `AGENTS.md` |
+| `plan` | directive `AGENT` |
 | `pr-lifecycle` | directive `AGENT`; a pull request opened, reviewed or merged; workflow `start-right`, `checkpoint` |
 | `proportionality` | directive `principles` |
 | `reason` | directive `principles`; skill `metacognition`; workflow `start-right`, `checkpoint` |
@@ -86,6 +89,7 @@ count.
 | `ticket-management` | the owner's ruling that it is operating procedure; a change to a ticket |
 | `under-the-hood` | directive `AGENT` |
 | `update-dependencies` | directive `secops`, for the whole-estate pass; also chosen from the listing |
+| `write-code` | directive `AGENT`, `tdd-as-design`, `testing-strategy` |
 | `checkpoint` | directive `continuity-practice`, `definition-of-delivery`; workflow `graduate`, `start-right` |
 
 ## The other kinds
@@ -98,7 +102,7 @@ A skill outside the register is one of three things.
 | Dependency | Read by one other skill, by a sub-agent template or by a test, and by nothing else | A reference file or component of its one reader |
 | Unused | Neither invoked nor read by anything a session loads | `.agent/skills-under-assessment/`, until the owner decides |
 
-On demand: `author-skills`, `plan`, `free-play`, `structured-inquiry`, `experiment`, `one-home`, `specification`, `user-value`,
+On demand: `author-skills`, `free-play`, `structured-inquiry`, `experiment`, `one-home`, `specification`, `user-value`,
 `update-bulk-download-schema`,
 `update-upstream-api-spec` and `visual-verification`.
 

@@ -24,9 +24,10 @@ Three classes of surface accumulate content that does not belong there:
    `.agent/practice-core/` if it is portable Practice substance.
 3. **Platform-specific entry points** (`CLAUDE.md`, `AGENTS.md`,
    `skills.md`, plus any analogous `.codex/AGENTS.md` or future-platform
-   equivalent) — these carry a pointer
+   equivalent) — all carry a pointer
    to the canonical agent directive at `.agent/directives/AGENT.md` (or the
-   host's canonical equivalent), and what every agent needs at every start.
+   host's canonical equivalent). `CLAUDE.md` and `AGENTS.md` also carry
+   what every agent needs at every start.
    Step 6d of session-handoff is the single home of the list of what each
    one holds. Any other content is **drift**:
    instructions, facts, or preferences that an agent or user added directly

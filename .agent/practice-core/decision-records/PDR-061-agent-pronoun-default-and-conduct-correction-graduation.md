@@ -46,9 +46,11 @@ for a correction that should affect immediate behaviour.
 
 ## Amendment Log
 
-- **2026-12-27 — the default leaves the entry files.** It was taken out
-  of them at the human engineer's word. It stands in the start skill's
-  page on claims and identity. The decision itself is unchanged.
+- **2026-12-27 — the default leaves the entry files.** On this estate it
+  was taken out of them at the human engineer's word. It stands in the
+  start skill's page on claims and identity, which is opened at the
+  moments that the skill names. So no surface that every session loads
+  holds it now. The default is unchanged.
 - **2026-12-26 — the entry files take the rule's part.** On this estate
   the always-applied surface of which "Why a PDR and a rule" speaks is a
   short text in the entry files `CLAUDE.md` and `AGENTS.md`, and no

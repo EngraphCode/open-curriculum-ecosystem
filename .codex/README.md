@@ -16,7 +16,7 @@ tracked Oak activation.
 
 | Capability        | Tracked activation                                  | Current local posture                                                                                     |
 | ----------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Instructions      | `AGENTS.md` → `.agent/directives/AGENT.md`          | Thin entry point; canonical policy stays in `.agent/`                                                     |
+| Instructions      | `AGENTS.md` → `.agent/directives/AGENT.md`          | Entry point; also carries what every agent needs at every start                                           |
 | Skills            | `.agents/skills/oak-*/SKILL.md`                     | Native Codex skills selected with `/skills` or `$skill-name`                                              |
 | Subagents         | `[agents]` in `config.toml` → `agents/*.toml`       | Project roles may pin model and effort, then add policy and canonical instructions                        |
 | Hooks             | `[[hooks.SessionStart]]` (on by default, `0.174.0`) | Trusted-project identity context plus a team-alert pointer; canonical `PreToolUse` guard is not yet wired |

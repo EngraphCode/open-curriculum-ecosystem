@@ -244,7 +244,9 @@ Entry-point files direct each platform to the canonical practice:
 | `.github/copilot-instructions.md` | GitHub Copilot CLI     |
 | `skills.md`                       | Linear coding sessions |
 
-All entry points redirect to `.agent/directives/AGENT.md`. For Copilot, that
+All entry points redirect to `.agent/directives/AGENT.md`. `CLAUDE.md` and
+`AGENTS.md` also carry the few short texts that every agent needs at every
+start, a welcome among them. For Copilot, that
 full-rule parity is intentional for both local CLI and cloud agent; modular
 path-scoped instructions supplement context but never decide which canonical
 rules apply. This is one instance of the wider portability objective: preserve
@@ -351,12 +353,12 @@ portable thin-wrapper rule surface for platforms that scan `.agents/` directly.
 
 **Triggers that activate skills or directives:**
 
-| Trigger                          | What it activates                                                                                                                                                   |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apply-architectural-principles` | All architectural principles via `.agent/rules/apply-architectural-principles.md`                                                                                   |
-| `field-notes-always-active`      | `.agent/rules/field-notes-always-active.md`, a canonical rule that points onward to `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`                        |
-| start-right at session open      | `AGENT.md`'s sentence ("All work MUST start with" a start-right skill), which each platform's entry file sends every session to; the former rule retired 2026-10-04 |
-| `lint-after-edit`                | Lint checking; retired, see `.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md`                                                       |
+| Trigger                          | What it activates                                                                                                                                                 |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apply-architectural-principles` | All architectural principles via `.agent/rules/apply-architectural-principles.md`                                                                                 |
+| `field-notes-always-active`      | `.agent/rules/field-notes-always-active.md`, a canonical rule that points onward to `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`                      |
+| start-right at session open      | `AGENT.md`'s sentence ("All work starts with the skill" start-right), which each platform's entry file sends every session to; the former rule retired 2026-10-04 |
+| `lint-after-edit`                | Lint checking; retired, see `.agent/skills/change-custody/commit-and-push/references/when-a-check-refuses.md`                                                     |
 
 #### Trigger Content Contract
 
