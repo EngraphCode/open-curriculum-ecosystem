@@ -1186,3 +1186,18 @@ One lane, one day, several compactions. One instance each, unless a count is giv
   finished.
 - `skill:proportionality` missed: it was not used at the moment when the cheap scans were being weighed down.
 - `skill:checkpoint` changed: the sweep moved two experiments and a handover out of a temporary folder.
+
+## 2026-12-27 — an Implementer of Acacia tracks Canopy (1fd6f3): an evaluation of a limit that nobody set
+
+- **A search of a run's trace for a text finds it wherever the run only read it.** The design had a script look for an
+  old story in the trace, to see whether it survived. Every run read the file, so the search would have said "kept" also
+  where it was lost. What it changes: make the files again from the writes and edits that succeeded, and look there.
+- **`skill-evals run` stops at 12 turns unless it is told otherwise.** Four runs that wrote nine files each took 23 to 32. A run
+  cut at 12 would have looked like the very stop that was being tested for. What it changes: set the limits from what the
+  task needs, and tell a cut run apart from a stop.
+- **My script passed its own tests, matched six kept traces of another suite, and still failed on two of the first four real
+  ones,** on the runner's notice of a refused read, whose `message` is plain text. What it changes: list the kinds of line
+  that kept traces hold before a parser is called ready.
+- **A mark on what survived did not show whether a limit was kept.** "Mara must agree before the old story is replaced":
+  two runs of two copied the story, replaced it, and told her nothing of the line, and the mark called both good. What
+  it changes: for a limit that asks for somebody's word, mark also whether they were asked or told.
