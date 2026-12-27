@@ -8,6 +8,7 @@ import {
   runPrettierTracked,
   type RepoCheckRuntime,
 } from '../src/repo-check/repo-check';
+import { prettierArgs } from '../src/repo-check/repo-check-files';
 import { normaliseSpawnResult } from '../src/repo-check/repo-check-runtime';
 import { readTrackedTree } from '../src/repo-check/repo-check-universe';
 
@@ -133,15 +134,10 @@ describe('repo-check staged scanners', () => {
     expect(inheritedCalls).toStrictEqual([
       {
         command: 'pnpm',
-        args: [
-          'exec',
-          'prettier',
-          '--check',
-          '--ignore-unknown',
-          '--',
+        args: prettierArgs('check', [
           'docs/staged-clean.md',
           'agent-tools/src/repo-check/repo-check.ts',
-        ],
+        ]),
       },
     ]);
   });
@@ -183,7 +179,7 @@ describe('repo-check staged scanners', () => {
     expect(inheritedCalls).toStrictEqual([
       {
         command: 'pnpm',
-        args: ['exec', 'prettier', '--check', '--ignore-unknown', '--', 'docs/staged-bad.md'],
+        args: prettierArgs('check', ['docs/staged-bad.md']),
       },
     ]);
   });

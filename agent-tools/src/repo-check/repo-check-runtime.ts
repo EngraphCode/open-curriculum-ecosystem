@@ -83,9 +83,12 @@ export function spawnInheritedProcess(
   });
 }
 
-/** Spawn with inherited stdio and reduce the end to an exit code (a signal death reads as 1). */
+/** Spawn with inherited stdio and reduce the end to an exit code (a signal death is named, and reads as 1). */
 async function runInheritedProcess(command: string, args: readonly string[]): Promise<number> {
   const end = await spawnInheritedProcess(command, args);
+  if (end.signal !== null) {
+    writeErrorLine(`${command}: killed by ${end.signal}`);
+  }
   return end.status ?? 1;
 }
 

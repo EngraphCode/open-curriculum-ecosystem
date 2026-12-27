@@ -20,7 +20,6 @@ import { err, ok, type Result } from '@oaknational/result';
 import { writeErrorLine, writeLine } from '../core/terminal-output.js';
 
 import {
-  combinedExitCode,
   globSignificantPaths,
   markdownOnly,
   markdownlintArgs,
@@ -32,6 +31,7 @@ import {
   type PrettierMode,
   type TrackedTreeReading,
 } from './repo-check-files.js';
+import { combinedExitCode, failedRunLines, filesOfRun } from './repo-check-run-outcome.js';
 import { defaultRuntime } from './repo-check-runtime.js';
 import type { RepoCheckRuntime } from './repo-check-types.js';
 import { readTrackedTreeResult, stagedFiles } from './repo-check-universe.js';
@@ -75,10 +75,20 @@ function argvBudgetBytes(platform: NodeJS.Platform): number {
 const CHECKS_AT_ONCE = 4;
 
 /**
- * A repair's runs write: prettier's all write one cache file, so two at the
+ * A repair's runs write: prettier's all save one cache file, so two at the
  * same time would lose each other's entries.
  */
 const REPAIRS_AT_ONCE = 1;
+
+/** One run's exit status; a run that throws says why, and counts as failed. */
+async function statusOf(runtime: RepoCheckRuntime, args: readonly string[]): Promise<number> {
+  try {
+    return await runtime.runInherited('pnpm', args);
+  } catch (error: unknown) {
+    writeErrorLine(`pnpm: ${error instanceof Error ? error.message : String(error)}`);
+    return 1;
+  }
+}
 
 /**
  * Run each planned `pnpm` argv, up to `atOnce` at the same time, and give every
@@ -86,18 +96,18 @@ const REPAIRS_AT_ONCE = 1;
  *
  * @remarks
  * Each lane takes the next run from the one shared iterator until none is left,
- * so every run is made once. A run that never reported a status counts as failed.
+ * so every run is made once. A run that throws has failed, and the others go on.
  */
 async function runUpTo(
   atOnce: number,
   runtime: RepoCheckRuntime,
   runs: readonly (readonly string[])[],
 ): Promise<readonly number[]> {
-  const statuses = runs.map(() => 1);
+  const statuses: number[] = [];
   const waiting = runs.entries();
   const lane = async (): Promise<void> => {
     for (const [index, args] of waiting) {
-      statuses[index] = await runtime.runInherited('pnpm', args);
+      statuses[index] = await statusOf(runtime, args);
     }
   };
   await Promise.all(Array.from({ length: atOnce }, lane));
@@ -155,7 +165,13 @@ async function runTrackedGate(
     writeLine(`repo-check ${label}: no files`);
     return 0;
   }
-  return combinedExitCode(await runUpTo(atOnce, runtime, runs.value));
+  const statuses = await runUpTo(atOnce, runtime, runs.value);
+  failedRunLines(runs.value, statuses).forEach((line) => {
+    writeErrorLine(`repo-check ${label}: ${line}`);
+  });
+  const given = runs.value.reduce((sum, args) => sum + filesOfRun(args).length, 0);
+  writeLine(`repo-check ${label}: gave ${given} files to ${runs.value.length} runs`);
+  return combinedExitCode(statuses);
 }
 
 /** prettier over every tracked file (the root gate and its repair). */

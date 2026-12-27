@@ -66,31 +66,37 @@ function windowsHost(args: readonly string[]): number {
 const threeRuns = passed(largeListing(6000));
 
 /**
- * A host on which no run ends before all three have started. Run `failing`
- * exits 1 and the others 0, and the runs end in the order of `ending`.
+ * A host on which the three runs of a gate go at the same time. Run `failing`
+ * exits 1 and the others 0, and the runs end in the order of `ending`. A first
+ * run that is still alone after its first turn exits 1, so a gate that makes one
+ * run after another fails here by an answer, and never hangs.
  */
 function hostWhereRunsOverlap(failing: number | undefined, ending: readonly number[]) {
   const ends: ((status: number) => void)[] = [];
   return runtimeOver({
     tracked: threeRuns,
-    host: () =>
-      new Promise<number>((end) => {
+    host: async () => {
+      const ended = new Promise<number>((end) => {
         ends.push(end);
-        if (ends.length === ending.length) {
-          ending.forEach((run) => ends[run]?.(run === failing ? 1 : 0));
-        }
-      }),
+      });
+      await Promise.resolve();
+      if (ends.length < ending.length) {
+        return 1;
+      }
+      ending.forEach((run) => ends[run]?.(run === failing ? 1 : 0));
+      return ended;
+    },
   });
 }
 
-/** A host that fails every run started while `limit` others are still going. */
-function hostWithRoomFor(limit: number, tracked: RepoCheckCommandResult): RepoCheckRuntime {
+/** A host that fails every run started while another is still going. */
+function hostWithRoomForOne(tracked: RepoCheckCommandResult): RepoCheckRuntime {
   let going = 0;
   return runtimeOver({
     tracked,
     host: async () => {
       going += 1;
-      const status = going > limit ? 1 : 0;
+      const status = going > 1 ? 1 : 0;
       await Promise.resolve();
       going -= 1;
       return status;
@@ -116,34 +122,55 @@ describe('the runs of a check, side by side', () => {
     },
   );
 
-  it('pass the gate when every one of them passes', async () => {
+  it('pass the gate when every one of them passes, and all were going at once', async () => {
     const markdown = hostWhereRunsOverlap(undefined, [2, 0, 1]);
     await expect(runMarkdownlintTracked('check', markdown, 'linux')).resolves.toBe(0);
     const format = hostWhereRunsOverlap(undefined, [2, 0, 1]);
     await expect(runPrettierTracked('check', format, 'linux')).resolves.toBe(0);
   });
 
-  it('are four at most, and a run that waited for its turn still fails the gate', async () => {
-    // Twelve thousand hundred-byte paths make five runs.
-    const fiveRuns = passed(largeListing(12_000));
-    await expect(runPrettierTracked('check', hostWithRoomFor(4, fiveRuns), 'linux')).resolves.toBe(
-      0,
-    );
-    await expect(
-      runPrettierTracked(
-        'check',
-        runtimeOver({ tracked: fiveRuns, statuses: [0, 0, 0, 0, 1] }),
-        'linux',
-      ),
-    ).resolves.toBe(1);
+  it('fail the gate when the last of many fails, though it waited for its turn', async () => {
+    const statuses = [...Array.from({ length: 11 }, () => 0), 1];
+    // Thirty thousand hundred-byte paths make twelve runs.
+    const many = runtimeOver({ tracked: passed(largeListing(30_000)), statuses });
+    await expect(runPrettierTracked('check', many, 'linux')).resolves.toBe(1);
+  });
+
+  it.each([
+    { how: 'was killed', status: 137 },
+    { how: 'could not start', status: 127 },
+  ])('fail the gate with the status of a run that $how', async ({ status }) => {
+    const host = runtimeOver({ tracked: threeRuns, statuses: [0, status, 0] });
+    await expect(runPrettierTracked('check', host, 'linux')).resolves.toBe(status);
+  });
+
+  it('fail the gate when a run throws, once the others have ended', async () => {
+    let going = 0;
+    let started = 0;
+    const host = runtimeOver({
+      tracked: threeRuns,
+      host: async () => {
+        started += 1;
+        if (started === 1) {
+          throw new Error('the tool broke');
+        }
+        going += 1;
+        await Promise.resolve();
+        await Promise.resolve();
+        going -= 1;
+        return 0;
+      },
+    });
+    await expect(runPrettierTracked('check', host, 'linux')).resolves.toBe(1);
+    expect(going).toBe(0);
   });
 
   it('are one at a time in a repair, whose runs would write one cache file together', async () => {
-    await expect(runPrettierTracked('write', hostWithRoomFor(1, threeRuns), 'linux')).resolves.toBe(
+    await expect(runPrettierTracked('write', hostWithRoomForOne(threeRuns), 'linux')).resolves.toBe(
       0,
     );
     await expect(
-      runMarkdownlintTracked('fix', hostWithRoomFor(1, threeRuns), 'linux'),
+      runMarkdownlintTracked('fix', hostWithRoomForOne(threeRuns), 'linux'),
     ).resolves.toBe(0);
   });
 });

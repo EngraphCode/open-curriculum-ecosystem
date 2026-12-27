@@ -8,7 +8,6 @@ import { describe, expect, it } from 'vitest';
 
 import {
   argvChunks,
-  combinedExitCode,
   globSignificantPaths,
   markdownlintArgs,
   markdownOnly,
@@ -118,20 +117,6 @@ describe('argvChunks', () => {
       ['a-very-long-path'],
       ['b'],
     ]);
-  });
-});
-
-describe('combinedExitCode', () => {
-  it('passes when every run passed', () => {
-    expect(combinedExitCode([0, 0, 0])).toBe(0);
-  });
-
-  it('gives the first failing status when any run failed', () => {
-    expect(combinedExitCode([0, 2, 1])).toBe(2);
-  });
-
-  it('passes when nothing ran', () => {
-    expect(combinedExitCode([])).toBe(0);
   });
 });
 
