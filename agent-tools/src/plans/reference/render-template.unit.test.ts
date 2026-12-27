@@ -147,6 +147,15 @@ describe('the text of a template', () => {
     expect(renderTemplate(GARDEN)).toBe(GARDEN_TEXT);
   });
 
+  it('asks in the opening why the work matters only where no heading asks it', () => {
+    const asked = 'then why it matters, then how it will be done';
+    const text = renderTemplate({ ...BARE, headings: [{ ...WHY, word: 'Why' }] });
+
+    expect(renderTemplate(BARE)).toContain(asked);
+    expect(text).not.toContain(asked);
+    expect(text).toContain('Why it matters stands under `## Why`.');
+  });
+
   it('has no line for a note that the tier does not have', () => {
     const noted = renderTemplate({ ...BARE, note: 'Keep it short.' });
 

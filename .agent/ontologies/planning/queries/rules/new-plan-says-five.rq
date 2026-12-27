@@ -1,0 +1,31 @@
+# Looks for a delivery plan of the older form, with neither `## Why` nor `## Impact`, that the main branch does not have in that form, or whose work was not started there and is written out or started now.
+# One that the main branch has in the older form is passed over while it is `named`, when it is dropped, and where it had started there.
+# A repository whose main branch has no vision yet is passed over, since its first plans are only now coming in.
+# The words of the message come from the shapes, so that the form is worded in one place.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rule: <https://example.org/oce/planning-shapes#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:DeliveryPlan ;
+    plan:readFrom ?repository .
+  FILTER NOT EXISTS { ?subject plan:why|plan:impact ?said }
+  FILTER EXISTS { GRAPH plan:onMain { ?vision a plan:Vision ; plan:readFrom ?repository } }
+  FILTER NOT EXISTS {
+    GRAPH plan:onMain {
+      ?subject a plan:DeliveryPlan ; plan:state ?before .
+      FILTER NOT EXISTS { ?subject plan:why|plan:impact ?was }
+    }
+    { ?before rdf:type/rdfs:subClassOf* plan:StartedState }
+    UNION { ?subject plan:state plan:named }
+    UNION { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState }
+  }
+  rule:delivery-plan-section-why sh:message ?why .
+  rule:delivery-plan-section-impact sh:message ?impact .
+  rule:delivery-plan-gain sh:message ?gains .
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("A delivery plan says why, who, when, impact and value. One in the older form stays as it is only while it is `named`, once it is dropped, or where its work had started on the main branch. ", ?why, " ", ?impact, " ", ?gains) AS ?message)
+}

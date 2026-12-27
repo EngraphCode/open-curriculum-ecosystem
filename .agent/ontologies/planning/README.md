@@ -217,6 +217,26 @@ starts at the name of the repository. What is wrong with a path is said by
 the program, as a `plan:PlaceFault`, and refused by the one rule `path-form`, so no shape has a pattern for a path. A rule
 that looks for the place passes over a path that is wrong, so that a person is told the cause alone.
 
+## Who gains, when, and what they can then do
+
+A delivery plan says why, who, when, impact and value in the text of its page, and in no field. `plan:why` and `plan:impact`
+are the texts under `## Why` and `## Impact`. Under `## Who gains` the program reads each entry as a `plan:Gain`, which the plan
+has by `plan:hasGain`, today and in `plan:onMain`. A gain has its `plan:who`, `plan:when` and `plan:value`, and one of `plan:happened` and `plan:notYet`.
+
+A part that is missing is left out of the gain, and one that stands twice is given twice, so that a shape can say which. A text that shows its reader nothing,
+such as `&nbsp;` or a picture alone, is given empty, as that of a section is. Each line
+that belongs to no entry is a `plan:gainNotRead` of the plan, and is refused: prose, a list of another form, a block of code, or a part out of
+its order. The address of a gain ends in its place on the page, so a message that says `gain/2` speaks of the second entry.
+
+A plan with neither `Why` nor `Impact` is of the older form, and the shapes pass over it. `new-plan-says-five` refuses that form where the
+main branch does not have the plan in it, so no plan comes in the older form or goes back to it. One that was only `named` there is refused too, once it is written out or started.
+
+`five-not-answered` refuses a text that holds the place of an answer. It reads the words of the form from the messages of the shapes, so a message that shows the form
+keeps its spelling: `` `- **When:** the situation` ``, or a sentence that opens with ``Under `## Why`, write``. A case goes red when the words can no longer be found.
+Its list of words is matched word by word: `TBD, TODO` is refused, and one word that is not on the list lets a text pass. A number is such a word.
+
+`five-say-five` compares the five with each other, and `five-say-intent` compares each of them, and `Happened` and `Not yet`, with `Intent`. These three pass over a plan of the older form.
+
 ## Which files a job card speaks of
 
 A command and the words of a step are text, and a query cannot tell a path in them. So the program reads each word that may be one, as a

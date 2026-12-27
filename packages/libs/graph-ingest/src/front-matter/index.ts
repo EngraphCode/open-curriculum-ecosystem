@@ -14,6 +14,7 @@ export { lateFrontMatters } from './late-front-matter.js';
 export type { LateFrontMatter } from './late-front-matter.js';
 export { loadFrontMatter } from './load-front-matter.js';
 export type { PageForms } from './page-form.js';
+export { showsWords } from './page-tokens.js';
 export { splitFile } from './split-file.js';
 export { PLAN_FILE_ERROR_NAMES } from './types.js';
 export type {

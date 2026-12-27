@@ -66,6 +66,7 @@ sh:targetClass a plan:BorrowedTerm ; rdfs:comment "The class whose nodes a rule 
 sh:xone a plan:BorrowedTerm ; rdfs:comment "Shapes of which exactly one is met." .
 skos:Concept a plan:BorrowedTerm ; rdfs:comment "The type of a theme." .
 skos:ConceptScheme a plan:BorrowedTerm ; rdfs:comment "The type of a list of themes." .
+skos:definition a plan:BorrowedTerm ; rdfs:comment "What a term means, which the template prints for the author." .
 skos:inScheme a plan:BorrowedTerm ; rdfs:comment "The list that a theme is on." .
 xsd:date a plan:BorrowedTerm ; rdfs:comment "The type of a day alone, told from a whole time." .
 xsd:dateTime a plan:BorrowedTerm ; rdfs:comment "The type of a whole time, in which the first or the last moment of a day is written to compare it." .
