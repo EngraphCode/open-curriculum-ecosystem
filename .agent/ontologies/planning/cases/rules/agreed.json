@@ -7,7 +7,7 @@
     "another initiative agreed": "agreed:\n  - id: b0000009-0000-7000-8000-000000000008\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b279-c1e3-7628-82e7-aa0718281acf\n",
     "the initiative agreed": "agreed:\n  - id: {init-agreed}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b279-c1e3-7628-82e7-aa0718281acf\n",
     "stages of the book": "checkpoints:\n  - id: {new1}\n    when: after first work plan\n    after:\n      id: {new2}\n      plan: b0000009-0000-7000-8000-000000000018\n  - id: {new3}\n    when: tripwire\n    limit:\n      id: {new4}\n      stopping_criterion: {book-s}\n  - id: {new5}\n    when: before pull request\n    before:\n      id: {new6}\n      pull_request: {new7}\nstages:\n  - id: {new8}\n    place: 1\n    pull_requests:\n      - id: {new7}\n        place: 1\n        work_plans:\n          - id: 01a2b000-0000-7000-8000-00000000fff1\n            plan: b0000009-0000-7000-8000-000000000018\n",
-    "why it was dropped": "why: Nobody came.\nreconsider_when: Somebody asks.\n"
+    "why it was dropped": "why_dropped: Nobody came.\nreconsider_when: Somebody asks.\n"
   },
   "steps": {
     "the book is agreed while it is only named": [
@@ -171,6 +171,13 @@
       {
         "write": "example/job-cards/ladder-line.md",
         "text": "---\nid: {mend}\nversion: new\ntype: JobCard\ntitle: Put back the line on the ladder\nstate: open\nkind: bug fix\nrestores:\n  - id: {mend-r}\n    criterion: {yard-c}\nestimate_minutes: 2\nwrites:\n  - example/docs/guide.md\nsteps:\n  - id: {mend-1}\n    place: 1\n    precondition: The guide is there, and does not name the ladder.\n    action: Find the paragraph on what hangs in the yard.\n    recognises: A paragraph on the yard, in whatever words.\n    at_most: 20\n    expected: One paragraph is found.\n    evidence: Its first sentence.\n  - id: {mend-2}\n    place: 2\n    precondition: The paragraph is found.\n    action: \"Add this sentence at its end: The ladder hangs in the yard, for every household.\"\n    expected: The guide has the sentence once.\n    evidence: The paragraph as it now stands.\ncriteria:\n  - id: {mend-c}\n    text: The guide says where the ladder hangs.\n    proofs:\n      - id: {mend-p}\n        kind: test\n        shows: The test of the page passes.\n        runs: example/tests/page.test.ts\n        command: node tests/page.test.ts docs/guide.md\n---\n\n# Put back the line on the ladder\n\nThe guide has lost its line on the ladder. Nobody new finds the ladder without it. The line goes back into the paragraph on the yard.\n\n## Who gains\n\n- A household that is new on the street finds the ladder.\n"
+      }
+    ],
+    "the book says all five": [
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "## Who gains\n\n- A household can see what may be borrowed.\n",
+        "to": "## Why\n\nNobody can see from home what is in, and more members give up each month.\n\n## Who gains\n\n- **A member who works in the daytime**\n  - **When:** They need a drill tonight, and would travel across town without knowing.\n  - **Value:** See which drills are in, and book one.\n  - **Happened:** Nine members came for a drill in October, and it was out.\n\n## Impact\n\nFewer trips are wasted, so members try again next time.\n"
       }
     ]
   },
@@ -875,6 +882,9 @@
           ],
           "changes": [
             {
+              "do": "the book says all five"
+            },
+            {
               "do": "the book is agreed while it is only named"
             },
             {
@@ -1130,6 +1140,9 @@
           ],
           "changes": [
             {
+              "do": "the book says all five"
+            },
+            {
               "do": "the book is agreed while it is only named"
             },
             {
@@ -1236,6 +1249,9 @@
           ],
           "changes": [
             {
+              "do": "the book says all five"
+            },
+            {
               "do": "the book is agreed while it is only named"
             },
             {
@@ -1260,6 +1276,9 @@
           ],
           "changes": [
             {
+              "do": "the book says all five"
+            },
+            {
               "do": "the book is agreed while it is only named"
             },
             {
@@ -1280,6 +1299,9 @@
             "example/delivery-plans/book.md"
           ],
           "changes": [
+            {
+              "do": "the book says all five"
+            },
             {
               "do": "the book is agreed while it is only named"
             },
@@ -1302,6 +1324,9 @@
           ],
           "changes": [
             {
+              "do": "the book says all five"
+            },
+            {
               "do": "the book is agreed while it is only named"
             },
             {
@@ -1322,6 +1347,9 @@
             "example/delivery-plans/book.md"
           ],
           "changes": [
+            {
+              "do": "the book says all five"
+            },
             {
               "in": "example/delivery-plans/book.md",
               "from": "One thing that a household can use by itself.\n",
@@ -1370,6 +1398,9 @@
       ],
       "twins": [
         [
+          {
+            "do": "the book says all five"
+          },
           {
             "do": "the book is agreed while it is only named"
           },
@@ -1591,6 +1622,9 @@
           }
         ],
         [
+          {
+            "do": "the book says all five"
+          },
           {
             "in": "example/delivery-plans/book.md",
             "from": "One thing that a household can use by itself.\n",

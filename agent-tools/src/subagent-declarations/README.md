@@ -11,7 +11,10 @@ the renderers; the validator leg and its drift check live in `validators/portabi
 
 - [`subagent-declaration.ts`](subagent-declaration.ts) — the closed declaration shape: a
   ROLE (one description, per-platform deviations) or a FAN-OUT (`variants`, each an adapter
-  in its own name written out in full); [`claude-fields.ts`](claude-fields.ts) the Claude
+  in its own name, written out in full or extending another);
+  [`variant-schema.ts`](variant-schema.ts) what a template writes for one variant, and
+  [`variant-extension.ts`](variant-extension.ts) the step that makes an extending one whole, so
+  no reader of a declaration sees the difference; [`claude-fields.ts`](claude-fields.ts) the Claude
   block and the combinations it refuses (`tools: none`, `body: system-prompt`);
   [`declaration-scalars.ts`](declaration-scalars.ts) the platform enum, the one-line scalar
   and the prose fields; [`template-name.ts`](template-name.ts) the name a path can carry.

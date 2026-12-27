@@ -19,10 +19,10 @@ The owner: "There is no automatic requirement for a review, GitHub reviews are r
 
 ## When you review
 
-**A submitted review goes under the operator's own sign-in,** in any state and with everything that the same call carries, since a review by the bot leaves the pull request as blocked as before. Every other write there goes out as the bot, but for a request to Copilot where [the bot's page](../../../../.agent/reference/merge-bot.md) records that the bot's own request does not register, and for the ChatGPT Work cloud.
+**A review under a person's name is that person's to give,** in any state. Yours goes out as the bot, as [the bot's page](../../../../.agent/reference/merge-bot.md#agent-actions-run-as-the-bot--attribution-by-identity) says. Every other write there goes out as the bot too, but for a request to Copilot where [the bot's page](../../../../.agent/reference/merge-bot.md) records that the bot's own request does not register, and for the ChatGPT Work cloud.
 
-- **The operator lent the name, and not the judgement.** Under that sign-in a review is a comment, never an approval or a request for changes: those are the person's own. Review first-hand, and say in the review that an agent wrote it, and which.
-- **The account that opened a pull request can neither approve it nor ask for changes on it.** Where that is the operator's, the review is a comment. An approval then needs another account: send that case on, and do not work round it.
+- **Review first-hand,** and say in the review that an agent wrote it, and which. It clears no gate that waits for a person's approval: where one is needed, ask that person for it and wait.
+- **The account that opened a pull request can neither approve it nor ask for changes on it.** Where that is the bot's, its review is a comment. An approval then needs another account: send that case on, and do not work round it.
 - **Every change to code is reviewed first-hand in its pull request before it merges,** however small it is. A local reviewer's counts, and the author's own check does not. `--no-review-reason-file` is for a change that holds no code.
 - **Call a maintainer's account a person's,** and never "a bot", though agents may write through it. Weigh what a review there says on its merits.
 - **A request to review a private recording** gives its path, size, hash, times, the version of the tool and the shape of the command, and never its content. Whoever asks for the content is sent to your Coordinator.

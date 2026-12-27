@@ -200,6 +200,15 @@ export const TOKEN_SCOPES = {
     contents: 'write',
   },
 
+  /**
+   * The bot's work on issues: opening, labelling and closing one. GitHub's
+   * permission list, read 2026-12-27, names `issues: write` for each. Named
+   * for the whole span: the permission also edits and comments.
+   */
+  'issue-work': {
+    issues: 'write',
+  },
+
   /** What a reviewer reads, and never writes: rows and provenance in `review-read-token-scopes.ts`. */
   ...REVIEW_READ_TOKEN_SCOPES,
 
