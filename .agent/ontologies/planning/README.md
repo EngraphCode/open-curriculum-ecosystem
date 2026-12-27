@@ -271,7 +271,8 @@ request which is in none is refused. Where none was, the print gives each `id` t
 The print says how many requests each register holds, and first how many of the open ones no plan that was read names, or
 only plans that were stopped or retired, also where a plan breaks a rule. A decision record counts as a plan here. That
 one names a request does not say that it does all of it, and a plan may do one that it does not name. A plan in a folder
-of `left_to_another_check` is not read, so the print names those folders under the requests, as "Not read here".
+of `left_to_another_check` is not read, so the print names those folders under the requests, as "Folders of plans not
+read here".
 
 ## What main held
 

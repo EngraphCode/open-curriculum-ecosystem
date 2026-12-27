@@ -72,8 +72,8 @@ const some = (count: number, one: string, more: string): string =>
   `${String(count)} ${count === 1 ? one : more}`;
 
 /**
- * The requests of one register in one line: first how many no plan that was read names, or only plans that were dropped, since a list of them all
- * would hide every other answer.
+ * The requests of one register in one line: first how many no plan that was read names, or only
+ * plans that were dropped, since a list of them all would hide every other answer.
  */
 function requestsLine(repository: string, requests: readonly RequestRow[]): string {
   const having = (word: string): readonly RequestRow[] =>
@@ -87,7 +87,10 @@ function requestsLine(repository: string, requests: readonly RequestRow[]): stri
   );
 }
 
-/** A line for each register, and one for the folders that were not read. Where none has a request there is no section, since none may have been read. */
+/**
+ * A line for each register, and one for the folders that were not read. Where none has a request
+ * there is no section, since none may have been read.
+ */
 function requestsSection(
   requests: readonly RequestRow[],
   leftOut: readonly string[],

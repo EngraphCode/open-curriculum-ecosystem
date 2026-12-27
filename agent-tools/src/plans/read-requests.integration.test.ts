@@ -194,7 +194,7 @@ describe('the register of requests', () => {
     ['is listed', ['--requests'], '\n\nIn progress', 'test'],
     ['is counted under errors', [], '\n\nGoes ahead', 'reading'],
   ])(
-    'says which folders were not read, where the plan that names a request lies in one, and it %s',
+    'names each folder that was left to another check, where it %s',
     async (_, argv, next, proofKind) => {
       const naming = `title: Lend one tool\nrequests:\n  - id: ${id(50)}\n    request: ${id(10)}\n`;
 
@@ -212,9 +212,9 @@ describe('the register of requests', () => {
 
       const said = output.join('\n');
       expect(said).toContain(
-        '- alpha: of the 1 open, 1 is named by no plan that was read, or only by plans that were stopped or retired. Of the others, 0 hold for all work and 0 are settled\nNot read here: alpha/plans/older/',
+        '- alpha: of the 1 open, 1 is named by no plan that was read, or only by plans that were stopped or retired. Of the others, 0 hold for all work and 0 are settled\nFolders of plans not read here: alpha/plans/older/',
       );
-      expect(said).toContain(`Not read here: alpha/plans/older/${next}`);
+      expect(said).toContain(`Folders of plans not read here: alpha/plans/older/${next}`);
     },
   );
 

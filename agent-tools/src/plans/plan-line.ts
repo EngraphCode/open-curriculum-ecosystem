@@ -20,7 +20,7 @@ export const LIST_UNDER_ERRORS =
 
 /** The line that names the folders in which a plan may name a request unseen, where there is any. */
 export const notReadLines = (leftOut: readonly string[]): readonly string[] =>
-  leftOut.length === 0 ? [] : [onOneLine(`Not read here: ${leftOut.join(', ')}`)];
+  leftOut.length === 0 ? [] : [onOneLine(`Folders of plans not read here: ${leftOut.join(', ')}`)];
 
 /** The registers of requests of the repositories that were read, and where a plan may name a request unseen. */
 export interface ReadRegisters {
