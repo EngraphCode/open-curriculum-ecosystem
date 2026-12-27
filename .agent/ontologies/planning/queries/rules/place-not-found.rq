@@ -33,35 +33,38 @@ WHERE {
       ?was rdf:type/rdfs:subClassOf* plan:EndedState .
     }
     AS ?endsNow)
-  FILTER(?endsNow || !?hasEnded)
-  # A proof whose file nobody can be asked to write yet. The answer `unwritten-proofs` names it.
-  FILTER(?endsNow || !?isProof || !(
-    EXISTS {
-      VALUES ?above { plan:Initiative plan:StrategicPlan }
-      ?subject a ?above .
-    } || EXISTS {
-      ?subject a plan:DeliveryPlan .
-      FILTER NOT EXISTS { ?subject plan:hasStage ?stage }
-    } || EXISTS {
-      ?subject a plan:DeliveryPlan ;
-        ^plan:toPlan/^plan:serves ?job .
-      ?job plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState .
-    }
-  ))
-  FILTER NOT EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }
-  FILTER(?endsNow || NOT EXISTS {
-    {
-      ?subject (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
-    } UNION {
-      ?subject a plan:JobCard ; plan:serves/plan:toPlan ?maker .
-    }
-    ?maker plan:writes ?made .
-    # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
-    # Two questions, since one with `(plan:serves/plan:toPlan)?` in it can be asked of every node there is.
-    FILTER NOT EXISTS { ?maker plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
-    FILTER NOT EXISTS { ?maker plan:serves/plan:toPlan/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
-    FILTER(STRSTARTS(CONCAT(?where, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")))
-  })
+  # Each `IF` asks the cheap question first. Filters side by side, and the sides of `&&` and `||`, are asked in an order that changes by chance.
+  FILTER(IF(?hasEnded && !?endsNow, false,
+    IF(EXISTS { ?fault plan:faultOf ?holder ; plan:faultIn ?place }, false,
+    IF(?endsNow, true,
+    # A proof whose file nobody can be asked to write yet. The answer `unwritten-proofs` names it.
+    IF(IF(?isProof,
+      EXISTS {
+        VALUES ?above { plan:Initiative plan:StrategicPlan }
+        ?subject a ?above .
+      } || EXISTS {
+        ?subject a plan:DeliveryPlan .
+        FILTER NOT EXISTS { ?subject plan:hasStage ?stage }
+      } || EXISTS {
+        ?subject a plan:DeliveryPlan ;
+          ^plan:toPlan/^plan:serves ?job .
+        ?job plan:state/rdf:type/rdfs:subClassOf* plan:DroppedState .
+      },
+      false), false,
+    NOT EXISTS {
+      {
+        ?subject (^plan:toPlan/^plan:serves)*/(^plan:mustEndBefore)* ?maker .
+      } UNION {
+        ?subject a plan:JobCard ; plan:serves/plan:toPlan ?maker .
+      }
+      ?maker plan:writes ?made .
+      # A job card that is a step of a work plan is over when that work plan is. One by itself has a state of its own.
+      # Two questions, since one with `(plan:serves/plan:toPlan)?` in it can be asked of every node there is.
+      FILTER(IF(STRSTARTS(CONCAT(?where, "/"), CONCAT(REPLACE(?made, "/$", ""), "/")),
+        NOT EXISTS { ?maker plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+        && NOT EXISTS { ?maker plan:serves/plan:toPlan/plan:state/rdf:type/rdfs:subClassOf* plan:EndedState },
+        false))
+    })))))
   BIND(sh:Violation AS ?severity)
   BIND(IF(?endsNow,
     CONCAT(IF(BOUND(?job), "The job of this card has ended with what it promised, and one of the card's proofs runs `", "This plan has ended with what it promised, and one of its proofs runs `"), ?where, "`, which is not there. Put the file there, or mend its path, the capital letters too. Until the file is there, leave the `state` ", IF(BOUND(?job), "of the job ", ""), "as it was."),

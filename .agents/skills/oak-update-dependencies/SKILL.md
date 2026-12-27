@@ -53,9 +53,8 @@ what it needs; that they asked to be rid of a fault is not that decision.
 
 **Classify by actual call sites, never by reputation.** Before assigning a
 dependency to the low-risk tier, grep its imports and ask: does this touch
-emission, generated output, a data pipeline, or a product runtime? (Worked
-instance: prettier looked like dev tooling but formats emitted code at
-runtime.)
+emission, generated output, a data pipeline, or a product runtime? Prettier, for
+example, looks like dev tooling, yet it can be what formats emitted code at runtime.
 
 Every pull request this skill produces reads the first file. Read the file for the point you are at, in full, before acting at that point.
 
@@ -88,9 +87,8 @@ the mechanism-decision tree below and is proved by the verification tail.
    root from recursive commands — where it is missing, add
    `--include-workspace-root` or run a second survey from the root manifest).
 2. **Instruments disagree by design**: Dependabot alerts, `pnpm audit`
-   full scope, and `--prod` scope each see different sets (worked
-   instance, OCE 2026-08-11: Dependabot 8 vs audit 12/11 — audit saw two
-   highs Dependabot lagged on). Reconcile counts; done-when is EVERY
+   full scope, and `--prod` scope each see different sets, and one can lag:
+   audit may already show a HIGH that Dependabot does not. Reconcile counts; done-when is EVERY
    FINDING RECONCILED on every instrument — cured, or documented as an
    explicitly owner-accepted residual with its lift condition; a
    HIGH/CRITICAL one in a production-reachable dependency needs more, so read
@@ -99,8 +97,8 @@ the mechanism-decision tree below and is proved by the verification tail.
    One instrument's zero is never done, and forcing an incompatible
    version to make a census read zero is the failure, not the cure.
 3. **Diff the live advisory set against the existing override floors.**
-   Floors drift silently between sweeps (worked instance, OCE 2026-08-11:
-   three floors sat one micro-version below freshly-patched releases).
+   Floors drift silently between sweeps: a fresh patch release can leave a
+   standing floor one micro-version too low, and nothing says so.
    This drift-check is the standing refresh loop; it fires on every
    summon, whichever door opened it.
 4. Per advisory package, first-hand: `pnpm why -r <pkg>` (the real
@@ -133,9 +131,8 @@ the selected version, never the floor:
    `pnpm update -r --no-save <pkg>` (the in-range, lockfile-only
    refresh; `--no-save` — "Don't update the ranges in package.json" —
    verified present in pnpm 11.20's own help. WITHOUT the flag,
-   `pnpm update` SAVES manifest ranges by default: the caret-minima
-   rewrites on the 2026-08-11 wave, e.g. ^1.62.0→^1.62.1, are that
-   default in action. Assert scope with `git status` after either
+   `pnpm update` SAVES manifest ranges by default, and so rewrites
+   caret minima, e.g. ^1.62.0→^1.62.1. Assert scope with `git status` after either
    form). Edit the `package.json` range only when the range does NOT
    admit the target — then the manifest edit IS the intended record,
    not churn.
@@ -146,9 +143,9 @@ the selected version, never the floor:
    does not). Verify the cure is
    tree-wide: a direct-parent bump creates a fresh node whose subtree
    resolves newest-in-range, but TRANSITIVE instances of the same
-   parent keep their old pins and their vulnerable subtrees (worked
-   instance, OCE 2026-08-11: a direct postcss bump left transitive postcss
-   nodes still carrying vulnerable nanoid).
+   parent keep their old pins and their vulnerable subtrees (a direct
+   postcss bump, for example, can leave transitive postcss nodes still
+   carrying a vulnerable nanoid).
 3. **Transitive, no full parent route** → `pnpm-workspace.yaml`
    override floor. Read [`references/override-floors.md`](../../../.agent/skills/update-dependencies/references/override-floors.md)
    first: a name-targeted `pnpm update` exits 0 here and changes nothing.
@@ -186,9 +183,9 @@ Move packages by name. An update over the whole workspace with exclusions,
 and an update to latest of named packages, both re-resolve transitive
 dependencies beneath packages they were not asked to move; an in-range
 update of named packages, and a major raised in the manifest followed by a
-plain install, leave the other subtrees as they were (measured 2026-12-07:
-an update to latest of seven tools moved a production SDK the pass was
-holding). The check is the dependency closure of each held or excluded
+plain install, leave the other subtrees as they were (measured 2026-12-07).
+So an update to latest of a few tools can move a production SDK that you are
+holding. The check is the dependency closure of each held or excluded
 package in the lockfile, compared before and after; the command's own
 output does not show the move.
 

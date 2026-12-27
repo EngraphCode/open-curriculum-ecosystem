@@ -25,9 +25,9 @@ Move packages by name. An update over the whole workspace with exclusions,
 and an update to latest of named packages, both re-resolve transitive
 dependencies beneath packages they were not asked to move; an in-range
 update of named packages, and a major raised in the manifest followed by a
-plain install, leave the other subtrees as they were (measured 2026-12-07:
-an update to latest of seven tools moved a production SDK the pass was
-holding). The check is the dependency closure of each held or excluded
+plain install, leave the other subtrees as they were (measured 2026-12-07).
+So an update to latest of a few tools can move a production SDK that you are
+holding. The check is the dependency closure of each held or excluded
 package in the lockfile, compared before and after; the command's own
 output does not show the move. When
 a combined in-range update moves a transitive major or leaves two copies of

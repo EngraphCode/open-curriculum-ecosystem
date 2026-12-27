@@ -7,5 +7,5 @@ for DIVERGED copies. When several agents concurrently edit the same memory file 
 working tree (e.g. simultaneous closeouts appending to a thread record), the Edit-tool
 modified-since-read guard correctly refuses each stale write; the clean cure is a
 settle-wait — an until-loop waiting for the file's mtime to be stable >20s, BOUNDED (give up
-after ~3 minutes and coordinate the ordering explicitly on comms) — then an immediate re-read + edit (worked instance: three
-agents closing on one thread record, 2026-07-02).
+after ~3 minutes and coordinate the ordering explicitly on comms) — then an immediate
+re-read + edit.

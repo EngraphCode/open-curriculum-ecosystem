@@ -4,7 +4,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read the first four parts bef
 
 ## Before you write
 
-Put these questions to the plan. A record against the owner's standing word once passed four reviews, and was then quoted back as their authority.
+Put these questions to the plan. A record that goes against the owner's standing word can pass several reviews, and then be quoted back as their authority.
 
 - Is each thing that it records as decided in line with the owner's standing word?
 - Does a standing limit forbid it? The author asks, and the reviewer again, before it is called complete. A plan is never looser than the policy that it cites, at any step.
@@ -19,7 +19,7 @@ Put these questions to the plan. A record against the owner's standing word once
 
 ## Checked at the source
 
-Take what a platform or a vendor can do from its own latest pages at the time of use, never from memory, from installed code alone or from our earlier notes, and note the version. A plan pinned a call that the vendor does not have, and two reviews passed a plan to build what was already running.
+Take what a platform or a vendor can do from its own latest pages at the time of use, never from memory, from installed code alone or from our earlier notes, and note the version. Otherwise a plan can pin a call that the vendor does not have, or set out to build what is already running, and reviews can pass it all the same.
 
 - **Check each outside call, name, key, value and path** when you write it, for the version in the lockfile, again when it is carried out, and at a major upgrade while a live plan names it. A difference is written down as a departure, never cured by a hack.
 - **Neither installed nor published:** write the shape as expected, and let the job that adds it settle it.
@@ -44,7 +44,7 @@ Cut the work into small pull requests when you shape it, in the plan, the ticket
 
 ## Ask again of what is left
 
-At each boundary ask of every item that is left what it serves, who uses it, what breaks without it, and whether it rests on the owner's word, a measured defect or mere momentum. Drop openly what has no answer. Days of plans and machinery have been built from steps that each looked sound.
+At each boundary ask of every item that is left what it serves, who uses it, what breaks without it, and whether it rests on the owner's word, a measured defect or mere momentum. Drop openly what has no answer. Steps that each look sound can still add up to days of plans and machinery that serve nothing.
 
 - **Ask at the start too whether the work need exist at all,** and again whenever a step grows sub-steps, a finding asks for new machinery or a fix outgrows its first size: what is it for, before you size the larger one? Take the simpler form where it is enough. An imagined case is no second consumer: build for the cases in hand. This never delays factoring code out.
 - **What stands in the owner's own words stays,** and goes back to them before it is dropped. What was derived from a ruling stays while the ruling holds. Momentum, symmetry and unproved polish wait for evidence.

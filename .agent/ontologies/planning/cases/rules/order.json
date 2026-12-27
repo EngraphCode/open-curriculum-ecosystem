@@ -685,6 +685,32 @@
         },
         {
           "at": [
+            "example/delivery-plans/mend-1.md"
+          ],
+          "changes": [
+            {
+              "do": "a repair of the size of a delivery plan is live"
+            },
+            {
+              "in": "example/delivery-plans/mend-1.md",
+              "from": "state: live\n",
+              "to": "state: written\n"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the repair waits for the shelf"
+            },
+            {
+              "in": "example/delivery-plans/mend-1.md",
+              "from": "state: written\n",
+              "to": "state: live\n"
+            }
+          ]
+        },
+        {
+          "at": [
             "example/work-plans/mend-1.md"
           ],
           "changes": [
@@ -916,6 +942,31 @@
           },
           {
             "in": "example/work-plans/list.md",
+            "from": "state: done\n",
+            "to": "state: reopened\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: done\n",
+            "to": "state: reopened\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
             "from": "state: done\n",
             "to": "state: reopened\n"
           }

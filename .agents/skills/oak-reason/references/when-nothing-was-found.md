@@ -8,5 +8,5 @@ Part of [the `reason` skill](../SKILL.md). Read this before you say that somethi
 - A default search passes over ignored, generated and nested folders: use `rg -uu`, or run the check from inside the folder. Paths that you named speak for those paths only.
 - Report a negative as the instrument and what it cannot see. Check a claim about a set on each member, a claim with parts on each part, and a file's size or completeness on the whole file.
 - Work a total out again from its parts, take a recorded figure from a fresh count, and give with it how it was got. Of a check that did not run, say so.
-- A search, an audit, a check or a sweep for loss takes in the live records that git does not track too, and names them in its scope: handoff records, channel files, briefs, live reports. An audit by tracked files missed the handoff records with the worst faults.
+- A search, an audit, a check or a sweep for loss takes in the live records that git does not track too, and names them in its scope: handoff records, channel files, briefs, live reports. An audit of tracked files alone misses them, and the worst faults may be there.
 - Judge what concerns the whole repository, such as unused code, a dead file, an analyser's mend or a joining of files, only on the default branch. A file was once deleted as unused while its only users stood on another open branch.

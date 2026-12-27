@@ -44,7 +44,7 @@ Read and internalise these documents:
 3. Each page that the core's steps 1 and 4 name with a moment, if any part of the planned work will
    reach that moment. Judge by the whole of the work and not by its first act, and read the page now:
    a plan that will change code needs the two testing pages before it is written.
-4. Open any ADR whose slug matches your current work area from the
+4. Open any ADR whose slug matches your current work area from
    the host's ADR index (the decision-record directory under `docs/architecture/`).
 
 A compaction keeps none of these documents: a thorough start invoked after one reads them again, and a
@@ -178,13 +178,13 @@ After a change that is not trivial, have it reviewed: `code-expert` first, which
 
 ## Quality Gates
 
-The hooks run the gates: the commit hook the light gate, the push hook the
-full aggregate `pnpm check`, the host's product legs inside it (owner,
-2026-10-04: light commit, full push), and CI the same legs, or only the Markdown
-gates on a pull request that changes only Markdown (ADR-121). Never run
-them by hand beside the hooks (owner, 2026-09-14, verbatim: "the commit
-triggers the gates, there is no point and a fair amount of cost running the
-gates separately as well, never, ever do that"). The sequence is the
+The hooks run the gates, by the owner's decision (2026-10-04): light commit, full push. The
+commit hook runs the light gate, the push hook the full aggregate `pnpm check`,
+the host's product legs inside it, and CI the same legs, or only the Markdown
+gates on a pull request that changes only Markdown (ADR-121). Never run them by
+hand beside the hooks. In the owner's words (2026-09-14): "the commit triggers the gates,
+there is no point and a fair amount of cost running the gates separately as well,
+never, ever do that". The sequence is the
 `check` script of the root `package.json`. How a refusal is mended is in the
 [commit-and-push skill](../../../../.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md).
 Caching details are in @docs/engineering/build-system.md.
@@ -192,7 +192,7 @@ Caching details are in @docs/engineering/build-system.md.
 Practice health, informational and never a gate:
 
 ```bash
-pnpm practice:fitness:informational  # four-zone report (always exit 0)
+pnpm practice:fitness:informational  # report with four labels: healthy, soft, hard, critical (always exit 0)
 # Consolidation-closure signal (used by the graduate skill):
 #   pnpm practice:fitness:strict-hard
 # Vocabulary consistency:

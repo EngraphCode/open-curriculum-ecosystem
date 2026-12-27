@@ -23,9 +23,17 @@ answer:candidates plan:meansState plan:live .
 [] a owl:Axiom ; owl:annotatedSource answer:candidates ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
   plan:meansStateBecause "Only a plan that has its live place gives out work." .
 
-answer:events plan:meansState plan:done .
+answer:events plan:meansState plan:open , plan:reopened , plan:live , plan:yielded , plan:done .
+[] a owl:Axiom ; owl:annotatedSource answer:events ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:open ;
+  plan:meansStateBecause "A repair that is `open` is to be carried out now, so a third is told while there is time to ask why." .
+[] a owl:Axiom ; owl:annotatedSource answer:events ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:reopened ;
+  plan:meansStateBecause "A repair that is opened again is in hand." .
+[] a owl:Axiom ; owl:annotatedSource answer:events ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
+  plan:meansStateBecause "A repair as large as a delivery plan is in hand when it is `live`. One that is only `named` or `written` has not begun." .
+[] a owl:Axiom ; owl:annotatedSource answer:events ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;
+  plan:meansStateBecause "A repair that gave up its live place was begun, and goes on." .
 [] a owl:Axiom ; owl:annotatedSource answer:events ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:done ;
-  plan:meansStateBecause "Only a repair that is `done` has been made. One that is open or was stopped is not counted." .
+  plan:meansStateBecause "A repair that is `done` has been made. One that was stopped has not, and is not counted." .
 
 answer:live-plans plan:meansState plan:live , plan:open , plan:reopened , plan:done , plan:stopped .
 [] a owl:Axiom ; owl:annotatedSource answer:live-plans ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
