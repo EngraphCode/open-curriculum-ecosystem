@@ -101,7 +101,7 @@ Where a request could mean plans at two tiers, say which you take, and why. Neve
 - Count first the pull requests, and the files that use what is to change.
 - A work plan whose estimate is over ten minutes is split before it starts. A run that passes ten finishes what is in hand. Then comes a **step back**: the Coordinator who runs the work asks whether it still serves its purpose, and decides to go on, reshape it or stop.
 - The owner's guide to the time is a yardstick and never a deadline. Estimate what is left as you go: past twice the guide, stop and reshape the work, since its shape is wrong, not its speed.
-- Where a decision widens agreed work, tell the owner what it adds and lets somebody do. All of it waits for the answer. Record it in the plan, with its bound.
+- Where a decision widens agreed work, tell the owner what it adds and lets somebody do. Only what rests on the answer waits. Put it in the plan with its bound.
 
 ### 6. Check it
 
