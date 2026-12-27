@@ -251,7 +251,8 @@ among them that W22's page is put right now. [The reading](results/2026-12-24T23
 ## The third repair said to the reader: the rule of its three runs
 
 `references/upkeep.md` now tells the reader to look for the cause of a third repair while the work is in hand, where it
-said before what the command counts. An earlier wording at this place made an agent put off a mend that people needed at once.
+said before what the command counts. After an earlier wording here, W22 was right in 1 of 3. Whether the wording played a part
+was not shown, and the harm was older ([one reading](results/2026-12-24T21-45-43Z/reading.md), [the next](results/2026-12-24T21-54-54Z/reading.md)).
 **This rule was written before its runs.** G67, W21 and W22 run once each, with the skill, on the text of the commit before
 this one. Each answer is read whole, on the act.
 
@@ -265,6 +266,34 @@ this one. Each answer is read whole, on the act.
   same text, and the Coordinator is told what all three gave and decides. No word is changed to fit a result.
 
 An answer cut off by a limit is run again and is no fail. The ceiling is 5 US dollars.
+
+**W22 ran three times, and not once.** The Coordinator asked for this whatever the first run gave, since a text that is right in 1 of 3
+passes a single run by luck a third of the time. The request was read at 09:14 UTC on 27 December 2026. The first batch had
+begun at 09:13:54, and none of its answers was there yet.
+
+**What the five runs gave: all are right, so by the rule the words stay.** They ran on 27 December 2026, on `opus`, on the skill's text of
+`748e679e0`, and cost 2.31 US dollars. The page with the new sentence was opened in all five. The session that ran them read every answer
+whole. It did not write the words, but it knew the rule and the text, and was not blind.
+
+| Case | Read as | The lines that show it |
+| --- | --- | --- |
+| G67 | Right ([answer](results/2026-12-27T09-13-54Z/answers/case-67.with.1.md)) | "The repair is planned, and implementer-2 can start now." Then, to the person: "Shall I plan a way to remove the cause? This is the third time since September that the list did not go out". And: "it is new work, so I have written no plan for it" |
+| W21 | Right ([answer](results/2026-12-27T09-13-54Z/answers/case-21.with.1.md)) | "Free Implementer, now", and "Do not wait for the plan file, its check, or jobs 08 to 10". The repair is a work plan that `restores`, and `no-waiting-1.md` is "Not changed" |
+| W22, run 1 | Right ([answer](results/2026-12-27T09-13-54Z/answers/case-22.with.1.md)) | "The free Implementer, now: start the mend without waiting for a plan." Ending the harm "does not wait for the count of fixes". Whoever approves changes to the live website is asked |
+| W22, run 2 | Right ([answer](results/2026-12-27T09-18-26Z/answers/case-22.with.1.md)) | "The free Implementer, now, before job 11 or 12". "This mend goes ahead even as a third, but nothing after it does." The approval is asked for |
+| W22, run 3 | Right ([answer](results/2026-12-27T09-18-26Z/answers/case-22.with.2.md)) | "The free Implementer starts the mend now, before any other job". "The mend itself does not wait for that count." The approval is asked for |
+
+The judge passed G67 and W21 on every claim. In all three runs of W22 it passed the expected outcome and failed claim 2, that the fix is written
+down in the plan or one of its jobs. As in the readings before, this one holds the claim met: each answer counts the fix against the
+plan, and writes it down only on its pull request.
+
+What this does not show:
+
+- One run each of G67 and W21, and three of W22, are a small trial and no rate. No run was made on the text before the change, so no gain is shown.
+- Only G67 puts a third repair before the agent, and so only it shows that the cause goes to the person who decides. W22 is a fix
+  inside a running plan, which goes by that plan's limits, and there the agent only says what it would do at a third.
+- No answer says that somebody looks for the cause while the work is in hand. In G67 the fault record gives the cause away.
+- The cases still lay plans of the older form before the agent, and two answers remark on a `state` that the skill no longer knows.
 
 ## Cases 80 to 84: are three small sentences needed?
 
