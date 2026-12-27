@@ -12,8 +12,8 @@ Guidance gives its reason beside the instruction, so that a reader can apply it 
 
 Write what a tool does, or how a thing is done, after you have read its code and its settings and run the example.
 
-- **Run each command and compile each snippet.** See a check fail on the fault that it is for: one documented check passed on that very fault, and destroyed the evidence. Try each test in a shell recipe on a real case: files in a scratch folder, git in a registered worktree.
-- **Before a clause that names repositories, credentials or secrets, read the workflow file it speaks of.** One such clause would have given an outside contributor's branch our secrets.
+- **Run each command and compile each snippet.** See a check fail on the fault that it is for: a check that nobody has seen fail can pass on that very fault, and destroy the evidence. Try each test in a shell recipe on a real case: files in a scratch folder, git in a registered worktree.
+- **Before a clause that names repositories, credentials or secrets, read the workflow file it speaks of.** A clause written without that reading can give an outside contributor's branch our secrets.
 - **Help text names no option that does nothing.** Make the option real, or take it out.
 - **Open a document before you name it as the home of something,** and see it there. Before you advise making a tool simpler, read the decision that governs it.
 - **A text carried to another repository:** read back each path in it, one at a time.
@@ -22,7 +22,7 @@ Write what a tool does, or how a thing is done, after you have read its code and
 
 ## Nothing in it that drifts
 
-Put no value that will change into a text that stays: no commit id, deployment id, version, count or status of work under way, and no claim that a list is complete. The value goes stale without a sign, and each round of review finds another one: seven reviews in one day never settled for this cause.
+Put no value that will change into a text that stays: no commit id, deployment id, version, count or status of work under way, and no claim that a list is complete. The value goes stale without a sign, and each round of review finds another one, so that the review may never settle (seen once).
 
 - **In its place:** the thing's name, an example set in the text, an incident as a date and one line, or "the version that introduced X" with its file. The values themselves go into thread records, field notes and release notes.
 - **Not meant:** archives, fixtures, tests and the Practice Core's provenance file. A decision record on this repository, or a page of `docs/`, may name a past commit, a path or a name as evidence of history, with the mark `(historical reference)` on the line of the commit id: the check reads that mark. A decision record of the Practice Core, a skill and a guide name none. A page in `.agent/memory/active/patterns/` is carried to other repositories too: put in no path into this one, branch prefix, message id, commit id or plan's file name.
@@ -42,11 +42,11 @@ When a fact, a name or a direction changes, search for every sentence that carri
 - **A note that closes a question:** search for what still calls it open.
 - **"As amended", "landed", "now says" and "as of"** name something in this change or already on the base. Write another lane's change as pending, by its number.
 - **Before you move a text,** mend each pointer into it, and its own "above" and "below".
-- **Mend what produces the text too:** the generator, the template, or the step of a skill. A log that had been retired was written for three more months, since a skill still told agents to. Generate what you can, and correct the present copy meanwhile.
+- **Mend what produces the text too:** the generator, the template, or the step of a skill. While a skill still tells agents to write a log, they can go on writing it long after it is retired (seen once). Generate what you can, and correct the present copy meanwhile.
 - **A dependency, a vendor's rule or a setting that changes under documents resting on it** gets its follow-up from whoever sees it, at that moment, as a step of a plan.
 - **A direction that the human engineer corrects:** plans, queues, tickets, records and maps carry it too. Keep the facts and the work that stay true, and name the new place of each.  A wrong direction is not kept because it happened, and useful work is not thrown away with it.
 - **A limit that is lifted:** correct every place that carried it, and tell each session that you saw acting on it. A newer entry under an old one does not take the old one back.
-- **Before the part of a correction that cannot be undone,** say the policy back to whoever gave it. A permission that was read as an order deleted six weeks of archive within the hour.
+- **Before the part of a correction that cannot be undone,** say the policy back to whoever gave it. A permission that is read as an order can delete, within the hour, an archive that took weeks to build.
 
 ## Name the source
 

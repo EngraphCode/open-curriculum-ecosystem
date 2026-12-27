@@ -60,9 +60,9 @@ root from recursive commands — where it is missing, add
   names the package, or a capped override) and record it with its reopen
   condition. Run the rebuild-survivability check of the verification tail
   when the first hold of a pass is made, not only before the pull request
-  opens: the cold resolve is what shows a hold that binds nothing (three
-  tool holds were described as held in a pushed commit while their ranges
-  admitted the failing releases, 2026-12-07).
+  opens: the cold resolve is what shows a hold that binds nothing. A commit
+  message that calls a package held proves nothing while its range still admits
+  the failing release.
 
 ## 3. Triage into tiers
 
