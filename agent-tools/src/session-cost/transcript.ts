@@ -68,7 +68,7 @@ const assistantRow = z
       id: z.string(),
       model: platformName,
       usage: usage.nullish(),
-      content: z.unknown(),
+      content: z.unknown().optional(),
     }),
   })
   .transform((row): Row => {

@@ -62,7 +62,9 @@ export interface SessionCount {
   readonly unreadable: readonly string[];
 }
 
-const isOpen = ({ from, until }: Window): boolean => from === undefined && until === undefined;
+/** Whether all times are counted. */
+export const isOpen = ({ from, until }: Window): boolean =>
+  from === undefined && until === undefined;
 
 /** The rows that tell when a session worked. */
 const isWork = (row: Row): row is Extract<Row, { at: string }> =>

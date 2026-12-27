@@ -41,8 +41,9 @@ below it, and the sum. It reads the transcripts as they stand and writes no file
                       largest files that Read gave before it, then the middle figures of each kind of
                       agent. It prints the paths of files, which nothing else here does. It takes no
                       --from and no --until.
-  --page <path>       With --starts: say for each agent whether the page whose path ends so was read
-                      before its first Edit or Write of a code file, and whether its brief names it.
+  --page <path>       With --starts: say for each agent whether the page whose path ends so was read,
+                      named in a shell command or not read before its first Edit or Write of a
+                      code file, and whether its brief names it.
   --help              Print this.
 
 Exit codes: 0 when it printed a count, 2 when it could not.`;

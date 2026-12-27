@@ -34,11 +34,11 @@ export interface FileRead {
 
 /** How the work began. */
 export interface Start {
-  /** The tokens at the first request; none where no call gives a usage. */
+  /** The tokens at the first request; none where it gives no usage. */
   readonly first: number | undefined;
   /** The first act; none where there is none. */
   readonly act: { readonly name: string; readonly held: number | undefined } | undefined;
-  /** The tokens at the last request. */
+  /** The tokens at the last request; none where it gives no usage. */
   readonly last: number | undefined;
   /** How many times the context was cut before the act, or at all where there is none. */
   readonly cuts: number;
@@ -111,6 +111,8 @@ function cutsBefore(rows: readonly Row[], call: Call | undefined): number {
   return before.filter(({ kind }) => kind === 'cut').length;
 }
 
+const heldAt = (call: Call | undefined): number | undefined => call?.used?.held;
+
 /** How the work began; none where no call was made. */
 export function startOf(work: Work): Start | undefined {
   const { calls, rows } = work;
@@ -118,23 +120,27 @@ export function startOf(work: Work): Start | undefined {
     return undefined;
   }
   const { before, call, tool } = untilFirst(work, isAct);
-  const held = calls.flatMap(({ used }) => used?.held ?? []);
   return {
-    first: held[0],
-    act: tool && { name: tool.name, held: call?.used?.held },
-    last: held.at(-1),
+    first: heldAt(calls[0]),
+    act: tool && { name: tool.name, held: heldAt(call) },
+    last: heldAt(calls.at(-1)),
     cuts: cutsBefore(rows, call),
     files: byFile(readsIn(before, rows)),
   };
 }
 
-/** Whether a text names a page, and not one whose longer name holds the page's. */
+/**
+ * Whether a text names a page, and not one whose longer name holds the page's. A page that begins
+ * with a slash begins a name wherever it stands.
+ */
 function names(text: string, page: string): boolean {
   const parts = text.split(page);
+  const isWhole = page.startsWith('/');
   return parts
     .slice(1)
     .some(
-      (after, place) => !/[\w.-]$/u.test(parts[place] ?? '') && !/^(?:[\w-]|\.\w)/u.test(after),
+      (after, place) =>
+        (isWhole || !/[\w.-]$/u.test(parts[place] ?? '')) && !/^(?:[\w-]|\.\w)/u.test(after),
     );
 }
 

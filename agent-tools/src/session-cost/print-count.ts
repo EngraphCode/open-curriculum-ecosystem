@@ -4,16 +4,21 @@
  * @packageDocumentation
  */
 
-import type { Calls, CountedAgent, SessionCount, Window } from './count-session.js';
+import {
+  isOpen,
+  type Calls,
+  type CountedAgent,
+  type SessionCount,
+  type Window,
+} from './count-session.js';
 import { counted, number } from './print-number.js';
 import {
   agentStartLines,
   kindLines,
   START_NOTES,
-  startLines,
+  mainStartLines,
   type StartsAsked,
 } from './print-start.js';
-import { startOf } from './start-of-work.js';
 import {
   dollarsOf,
   PRICES_READ_ON,
@@ -144,10 +149,15 @@ function otherSessionLines({
   ];
 }
 
+const windowLines = (window: Window): readonly string[] =>
+  isOpen(window)
+    ? []
+    : [`Only from ${window.from ?? 'its start'} until before ${window.until ?? 'now'}`];
+
 /** The lines of a count, with how each began where `starts` asks for it. */
 export function printCount(
   count: SessionCount,
-  { from, until }: Window,
+  window: Window,
   starts?: StartsAsked,
 ): readonly string[] {
   const ifAsked = (lines: (asked: StartsAsked) => readonly string[]): readonly string[] =>
@@ -158,13 +168,12 @@ export function printCount(
   const unpriced = withoutPrice(usesIn(all));
   const turns = agents.reduce((sum, agent) => sum + agent.turns, 0);
   const mayHoldCopies = count.claimedBy.length > 0 || count.isCopyUnsure;
-  const isOpen = from === undefined && until === undefined;
   return [
     `Session ${count.id}, so far`,
-    ...(isOpen ? [] : [`Only from ${from ?? 'its start'} until before ${until ?? 'now'}`]),
+    ...windowLines(window),
     '',
     `Main session: ${counted(main.turns, 'turn')}, context cut ${counted(main.cuts, 'time')}, ${money(main.calls, { mayHoldCopies })}`,
-    ...ifAsked(() => startLines(startOf(main.work))),
+    ...ifAsked(() => mainStartLines(count)),
     ...tokenLines(usesIn(main.calls)),
     '',
     'Agents, in the order of their starts:',
