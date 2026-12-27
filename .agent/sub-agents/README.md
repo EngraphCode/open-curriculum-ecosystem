@@ -207,14 +207,14 @@ Eleven definitions run off their role's tier by design, and are named here so th
   table is the authority for reading any recorded run). A variant's model changes with that
   table, not with the Reviewer's `strong` tier.
 - `runner`, whose variants each name a platform `model` and an effort: `haiku` at medium, `sonnet` at
-  low and `sonnet` at medium. The spread is there so that the quality, the time and the cost of one
-  card can be compared. The effort on `haiku` holds only where that alias means Haiku 5.5 or later.
+  low and `sonnet` at medium. `runner-sonnet-low` is the default, at the role's tier and effort; the
+  other two are there for the comparison of the quality, the time and the cost of one card. The effort on `haiku` holds only where that alias means Haiku 5.5 or later.
   A variant's model changes with that comparison, not with the Runner's tier.
 - The corpus-analysis stages `corpus-mapper`, `corpus-reducer`, `corpus-voter` and `corpus-meta`,
   whose templates name no model: the workflow that dispatches each stage passes its model and
   effort, the run's calibrated regime (`agent-tools/src/corpus-analysis/workflows/`: map and the
-  voters on `sonnet`, reduce and meta on `opus`). These two Runners are not on `light`, and the two
-  Reviewers are on `strong` only where the regime says so. The regime changes at the dispatch
+  voters on `sonnet`, reduce and meta on `opus`). Of these two Runners the mapper is on the role's
+  tier, and the reducer is above it. The two Reviewers are on `strong` only where the regime says so. The regime changes at the dispatch
   site, together with the calibration it answers to.
 - The concept-extraction stages `concept-scanner`, `concept-reader`, `concept-judge` and
   `concept-comparer`, whose templates name no model: whoever starts a run gives the model and the
