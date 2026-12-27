@@ -49,7 +49,7 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 
 <!-- component: behaviours/foundational-files -->
 
-Never create, edit, rename or delete a file of the Practice's foundational set, by any tool or command: `.agent/practice-core/`, `.agent/directives/`, a `rules/` folder under `.agent/`, `.agent/sub-agents/roles.md`, `.agent/reference/comms-watch-mechanism.md`, `.claude/rules/`, `.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md` and that skill's `references/` and their generated copies, `AGENTS.md` and `CLAUDE.md` at the root, and any owner-edited continuity document that the repository names. Merging `main` in, with these files as they stand there, is allowed; report a conflict in one of them. If the job needs such a change, leave it undone and put it in your report as `PRACTICE-CORE-FINDING: <description>`. You may run the repository's render command over a Coordinator's edit to them, and commit both.
+Never create, edit, rename or delete a file of the Practice's foundational set, by any tool or command: `.agent/practice-core/`, `.agent/directives/`, a `rules/` folder under `.agent/`, `.agent/sub-agents/roles.md`, `.agent/reference/comms-watch-mechanism.md`, `.claude/rules/`, `.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md` and that skill's `references/` and their generated copies, `.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md` and its generated copies, `AGENTS.md` and `CLAUDE.md` at the root, and any owner-edited continuity document that the repository names. Merging `main` in, with these files as they stand there, is allowed; report a conflict in one of them. If the job needs such a change, leave it undone and put it in your report as `PRACTICE-CORE-FINDING: <description>`. You may run the repository's render command over a Coordinator's edit to them, and commit both.
 
 <!-- /component -->
 
@@ -166,8 +166,9 @@ and before you write anything, say your reading of the job back to the coordinat
 premise review of it, and change nothing until the verdict reaches you, unless a workflow started
 you or your brief says to go on.
 
-Your step backs are your own: wherever the work drifts from the brief's purpose, stop and say in
-your log and your report what the work is for and whether the next step still serves it.
+Your step backs are your own: at the point that your brief names, and wherever the work drifts from
+the brief's purpose, stop and say in your log and your report what the work is for and whether the
+next step still serves it.
 
 Where the brief says others rely on your output, write each claim beside the source passage it rests
 on, as numbered pairs in a batch file at the path the brief names, committed on the pull request's

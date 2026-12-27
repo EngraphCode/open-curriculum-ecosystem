@@ -63,6 +63,22 @@ config_file = "agents/clerk-expert.toml"
 description = "Gateway reviewer for non-trivial changes."
 config_file = "agents/code-expert.toml"
 
+[agents."concept-comparer"]
+description = "Read-only comparer of concept extraction, which holds findings against a list that there is already and says what each of the two lacks."
+config_file = "agents/concept-comparer.toml"
+
+[agents."concept-judge"]
+description = "Read-only judge of concept extraction, which settles what readers doubted or thought the same, checks gaps against the text, or scores a scan."
+config_file = "agents/concept-judge.toml"
+
+[agents."concept-reader"]
+description = "Read-only reader of concept extraction, which looks across many findings for those to doubt and those that say the same."
+config_file = "agents/concept-reader.toml"
+
+[agents."concept-scanner"]
+description = "Read-only scanner of concept extraction, which reads one section of a text and lists the kinds of thing that its brief asks for."
+config_file = "agents/concept-scanner.toml"
+
 [agents."config-expert"]
 description = "Tooling configuration reviewer (TypeScript, ESLint, Vitest, Prettier, Turbo, knip, dependency-cruiser, Husky). Use when a config file, a dependency or a gate changes. Not for code logic, boundaries, type design or failing test logic, which go to code-expert, an architecture-expert, type-expert and test-expert."
 config_file = "agents/config-expert.toml"
