@@ -11,7 +11,7 @@
  * triggers, where its dispatch lines are.
  *
  * The catalogue holds the reviewers dispatched by trigger: the general reviewers and domain
- * specialists of the Roster. It covers the Cricket panel and the corpus-analysis roles by
+ * specialists of the Roster. It covers the Cricket panel, the corpus-analysis roles and the concept-extraction stages by
  * class, and leaves out the coordination roles, which are started by brief; those are
  * excluded by name here. The exclusion is fail-closed: a new template is reported until the catalogue names it or
  * it is added to {@link CATALOGUE_EXCLUSIONS}, and an exclusion that names no template is
@@ -30,6 +30,10 @@ export const CATALOGUE_EXCLUSIONS: ReadonlySet<string> = new Set([
   'adjudicator',
   'builder',
   'coordinator',
+  'concept-comparer',
+  'concept-judge',
+  'concept-reader',
+  'concept-scanner',
   'corpus-mapper',
   'corpus-meta',
   'corpus-reducer',
