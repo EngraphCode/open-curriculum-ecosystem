@@ -3,7 +3,7 @@ title: 'Strategy'
 type: strategy
 doc_role: index
 status: active
-last_updated: 2026-09-03
+last_updated: 2026-12-27
 audience: 'Oak leadership (decide) and the delivery team (build)'
 ---
 
@@ -17,9 +17,9 @@ audience: 'Oak leadership (decide) and the delivery team (build)'
 
 ## In one line
 
-**Deliver Oak's rigour at reach and at pace.** Oak's curriculum is rigorous, and that rigour
-is the value. Becoming a product means keeping it intact (**rigour**) while meeting teachers
-and the ecosystem where they increasingly work (**reach**, AI assistants),
+**Deliver Oak's curriculum with rigour, at reach and at pace.** Oak's curriculum is fully
+sequenced and openly licensed. Becoming a product means keeping it intact (**rigour**) while
+meeting teachers and the ecosystem where they increasingly work (**reach**, AI assistants),
 fast enough to matter (**pace**) — and the three pull apart unless we choose well.
 That's the [diagnosis](diagnosis.md), and it's the spine the rest hangs from.
 
@@ -117,7 +117,7 @@ conformance rather than strategy content.
 
 | Decision                                          | Owner                                          | Status / note                                                                                                                                                                                    |
 | ------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| The diagnosis                                     | Owner                                          | **Settled** — "deliver Oak's rigour at reach and at pace" ([diagnosis](diagnosis.md))                                                                                                            |
+| The diagnosis                                     | Owner                                          | **Settled** — "deliver Oak's curriculum with rigour, at reach and at pace" ([diagnosis](diagnosis.md))                                                                                           |
 | Strategic-choice granularity                      | Owner                                          | **Settled** — per-stream choices                                                                                                                                                                 |
 | How we win, per stream                            | Owner ("the advantages" — a larger discussion) | First three **signed off** — owner 2026-06-20; initial `KIT-*` articulation published 2026-08-30 under the owner-declared fourth stream                                                          |
 | What we won't do, per stream                      | Owner                                          | First three **signed off** — owner 2026-06-20; Innovation Kit boundaries initially articulated 2026-08-30                                                                                        |

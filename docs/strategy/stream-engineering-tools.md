@@ -2,7 +2,7 @@
 title: 'Strategy — Stream: the engineering tools (ecosystem)'
 type: strategy
 status: active
-last_updated: 2026-08-30
+last_updated: 2026-12-27
 governed_by:
   - docs/strategy/README.md
 ---
@@ -28,7 +28,7 @@ created it.
 
 ## How we win
 
-The bets, grounded in the diagnosis (Oak's rigour made something others can build on,
+The bets, grounded in the diagnosis (Oak's curriculum made something others can build on,
 openly) — owner-signed-off (2026-06-20); the strategy iterates as a living document
 (PDR-018). The ecosystem may decompose to SDK / search / graph / EEF.
 

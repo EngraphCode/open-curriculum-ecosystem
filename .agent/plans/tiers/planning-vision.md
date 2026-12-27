@@ -13,11 +13,11 @@ agreed:
 
 # The vision of the Open Curriculum Ecosystem
 
-When this work has succeeded, teachers can use a high-quality, open curriculum inside the AI tools that they choose. Anyone who wants to build a new service for education can do it well and at little cost, because the hard parts have been built once, built well, and shared for everyone to use.
+When this work has succeeded, teachers can use a fully sequenced, openly licensed curriculum inside the AI tools that they choose. Anyone who wants to build a new service for education can do it well and at little cost, because the hard parts have been built once, built well, and shared for everyone to use.
 
 ## The vision
 
-When a teacher asks an AI tool for help, the answer will rest on a curriculum that is well ordered and informed by evidence, and not on something that the tool made up. It will inform the teacher's judgement and never replace it.
+When a teacher asks an AI tool for help, the answer will rest on a fully sequenced curriculum, and not on something that the tool made up. It will inform the teacher's judgement and never replace it.
 
 The hard parts are putting a curriculum into a form that software can use safely, showing how its ideas connect, letting people search it by meaning, and linking it to AI tools. Others can then build on that work: curriculum experts, public bodies, organisations that make AI or software for education, and the engineers and founders who are finding new ways to help people learn.
 

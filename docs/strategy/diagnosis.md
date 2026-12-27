@@ -2,7 +2,7 @@
 title: 'Strategy — Diagnosis'
 type: strategy
 status: active
-last_updated: 2026-08-30
+last_updated: 2026-12-27
 governed_by:
   - docs/strategy/README.md
 ---
@@ -11,15 +11,14 @@ governed_by:
 
 _Part of the [Strategy corpus](README.md)._
 
-**Deliver Oak's rigour at reach and at pace.**
+**Deliver Oak's curriculum with rigour, at reach and at pace.**
 
-Oak's curriculum is rigorous — fully sequenced, evidence-informed, fully resourced,
-made to be trusted. That rigour is the whole value. The experiment proved we can make
-it AI-native; becoming a product means holding three things together that pull apart by
+Oak's curriculum is fully sequenced and openly licensed. Our part is to carry it to
+teachers and builders without distorting it. The experiment proved we can make it
+AI-native; becoming a product means holding three things together that pull apart by
 default:
 
-- **Rigour** — what reaches a teacher stays recognisably Oak: grounded, attributed, as
-  carefully made as the curriculum itself.
+- **Rigour** — what reaches a teacher stays recognisably Oak: grounded and attributed.
 - **Reach** — teachers and the wider ecosystem already work in new places: the AI
   assistants and the tools they've chosen. We meet them there.
 - **Pace** — we do both to Oak's standard, across everything we build, fast enough to
@@ -30,16 +29,16 @@ rebuilds — and pace erodes both. Our strategy is the set of choices that lets 
 all three at once.
 
 This isn't a story about AI as a risk to contain. Teachers already use AI assistants to
-plan and prepare; our move is to bring Oak's rigour to work they already do — raising the
-quality of an existing behaviour, not introducing a new one. The teacher stays the
-expert: we inform their judgement, we don't replace it.
+plan and prepare; our move is to bring Oak's curriculum to work they already do, not to
+introduce a new behaviour. The teacher stays the expert: we inform their judgement, we
+don't replace it.
 
 Each stream meets a different edge of the same challenge:
 
-- **The [app](stream-mcp-app.md)** carries Oak's rigour into assistants we don't control,
-  and reaches teachers through a channel we can't open alone.
-- **The [tools](stream-engineering-tools.md)** make that rigour something others can build
-  on — safely, in the open.
+- **The [app](stream-mcp-app.md)** carries Oak's curriculum intact into assistants we don't
+  control, and reaches teachers through a channel we can't open alone.
+- **The [tools](stream-engineering-tools.md)** make that curriculum something others can
+  build on — safely, in the open.
 - **The [framework](stream-agentic-framework.md)** is how we keep pace without trading
   rigour away: the agent-first capability that makes the other mission-facing streams possible.
 - **The [Innovation Kit](stream-innovation-kit.md)** makes rigorous capability visible and

@@ -19,10 +19,10 @@ This repository turns that curriculum into AI-native infrastructure — for the
 teachers and the wider ecosystem who use it — and it's where we're learning to
 build and curate everything we make, agent-first, so we can.
 
-It comes down to one challenge: **deliver Oak's rigour at reach and at pace** — keep
-what makes the curriculum trustworthy intact (rigour) while bringing it to where
-teachers and the ecosystem now work (reach), fast enough to matter (pace). Those pull
-apart unless we choose well.
+It comes down to one challenge: **deliver Oak's curriculum with rigour, at reach
+and at pace** — keep what reaches people true to its source (rigour) while bringing it to
+where teachers and the ecosystem now work (reach), fast enough to matter (pace). Those
+pull apart unless we choose well.
 
 Two things are changing here to meet that challenge, and they hold each other up. We're
 bringing Oak's curriculum to where teachers and the ecosystem can use it through AI. And
