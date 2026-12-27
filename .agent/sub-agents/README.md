@@ -38,7 +38,7 @@ Every template carries a frontmatter declaration: the one source for its adapter
 platform. A template declares its `node`, its `role` and its `description` and, per platform (`claude`, `codex`), only what
 deviates from the standard adapter body: a Claude `tools` list off the
 default (`inherit` when the adapter carries none), `disallowedTools`, `permissionMode`, `color`,
-`model`, `effort`, `maxTurns`, `omitClaudeMd`; a Codex `model` or `effort`; a Codex
+`model`, `effort`, `maxTurns`, `omitClaudeMd`, `shellLines`; a Codex `model` or `effort`; a Codex
 `description` where the template's own states what only Claude enforces (it
 also heads the template's registry block); a `note` where the closing prose is not the platform's
 standard one; a `pointerTail` where the pointer paragraph continues past the template path
@@ -77,6 +77,8 @@ its closing prose. They are written once, as `SHELL_LINES` in
 `agent-tools/src/subagent-declarations/standard-adapter-body.ts`, and rendered into each adapter
 because an agent always has its adapter and may not open a component its template names.
 On Codex the test is the same Claude tool list, since a Codex declaration lists no tools.
+An agent whose template holds its own lines on commands declares `shellLines: template`, as the
+`runner` variants do: its adapters then carry none of the shared lines, on either platform.
 
 A template or a variant may name a `capability` in place of a platform `model`: one of
 `frontier`, `strong`, `medium` and `light`, most capable first. Each adapter's `model` field
