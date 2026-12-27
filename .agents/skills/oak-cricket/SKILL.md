@@ -203,8 +203,8 @@ shared-runtime admission failure. Never silently replace it with Sol, Terra, or 
   findings with reasons, and anything still ungrounded.
 
 For experiment or tally data, record the platform, model, effort, stable role, stance, both
-verdicts, and panel shape, and, by the owner's ruling, per-leg tokens and runtime. Older records
-keep the vendor-labelled role names that they were written with.
+verdicts, and panel shape. Older records keep the vendor-labelled role names that they were
+written with.
 
 ## The procedure seat stays inside the read-only lens
 
