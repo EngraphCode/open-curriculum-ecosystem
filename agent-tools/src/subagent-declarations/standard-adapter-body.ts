@@ -10,7 +10,8 @@
  * 2b-ii). A declaration carries only deviations from what is here. A Claude adapter whose body is
  * its template's System prompt block carries no title, pre-pointer line or pointer, and
  * closes with the provenance comment here in place of the standard closing. The shell lines
- * here follow the closing on every pointer adapter whose agent has a shell.
+ * here follow the closing on every pointer adapter whose agent has a shell, but for one whose
+ * template holds its own lines on commands (`shellLines: template`).
  *
  * @packageDocumentation
  */
@@ -71,7 +72,9 @@ export const SUBAGENT_LIMIT =
  * What every pointer adapter whose agent has a shell carries after its closing prose. It is
  * here, and not in a component a template points to, because the adapter is the agent's own
  * prompt: nothing has to be opened to meet it. Every such agent carries every line on every
- * run, so a line earns its place by the cost and the frequency of the mistake it names.
+ * run, so a line earns its place by the cost and the frequency of the mistake it names. An agent
+ * whose template declares `shellLines: template` carries none of them: that template's own lines
+ * then stand alone, and cannot disagree with these.
  */
 export const SHELL_LINES = [
   'Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):',

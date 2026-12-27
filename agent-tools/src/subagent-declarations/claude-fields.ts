@@ -40,6 +40,8 @@ const claudeBlock = z
     effort: line.optional(),
     maxTurns: z.number().int().positive().optional(),
     omitClaudeMd: z.boolean().optional(),
+    /** The template holds the agent's own lines on commands, so the adapter carries none of the shared ones. */
+    shellLines: z.literal('template').optional(),
     /** The adapter body's source when it is not the pointer: the template's System prompt block. */
     body: z.literal('system-prompt').optional(),
     ...prose,
@@ -109,6 +111,11 @@ const ROLE_RULES: readonly Incoherence[] = [
     key: 'note',
     breaks: (block) => block.body !== undefined && block.note !== undefined,
     message: `${INLINE} closes with the generated provenance comment`,
+  },
+  {
+    key: 'shellLines',
+    breaks: (block) => block.body !== undefined && block.shellLines !== undefined,
+    message: `${INLINE} carries no shared shell lines to leave out`,
   },
 ];
 
