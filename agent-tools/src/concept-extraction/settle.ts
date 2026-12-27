@@ -76,6 +76,10 @@ function unsettled({ read, judged }: Run): {
   };
 }
 
+/** The files whose reader answered and named nothing. It may not have opened them. */
+const nothingNamed = (read: readonly Reading[]): readonly string[] =>
+  read.filter(({ doubts, same }) => doubts.length + same.length === 0).map(({ files }) => files);
+
 /** The files that no agent came back from. */
 function filesLost(
   files: readonly string[],
@@ -129,8 +133,9 @@ export function settle(run: Run): string {
     ['For a person', forPerson.map(group)],
     ['Named by a reader, no verdict', [...open.doubts, ...open.same].map(group)],
     ['Texts that were never scanned', run.refused],
-    ['Files that no reader read', filesLost(run.files, run.read)],
-    ['Files that no judge settled', filesLost(run.files, run.judged)],
+    ['Files with no answer from a reader', filesLost(run.files, run.read)],
+    ['Files whose reader named nothing', nothingNamed(run.read)],
+    ['Files with no answer from a judge', filesLost(run.files, run.judged)],
     ['Ids that no finding has', [...named].filter((id) => !known.has(id))],
     ['Findings by themselves', [...known].filter((id) => !elsewhere.has(id)).flatMap(line)],
     ['Dropped', [...dropped].flatMap(line)],

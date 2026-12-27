@@ -51,19 +51,29 @@ describe('coverageOf', () => {
     expect(emptyScans).toStrictEqual({ duty: 1, harm: 2 });
   });
 
-  it('takes the last scan of a pair that read its section, an empty one too', () => {
-    const { counted } = coverageOf({
+  it.each([
+    ['many first', ['one', 'two', 'three'], ['four']],
+    ['few first', ['four'], ['one', 'two', 'three']],
+    ['an empty second look', ['one'], []],
+  ])('keeps what every scan of a pair found: %s', (_, first, second) => {
+    const { counted, scannedAgain } = coverageOf({
       pairs,
       sections,
-      scans: [
-        scan('s002', 'duty', FEED, ['old']),
-        scan('s002', 'duty', FEED, ['new']),
-        scan('s002', 'duty', 'not read'),
-        scan('s002', 'harm', FEED, ['old']),
-        scan('s002', 'harm', FEED),
-      ],
+      scans: [scan('s002', 'duty', FEED, first), scan('s002', 'duty', FEED, second)],
     });
-    expect(counted.map(({ findings }) => findings)).toStrictEqual([['new'], []]);
+    expect(counted.flatMap(({ findings }) => findings)).toStrictEqual([...first, ...second]);
+    expect(scannedAgain).toBe(1);
+  });
+
+  it('lets a scan that did not open its section add nothing and take nothing away', () => {
+    const { counted, notScanned, scannedAgain } = coverageOf({
+      pairs: ['s002 duty'],
+      sections,
+      scans: [scan('s002', 'duty', FEED, ['one']), scan('s002', 'duty', 'not read', ['guess'])],
+    });
+    expect(counted.flatMap(({ findings }) => findings)).toStrictEqual(['one']);
+    expect(notScanned).toStrictEqual([]);
+    expect(scannedAgain).toBe(0);
   });
 
   it('sets apart the scans of a pair that the run does not have', () => {

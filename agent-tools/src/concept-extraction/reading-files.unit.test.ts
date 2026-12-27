@@ -17,7 +17,7 @@ const finding: NamedFinding = {
   leftOut: [],
   firstLine: 4,
   lastLine: 4,
-  alsoSaid: null,
+  alsoSaid: [],
   mayMatch: [],
 };
 
@@ -55,12 +55,12 @@ describe('findingLine', () => {
   it('gives the other wording only where it differs', () => {
     const { finding: words, limit, leadIn, quotes } = finding;
     const same = { finding: words, limit, leadIn, quotes };
-    expect(findingLine({ ...finding, alsoSaid: same })).not.toContain('also worded');
-    expect(findingLine({ ...finding, alsoSaid: { ...same, limit: 'unless wet' } })).toContain(
+    expect(findingLine({ ...finding, alsoSaid: [same] })).not.toContain('also worded');
+    expect(findingLine({ ...finding, alsoSaid: [{ ...same, limit: 'unless wet' }] })).toContain(
       'also worded: Sweep the floor. (limit: unless wet)',
     );
     const more = { ...same, appliesWhen: 'at night', changedLater: 'since May' };
-    expect(findingLine({ ...finding, alsoSaid: more })).toMatch(
+    expect(findingLine({ ...finding, alsoSaid: [more] })).toMatch(
       /also worded: .*applies when: at night.*changed later: since May/,
     );
   });

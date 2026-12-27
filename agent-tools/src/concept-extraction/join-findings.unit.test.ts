@@ -26,6 +26,7 @@ const sections = [
 
 const finding = (section: string, quote: string, more: Partial<ScannedFinding> = {}) => ({
   section,
+  scan: 1,
   kind: 'duty',
   finding: quote,
   limit: 'none stated',
@@ -35,6 +36,7 @@ const finding = (section: string, quote: string, more: Partial<ScannedFinding> =
 });
 
 const join = (...findings: ScannedFinding[]) => joinFindings({ text, sections, findings });
+const quotesOf = (...found: ScannedFinding[]) => join(...found).flatMap(({ quotes }) => quotes);
 
 describe('joinFindings', () => {
   it('makes one finding of the same quotation in both sets, seen by two', () => {
@@ -50,7 +52,7 @@ describe('joinFindings', () => {
     );
     expect(joined).toHaveLength(1);
     expect(joined[0]).toMatchObject({ limit: 'unless it is wet', seenBy: ['s1', 's4'] });
-    expect(joined[0]?.alsoSaid?.finding).toBe('Sweep nightly.');
+    expect(joined[0]?.alsoSaid.map((each) => each.finding)).toStrictEqual(['Sweep nightly.']);
   });
 
   it('leaves quotations that only overlap as two, each a possible match of the other', () => {
@@ -69,7 +71,47 @@ describe('joinFindings', () => {
     expect(joined.map((each) => each.seenBy)).toStrictEqual([['s4'], ['s1']]);
   });
 
-  it('keeps apart two findings of one section, and findings of two kinds', () => {
+  it('makes one finding of what two scans of one section both found, seen by one section', () => {
+    const again = { scan: 2, finding: 'Give the cat food.' };
+    const joined = join(finding('s2', 'Feed the cat.'), finding('s2', 'feed the cat', again));
+    expect(joined).toHaveLength(1);
+    expect(joined[0]).toMatchObject({ seenBy: ['s2'], couldSee: 2 });
+    expect(joined[0]?.alsoSaid).toHaveLength(1);
+  });
+
+  it('keeps every wording where two scans of both sections saw one thing', () => {
+    const joined = join(
+      finding('s2', 'Feed the cat.', { finding: 'One.' }),
+      finding('s2', 'Feed the cat.', { finding: 'Two.', scan: 2 }),
+      finding('s3', 'Feed the cat.', { finding: 'Three.' }),
+      finding('s3', 'Feed the cat.', { finding: 'Four.', scan: 2 }),
+    );
+    expect(joined).toHaveLength(1);
+    expect(joined[0]?.seenBy).toStrictEqual(['s2', 's3']);
+    const said = [joined[0]?.finding, ...(joined[0]?.alsoSaid ?? []).map((each) => each.finding)];
+    expect(new Set(said)).toStrictEqual(new Set(['One.', 'Two.', 'Three.', 'Four.']));
+  });
+
+  it('keeps what only one of two scans found, in either order', () => {
+    const many = ['Sweep the floor each night', 'Lock the'].map((quote) => finding('s1', quote));
+    const few = [finding('s1', 'unless it is wet', { scan: 2 })];
+    const all = ['Sweep the floor each night', 'unless it is wet', 'Lock the'];
+    expect(new Set(quotesOf(...many, ...few))).toStrictEqual(new Set(all));
+    expect(new Set(quotesOf(...few, ...many))).toStrictEqual(new Set(all));
+  });
+
+  it('keeps two findings of one scan apart, though a second scan saw both', () => {
+    const joined = join(
+      finding('s2', 'Feed the cat.', { finding: 'Feed the cat.' }),
+      finding('s2', 'Feed the cat.', { finding: 'Buy fish at noon.' }),
+      finding('s2', 'Feed the cat.', { finding: 'Buy fish at noon!', scan: 2 }),
+      finding('s2', 'Feed the cat.', { finding: 'Feed the cat!', scan: 2 }),
+    );
+    expect(joined).toHaveLength(2);
+    expect(joined.map((each) => each.alsoSaid.length)).toStrictEqual([1, 1]);
+  });
+
+  it('keeps apart two findings of one scan, and findings of two kinds', () => {
     expect(join(finding('s2', 'Feed the cat.'), finding('s2', 'Feed the cat.'))).toHaveLength(2);
     expect(
       join(finding('s2', 'Feed the cat.'), finding('s3', 'Feed the cat.', { kind: 'fact' })),

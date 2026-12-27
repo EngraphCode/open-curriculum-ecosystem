@@ -31,16 +31,17 @@ every run.
 ## Which scan to choose
 
 - **Start with the default:** one scanner for each section, with all eight kinds in one brief.
-- **Eight scanners for each section,** one for each kind (`brief: 'one-kind'`), may find a little more. They cost
-  several times as much to run and give about twice as many findings to judge, more of them slightly wrong. We did not
-  find the gain large enough to make this the default. Choose it all the same where each lost point is costly to you.
-- **Where nothing important may be lost,** add a second reader of another kind: one stronger model that reads each
-  whole text. Two different readers miss different things, so together they hold more than either. Make it a run of its
-  own, in another folder: give `split` a `--size` as long as the longest text, and `scanner` the stronger model. The
-  kit does not join two runs. To see what each has and the other lacks, compare one with the other: `findings.txt` of
-  one run can be the `list` of the other, since each line opens with an id.
-- **Do not give a small model a long text whole.** It loses about half of what matters. And do not give one agent the
-  whole collection.
+- **Where a lost point matters, look twice.** Start the same scan a second time, as a new workflow, and give both
+  journals to `join`. Two runs of the same scan find partly different things, and the join keeps what either found. A
+  workflow that is resumed gives back its old answers, and is no second look.
+- **Where each lost point is costly,** scan also with one scanner for each section and each kind
+  (`brief: 'one-kind'`), and give that journal to `join` too. It costs more, and leaves many more findings to judge.
+- **A stronger model that reads each whole text** is another second look. It needs a run of its own, in another folder:
+  give `split` a `--size` as long as the longest text, and `scanner` the stronger model. The kit does not join two
+  runs, but it can hold one against the other: `findings.txt` of one run can be the `list` of the other. Both number
+  their findings from 1, so put a prefix before each id of the list.
+- **Do not give a small model a long text whole,** nor one agent the whole collection. The more an agent holds at once,
+  the more easily it passes over something, and nothing in its answer shows it.
 
 Whichever you choose, read what was missed on a few texts of your own before you rely on it. Step 6 lists it.
 
@@ -91,7 +92,7 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
    `subject` ends the sentence "The text is a section of ...", and `audience` the sentence "The findings are
    for ...". At most 12 agents work at once. For a large run, start several side by side: give each the same
    `parts`, such as 4, and its own `part`, from 1. `kinds: ['duty', 'harm']` looks only for those.
-   All the rest of a run is the same for both ways, and one run may join journals of both.
+   All the rest of a run is the same for both ways, and one join takes journals of both.
 
    Claude Code finds the four types of agent in the checkout that its session was started in. Where they are not
    there, `agentType` beside `model` and `effort` names another type to use, such as `corpus-mapper`, which also
@@ -103,15 +104,15 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
 
    - `join` is the mark of this join, and `files` the number of files. The next steps need both.
    - A scan here is one section looked through for one kind, so an agent with all the kinds makes eight of them.
-   - `notScanned` names the scans that brought nothing back, and those whose scanner did not read its section.
-     Each scanner copies the first words of its section, and the join looks for them there. Start the scan again
-     with that list as `only`, then join again with every journal. What such a scan found is kept until then.
-   - `nothingFoundIn` names the sections in which no brief found anything, and `emptyScans` counts for each brief
-     the scans that read their section and found nothing. Open such a section yourself before you take it for empty.
+   - `notScanned` names each section and kind that no scan came back for, or none that opened the section. Each
+     scanner copies the first words of its section, and the join looks for them there. A scan without them adds
+     nothing. Start the scan again with that list as `only`, then join again with every journal.
+   - The first words show that a scanner opened its section, and not that it read it to the end.
+   - `nothingFoundIn` names the sections in which no brief found anything, and `emptyScans` counts for each kind
+     the scans that opened their section and found nothing. Open such a section yourself before you take it for empty.
    - `notOfThisRun` names scans of sections that this run does not have: a journal of another run was named.
-
-   Where a pair was scanned twice, the last scan that read its section counts, in the order in which the journals
-   are named, even where it is empty and the first was not.
+   - `scannedAgain` counts the pairs of a section and a kind that more than one scan looked through. What each of
+     them found is kept, in whatever order the journals are named, and an empty scan takes nothing away.
 
    Each join numbers the findings afresh. So after a join that brought anything new, start again all that follows
    it: `settle` and `check` refuse the results of another join.
@@ -139,7 +140,8 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
    `unknown_items` and
    `gaps_with_no_verdict` name what went wrong. Then
    `pnpm agent-tools:concept-extraction check --out RUN <journal>` names each id that no finding has,
-   and each file of findings that no comparer came back from.
+   and each file of findings that no comparer came back from. `nothingNamedIn` names the files whose comparer answered
+   and named nothing.
 
    With `skip: ['lacking']` it looks only for what the findings hold of the list, and starts no judge.
 
@@ -161,8 +163,11 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
    ```
 
    Then `pnpm agent-tools:concept-extraction settle --out RUN <journal>` puts the findings back into the verdicts,
-   in `settled.md`. That page also names what a reader named and no judge settled, the files that were lost, and
-   the texts that were never scanned.
+   in `settled.md`. That page also names what a reader named and no judge settled, the files that got no answer, those
+   whose reader named nothing, and the texts that were never scanned.
+
+   An answer from a reader, a judge or a comparer shows only that the file was handed out and an answer came. Nothing
+   shows that the file was read to its end, or opened. Where one of them names nothing, open its file yourself.
 
 6. **Score,** if you want it. Each entry of `texts` is the work of one judge: names of texts, with spaces between.
 
@@ -220,7 +225,13 @@ After a change:
 - Try the brief on texts that it was not written from. On its own texts it only shows that it finds what you already
   knew.
 
-## What is not settled
+## What was tried, and what is not settled
+
+The default brief is close to one that was compared with others, and not word for word the same.
+
+The code was tried once with a model, before the join kept what every scan of a section found: one decision record in
+eight sections, scanned with Haiku at medium effort. The check on the first words took all eight sections as opened, and the words of every quotation stood in the
+text. The try did not test what was missed.
 
 These defaults of the kit are not settled: the size of a section, the second set of sections, the eight briefs and
 the size of a file for a reader. The scanner's model and effort in the call above are the default way to scan. Those of
@@ -232,12 +243,15 @@ the concepts of `settled.md` against each other yourself.
 
 ## What the joiner does
 
-Two findings, one from each set, are one where they are of one kind and quote the same words at the same place. Both wordings are
-kept, and the one that states a limit comes first. Quotations that only overlap are not joined, since one sentence
-can hold two duties: each finding names those that it may match, for the reader. Two findings of one section are
-never joined. Each finding says how many of the sections that could see it did, and whether its quotation is in the
-text, altered (with the words that it adds and those that it leaves out) or missing. Line wraps, comment marks,
-dashes, quotation marks and end punctuation make no difference.
+Two findings are one where they are of one kind and quote the same words at the same place, and come from the two sets
+of sections or from two scans of one section. Every wording is kept, and the one that states a limit comes first.
+Quotations that only overlap are not joined, since one sentence can hold two duties: each finding names those that it
+may match, for the reader. Two findings of one scan are never joined.
+
+Each finding says how many of the sections that could see it did. That counts sections and not scans: what two scans
+of one section found is seen by one. It also says whether its quotation is in the text, altered (with the words that
+it adds and those that it leaves out) or missing. Line wraps, comment marks, dashes, quotation marks and end
+punctuation make no difference.
 
 ## What a run leaves in its folder
 

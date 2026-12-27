@@ -49,20 +49,23 @@ const partsOfKind = ({ appliesWhen, changedLater }: Wording): readonly string[] 
   ...(changedLater === undefined ? [] : [`changed later: ${flat(changedLater)}`]),
 ];
 
-/** The other section's wording, where two saw the finding and put it differently. */
-function otherWording({ alsoSaid, ...one }: NamedFinding): readonly string[] {
-  const said = (wording: Wording & Pick<NamedFinding, 'finding' | 'limit' | 'steps'>): string =>
-    [
-      `${flat(wording.finding)} (limit: ${flat(wording.limit)})`,
-      ...stepsOf(wording.steps),
-      ...partsOfKind(wording),
-    ].join('; ');
-  return alsoSaid === null || said(alsoSaid) === said(one)
-    ? []
-    : [`also worded: ${said(alsoSaid)}`];
+type FullWording = Wording & Pick<NamedFinding, 'finding' | 'limit' | 'steps'>;
+
+const said = (wording: FullWording): string =>
+  [
+    `${flat(wording.finding)} (limit: ${flat(wording.limit)})`,
+    ...stepsOf(wording.steps),
+    ...partsOfKind(wording),
+  ].join('; ');
+
+/** The wordings of the other scans that found it, each one once, where they differ. */
+function otherWordings({ alsoSaid, ...one }: NamedFinding): readonly string[] {
+  return [...new Set(alsoSaid.map(said))]
+    .filter((wording) => wording !== said(one))
+    .map((wording) => `also worded: ${wording}`);
 }
 
-/** One finding on one line, with its other wording where two sections saw it. */
+/** One finding on one line, with its other wordings where more than one scan found it. */
 export function findingLine(one: NamedFinding): string {
   const quoted = one.quotes.map((quote) => `«${flat(quote)}»`).join(' + ');
   return [
@@ -77,7 +80,7 @@ export function findingLine(one: NamedFinding): string {
     `${seen(one)}, ${quotationNote(one)}`,
     `quoted: ${quoted}`,
     ...(one.mayMatch.length === 0 ? [] : [`may match: ${one.mayMatch.join(', ')}`]),
-    ...otherWording(one),
+    ...otherWordings(one),
   ].join(' | ');
 }
 

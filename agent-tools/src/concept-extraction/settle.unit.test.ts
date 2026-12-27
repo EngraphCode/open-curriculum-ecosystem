@@ -18,13 +18,13 @@ const finding = (id: string): NamedFinding => ({
   leftOut: [],
   firstLine: 1,
   lastLine: 1,
-  alsoSaid: null,
+  alsoSaid: [],
   mayMatch: [],
 });
 
 const settled = settle({
   findings: ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D10', 'D11'].map(finding),
-  files: ['r001', 'r002'],
+  files: ['r001', 'r002', 'r003'],
   refused: ['leaflet: this is not plain text'],
   read: [
     {
@@ -38,6 +38,7 @@ const settled = settle({
         { ids: ['D7', 'D8'], closeness: 'near' },
       ],
     },
+    { files: 'r003', doubts: [], same: [] },
   ],
   judged: [
     {
@@ -91,9 +92,15 @@ describe('settle', () => {
     expect(under('Texts that were never scanned')).toContain('leaflet');
   });
 
-  it('names the files that no reader or no judge came back from', () => {
-    expect(under('Files that no reader read')).toContain('r002');
-    expect(under('Files that no judge settled')).toContain('r002');
+  it('names the files that no reader or no judge answered for', () => {
+    expect(under('Files with no answer from a reader')).toMatch(/r002/);
+    expect(under('Files with no answer from a reader')).not.toContain('r003');
+    expect(under('Files with no answer from a judge')).toContain('r002');
+  });
+
+  it('names a file whose reader answered with nothing, and does not call it read', () => {
+    expect(under('Files whose reader named nothing')).toContain('r003');
+    expect(under('Files whose reader named nothing')).not.toContain('r001');
   });
 
   it('sets apart what a person decides and what was dropped, and names an id that is no finding', () => {

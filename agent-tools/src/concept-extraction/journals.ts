@@ -116,12 +116,14 @@ export function scansIn(results: readonly unknown[]): readonly Scan[] {
 
 type RawFinding = Scan['findings'][number];
 
-function asScanned(section: string, kind: string, raw: RawFinding): ScannedFinding {
+function asScanned(
+  from: Pick<ScannedFinding, 'section' | 'kind' | 'scan'>,
+  raw: RawFinding,
+): ScannedFinding {
   const { finding, limit, lead_in: leadIn, quotes, steps } = raw;
   const { applies_when: appliesWhen, changed_later: changedLater } = raw;
   return {
-    section,
-    kind,
+    ...from,
     finding,
     limit,
     leadIn,
@@ -132,9 +134,12 @@ function asScanned(section: string, kind: string, raw: RawFinding): ScannedFindi
   };
 }
 
-/** The findings of one scan, in the form that the join takes. */
-export function findingsOf({ section, kind, findings }: Scan): readonly ScannedFinding[] {
-  return findings.map((raw) => asScanned(section, kind, raw));
+/** The findings of one scan, in the form that the join takes. `scan` tells it from the others. */
+export function findingsOf(
+  { section, kind, findings }: Scan,
+  scan: number,
+): readonly ScannedFinding[] {
+  return findings.map((raw) => asScanned({ section, kind, scan }, raw));
 }
 
 /** What the judges settled. */
@@ -155,6 +160,8 @@ export interface Compared {
   readonly unknown: readonly string[];
   /** The files of findings that no comparer came back from. */
   readonly notCompared: readonly string[];
+  /** The files whose comparer answered and named nothing. It may not have opened them. */
+  readonly nothingNamedIn: readonly string[];
 }
 
 /** Hold the results of the comparers against the findings and the files of a run. */
@@ -173,5 +180,8 @@ export function comparedIn(
     idsNamed: named.size,
     unknown: [...named].filter((id) => !known.has(id)),
     notCompared: run.files.filter((file) => !back.has(file)),
+    nothingNamedIn: compared
+      .filter(({ held, lacking }) => held.length + lacking.length === 0)
+      .map(({ files }) => files),
   };
 }

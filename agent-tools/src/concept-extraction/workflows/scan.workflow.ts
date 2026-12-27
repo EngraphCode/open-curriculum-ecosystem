@@ -34,7 +34,7 @@ interface ScanTotals {
   readonly scanners: number;
   /**
    * The pairs of a section and a brief whose scanner did not come back, as `only` takes them. Only
-   * the join sees who did not read.
+   * the join sees who did not open the section.
    */
   readonly failed: readonly string[];
 }

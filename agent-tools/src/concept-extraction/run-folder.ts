@@ -149,7 +149,9 @@ export function writeJoin(input: {
     texts.map(({ name, text }) => {
       const sections = manifest.sections.filter((section) => section.text === name);
       const own = new Set(sections.map(({ id }) => id));
-      const findings = counted.filter(({ section }) => own.has(section)).flatMap(findingsOf);
+      const findings = counted.flatMap((scan, i) =>
+        own.has(scan.section) ? findingsOf(scan, i) : [],
+      );
       return { name, findings: joinFindings({ text, sections, findings }) };
     }),
   );

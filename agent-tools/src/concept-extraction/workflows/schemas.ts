@@ -45,7 +45,7 @@ const findingsOf = ({ extra }: Kind): Schema =>
   });
 
 /**
- * The result of a scan for one kind. `first_words` shows that the scanner read the section: a
+ * The result of a scan for one kind. `first_words` shows that the scanner opened the section, and not that it read to the end: a
  * workflow opens no files, so the join checks it. The section and the kind can only be the ones that
  * were asked for.
  */

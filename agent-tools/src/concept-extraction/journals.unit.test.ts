@@ -36,7 +36,7 @@ describe('scansIn', () => {
       's001 harm',
       's002 duty',
     ]);
-    expect(scans.flatMap(findingsOf)).toMatchObject([
+    expect(scans.flatMap((each) => findingsOf(each, 1))).toMatchObject([
       { section: 's001', kind: 'duty', finding: 'Sweep.', appliesWhen: 'always' },
     ]);
     expect(scans[1]?.first_words).toBe('Sweep. Then');
@@ -59,6 +59,17 @@ describe('comparedIn', () => {
     expect(comparedIn([compared], run)).toMatchObject({
       unknown: ['D0008', 'D0009'],
       notCompared: ['r002'],
+    });
+  });
+
+  it('names a file whose comparer answered with nothing', () => {
+    const empty = {
+      type: 'result',
+      result: { join: 'aaaa', files: 'r002', held: [], lacking: [] },
+    };
+    expect(comparedIn([empty], run)).toMatchObject({
+      notCompared: ['r001'],
+      nothingNamedIn: ['r002'],
     });
   });
 
