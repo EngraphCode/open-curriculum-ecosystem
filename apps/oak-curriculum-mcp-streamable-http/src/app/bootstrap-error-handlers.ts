@@ -1,5 +1,6 @@
 /**
- * Error handler middleware registration — Sentry + enriched error logger.
+ * Error handler middleware registration — Sentry, enriched error logger, and
+ * the last error handler, which answers.
  *
  * @remarks Extracted from bootstrap-helpers.ts to stay within max-lines.
  * Follows the same pattern as bootstrap-security.ts, oauth-and-caching-setup.ts.
@@ -10,6 +11,7 @@ import { normalizeError, type Logger } from '@oaknational/logger';
 
 import { createEnrichedErrorLogger } from '../logging/index.js';
 import type { HttpObservability } from '../observability/http-observability.js';
+import { lastErrorHandler } from './last-error-handler.js';
 
 /**
  * Sentry Express error handler registration function.
@@ -27,6 +29,8 @@ export type SentryExpressErrorHandlerSetup = (app: Express) => void;
  * 1. `setupSentryErrorHandler(app)` — Sentry-native request context
  *    enrichment (registered first so it captures before our logger)
  * 2. `createEnrichedErrorLogger` — structured logging + correlation
+ * 3. `lastErrorHandler` — answers the client and passes nothing on, so the
+ *    logger is the one place that writes an error
  *
  * The Sentry handler is wrapped in try-catch: if it throws during
  * registration, the app must still start with our error logger intact.
@@ -55,6 +59,7 @@ export function setupErrorHandlers(
       });
     }
   }
-  // Ordering is load-bearing: Sentry captures first, then enriched logger runs
-  app.use(createEnrichedErrorLogger(log, observability));
+  // Ordering is load-bearing: Sentry captures first, then the enriched
+  // logger runs, and the last handler answers.
+  app.use(createEnrichedErrorLogger(log, observability), lastErrorHandler);
 }

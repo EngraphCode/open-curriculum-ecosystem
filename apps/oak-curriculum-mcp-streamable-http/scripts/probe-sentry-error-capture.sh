@@ -30,11 +30,12 @@
 #   - Different deployment: pass --base-url=<url>.
 #   - Two probe targets:
 #       * --target=malformed-json (default): POST malformed JSON to
-#         /mcp; relies on body-parser SyntaxError reaching the error
-#         handler chain. Empirically captured under issue
+#         /mcp; relies on the parse failure (BodyParseError, from
+#         src/app/json-body-parser.ts) reaching the error handler
+#         chain. Empirically captured under issue
 #         OAK-OPEN-CURRICULUM-MCP-6 on 2026-04-26 — proves the error
-#         pipe is wired but the stack trace shows third-party frames
-#         only (raw-body / body-parser).
+#         pipe is wired but the stack trace shows the parser's frames
+#         only (json-body-parser / raw-body / body-parser).
 #       * --target=test-error: POST /test-error with shared-secret
 #         auth and selectable mode (handled / unhandled / rejected).
 #         Throws from APPLICATION code, so the resulting stack trace
@@ -225,8 +226,8 @@ Verification (run after waiting ~60-120 seconds for Sentry ingestion):
        "src/test-error/test-error-route.ts" with line/column AND
        rendered source-line context — proves source-code upload
        and TS-source symbolication on the current release.
-   [ ] (target=malformed-json) Stack trace shows third-party
-       frames only (raw-body / body-parser); use --target=test-error
+   [ ] (target=malformed-json) Stack trace shows the parser's
+       frames only (json-body-parser / raw-body / body-parser); use --target=test-error
        to validate application-source symbolication.
 
 If --target=malformed-json shows no issue event after 2 minutes:
