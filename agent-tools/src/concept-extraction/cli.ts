@@ -27,13 +27,15 @@ split   Cut the texts named into overlapping sections, and write them into the f
           --size <characters>       The most that a section may hold (default ${SECTION_SIZE}).
 join    Join the findings in the scan workflows' journals named, and write them into the folder
         for the readers. Prints the totals, the mark of this join, the scans that are still to be
-        done, and the sections in which nothing was found.
+        done, the scans that did not open their section, and the sections in which nothing was
+        found.
           --read-size <characters>  The most that a file of findings may hold (default ${READ_SIZE}).
 settle  Put the findings back into the verdicts of the judges in the judge workflow's journal named,
         which give ids alone, and write settled.md into the folder.
 check   Name each id in the compare workflow's journal named that no finding has, and each file of
         findings that no comparer came back from. Ends with 1 if there is one of either,
-        or no comparison at all.
+        or no comparison at all. It also lists, as nothingNamedIn, the files whose comparer
+        answered and named nothing, and this alone does not make it end with 1.
 
 settle and check refuse a journal whose results are on the findings of another join.
 
