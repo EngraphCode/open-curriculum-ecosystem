@@ -95,7 +95,8 @@ At each check-in read the date in the name of a live coordination branch: past 7
 `coordination-fold` whether it folds now.
 
 **As the Lead** you hold no lane, and your duties are in `roles.md` §Coordinator, **Variants**. You
-start agents only for your own records, your Practice Core edits and measuring what no lane owns:
+start agents only for your own records, your Practice Core edits, your corrections to
+`commit-and-push` and measuring what no lane owns:
 other work goes to a lane. Before a Coordinator closes, review its closeout critically and sign it
 off.
 
@@ -126,9 +127,10 @@ refuses them to subagents; an agent who did not write your words reads them firs
 - **Where.** Edit in a worktree a delegate cut, never in the shared checkout. Your handoff record,
   which git does not track, stays on this computer's disk, in
   `.agent/state/collaboration/handoffs/`, where your successor reads it.
-- **Landing.** A delegate runs `pnpm portability:fix` over a Practice Core edit, commits and pushes
-  it and your checkpoint records, carries the pull request, and changes none of your words: a mend
-  comes back to you.
+- **Landing.** A delegate runs `pnpm portability:fix` over a Practice Core edit, and
+  `pnpm skills:generate` over a correction to `commit-and-push`, commits and pushes it and your
+  checkpoint records, carries the pull request, and changes none of your words: a mend comes back
+  to you.
 - **Deleting or renaming** a Practice Core file goes to the owner, or to a solo session with their
   permission.
 

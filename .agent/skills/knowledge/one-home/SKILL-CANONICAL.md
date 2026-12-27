@@ -13,7 +13,7 @@ description: "Cut a file that steers agents (rules, rulings, notes, memory, copi
   handover, a memory note, a list kept "in brief", a copy generated or
   mirrored from another file.
 - **Not for**: knowledge, research, code or data, which are conserved
-  (`graduate`, and the rule on conserving by default); the learning
+  (`graduate`, under its Conservation Invariant); the learning
   loop's own surfaces (field notes, patterns), which
   have a home and a procedure; a rule already in its one home, which is
   edited there. Whatever text you correct, "A text that is no longer true"
