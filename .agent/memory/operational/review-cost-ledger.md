@@ -12,11 +12,10 @@ merge_class: mostly-append-register
 
 The record the review cost gate is calibrated against (`agent-tools review-cost`,
 landed 2026-09-12 in PR #141 after PR #139 ran seven settlement pushes against a
-declared budget of two). The gate's weights are an experiment, not a constant:
-every session's wrap runs `review-cost survey --since <session start>` and appends
-one row per pull request the session touched, with the seat's reading of where
-the loop should have stopped and whether the gate's verdict agreed. The owner
-corrects the readings; the weights (`DEFAULT_POLICY` in
+declared budget of two). No session adds rows any longer (2026-12-27): where a
+review went on too long, the session says so in the field notes. The rows below
+give the seat's reading of where each loop should have stopped and whether the
+gate's verdict agreed. The weights (`DEFAULT_POLICY` in
 `agent-tools/src/review-cost/cost.ts`) change only against this ledger, and every
 change is a row in the changes table below. Post-merge reviews and comments are
 in the survey's count — the recording GitHub holds is read at survey time, never
