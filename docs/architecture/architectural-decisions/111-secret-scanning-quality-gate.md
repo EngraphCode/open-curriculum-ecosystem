@@ -64,9 +64,11 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
   that the base does not have; on a push, those since the commit that `main` was
   at. The job fails when the scan finds a secret or meets an error, when it cannot
   tell which commits are new or is given none, and in a shallow clone. On a push
-  it also reads the last 50 merges of `main`, so that a push whose run did not
-  start, or whose scan did not succeed, is read by the pushes after it. A run on
-  `main` whose scan did not succeed is still run again until it does.
+  it also reads the last 50 commits on `main`'s own line, so that a push whose run
+  did not start, or whose scan did not succeed, is read by the pushes after it. A
+  run on `main` whose scan met an error is still run again until it succeeds. One
+  that found a secret is not:
+  [what to do then](../../operations/troubleshooting.md#the-secret-scan-finds-a-secret).
 - Scan what is staged in the pre-commit Husky hook, before it is in a commit, where a
   secret is easily taken out. The scan reads the index git commits from, that of
   `git commit <path>` and `git commit -a` included. A finding, a scan error or a

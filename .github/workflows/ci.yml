@@ -77,8 +77,8 @@ jobs:
   # Secret scan of the new commits, each two-parent merge's own changes included; a
   # merge of three or more parents is refused. On a pull request the new commits
   # are those of the checked-out merge that its base does not have; on a push,
-  # those since the commit that the branch was at, and those of the last 50 merges
-  # too, so that a push whose run did not start or did not succeed is read by the
+  # those since the commit that the branch was at, and the last 50 commits on the
+  # branch's own line too, so that a push whose run did not start or did not succeed is read by the
   # pushes after it. The history before them is not
   # read again: `pnpm secrets:scan` does that by hand (ADR-111). The scan is the
   # push hook's, so a commit that no hook has read is read here. Its script needs
@@ -124,14 +124,14 @@ jobs:
           BEFORE: ${{ github.event.before }}
           QUEUE_BASE: ${{ github.event.merge_group.base_sha }}
         run: |
-          merges=''
+          reach=''
           case "$EVENT" in
             pull_request) base='HEAD^1' ;;
-            push) base="$BEFORE" merges=50 ;;
+            push) base="$BEFORE" reach=50 ;;
             merge_group) base="$QUEUE_BASE" ;;
             *) base='' ;;
           esac
-          sh agent-tools/src/secret-scan/scan-new-commits.sh /usr/local/bin/gitleaks "$base" "$merges"
+          sh agent-tools/src/secret-scan/scan-new-commits.sh /usr/local/bin/gitleaks "$base" "$reach"
 
   # Cold-cache install gate: performs the network install on a changed
   # lockfile and saves the pnpm store cache, so the jobs that depend on it

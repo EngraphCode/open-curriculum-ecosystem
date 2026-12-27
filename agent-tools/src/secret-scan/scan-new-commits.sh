@@ -1,10 +1,10 @@
 #!/usr/bin/env sh
 # The secret scan of the commits that CI is given, with git and gitleaks alone.
 #
-#   sh scan-new-commits.sh <gitleaks> <base> [<merges>]
+#   sh scan-new-commits.sh <gitleaks> <base> [<reach>]
 #
 # It scans the commits of HEAD that <base> does not have, each two-parent
-# merge's own changes included. With <merges> it starts that many first-parent
+# merge's own changes included. With <reach> it starts that many first-parent
 # commits before HEAD, if <base> is newer, so that a push also reads what
 # earlier pushes brought whose run did not start or did not succeed. It refuses whatever would leave a commit unread:
 # a shallow clone, a base that git cannot resolve, a range with no commit, and a
@@ -32,9 +32,17 @@ head="$(git rev-parse --verify HEAD)"
   refuse 'The secret scan was given no commit to read.'
 
 if [ -n "${3:-}" ]; then
-  # The first commit of all, where the branch is shorter than that.
-  earlier="$(git rev-list --first-parent --max-count="$(($3 + 1))" "$head" | tail -n 1)"
-  if git merge-base --is-ancestor "$earlier" "$base"; then base="$earlier"; fi
+  line="$(git rev-list --first-parent --max-count="$(($3 + 1))" "$head")" ||
+    refuse 'The secret scan cannot tell which commits came before.'
+  # The last one listed: the first commit of all, where the branch is shorter than that.
+  earlier="$(echo "$line" | tail -n 1)"
+  older=0
+  git merge-base --is-ancestor "$earlier" "$base" || older=$?
+  case "$older" in
+    0) base="$earlier" ;;
+    1) ;; # <base> is the older
+    *) refuse 'The secret scan cannot tell which commits came before.' ;;
+  esac
 fi
 range="$base..$head"
 wide="$(git rev-list --min-parents=3 --abbrev-commit --abbrev=9 "$range")"
