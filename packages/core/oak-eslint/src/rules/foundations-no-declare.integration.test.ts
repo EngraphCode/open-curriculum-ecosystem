@@ -1,6 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
-import { foundationsBlocks, reportsOf } from '../configs/test-helpers/foundations-fixture.js';
+import {
+  foundationsBlocks,
+  loadFoundationsRules,
+  reportsOf,
+  RULES_LOAD_LIMIT_MS,
+} from '../configs/test-helpers/foundations-fixture.js';
 import { lintFixture } from '../configs/test-helpers/lint-fixture.js';
 
 /** No file of the foundations declares a value it does not define. */
@@ -12,6 +17,8 @@ function reports(code: string, folder = 'parts', file = 'a/index.ts') {
   const { messages } = lintFixture(foundationsBlocks(folder), `\n${code}`, file);
   return reportsOf('foundations-no-declare', messages);
 }
+
+beforeAll(loadFoundationsRules, RULES_LOAD_LIMIT_MS);
 
 describe('foundations-no-declare', () => {
   it.each([

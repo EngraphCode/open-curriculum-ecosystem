@@ -1,7 +1,12 @@
 import globals from 'globals';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
-import { foundationsBlocks, refusals } from './test-helpers/foundations-fixture.js';
+import {
+  foundationsBlocks,
+  loadFoundationsRules,
+  refusals,
+  RULES_LOAD_LIMIT_MS,
+} from './test-helpers/foundations-fixture.js';
 
 /**
  * Each bare global name a source file of the foundations may not read is
@@ -35,6 +40,8 @@ const NAMES_FROM_THE_HOST = [...Object.keys(globals.node), 'globalThis'];
 function refusalsInParts(code: string) {
   return refusals(foundationsBlocks('parts'), 'a/index.ts', code);
 }
+
+beforeAll(loadFoundationsRules, RULES_LOAD_LIMIT_MS);
 
 describe('a name a source file of the foundations may not read', () => {
   it.each(LANGUAGE_NAMES_NOT_FROM_THE_ARGUMENTS)(
