@@ -375,7 +375,7 @@
           "pattern": "gh <write to a closed repository>",
           "match": "gh-closed-write",
           "concept": "closed-repository-write",
-          "citation": "AGENTS.md",
+          "citation": ".agent/skills/inter-practice-collaboration/references/upstream-repository.md",
           "reappraisal": "This command would write to a repository that this clone closes for writes, because its surfaces belong to somebody else. To write to this clone's own repository, name it, `--repo <owner>/<name>`, or run `pnpm agent-tools merge-bot pull-request <verb>` (open, comment, reply, resolve, ready, close, request-review). Where the command names no repository, `gh` can take the closed one from the clone's remotes, so name the one you mean. A listed read of it passes here, such as `gh pr view <n> --repo <owner>/<name>`; the page cited below says who may read there. A write there is the owner's to allow: report what you would have written, and go on with the rest. The human engineer lifts it, in `.github/closed-repositories.json` at the clone's primary checkout."
         },
         {
