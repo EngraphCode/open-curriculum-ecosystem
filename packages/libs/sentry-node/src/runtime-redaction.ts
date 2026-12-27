@@ -1,4 +1,4 @@
-import type { Breadcrumb, Exception, NodeOptions, RequestEventData } from '@sentry/node';
+import type { Breadcrumb, Exception, NodeOptions, RequestEventData, User } from '@sentry/node';
 import {
   REDACTED_VALUE,
   redactJsonObject,
@@ -7,6 +7,7 @@ import {
   redactUnknownValue,
 } from '@oaknational/observability';
 import { typeSafeEntries, typeSafeKeys } from '@oaknational/type-helpers';
+import { redactTags, redactUser, type SentryEventTags } from './runtime-redaction-scope.js';
 
 type SentryErrorEvent = Parameters<NonNullable<NodeOptions['beforeSend']>>[0];
 type SentryLogPayload = Parameters<NonNullable<NodeOptions['beforeSendLog']>>[0];
@@ -34,7 +35,9 @@ interface RedactableEventFields {
   readonly logentry?: SentryEventLogEntry;
   readonly message?: string;
   readonly request?: RequestEventData;
+  readonly tags?: SentryEventTags;
   readonly transaction?: string;
+  readonly user?: User;
 }
 
 /** The redacted counterpart of {@link RedactableEventFields}, spread back over the event. */
@@ -46,7 +49,9 @@ interface RedactedEventFields {
   readonly logentry?: SentryEventLogEntry;
   readonly message?: string;
   readonly request?: RequestEventData;
+  readonly tags?: SentryEventTags;
   readonly transaction?: string;
+  readonly user?: User;
 }
 
 function redactQueryString(
@@ -171,7 +176,9 @@ function redactCommonEventFields(event: RedactableEventFields): RedactedEventFie
     logentry,
     message: event.message ? redactText(event.message) : undefined,
     request,
+    tags: redactTags(event.tags),
     transaction: event.transaction ? redactText(event.transaction) : undefined,
+    user: redactUser(event.user),
   };
 }
 

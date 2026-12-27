@@ -9,6 +9,7 @@
 
 import { typeSafeEntries } from '@oaknational/type-helpers';
 import { isCookieAttributeKey } from './redaction-cookie-keys.js';
+import { redactEmailLikeValues } from './redaction-email.js';
 import { redactFormEncodedString } from './redaction-form.js';
 import { redactUrlString } from './redaction-url.js';
 import type { JsonObject, JsonValue } from './types.js';
@@ -111,7 +112,7 @@ function redactEmbeddedCredentials(value: string): string {
     );
 }
 
-function redactString(value: string): string {
+function redactCredentials(value: string): string {
   const redactedUrl = redactUrlString(value, {
     normaliseKey,
     redactedQueryKeys: REDACTED_QUERY_KEYS,
@@ -129,6 +130,11 @@ function redactString(value: string): string {
   }
 
   return redactEmbeddedCredentials(redactedUrl);
+}
+
+/** Credentials go first, so that a URL is parsed before an address in it is replaced. */
+function redactString(value: string): string {
+  return redactEmailLikeValues(redactCredentials(value));
 }
 
 function redactScalarForKey(key: string | undefined, value: string): string {
@@ -153,7 +159,7 @@ function redactObject(value: JsonObject): JsonObject {
   const redacted: Record<string, JsonValue> = {};
 
   for (const [key, entry] of typeSafeEntries(value)) {
-    redacted[key] = redactTelemetryValue(entry, key);
+    redacted[redactEmailLikeValues(key)] = redactTelemetryValue(entry, key);
   }
 
   return redacted;
