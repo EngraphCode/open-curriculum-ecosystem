@@ -44,7 +44,9 @@ a judgement. The page below makes them visible; it does not make them.
                 <the smallest difference that would change the decision>?
    Arms:        the one thing varied, its levels, and why the decision
                 turns on it; everything else the same in every arm.
-                One arm is run twice, unchanged, as the control
+                One arm is run twice, unchanged, as the control, or a
+                line here says why that noise does not matter to the
+                decision
    Cases:       which cases, how many, and why they are fair ones (none
                 was used to build the design); every case goes through
                 every arm
@@ -52,10 +54,9 @@ a judgement. The page below makes them visible; it does not make them.
                 separates good from bad on cases already known
    Size:        the working that shows this many cases can show that
                 difference
-   Analysis:    the one comparison, with its range; which result means which
-                action; what counts as no answer
-   Spend:       the cost in tokens and money, the scoring as a part of its
-                own, and the ceiling
+   Analysis:    the one comparison; which result means which action; what
+                counts as no answer
+   Spend:       the cost in tokens and money, scoring included, and the ceiling
    Verdict:     yours: run or do not run, and the weakest field above
    Signed:      by whom, as step 4 says, and when
    ```
@@ -74,11 +75,9 @@ a judgement. The page below makes them visible; it does not make them.
      than six of those, even all one way, show nothing. If the cases do
      not exist, do not run: decide by judgement and say so.
    - Could a plain second run give the same gain? Two runs of one thing
-     differ too, and two looks find more than one. So one arm is run twice,
-     unchanged, and a difference between arms, or a gain from joining them,
-     counts only where it goes beyond what that second run gives. Without
-     it, you would credit the change with what chance or a second look did.
-     The second run is on the page from the start, and is no rerun.
+     differ, and two looks find more than one. The control shows by how
+     much: a gain from joining arms counts only beyond it. It is part of
+     the design, and no rerun.
    - Is the answer worth the spend, against what the same spend would
      build?
    - Is this the smallest run that answers the question?
@@ -110,22 +109,19 @@ a judgement. The page below makes them visible; it does not make them.
      looks like a finding even where chance made it. Get the range by drawing
      the cases again, and never the points within a case, which hang together.
      Where the range of a difference holds nought, say "no difference shown",
-     and neither that one is better nor that they are the same. The line on
-     the page answers "do we switch", and not "which is better".
-   - **Know the scorer's own noise.** A scorer can judge one answer two ways.
-     Have it judge some cases twice, unknown to it: a difference no larger
-     than its own disagreement shows nothing.
+     and neither that one is better nor that they are the same.
+   - **Know the scorer's own noise.** Where a person or a model scores, plan
+     on the page to have some cases judged twice, unknown to them, and report
+     the disagreement beside the difference.
    - **Look into a perfect score before you believe it.** First look for a
      leak: did an arm see the answers? If not, the measure is full: it can show
      nothing better, and does not say that nothing was missed.
    - **Read each thing that was missed, and not only how many.** Two arms with
      one score can miss different things, one sort of thing can be missing from
-     every arm, and it may be the one that matters. When somebody whom we
-     instructed goes wrong, look first at what we told them.
-   - **Ask what the arms hold together before you choose one.** Keep the result
-     of each case, and not only the totals, and a program can work out
-     every combination at no further cost. The best answer may be two arms
-     joined, and not a winner.
+     every arm, and it may be the one that matters.
+   - **See what the arms hold together.** Keep each case's result, so that a
+     program can work out the combinations. Unless the page named the joining
+     as its comparison, it is an observation, and needs a new page.
    - **Try a mend that came from the misses on fresh cases,** as a new page.
      On the cases it was made from it nearly always looks good.
 
