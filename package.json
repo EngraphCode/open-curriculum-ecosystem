@@ -32,7 +32,7 @@
     "test:widget:ui": "turbo run --continue test:widget:ui",
     "test:widget:a11y": "turbo run --continue test:widget:a11y",
     "test:all": "turbo run --continue test test:widget test:e2e test:ui test:a11y test:widget:ui test:widget:a11y",
-    "agent-tools:build": "pnpm --filter @oaknational/agent-tools build",
+    "agent-tools:build": "turbo run build --filter=@oaknational/agent-tools --cache=local:rw --output-logs=errors-only",
     "agent-tools:lint": "pnpm -C agent-tools run lint",
     "agent-tools:test": "pnpm -C agent-tools run test",
     "agent-tools:test:e2e": "pnpm -C agent-tools run test:e2e",

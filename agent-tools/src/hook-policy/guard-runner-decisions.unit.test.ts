@@ -134,8 +134,8 @@ describe('decideMissingGuardArtifact', () => {
     });
   });
 
-  // `pnpm agent-tools:build` builds one workspace, and fails when a package it
-  // imports is not built; the turbo form builds those first.
+  // The turbo form builds the packages the guard imports first, and `--force=true`
+  // makes it build anew, where `pnpm agent-tools:build` may restore a cached build.
   it('repairs with a build that also builds what the guard imports', () => {
     expect(GUARD_REPAIR_STEPS).toContain(
       'pnpm exec turbo run build --force=true --filter=@oaknational/agent-tools',

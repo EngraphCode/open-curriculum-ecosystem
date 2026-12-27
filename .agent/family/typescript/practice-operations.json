@@ -1,7 +1,7 @@
 {
   "family": "typescript",
   "scripts": {
-    "agent-tools:build": "pnpm --filter {scope}/agent-tools build",
+    "agent-tools:build": "turbo run build --filter={scope}/agent-tools --cache=local:rw --output-logs=errors-only",
     "agent-tools:gate-slot": "pnpm --fail-if-no-match --filter {scope}/agent-tools gate-slot",
     "agent-tools:prevent-accidental-major-version": "pnpm --fail-if-no-match --filter {scope}/agent-tools prevent-accidental-major-version",
     "agent-tools:repo-check": "pnpm --fail-if-no-match --filter {scope}/agent-tools repo-check",
