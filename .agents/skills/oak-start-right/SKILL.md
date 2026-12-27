@@ -195,7 +195,7 @@ Run `git status --short`, then `git log --oneline --decorate -5`.
 - **Who the human is:** `git config user.name`, `git config user.email` and `gh auth status`, a call
   each, never memory. Read [human-and-host](../../../.agent/skills/start-right/references/human-and-host.md) if they name
   nobody, name a bot or disagree; and, for the host's health, before you run a build, a test or a gate
-  yourself or start several agents, or when a run is slow or dying.
+  yourself or start several agents, or when a run is slow or dying or the computer is hot or loud.
 - **What the human engineer points at is a sign of the goal, not the task.** Your first message gives
   the goal, the size, the decision or word that it serves, what is in and out with the reason, and what
   will show that it is finished. If one is missing, settle it before you start. Walk all that is in
