@@ -48,9 +48,9 @@ rule:written-out-of-turn a plan:Rule ;
   plan:meansState plan:named , plan:written , plan:live , plan:yielded ;
   sh:severity sh:Violation .
 [] a owl:Axiom ; owl:annotatedSource rule:written-out-of-turn ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:named ;
-  plan:meansStateBecause "A plan before it that is only named has not had its turn. One in any other state has, a stopped one too." .
+  plan:meansStateBecause "A plan before it that is only named has not had its turn, neither to be written nor to be begun. One that was stopped has." .
 [] a owl:Axiom ; owl:annotatedSource rule:written-out-of-turn ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:written ;
-  plan:meansStateBecause "A plan is written in full only when it is the next one." .
+  plan:meansStateBecause "A plan is written in full only when it is the next one. One that is only written has not begun, and so the plans after it do not begin." .
 [] a owl:Axiom ; owl:annotatedSource rule:written-out-of-turn ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
   plan:meansStateBecause "A plan is begun only when it is the next one." .
 [] a owl:Axiom ; owl:annotatedSource rule:written-out-of-turn ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;

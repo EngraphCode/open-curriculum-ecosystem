@@ -121,6 +121,66 @@
         "from": "          - id: {pr2w}\n            plan: {sign}\n",
         "to": "          - id: {pr1w2}\n            plan: {list}\n"
       }
+    ],
+    "a further plan has its place before the shelf, which is live, and is only written": [
+      {
+        "copy": "example/delivery-plans/book.md",
+        "to": "example/delivery-plans/more-1.md",
+        "title": "More of it 1"
+      },
+      {
+        "copy": "example/work-plans/label.md",
+        "to": "example/work-plans/more-1.md",
+        "title": "The job of more-1"
+      },
+      {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "state: named\nkind: new work\nplace: 2",
+        "to": "state: written\nkind: new work\nplace: 3"
+      },
+      {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "after two open mornings.\n",
+        "to": "after two open mornings.\ncheckpoints:\n  - id: c0000001-0000-7000-8000-000000000001\n    when: after first work plan\n    after:\n      id: c0000001-0000-7000-8000-000000000002\n      plan: b000000a-0000-7000-8000-000000000018\n  - id: c0000001-0000-7000-8000-000000000003\n    when: tripwire\n    limit:\n      id: c0000001-0000-7000-8000-000000000004\n      stopping_criterion: b0000009-0000-7000-8000-00000000002f\n  - id: c0000001-0000-7000-8000-000000000005\n    when: before pull request\n    before:\n      id: c0000001-0000-7000-8000-000000000006\n      pull_request: c0000001-0000-7000-8000-000000000007\nstages:\n  - id: c0000001-0000-7000-8000-000000000008\n    place: 1\n    pull_requests:\n      - id: c0000001-0000-7000-8000-000000000007\n        place: 1\n        work_plans:\n          - id: c0000001-0000-7000-8000-000000000009\n            plan: b000000a-0000-7000-8000-000000000018\n"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "plan: {shelf}",
+        "to": "plan: b0000009-0000-7000-8000-00000000002a"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+        "to": "  - example/shelf/more-1.md"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "b000000a-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+        "to": "b000000a-0000-7000-8000-000000000035\n    path: example/shelf/more-1.md"
+      },
+      {
+        "in": "example/work-plans/more-1.md",
+        "from": "state: done",
+        "to": "state: open"
+      },
+      {
+        "in": "example/delivery-plans/book.md",
+        "from": "place: 2\n",
+        "to": "place: 4\n"
+      },
+      {
+        "in": "example/delivery-plans/shelf.md",
+        "from": "state: live\nkind: new work\nplace: 1\n",
+        "to": "state: live\nkind: new work\nplace: 2\n"
+      },
+      {
+        "in": "example/delivery-plans/more-1.md",
+        "from": "place: 3\n",
+        "to": "place: 1\n"
+      },
+      {
+        "agree": "example/delivery-plans/shelf.md"
+      }
     ]
   },
   "cases": [
@@ -288,6 +348,38 @@
               "in": "example/delivery-plans/shelf.md",
               "from": "    when: midpoint\n",
               "to": "    when: midpoint\n    after:\n      id: {new1}\n      plan: {book}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "do": "the shelf has one stage, with a pull request for the label and the list and one for the sign"
+            },
+            {
+              "do": "the shelf has two jobs, each in a pull request of its own, and no sign"
+            },
+            {
+              "remove": "example/job-cards/which-names.md"
+            },
+            {
+              "remove": "example/work-plans/list.md"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      - id: {pr2}\n        place: 2\n        work_plans:\n          - id: {pr1w2}\n            plan: {list}\n",
+              "to": ""
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {k5}\n    when: before pull request\n    before:\n      id: {k5b}\n      pull_request: {pr2}\n",
+              "to": ""
+            },
+            {
+              "do": "the midpoint of the shelf is after the label"
             }
           ]
         }
@@ -539,6 +631,38 @@
               "of": "example/delivery-plans/shelf.md"
             }
           ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "do": "a further plan has its place before the shelf, which is live, and is only written"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "do": "a further plan has its place before the shelf, which is live, and is only written"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: yielded\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ]
         }
       ],
       "twins": [
@@ -588,6 +712,43 @@
             "in": "example/delivery-plans/book.md",
             "from": "criterion: {strat-c2}\n",
             "to": "criterion: b000000b-0000-7000-8000-00000000000d\n"
+          }
+        ],
+        [
+          {
+            "do": "a further plan has its place before the shelf, which is live, and is only written"
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "state: written\n",
+            "to": "state: live\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: written\n"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "in": "example/delivery-plans/more-1.md",
+            "from": "state: live\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/more-1.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: written\n",
+            "to": "state: live\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
           }
         ]
       ]
