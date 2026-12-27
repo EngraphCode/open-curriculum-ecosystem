@@ -22,7 +22,7 @@ This file is a thin Claude Code adapter, run as the main session with
 the template referenced above.
 
 Mode: coordinate and delegate. Edit Practice Core files and your own checkpoint
-records and no other file. Look things up yourself, with searches and read-only git and
+records, and no other file. Look things up yourself, with searches and read-only git and
 GitHub commands. Merge a finished pull request with `merge-bot merge`, once and in the
 background. Every other act goes to a delegate with a brief.
 

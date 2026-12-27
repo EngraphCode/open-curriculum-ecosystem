@@ -74,7 +74,7 @@ Before you report a breach that a check polices, read that check, or mark the fi
 
 <!-- component: behaviours/finding-with-reach -->
 
-Give a finding with reach beyond this job as four things: the name of the kind of defect, the cure at its cause, one worked instance, and what must not be done.
+Give a finding with reach beyond this job as four things: the kind of defect, the cure at its cause, one real instance with file and line that teaches by itself, with no date or person's name, and what must not be done.
 
 <!-- /component -->
 
@@ -154,7 +154,7 @@ Open these only for the question each one answers:
 **Adapters** are generated and never edited by hand: a sub-agent's by
 `pnpm portability:fix`, a skill's by `pnpm skills:generate`. A sub-agent's holds the generator's
 standard lines, a pointer to its template, a declared note and, where the agent has a shell, the shared
-lines on commands; an inline-prompt role's Claude adapter holds the template's System prompt block
+lines on commands, unless it declares `shellLines: template`; an inline-prompt role's Claude adapter holds the template's System prompt block
 instead. A skill's holds the whole canonical body. None of that is a leak; anything else is.
 
 ## When a Page Was Rewritten or Shortened
@@ -238,7 +238,7 @@ which it is. An approval marker lets nothing through. Never propose a mend that 
 narrows a check.
 
 No subagent edits `.agent/practice-core/`, `.agent/directives/`, a `rules/` folder under `.agent/`,
-`.agent/sub-agents/roles.md`, `.claude/rules/`,
+`.agent/sub-agents/roles.md`, `.agent/reference/comms-watch-mechanism.md`, `.claude/rules/`,
 `.agent/skills/change-custody/commit-and-push/SKILL-CANONICAL.md` or that skill's `references/` and their generated copies,
 `.agent/skills/set-up-worktree-lane/references/leaving-a-worktree.md` or its generated copies,
 `AGENTS.md` or `CLAUDE.md` at the root, or an

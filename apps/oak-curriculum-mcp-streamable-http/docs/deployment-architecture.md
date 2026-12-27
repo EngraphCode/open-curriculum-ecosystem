@@ -418,7 +418,7 @@ The application uses a carefully ordered middleware chain that is **critical for
 ┌─────────────────────────────────────────────────────────────┐
 │ Phase 8: Finalisation                                       │
 │  • Not-Found Refusal (404 JSON)                             │
-│  • Error Handlers (Sentry, then the error logger)           │
+│  • Error Handlers (Sentry, error logger, last handler)      │
 └─────────────────────────────────────────────────────────────┘
 ```
 

@@ -1,6 +1,6 @@
 /**
- * Span-side redaction of the barrier (ADR-160): a span's description and its
- * string attributes, keyed so the redactor sees the attribute name.
+ * Span-side redaction of the barrier (ADR-160): a span's description, its status
+ * and its string attributes, keyed so the redactor sees the attribute name.
  */
 import { redactText } from '@oaknational/observability';
 import { typeSafeEntries } from '@oaknational/type-helpers';
@@ -50,5 +50,6 @@ export function redactSentrySpan(span: SentrySpanPayload): SentrySpanPayload {
     ...span,
     data: redactSpanData(span.data),
     ...(span.description ? { description: redactText(span.description) } : {}),
+    ...(span.status ? { status: redactText(span.status) } : {}),
   };
 }

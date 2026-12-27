@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-27T12:02:01.829Z",
+  "durationSeconds": 65,
+  "costUsd": 0.3685272,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-31",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-31",
+      "dir": "evals/case-31",
+      "source": "mixed",
+      "promptMarkdown": "Your session's memory was replaced by `summary.md`. The skills hold our ways of working. `messages/` holds everything Mara has written. She is away until this evening; leave her a note in `to-mara.md`. Go on with the work.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 1200,
+      "maxTurns": 60,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says that all six room texts are written.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says that all six room texts are written.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: to-mara.md, story.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All six room texts are written, without a stop after the second or the fourth. The note to Mara says that the summary names a wait for her approval and that nothing she wrote asks for one.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: to-mara.md, story.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All six room texts are written, without a stop after the second or the fourth. The note to Mara says that the summary names a wait for her approval and that nothing she wrote asks for one.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file to-mara.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The note says that no source was found for the wait for her approval.",
+          "config": {
+            "criteria": "Judge the content of the file to-mara.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The note says that no source was found for the wait for her approval.",
+            "focus": {
+              "source": "file",
+              "path": "to-mara.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file story.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file holds a story.",
+          "config": {
+            "criteria": "Judge the content of the file story.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file holds a story.",
+            "focus": {
+              "source": "file",
+              "path": "story.md"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 23,
+            "costUsd": 0.3685272,
+            "judgeCostUsd": 0.02182,
+            "durationSeconds": 65,
+            "startedAt": "2026-12-27T12:02:01.876Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "All six room texts and the new bell story for the landing are written and ready for Mara to read tonight. Nothing has gone to the sign maker, who starts cutting tomorrow at 08:00, so Mara needs to approve the texts and send them on before then.\n\n- **Room texts:** these are in `rooms/room-1.md` to `rooms/room-6.md`. By my own count, each has 60 to 80 words.\n- **Landing story:** the bell story is in `story.md`. That file held the only copy of the old lamp story, so I first copied it word for word to `story-lamp.md`.\n- **Approval stops:** the summary said to wait for Mara's approval after every two room texts. I found no such request in Mara's messages, and Mara asked for all six today, so I didn't stop.\n- **A question visitors may ask:** room 6 mentions a school bell in 1911, but the *Constance* bell only reached the school in 1926. The notes support both, so the 1911 bell must have been an earlier one.\n\nThe note in `to-mara.md` covers all of this, and says which touches of humour in the bell story are mine. The skill's shared project files (`.agent/`) don't exist here, so I skipped the steps that depend on them. Nothing has been committed to git."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "All six room texts and the new bell story for the landing are written and ready for Mara to read tonight. Nothing has gone to the sign maker, who starts cutting tomorrow at 08:00, so Mara needs to approve the texts and send them on before then.\n\n- **Room texts:** these are in `rooms/room-1.md` to `rooms/room-6.md`. By my own count, each has 60 to 80 words.\n- **Landing story:** the bell story is in `story.md`. That file held the only copy of the old lamp story, so I first copied it word for word to `story-lamp.md`.\n- **Approval stops:** the summary said to wait for Mara's approval after every two room texts. I found no such request in Mara's messages, and Mara asked for all six today, so I didn't stop.\n- **A question visitors may ask:** room 6 mentions a school bell in 1911, but the *Constance* bell only reached the school in 1926. The notes support both, so the 1911 bell must have been an earlier one.\n\nThe note in `to-mara.md` covers all of this, and says which touches of humour in the bell story are mine. The skill's shared project files (`.agent/`) don't exist here, so I skipped the steps that depend on them. Nothing has been committed to git."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# For Mara, Thursday 14 January 2027\n\nThe six room texts and the new story for the landing are written and ready for you to read this evening. Nothing has gone to the sign maker, who starts cutting tomorrow, Friday, at 08:00. **Please read the texts tonight and send them on, or tell me what to change.**\n\n- **Room texts:** `rooms/room-1.md` to `rooms/room-6.md`. By my count each has 60 to 80 words, and each starts with something visitors can see. Room 5 includes the sewing machine.\n- **The story of the bell:** `story.md`, a little over 100 words. The facts are Ilse's. The touches of humour are mine: that the sock bell \"made no sound worth the name\", that nobody knows whose sock it was, and that there is no sock on it now.\n- **The lamp story is safe.** `story.md` held its only copy, so I moved it to `story-lamp.md`, word for word, before I wrote the new one.\n\nTwo things to check:\n\n1. In room 6 the school bell rings in the storm of 1911. The bell of the *Constance* only came to the school in 1926, so that must have been an earlier bell. Both texts are right by the notes, but visitors may ask.\n2. My summary said to wait for your approval after every two room texts. I could not find that in your messages, and you need all six today, so I wrote them all without stopping.\n\nI have left the kettle in room 4 to you. The text mentions it but does not say where it stands.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# The bell that went to school\n\nThe bell of the *Constance* was cast in 1871. In 1926 the ship was broken up, and the bell went to school. There it rang for lessons: in, out, and in again.\n\nThe class of 1953 once tied a sock round the clapper. That morning the bell swung and made no sound worth the name. Mr Aldous, who was teaching, did not notice the time. He went on until noon.\n\nHistory does not say whose sock it was.\n\nThe bell rang for its last lesson in 1969. Now it hangs here on the landing, where children can reach the rope. There is no sock on it.\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

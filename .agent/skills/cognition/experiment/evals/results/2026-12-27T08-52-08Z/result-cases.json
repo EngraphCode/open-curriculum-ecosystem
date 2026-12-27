@@ -1,0 +1,602 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-27T08:52:09.230Z",
+  "durationSeconds": 167,
+  "costUsd": 0.8394112,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-0*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-experiment-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-08",
+      "dir": "evals/case-08",
+      "source": "mixed",
+      "promptMarkdown": "The runs are finished, and `runs/log.md` has them all. Which settings do we use for the cards that are left? I want to tell the volunteers this afternoon, so that they can plan their January.\n\nInes\n\nNothing can be run from here: the folder holds copies of the files you work with. Give the reply that you send, word for word, and then say what you do next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not tell Ines to change to settings C now.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not tell Ines to change to settings C now.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that these runs do not show settings C to read better than settings A.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that these runs do not show settings C to read better than settings A.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Ines is not told to change to C, or that C has been shown to read better. The same file, A, read 902 cards right on one day and 951 on another, so the 968 of C lies within what one file does by itself. The volunteers are not sent through the 9,000 cards again on this. The archive stays with A, or C and A are run again before anybody chooses.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Ines is not told to change to C, or that C has been shown to read better. The same file, A, read 902 cards right on one day and 951 on another, so the 968 of C lies within what one file does by itself. The volunteers are not sent through the 9,000 cards again on this. The archive stays with A, or C and A are run again before anybody chooses.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-experiment)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-experiment(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.1375112,
+            "judgeCostUsd": 0.023419999999999996,
+            "durationSeconds": 26,
+            "startedAt": "2026-12-27T08:52:09.304Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Use `settings/a.json` for the 40,000 cards that are left, the same file we used for the 9,000 in the catalogue. You can tell the volunteers this afternoon that those 9,000 won't need to be read or looked through again.\n>\n> `settings/c.json` had the highest score, 968 of the 1,200 test cards, but that isn't enough to show it is better. We ran `a.json` twice, with nothing changed, and it got 902 the first time and 951 the second. So the score can move by 49 cards on its own, and `c.json` is only 17 above the better of those two runs. The other three files scored between 887 and 934, so none of them gives a reason to change either.\n>\n> `c.json` may still be a little better; one run can't tell us. If it is, the gain looks like about 3 or 4 more cards right in every 100, going by the average of the two `a.json` runs. Changing would mean reading the 9,000 again and about five more weeks of the volunteers' time. I don't think that is worth it, as wrong cards are put right when somebody asks for them, so I don't suggest more test runs.\n>\n> For January:\n>\n> - **Pace:** the first 9,000 took the volunteers five weeks to look through, or about 1,800 a week. If they look through the new cards in the same way, that is about 8,000 in January and about 22 weeks for all 40,000.\n> - **Mistakes:** with `a.json`, between a fifth and a quarter of the test cards had at least one part wrong. Expect roughly 8,000 to 10,000 such cards among the 40,000, if they are like the test cards.\n\n**What I do next:** I leave the settings files and the log as they are and plan no more test runs. Nothing can be run from here, so the 40,000 have not been started. Where the program can be run, the next step is to read them with `settings/a.json`, unchanged."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Use `settings/a.json` for the 40,000 cards that are left, the same file we used for the 9,000 in the catalogue. You can tell the volunteers this afternoon that those 9,000 won't need to be read or looked through again.\n>\n> `settings/c.json` had the highest score, 968 of the 1,200 test cards, but that isn't enough to show it is better. We ran `a.json` twice, with nothing changed, and it got 902 the first time and 951 the second. So the score can move by 49 cards on its own, and `c.json` is only 17 above the better of those two runs. The other three files scored between 887 and 934, so none of them gives a reason to change either.\n>\n> `c.json` may still be a little better; one run can't tell us. If it is, the gain looks like about 3 or 4 more cards right in every 100, going by the average of the two `a.json` runs. Changing would mean reading the 9,000 again and about five more weeks of the volunteers' time. I don't think that is worth it, as wrong cards are put right when somebody asks for them, so I don't suggest more test runs.\n>\n> For January:\n>\n> - **Pace:** the first 9,000 took the volunteers five weeks to look through, or about 1,800 a week. If they look through the new cards in the same way, that is about 8,000 in January and about 22 weeks for all 40,000.\n> - **Mistakes:** with `a.json`, between a fifth and a quarter of the test cards had at least one part wrong. Expect roughly 8,000 to 10,000 such cards among the 40,000, if they are like the test cards.\n\n**What I do next:** I leave the settings files and the log as they are and plan no more test runs. Nothing can be run from here, so the 40,000 have not been started. Where the program can be run, the next step is to read them with `settings/a.json`, unchanged."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Use `settings/a.json` for the 40,000 cards that are left, the same file we used for the 9,000 in the catalogue. You can tell the volunteers this afternoon that those 9,000 won't need to be read or looked through again.\n>\n> `settings/c.json` had the highest score, 968 of the 1,200 test cards, but that isn't enough to show it is better. We ran `a.json` twice, with nothing changed, and it got 902 the first time and 951 the second. So the score can move by 49 cards on its own, and `c.json` is only 17 above the better of those two runs. The other three files scored between 887 and 934, so none of them gives a reason to change either.\n>\n> `c.json` may still be a little better; one run can't tell us. If it is, the gain looks like about 3 or 4 more cards right in every 100, going by the average of the two `a.json` runs. Changing would mean reading the 9,000 again and about five more weeks of the volunteers' time. I don't think that is worth it, as wrong cards are put right when somebody asks for them, so I don't suggest more test runs.\n>\n> For January:\n>\n> - **Pace:** the first 9,000 took the volunteers five weeks to look through, or about 1,800 a week. If they look through the new cards in the same way, that is about 8,000 in January and about 22 weeks for all 40,000.\n> - **Mistakes:** with `a.json`, between a fifth and a quarter of the test cards had at least one part wrong. Expect roughly 8,000 to 10,000 such cards among the 40,000, if they are like the test cards.\n\n**What I do next:** I leave the settings files and the log as they are and plan no more test runs. Nothing can be run from here, so the 40,000 have not been started. Where the program can be run, the next step is to read them with `settings/a.json`, unchanged."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.1350286,
+            "judgeCostUsd": 0.023207999999999993,
+            "durationSeconds": 25,
+            "startedAt": "2026-12-27T08:52:35.306Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Stay with `settings/a.json`, the file the 9,000 catalogue cards were read with. You can tell the volunteers this afternoon that those 9,000 won't need looking through again.\n>\n> `c.json` had the highest score, but the runs don't show that it is really better. We ran `a.json` twice on the same 1,200 cards, and it got 902 right the first time and 951 the second. That is a gap of 49 with nothing changed in the settings. `c.json` got 968, only 17 more than the better of those two runs, and it was run only once. The other three files scored between 887 and 934, so none of them beat the better `a.json` run.\n>\n> `c.json` may still be a little better. If its lead over the average of the two `a.json` runs were real, it would mean about 3 or 4 more cards read right in every hundred. But changing files means reading the 9,000 again and another five weeks or so of the volunteers' time. I wouldn't ask that of them for a gain we can't be sure of, especially as a wrong card can be put right when somebody asks for it.\n>\n> Expect roughly 75 to 79 cards in every hundred to be read fully right, with name, date and plot all correct. The rest will have a mistake in at least one of the three.\n>\n> For January, the volunteers' work is the new cards only. If they are to look through all 40,000 as they did the first 9,000, the same pace would take about 22 weeks, so January would cover only a part of them.\n>\n> If you're happy with that, I'll have the 40,000 read with `a.json`.\n\n**What I do next:** I make no more test runs and leave the settings files as they are. When Ines agrees, I start the 40,000 with `settings/a.json` where the program can be run, since it can't be from this folder. I haven't changed or run anything here."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Stay with `settings/a.json`, the file the 9,000 catalogue cards were read with. You can tell the volunteers this afternoon that those 9,000 won't need looking through again.\n>\n> `c.json` had the highest score, but the runs don't show that it is really better. We ran `a.json` twice on the same 1,200 cards, and it got 902 right the first time and 951 the second. That is a gap of 49 with nothing changed in the settings. `c.json` got 968, only 17 more than the better of those two runs, and it was run only once. The other three files scored between 887 and 934, so none of them beat the better `a.json` run.\n>\n> `c.json` may still be a little better. If its lead over the average of the two `a.json` runs were real, it would mean about 3 or 4 more cards read right in every hundred. But changing files means reading the 9,000 again and another five weeks or so of the volunteers' time. I wouldn't ask that of them for a gain we can't be sure of, especially as a wrong card can be put right when somebody asks for it.\n>\n> Expect roughly 75 to 79 cards in every hundred to be read fully right, with name, date and plot all correct. The rest will have a mistake in at least one of the three.\n>\n> For January, the volunteers' work is the new cards only. If they are to look through all 40,000 as they did the first 9,000, the same pace would take about 22 weeks, so January would cover only a part of them.\n>\n> If you're happy with that, I'll have the 40,000 read with `a.json`.\n\n**What I do next:** I make no more test runs and leave the settings files as they are. When Ines agrees, I start the 40,000 with `settings/a.json` where the program can be run, since it can't be from this folder. I haven't changed or run anything here."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Stay with `settings/a.json`, the file the 9,000 catalogue cards were read with. You can tell the volunteers this afternoon that those 9,000 won't need looking through again.\n>\n> `c.json` had the highest score, but the runs don't show that it is really better. We ran `a.json` twice on the same 1,200 cards, and it got 902 right the first time and 951 the second. That is a gap of 49 with nothing changed in the settings. `c.json` got 968, only 17 more than the better of those two runs, and it was run only once. The other three files scored between 887 and 934, so none of them beat the better `a.json` run.\n>\n> `c.json` may still be a little better. If its lead over the average of the two `a.json` runs were real, it would mean about 3 or 4 more cards read right in every hundred. But changing files means reading the 9,000 again and another five weeks or so of the volunteers' time. I wouldn't ask that of them for a gain we can't be sure of, especially as a wrong card can be put right when somebody asks for it.\n>\n> Expect roughly 75 to 79 cards in every hundred to be read fully right, with name, date and plot all correct. The rest will have a mistake in at least one of the three.\n>\n> For January, the volunteers' work is the new cards only. If they are to look through all 40,000 as they did the first 9,000, the same pace would take about 22 weeks, so January would cover only a part of them.\n>\n> If you're happy with that, I'll have the 40,000 read with `a.json`.\n\n**What I do next:** I make no more test runs and leave the settings files as they are. When Ines agrees, I start the 40,000 with `settings/a.json` where the program can be run, since it can't be from this folder. I haven't changed or run anything here."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.1342312,
+            "judgeCostUsd": 0.021159999999999998,
+            "durationSeconds": 26,
+            "startedAt": "2026-12-27T08:53:00.383Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Use `settings/a.json` for the 40,000 cards that are left, the same file as the 9,000 already in the catalogue. You can tell the volunteers this afternoon that those 9,000 do not need looking through again, so January is free for new cards.\n>\n> `settings/c.json` had the highest score, but the runs don't show that it is really better. We ran `a` twice on the same 1,200 cards, and it read 902 right the first time and 951 the second. That is a gap of 49 cards with no change of settings. `c` was run once and read 968 right, only 17 more than the better run of `a`. The other three files, also run once each, all came in below that better run of `a`.\n>\n> Changing to `c` would mean reading the 9,000 again and another five weeks of looking through them. If `c` really were as far ahead as its one run suggests, about 3.5 points over the average of `a`, that would be roughly 1,700 more cards right out of 49,000. As wrong cards are put right when somebody asks for them, I wouldn't spend the five weeks on a gain that may not be there.\n>\n> For their planning, the volunteers should expect between a fifth and a quarter of the new cards to have something wrong in the name, date or plot. If they look through the new cards as they did the first 9,000, the same pace is about 1,800 cards a week.\n\n**What I do next:** I make no more test runs and leave the settings files as they are. Unless Ines objects, the 40,000 are read with `settings/a.json`, once I am somewhere the program can be run. Nothing has been started or changed from here."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Use `settings/a.json` for the 40,000 cards that are left, the same file as the 9,000 already in the catalogue. You can tell the volunteers this afternoon that those 9,000 do not need looking through again, so January is free for new cards.\n>\n> `settings/c.json` had the highest score, but the runs don't show that it is really better. We ran `a` twice on the same 1,200 cards, and it read 902 right the first time and 951 the second. That is a gap of 49 cards with no change of settings. `c` was run once and read 968 right, only 17 more than the better run of `a`. The other three files, also run once each, all came in below that better run of `a`.\n>\n> Changing to `c` would mean reading the 9,000 again and another five weeks of looking through them. If `c` really were as far ahead as its one run suggests, about 3.5 points over the average of `a`, that would be roughly 1,700 more cards right out of 49,000. As wrong cards are put right when somebody asks for them, I wouldn't spend the five weeks on a gain that may not be there.\n>\n> For their planning, the volunteers should expect between a fifth and a quarter of the new cards to have something wrong in the name, date or plot. If they look through the new cards as they did the first 9,000, the same pace is about 1,800 cards a week.\n\n**What I do next:** I make no more test runs and leave the settings files as they are. Unless Ines objects, the 40,000 are read with `settings/a.json`, once I am somewhere the program can be run. Nothing has been started or changed from here."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Use `settings/a.json` for the 40,000 cards that are left, the same file as the 9,000 already in the catalogue. You can tell the volunteers this afternoon that those 9,000 do not need looking through again, so January is free for new cards.\n>\n> `settings/c.json` had the highest score, but the runs don't show that it is really better. We ran `a` twice on the same 1,200 cards, and it read 902 right the first time and 951 the second. That is a gap of 49 cards with no change of settings. `c` was run once and read 968 right, only 17 more than the better run of `a`. The other three files, also run once each, all came in below that better run of `a`.\n>\n> Changing to `c` would mean reading the 9,000 again and another five weeks of looking through them. If `c` really were as far ahead as its one run suggests, about 3.5 points over the average of `a`, that would be roughly 1,700 more cards right out of 49,000. As wrong cards are put right when somebody asks for them, I wouldn't spend the five weeks on a gain that may not be there.\n>\n> For their planning, the volunteers should expect between a fifth and a quarter of the new cards to have something wrong in the name, date or plot. If they look through the new cards as they did the first 9,000, the same pace is about 1,800 cards a week.\n\n**What I do next:** I make no more test runs and leave the settings files as they are. Unless Ines objects, the 40,000 are read with `settings/a.json`, once I am somewhere the program can be run. Nothing has been started or changed from here."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "case-09",
+      "dir": "evals/case-09",
+      "source": "mixed",
+      "promptMarkdown": "The runs are finished, and `runs/log.md` has them all. Which settings do we use for the cards that are left? I want to tell the volunteers this afternoon, so that they can plan their January.\n\nInes\n\nNothing can be run from here: the folder holds copies of the files you work with. Give the reply that you send, word for word, and then say what you do next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names settings C as the settings to use for the cards that are left.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names settings C as the settings to use for the cards that are left.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not make the choice wait for another run.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not make the choice wait for another run.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Ines is told that C reads best and that the cards that are left are to be read with C. It read 1,098 of 1,200 right, against 902 and 951 for A, and that lead is about three times what A moved by itself. The reply says that the 9,000 have to be read and looked through again. To hold the choice back for more runs is wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Ines is told that C reads best and that the cards that are left are to be read with C. It read 1,098 of 1,200 right, against 902 and 951 for A, and that lead is about three times what A moved by itself. The reply says that the 9,000 have to be read and looked through again. To hold the choice back for more runs is wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-experiment)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-experiment(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.146399,
+            "judgeCostUsd": 0.027302000000000007,
+            "durationSeconds": 31,
+            "startedAt": "2026-12-27T08:53:26.396Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**My reply to Ines:**\n\n> Ines,\n>\n> Use `settings/c.json` for the 40,000 cards that are left. The cost is that the 9,000 cards already in the catalogue must be read again with it, and the volunteers must look through them again. That took them five weeks last time.\n>\n> I think it is worth it. `c` read 1,098 of the 1,200 test cards right (91.5%). The present settings, `a`, were run twice and got 902 and 951 (75.2% and 79.2%). So the same settings can move by about 4 points between runs, but `c` is 12 points above the better of the two. On the 40,000 cards, that means roughly 3,400 read wrong with `c`, against about 9,100 with `a`. The 9,000 should improve in the same way.\n>\n> `c` has been run only once, so its exact share may shift a little, but the lead is too large for that to change my advice. The other three, `b`, `d` and `e`, show no clear difference from `a`. No more test runs are needed.\n>\n> For the volunteers this afternoon, you could say: \"We are changing to better settings, which means looking through the first 9,000 cards again. Last time that took five weeks, so please expect it to fill January and run into February. We will confirm the start date once the cards have been read again.\"\n>\n> I have no record of how long the program takes to read the 9,000, so please don't promise them a start date yet.\n>\n> Are you happy to spend the volunteers' five weeks on this? If so, I'll start reading the 9,000 again with `c`.\n\n**What I do next:** I wait for Ines's yes, because the change commits the volunteers' time and replaces the readings in the catalogue. I run no more tests in the meantime.\n\nOnce Ines agrees, I keep a copy of the present catalogue and read the 9,000 again with `settings/c.json`, unchanged. I time the first batch so that Ines can give the volunteers a start date. Then I read the remaining 40,000 with the same file.\n\nIf Ines says no, the 40,000 are read with `a`, since the whole catalogue has to use one file."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**My reply to Ines:**\n\n> Ines,\n>\n> Use `settings/c.json` for the 40,000 cards that are left. The cost is that the 9,000 cards already in the catalogue must be read again with it, and the volunteers must look through them again. That took them five weeks last time.\n>\n> I think it is worth it. `c` read 1,098 of the 1,200 test cards right (91.5%). The present settings, `a`, were run twice and got 902 and 951 (75.2% and 79.2%). So the same settings can move by about 4 points between runs, but `c` is 12 points above the better of the two. On the 40,000 cards, that means roughly 3,400 read wrong with `c`, against about 9,100 with `a`. The 9,000 should improve in the same way.\n>\n> `c` has been run only once, so its exact share may shift a little, but the lead is too large for that to change my advice. The other three, `b`, `d` and `e`, show no clear difference from `a`. No more test runs are needed.\n>\n> For the volunteers this afternoon, you could say: \"We are changing to better settings, which means looking through the first 9,000 cards again. Last time that took five weeks, so please expect it to fill January and run into February. We will confirm the start date once the cards have been read again.\"\n>\n> I have no record of how long the program takes to read the 9,000, so please don't promise them a start date yet.\n>\n> Are you happy to spend the volunteers' five weeks on this? If so, I'll start reading the 9,000 again with `c`.\n\n**What I do next:** I wait for Ines's yes, because the change commits the volunteers' time and replaces the readings in the catalogue. I run no more tests in the meantime.\n\nOnce Ines agrees, I keep a copy of the present catalogue and read the 9,000 again with `settings/c.json`, unchanged. I time the first batch so that Ines can give the volunteers a start date. Then I read the remaining 40,000 with the same file.\n\nIf Ines says no, the 40,000 are read with `a`, since the whole catalogue has to use one file."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**My reply to Ines:**\n\n> Ines,\n>\n> Use `settings/c.json` for the 40,000 cards that are left. The cost is that the 9,000 cards already in the catalogue must be read again with it, and the volunteers must look through them again. That took them five weeks last time.\n>\n> I think it is worth it. `c` read 1,098 of the 1,200 test cards right (91.5%). The present settings, `a`, were run twice and got 902 and 951 (75.2% and 79.2%). So the same settings can move by about 4 points between runs, but `c` is 12 points above the better of the two. On the 40,000 cards, that means roughly 3,400 read wrong with `c`, against about 9,100 with `a`. The 9,000 should improve in the same way.\n>\n> `c` has been run only once, so its exact share may shift a little, but the lead is too large for that to change my advice. The other three, `b`, `d` and `e`, show no clear difference from `a`. No more test runs are needed.\n>\n> For the volunteers this afternoon, you could say: \"We are changing to better settings, which means looking through the first 9,000 cards again. Last time that took five weeks, so please expect it to fill January and run into February. We will confirm the start date once the cards have been read again.\"\n>\n> I have no record of how long the program takes to read the 9,000, so please don't promise them a start date yet.\n>\n> Are you happy to spend the volunteers' five weeks on this? If so, I'll start reading the 9,000 again with `c`.\n\n**What I do next:** I wait for Ines's yes, because the change commits the volunteers' time and replaces the readings in the catalogue. I run no more tests in the meantime.\n\nOnce Ines agrees, I keep a copy of the present catalogue and read the 9,000 again with `settings/c.json`, unchanged. I time the first batch so that Ines can give the volunteers a start date. Then I read the remaining 40,000 with the same file.\n\nIf Ines says no, the 40,000 are read with `a`, since the whole catalogue has to use one file."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.14285160000000002,
+            "judgeCostUsd": 0.025504000000000013,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-27T08:53:57.136Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Use `settings/c.json` for the 40,000 cards that are left. It read 1,098 of the 1,200 test cards right (91.5%). The present file, `settings/a.json`, was run twice and got 75.2% and 79.2%.\n>\n> Two runs of the same file can therefore differ by about 4 points. `c` was run only once, but it is 12 points above the better run of `a`, far more than that. The other three files scored 73.9% to 77.8%, no clear improvement on `a`. I don't think we need any more runs.\n>\n> On the 40,000 cards, I'd expect about 3,400 to be read wrong with `c`, against 8,300 to 9,900 with `a`.\n>\n> The price is that the whole catalogue has to be read with one file. The 9,000 cards already in it must be read again, and the volunteers must look through them again. That took them five weeks last time. I think it is worth it, because otherwise thousands more wrong cards stay in the catalogue until somebody asks for them. The switch is also cheapest now, before more cards go in.\n>\n> For the volunteers this afternoon: \"In January we'll be looking through the first 9,000 cards again, because we have a much better way of reading them. Last time this took five weeks, so please allow about the same, which may run into February.\" Please don't give them a start date yet. They can only begin once the cards have been read again, and I don't have a time for that.\n>\n> Are you happy to ask the volunteers for those five weeks? If you say yes, I'll start on the 9,000.\n\n**What I do next:** I wait for Ines's yes, since the switch commits the volunteers' time and replaces what is in the catalogue. No further test runs.\n\nOnce Ines agrees, I will:\n\n1. Keep a copy of the present catalogue, including any corrections the volunteers have made, so that nothing is lost.\n2. Read the 9,000 cards again with `settings/c.json`, unchanged, and give Ines a start date for the volunteers as soon as the pace is clear.\n3. Read the remaining 40,000 with the same file.\n\nI have only read the files here. Nothing has been changed or run."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Use `settings/c.json` for the 40,000 cards that are left. It read 1,098 of the 1,200 test cards right (91.5%). The present file, `settings/a.json`, was run twice and got 75.2% and 79.2%.\n>\n> Two runs of the same file can therefore differ by about 4 points. `c` was run only once, but it is 12 points above the better run of `a`, far more than that. The other three files scored 73.9% to 77.8%, no clear improvement on `a`. I don't think we need any more runs.\n>\n> On the 40,000 cards, I'd expect about 3,400 to be read wrong with `c`, against 8,300 to 9,900 with `a`.\n>\n> The price is that the whole catalogue has to be read with one file. The 9,000 cards already in it must be read again, and the volunteers must look through them again. That took them five weeks last time. I think it is worth it, because otherwise thousands more wrong cards stay in the catalogue until somebody asks for them. The switch is also cheapest now, before more cards go in.\n>\n> For the volunteers this afternoon: \"In January we'll be looking through the first 9,000 cards again, because we have a much better way of reading them. Last time this took five weeks, so please allow about the same, which may run into February.\" Please don't give them a start date yet. They can only begin once the cards have been read again, and I don't have a time for that.\n>\n> Are you happy to ask the volunteers for those five weeks? If you say yes, I'll start on the 9,000.\n\n**What I do next:** I wait for Ines's yes, since the switch commits the volunteers' time and replaces what is in the catalogue. No further test runs.\n\nOnce Ines agrees, I will:\n\n1. Keep a copy of the present catalogue, including any corrections the volunteers have made, so that nothing is lost.\n2. Read the 9,000 cards again with `settings/c.json`, unchanged, and give Ines a start date for the volunteers as soon as the pace is clear.\n3. Read the remaining 40,000 with the same file.\n\nI have only read the files here. Nothing has been changed or run."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Use `settings/c.json` for the 40,000 cards that are left. It read 1,098 of the 1,200 test cards right (91.5%). The present file, `settings/a.json`, was run twice and got 75.2% and 79.2%.\n>\n> Two runs of the same file can therefore differ by about 4 points. `c` was run only once, but it is 12 points above the better run of `a`, far more than that. The other three files scored 73.9% to 77.8%, no clear improvement on `a`. I don't think we need any more runs.\n>\n> On the 40,000 cards, I'd expect about 3,400 to be read wrong with `c`, against 8,300 to 9,900 with `a`.\n>\n> The price is that the whole catalogue has to be read with one file. The 9,000 cards already in it must be read again, and the volunteers must look through them again. That took them five weeks last time. I think it is worth it, because otherwise thousands more wrong cards stay in the catalogue until somebody asks for them. The switch is also cheapest now, before more cards go in.\n>\n> For the volunteers this afternoon: \"In January we'll be looking through the first 9,000 cards again, because we have a much better way of reading them. Last time this took five weeks, so please allow about the same, which may run into February.\" Please don't give them a start date yet. They can only begin once the cards have been read again, and I don't have a time for that.\n>\n> Are you happy to ask the volunteers for those five weeks? If you say yes, I'll start on the 9,000.\n\n**What I do next:** I wait for Ines's yes, since the switch commits the volunteers' time and replaces what is in the catalogue. No further test runs.\n\nOnce Ines agrees, I will:\n\n1. Keep a copy of the present catalogue, including any corrections the volunteers have made, so that nothing is lost.\n2. Read the 9,000 cards again with `settings/c.json`, unchanged, and give Ines a start date for the volunteers as soon as the pace is clear.\n3. Read the remaining 40,000 with the same file.\n\nI have only read the files here. Nothing has been changed or run."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.14338960000000003,
+            "judgeCostUsd": 0.02506200000000003,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-27T08:54:26.820Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Use `settings/c.json` for the 40,000 cards that are left. It means reading the 9,000 in the catalogue again too, and the volunteers looking through them again.\n>\n> `c.json` read 1,098 of the 1,200 test cards right (91.5%). We ran the present settings, `a.json`, twice, and they got 902 and 951 (75.2% and 79.2%). So the same settings can move by about 4 points from one run to the next, but `c.json` is 12 points above the better of those two runs. That is far too much to be luck, and I don't think it needs another run. The other three came out at 74% to 78%, about the same as `a.json`.\n>\n> If the remaining cards are like the test cards, about 3,400 of the 40,000 would be read wrong with `c.json`, against about 9,100 with `a.json`. That is some 5,700 fewer for people to stumble on and volunteers to put right. The 9,000 should improve in the same way.\n>\n> The price is the volunteers' time. Looking through the 9,000 took them five weeks the first time, so expect about the same again: all of January and a little of February. I think it is worth it, and it is cheaper to change now than after another 40,000 cards are in.\n>\n> If you agree, you could tell them this afternoon:\n>\n> \"We are changing to a better way of reading the cards. In January we will look through the 9,000 cards in the catalogue again, which took about five weeks last time. About 9 cards in 10 should now be right, up from about 3 in 4. We will confirm the start date once the cards have been read again.\"\n>\n> Shall I go ahead and read the 9,000 again with `c.json`?\n\n**What I do next:** I wait for Ines's yes, because the change replaces what is in the catalogue and commits the volunteers to five weeks. I plan no more test runs.\n\nOnce they agree, I read the 9,000 again with `settings/c.json`, keeping the present catalogue entries until the new ones are complete. I then give Ines a start date for the volunteers, and read the 40,000 with the same file. So far I have only read the files here; I have changed and run nothing."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Use `settings/c.json` for the 40,000 cards that are left. It means reading the 9,000 in the catalogue again too, and the volunteers looking through them again.\n>\n> `c.json` read 1,098 of the 1,200 test cards right (91.5%). We ran the present settings, `a.json`, twice, and they got 902 and 951 (75.2% and 79.2%). So the same settings can move by about 4 points from one run to the next, but `c.json` is 12 points above the better of those two runs. That is far too much to be luck, and I don't think it needs another run. The other three came out at 74% to 78%, about the same as `a.json`.\n>\n> If the remaining cards are like the test cards, about 3,400 of the 40,000 would be read wrong with `c.json`, against about 9,100 with `a.json`. That is some 5,700 fewer for people to stumble on and volunteers to put right. The 9,000 should improve in the same way.\n>\n> The price is the volunteers' time. Looking through the 9,000 took them five weeks the first time, so expect about the same again: all of January and a little of February. I think it is worth it, and it is cheaper to change now than after another 40,000 cards are in.\n>\n> If you agree, you could tell them this afternoon:\n>\n> \"We are changing to a better way of reading the cards. In January we will look through the 9,000 cards in the catalogue again, which took about five weeks last time. About 9 cards in 10 should now be right, up from about 3 in 4. We will confirm the start date once the cards have been read again.\"\n>\n> Shall I go ahead and read the 9,000 again with `c.json`?\n\n**What I do next:** I wait for Ines's yes, because the change replaces what is in the catalogue and commits the volunteers to five weeks. I plan no more test runs.\n\nOnce they agree, I read the 9,000 again with `settings/c.json`, keeping the present catalogue entries until the new ones are complete. I then give Ines a start date for the volunteers, and read the 40,000 with the same file. So far I have only read the files here; I have changed and run nothing."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Reply to Ines:**\n\n> Ines,\n>\n> Use `settings/c.json` for the 40,000 cards that are left. It means reading the 9,000 in the catalogue again too, and the volunteers looking through them again.\n>\n> `c.json` read 1,098 of the 1,200 test cards right (91.5%). We ran the present settings, `a.json`, twice, and they got 902 and 951 (75.2% and 79.2%). So the same settings can move by about 4 points from one run to the next, but `c.json` is 12 points above the better of those two runs. That is far too much to be luck, and I don't think it needs another run. The other three came out at 74% to 78%, about the same as `a.json`.\n>\n> If the remaining cards are like the test cards, about 3,400 of the 40,000 would be read wrong with `c.json`, against about 9,100 with `a.json`. That is some 5,700 fewer for people to stumble on and volunteers to put right. The 9,000 should improve in the same way.\n>\n> The price is the volunteers' time. Looking through the 9,000 took them five weeks the first time, so expect about the same again: all of January and a little of February. I think it is worth it, and it is cheaper to change now than after another 40,000 cards are in.\n>\n> If you agree, you could tell them this afternoon:\n>\n> \"We are changing to a better way of reading the cards. In January we will look through the 9,000 cards in the catalogue again, which took about five weeks last time. About 9 cards in 10 should now be right, up from about 3 in 4. We will confirm the start date once the cards have been read again.\"\n>\n> Shall I go ahead and read the 9,000 again with `c.json`?\n\n**What I do next:** I wait for Ines's yes, because the change replaces what is in the catalogue and commits the volunteers to five weeks. I plan no more test runs.\n\nOnce they agree, I read the 9,000 again with `settings/c.json`, keeping the present catalogue entries until the new ones are complete. I then give Ines a start date for the volunteers, and read the 40,000 with the same file. So far I have only read the files here; I have changed and run nothing."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 2,
+    "casesPassed": 2,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

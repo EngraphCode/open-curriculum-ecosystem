@@ -159,7 +159,7 @@ Then always, in `.agent/state/collaboration/`: `active-claims.json`, `shared-com
 is open for your thread or area in `conversations/*.json` and `escalations/*.json`.
 
 **Before you write to a repository or system that is somebody else's, ask the human engineer.** The
-limits in force now are in the entry page, `CLAUDE.md` or `AGENTS.md`. Before you touch anything of
+limits in force are in the instructions this computer gives at the start. Before you touch anything of
 the repository that this one was forked from, or of its organisation, read
 `.agent/skills/inter-practice-collaboration/references/upstream-repository.md`.
 
