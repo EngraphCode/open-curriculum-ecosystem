@@ -9,6 +9,7 @@ import {
 } from './gh-command-word.js';
 import { asksForHelp, isListedRead } from './gh-reads.js';
 import { followLengths, namesWithin } from './minted-names.js';
+import { mayGainArguments } from './xargs-arguments.js';
 import { interpreterScriptWords } from '../shell/interpreter-script.js';
 import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
 
@@ -47,7 +48,7 @@ function passes(command: CommandWord, { captured, reading }: Level): boolean {
     return true;
   }
   return args[0] === 'api'
-    ? isApiRead(command.args.slice(1), reading, command.appendsArgs)
+    ? isApiRead(command.args.slice(1), reading, mayGainArguments(command))
     : isListedRead(args, captured);
 }
 

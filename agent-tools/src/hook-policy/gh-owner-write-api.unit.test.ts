@@ -62,6 +62,25 @@ describe('gh-owner-write — a review sent by REST with no token is refused', ()
   });
 });
 
+describe('gh-owner-write — a gh api request that xargs completes is refused', () => {
+  it.each([
+    'echo 1 | xargs gh api repos/o/r/pulls/1',
+    'echo 1 | xargs -n 1 gh api repos/o/r/pulls/1',
+    'echo 1 | xargs -I{} -n 1 gh api repos/o/r/pulls/1',
+    'echo 1 | xargs -J % gh api repos/o/r/pulls/1 %',
+    'echo 1 | xargs -I{} gh api repos/o/r/pulls/1 {}',
+    'echo 1 | xargs -I{} gh api {}',
+    "echo 1 | xargs -I% gh api graphql -f query='query{viewer{login}} %'",
+    'echo 1 | xargs -I{} gh api graphql -fquery={}',
+    "echo 1 | xargs -I{} gh api graphql -f query='query{viewer{login}}' -f{}",
+    "echo 1 | xargs -I % gh api graphql -f query='query{viewer{login}}' -f q%",
+    'echo 1 | xargs xargs -I{} gh api repos/o/r/pulls/1',
+    'echo 1 | xargs gh api repos/o/r/pulls/1; bash x.sh',
+  ])('%s', (command) => {
+    expect(isRefused(command)).toBe(true);
+  });
+});
+
 describe('gh-owner-write — a gh api read or a token passes', () => {
   it.each([
     'gh api repos/o/r/pulls/1/reviews --jq ".[].state"',
@@ -74,7 +93,9 @@ describe('gh-owner-write — a gh api read or a token passes', () => {
     'gh api "repos/$R/pulls/$n/reviews" --paginate; bash x.sh',
     `${MINT}GH_TOKEN="$token" gh api repos/o/r/pulls/5/reviews -f event=COMMENT -f body=x`,
     'gh api --help',
-    'echo 1 | xargs gh api repos/o/r/pulls/1',
+    'echo 1 | xargs -I{} gh api repos/o/r/pulls/{}',
+    'echo 1 | xargs -P 4 -I % gh api repos/o/r/pulls/%/reviews --jq .',
+    'echo 1 | xargs -I{} gh api repos/o/r/pulls/{}; bash x.sh',
     `${MINT}GH_TOKEN="$token" gh api -X PUT repos/o/r/pulls/1/merge -f sha=abc`,
     'GH_TOKEN="$op" gh api -X POST repos/o/r/pulls/1/requested_reviewers -f "reviewers[]=copilot-pull-request-reviewer[bot]"',
     'gh api "repos/$o/pulls" --jq \'.[] | select(.a == "b")\'; bash x.sh',

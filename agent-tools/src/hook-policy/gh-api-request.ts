@@ -149,16 +149,16 @@ export function writtenEndpoint(words: readonly ShellWord[], reading: LineReadin
 }
 
 /**
- * Whether the words after `gh api` make a request that only reads. `appendsArgs`
- * says that a wrapper adds words the line does not show.
+ * Whether the words after `gh api` make a request that only reads. `gainsArgs`
+ * says that a wrapper may add words the line does not show.
  */
 export function isApiRead(
   words: readonly ShellWord[],
   reading: LineReading,
-  appendsArgs: boolean,
+  gainsArgs: boolean,
 ): boolean {
   const request = readRequest(words);
-  if (request === null || (appendsArgs && request.operands.length === 0)) {
+  if (request === null || gainsArgs) {
     return false;
   }
   if (/(?:^|\/)graphql$/u.test(request.operands[0] ?? '')) {
