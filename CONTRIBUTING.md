@@ -360,13 +360,12 @@ pnpm lint                     # Lint code (verify only)
 pnpm format-check:root        # Check formatting (verify only)
 pnpm markdownlint-check:root  # Check Markdown (verify only)
 pnpm test                     # Run tests
-pnpm secrets:scan:all         # Secret scan (branches + tags + full history)
 ```
 
 Repair what they report with `pnpm fix`, then run `pnpm check` again.
 
 The commit hook scans what is staged for secrets, and the push hook scans the pushed
-commits. Each refuses when it finds one.
+commits. Each refuses when it finds one. `pnpm check` runs no secret scan.
 
 ### 4. Commit Your Changes
 

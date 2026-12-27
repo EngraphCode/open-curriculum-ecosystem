@@ -65,7 +65,6 @@ The system prevents entropy through interlocking negative feedback loops.
 
 **Quality gates** are the primary enforcement mechanism. One command, `pnpm check`, runs the whole set, and the `check` script in the root [`package.json`](../../package.json) is its definition. In outline:
 
-- a secrets scan;
 - format, Markdown and shell lint;
 - code generation, then build, type-check, lint, unit and end-to-end tests in every workspace;
 - browser, widget and accessibility tests;

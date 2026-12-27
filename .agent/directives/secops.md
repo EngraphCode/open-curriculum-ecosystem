@@ -56,12 +56,15 @@ before printing. The same discipline applies to sub-agent briefs: never ask a su
 
 ## Secret scanning
 
-The repo is scanned with `gitleaks`. The `secrets:scan` stage is part of `pnpm check` (the pre-push
-gate) and CI runs it on every push to `main` and every pull request; both read every commit reachable
-from `HEAD`, a branch or a tag, and what each two-parent merge commit itself changed. The commit
-hook scans what is staged, before it is in a commit. The scan catches
-accidental credentials but does not detect PII or psychological content — the rules in
-[privacy.md](privacy.md) cover those categories.
+The repo is scanned with `gitleaks`, and each new commit is scanned three times. The commit hook
+scans what is staged, before it is in a commit. The push hook scans the commits that are pushed. CI
+scans, on every pull request and every push to `main`, the commits that it brings. The last two also
+read what each two-parent merge commit itself changed. The history before them has been scanned, and
+no hook, CI run or `pnpm check` reads it all again as routine (the owner, 2026-12-27). A push that
+cannot tell which commits are new says so, and may read more.
+
+The scan catches accidental credentials but does not detect PII or psychological content — the rules
+in [privacy.md](privacy.md) cover those categories.
 
 Broad allowlisting is not permitted. An example in tracked docs holds a placeholder that does not
 look like a token, and a test builds a token-like value when it runs. An exception that must remain
@@ -70,9 +73,9 @@ line it is for, or the exact fingerprint of one finding in history in `.gitleaks
 in a file leaves its line out of the scan. The scans of commits refuse a merge of three or more
 parents: merge the branches one at a time.
 
-Escalation path:
+Escalation path, run by hand, for instance when gitleaks or its rules are upgraded:
 
-- `pnpm secrets:scan` for routine local commit/branch checks
+- `pnpm secrets:scan` for every commit reachable from `HEAD`, a branch or a tag
 - `pnpm secrets:scan:all` for bootstrap and audit scans of the same commits with `--full-history`
 - `pnpm secrets:scan:all-refs` for repository forensics across all refs
 

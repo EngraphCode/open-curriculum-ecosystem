@@ -352,7 +352,8 @@ pnpm i && turbo run build type-check lint:fix && pnpm subagents:check && pnpm po
 
 ### `pnpm check` - Canonical full gate
 
-Secret scanning, build, and full verification:
+Build and full verification. The secret scan is the hooks' and CI's, over the new
+commits:
 
 ```bash
 # The authoritative expansion lives in package.json "scripts.check".
