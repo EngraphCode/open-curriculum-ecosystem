@@ -50,7 +50,7 @@ The converging branches show independent suites entering the same comparative ev
 
 1. Start each run in a clean context.
 2. Compare the current skill with no skill and, after v0.1.0, the prior released version.
-3. Record output artifacts, transcript, timing, tokens, and external/human cost in a workspace outside this bundle.
+3. Record output artifacts, transcript, and timing in a workspace outside this bundle.
 4. Grade each assertion with concrete cited evidence; use deterministic checks where possible.
 5. Review representative outputs blind to configuration.
 6. Record unexpected failures before changing the skill; preserve held-out cases.

@@ -60,7 +60,12 @@ a judgement. The page below makes them visible; it does not make them.
                 difference
    Analysis:    the one comparison; which result means which action; what
                 counts as no answer
-   Spend:       the cost in tokens and money, scoring included, and the ceiling
+   Worth:       what somebody will be able to do with the answer that
+                they cannot do now
+   Ceiling:     where the run stops by itself: the sum that was set for it,
+                scoring included, or else a time or a number of runs. Say
+                on which side of the project's limit for asking it lies
+                (step 4)
    Verdict:     yours: run or do not run, and the weakest field above
    Signed:      by whom, as step 4 says, and when
    ```
@@ -82,7 +87,7 @@ a judgement. The page below makes them visible; it does not make them.
      differ, and two looks find more than one. The control shows by how
      much: a gain from joining arms counts only beyond it. It is part of
      the design, and no rerun.
-   - Is the answer worth the spend, against what the same spend would
+   - Is the answer worth having, against what the same effort would
      build?
    - Is this the smallest run that answers the question?
 4. **Have the page reviewed, then signed,** before anything runs, a pilot
@@ -100,13 +105,12 @@ a judgement. The page below makes them visible; it does not make them.
      is not a signature on a design that they have not seen.
    - Never split work to stay below the limit. An experiment that comes
      to reach it stops, and goes to them.
-5. **Run once, as designed.** Add up the spend, scoring too, before each
-   step that may reach the ceiling. Report the one comparison first, with
-   the spend, and tell the human engineer both: they hear of every trial
-   with its result. Then stop, whatever the result. No answer is a result:
-   do not rerun bigger, add arms or change the measure. What else you see
-   in the outputs is an observation, never a result. A further experiment
-   is a new page.
+5. **Run once, as designed.** Before each step that may reach the ceiling,
+   add up what is used, scoring too. Report the one comparison first, to the
+   human engineer too: they hear of every trial with its result. Then stop,
+   whatever the result. No answer is a result: do not rerun bigger, add arms
+   or change the measure. What else you see in the outputs is an observation,
+   never a result. A further experiment is a new page.
 6. **Read the result.** Start here when it is already in. Ask:
    - **Is the difference more than chance?** Set it beside what one arm moves
      between two runs, and what the scorer moves between two readings. Give
@@ -128,9 +132,8 @@ a judgement. The page below makes them visible; it does not make them.
 ## Done When
 
 - The decision not to run is stated with its reason; or
-- the reviewed and signed page, the result of its one comparison and
-  the spend are reported, to the human engineer too, and nothing
-  further has run.
+- the reviewed and signed page and the result of its one comparison are
+  reported, to the human engineer too, and nothing further has run.
 
 ## Failure Handling
 

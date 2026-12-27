@@ -131,6 +131,9 @@ How often the skill is opened in a long session; that its words make a decision 
 - It was run in a worktree at `01725f23c`, where the text of `experiment` was the old one too. The other skills were the same.
 - No answer was marked twice, since the page asked for one reader. So the marker's own noise is not known.
 
+After the runs, main brought in new words on worth and ceiling in steps 2, 3 and 5. The description and step 6, which the runs looked at, are as they
+were tested.
+
 **An observation, and no result:** all three answers to case 8 plan no more test runs, and one advises against them. A later look could ask whether the
 words make agents too ready to settle.
 

@@ -31,20 +31,21 @@ Before substantive work:
 6. **Work out the base yourself, before the first edit.** A worktree, manifest or branch that was prepared for you is a
    hypothesis. Find which branch carries the live memory (field notes, registers, thread records), and reconcile your
    base with it. A pass on a stale base rotates stale notes, and later reverts the live ones in silence.
-7. **Price the pass, and plan its contexts, before work is staked.**
-   - **Size every surface that must be read in full** (`wc -c`; bytes over four gives tokens for prose, over two and a
-     half for records dense with ids and numbers), and set the sum against the headroom. What does not fit gets a
-     context of its own at the outset, and is never started and abandoned. After a compaction, price again before you
+7. **Say what the pass is for, and plan its contexts, before you begin.**
+   - **What will somebody be able to find or do afterwards that they cannot now?** Hold the pass to that answer. If you
+     find none, tell the owner before you begin: whether to change or leave the pass is theirs.
+   - **Look at how large each surface is that must be read in full.** One that plainly does not fit beside the others gets
+     a context of its own at the outset, and is never started and abandoned. After a compaction, look again before you
      repeat a plan to the owner.
    - **Edits to `.agent/directives/` come last, in a context below 70 %.** If a due
      entry in `pending-graduations.md` targets a directive, tell the owner at the start which context will make those
-     edits, and reserve their price: the directives read in full, plus the edits. Read the figure again after a fold's
-     last push and before the first directive edit. When the headroom reaches the reservation with an earlier stage
+     edits, and leave room there to read the directives in full. Read how full the context is again after a fold's
+     last push and before the first directive edit. Where that room is gone with an earlier stage
      unfinished, do not stop: go on, queue the directive edits in the continuity record, and make them after the next
      compaction. The 70 % binds directive edits only.
-   - **A standing rule with a deadline that would spend the reservation** goes to the owner once, at its first
+   - **A standing rule with a deadline that would take that room** goes to the owner once, at its first
      occurrence, as a question about which gives way. An answer in the launch prompt holds for that session alone.
-   - **Split a surface larger than a few thousand tokens; never read it whole into your context.** The owner
+   - **Split a very large surface; never read it whole into your context.** The owner
      (2026-09-20): "Do not fill up the context pointlessly with giant files, pick one file, split it, analyse the pieces
      separately, then analyse the analyses to find what was lost by splitting, repeat". Split at entry or section
      boundaries. Keep notes for each entry as you go: its status line verbatim, its class, its cross-references, the
