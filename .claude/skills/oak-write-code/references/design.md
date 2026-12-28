@@ -105,10 +105,11 @@ Name a thing by why it exists, and not by how it works. `preserveSchemaExamplesI
 
 ## A limit on size is reached
 
-The limits on files and functions are there to make you design. So ask where the responsibility belongs, and never how much
-room is left. Divide there, and give each part a clear way in. Out of a long function take the choice between phases, the
-logic with many branches, and the loops that build up a result, each as a small, pure function with one responsibility and a
-name. `??` and `?.` count as branches too.
+The limits on files and functions exist to "enforce thoughtful code design and clear public APIs and proper encapsulation,
+not to ask if the bucket has enough room left" (owner, 2026-09-24). So ask where the responsibility belongs. Divide there,
+and give each part a clear way in. Out of a long function take the choice between phases, the logic with many branches, and
+the loops that build up a result, each as a small, pure function with one responsibility and a name. `??` and `?.` count as
+branches too.
 
 The usual limits are 250 lines in a file, 50 in a function and a complexity of 8. In `packages/foundations/` they are 100, 25
 and 4, for tests too, and comments and blank lines count. The workspace's `eslint.config.ts` says what holds there; a wider
