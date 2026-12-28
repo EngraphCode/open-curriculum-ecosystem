@@ -79,8 +79,8 @@ The discipline has three concrete moves:
 
 1. **Pair principle with surface at authoring time.** When stating a
    principle, name the enforcement surface in the same edit. If no
-   suitable surface exists, name the candidate (a new rule file, a
-   new validator script, a new ESLint rule, a schema constraint).
+   suitable surface exists, name the candidate (a new validator
+   script, a new ESLint rule, a schema constraint).
 2. **Close the gap structurally.** Authoring the rule file or
    validator is the work; the prose paragraph alone is not. The arc
    of work that names the principle either closes the gap or
