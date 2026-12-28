@@ -4,6 +4,7 @@
 # Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
 # Leave each `id: new` as it is: `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`. Only where another plan, or another line of this file, points to that id, write it now, in both places: `pnpm agent-tools:plans --ids 5` prints five new ones.
+# The front matter has at most 6,000 characters, and the page below it at most 40 lines and 4,500 characters.
 id: new
 type: WorkPlan
 # The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
@@ -125,7 +126,7 @@ criteria:
         # `observation`: An agent looks, and judges what it sees by the criterion.
         # `human judgement`: Only the human engineer can decide it.
         kind:
-        # What will be seen if the criterion is met, said before the work begins. On a job card it is something about what the work made, and not only that a program ran.
+        # What will be seen if the criterion is met, said before the work begins. It is something about what was made or what people did, and never only that a program ran.
         # A proof has one `shows`: what will be seen if the criterion is met.
         shows:
         # The file that makes the proof when it is run, as its repository and its path from there: the test, the configuration of the linter, or the program.
@@ -133,7 +134,7 @@ criteria:
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
         # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one.
-        # A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`. On a job card each proof has one, and needs no `runs`.
+        # A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`.
         # Such as `node scripts/count-pairs.mjs notes/pairs.md`.
         command:
 # What ends the work before its criteria are met. A delivery plan has at least one. In any other plan give one where something could show that the work is not worth finishing, and otherwise take the field out.

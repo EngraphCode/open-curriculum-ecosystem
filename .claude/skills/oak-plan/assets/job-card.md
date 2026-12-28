@@ -4,7 +4,8 @@
 # Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
 # Leave each `id: new` as it is: `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`. Only where another plan, or another line of this file, points to that id, write it now, in both places: `pnpm agent-tools:plans --ids 5` prints five new ones.
-# Where a card falls short, take its file out, and write a better card with an `id` of its own. A card's file lies in the folder `job-cards`, its front matter has at most 5,000 characters, and the page below that at most 60 lines and 4,000 characters.
+# The front matter has at most 5,000 characters, and the page below it at most 60 lines and 4,000 characters.
+# Where a card falls short, take its file out, and write a better card with an `id` of its own. A card's file lies in the folder `job-cards`.
 id: new
 type: JobCard
 # The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
@@ -20,6 +21,9 @@ version:
 state:
 # Whether the work is new or is upkeep.
 # Only a card that `restores` something has a `kind`, which is one of: `critical advisory`, `bug fix`, `maintenance`. A card that `serves` a work plan has none: take the field out. New work is a work plan that `serves` a delivery plan.
+# `critical advisory`: Upkeep that answers a published advisory, rated critical, by the smallest change that removes the exposure.
+# `bug fix`: Upkeep that restores behaviour that worked before. Putting right the plan's own work is no bug fix.
+# `maintenance`: Upkeep that keeps a thing in use working while nothing is broken, such as following a change outside, other than a critical advisory, or removing what nothing uses. It changes nothing about what the thing is for or what its users can do: work that does is new work.
 kind:
 # The plan one level up, for the sake of which this plan exists.
 # `serves` has one entry at most, whose `plan` is the `id` of one work plan.
@@ -101,10 +105,8 @@ criteria:
         # `test`: A test of behaviour passes.
         # `lint`: A linter, a type checker or a formatter passes.
         # `tool`: Another program gives the answer.
-        # `observation`: An agent looks, and judges what it sees by the criterion.
-        # `human judgement`: Only the human engineer can decide it.
         kind:
-        # What will be seen if the criterion is met, said before the work begins. On a job card it is something about what the work made, and not only that a program ran.
+        # What will be seen if the criterion is met, said before the work begins. It is something about what was made or what people did, and never only that a program ran.
         # A proof has one `shows`: what will be seen if the criterion is met.
         shows:
         # The file that makes the proof when it is run, as its repository and its path from there: the test, the configuration of the linter, or the program.

@@ -92,7 +92,7 @@ plan:JobCard a owl:Class ;
   plan:maxLines 60 ;
   plan:maxCharacters 4000 ;
   plan:maxFrontMatter 5000 ;
-  skos:scopeNote "Where a card falls short, take its file out, and write a better card with an `id` of its own. A card's file lies in the folder `job-cards`, its front matter has at most 5,000 characters, and the page below that at most 60 lines and 4,000 characters."@en .
+  skos:scopeNote "Where a card falls short, take its file out, and write a better card with an `id` of its own. A card's file lies in the folder `job-cards`."@en .
 
 # ---------------- what a plan holds
 
@@ -928,7 +928,7 @@ plan:text a owl:DatatypeProperty ;
 plan:shows a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-7e89-8a0c-548c35967f77" ;
   rdfs:label "shows"@en ;
-  skos:definition "What will be seen if the criterion is met, said before the work begins. On a job card it is something about what the work made, and not only that a program ran."@en ;
+  skos:definition "What will be seen if the criterion is met, said before the work begins. It is something about what was made or what people did, and never only that a program ran."@en ;
   rdfs:domain plan:Proof ;
   rdfs:range xsd:string .
 

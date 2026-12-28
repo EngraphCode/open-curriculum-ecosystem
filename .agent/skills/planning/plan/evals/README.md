@@ -950,7 +950,7 @@ No plan rests on a sentence with "may" or "can" that is unmarked. So none of the
 **This comes from the skill's own words, and not from a slip.** The skill now says that no plan is `done` before somebody who did not make it has held it against the owner's own words. The key was written before those words, and the files of the case hold neither the owner's words nor a record of such a reading.
 So the wait was right by the skill, and it was the files that were out of date. They have been [brought up to date since](#what-the-coordinator-decided-on-34-and-93), and the key keeps its meaning.
 
-**93: what decides the two that were refused.** Each has one command as its proof, a `node` script that reads the case's file `broken.csv`, and the path stands only inside the script. The command does not see it there, and says that no proof looks at the file.
+**93: what decides the two that were refused.** Each has one command as its proof, a `node` script that reads `broken.csv`, a file that the case's plan has the job write, and the path stands only inside the script. The command does not see it there, and says that no proof looks at the file.
 In a copy of the first, the path was also put after the script as a word of its own, and the card was accepted. So the fault is not in the five. The third card gives the path as a word of its own.
 
 **The closest calls in 21 and 93,** by the two further questions:

@@ -145,7 +145,7 @@ rule:proof-command a sh:PropertyShape ;
   sh:targetClass plan:Proof ;
   sh:path plan:command ; sh:maxCount 1 ; sh:not [ sh:pattern "^(([^'\"]|'[^']*'|\"[^\"]*\")*[;&|({\\n])?\\s*cd(\\s|$)" ] ;
   sh:severity sh:Violation ;
-  sh:message "A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`. On a job card each proof has one, and needs no `runs`." .
+  sh:message "A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`." .
 
 rule:proof-no-other a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa60-709e-872a-e2410a2edab3" ;
