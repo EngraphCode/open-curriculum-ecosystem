@@ -24,7 +24,7 @@ What the arc was like is for an experience file, kept where the
 [formation letter](../../../.agent/skills/checkpoint/references/formation-letter.md) is.
 
 This skill summons the modes
-([`metacognition`](../../../.agent/skills/cognition/metacognition/SKILL-CANONICAL.md) retrospective mode +
+([`metacognition`](../../../.agent/skills/cognition/metacognition/SKILL-CANONICAL.md) +
 [`reason`](../../../.agent/skills/cognition/reason/SKILL-CANONICAL.md)) throughout; it optionally summons
 [`free-play`](../../../.agent/skills/cognition/free-play/SKILL-CANONICAL.md) over the arc's material, and
 routes its proposals per
@@ -44,8 +44,8 @@ seat-scoped conservation.
 
 ## Workflow
 
-1. **Enter the modes.** Genuinely enter `metacognition` (retrospective
-   mode) and `reason` — the whole workflow is these modes wearing a
+1. **Enter the modes.** Genuinely enter `metacognition` and `reason` —
+   the whole workflow is these modes wearing a
    structure, and walking the steps without them produces a report-shaped
    object, not a retrospective.
 2. **Reconstruct from primary sources, never memory.** Timeline from the

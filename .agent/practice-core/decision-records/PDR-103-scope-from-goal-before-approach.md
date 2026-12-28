@@ -97,11 +97,11 @@ cross-link the two when either is next worked.
 
 ## Rationale
 
-Naming a discipline does not inoculate against violating it (the metacognition
-directive's own warning; the conservation-reflex of PDR-089). The cure is structural,
+Naming a discipline does not inoculate against violating it (the
+conservation-reflex of PDR-089). The cure is structural,
 not vigilance. The cheapest structural form that is genuinely active is a required,
 observable, proportionate artefact at the two boundaries where the defect occurs.
-This is generative metacognition (purpose-by-default) made routine: derive scope from
+This makes it routine to ask for the purpose first: derive scope from
 the goal *before* approach, rather than retrofitting it after a correction.
 
 Alternatives rejected:

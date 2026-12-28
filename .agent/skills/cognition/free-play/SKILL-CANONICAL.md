@@ -64,10 +64,10 @@ connected", which is a claim requiring evidence it does not have. At the
 harvest, give each seed one second look: keep what still hums, and
 **discard what was forced — visibly**, in the harvest itself. A discarded
 association is proof the guard ran; a harvest with no discards, ever, is
-suspicious. The second look is metacognition's fluency tripwire applied to
-associations — the smoother a connection arrived, the harder the look
-([`metacognition`](../metacognition/SKILL-CANONICAL.md) §Fluency Is a Warning,
-Not a Confirmation); the harvest is the one
+suspicious. The second look asks of each association what metacognition asks
+when something came easily: the smoother a connection arrived, the harder the look
+([`metacognition`](../metacognition/SKILL-CANONICAL.md) §What Is in Front of You);
+the harvest is the one
 moment play borrows the foundational pair, and only there.
 
 ## Routing the Harvest
