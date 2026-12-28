@@ -60,7 +60,7 @@ Where a plan needs a parent, none exists that it can truly serve, and it restore
 
 | Tier | What it is | Folder, and a file name | Most |
 | --- | --- | --- | --- |
-| Vision | What the repository is for, changed by the owner | `planning-vision.md` itself | 30; 1,500 |
+| Vision | What the repository is for, changed by the owner | `planning-vision.md` itself | 30; 2,000 |
 | Initiative | One change that is wanted, for named people | `initiatives/library-hours.md` | 40; 2,000 |
 | Strategic plan | One bet that can be finished, for an initiative | `strategic-plans/library-hours.md` | 130; 10,000 |
 | Delivery plan | Steers work plans to a usable result or evidence | `delivery-plans/library-hours-2.md` | 120; 15,000 |

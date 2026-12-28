@@ -38,7 +38,7 @@ plan:Vision a owl:Class ;
   rdfs:subClassOf plan:Plan ;
   plan:filePattern "^planning-vision[.]md$" ;
   plan:maxLines 30 ;
-  plan:maxCharacters 1500 ;
+  plan:maxCharacters 2000 ;
   plan:maxFrontMatter 1000 ;
   plan:ownAnswers "No plan stands above this one. Its five hold for the whole repository, for as long as it is there: why it exists at all, who gains from everything in it, and what then changes for them." .
 
