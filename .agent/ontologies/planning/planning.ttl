@@ -928,7 +928,7 @@ plan:text a owl:DatatypeProperty ;
 plan:shows a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-7e89-8a0c-548c35967f77" ;
   rdfs:label "shows"@en ;
-  skos:definition "What will be seen if the criterion is met, said before the work begins. It is something about what was made or what people did, and never only that a program ran. On a job card it is about what the work made."@en ;
+  skos:definition "What will be seen if the criterion is met, said before the work begins. It is something about what was made or what people did, and never only that a program ran."@en ;
   rdfs:domain plan:Proof ;
   rdfs:range xsd:string .
 

@@ -99,7 +99,7 @@ criteria:
         # `observation`: An agent looks, and judges what it sees by the criterion.
         # `human judgement`: Only the human engineer can decide it.
         kind:
-        # What will be seen if the criterion is met, said before the work begins. It is something about what was made or what people did, and never only that a program ran. On a job card it is about what the work made.
+        # What will be seen if the criterion is met, said before the work begins. It is something about what was made or what people did, and never only that a program ran.
         # A proof has one `shows`: what will be seen if the criterion is met.
         shows:
         # The file that makes the proof when it is run, as its repository and its path from there: the test, the configuration of the linter, or the program.
