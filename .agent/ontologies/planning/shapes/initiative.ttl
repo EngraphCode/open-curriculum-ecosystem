@@ -88,7 +88,7 @@ rule:initiative-section-who-gains a sh:NodeShape ;
     [ sh:or ( [ sh:path plan:why ; sh:minCount 1 ] [ sh:path plan:impact ; sh:minCount 1 ] ) ; sh:property [ sh:path plan:whoGains ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "The page has the heading `## Who gains`, with an entry for each who gains under it. An entry has this form: `- **who**`, and under it, two spaces in, `- **When:** the situation`, `- **Value:** what they can then do`, and `- **Happened:** a time when it was so` or `- **Not yet:** what makes you expect that it will happen`. Users include the people and the agents who work here. A page with this heading has `## Why` and `## Impact` too." .
+  sh:message "The page has the heading `## Who gains`, with an entry for each who gains under it. An entry has this form: `- **who**`, and under it, two spaces in, `- **When:** the situation in which they need it`, `- **Value:** what they can then do`, and `- **Happened:** a time when they were in that situation` or `- **Not yet:** what makes you expect that it will happen`. Users include the people and the agents who work here. A page with this heading has `## Why` and `## Impact` too." .
 
 rule:initiative-no-other a sh:NodeShape ;
   dcterms:identifier "01a2ae9d-fa56-7774-b73f-36bd4afd52c6" ;

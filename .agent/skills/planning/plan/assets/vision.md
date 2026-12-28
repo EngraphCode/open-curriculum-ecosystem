@@ -63,8 +63,8 @@ Under it, one paragraph with no labels, about 80 words: the change, then how it 
 ## Why
 
 <!--
-Why this work is done, for a reader who does not know. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`.
-Under `## Why`, write why this work is done.
+Why this work is done, for a reader who does not know. That the thing has to be made or changed is the task, and not why. What is made or done stands elsewhere in the plan, what somebody can then do under `Who gains`, and what then changes for people under `Impact`.
+Under `## Why`, write why this work is done. Say what is wrong or missing today, or about to happen, and what follows if nothing is done.
 -->
 
 ## The vision
@@ -78,12 +78,12 @@ The page has the heading `## The vision`, with what the repository is for under 
 
 <!--
 Each user, and what they can then do. Users include the people and the agents who work here.
-The page has the heading `## Who gains`, with an entry for each who gains under it. An entry has this form: `- **who**`, and under it, two spaces in, `- **When:** the situation`, `- **Value:** what they can then do`, and `- **Happened:** a time when it was so` or `- **Not yet:** what makes you expect that it will happen`. Users include the people and the agents who work here. A page with this heading has `## Why` and `## Impact` too.
+The page has the heading `## Who gains`, with an entry for each who gains under it. An entry has this form: `- **who**`, and under it, two spaces in, `- **When:** the situation in which they need it`, `- **Value:** what they can then do`, and `- **Happened:** a time when they were in that situation` or `- **Not yet:** what makes you expect that it will happen`. Users include the people and the agents who work here. A page with this heading has `## Why` and `## Impact` too.
 -->
 
 ## Impact
 
 <!--
 What changes for people, or in the world, once those who gain can do what the work lets them do. The value is what somebody can do, and the impact is what follows from it.
-Under `## Impact`, write what changes for people, or in the world, once they can do this.
+Under `## Impact`, write what changes for people, or in the world, once those who gain can do what their `Value` says.
 -->

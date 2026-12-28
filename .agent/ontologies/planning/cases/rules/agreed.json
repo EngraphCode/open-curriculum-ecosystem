@@ -1,6 +1,6 @@
 {
   "texts": {
-    "shelf agreed": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+    "shelf agreed": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
     "strategic plan agreed": "agreed:\n  - id: {strat-agreed}\n    at: 2026-01-06T09:00:00Z\n    version: 01a2b941-3aee-7343-8ec7-a6efd60b8c8c\n",
     "new work for the shelf": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
     "agreed again": "agreed:\n  - id: {new9}\n    at: 2026-01-09T09:00:00Z\n    version: new\n",
@@ -1102,7 +1102,7 @@
           "changes": [
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "7334-86fa-6424036c9f63",
+              "from": "7213-82e1-b04353f0f76e",
               "to": "7fb3-848d-38bbbf6f023d"
             },
             {
@@ -1742,7 +1742,7 @@
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "{{shelf agreed}}",
-              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-09T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n"
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-09T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n"
             }
           ]
         },
@@ -1757,7 +1757,7 @@
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "{{shelf agreed}}",
-              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-09T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n"
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-09T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n"
             },
             {
               "keep": "agreement",
@@ -1791,7 +1791,7 @@
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "{{shelf agreed}}",
-              "to": "agreed:\n  - id: {new9}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n"
+              "to": "agreed:\n  - id: {new9}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n"
             },
             {
               "in": "example/delivery-plans/shelf.md",
@@ -1811,7 +1811,7 @@
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "{{shelf agreed}}",
-              "to": "agreed:\n  - id: {new9}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n"
+              "to": "agreed:\n  - id: {new9}\n    at: 2026-01-07T09:00:00Z\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n"
             },
             {
               "in": "example/delivery-plans/shelf.md",
@@ -2023,14 +2023,14 @@
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "{{shelf agreed}}",
-              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n"
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n"
             },
             {
               "mainHeldThis": true
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: 2026-01-07T09:00:00\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
               "to": "{{agreed again}}"
             }
           ]
@@ -2043,14 +2043,14 @@
             {
               "in": "example/delivery-plans/shelf.md",
               "from": "{{shelf agreed}}",
-              "to": "agreed:\n  - id: {shelf-agreed}\n    at: early in January\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n"
+              "to": "agreed:\n  - id: {shelf-agreed}\n    at: early in January\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n"
             },
             {
               "mainHeldThis": true
             },
             {
               "in": "example/delivery-plans/shelf.md",
-              "from": "agreed:\n  - id: {shelf-agreed}\n    at: early in January\n    version: 01a2b279-c1e3-7334-86fa-6424036c9f63\n",
+              "from": "agreed:\n  - id: {shelf-agreed}\n    at: early in January\n    version: 01a2b929-0c4e-7213-82e1-b04353f0f76e\n",
               "to": "{{agreed again}}"
             }
           ]

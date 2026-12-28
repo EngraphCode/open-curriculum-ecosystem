@@ -1,6 +1,6 @@
 ---
-id: 01a2b929-12d1-7a40-8f82-59874f0907c5
-version: 01a2b929-12d1-7a40-8f82-59874f0907c5
+id: 01a2bc31-a0ed-75ea-8dcb-e7e5d69cdd8b
+version: 01a2bc31-a0ed-75ea-8dcb-e7e5d69cdd8b
 type: JobCard
 title: Find which places are listed twice
 serves:
@@ -45,7 +45,7 @@ Many people add to the open list of places, so one place may stand in it twice, 
 
 ## Why
 
-Many people add to the open list of places, so one place may stand in it under two names, and no program can tell.
+Nobody has gone through the whole list since it was opened. If the map is drawn from it as it is, somebody sets out for a second library that is not there.
 
 ## Who gains
 

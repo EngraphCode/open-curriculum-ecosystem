@@ -229,12 +229,12 @@ that belongs to no entry is a `plan:gainNotRead` of the plan, and `plan-gain-not
 its order. The address of a gain ends in its place on the page, so a message that says `gain/2` speaks of the second entry.
 
 A plan with neither `Why` nor `Impact` is of the older form, and the shapes pass over it. `new-plan-says-five` refuses that form where the
-main branch does not have the plan in it, so no plan comes in the older form or goes back to it. A delivery plan that was only `named` there is refused too, once it is written out or started. A repair is held by its level as any other plan is.
+main branch does not have the plan in it, so no plan comes in the older form or goes back to it. A delivery plan whose work had not started there is refused too, unless it is `named` now or was dropped: so one that is `written` there is refused as it stands. A repair is held by its level as any other plan is.
 
 `The change wanted` and `For whom` are out of use, by `owl:deprecated`: no template prints them, and only an initiative of the older form has them. `Impact` and `Who gains` stand in their place.
 
 `five-not-answered` refuses a text that holds the place of an answer. It reads the words of the form from the messages of the shapes, so a message that shows the form
-keeps its spelling: `` `- **When:** the situation` ``, or a sentence that opens with ``Under `## Why`, write``. A case goes red when the words can no longer be found.
+keeps its spelling: `` `- **When:** the situation in which they need it` ``, or a sentence that opens with ``Under `## Why`, write``. A case goes red when the words can no longer be found.
 Its list of words is matched word by word: `TBD, TODO` is refused, and one word that is not on the list lets a text pass. A number is such a word.
 
 `five-say-five` compares the five with each other, and `five-say-other-text` compares each of them, and `Happened` and `Not yet`, with the paragraph under the title, and with `The vision`, `Outcome`, `Intent` or `Job`. These three, and `plan-gain-not-read`, pass over a plan of the older form.
