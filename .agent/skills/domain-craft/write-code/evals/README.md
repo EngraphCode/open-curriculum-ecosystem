@@ -20,7 +20,8 @@ run that had it. No prompt names the skill.
   other parts of that text are met by no case.
 - As it stood first, case 3 ran once on each side on 28 December 2026 and both passed, which showed no difference; it was
   then made stricter, to ask for the test, and ran once more on each side. [Its result](#what-case-3-showed-and-the-decision)
-  is level.
+  is level. The first two runs are in `results/2026-12-28T10-20-42Z` (new text) and `results/2026-12-28T10-21-23Z`
+  (earlier text).
 - **What an answer in text cannot show:** that the test was written before the code, or that the agent ran it and saw it fail.
   The agent is told to change no file, so only a reader who runs its code learns whether the test passes.
 - **Who read the answers:** for cases 1 and 2, the session that ran them, which had also edited the skill. For case 3, an agent
