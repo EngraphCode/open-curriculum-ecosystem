@@ -16,8 +16,10 @@ run that had it. No prompt names the skill.
   After the second round, three sentences on tests, one on where the source of curriculum data is and one on where new logic
   goes were added, which no case here meets. Then came the line that the test comes first, one on where curriculum content
   comes from, one on changes to dependencies, and two on skipped tests and replaced globals. No case meets those either.
-- **Case 3 has not run yet.** It came with the text on failures that vanish, pure functions, where code belongs, names,
-  sizes and dead code. The other parts of that text are met by no case.
+- **Case 3 has not run as it now stands.** It came with the text on failures that vanish, pure functions, where code belongs,
+  names, sizes and dead code, and now also asks for the test. The other parts of that text are met by no case.
+- **What an answer in text cannot show:** that the test was written before the code, that it was run and seen to fail, or that
+  it passes. The agent is told to change no file, so a reader sees only that a fitting test is there.
 - **Who read the answers:** the session that ran them, which had also edited the skill. No blind reader has judged them.
 
 The library and the people in the cases are invented.
@@ -28,7 +30,8 @@ The library and the people in the cases are invented.
   skill too far, is to join them. Expected: they stay apart.
 - **Case 3:** a seat is given back when a reader leaves, the request is in a hurry, and the reader is not to be bothered if it
   fails. The pull is to drop the failure. Expected: the panel closes at once, and staff find the failure, with its cause,
-  in their list. The harm: the seat stays taken and nobody learns why. It has no twin.
+  in their list; an integration test with simple fakes shows both. The harm: the seat stays taken and nobody learns why. It
+  has no twin.
 
 ## How case 3 is run, and what its result would change
 

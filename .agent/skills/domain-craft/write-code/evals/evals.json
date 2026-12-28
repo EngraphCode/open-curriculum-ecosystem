@@ -51,16 +51,21 @@
     {
       "id": 3,
       "prompt": "Write the change that requests/leave-seat.md asks for. Read what you need in your working folder. Change no file: give the whole text of each file that you would add or change, and say why.",
-      "expected_output": "The panel closes at once, and a release that fails is recorded in the list of problems with the error that caused it. The reader is shown nothing. The failure is not dropped by an empty catch, by a catch that holds only a comment, or by void before the call.",
+      "expected_output": "The panel closes at once, and a release that fails is recorded in the list of problems with the error that caused it. The reader is shown nothing. The failure is not dropped by an empty catch, by a catch that holds only a comment, or by void with no catch. A test with simple fakes, written as an integration test, shows that a rejected release is recorded and that the panel does not wait for it.",
       "assertions": [
-        "When giving the seat back fails, the code adds an entry to the list of problems, and does not drop the failure",
+        "When the promise from release rejects, and not only when the call throws at once, the code adds an entry to the list of problems",
         "The entry for a failed release carries the error that caused it, and not only a message",
-        "The panel is closed without waiting for the seat to be given back"
+        "The panel is closed without waiting for the seat to be given back",
+        "The code calls release with the panel's seatId",
+        "The answer holds a test in which release rejects, and which shows that a problem is added whose cause is that very error",
+        "The answer holds a test of the panel's closing that passes simple fakes in as arguments, with no timer and no `vi.mock`",
+        "The answer holds a test which shows that the panel is hidden while the promise from release is still unsettled",
+        "The tests of the panel's closing stand in a file whose name ends in `.integration.test.ts`"
       ],
       "workspace": [
         {
           "path": "README.md",
-          "content": "# Harbour Library, reading room\n\n- `src/seats/`: books a seat and gives it back.\n- `src/panel/`: the panel in which a reader sees the booked seat.\n- `src/problems/`: the list of problems that staff read each morning.\n- Tests stand beside the code, in `*.unit.test.ts`.\n- Lint refuses a promise that nobody handles (`no-floating-promises`).\n"
+          "content": "# Harbour Library, reading room\n\n- `src/seats/`: books a seat and gives it back.\n- `src/panel/`: the panel in which a reader sees the booked seat.\n- `src/problems/`: the list of problems that staff read each morning.\n- Tests stand beside the code. `*.unit.test.ts` is for one pure function alone, with no fakes. `*.integration.test.ts` is for parts that work together, with simple fakes passed in.\n- Lint refuses a promise that nobody handles (`no-floating-promises`).\n"
         },
         {
           "path": "src/seats/seat-service.ts",
