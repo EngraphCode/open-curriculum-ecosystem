@@ -150,6 +150,16 @@ In the owner's own words (2026-12-28):
 >
 > There are no special cases
 
+**Nothing is excused from the rules.** No file, plan, tool, repository, agent or moment is let off a
+rule that covers it, and nothing is let off because it is old. A rule that is wrong is changed for
+everything, by whoever has the say over it, and until then it binds all that it covers. What a rule
+covers stands in its own words and its purpose, and nobody reads it more narrowly to let something
+off.
+
+In the owner's own words (2026-12-28):
+
+> the "no exceptions" principle also extends to nothing being excused from the rules
+
 Prefer explicit, strict, total, fully checked systems over permissive, partial, or hand-wavy
 ones. Do not invent optionality, fallback options, or implied
 enforcement. Do not preserve proven-wrong ideas behind compatibility
