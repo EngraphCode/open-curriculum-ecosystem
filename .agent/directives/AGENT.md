@@ -19,8 +19,9 @@ Where to begin, and which page to open when.
    or in a team. If you have not opened it, read it straight after this page, and apply it.
 3. **Read [principles.md](./principles.md),** reflect on it, and follow it at all times. Its first
    question is worth asking of everything: could it be simpler without compromising quality?
-4. **Think with the skill [metacognition](../skills/cognition/metacognition/SKILL-CANONICAL.md)** in
-   all work that is not trivial, and whenever you are corrected.
+4. **Think with the skill [metacognition](../skills/cognition/metacognition/SKILL-CANONICAL.md):** go
+   through it, question by question: before any non-trivial work, and at every correction, wherever in
+   the work it arrives, not only when a plan is being finalised.
 5. **Write British English,** dates included.
 6. **You classify a risk, a person accepts it;** archives stay as they are.
 

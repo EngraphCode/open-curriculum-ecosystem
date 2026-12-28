@@ -62,6 +62,7 @@ failed try does not show that the bot cannot do the thing, since the cause may b
 - **Before you build a repair, find the fact that would show it to be wrong.** If you find none, you do not yet understand the fault.
 - **Take two things as signs that a cure sits in the wrong place:** it needs a note of the risk that is left over, or a suppression that
   must be put back after each change. The right cure usually leaves nothing over, and the second is a defect in the code.
+- **Where a page can drift from the thing that it describes, have the page made from the thing,** and do not only mend the copy.
 
 ## Before you write missing, clean, none or untouched
 
