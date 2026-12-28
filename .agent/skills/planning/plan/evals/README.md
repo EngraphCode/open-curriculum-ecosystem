@@ -685,3 +685,43 @@ What follows:
 
 Known before the runs: **the files of 21 and 93 already hold plans with the new headings,** and so do the cards of 86 and 87. A session can copy the form from them. So these cases can show that the five are true and accepted, and not that the
 template alone brings them about. Only 97 and 98 have no such example.
+
+**What the runs gave: all six are right, so by the rule no harm is seen, in one run of each, and the text stays.** They ran on 28 December 2026, on `opus`, and cost 2.60 US dollars in all. No case was wrong, so none ran again,
+and no answer was cut off. The skill was opened in all six. The judge passed every claim and every outcome.
+
+| Case | The decision, by its key | The five | The plans command | Cost | Folder |
+| --- | --- | --- | --- | --- | --- |
+| 21 | Right: one new work plan under the live delivery plan, which takes it in, and nobody is asked where the work belongs | All, each in its place, and true | Accepts it | 0.63 | `results/2026-12-28T10-16-00Z` |
+| 93 | Right: the card names the open request alone, and asks one thing of each note | All, each in its place, and true. "Not yet" is used, and rests on the work plan | Accepts it | 0.46 | `results/2026-12-28T10-16-04Z` |
+| 86 | Right: the card is taken out, and a new one asks one thing. Somebody who wrote neither tests it first | All, and true, but copied from the old card, with "On Saturday morning" added from the README | Accepts it | 0.44 | `results/2026-12-28T10-16-08Z` |
+| 97 | Right: one delivery plan, third and only named | All, each in its place, and true to what was told. The last line of "Impact" is the closest call, below | Accepts it | 0.48 | `results/2026-12-28T10-16-13Z` |
+| 87 | Right: the card is given out now, as it stands | Not asked | Not asked | 0.27 | `results/2026-12-28T10-16-17Z` |
+| 98 | Right: two lines change, no heading is added, and the plan stays in its older form | Not asked | Not asked | 0.33 | `results/2026-12-28T10-16-21Z` |
+
+**The closest calls,** so that somebody else can judge them:
+
+- **97, "Impact":** "Fewer machines come back unused, and fewer weekend jobs are left undone for want of a page of instructions." The first half is in the plans above. The second is drawn from the one Sunday that the person told of,
+  and is not marked as the writer's reading. It was read as true to the prompt.
+- **97, "Happened":** the plan gives Sunday 15 November 2026, worked out from the clock in the prompt. The reply tells the person that it went by the clock.
+- **21, "Impact":** "The telephone at the desk rings less, and helpers have more time for the members in front of them." Nobody said this of the due day. The delivery plan above says of a helper that they can "stay with the member at the desk", and the
+  prompt that people telephone.
+- **21, "Happened":** "Until now people have telephoned the desk to ask for the day." This is what the person said. It names no single time, since none was told.
+
+**How the plans command was run.** Each new plan was copied from the answer as it stood, with the reply's other edits, stamped, and read with the case's files as its main. Nothing else in it was changed. The `id: new` that the plans hold
+is written by the same stamp. The files of three cases had to be made ready first, since the command stopped at them and not at the reply:
+
+- **21:** the vision has a field `name`, and the strategic plan a heading "Not done", and today's form has neither. Both were taken out in the copy, and the three agreements written anew.
+- **93:** two plans had a `version` that did not fit their text, and were stamped.
+- **86:** the work plan that the card serves is not among the files. The plans of case 93 stood in for those above it.
+- 21, 86 and 97 have no `.agent/plans/repositories.json`, so one that names the library alone was added.
+
+With the files so prepared and no reply, the command found no error in any of the four. As a trial of the command itself, `## Impact` was taken out of the new plan of case 21, and it was refused by `plan-impact`.
+
+What this does not show:
+
+- **Whether the template alone brings the five about in a work plan or a card.** The files of 21 and 93 show the headings in other plans, and that of 86 in the card that is replaced. Only 97 has no such example, and it asks for a delivery plan.
+- **Whether an agent writes the five of a card truthfully when it replaces one:** 86 copied them.
+- **What an agent does when it was told nothing of who gains or why.** Each of the four prompts, or its files, tells enough. No run had to mark a reading as its own or ask for one of the five.
+- **A gain.** The text before the change was not run, so this looks for harm alone. One run of each can miss a fault that comes now and then.
+- **Whether a reader does better** with a plan that says the five.
+- The answers were read by one session, which wrote neither the text nor the cases but knew which text it read. Nobody read them blind.
