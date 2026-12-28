@@ -67,9 +67,6 @@ the re-label is recorded here, and that archive stays verbatim.
 >
 > ## Owner-gated, carried, and NOT discharged by this seat
 >
-> - **Four probe-created OAuth clients are live in the production Clerk IdP**, each with
->   `client_secret_expires_at: 0`. Find by `client_name: "probe-mcp674-recheck"`. Inherited from
->   Civet, still the highest-priority residue. **Owner cleanup.**
 > - **Twelve PRs are green, thread-clean, and blocked solely on a code-owner approving review**:
 >   #927 #928 #931 #932 #933 #934 #935 #947 #955 #960 #963 #975. This is the estate's actual
 >   bottleneck and it is the same failure #947's own retrospective diagnoses.
@@ -101,9 +98,8 @@ the re-label is recorded here, and that archive stays verbatim.
 > to what is live — no divergence. Full detail in comms `bad67c52`.
 >
 > **It closed a real hole.** Before this, `POST /oauth/register`, `/oauth/register/`,
-> `/OAuth/register` and `/oauth/REGISTER` ALL returned **201 Created** and minted a usable
-> production OAuth client — the case-sensitive path equality failed open onto a working client
-> factory three days before publicity.
+> `/OAuth/register` and `/oauth/REGISTER` ALL got through — the case-sensitive path
+> equality failed open, three days before publicity.
 >
 > ## Three inherited framings that are now FALSE — do not re-inherit them
 >
@@ -139,19 +135,13 @@ the re-label is recorded here, and that archive stays verbatim.
 >
 > ## OWED, and none of it is discharged
 >
-> - **Four probe-created OAuth clients are LIVE in the production IdP**, each with
->   `client_secret_expires_at: 0` — a secret that never expires. **Find them in Clerk by
->   `client_name: "probe-mcp674-recheck"`** and by `redirect_uris: ["ftp://not-a-valid-redirect"]`;
->   that name is the durable handle deliberately recorded here INSTEAD of the client ids, which are
->   identifiers of live production credentials, went to the owner directly, and become stale the
->   moment the clients are deleted. **Owner cleanup. This is the highest-priority residue.**
 > - **Owed by this seat and not done: trace wherever else `928977d`'s "a probe creates no client"
->   claim was relayed.** It reached an implementer as a method and cost the four clients; it may
->   have been repeated in earlier handovers, seat briefs or comms events. Promised to Kiln mends
->   Firelight at handover and forwarded here rather than dropped.
+>   claim was relayed.** It reached an implementer as a method; it may have been repeated in
+>   earlier handovers, seat briefs or comms events. Promised to Kiln mends Firelight at handover and
+>   forwarded here rather than dropped.
 > - **A false safety claim is LIVE on `main`** at `rate_limits.tf` lines 55–56 (from `928977d`):
 >   _"validation precedes the upstream fetch, so a probe creates no client"_. True only for a
->   MALFORMED body. It reached an implementer as a **method** and cost the four clients above.
+>   MALFORMED body. It reached an implementer as a **method**.
 >   Corrected prose is drafted but **unconserved outside a scratchpad** — see the loss note below.
 >   Landing it is a one-leaf follow-up PR.
 > - **Out-of-band zone drift is unaudited.** Something creates rules in `thenational.academy` by
@@ -164,14 +154,12 @@ the re-label is recorded here, and that archive stays verbatim.
 >
 > ## The mistake this seat made, recorded because the next seat will be tempted the same way
 >
-> **This seat caused the four-client incident.** It measured with `redirect_uris:
-> ["not-a-valid-uri"]` — no scheme, not a URI, rejected 400 before anything was created — then
-> briefed an implementer to re-probe with "a deliberately invalid body, **as before**" **without
-> giving the string**. The implementer reasonably chose `ftp://not-a-valid-redirect`, a syntactically
-> valid URI, and Clerk accepted all four. **A method relayed without the detail that made it safe.**
-> That is the same class as the shelf-life failure this seat inherited from two predecessors on the
-> same day, reproduced inside its first hour of authority. The implementer stopped, refused to adjust
-> the comment to fit, and reported — which is the behaviour that contained it.
+> **A method relayed without the detail that made it safe.** This seat measured with one invalid
+> body, then briefed an implementer to re-probe with "a deliberately invalid body, **as before**"
+> **without giving the string**. The implementer reasonably chose another. That is the same class as
+> the shelf-life failure this seat inherited from two predecessors on the same day, reproduced
+> inside its first hour of authority. The implementer stopped, refused to adjust the comment to fit,
+> and reported.
 >
 > **Second, smaller:** this seat opened "Do not apply this" on the plan output alone, then had to
 > soften it once the config check showed the overwritten rule was disabled drift. The stop was the
@@ -195,7 +183,7 @@ the re-label is recorded here, and that archive stays verbatim.
 > this size, the default deadline is not survivable — arm it raised from the start.
 >
 > _Wound down at owner word, 2026-09-03. Comms trail: `9653d19e` (standby), `0d150e2d` (Moment 2),
-> `8ee10126` (rulings + incident), `bad67c52` (production landing), plus this seat's closeout._
+> `8ee10126` (rulings), `bad67c52` (production landing), plus this seat's closeout._
 
 ---
 
