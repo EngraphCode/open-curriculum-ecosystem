@@ -129,6 +129,40 @@ describe('what is in progress, and what nobody acts on', () => {
   });
 });
 
+/** The live plans in progress, where one has the extra place. */
+const holder = (alone: string, taken: string): readonly string[] =>
+  print({
+    livePlans: [
+      planRow('b', {
+        open: '1',
+        done: '0',
+        stopped: '0',
+        because: 'None can stop.',
+        until: 'The lock closes.',
+        alone,
+        taken,
+      }),
+    ],
+    candidates: [planRow('a')],
+    map: [planRow('a', { parent: at('b') })],
+  }).inProgress;
+const holderLine =
+  '- The b (alpha/b.md): 1 open, 0 done, 0 stopped. It has the extra place. Because: "None can stop." Until: "The lock closes."';
+
+describe('who has the extra place', () => {
+  it('gives its reason and its end, for people to judge', () => {
+    expect(holder('false', '3')).toStrictEqual(['In progress (1)', holderLine]);
+    expect(holder('true', '3')).toStrictEqual(['In progress (1)', holderLine]);
+  });
+
+  it('says that an ordinary place seems free where one repository is read alone', () => {
+    expect(holder('true', '2')).toStrictEqual([
+      'In progress (1)',
+      `${holderLine} An ordinary place seems free: 2 of the 3 are taken here. This run reads one repository alone, and others may hold live plans, so only a run that reads all the repositories of the project can refuse this`,
+    ]);
+  });
+});
+
 describe('the proofs that nobody writes yet', () => {
   it('names the file that is not there, or the criterion whose proof names no file', () => {
     const { unwrittenProofs } = print({
@@ -204,6 +238,22 @@ describe('a row that a query has filled wrongly', () => {
     ['a reason it does not know', { blocked: [beside('odd', 'a', 'b')] }, '?reason'],
     ['a wait for nothing', { blocked: [planRow('a', { reason: 'waits' })] }, '?other'],
     ['no count', { livePlans: [planRow('d', { open: '1' })] }, 'live-plans.rq'],
+    [
+      'an extra place with no end',
+      {
+        livePlans: [
+          planRow('d', {
+            open: '1',
+            done: '0',
+            stopped: '0',
+            because: 'x',
+            alone: 'true',
+            taken: '1',
+          }),
+        ],
+      },
+      '?until',
+    ],
     ['a proof of no kind', { unwrittenProofs: [planRow('a')] }, 'unwritten-proofs.rq'],
     ['a plan of the map with no title', { map: [rowOf({ plan: at('a') })] }, 'map.rq'],
   ])('is an error, and no answer: %s', (_, rows, said) => {

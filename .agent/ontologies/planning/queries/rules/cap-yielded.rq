@@ -1,5 +1,5 @@
-# Counts the delivery plans that have yielded and could run now, and compares the number with that of the live delivery plans of upkeep in the ordinary places.
-# A place is free for a plan only where that plan may run there, so not beside a live plan that it conflicts with. One with the extra place took nobody's.
+# Counts the delivery plans that have yielded and conflict with no live plan, and compares the number with that of the live delivery plans of upkeep in the ordinary places.
+# One that conflicts with a live plan could not take a place back, so it is not counted. Upkeep with the extra place took nobody's.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 

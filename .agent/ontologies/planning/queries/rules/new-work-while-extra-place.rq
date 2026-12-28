@@ -1,0 +1,23 @@
+# Looks for a delivery plan with the extra place, for each one of new work that is live and that the main branch has neither as live nor as yielded.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:DeliveryPlan ;
+    plan:state plan:live ;
+    plan:workKind plan:newWork .
+  # One that has the extra place itself is refused for that, by `delivery-plan-extra-place-kind`.
+  FILTER NOT EXISTS { ?subject plan:hasExtraPlace ?its }
+  FILTER NOT EXISTS {
+    GRAPH plan:onMain { ?subject plan:state ?before }
+    FILTER(?before IN (plan:live, plan:yielded))
+  }
+  ?holder a plan:DeliveryPlan ;
+    plan:hasExtraPlace ?extra ;
+    plan:title ?title ;
+    plan:readFrom ?repository ;
+    plan:filePath ?file .
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("This delivery plan is new work, and it starts while upkeep has the extra place: \"", ?title, "\" (", ?repository, "/", ?file, "). That place is lent only because no other live work can make room, so no new work starts beside it. Put this plan back to the `state` that it had, `named` or `written`. Where an ordinary place is free, that upkeep takes it first: take `extra_place` out of it. New work starts once no plan has the extra place and an ordinary one is free.") AS ?message)
+}

@@ -87,7 +87,7 @@ rule:cap-written-ahead a plan:Rule ;
 
 rule:cap-yielded a plan:Rule ;
   dcterms:identifier "01a2aeed-37c4-7676-8525-790314f66f1f" ;
-  rdfs:comment "Counts the delivery plans that have yielded and could run now, and compares the number with that of the live delivery plans of upkeep in the ordinary places." ;
+  rdfs:comment "Counts the delivery plans that have yielded and conflict with no live plan, and compares the number with that of the live delivery plans of upkeep in the ordinary places." ;
   plan:meansState plan:yielded , plan:live ;
   sh:severity sh:Violation .
 [] a owl:Axiom ; owl:annotatedSource rule:cap-yielded ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;
@@ -102,6 +102,16 @@ rule:extra-place-while-one-is-free a plan:Rule ;
   sh:severity sh:Violation .
 [] a owl:Axiom ; owl:annotatedSource rule:extra-place-while-one-is-free ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
   plan:meansStateBecause "A place is taken by a plan that is `live`, and by no other." .
+
+rule:new-work-while-extra-place a plan:Rule ;
+  dcterms:identifier "01a2be56-b678-7302-8078-f3173a344290" ;
+  rdfs:comment "Looks for a delivery plan with the extra place, for each one of new work that is live and that the main branch has neither as live nor as yielded." ;
+  plan:meansState plan:live , plan:yielded ;
+  sh:severity sh:Violation .
+[] a owl:Axiom ; owl:annotatedSource rule:new-work-while-extra-place ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:live ;
+  plan:meansStateBecause "Only a plan that is `live` takes a place, and one that was so on the main branch does not start now." .
+[] a owl:Axiom ; owl:annotatedSource rule:new-work-while-extra-place ; owl:annotatedProperty plan:meansState ; owl:annotatedTarget plan:yielded ;
+  plan:meansStateBecause "A plan that has `yielded` had started, and only takes its place back." .
 
 rule:new-work-while-yielded a plan:Rule ;
   dcterms:identifier "01a2b0b5-074b-7afb-9c3b-026cbf02d0ff" ;

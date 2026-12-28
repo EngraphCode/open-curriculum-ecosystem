@@ -39,14 +39,6 @@ export interface BlockedRow {
   readonly other: PlanName;
 }
 
-/** A live delivery plan, with the number of its work plans in each state. */
-export interface LivePlan {
-  readonly plan: PlanName;
-  readonly open: number;
-  readonly done: number;
-  readonly stopped: number;
-}
-
 /** A plan with a proof that a program gives, where no file is named yet, or nobody who has still to work writes it. */
 export interface UnwrittenProof {
   readonly plan: PlanName;
@@ -154,21 +146,6 @@ export function readBlocked(row: Row, origins: Origins): Result<BlockedRow, Answ
   return reason === undefined
     ? badRow('blocked.rq', 'no ?reason that is one of its keys')
     : ok({ plan: plan.value, other: other.value, reason });
-}
-
-export function readLivePlan(row: Row, origins: Origins): Result<LivePlan, AnswerError> {
-  const plan = readName(row, origins, 'live-plans.rq');
-  if (!plan.ok) {
-    return plan;
-  }
-  const [open = Number.NaN, done = Number.NaN, stopped = Number.NaN] = [
-    'open',
-    'done',
-    'stopped',
-  ].map((column) => Number(textOf(row, column)));
-  return Number.isNaN(open + done + stopped)
-    ? badRow('live-plans.rq', 'no count in ?open, in ?done or in ?stopped')
-    : ok({ plan: plan.value, open, done, stopped });
 }
 
 export function readUnwrittenProof(

@@ -6,7 +6,6 @@
 
 import type {
   BlockedRow,
-  LivePlan,
   RequestRow,
   UnwrittenProof,
   WithoutAgreement,
@@ -14,6 +13,7 @@ import type {
 } from './answer-rows.js';
 import type { Answers, AnswersUnderErrors, MapNode, NobodyActing, NotReady } from './answers.js';
 import { inOrder } from './in-order.js';
+import type { ExtraPlace, LivePlan } from './live-plan-rows.js';
 import { headOf, lineOf, LIST_UNDER_ERRORS, notReadLines, planText } from './plan-line.js';
 import { onOneLine, section } from './print.js';
 
@@ -37,8 +37,27 @@ const YIELDED_ALONE_WORDS =
 const countOf = (nodes: readonly MapNode[]): number =>
   nodes.reduce((count, { under }) => count + 1 + countOf(under), 0);
 
-const progressLine = ({ plan, open, done, stopped }: LivePlan): string =>
-  lineOf(plan, `${String(open)} open, ${String(done)} done, ${String(stopped)} stopped`);
+/** How many live delivery plans there may be in the ordinary places, as `cap-live-in-all` holds. */
+const ORDINARY_PLACES = 3;
+
+/** Who has the extra place is said with its reason and its end, since people judge whether they are true. */
+function extraPlaceWords(extra: ExtraPlace | undefined): string {
+  if (extra === undefined) {
+    return '';
+  }
+  const { because, until, isReadAlone, taken } = extra;
+  const free =
+    isReadAlone && taken < ORDINARY_PLACES
+      ? ` An ordinary place seems free: ${String(taken)} of the ${String(ORDINARY_PLACES)} are taken here. This run reads one repository alone, and others may hold live plans, so only a run that reads all the repositories of the project can refuse this`
+      : '';
+  return `. It has the extra place. Because: "${because}" Until: "${until}"${free}`;
+}
+
+const progressLine = ({ plan, open, done, stopped, extraPlace }: LivePlan): string =>
+  lineOf(
+    plan,
+    `${String(open)} open, ${String(done)} done, ${String(stopped)} stopped${extraPlaceWords(extraPlace)}`,
+  );
 
 const blockerLine = ({ reason, other }: BlockedRow): string =>
   onOneLine(`  - ${REASON_WORDS[reason]} ${planText(other)}`);

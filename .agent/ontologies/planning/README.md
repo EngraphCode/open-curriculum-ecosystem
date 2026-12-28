@@ -262,7 +262,7 @@ main branch, ties one of them to another, since every limit would count its plan
 
 A plan may yield its live place to upkeep in another repository, which a run that reads one repository alone cannot see.
 So `cap-yielded` and `yielded-with-a-place-free` refuse only in a run that reads more than one, and a run that reads one
-says so of each plan that has yielded. `extra-place-while-one-is-free` refuses only in a run that reads more than one too, and a run that reads one says nothing of it. The print names each plan that has yielded in a run over several too, since no
+says so of each plan that has yielded. `extra-place-while-one-is-free` refuses only in a run that reads more than one too, and a run that reads one says so where an ordinary place seems free. The print names who has the extra place, with its `because` and its `until`, in every run. It names each plan that has yielded in a run over several too, since no
 rule can tell which of the live plans should have yielded.
 
 Each list is a `plan:RepositoryList`, with a `plan:listOf`, a `plan:readWith` for each name and a `plan:leavesFolder` for

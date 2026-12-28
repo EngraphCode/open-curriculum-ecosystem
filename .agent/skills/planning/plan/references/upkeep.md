@@ -4,7 +4,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 
 ## Where to begin
 
-1. **Is anybody being harmed now?** Then end that at once, in the quickest safe way, such as going back to the version that worked. People whom a page misleads are being harmed. **This is a duty, and comes before everything below:** it waits for no plan, no place and no yes in the table. Whoever has to approve a change to the live thing still does. Plan only what is left after it.
+1. **Is anybody being harmed now?** Then end that at once, in the quickest safe way, such as going back to the version that worked. People whom a page misleads are being harmed, and so are people who cannot use what they rely on. **This is a duty, and comes before everything below:** it waits for no plan, no place and no yes in the table. Whoever has to approve a change to the live thing still does. Plan only what is left after it.
 2. **Has the owner paused the thing?** Then the work waits, and gets no plan. Leave its signal where it is. The command refuses the repair of a criterion under an initiative that is `inactive`. A thing in use names no initiative, so there the Coordinator who runs the plans judges it before the repair starts.
 3. **Did it work before?** For a bug fix, find the earlier commit or day when it did, and show that it now fails. What never worked is new work: go back to step 1 of the skill.
 4. **Did a plan that is still running break it?** Then it is a fix inside that plan, which counts against that plan's cap on fixes, and gets no plan of its own. A break comes from outside only if it also fails on the commit that the plan started from. Where that is doubtful, it is a fix.
@@ -90,7 +90,7 @@ Upkeep is ordinary work, however often it comes back. **Every item takes one of 
   3. No other plan has it. There is never a second.
   4. The work is upkeep.
 
-  A live delivery plan of upkeep takes it with the field `extra_place`: `because` says why the first holds, and `until` says what ends it. The command refuses the field where one of the two is missing, on new work, on a plan that is not `live`, on a second plan and, in a run over every repository of the project, while an ordinary place is free. **It does not judge whether `because` is true: the Coordinator and the reviewer do.** The limit of one live plan in a strategic plan holds here too. A smaller item has no such field, and waits until other work makes room.
+  A live delivery plan of upkeep takes it with the field `extra_place`: `because` says why the first holds, and `until` says what ends it. The command refuses the field where one of the two is missing, on new work, on a plan that is not `live`, on a second plan and, in a run that reads more than one repository, while an ordinary place is free. A run that leaves a repository out may miss live plans. As long as a plan has the extra place, the command also refuses new work that starts. It prints who has the place, with its `because` and its `until`. **It does not judge whether `because` is true: the Coordinator and the reviewer do.** The limit of one live plan in a strategic plan holds here too. A smaller item has no such field, and neither has [an older node](older-plans.md), of any size: it takes an ordinary place, and other work makes room.
 - But for the batch of maintenance, upkeep counts against no initiative's limits and no strategic plan's appetite.
 
 ## The order of priority

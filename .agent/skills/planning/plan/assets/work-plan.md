@@ -168,7 +168,7 @@ conflicts_with:
     # A link has one `plan`: the `id` of the plan that it leads to.
     plan:
 # The human engineer's agreement to this plan: when it was given, and to which text. Upkeep of a thing in use that is one work plan or one job card by itself needs none. Upkeep the size of a delivery plan needs one like any other, the answer to a critical advisory too.
-# A work plan has one `agreed` at most, and only where it is upkeep that stands alone, with `restores`. One that serves a delivery plan goes on under the agreement to that. A bug fix or maintenance of a thing in use needs none.
+# A work plan has one `agreed` at most, and only where it is upkeep that stands alone, with `restores`. One that serves a delivery plan goes on under the agreement to that. Upkeep of a thing in use needs none.
 agreed:
   id: new
   # The time of the agreement, read from the record of the human engineer's words.

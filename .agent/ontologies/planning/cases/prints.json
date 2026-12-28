@@ -906,6 +906,42 @@
       }
     },
     {
+      "says": "upkeep has the extra place, this repository is read alone, and an ordinary place seems free",
+      "changes": [
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "kind: new work\n",
+          "to": "kind: maintenance\n"
+        },
+        {
+          "in": "example/work-plans/label.md",
+          "from": "kind: new work\n",
+          "to": "kind: maintenance\n"
+        },
+        {
+          "in": "example/work-plans/list.md",
+          "from": "kind: new work\n",
+          "to": "kind: maintenance\n"
+        },
+        {
+          "in": "example/work-plans/sign.md",
+          "from": "kind: new work\n",
+          "to": "kind: maintenance\n"
+        },
+        {
+          "in": "example/delivery-plans/shelf.md",
+          "from": "title: The shelf and its list\n",
+          "to": "title: The shelf and its list\nextra_place:\n  - id: {new7}\n    because: The other three are each half way through moving the tools, and none can stop there safely.\n    until: The lock of the shed closes again.\n"
+        }
+      ],
+      "sections": {
+        "inProgress": [
+          "In progress (1)",
+          "- The shelf and its list (example/delivery-plans/shelf.md): 2 open, 1 done, 0 stopped. It has the extra place. Because: \"The other three are each half way through moving the tools, and none can stop there safely.\" Until: \"The lock of the shed closes again.\" An ordinary place seems free: 0 of the 3 are taken here. This run reads one repository alone, and others may hold live plans, so only a run that reads all the repositories of the project can refuse this"
+        ]
+      }
+    },
+    {
       "says": "a bug fix, the answer to an advisory and a job card go ahead without an agreement",
       "changes": [
         {

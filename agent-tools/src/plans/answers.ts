@@ -12,7 +12,6 @@ import { ok, type Result } from '@oaknational/result';
 
 import {
   readBlocked,
-  readLivePlan,
   readMapRow,
   readName,
   readRequest,
@@ -23,7 +22,6 @@ import {
   readYielded,
   type AnswerError,
   type BlockedRow,
-  type LivePlan,
   type MapRow,
   type Origins,
   type PlanName,
@@ -33,7 +31,7 @@ import {
   type WithoutAgreement,
   type YieldedPlan,
 } from './answer-rows.js';
-
+import { readLivePlan, type LivePlan } from './live-plan-rows.js';
 /** The rows of the answer queries. */
 export interface AnswerRows {
   readonly requests: readonly Row[];

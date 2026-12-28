@@ -7,9 +7,16 @@
 [PDR-018](../../../.agent/practice-core/decision-records/PDR-018-planning-discipline.md) — planning discipline;
 [PDR-145](../../../.agent/practice-core/decision-records/PDR-145-schemas-and-ontologies-are-structured-data.md) — why the rules are data
 
-**Whose points these are**: the human engineer agreed to three. An agreement carries its time (23 December 2026). A
-small repair goes ahead without asking them, and the Coordinator says what counts as one (24 December 2026). Small maintenance goes ahead without asking them, and is listed (26 December 2026). Everything else here is
-the Practice's own.
+**Whose points these are**: the human engineer agreed to four. An agreement carries its time (23 December 2026). A
+small repair goes ahead without asking them, and the Coordinator says what counts as one (24 December 2026). Small maintenance goes ahead without asking them, and is listed (26 December 2026). Upkeep is ordinary work and takes
+a place, with one extra place at most, for upkeep alone (27 December 2026). Everything else here is the Practice's own.
+
+**Changed on 2026-12-28**, after the human engineer said on 27 December that upkeep is ordinary work:
+
+- Upkeep takes one of the live places. One extra place exists, for a time, where no other work can make room.
+- The `extra_place` field is not in the mark of an agreement (point 3). This is the Practice's own.
+- The answer to a critical advisory that is the size of a delivery plan needs an agreement (point 2). Until then it
+  went ahead at any size. This stricter rule is the Practice's own too.
 
 ## Context
 

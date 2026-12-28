@@ -360,7 +360,10 @@
         "to": "title: Garden tools, their list\nconflicts_with:\n  - id: {new9}\n    plan: {shelf}\n"
       }
     ],
-    "the first repair has the extra place": [
+    "what is live is on main, and the first repair gets the extra place": [
+      {
+        "mainHeldThis": true
+      },
       {
         "in": "example/delivery-plans/mend-1.md",
         "from": "title: Mend the first tool\n",
@@ -1544,7 +1547,7 @@
               "do": "the second repair is live"
             },
             {
-              "do": "the first repair has the extra place"
+              "do": "what is live is on main, and the first repair gets the extra place"
             }
           ]
         }
@@ -1703,7 +1706,7 @@
             "do": "the first repair is live"
           },
           {
-            "do": "the first repair has the extra place"
+            "do": "what is live is on main, and the first repair gets the extra place"
           }
         ]
       ]
@@ -2494,7 +2497,7 @@
               "do": "the third repair is live"
             },
             {
-              "do": "the first repair has the extra place"
+              "do": "what is live is on main, and the first repair gets the extra place"
             },
             {
               "do": "the shelf has yielded"
@@ -3055,7 +3058,7 @@
               "do": "the second repair is live"
             },
             {
-              "do": "the first repair has the extra place"
+              "do": "what is live is on main, and the first repair gets the extra place"
             },
             {
               "do": "the second repair has the extra place"
@@ -3075,7 +3078,7 @@
             "do": "the first repair is live"
           },
           {
-            "do": "the first repair has the extra place"
+            "do": "what is live is on main, and the first repair gets the extra place"
           }
         ]
       ]
@@ -3098,7 +3101,7 @@
               "do": "the first repair is live"
             },
             {
-              "do": "the first repair has the extra place"
+              "do": "what is live is on main, and the first repair gets the extra place"
             }
           ]
         }
@@ -3118,7 +3121,7 @@
             "do": "the first repair is live"
           },
           {
-            "do": "the first repair has the extra place"
+            "do": "what is live is on main, and the first repair gets the extra place"
           }
         ],
         [
@@ -3129,7 +3132,151 @@
             "do": "the first repair is live"
           },
           {
-            "do": "the first repair has the extra place"
+            "do": "what is live is on main, and the first repair gets the extra place"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "new-work-while-extra-place",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/garden.md"
+          ],
+          "changes": [
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "in": "example/delivery-plans/garden.md",
+              "from": "state: live\n",
+              "to": "state: written\n"
+            },
+            {
+              "do": "the first repair is live"
+            },
+            {
+              "do": "what is live is on main, and the first repair gets the extra place"
+            },
+            {
+              "in": "example/delivery-plans/garden.md",
+              "from": "state: written\n",
+              "to": "state: live\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/beside.md"
+          ],
+          "changes": [
+            {
+              "do": "the garden tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the kitchen tools have a strategic plan, with new work that is live"
+            },
+            {
+              "do": "the first repair is live"
+            },
+            {
+              "do": "what is live is on main, and the first repair gets the extra place"
+            },
+            {
+              "mainHeldThis": true
+            },
+            {
+              "do": "the shelf is done"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "do": "the same strategic plan has more new work that is live"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "do": "the garden tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the first repair is live"
+          },
+          {
+            "do": "what is live is on main, and the first repair gets the extra place"
+          }
+        ],
+        [
+          {
+            "do": "the garden tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the first repair is live"
+          },
+          {
+            "do": "what is live is on main, and the first repair gets the extra place"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "the shelf is done"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "do": "the same strategic plan has maintenance that is live"
+          }
+        ],
+        [
+          {
+            "do": "the garden tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the kitchen tools have a strategic plan, with new work that is live"
+          },
+          {
+            "do": "the second repair is live"
+          },
+          {
+            "do": "the garden tools have yielded"
+          },
+          {
+            "do": "the first repair is live"
+          },
+          {
+            "do": "what is live is on main, and the first repair gets the extra place"
+          },
+          {
+            "mainHeldThis": true
+          },
+          {
+            "do": "the shelf is done"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "in": "example/delivery-plans/garden.md",
+            "from": "state: yielded\n",
+            "to": "state: live\n"
           }
         ]
       ]
