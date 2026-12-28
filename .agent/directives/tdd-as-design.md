@@ -21,8 +21,9 @@ sits below `principles.md` for any question about repository-wide rules.
 
 > A test does not verify code. A test **describes a system state**, and
 > product code is the path that **guides the system into that state**.
-> Test and product code are two halves of one act of design. Writing
-> them separately, in either order, is a category error.
+> "test driven development is a design methodology that forces proper
+> encapsulation and interface design" (the owner, 2026-12-26). A test and
+> its product code land in one commit.
 
 This is the load-bearing definition. Every other rule in this directive,
 and every check the test-expert applies, derives from it.
@@ -39,8 +40,7 @@ and every check the test-expert applies, derives from it.
    the test without already understanding the shape of the product
    code; you cannot cleanly write the product code without understanding
    what observable behaviour is being instantiated. The atomic landing
-   is therefore a TDD *invariant*, not a process step — landing them
-   in separate commits treats one act as two outputs.
+   is therefore a TDD *invariant*, not a process step.
 3. **Where a user's result rests on how parts are joined, a unit test is
    not enough to show that value is delivered.** Scales (unit /
    integration / E2E / UI / a11y / visual) are complementary

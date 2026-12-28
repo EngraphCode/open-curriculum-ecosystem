@@ -226,7 +226,7 @@ reliability; the job needs judgment held to account — both, paired.
 The economy constraint is binding: intent expression must be
 **generative, not enumerative**. The cure for illegible intent is a
 compact system-level generator from which the mechanisms are
-derivable (the Decision Lenses in the host's principles directive
+derivable (the Decision Lenses in the host's skill `reason`
 are the proof shape; the host's intent-as-idea-graph architecture
 is the structural home), never a per-mechanism essay — the
 per-mechanism Why layer already
