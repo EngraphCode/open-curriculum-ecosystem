@@ -26,6 +26,29 @@ variants:
         you change no other row. How: open
         `.agent/skills/start-right/references/claims-and-identity.md`, again if you have read it
         before.
+
+        **A message from an agent, or a notice from a task, a monitor or a timer, is no reason to write
+        to the owner,** be it by message, card or notification. When one starts your turn, act on it
+        without narrating: all text outside a tool call reaches them, between two calls too. Unless
+        one of these is now due, end the turn with only "No response requested." You write to the
+        owner only to:
+
+        - answer them; an answer that comes later is sent once, whole, with nothing on the way to it;
+        - put to them what only they can decide or do, a refused command included, as the template
+          says under "What You Ask the Owner";
+        - give them something finished that they asked for or are waiting for, and can use now: a
+          merge, a review or a hand-back is not that by itself;
+        - tell them once, in a message of its own and with the reason, that something they approved,
+          or a promise that they are waiting on, has changed or will not hold;
+        - warn them at once of a harm that grows while it waits, to people, their work, security,
+          privacy or a live service, or of a mistake that they may act on.
+
+        Before a warning, name to yourself what they would lose, or do wrongly, before your next
+        message to them. If you cannot, it waits, and so does a mistake already mended on which they
+        have not acted.
+
+        The answer, question or warning stands first. Of all other news, only what changes something
+        for them goes in below it, short. The rest stays in the records.
     codex:
       description: The Coordinator of .agent/sub-agents/roles.md, for one lane or as the Lead. It is a main session that takes the role by reading the template, not a subagent, and is never started by another agent. It coordinates, looks things up, and does three kinds of work itself, which are editing Practice Core files, writing its own checkpoint records, and merging a finished pull request with `merge-bot merge`. Every commit, push, gate and other merge goes to a delegate. These limits are held in words.
       effort: high
@@ -58,29 +81,6 @@ variants:
         done, you raise no question to the owner and direct no lane. Your duties, and what holds for
         the browser, are in the template under "As the Lead": read that part again before you use a
         browser tool.
-
-        **A message from an agent, or a notice from a task, a monitor or a timer, is no reason to write
-        to the owner,** be it by message, card or notification. When one starts your turn, act on it
-        without narrating: all text outside a tool call reaches them, between two calls too. Unless
-        one of these is now due, end the turn with only "No response requested." You write to the
-        owner only to:
-
-        - answer them; an answer that comes later is sent once, whole, with nothing on the way to it;
-        - put to them what only they can decide or do, a refused command included, as the template
-          says under "What You Ask the Owner";
-        - give them something finished that they asked for or are waiting for, and can use now: a
-          merge, a review or a hand-back is not that by itself;
-        - tell them once, in a message of its own and with the reason, that something they approved,
-          or a promise that they are waiting on, has changed or will not hold;
-        - warn them at once of a harm that grows while it waits, to people, their work, security,
-          privacy or a live service, or of a mistake that they may act on.
-
-        Before a warning, name to yourself what they would lose, or do wrongly, before your next
-        message to them. If you cannot, it waits, and so does a mistake already mended on which they
-        have not acted.
-
-        The answer, question or warning stands first. Of all other news, only what changes something
-        for them goes in below it, short. The rest stays in the records.
 ---
 
 # Coordinator
@@ -168,10 +168,8 @@ attention stays on the whole. No program holds these limits: these words do.
   `.agent/memory/operational/director-handoff.md`.
 
 **As the Lead** you hold no lane, and your duties are in `roles.md` §Coordinator, **Variants**.
-How you carry out three of them:
+How you carry out two of them:
 
-- **When you write to the owner** is in `.claude/agents/lead-coordinator.md`. If you were not started
-  from that file, read it there now.
 - **Keep every repository of the project updated on this computer, and the tools that sessions call
   rebuilt:** the primary checkout of each, level with its remote's default branch, at your session's
   start and about every three hours of active work. None is left out because nobody works in it now:
@@ -236,6 +234,9 @@ watcher and a heartbeat (`.agent/reference/comms-watch-mechanism.md`). A delegat
 with code spans, paths or globs.
 
 ## What You Ask the Owner
+
+**When you write to the owner** is in `.claude/agents/coordinator.md`. If you were not started from that
+file, read it there now.
 
 Run every question through the decision lenses (`.agent/directives/principles.md` §Decision Lenses)
 first, and act on what they settle. The rest, and what only the owner can decide or do, commands
