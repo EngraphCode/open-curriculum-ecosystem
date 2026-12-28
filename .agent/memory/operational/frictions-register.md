@@ -1355,8 +1355,7 @@ commit SHA and the closing plan reference.
 - **Expected**: symmetric validation — append resolves the antecedent id against the comms dir and
   refuses (with the near-miss prefix if one matches) when it does not exist.
 - **Candidate cure**: a resolve-or-refuse check in the append path mirroring reply's lookup; accept
-  a full id only (prefix expansion could mis-thread). One unit + one CLI integration test per the
-  comms-concept-gate test shapes.
+  a full id only (prefix expansion could mis-thread). One unit + one CLI integration test.
 - **Target surface**: `agent-tools/src/collaboration-state/cli-comms-commands.ts` (append options
   resolution).
 - **Second instance + widened surface (2026-07-30, MCP-393 closing build)**: `comms direct
@@ -3915,7 +3914,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   the tracked file until another seat's commit and coordination-branch push were refused by the
   validator; two commit tries failed before the prefixes were replaced by a placeholder (twice
   on 2026-09-25, the second after a scratchpad-guard bullet landed in
-  `important-state-not-in-temp-files` that day). By the source's read, the concept gate checks
+  `important-state-not-in-temp-files` that day). By the source's read, the concept gate checked
   comms events only.
 - **Expected**: the writer meets the refusal when the channel is written.
 - **Candidate cure**: a write hook that reads ARC channel appends.
