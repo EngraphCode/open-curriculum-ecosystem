@@ -23,8 +23,8 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 - **Work under a plan in `tiers/` starts only when its delivery plan or its strategic plan has `agreed`.** An agreed vision or initiative is not enough. Upkeep: see [when it needs a yes](../../../.agent/skills/planning/plan/references/upkeep.md#when-it-needs-a-yes).
 - **An older node, which is a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, or has ratified the strategic node that names it and leaves its writing to the Implementer, where that node or the design it serves fixes the mechanism.
 - **Only the owner loosens, drops or leaves unmet what the owner agreed,** and only the owner ends an initiative. Any other criterion is loosened only when a Reviewer who neither planned nor built the work finds it not appropriate, and the owner is told.
-- **Whoever takes up a work plan puts its checks in place first:** each `test`, `lint` and `tool`, in the file that it `runs`.
-- **A plan with a criterion missed is not `done`.** A merged pull request, a closed session or a green gate proves none. Nor is it `done` before somebody who did not make it has [held it against the owner's own words](../../../.agent/skills/planning/plan/references/ending-a-plan.md).
+- **Whoever takes up a work plan puts its checks in place first:** each `test`, `lint` and `tool` of its criteria, in the file that it `runs`.
+- **A plan with a criterion missed is not `done`.** A merged pull request, a closed session or a green gate does not show that one is met. Nor is the plan `done` before somebody who did not make it has [held it against the owner's own words](../../../.agent/skills/planning/plan/references/ending-a-plan.md).
 - **Upkeep is ordinary work, and every item [takes a place](../../../.agent/skills/planning/plan/references/upkeep.md#what-it-takes).** It goes to the owner when it is bigger than one delivery plan, or when only wording decides whether it is upkeep. So does removing the cause, at the third repair of one thing; the repair itself goes ahead.
 - **Whoever runs the work keeps its limit:** two fixes and reruns. A mend that ends harm to people never waits for the count.
 
@@ -42,11 +42,11 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 
 **A repair, an advisory or maintenance goes by [the page on upkeep](../../../.agent/skills/planning/plan/references/upkeep.md) first.**
 
-**For a work plan under a given delivery plan, or a job card under a given work plan,** read only what that plan links to and the register of requests. If a fact is not there, look for it as below, the owner's answers first, before you ask. Then go to step 2. For all other work:
+**For a work plan under a given delivery plan, or a job card under a given work plan,** read only what that plan links to and the register of requests. If a fact you need is not there, look for it as below, the record of the owner's answers first, before you ask. Then go to step 2. For all other work:
 
-1. Search the plans, ended ones too, the decision records, the skills and the owner's answers for the plan's central noun, not your own words for it. **If it is there, was declined, or stopped and what would reopen it has not happened, write no plan:** tell whoever asked, with the place. Else cite what is agreed, and add only what it lacks. The owner's word now beats an old plan or refusal: name it, dated, and go on. Safety limits and standing bans hold.
+1. Search the plans, ended ones too, the decision records, the skills and the record of the owner's answers for the plan's central noun, not your own words for the idea. **If the thing is there, was declined, or stopped and what would reopen it has not happened, write no plan:** tell whoever asked, with the place. Else cite what is agreed, and add only what it lacks. The owner's word now beats an old plan or refusal: name it, dated, and go on. Safety limits and standing bans hold.
 2. For a vision, an initiative or a strategic plan, and for any request that names a solution ("we need X"), first write down the gap, whom it harms, why you think it happens, and what success looks like.
-3. If it is not settled what the work is good for, go to `user-value`; if not what a thing that a step relies on must do, go to `specification`. Never invent the answer in the plan. Only the steps that rest on it wait.
+3. If it is not settled what the work is good for, go to `user-value`; if it is not settled what a thing that a step relies on must do, go to `specification`. Never invent the answer in the plan. Only the steps that rest on it wait.
 4. Take each question that is left through the decision lenses of `principles.md`, and write the answer into the plan with the lens that gave it. Ask the owner only what they leave open, or what is the owner's alone.
 
 **For any plan or decision record, first [look up the owner's requests](../../../.agent/skills/planning/plan/references/requests.md) that it answers.**
@@ -106,7 +106,7 @@ Where a request could mean two tiers, say which you take, and why: never the hig
 
 ### 6. Check it
 
-Before each commit that changes a plan, stage every change under its `tiers/`: what is checked is then what is committed. Run [the plans command](#only-in-this-repository), and mend each error.
+Before each commit that changes a plan, stage every change under its `tiers/`: what is checked is then what is committed. Then run [the plans command](#only-in-this-repository), and mend each error.
 
 ### 7. Have it agreed
 
@@ -114,7 +114,7 @@ Before each commit that changes a plan, stage every change under its `tiers/`: w
 
 ### 8. Change it, and end it
 
-When a decision changes a plan, change the plan in the pull request that carries the decision, never in a later one. Search it for what rested on the old one, and tell whoever asked what else moved. Before you rewrite a plan that no longer matches what it describes, read the thing itself: the plan may be wrong.
+When a decision changes a plan, change the plan in the pull request that carries the decision, never in a later one. Search the whole plan for what rested on the old one, and tell whoever asked what else moved. Before you rewrite a plan that no longer matches what it describes, read the thing itself: the plan may be wrong.
 
 **To end a plan, or loosen a criterion, follow [the page on ending](../../../.agent/skills/planning/plan/references/ending-a-plan.md).** Put any design that other work will rest on in a decision record that the plan cites.
 
@@ -136,7 +136,6 @@ When a decision changes a plan, change the plan in the pull request that carries
 ## Only in this repository
 
 - **The plans command** is `pnpm agent-tools:plans`, run in this checkout. It needs `pnpm agent-tools:build` first, and again after a pull.
-- **For another repository's plans,** give `--root <repository>=<path>`: its name without its owner, and the whole path of its `tiers` folder, such as `--root seed-library=/work/seed-library/.agent/plans/tiers`.
+- **For another repository's plans,** give `--root <repository>=<path>`: its name without its owner, and the whole path of its `tiers` folder.
 - **The estate validator** is `pnpm --filter @oaknational/agent-tools validate-plan-corpus`.
-- **Where the table of tiers differs** from `.agent/ontologies/planning/planning.ttl`, that file is right.
 - **In `.agent/`:** `tiers/` is in `plans/`; `principles.md` and the two strategies in `directives/`; reviewers in `memory/executive/invoke-code-experts.md`.

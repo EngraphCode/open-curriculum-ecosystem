@@ -15,8 +15,6 @@ Part of [the `plan` skill](../SKILL.md). Read this when you hold a delivery plan
 - **A signed list of objectives.** Each new delivery plan has a short list of objectives in a file of its own. The plan points to it in `documents`, and does not retell it. No work under the plan starts before the owner has signed the list. Once written, it changes only with the owner's consent.
 - **Held against the owner's words.** Before work under a plan starts, and again before the plan is called finished, somebody who did not make it holds it against what the owner said, in the owner's own words, and not against anybody's retelling of them. At the end they hold the result against those words too. The owner is told what is missing, and what has become thinner.
 
-A plan that `restores` something starts by [the page on upkeep](upkeep.md#when-it-needs-a-yes), and has no such list.
-
 ## Take each job
 
 1. **Run the plans command, and take the first job of your plan under `Ready`.** If none is there, `Not ready` names what each one waits for, and [the page on waiting](waiting.md) says what can be done.
