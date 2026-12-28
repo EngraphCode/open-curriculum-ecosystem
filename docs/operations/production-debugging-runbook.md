@@ -132,6 +132,11 @@ curl -i https://your-server.com/mcp \
 # X-Correlation-ID: req_1699123456789_a3f2c9
 ```
 
+**The Vercel plugin is off in this repository's settings. To switch it on, set
+`"vercel@claude-plugins-official": true` under `enabledPlugins` in
+`.claude/settings.local.json`, and run
+`claude plugin install vercel@claude-plugins-official --scope local`.**
+
 Or find slow requests in logs (fetch runtime logs via the project-scoped
 Vercel MCP — the Vercel CLI is forbidden; see
 [MCP servers for contributors](../engineering/mcp-servers-for-contributors.md)):
@@ -481,6 +486,11 @@ concluding the request left no trace anywhere.
 ## Tools and Commands Reference
 
 ### Vercel Log Access
+
+**The Vercel plugin is off in this repository's settings. To switch it on, set
+`"vercel@claude-plugins-official": true` under `enabledPlugins` in
+`.claude/settings.local.json`, and run
+`claude plugin install vercel@claude-plugins-official --scope local`.**
 
 Fetch runtime logs, deployment state, and build logs through the
 project-scoped Vercel MCP tools (runtime logs — including error-level

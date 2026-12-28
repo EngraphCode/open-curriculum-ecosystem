@@ -19,10 +19,12 @@ its own MCP server for end users — see the
 
 ## Sanctioned servers
 
-The tracked `.claude/settings.json` enables the project's plugins. Enabling a plugin does not
-install it: install each one you use once, with
-`claude plugin install <plugin>@claude-plugins-official --scope project`. The rows below name the
-plugin where one applies.
+The tracked `.claude/settings.json` switches on SonarQube's plugin alone, and switches off the
+other eight that it names, `sentry`, `mcp-server-dev`, `vercel` and `linear` among them. Enabling
+a plugin does not install it: install each one you use once, with
+`claude plugin install <entry> --scope local`, where `<entry>` is its key in that file. To switch
+on one that is off, first set `"<entry>": true` under `enabledPlugins` in
+`.claude/settings.local.json`. The rows below name the plugin where one applies.
 
 | Server                              | Purpose                                                                    | How to enable                                                                                                                                                                                                              |
 | ----------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -50,7 +52,7 @@ contributor installs for themselves, so the vendor's updates reach it directly.
   repository's own standard is the skill `author-skills` and the template
   `.agent/skills/skill-canonical-template.md`.
 - **MCP server and app development**: `mcp-server-dev@claude-plugins-official`,
-  enabled by the tracked settings.
+  off in the tracked settings.
 - **MCP server inspection**: MCPJam, which `pnpm install` provides
   (`pnpm exec mcpjam <command>`). Its companion `mcp-inspector` skill has no
   official plugin, so each contributor who wants it installs it at the machine

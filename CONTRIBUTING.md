@@ -59,7 +59,8 @@ Gemini CLI, Copilot, Windsurf) start with two additional surfaces:
 
 - [MCP servers for contributors](docs/engineering/mcp-servers-for-contributors.md) —
   the sanctioned MCP set; note that the Vercel CLI is forbidden, all Vercel
-  work goes through the project-scoped Vercel MCP plugin
+  work goes through the project-scoped Vercel MCP plugin (off by default; that page says how
+  to switch it on)
 - [Related repositories](docs/engineering/related-repos.md) — related Oak
   repos a teammate may need to clone
 
