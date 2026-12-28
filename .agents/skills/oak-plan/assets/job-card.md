@@ -4,7 +4,7 @@
 # Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
 # Leave each `id: new` as it is: `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`. Only where another plan, or another line of this file, points to that id, write it now, in both places: `pnpm agent-tools:plans --ids 5` prints five new ones.
-# Where a card falls short, take its file out, and write a better card with an `id` of its own. The file lies in the folder `job-cards`, its front matter has at most 5,000 characters, and the page below that at most 60 lines and 4,000 characters.
+# Where a card falls short, take its file out, and write a better card with an `id` of its own. A card's file lies in the folder `job-cards`, its front matter has at most 5,000 characters, and the page below that at most 60 lines and 4,000 characters.
 id: new
 type: JobCard
 # The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
@@ -75,8 +75,8 @@ steps:
     # A step has one `script` at most: the repository, `/` and the path of the program from there.
     # Such as `open-curriculum-ecosystem/agent-tools/src/bin/plans.ts`.
     script:
-    # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one. On a job card each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. Each file in the `writes` of a job card, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes.
-    # A step has one `command` at most: the whole line, as it is typed at the root of the card's own repository, with no `cd`. A step with a `script` has one, which runs that script.
+    # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one.
+    # A step has one `command` at most: the whole line, as it is typed at the root of the card's own repository, with no `cd`. A step with a `script` has one, which runs that script. Each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. A file inside a folder that `documents` names counts as named.
     # Such as `node scripts/count-pairs.mjs notes/pairs.md`.
     command:
     # The state that the step leaves, named in advance.
@@ -97,22 +97,22 @@ criteria:
     proofs:
       - id: new
         # The means of the proof. On a job card it is one that a program gives: `test`, `lint` or `tool`.
-        # The `kind` of a proof is one of: `test`, `lint`, `tool`, `observation`, `human judgement`.
+        # Each proof of a job card is of kind `test`, `lint` or `tool`, since a program gives it. To look, and to judge what is seen, is the one step that has `recognises`, and whoever called the card looks at the result. Give a proof that a program makes, or put the criterion in the work plan.
         # `test`: A test of behaviour passes.
         # `lint`: A linter, a type checker or a formatter passes.
         # `tool`: Another program gives the answer.
         # `observation`: An agent looks, and judges what it sees by the criterion.
         # `human judgement`: Only the human engineer can decide it.
         kind:
-        # What will be seen if the criterion is met, said before the work begins. It is something about what the work made, and not only that a program ran.
+        # What will be seen if the criterion is met, said before the work begins. On a job card it is something about what the work made, and not only that a program ran.
         # A proof has one `shows`: what will be seen if the criterion is met.
         shows:
         # The file that makes the proof when it is run, as its repository and its path from there: the test, the configuration of the linter, or the program.
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
-        # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one. On a job card each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. Each file in the `writes` of a job card, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes.
-        # A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`. On a job card each proof has one, and needs no `runs`.
+        # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one.
+        # Each proof of a job card has one `command`, and needs no `runs`. It is the whole line that gives the proof, as it is typed at the root of the card's own repository, with no `cd`. Each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. A file inside a folder that `documents` names counts as named. Each file in `writes`, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes.
         # Such as `node scripts/count-pairs.mjs notes/pairs.md`.
         command:
 # What ends the work before its criteria are met. A delivery plan has at least one. In any other plan give one where something could show that the work is not worth finishing, and otherwise take the field out.

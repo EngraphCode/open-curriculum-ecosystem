@@ -92,7 +92,7 @@ plan:JobCard a owl:Class ;
   plan:maxLines 60 ;
   plan:maxCharacters 4000 ;
   plan:maxFrontMatter 5000 ;
-  skos:scopeNote "Where a card falls short, take its file out, and write a better card with an `id` of its own. The file lies in the folder `job-cards`, its front matter has at most 5,000 characters, and the page below that at most 60 lines and 4,000 characters."@en .
+  skos:scopeNote "Where a card falls short, take its file out, and write a better card with an `id` of its own. A card's file lies in the folder `job-cards`, its front matter has at most 5,000 characters, and the page below that at most 60 lines and 4,000 characters."@en .
 
 # ---------------- what a plan holds
 
@@ -928,7 +928,7 @@ plan:text a owl:DatatypeProperty ;
 plan:shows a owl:DatatypeProperty ;
   dcterms:identifier "01a2ae99-3b9c-7e89-8a0c-548c35967f77" ;
   rdfs:label "shows"@en ;
-  skos:definition "What will be seen if the criterion is met, said before the work begins. It is something about what the work made, and not only that a program ran."@en ;
+  skos:definition "What will be seen if the criterion is met, said before the work begins. On a job card it is something about what the work made, and not only that a program ran."@en ;
   rdfs:domain plan:Proof ;
   rdfs:range xsd:string .
 
@@ -1038,7 +1038,7 @@ plan:script a owl:DatatypeProperty ;
 plan:command a owl:DatatypeProperty ;
   dcterms:identifier "01a2b2c5-d84f-7fbd-8a07-4bebcde8f728" ;
   rdfs:label "command"@en ;
-  skos:definition "The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one. On a job card each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. Each file in the `writes` of a job card, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes."@en ;
+  skos:definition "The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Step plan:Proof ) ] ;
   rdfs:range xsd:string ;
   skos:example "node scripts/count-pairs.mjs notes/pairs.md" .

@@ -87,6 +87,8 @@ const ADDED_BY_PROGRAM: ReadonlySet<string> = new Set([
 
 /** Where a term stands. */
 interface Place {
+  /** The tier whose template is made, by the name that its rules open with. */
+  readonly tier: string;
   /** The tier or the part, by the name that its rules open with. */
   readonly within: string;
   /** The words of the context that hold there. */
@@ -97,19 +99,27 @@ interface Place {
 /** The name of what a closed shape closes: a tier, or a part. */
 const closedBy = (shape: string): string => ruleName(shape).replace(/-no-other$/u, '');
 
+/** A word that an author types, as the names of its rules spell it. */
+const dashedOf = (word: string): string => word.toLowerCase().replaceAll(/[ _]/gu, '-');
+
 /**
  * The rule of a field or a heading, by the word that an author types: one of its own, one that every
  * level shares, or the one that asks for one of several fields.
  */
 function ruleOf(term: string, word: string, { within, facts }: Place): RuleFacts | undefined {
-  const dashed = word.toLowerCase().replaceAll(/[ _]/gu, '-');
+  const dashed = dashedOf(word);
   const section = facts.terms.get(term)?.isSection === true ? 'section-' : '';
   return [`${within}-${section}${dashed}`, `plan-${dashed}`, `${within}-one`]
     .map((name) => facts.rules.get(name))
     .find((rule) => rule !== undefined);
 }
 
-/** Read the message of a term's rule. A term with no rule has an example in its place. */
+/**
+ * Read the message of a term's rule. A term with no rule has an example in its place.
+ *
+ * Where a tier has a rule of its own for a field of a part, such as `job-card-proof-command`, its
+ * template says what that rule says, and the template of every other tier what the part's rule says.
+ */
 function readMessage(term: string, word: string, place: Place): Read<string | undefined> {
   const rule = ruleOf(term, word, place);
   const example = place.facts.terms.get(term)?.example;
@@ -117,7 +127,8 @@ function readMessage(term: string, word: string, place: Place): Read<string | un
     rule === undefined
       ? gapWhere(example === undefined, term, place.within, 'a rule or an example')
       : gapWhere(rule.message === undefined, term, place.within, 'a message in its rule');
-  return gaps.length === 0 ? ok(rule?.message) : err(gaps);
+  const ofTier = place.facts.rules.get(`${place.tier}-${place.within}-${dashedOf(word)}`);
+  return gaps.length === 0 ? ok(ofTier?.message ?? rule?.message) : err(gaps);
 }
 
 /** Read what is said of a field and of a heading alike. */
@@ -170,8 +181,8 @@ function readField(term: string, place: Place): Read<FieldEntry> {
  * A part that contained itself would be read without end, and the stack would overflow: the
  * ontology has none.
  */
-function readPart(term: string, shape: string, { facts, words }: Place): Read<PartEntry> {
-  const place = { within: closedBy(shape), words: wordsInside(term, words), facts };
+function readPart(term: string, shape: string, { tier, facts, words }: Place): Read<PartEntry> {
+  const place = { tier, within: closedBy(shape), words: wordsInside(term, words), facts };
   const terms = (facts.members.get(shape) ?? []).filter((inner) => !ADDED_BY_PROGRAM.has(inner));
   const fields = together(terms.map((inner) => readField(inner, place)));
   return fields.ok ? ok({ fields: fields.value }) : fields;
@@ -186,14 +197,15 @@ function readTier({ tier, note, shape }: TierFacts, facts: OntologyFacts): Read<
       ...gapWhere(shape === undefined, tier, 'the tiers', 'a closed shape'),
     ]);
   }
-  const place = { within: closedBy(shape), words, facts };
+  const name = closedBy(shape);
+  const place = { tier: name, within: name, words, facts };
   const terms = (facts.members.get(shape) ?? []).filter((term) => !ADDED_BY_PROGRAM.has(term));
   const isHeading = (term: string): boolean => facts.terms.get(term)?.isSection === true;
   const inFront = terms.filter((term) => !isHeading(term));
   const fields = together(inFront.map((term) => readField(term, place)));
   const headings = together(terms.filter(isHeading).map((term) => readEntry(term, place)));
   return fields.ok && headings.ok
-    ? ok({ type, name: place.within, note, fields: fields.value, headings: headings.value })
+    ? ok({ type, name, note, fields: fields.value, headings: headings.value })
     : err([...gapsOf(fields), ...gapsOf(headings)]);
 }
 

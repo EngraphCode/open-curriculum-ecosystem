@@ -60,14 +60,14 @@ criteria:
         # `observation`: An agent looks, and judges what it sees by the criterion.
         # `human judgement`: Only the human engineer can decide it.
         kind:
-        # What will be seen if the criterion is met, said before the work begins. It is something about what the work made, and not only that a program ran.
+        # What will be seen if the criterion is met, said before the work begins. On a job card it is something about what the work made, and not only that a program ran.
         # A proof has one `shows`: what will be seen if the criterion is met.
         shows:
         # The file that makes the proof when it is run, as its repository and its path from there: the test, the configuration of the linter, or the program.
         # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
         # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
         runs:
-        # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one. On a job card each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. Each file in the `writes` of a job card, or a folder that holds it, stands by its path in the `command` of a proof, as a word of its own and not only inside a script in quotes.
+        # The whole command, as it is typed at the root of the plan's own repository. A path in another repository starts with the name of that one.
         # A proof has one `command` at most: the whole line, as it is typed at the root of the plan's own repository, with no `cd`. On a job card each proof has one, and needs no `runs`.
         # Such as `node scripts/count-pairs.mjs notes/pairs.md`.
         command:

@@ -375,7 +375,7 @@ rule:step-command a sh:NodeShape ;
     [ sh:property [ sh:path plan:command ; sh:minCount 1 ] ]
   ) ;
   sh:severity sh:Violation ;
-  sh:message "A step has one `command` at most: the whole line, as it is typed at the root of the card's own repository, with no `cd`. A step with a `script` has one, which runs that script." .
+  sh:message "A step has one `command` at most: the whole line, as it is typed at the root of the card's own repository, with no `cd`. A step with a `script` has one, which runs that script. Each path in it is also named in the card, with the repository before it: as the `script` of a step, as the `runs` of a proof, in `writes` or in `documents`. A file inside a folder that `documents` names counts as named." .
 
 rule:step-expected a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa64-79a6-aa61-7c0f81dd33d4" ;
