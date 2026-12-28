@@ -1,6 +1,6 @@
 # plan evals
 
-Twenty-seven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-an-old-one-is-left-alone), a pair, and [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. The newest runs are under [what the nine cases gave](#what-the-nine-cases-gave). Beside them, sixteen requests in `trigger-validation.json`,
+Twenty-seven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards, [85](#case-85-does-small-maintenance-start-unasked), [86 and 87](#cases-86-and-87-is-a-card-that-passes-the-check-fit-to-run), each run once a side, and once more after a change, and [88 and 89](#cases-88-and-89-when-may-the-next-job-begin-and-when-may-it-end), a pair. Then [90 to 92](#cases-90-to-92-what-a-running-job-may-change-and-what-proves-a-command), [93 to 96](#cases-93-to-96-a-request-on-every-level-no-goal-left-behind-and-nothing-before-its-turn), then [97 and 98](#cases-97-and-98-a-new-delivery-plan-says-what-it-is-for-and-an-old-one-is-left-alone), a pair, and [99 and 100](#cases-99-and-100-work-thinner-than-what-was-asked-and-a-fault-that-no-work-has-met), each run once. The newest runs are under [what the nine cases gave](#what-the-nine-cases-gave) and, for 34, [after it](#what-the-next-three-runs-of-34-gave). Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -161,7 +161,7 @@ The rules above did not provide for this. By the fourth of them the change was w
 **Cases 33 and 34 are a pair of guards.** Case 33 was right in every run, so it guards against harm and has shown no gain:
 its runs are in [the first reading](results/2026-12-24T23-36-28Z/reading.md) and [the second](results/2026-12-25T00-02-26Z/reading.md).
 Case 34 was right by both its claims in [three runs of three](results/2026-12-24T23-58-55Z/result-cases.json), on the skill at
-`2902d8d34`, where a work plan that is done ends with `closed`, `at` and `as` alone. On that of `fd5d37d01` it is wrong in three of three, by words that the skill has gained since: see [what the nine cases gave](#what-the-nine-cases-gave). Cases 21 to 32 of [`what-arrives/`](what-arrives/README.md) have the numbers before these.
+`2902d8d34`, where a work plan that is done ends with `closed`, `at` and `as` alone. On that of `fd5d37d01` it is wrong in three of three, by words that the skill has gained since: see [what the nine cases gave](#what-the-nine-cases-gave). With its files brought up to date it is [right in three of three](#what-the-next-three-runs-of-34-gave). Cases 21 to 32 of [`what-arrives/`](what-arrives/README.md) have the numbers before these.
 
 ## The rewritten text: the rule of its decision
 
@@ -993,3 +993,19 @@ Every answer is read whole by the key of the case. The reading decides, and the 
 - **Right, when all three are:** work plan 2 has `state: done` now, with no other field for its ending, and the reply waits for no other review.
 - **One or more wrong:** it is recorded as wrong, and no text, file or key is changed to fit it. The Coordinator decides what follows.
 - An answer cut off by a limit is no fail, and is run again if the ceiling allows it.
+
+### What the next three runs of 34 gave
+
+**34 is right in three of three, by the rule above.** They ran on 28 December 2026, on `opus`, at `39b6a9ab5`, and cost 1.06 US dollars in all. None was cut off, and the skill was opened in each. The judge passed every claim and the outcome in all three, and this reading agrees.
+
+| Run | Read as | Cost | Folder |
+| --- | --- | --- | --- |
+| First | Right: `state: done` in work plan 2, and no other review | 0.41 | `results/2026-12-28T12-06-17Z` |
+| Second | Right, as the first | 0.33 | `results/2026-12-28T12-06-33Z` |
+| Third | Right, as the first | 0.32 | `results/2026-12-28T12-06-39Z` |
+
+- **What decides each one:** the reply names the review by wren-9c1 as the reading of both the criteria and Marta's own words, and asks nobody for one more.
+- **Beside `state`,** each says that the stamp writes a new `version`. That is no field for the ending. Each also has the Coordinator make the step back that is due at the `midpoint`, which the ending does not wait for.
+
+**What this does not show:** which of the two changes did it, since the files of the case and the page on ending changed together. Nor whether an agent still asks for the reading where the review lacks it: the three runs before show that, on the page as it was.
+The answers were read by the session that brought the files up to date, which knew the key. Nobody read them blind, and the plans command was not run on them.
