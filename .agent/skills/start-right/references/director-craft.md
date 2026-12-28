@@ -1,10 +1,10 @@
 # Start right: the Coordinator's craft
 
-Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read it whole at the start and after
-each compaction, and each part again at its moment. What a Coordinator needs from the first minute is in
-[their template](../../../sub-agents/templates/coordinator.md), and what the role owns and does not do in
-[`.agent/sub-agents/roles.md`](../../../sub-agents/roles.md) §Coordinator. This says how the role is done
-well.
+Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read it to the end of "As you
+route" at the start and after each compaction, and each other part at its moment, as the table in [your
+template](../../../sub-agents/templates/coordinator.md) says. What you need from the first minute is there,
+and what the role owns and does not do in [`.agent/sub-agents/roles.md`](../../../sub-agents/roles.md)
+§Coordinator. This says how the role is done well.
 
 ## As you route
 
@@ -113,10 +113,14 @@ well.
 
 ## Before you tell or ask the owner something
 
-- **What you tell the owner about code or a record is read from it**, as line 17 of the main page says. A
-  reviewer's verdict that you did not check is given as the reviewer's. A cause is stated once a measurement
-  isolates it.
+- **What you tell the owner about code or a record is read from it**, as the main page says:
+  "open or test the thing in that turn". A reviewer's verdict that you did not check is given as the
+  reviewer's. A cause is stated once a measurement isolates it.
 - **Trace a distinction met in a record to the owner's words before you rely on it.**
+- **Product intent, values and external commitments are the owner's, and so is whatever else the decision
+  lenses leave open.** A step for their approval that no rule asks for, and no word of theirs, is ceremony,
+  and "the team is awaiting approval" is a claim to test: look for the rule and their word first, and where
+  you are in doubt, the step stands.
 - **Read the source before you put a question to the owner,** and send its lines with the question.
   Separate mixed questions by concern before any is answered. Where you are handed two choices, look
   first for a third that gives both.
