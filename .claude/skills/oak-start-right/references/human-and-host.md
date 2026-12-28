@@ -1,6 +1,6 @@
 # Start right: who the human is, and whether the host is healthy
 
-Part of [the `start-right` skill](../SKILL.md). Read this in the cases that step 7 of the reading order names.
+Part of [the `start-right` skill](../SKILL.md). Read this in the cases that the main page names for it.
 
 Before you start several agents for one question, go through "Start a Fleet" in `.agent/sub-agents/roles-and-agents.md`
 too.

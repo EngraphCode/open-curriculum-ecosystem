@@ -41,16 +41,18 @@ Read and internalise these documents:
 
 1. @.agent/directives/AGENT.md — Entry point and documentation index
 2. @.agent/directives/principles.md — authoritative engineering principles
-3. Each page that the core's steps 1 and 4 name with a moment, if any part of the planned work will
+3. Each page that the core's §Open the page at its moment names, and
+   `.agent/directives/testing-strategy.md`, if any part of the planned work will
    reach that moment. Judge by the whole of the work and not by its first act, and read the page now:
-   a plan that will change code needs the two testing pages before it is written.
+   a plan that will change code needs `testing-strategy.md` and `tdd-as-design.md` before it is written.
 4. Open any ADR whose slug matches your current work area from
    the host's ADR index (the decision-record directory under `docs/architecture/`).
 
 A compaction keeps none of these documents: a thorough start invoked after one reads them again, and a
 summary of a directive is never read in its place.
 
-Thorough grounding extends the core's grounding. Also apply the core's §Live state (operational memory) and §Live branch state, and `human-and-host.md` §Collaborating human (resolve, don't assume) so the touched thread record,
+Thorough grounding extends the core's grounding. Also apply steps 2 to 4 of the core's reading order, run
+`git log --oneline --decorate -5`, and apply `human-and-host.md` §Collaborating human (resolve, don't assume) so the touched thread record,
 active claims, shared comms, decision/escalation state, active plans,
 git status/log, and the resolved human collaborator are part of the same
 grounding pass.
@@ -102,7 +104,8 @@ a commit there.
 
 ## Knowledge-Loop Surfaces
 
-Write field notes as you work, and treat them as the core's step 3 says. Before
+Write field notes as you work, by the skill `field-notes`; do not read them at the start, but search
+them when something surprises you or went wrong before. Before
 engaging with the work, scan:
 
 - `.agent/memory/active/patterns/` — reusable patterns (the index README lists them)

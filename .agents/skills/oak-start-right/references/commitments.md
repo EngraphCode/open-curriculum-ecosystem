@@ -1,6 +1,6 @@
 # Start right: the commitments made before the first edit
 
-Part of [the `start-right` skill](../SKILL.md). Read this in the cases that step 7 of the reading order names, before the first edit.
+Part of [the `start-right` skill](../SKILL.md). Read this in the cases that the main page names for it, before the first edit.
 
 A goal that is stated can be finished. In the owner's words (2026-10-02): "you are working on
 a bounded task, not open ended, we must always understand the goal so that we

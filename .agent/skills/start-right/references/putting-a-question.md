@@ -98,10 +98,9 @@ protection that they ratified could be broken by an order that did not have it i
   them. A true collision with a decision record or a ruling is theirs.
 - Where something that they approved does not run, mend only what stops it, and take each change of its design
   to them.
-- When they correct a fact, a rule or a direction, search the live pages for the old statement in the same
-  work, first what every session is given at its start. Open no other subject.
-- When they change direction, mend each live text that carries the old one, or tell whoever holds it. Give the
-  facts and the work that stay true a named home, so that sound work is not thrown away.
+- When they correct a fact or a rule, or change direction, mend each live text that carries the old one, or tell
+  whoever holds it. Give the facts and the work that stay true a named home, so that sound work is not thrown
+  away. Open no other subject.
 
 ## When they want to think something through with you
 
