@@ -107,7 +107,7 @@ A work plan leaves nothing to decide, so a mend cannot be planned before its cau
 Two things are not yet work:
 
 - **An issue** is something that may be wrong and that nobody has judged. Note what was seen, the evidence, and the role that will judge it. It stands on the page that it is about, or on the pull request of the work, and in no plan. When it is judged, it becomes work or is dropped.
-- **An idea** is a line on the page of its subject that begins `Idea for` and names an initiative. It is looked at when that initiative is next planned, and lapses if nobody takes it up then.
+- **An idea** never lapses. Write it at once where the project keeps its ideas, in the words of whoever had it, and tell them where it is. It ends in a plan, in an answer that they have acknowledged, or dropped by the owner alone.
 
 **The same thing repaired a third time is a step back.** The repair itself goes ahead now. Look for its cause while the work is in hand: the command names it under "What has happened". Count bug fixes and answers to critical advisories, and neither maintenance nor a repair that was stopped. This is for upkeep. A third fix inside a running plan goes by [that plan's limits](planning-ontology.md#limits-that-no-program-checks). Removing the cause is a bet, and is put to the owner.
 
