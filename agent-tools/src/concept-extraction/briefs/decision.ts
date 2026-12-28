@@ -3,7 +3,6 @@ import type { Brief } from './brief.js';
 export const decision: Brief = {
   kind: 'decision',
   many: 'decisions',
-  letter: 'C',
   is: 'A decision is one thing that the text says a named person, or a person in a named role, decided, asked for, limited, allowed or corrected.',
   rules: [
     'Say who decided, what, and the date, and whether the text quotes their words or reports them.',

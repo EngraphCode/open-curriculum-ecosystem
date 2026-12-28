@@ -3,7 +3,6 @@ import type { Brief } from './brief.js';
 export const question: Brief = {
   kind: 'question',
   many: 'questions',
-  letter: 'Q',
   is: 'A question is one thing that a person in the text, or its writer, asks and wants an answer to, or something done about.',
   rules: [
     'Say who asks, what they ask, and what they want done, where the text says so.',

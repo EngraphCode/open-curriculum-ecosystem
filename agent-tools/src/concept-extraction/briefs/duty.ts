@@ -3,7 +3,6 @@ import type { Brief } from './brief.js';
 export const duty: Brief = {
   kind: 'duty',
   many: 'duties',
-  letter: 'D',
   is: 'A duty is one thing that the text says somebody must do, must not do, should do or may do.',
   rules: [
     'Say who must do it, what, and when, where the text says so.',

@@ -2,8 +2,6 @@
 export interface Brief {
   readonly kind: string;
   readonly many: string;
-  /** The letter that opens the id of each finding of this kind. */
-  readonly letter: string;
   readonly is: string;
   readonly rules: readonly string[];
   /** A field that only this kind has, with what goes in it. */

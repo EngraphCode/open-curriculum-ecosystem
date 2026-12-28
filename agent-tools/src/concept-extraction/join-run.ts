@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 
-import { BRIEFS, USUAL_BRIEFS } from './briefs.js';
+import { BRIEFS, letterOf, USUAL_BRIEFS } from './briefs.js';
 import { coverageOf, type Coverage } from './coverage.js';
 import { joinFindings, type JoinedFinding } from './join-findings.js';
 import { findingsInSections, scansIn } from './journals.js';
@@ -37,7 +37,7 @@ interface JoinedRun {
 }
 
 const idOf = (kind: string, count: number): string =>
-  `${BRIEFS.find((brief) => brief.kind === kind)?.letter ?? '?'}${String(count).padStart(4, '0')}`;
+  `${letterOf(kind) ?? '?'}${String(count).padStart(4, '0')}`;
 
 /** Give each finding of the run its id: the letter of its kind and a number. */
 function nameFindings(
@@ -59,21 +59,29 @@ function nameFindings(
   });
 }
 
+/** The names of some briefs' kinds. */
+const kindsOf = (briefs: typeof BRIEFS): readonly string[] => briefs.map(({ kind }) => kind);
+
 /**
  * The pairs of a section and a kind that the run should have looked through, which are those of the
  * usual kinds and of each other kind that some scan of the run came back for, and the kinds that none
  * came back for.
  */
-function lookedFor(
-  sections: readonly RunSection[],
-  scans: ReturnType<typeof scansIn>,
-): { readonly pairs: readonly string[]; readonly notLookedFor: readonly string[] } {
-  const ids = new Set(sections.map(({ id }) => id));
-  const looked = new Set(scans.filter(({ section }) => ids.has(section)).map(({ kind }) => kind));
-  const kinds = BRIEFS.filter((brief) => USUAL_BRIEFS.includes(brief) || looked.has(brief.kind));
+export function lookedFor(run: {
+  /** The ids of the sections that the run has. */
+  readonly sections: readonly string[];
+  readonly scans: readonly { readonly section: string; readonly kind: string }[];
+  /** The kinds that every run is expected to look for. */
+  readonly usual: readonly string[];
+  /** Every kind that there is, the usual ones too. */
+  readonly all: readonly string[];
+}): { readonly pairs: readonly string[]; readonly notLookedFor: readonly string[] } {
+  const own = run.scans.filter(({ section }) => run.sections.includes(section));
+  const looked = new Set(own.map(({ kind }) => kind));
+  const kinds = run.all.filter((kind) => run.usual.includes(kind) || looked.has(kind));
   return {
-    pairs: sections.flatMap(({ id }) => kinds.map(({ kind }) => `${id} ${kind}`)),
-    notLookedFor: BRIEFS.map(({ kind }) => kind).filter((kind) => !looked.has(kind)),
+    pairs: run.sections.flatMap((id) => kinds.map((kind) => `${id} ${kind}`)),
+    notLookedFor: run.all.filter((kind) => !looked.has(kind)),
   };
 }
 
@@ -84,7 +92,12 @@ export function joinRun(run: {
   readonly results: readonly unknown[];
 }): JoinedRun {
   const scans = scansIn(run.results);
-  const { pairs, notLookedFor } = lookedFor(run.sections, scans);
+  const { pairs, notLookedFor } = lookedFor({
+    sections: run.sections.map(({ id }) => id),
+    scans,
+    usual: kindsOf(USUAL_BRIEFS),
+    all: kindsOf(BRIEFS),
+  });
   const { counted, ...coverage } = coverageOf({
     pairs,
     sections: run.sections,

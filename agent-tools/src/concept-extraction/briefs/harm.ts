@@ -3,7 +3,6 @@ import type { Brief } from './brief.js';
 export const harm: Brief = {
   kind: 'harm',
   many: 'harms',
-  letter: 'H',
   is: 'A harm is one bad result that the text says has happened or would happen.',
   rules: [
     'Say what goes wrong, for whom or what, and what brings it about.',

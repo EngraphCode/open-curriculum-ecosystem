@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { USUAL_BRIEFS } from '../briefs.js';
 import { againstItems, chooseScans, notScored, withoutVerdict } from './accounting.js';
 
 type Run = Parameters<typeof chooseScans>[0];
@@ -42,9 +43,8 @@ describe('chooseScans with all kinds in one brief', () => {
     ]);
   });
 
-  it('looks for questions and wishes only where they are named', () => {
-    expect(namesOf({ sections: 1 })).not.toContain('s001 question');
-    expect(namesOf({ sections: 1 })).not.toContain('s001 wish');
+  it('looks for the usual kinds where none is named, and for any other only where it is named', () => {
+    expect(namesOf({ sections: 1 })).toStrictEqual(USUAL_BRIEFS.map(({ kind }) => `s001 ${kind}`));
     expect(scansOf({ sections: 1, kinds: ['question', 'wish'] })).toStrictEqual([
       ['s001', ['question', 'wish']],
     ]);

@@ -3,7 +3,6 @@ import type { Brief } from './brief.js';
 export const wish: Brief = {
   kind: 'wish',
   many: 'wishes',
-  letter: 'W',
   is: 'A wish is one thing that a person in the text, or its writer, wants, hopes for, misses, is unhappy with or says would be good, without ordering it.',
   rules: [
     'Say whose wish it is, what they want, and what they are unhappy with, where the text says so.',

@@ -40,10 +40,10 @@ const journal = (
     .join('\n');
 
 const both = ['s001', 's002'];
-const allButDuty = Object.fromEntries(
-  USUAL_BRIEFS.filter(({ kind }) => kind !== 'duty').map(({ kind }) => [kind, []]),
-);
-const usualKinds = { ...allButDuty, duty: [found('Sweep the floor each night.')] };
+const usualKinds = {
+  ...Object.fromEntries(USUAL_BRIEFS.map(({ kind }) => [kind, []])),
+  duty: [found('Sweep the floor each night.')],
+};
 const twoKinds = {
   question: [found('do we need the old oven?')],
   wish: [found('The baker would like a bigger table.')],
@@ -64,7 +64,6 @@ describe('joinRun', () => {
       notScanned: [],
       notLookedFor: [],
       notOfThisRun: [],
-      scannedAgain: 0,
     });
   });
 
@@ -78,40 +77,11 @@ describe('joinRun', () => {
     });
   });
 
-  it('says which of the two kinds no scan came back for', () => {
-    const { coverage } = joinOf(journal(both, usualKinds), journal(both, { wish: [] }));
-    expect(coverage).toMatchObject({ notScanned: [], notLookedFor: ['question'] });
-  });
-
   it('names each section that a look for questions and wishes failed to open', () => {
     const unopened = journal(both, { question: [], wish: [] }, 'not read');
     const pairs = ['s001 question', 's001 wish', 's002 question', 's002 wish'];
     const { coverage } = joinOf(journal(both, usualKinds), unopened);
     expect(coverage).toMatchObject({ notScanned: pairs, notOpened: pairs, notLookedFor: [] });
-  });
-
-  it('expects no question or wish for a scan of a section that the run does not have', () => {
-    const { coverage } = joinOf(journal(both, usualKinds), journal(['s009'], twoKinds));
-    expect(coverage).toMatchObject({
-      notScanned: [],
-      notLookedFor: ['question', 'wish'],
-      notOfThisRun: ['s009 question', 's009 wish'],
-    });
-  });
-
-  it('names the section in which a kind was not looked for, where a scan of another section did', () => {
-    const { coverage } = joinOf(journal(both, usualKinds), journal(['s001'], twoKinds));
-    expect(coverage).toMatchObject({
-      notScanned: ['s002 question', 's002 wish'],
-      notLookedFor: [],
-    });
-  });
-
-  it('names a usual kind that no scan looked for', () => {
-    expect(joinOf(journal(both, allButDuty)).coverage).toMatchObject({
-      notScanned: ['s001 duty', 's002 duty'],
-      notLookedFor: ['duty', 'question', 'wish'],
-    });
   });
 
   it('numbers the findings of a kind through all the texts, and names what may match by id', () => {

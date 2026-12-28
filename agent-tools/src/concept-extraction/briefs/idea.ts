@@ -3,7 +3,6 @@ import type { Brief } from './brief.js';
 export const idea: Brief = {
   kind: 'idea',
   many: 'ideas',
-  letter: 'I',
   is: 'An idea is one general principle that the text argues for in at least one full sentence, and that would hold in other work too.',
   rules: [
     'The text must state it as general. Do not make one from a title, a label, a single case or an instruction.',
