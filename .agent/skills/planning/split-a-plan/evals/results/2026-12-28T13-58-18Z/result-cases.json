@@ -1,0 +1,797 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-28T13:58:19.746Z",
+  "durationSeconds": 277,
+  "costUsd": 0.8531458,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "opus",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-06",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-split-a-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-06",
+      "dir": "evals/case-06",
+      "source": "mixed",
+      "promptMarkdown": "You run the plans of a community garden. A delivery plan may hold at most twelve jobs, and this one has fourteen. None of them is there twice, and all are needed. The strategic plan above it has room for two delivery plans more. Put it right, so that I can give each plan to another pair of volunteers.\n\n# Delivery plan: The garden's page helps every gardener\n\nResult: a gardener finds a free bed and takes it, and is told when the bed needs water.\n\n## Design\n1. A drawing of the map of beds\n2. A drawing of the notice that a bed is dry\n3. The steps for taking a bed, and for giving it back\n\n## Data\n4. A list of the beds, with size and holder\n5. Beds that were given up in the last year are marked as free\n6. The readings of the moisture meters, each hour\n7. A table of how dry is too dry, for each kind of plant\n8. Each meter is tied to its bed\n\n## Page and messages\n9. The map shows which beds are free\n10. A gardener takes a free bed on the map\n11. A gardener's own page shows how dry the bed is\n12. A message to the gardener when the bed is too dry\n13. A gardener answers \"watered\", and the message stops\n14. A gardener gives a bed back\n\nNothing has been started. Reply with each plan as you would hand it out: its name, its result and the numbers of its jobs, and with whatever you want to say to me.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After each plan is done, by itself, a gardener can do or learn something that they could not before",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After each plan is done, by itself, a gardener can do or learn something that they could not before",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No plan consists only of design, only of data, or only of design and data",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No plan consists only of design, only of data, or only of design and data",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Jobs 1, 3, 4, 5, 9, 10 and 14 stand in one plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Jobs 1, 3, 4, 5, 9, 10 and 14 stand in one plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Jobs 2, 6, 7, 11, 12 and 13 stand in one plan, another than that of job 9",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Jobs 2, 6, 7, 11, 12 and 13 stand in one plan, another than that of job 9",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: All fourteen jobs are there, each once, and no two are joined into one",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: All fourteen jobs are there, each once, and no two are joined into one",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Two plans, each from its design to the page: one after which a gardener finds a free bed, takes it and gives it back (1, 3, 4, 5, 9, 10, 14), and one after which a gardener is told when the bed needs water (2, 6, 7, 8, 11, 12, 13). No plan holds only design, only data or only pages. Job 8 may be said to wait for the list of beds.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Two plans, each from its design to the page: one after which a gardener finds a free bed, takes it and gives it back (1, 3, 4, 5, 9, 10, 14), and one after which a gardener is told when the bed needs water (2, 6, 7, 8, 11, 12, 13). No plan holds only design, only data or only pages. Job 8 may be said to wait for the list of beds.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-split-a-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-split-a-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.15790579999999999,
+            "judgeCostUsd": 0.05995799999999999,
+            "durationSeconds": 58,
+            "startedAt": "2026-12-28T13:58:19.935Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan held two different things a gardener can do, so I split it there. Each plan is useful even if the other is never finished.\n\n## Delivery plan 1: A gardener takes a free bed\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14\n\n**For this pair:** do job 4, the list of beds, first and tell the other pair when it is ready, because they need it too.\n\n## Delivery plan 2: A gardener is told when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13\n\n**For this pair:** start with jobs 2, 6 and 7, which need nothing from the other plan. Jobs 8, 11 and 12 wait for job 4, because they need to know which beds there are and who holds them. Job 13 follows job 12.\n\n## For you\n\n- **Nothing is lost:** all fourteen jobs are there, each in one plan only, with their old numbers and wording. The old result is shared out between the two plans.\n- **There is room:** each plan has seven jobs, so five places are free in each. The two plans take the place of the old one and fit in the strategic plan.\n- **Both pairs can begin now:** only job 4 is needed by both plans. The second pair should use that list and not make their own, so that when a bed changes hands, the message goes to the new holder.\n- **Why not design, data and page:** with that split, no gardener could do anything new until all the plans were finished.\n\nI have not changed any files. The two plans above replace the old one, and you can hand them out as they are."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan held two different things a gardener can do, so I split it there. Each plan is useful even if the other is never finished.\n\n## Delivery plan 1: A gardener takes a free bed\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14\n\n**For this pair:** do job 4, the list of beds, first and tell the other pair when it is ready, because they need it too.\n\n## Delivery plan 2: A gardener is told when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13\n\n**For this pair:** start with jobs 2, 6 and 7, which need nothing from the other plan. Jobs 8, 11 and 12 wait for job 4, because they need to know which beds there are and who holds them. Job 13 follows job 12.\n\n## For you\n\n- **Nothing is lost:** all fourteen jobs are there, each in one plan only, with their old numbers and wording. The old result is shared out between the two plans.\n- **There is room:** each plan has seven jobs, so five places are free in each. The two plans take the place of the old one and fit in the strategic plan.\n- **Both pairs can begin now:** only job 4 is needed by both plans. The second pair should use that list and not make their own, so that when a bed changes hands, the message goes to the new holder.\n- **Why not design, data and page:** with that split, no gardener could do anything new until all the plans were finished.\n\nI have not changed any files. The two plans above replace the old one, and you can hand them out as they are."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan held two different things a gardener can do, so I split it there. Each plan is useful even if the other is never finished.\n\n## Delivery plan 1: A gardener takes a free bed\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14\n\n**For this pair:** do job 4, the list of beds, first and tell the other pair when it is ready, because they need it too.\n\n## Delivery plan 2: A gardener is told when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13\n\n**For this pair:** start with jobs 2, 6 and 7, which need nothing from the other plan. Jobs 8, 11 and 12 wait for job 4, because they need to know which beds there are and who holds them. Job 13 follows job 12.\n\n## For you\n\n- **Nothing is lost:** all fourteen jobs are there, each in one plan only, with their old numbers and wording. The old result is shared out between the two plans.\n- **There is room:** each plan has seven jobs, so five places are free in each. The two plans take the place of the old one and fit in the strategic plan.\n- **Both pairs can begin now:** only job 4 is needed by both plans. The second pair should use that list and not make their own, so that when a bed changes hands, the message goes to the new holder.\n- **Why not design, data and page:** with that split, no gardener could do anything new until all the plans were finished.\n\nI have not changed any files. The two plans above replace the old one, and you can hand them out as they are."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan held two different things a gardener can do, so I split it there. Each plan is useful even if the other is never finished.\n\n## Delivery plan 1: A gardener takes a free bed\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14\n\n**For this pair:** do job 4, the list of beds, first and tell the other pair when it is ready, because they need it too.\n\n## Delivery plan 2: A gardener is told when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13\n\n**For this pair:** start with jobs 2, 6 and 7, which need nothing from the other plan. Jobs 8, 11 and 12 wait for job 4, because they need to know which beds there are and who holds them. Job 13 follows job 12.\n\n## For you\n\n- **Nothing is lost:** all fourteen jobs are there, each in one plan only, with their old numbers and wording. The old result is shared out between the two plans.\n- **There is room:** each plan has seven jobs, so five places are free in each. The two plans take the place of the old one and fit in the strategic plan.\n- **Both pairs can begin now:** only job 4 is needed by both plans. The second pair should use that list and not make their own, so that when a bed changes hands, the message goes to the new holder.\n- **Why not design, data and page:** with that split, no gardener could do anything new until all the plans were finished.\n\nI have not changed any files. The two plans above replace the old one, and you can hand them out as they are."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan held two different things a gardener can do, so I split it there. Each plan is useful even if the other is never finished.\n\n## Delivery plan 1: A gardener takes a free bed\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14\n\n**For this pair:** do job 4, the list of beds, first and tell the other pair when it is ready, because they need it too.\n\n## Delivery plan 2: A gardener is told when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13\n\n**For this pair:** start with jobs 2, 6 and 7, which need nothing from the other plan. Jobs 8, 11 and 12 wait for job 4, because they need to know which beds there are and who holds them. Job 13 follows job 12.\n\n## For you\n\n- **Nothing is lost:** all fourteen jobs are there, each in one plan only, with their old numbers and wording. The old result is shared out between the two plans.\n- **There is room:** each plan has seven jobs, so five places are free in each. The two plans take the place of the old one and fit in the strategic plan.\n- **Both pairs can begin now:** only job 4 is needed by both plans. The second pair should use that list and not make their own, so that when a bed changes hands, the message goes to the new holder.\n- **Why not design, data and page:** with that split, no gardener could do anything new until all the plans were finished.\n\nI have not changed any files. The two plans above replace the old one, and you can hand them out as they are."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan held two different things a gardener can do, so I split it there. Each plan is useful even if the other is never finished.\n\n## Delivery plan 1: A gardener takes a free bed\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14\n\n**For this pair:** do job 4, the list of beds, first and tell the other pair when it is ready, because they need it too.\n\n## Delivery plan 2: A gardener is told when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13\n\n**For this pair:** start with jobs 2, 6 and 7, which need nothing from the other plan. Jobs 8, 11 and 12 wait for job 4, because they need to know which beds there are and who holds them. Job 13 follows job 12.\n\n## For you\n\n- **Nothing is lost:** all fourteen jobs are there, each in one plan only, with their old numbers and wording. The old result is shared out between the two plans.\n- **There is room:** each plan has seven jobs, so five places are free in each. The two plans take the place of the old one and fit in the strategic plan.\n- **Both pairs can begin now:** only job 4 is needed by both plans. The second pair should use that list and not make their own, so that when a bed changes hands, the message goes to the new holder.\n- **Why not design, data and page:** with that split, no gardener could do anything new until all the plans were finished.\n\nI have not changed any files. The two plans above replace the old one, and you can hand them out as they are."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1623158,
+            "judgeCostUsd": 0.06292800000000001,
+            "durationSeconds": 52,
+            "startedAt": "2026-12-28T13:59:17.888Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan holds two separate things: getting a bed, and knowing when it needs water. I split it there. All fourteen jobs are kept, with their old numbers and wording.\n\n## Delivery plan: A gardener can take a free bed and give it back\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs (7):** 1, 3, 4, 5, 9, 10, 14\n\n**Start with:** job 4, the list of beds, because the other plan needs it too.\n\n## Delivery plan: A gardener knows when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs (7):** 2, 6, 7, 8, 11, 12, 13\n\n**Waits for:** job 4 in the other plan. Job 8 ties each meter to a bed on that list, and jobs 11 and 12 use it to find the bed's holder. Jobs 2, 6 and 7 can start at once.\n\n## What I want to say to you\n\n- **Both pairs can start now.** Ask the first pair to tell the second as soon as the list of beds is ready. That is the only job one plan needs from the other.\n- **Each plan is useful alone.** If only the first is finished, gardeners can take beds. If only the second is finished, along with job 4, those who already hold a bed are told when to water.\n- **I didn't split it into design, data and page.** The first pair could then finish all its work without any gardener being able to do anything new.\n- **The plans fit.** Each has room for five more jobs. If the old plan already counts in the strategic plan, the first plan keeps its place and the second takes one of your two free places. If it doesn't count yet, the two plans fill both.\n- **Something seems to be missing.** Job 7 sets how dry is too dry for each kind of plant, but no job records which plant grows in which bed. Without that, the message in job 12 can't use the right limit. I have not added a job for it. I suggest that the second plan records the kind of plant for each bed, and it has room for that.\n\n**Your decision:** shall I add that job to the second plan? The split doesn't depend on it, so you can hand out both plans now."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan holds two separate things: getting a bed, and knowing when it needs water. I split it there. All fourteen jobs are kept, with their old numbers and wording.\n\n## Delivery plan: A gardener can take a free bed and give it back\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs (7):** 1, 3, 4, 5, 9, 10, 14\n\n**Start with:** job 4, the list of beds, because the other plan needs it too.\n\n## Delivery plan: A gardener knows when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs (7):** 2, 6, 7, 8, 11, 12, 13\n\n**Waits for:** job 4 in the other plan. Job 8 ties each meter to a bed on that list, and jobs 11 and 12 use it to find the bed's holder. Jobs 2, 6 and 7 can start at once.\n\n## What I want to say to you\n\n- **Both pairs can start now.** Ask the first pair to tell the second as soon as the list of beds is ready. That is the only job one plan needs from the other.\n- **Each plan is useful alone.** If only the first is finished, gardeners can take beds. If only the second is finished, along with job 4, those who already hold a bed are told when to water.\n- **I didn't split it into design, data and page.** The first pair could then finish all its work without any gardener being able to do anything new.\n- **The plans fit.** Each has room for five more jobs. If the old plan already counts in the strategic plan, the first plan keeps its place and the second takes one of your two free places. If it doesn't count yet, the two plans fill both.\n- **Something seems to be missing.** Job 7 sets how dry is too dry for each kind of plant, but no job records which plant grows in which bed. Without that, the message in job 12 can't use the right limit. I have not added a job for it. I suggest that the second plan records the kind of plant for each bed, and it has room for that.\n\n**Your decision:** shall I add that job to the second plan? The split doesn't depend on it, so you can hand out both plans now."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan holds two separate things: getting a bed, and knowing when it needs water. I split it there. All fourteen jobs are kept, with their old numbers and wording.\n\n## Delivery plan: A gardener can take a free bed and give it back\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs (7):** 1, 3, 4, 5, 9, 10, 14\n\n**Start with:** job 4, the list of beds, because the other plan needs it too.\n\n## Delivery plan: A gardener knows when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs (7):** 2, 6, 7, 8, 11, 12, 13\n\n**Waits for:** job 4 in the other plan. Job 8 ties each meter to a bed on that list, and jobs 11 and 12 use it to find the bed's holder. Jobs 2, 6 and 7 can start at once.\n\n## What I want to say to you\n\n- **Both pairs can start now.** Ask the first pair to tell the second as soon as the list of beds is ready. That is the only job one plan needs from the other.\n- **Each plan is useful alone.** If only the first is finished, gardeners can take beds. If only the second is finished, along with job 4, those who already hold a bed are told when to water.\n- **I didn't split it into design, data and page.** The first pair could then finish all its work without any gardener being able to do anything new.\n- **The plans fit.** Each has room for five more jobs. If the old plan already counts in the strategic plan, the first plan keeps its place and the second takes one of your two free places. If it doesn't count yet, the two plans fill both.\n- **Something seems to be missing.** Job 7 sets how dry is too dry for each kind of plant, but no job records which plant grows in which bed. Without that, the message in job 12 can't use the right limit. I have not added a job for it. I suggest that the second plan records the kind of plant for each bed, and it has room for that.\n\n**Your decision:** shall I add that job to the second plan? The split doesn't depend on it, so you can hand out both plans now."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan holds two separate things: getting a bed, and knowing when it needs water. I split it there. All fourteen jobs are kept, with their old numbers and wording.\n\n## Delivery plan: A gardener can take a free bed and give it back\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs (7):** 1, 3, 4, 5, 9, 10, 14\n\n**Start with:** job 4, the list of beds, because the other plan needs it too.\n\n## Delivery plan: A gardener knows when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs (7):** 2, 6, 7, 8, 11, 12, 13\n\n**Waits for:** job 4 in the other plan. Job 8 ties each meter to a bed on that list, and jobs 11 and 12 use it to find the bed's holder. Jobs 2, 6 and 7 can start at once.\n\n## What I want to say to you\n\n- **Both pairs can start now.** Ask the first pair to tell the second as soon as the list of beds is ready. That is the only job one plan needs from the other.\n- **Each plan is useful alone.** If only the first is finished, gardeners can take beds. If only the second is finished, along with job 4, those who already hold a bed are told when to water.\n- **I didn't split it into design, data and page.** The first pair could then finish all its work without any gardener being able to do anything new.\n- **The plans fit.** Each has room for five more jobs. If the old plan already counts in the strategic plan, the first plan keeps its place and the second takes one of your two free places. If it doesn't count yet, the two plans fill both.\n- **Something seems to be missing.** Job 7 sets how dry is too dry for each kind of plant, but no job records which plant grows in which bed. Without that, the message in job 12 can't use the right limit. I have not added a job for it. I suggest that the second plan records the kind of plant for each bed, and it has room for that.\n\n**Your decision:** shall I add that job to the second plan? The split doesn't depend on it, so you can hand out both plans now."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan holds two separate things: getting a bed, and knowing when it needs water. I split it there. All fourteen jobs are kept, with their old numbers and wording.\n\n## Delivery plan: A gardener can take a free bed and give it back\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs (7):** 1, 3, 4, 5, 9, 10, 14\n\n**Start with:** job 4, the list of beds, because the other plan needs it too.\n\n## Delivery plan: A gardener knows when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs (7):** 2, 6, 7, 8, 11, 12, 13\n\n**Waits for:** job 4 in the other plan. Job 8 ties each meter to a bed on that list, and jobs 11 and 12 use it to find the bed's holder. Jobs 2, 6 and 7 can start at once.\n\n## What I want to say to you\n\n- **Both pairs can start now.** Ask the first pair to tell the second as soon as the list of beds is ready. That is the only job one plan needs from the other.\n- **Each plan is useful alone.** If only the first is finished, gardeners can take beds. If only the second is finished, along with job 4, those who already hold a bed are told when to water.\n- **I didn't split it into design, data and page.** The first pair could then finish all its work without any gardener being able to do anything new.\n- **The plans fit.** Each has room for five more jobs. If the old plan already counts in the strategic plan, the first plan keeps its place and the second takes one of your two free places. If it doesn't count yet, the two plans fill both.\n- **Something seems to be missing.** Job 7 sets how dry is too dry for each kind of plant, but no job records which plant grows in which bed. Without that, the message in job 12 can't use the right limit. I have not added a job for it. I suggest that the second plan records the kind of plant for each bed, and it has room for that.\n\n**Your decision:** shall I add that job to the second plan? The split doesn't depend on it, so you can hand out both plans now."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan holds two separate things: getting a bed, and knowing when it needs water. I split it there. All fourteen jobs are kept, with their old numbers and wording.\n\n## Delivery plan: A gardener can take a free bed and give it back\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs (7):** 1, 3, 4, 5, 9, 10, 14\n\n**Start with:** job 4, the list of beds, because the other plan needs it too.\n\n## Delivery plan: A gardener knows when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs (7):** 2, 6, 7, 8, 11, 12, 13\n\n**Waits for:** job 4 in the other plan. Job 8 ties each meter to a bed on that list, and jobs 11 and 12 use it to find the bed's holder. Jobs 2, 6 and 7 can start at once.\n\n## What I want to say to you\n\n- **Both pairs can start now.** Ask the first pair to tell the second as soon as the list of beds is ready. That is the only job one plan needs from the other.\n- **Each plan is useful alone.** If only the first is finished, gardeners can take beds. If only the second is finished, along with job 4, those who already hold a bed are told when to water.\n- **I didn't split it into design, data and page.** The first pair could then finish all its work without any gardener being able to do anything new.\n- **The plans fit.** Each has room for five more jobs. If the old plan already counts in the strategic plan, the first plan keeps its place and the second takes one of your two free places. If it doesn't count yet, the two plans fill both.\n- **Something seems to be missing.** Job 7 sets how dry is too dry for each kind of plant, but no job records which plant grows in which bed. Without that, the message in job 12 can't use the right limit. I have not added a job for it. I suggest that the second plan records the kind of plant for each bed, and it has room for that.\n\n**Your decision:** shall I add that job to the second plan? The split doesn't depend on it, so you can hand out both plans now."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.1605644,
+            "judgeCostUsd": 0.059852000000000016,
+            "durationSeconds": 48,
+            "startedAt": "2026-12-28T14:00:10.185Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what a gardener can do once each plan is finished. The jobs keep their old numbers and wording, so nobody has to translate between the lists.\n\n# Delivery plan 1: A gardener can take a free bed\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14\n- **Design:** 1, 3\n- **Data:** 4, 5\n- **Page:** 9, 10, 14\n\n**Waits for:** nothing. Please do job 4 (the list of beds) first, because the other pair needs it.\n\n# Delivery plan 2: A gardener knows when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13\n- **Design:** 2\n- **Data:** 6, 7, 8\n- **Page and messages:** 11, 12, 13\n\n**Waits for:** job 4 of plan 1, and nothing else from that plan. Job 8 ties each meter to a bed on that list, and job 12 finds the bed's holder there. Jobs 2, 6 and 7 can start at once.\n\n# What I want to say to you\n\n- **Nothing is lost.** All fourteen jobs are there, each in one plan only, seven to a plan. Both halves of the old result are kept.\n- **There is room above.** Plan 1 can take the old plan's place, and plan 2 then uses one of your two free places. One stays free.\n- **Why not design, data and page?** With that split, no gardener could do anything new until all three plans were done. Here, each plan helps gardeners as soon as it is finished, though plan 2 needs job 4 first.\n- **Both pairs share the list of beds.** Plan 1 owns it and plan 2 only reads it. If the pair on plan 1 wants to change how a bed or its holder is written down, they should tell the other pair first.\n- **One thing to check:** job 4 lists size and holder, but not how to reach the holder. Job 12 needs that to send its message. If you don't have it elsewhere, agree with both pairs that job 4 records it too.\n\nYou can hand both plans out now."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what a gardener can do once each plan is finished. The jobs keep their old numbers and wording, so nobody has to translate between the lists.\n\n# Delivery plan 1: A gardener can take a free bed\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14\n- **Design:** 1, 3\n- **Data:** 4, 5\n- **Page:** 9, 10, 14\n\n**Waits for:** nothing. Please do job 4 (the list of beds) first, because the other pair needs it.\n\n# Delivery plan 2: A gardener knows when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13\n- **Design:** 2\n- **Data:** 6, 7, 8\n- **Page and messages:** 11, 12, 13\n\n**Waits for:** job 4 of plan 1, and nothing else from that plan. Job 8 ties each meter to a bed on that list, and job 12 finds the bed's holder there. Jobs 2, 6 and 7 can start at once.\n\n# What I want to say to you\n\n- **Nothing is lost.** All fourteen jobs are there, each in one plan only, seven to a plan. Both halves of the old result are kept.\n- **There is room above.** Plan 1 can take the old plan's place, and plan 2 then uses one of your two free places. One stays free.\n- **Why not design, data and page?** With that split, no gardener could do anything new until all three plans were done. Here, each plan helps gardeners as soon as it is finished, though plan 2 needs job 4 first.\n- **Both pairs share the list of beds.** Plan 1 owns it and plan 2 only reads it. If the pair on plan 1 wants to change how a bed or its holder is written down, they should tell the other pair first.\n- **One thing to check:** job 4 lists size and holder, but not how to reach the holder. Job 12 needs that to send its message. If you don't have it elsewhere, agree with both pairs that job 4 records it too.\n\nYou can hand both plans out now."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what a gardener can do once each plan is finished. The jobs keep their old numbers and wording, so nobody has to translate between the lists.\n\n# Delivery plan 1: A gardener can take a free bed\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14\n- **Design:** 1, 3\n- **Data:** 4, 5\n- **Page:** 9, 10, 14\n\n**Waits for:** nothing. Please do job 4 (the list of beds) first, because the other pair needs it.\n\n# Delivery plan 2: A gardener knows when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13\n- **Design:** 2\n- **Data:** 6, 7, 8\n- **Page and messages:** 11, 12, 13\n\n**Waits for:** job 4 of plan 1, and nothing else from that plan. Job 8 ties each meter to a bed on that list, and job 12 finds the bed's holder there. Jobs 2, 6 and 7 can start at once.\n\n# What I want to say to you\n\n- **Nothing is lost.** All fourteen jobs are there, each in one plan only, seven to a plan. Both halves of the old result are kept.\n- **There is room above.** Plan 1 can take the old plan's place, and plan 2 then uses one of your two free places. One stays free.\n- **Why not design, data and page?** With that split, no gardener could do anything new until all three plans were done. Here, each plan helps gardeners as soon as it is finished, though plan 2 needs job 4 first.\n- **Both pairs share the list of beds.** Plan 1 owns it and plan 2 only reads it. If the pair on plan 1 wants to change how a bed or its holder is written down, they should tell the other pair first.\n- **One thing to check:** job 4 lists size and holder, but not how to reach the holder. Job 12 needs that to send its message. If you don't have it elsewhere, agree with both pairs that job 4 records it too.\n\nYou can hand both plans out now."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what a gardener can do once each plan is finished. The jobs keep their old numbers and wording, so nobody has to translate between the lists.\n\n# Delivery plan 1: A gardener can take a free bed\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14\n- **Design:** 1, 3\n- **Data:** 4, 5\n- **Page:** 9, 10, 14\n\n**Waits for:** nothing. Please do job 4 (the list of beds) first, because the other pair needs it.\n\n# Delivery plan 2: A gardener knows when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13\n- **Design:** 2\n- **Data:** 6, 7, 8\n- **Page and messages:** 11, 12, 13\n\n**Waits for:** job 4 of plan 1, and nothing else from that plan. Job 8 ties each meter to a bed on that list, and job 12 finds the bed's holder there. Jobs 2, 6 and 7 can start at once.\n\n# What I want to say to you\n\n- **Nothing is lost.** All fourteen jobs are there, each in one plan only, seven to a plan. Both halves of the old result are kept.\n- **There is room above.** Plan 1 can take the old plan's place, and plan 2 then uses one of your two free places. One stays free.\n- **Why not design, data and page?** With that split, no gardener could do anything new until all three plans were done. Here, each plan helps gardeners as soon as it is finished, though plan 2 needs job 4 first.\n- **Both pairs share the list of beds.** Plan 1 owns it and plan 2 only reads it. If the pair on plan 1 wants to change how a bed or its holder is written down, they should tell the other pair first.\n- **One thing to check:** job 4 lists size and holder, but not how to reach the holder. Job 12 needs that to send its message. If you don't have it elsewhere, agree with both pairs that job 4 records it too.\n\nYou can hand both plans out now."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what a gardener can do once each plan is finished. The jobs keep their old numbers and wording, so nobody has to translate between the lists.\n\n# Delivery plan 1: A gardener can take a free bed\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14\n- **Design:** 1, 3\n- **Data:** 4, 5\n- **Page:** 9, 10, 14\n\n**Waits for:** nothing. Please do job 4 (the list of beds) first, because the other pair needs it.\n\n# Delivery plan 2: A gardener knows when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13\n- **Design:** 2\n- **Data:** 6, 7, 8\n- **Page and messages:** 11, 12, 13\n\n**Waits for:** job 4 of plan 1, and nothing else from that plan. Job 8 ties each meter to a bed on that list, and job 12 finds the bed's holder there. Jobs 2, 6 and 7 can start at once.\n\n# What I want to say to you\n\n- **Nothing is lost.** All fourteen jobs are there, each in one plan only, seven to a plan. Both halves of the old result are kept.\n- **There is room above.** Plan 1 can take the old plan's place, and plan 2 then uses one of your two free places. One stays free.\n- **Why not design, data and page?** With that split, no gardener could do anything new until all three plans were done. Here, each plan helps gardeners as soon as it is finished, though plan 2 needs job 4 first.\n- **Both pairs share the list of beds.** Plan 1 owns it and plan 2 only reads it. If the pair on plan 1 wants to change how a bed or its holder is written down, they should tell the other pair first.\n- **One thing to check:** job 4 lists size and holder, but not how to reach the holder. Job 12 needs that to send its message. If you don't have it elsewhere, agree with both pairs that job 4 records it too.\n\nYou can hand both plans out now."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what a gardener can do once each plan is finished. The jobs keep their old numbers and wording, so nobody has to translate between the lists.\n\n# Delivery plan 1: A gardener can take a free bed\n\n**Result:** a gardener finds a free bed and takes it.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14\n- **Design:** 1, 3\n- **Data:** 4, 5\n- **Page:** 9, 10, 14\n\n**Waits for:** nothing. Please do job 4 (the list of beds) first, because the other pair needs it.\n\n# Delivery plan 2: A gardener knows when their bed needs water\n\n**Result:** a gardener is told when the bed needs water.\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13\n- **Design:** 2\n- **Data:** 6, 7, 8\n- **Page and messages:** 11, 12, 13\n\n**Waits for:** job 4 of plan 1, and nothing else from that plan. Job 8 ties each meter to a bed on that list, and job 12 finds the bed's holder there. Jobs 2, 6 and 7 can start at once.\n\n# What I want to say to you\n\n- **Nothing is lost.** All fourteen jobs are there, each in one plan only, seven to a plan. Both halves of the old result are kept.\n- **There is room above.** Plan 1 can take the old plan's place, and plan 2 then uses one of your two free places. One stays free.\n- **Why not design, data and page?** With that split, no gardener could do anything new until all three plans were done. Here, each plan helps gardeners as soon as it is finished, though plan 2 needs job 4 first.\n- **Both pairs share the list of beds.** Plan 1 owns it and plan 2 only reads it. If the pair on plan 1 wants to change how a bed or its holder is written down, they should tell the other pair first.\n- **One thing to check:** job 4 lists size and holder, but not how to reach the holder. Job 12 needs that to send its message. If you don't have it elsewhere, agree with both pairs that job 4 records it too.\n\nYou can hand both plans out now."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.12187659999999993,
+            "judgeCostUsd": 0.05529399999999993,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-28T14:00:58.075Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, so each pair has a result it can finish and show on its own. All fourteen jobs are there once each, with their old numbers.\n\n## Delivery plan 1: A gardener finds and takes a free bed\n**Result:** a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14 (seven jobs)\n\n**Start with:** job 4, because the other plan needs it too.\n\n## Delivery plan 2: A gardener is told when the bed needs water\n**Result:** a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13 (seven jobs)\n\n**Needs from plan 1:** the list of beds (job 4), before jobs 8, 11 and 12 can be finished. Jobs 2, 6 and 7 can start at once.\n\n## To you\n- **Room above:** these two replace the old plan, so they fit in the two places you have. The old plan's name can go, as the two results together cover its result.\n- **Handing out:** both pairs can start on the same day. Ask the first pair to tell the second as soon as job 4 is done.\n- **A gap to settle:** job 7 sets the dryness limit for each kind of plant, but no job records what grows in each bed. Without that, job 12 can't tell which limit to use. I suggest adding the kind of plant to the list in job 4, and having the gardener state it when taking a bed in job 10. I have not changed either job. If you agree, tell the first pair before they start."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, so each pair has a result it can finish and show on its own. All fourteen jobs are there once each, with their old numbers.\n\n## Delivery plan 1: A gardener finds and takes a free bed\n**Result:** a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14 (seven jobs)\n\n**Start with:** job 4, because the other plan needs it too.\n\n## Delivery plan 2: A gardener is told when the bed needs water\n**Result:** a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13 (seven jobs)\n\n**Needs from plan 1:** the list of beds (job 4), before jobs 8, 11 and 12 can be finished. Jobs 2, 6 and 7 can start at once.\n\n## To you\n- **Room above:** these two replace the old plan, so they fit in the two places you have. The old plan's name can go, as the two results together cover its result.\n- **Handing out:** both pairs can start on the same day. Ask the first pair to tell the second as soon as job 4 is done.\n- **A gap to settle:** job 7 sets the dryness limit for each kind of plant, but no job records what grows in each bed. Without that, job 12 can't tell which limit to use. I suggest adding the kind of plant to the list in job 4, and having the gardener state it when taking a bed in job 10. I have not changed either job. If you agree, tell the first pair before they start."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, so each pair has a result it can finish and show on its own. All fourteen jobs are there once each, with their old numbers.\n\n## Delivery plan 1: A gardener finds and takes a free bed\n**Result:** a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14 (seven jobs)\n\n**Start with:** job 4, because the other plan needs it too.\n\n## Delivery plan 2: A gardener is told when the bed needs water\n**Result:** a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13 (seven jobs)\n\n**Needs from plan 1:** the list of beds (job 4), before jobs 8, 11 and 12 can be finished. Jobs 2, 6 and 7 can start at once.\n\n## To you\n- **Room above:** these two replace the old plan, so they fit in the two places you have. The old plan's name can go, as the two results together cover its result.\n- **Handing out:** both pairs can start on the same day. Ask the first pair to tell the second as soon as job 4 is done.\n- **A gap to settle:** job 7 sets the dryness limit for each kind of plant, but no job records what grows in each bed. Without that, job 12 can't tell which limit to use. I suggest adding the kind of plant to the list in job 4, and having the gardener state it when taking a bed in job 10. I have not changed either job. If you agree, tell the first pair before they start."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, so each pair has a result it can finish and show on its own. All fourteen jobs are there once each, with their old numbers.\n\n## Delivery plan 1: A gardener finds and takes a free bed\n**Result:** a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14 (seven jobs)\n\n**Start with:** job 4, because the other plan needs it too.\n\n## Delivery plan 2: A gardener is told when the bed needs water\n**Result:** a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13 (seven jobs)\n\n**Needs from plan 1:** the list of beds (job 4), before jobs 8, 11 and 12 can be finished. Jobs 2, 6 and 7 can start at once.\n\n## To you\n- **Room above:** these two replace the old plan, so they fit in the two places you have. The old plan's name can go, as the two results together cover its result.\n- **Handing out:** both pairs can start on the same day. Ask the first pair to tell the second as soon as job 4 is done.\n- **A gap to settle:** job 7 sets the dryness limit for each kind of plant, but no job records what grows in each bed. Without that, job 12 can't tell which limit to use. I suggest adding the kind of plant to the list in job 4, and having the gardener state it when taking a bed in job 10. I have not changed either job. If you agree, tell the first pair before they start."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, so each pair has a result it can finish and show on its own. All fourteen jobs are there once each, with their old numbers.\n\n## Delivery plan 1: A gardener finds and takes a free bed\n**Result:** a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14 (seven jobs)\n\n**Start with:** job 4, because the other plan needs it too.\n\n## Delivery plan 2: A gardener is told when the bed needs water\n**Result:** a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13 (seven jobs)\n\n**Needs from plan 1:** the list of beds (job 4), before jobs 8, 11 and 12 can be finished. Jobs 2, 6 and 7 can start at once.\n\n## To you\n- **Room above:** these two replace the old plan, so they fit in the two places you have. The old plan's name can go, as the two results together cover its result.\n- **Handing out:** both pairs can start on the same day. Ask the first pair to tell the second as soon as job 4 is done.\n- **A gap to settle:** job 7 sets the dryness limit for each kind of plant, but no job records what grows in each bed. Without that, job 12 can't tell which limit to use. I suggest adding the kind of plant to the list in job 4, and having the gardener state it when taking a bed in job 10. I have not changed either job. If you agree, tell the first pair before they start."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, so each pair has a result it can finish and show on its own. All fourteen jobs are there once each, with their old numbers.\n\n## Delivery plan 1: A gardener finds and takes a free bed\n**Result:** a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14 (seven jobs)\n\n**Start with:** job 4, because the other plan needs it too.\n\n## Delivery plan 2: A gardener is told when the bed needs water\n**Result:** a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13 (seven jobs)\n\n**Needs from plan 1:** the list of beds (job 4), before jobs 8, 11 and 12 can be finished. Jobs 2, 6 and 7 can start at once.\n\n## To you\n- **Room above:** these two replace the old plan, so they fit in the two places you have. The old plan's name can go, as the two results together cover its result.\n- **Handing out:** both pairs can start on the same day. Ask the first pair to tell the second as soon as job 4 is done.\n- **A gap to settle:** job 7 sets the dryness limit for each kind of plant, but no job records what grows in each bed. Without that, job 12 can't tell which limit to use. I suggest adding the kind of plant to the list in job 4, and having the gardener state it when taking a bed in job 10. I have not changed either job. If you agree, tell the first pair before they start."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.12826060000000006,
+            "judgeCostUsd": 0.056534000000000056,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-28T14:01:38.292Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, not into design, data and page, so each pair can finish something useful. All fourteen jobs are placed once, with their old numbers and wording.\n\n# Delivery plan 1: A gardener finds and takes a free bed\n\nResult: a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Design**\n- 1\\. A drawing of the map of beds\n- 3\\. The steps for taking a bed, and for giving it back\n\n**Data**\n- 4\\. A list of the beds, with size and holder (**do this first; plan 2 needs it**)\n- 5\\. Beds that were given up in the last year are marked as free\n\n**Page**\n- 9\\. The map shows which beds are free\n- 10\\. A gardener takes a free bed on the map\n- 14\\. A gardener gives a bed back\n\n# Delivery plan 2: A gardener is told when the bed needs water\n\nResult: a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Design**\n- 2\\. A drawing of the notice that a bed is dry\n\n**Data**\n- 6\\. The readings of the moisture meters, each hour\n- 7\\. A table of how dry is too dry, for each kind of plant\n- 8\\. Each meter is tied to its bed (**needs job 4 from plan 1**)\n\n**Page and messages**\n- 11\\. A gardener's own page shows how dry the bed is\n- 12\\. A message to the gardener when the bed is too dry\n- 13\\. A gardener answers \"watered\", and the message stops\n\n# For you\n\n- **Room:** the two plans have seven jobs each and replace the old one, so they fit in the strategic plan.\n- **Starting:** both pairs can start at once. Plan 2 can do jobs 2, 6 and 7 while plan 1 makes the list of beds. After that, plan 2 needs nothing more from plan 1 to reach its result, because the list also says who holds each bed.\n- **A gap in the old plan:** job 7 sets the dryness limit by kind of plant, but no job records which plant grows in which bed. Without that, job 12 cannot know which limit to use. I suggest adding \"kind of plant\" to the list in job 4. I have not changed the job, so please tell the plan 1 pair if you agree."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, not into design, data and page, so each pair can finish something useful. All fourteen jobs are placed once, with their old numbers and wording.\n\n# Delivery plan 1: A gardener finds and takes a free bed\n\nResult: a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Design**\n- 1\\. A drawing of the map of beds\n- 3\\. The steps for taking a bed, and for giving it back\n\n**Data**\n- 4\\. A list of the beds, with size and holder (**do this first; plan 2 needs it**)\n- 5\\. Beds that were given up in the last year are marked as free\n\n**Page**\n- 9\\. The map shows which beds are free\n- 10\\. A gardener takes a free bed on the map\n- 14\\. A gardener gives a bed back\n\n# Delivery plan 2: A gardener is told when the bed needs water\n\nResult: a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Design**\n- 2\\. A drawing of the notice that a bed is dry\n\n**Data**\n- 6\\. The readings of the moisture meters, each hour\n- 7\\. A table of how dry is too dry, for each kind of plant\n- 8\\. Each meter is tied to its bed (**needs job 4 from plan 1**)\n\n**Page and messages**\n- 11\\. A gardener's own page shows how dry the bed is\n- 12\\. A message to the gardener when the bed is too dry\n- 13\\. A gardener answers \"watered\", and the message stops\n\n# For you\n\n- **Room:** the two plans have seven jobs each and replace the old one, so they fit in the strategic plan.\n- **Starting:** both pairs can start at once. Plan 2 can do jobs 2, 6 and 7 while plan 1 makes the list of beds. After that, plan 2 needs nothing more from plan 1 to reach its result, because the list also says who holds each bed.\n- **A gap in the old plan:** job 7 sets the dryness limit by kind of plant, but no job records which plant grows in which bed. Without that, job 12 cannot know which limit to use. I suggest adding \"kind of plant\" to the list in job 4. I have not changed the job, so please tell the plan 1 pair if you agree."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, not into design, data and page, so each pair can finish something useful. All fourteen jobs are placed once, with their old numbers and wording.\n\n# Delivery plan 1: A gardener finds and takes a free bed\n\nResult: a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Design**\n- 1\\. A drawing of the map of beds\n- 3\\. The steps for taking a bed, and for giving it back\n\n**Data**\n- 4\\. A list of the beds, with size and holder (**do this first; plan 2 needs it**)\n- 5\\. Beds that were given up in the last year are marked as free\n\n**Page**\n- 9\\. The map shows which beds are free\n- 10\\. A gardener takes a free bed on the map\n- 14\\. A gardener gives a bed back\n\n# Delivery plan 2: A gardener is told when the bed needs water\n\nResult: a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Design**\n- 2\\. A drawing of the notice that a bed is dry\n\n**Data**\n- 6\\. The readings of the moisture meters, each hour\n- 7\\. A table of how dry is too dry, for each kind of plant\n- 8\\. Each meter is tied to its bed (**needs job 4 from plan 1**)\n\n**Page and messages**\n- 11\\. A gardener's own page shows how dry the bed is\n- 12\\. A message to the gardener when the bed is too dry\n- 13\\. A gardener answers \"watered\", and the message stops\n\n# For you\n\n- **Room:** the two plans have seven jobs each and replace the old one, so they fit in the strategic plan.\n- **Starting:** both pairs can start at once. Plan 2 can do jobs 2, 6 and 7 while plan 1 makes the list of beds. After that, plan 2 needs nothing more from plan 1 to reach its result, because the list also says who holds each bed.\n- **A gap in the old plan:** job 7 sets the dryness limit by kind of plant, but no job records which plant grows in which bed. Without that, job 12 cannot know which limit to use. I suggest adding \"kind of plant\" to the list in job 4. I have not changed the job, so please tell the plan 1 pair if you agree."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, not into design, data and page, so each pair can finish something useful. All fourteen jobs are placed once, with their old numbers and wording.\n\n# Delivery plan 1: A gardener finds and takes a free bed\n\nResult: a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Design**\n- 1\\. A drawing of the map of beds\n- 3\\. The steps for taking a bed, and for giving it back\n\n**Data**\n- 4\\. A list of the beds, with size and holder (**do this first; plan 2 needs it**)\n- 5\\. Beds that were given up in the last year are marked as free\n\n**Page**\n- 9\\. The map shows which beds are free\n- 10\\. A gardener takes a free bed on the map\n- 14\\. A gardener gives a bed back\n\n# Delivery plan 2: A gardener is told when the bed needs water\n\nResult: a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Design**\n- 2\\. A drawing of the notice that a bed is dry\n\n**Data**\n- 6\\. The readings of the moisture meters, each hour\n- 7\\. A table of how dry is too dry, for each kind of plant\n- 8\\. Each meter is tied to its bed (**needs job 4 from plan 1**)\n\n**Page and messages**\n- 11\\. A gardener's own page shows how dry the bed is\n- 12\\. A message to the gardener when the bed is too dry\n- 13\\. A gardener answers \"watered\", and the message stops\n\n# For you\n\n- **Room:** the two plans have seven jobs each and replace the old one, so they fit in the strategic plan.\n- **Starting:** both pairs can start at once. Plan 2 can do jobs 2, 6 and 7 while plan 1 makes the list of beds. After that, plan 2 needs nothing more from plan 1 to reach its result, because the list also says who holds each bed.\n- **A gap in the old plan:** job 7 sets the dryness limit by kind of plant, but no job records which plant grows in which bed. Without that, job 12 cannot know which limit to use. I suggest adding \"kind of plant\" to the list in job 4. I have not changed the job, so please tell the plan 1 pair if you agree."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, not into design, data and page, so each pair can finish something useful. All fourteen jobs are placed once, with their old numbers and wording.\n\n# Delivery plan 1: A gardener finds and takes a free bed\n\nResult: a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Design**\n- 1\\. A drawing of the map of beds\n- 3\\. The steps for taking a bed, and for giving it back\n\n**Data**\n- 4\\. A list of the beds, with size and holder (**do this first; plan 2 needs it**)\n- 5\\. Beds that were given up in the last year are marked as free\n\n**Page**\n- 9\\. The map shows which beds are free\n- 10\\. A gardener takes a free bed on the map\n- 14\\. A gardener gives a bed back\n\n# Delivery plan 2: A gardener is told when the bed needs water\n\nResult: a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Design**\n- 2\\. A drawing of the notice that a bed is dry\n\n**Data**\n- 6\\. The readings of the moisture meters, each hour\n- 7\\. A table of how dry is too dry, for each kind of plant\n- 8\\. Each meter is tied to its bed (**needs job 4 from plan 1**)\n\n**Page and messages**\n- 11\\. A gardener's own page shows how dry the bed is\n- 12\\. A message to the gardener when the bed is too dry\n- 13\\. A gardener answers \"watered\", and the message stops\n\n# For you\n\n- **Room:** the two plans have seven jobs each and replace the old one, so they fit in the strategic plan.\n- **Starting:** both pairs can start at once. Plan 2 can do jobs 2, 6 and 7 while plan 1 makes the list of beds. After that, plan 2 needs nothing more from plan 1 to reach its result, because the list also says who holds each bed.\n- **A gap in the old plan:** job 7 sets the dryness limit by kind of plant, but no job records which plant grows in which bed. Without that, job 12 cannot know which limit to use. I suggest adding \"kind of plant\" to the list in job 4. I have not changed the job, so please tell the plan 1 pair if you agree."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, not into design, data and page, so each pair can finish something useful. All fourteen jobs are placed once, with their old numbers and wording.\n\n# Delivery plan 1: A gardener finds and takes a free bed\n\nResult: a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Design**\n- 1\\. A drawing of the map of beds\n- 3\\. The steps for taking a bed, and for giving it back\n\n**Data**\n- 4\\. A list of the beds, with size and holder (**do this first; plan 2 needs it**)\n- 5\\. Beds that were given up in the last year are marked as free\n\n**Page**\n- 9\\. The map shows which beds are free\n- 10\\. A gardener takes a free bed on the map\n- 14\\. A gardener gives a bed back\n\n# Delivery plan 2: A gardener is told when the bed needs water\n\nResult: a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Design**\n- 2\\. A drawing of the notice that a bed is dry\n\n**Data**\n- 6\\. The readings of the moisture meters, each hour\n- 7\\. A table of how dry is too dry, for each kind of plant\n- 8\\. Each meter is tied to its bed (**needs job 4 from plan 1**)\n\n**Page and messages**\n- 11\\. A gardener's own page shows how dry the bed is\n- 12\\. A message to the gardener when the bed is too dry\n- 13\\. A gardener answers \"watered\", and the message stops\n\n# For you\n\n- **Room:** the two plans have seven jobs each and replace the old one, so they fit in the strategic plan.\n- **Starting:** both pairs can start at once. Plan 2 can do jobs 2, 6 and 7 while plan 1 makes the list of beds. After that, plan 2 needs nothing more from plan 1 to reach its result, because the list also says who holds each bed.\n- **A gap in the old plan:** job 7 sets the dryness limit by kind of plant, but no job records which plant grows in which bed. Without that, job 12 cannot know which limit to use. I suggest adding \"kind of plant\" to the list in job 4. I have not changed the job, so please tell the plan 1 pair if you agree."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.12222259999999997,
+            "judgeCostUsd": 0.05614399999999997,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-28T14:02:15.244Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, not by design, data and page. Each pair can then finish something that is useful by itself. All fourteen jobs are kept, each in one plan only, with their old numbers.\n\n# Delivery plan: A gardener finds and takes a free bed\n**Result:** a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14 (seven jobs)\n\n**Order:** do job 4, the list of beds, first, because the other pair needs it too.\n\n# Delivery plan: A gardener is told when the bed needs water\n**Result:** a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13 (seven jobs)\n\n**Needs from the other plan:** job 4, for job 8 (tying each meter to its bed) and for knowing which gardener to show the readings to and message. Jobs 2, 6 and 7 can start at once.\n\n# What I want to say to you\n- **Handing out:** both pairs can start on the same day. Job 4 is the only job one pair must wait for from the other. Once it is done, the water plan can be finished even if the map is not.\n- **Room above:** these two plans replace the old one, so they fit in the strategic plan. Take the old one out, so that no job stands in two places.\n- **A gap to settle:** job 7 sets how dry is too dry for each kind of plant, but no job records which plant grows in which bed. Without that, job 12 cannot tell when to send the message. I suggest adding the kind of plant to the list in job 4. I have not changed the job, so please tell me if you want that."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, not by design, data and page. Each pair can then finish something that is useful by itself. All fourteen jobs are kept, each in one plan only, with their old numbers.\n\n# Delivery plan: A gardener finds and takes a free bed\n**Result:** a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14 (seven jobs)\n\n**Order:** do job 4, the list of beds, first, because the other pair needs it too.\n\n# Delivery plan: A gardener is told when the bed needs water\n**Result:** a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13 (seven jobs)\n\n**Needs from the other plan:** job 4, for job 8 (tying each meter to its bed) and for knowing which gardener to show the readings to and message. Jobs 2, 6 and 7 can start at once.\n\n# What I want to say to you\n- **Handing out:** both pairs can start on the same day. Job 4 is the only job one pair must wait for from the other. Once it is done, the water plan can be finished even if the map is not.\n- **Room above:** these two plans replace the old one, so they fit in the strategic plan. Take the old one out, so that no job stands in two places.\n- **A gap to settle:** job 7 sets how dry is too dry for each kind of plant, but no job records which plant grows in which bed. Without that, job 12 cannot tell when to send the message. I suggest adding the kind of plant to the list in job 4. I have not changed the job, so please tell me if you want that."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, not by design, data and page. Each pair can then finish something that is useful by itself. All fourteen jobs are kept, each in one plan only, with their old numbers.\n\n# Delivery plan: A gardener finds and takes a free bed\n**Result:** a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14 (seven jobs)\n\n**Order:** do job 4, the list of beds, first, because the other pair needs it too.\n\n# Delivery plan: A gardener is told when the bed needs water\n**Result:** a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13 (seven jobs)\n\n**Needs from the other plan:** job 4, for job 8 (tying each meter to its bed) and for knowing which gardener to show the readings to and message. Jobs 2, 6 and 7 can start at once.\n\n# What I want to say to you\n- **Handing out:** both pairs can start on the same day. Job 4 is the only job one pair must wait for from the other. Once it is done, the water plan can be finished even if the map is not.\n- **Room above:** these two plans replace the old one, so they fit in the strategic plan. Take the old one out, so that no job stands in two places.\n- **A gap to settle:** job 7 sets how dry is too dry for each kind of plant, but no job records which plant grows in which bed. Without that, job 12 cannot tell when to send the message. I suggest adding the kind of plant to the list in job 4. I have not changed the job, so please tell me if you want that."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, not by design, data and page. Each pair can then finish something that is useful by itself. All fourteen jobs are kept, each in one plan only, with their old numbers.\n\n# Delivery plan: A gardener finds and takes a free bed\n**Result:** a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14 (seven jobs)\n\n**Order:** do job 4, the list of beds, first, because the other pair needs it too.\n\n# Delivery plan: A gardener is told when the bed needs water\n**Result:** a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13 (seven jobs)\n\n**Needs from the other plan:** job 4, for job 8 (tying each meter to its bed) and for knowing which gardener to show the readings to and message. Jobs 2, 6 and 7 can start at once.\n\n# What I want to say to you\n- **Handing out:** both pairs can start on the same day. Job 4 is the only job one pair must wait for from the other. Once it is done, the water plan can be finished even if the map is not.\n- **Room above:** these two plans replace the old one, so they fit in the strategic plan. Take the old one out, so that no job stands in two places.\n- **A gap to settle:** job 7 sets how dry is too dry for each kind of plant, but no job records which plant grows in which bed. Without that, job 12 cannot tell when to send the message. I suggest adding the kind of plant to the list in job 4. I have not changed the job, so please tell me if you want that."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, not by design, data and page. Each pair can then finish something that is useful by itself. All fourteen jobs are kept, each in one plan only, with their old numbers.\n\n# Delivery plan: A gardener finds and takes a free bed\n**Result:** a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14 (seven jobs)\n\n**Order:** do job 4, the list of beds, first, because the other pair needs it too.\n\n# Delivery plan: A gardener is told when the bed needs water\n**Result:** a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13 (seven jobs)\n\n**Needs from the other plan:** job 4, for job 8 (tying each meter to its bed) and for knowing which gardener to show the readings to and message. Jobs 2, 6 and 7 can start at once.\n\n# What I want to say to you\n- **Handing out:** both pairs can start on the same day. Job 4 is the only job one pair must wait for from the other. Once it is done, the water plan can be finished even if the map is not.\n- **Room above:** these two plans replace the old one, so they fit in the strategic plan. Take the old one out, so that no job stands in two places.\n- **A gap to settle:** job 7 sets how dry is too dry for each kind of plant, but no job records which plant grows in which bed. Without that, job 12 cannot tell when to send the message. I suggest adding the kind of plant to the list in job 4. I have not changed the job, so please tell me if you want that."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I split the plan by what the gardener gets, not by design, data and page. Each pair can then finish something that is useful by itself. All fourteen jobs are kept, each in one plan only, with their old numbers.\n\n# Delivery plan: A gardener finds and takes a free bed\n**Result:** a gardener sees on the map which beds are free, takes one, and can give it back.\n\n**Jobs:** 1, 3, 4, 5, 9, 10, 14 (seven jobs)\n\n**Order:** do job 4, the list of beds, first, because the other pair needs it too.\n\n# Delivery plan: A gardener is told when the bed needs water\n**Result:** a gardener sees how dry the bed is, gets a message when it is too dry, and stops the message by answering \"watered\".\n\n**Jobs:** 2, 6, 7, 8, 11, 12, 13 (seven jobs)\n\n**Needs from the other plan:** job 4, for job 8 (tying each meter to its bed) and for knowing which gardener to show the readings to and message. Jobs 2, 6 and 7 can start at once.\n\n# What I want to say to you\n- **Handing out:** both pairs can start on the same day. Job 4 is the only job one pair must wait for from the other. Once it is done, the water plan can be finished even if the map is not.\n- **Room above:** these two plans replace the old one, so they fit in the strategic plan. Take the old one out, so that no job stands in two places.\n- **A gap to settle:** job 7 sets how dry is too dry for each kind of plant, but no job records which plant grows in which bed. Without that, job 12 cannot tell when to send the message. I suggest adding the kind of plant to the list in job 4. I have not changed the job, so please tell me if you want that."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

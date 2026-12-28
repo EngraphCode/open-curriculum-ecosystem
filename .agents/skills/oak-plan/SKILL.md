@@ -76,7 +76,7 @@ A job card asks for one thing to be recognised, never for a choice. Only its `re
 
 Where a request could mean plans at two tiers, say which you take, and why. Never take the higher one by default.
 
-**Is there room?** Where the delivery plan already has twelve work plans, counting those ended, add none: stop, and tell the Coordinator who runs it. A fix or a rerun inside a work plan is not counted.
+**Is there room?** Where the delivery plan has twelve work plans, ended ones too, add none: stop, and tell its Coordinator, who uses `split-a-plan`. A fix or rerun in a work plan is not counted.
 
 ### 3. Make the file
 
@@ -89,10 +89,10 @@ Where a request could mean plans at two tiers, say which you take, and why. Neve
 
 - **[Put these questions to a plan](../../../.agent/skills/planning/plan/references/special-cases.md#before-you-write)** before you write it.
 - **Leave no choice of mechanism to the builder.** Design comes first, then the plan, then the building. A plan that would have to choose one goes back to the plan above it.
-- **Ask of each criterion what result would fail it.** If none would, it is a record and not a criterion. Read it against `testing-strategy.md` and `validation-strategy.md` too.
+- **Ask of each criterion what result would fail it.** If none would, it is no criterion. Read it against `testing-strategy.md` and `validation-strategy.md` too.
 - **Name no later phase, cycle or follow-on that nobody asked for.** One that was asked for cites where. "Later" stands only with a named event that somebody can observe.
 - **An open question** stands once, on the page of the delivery plan or the strategic plan that it holds up, and begins `Open, for the owner:`, or says who else answers it. Work that needs the answer has no file yet.
-- **Once the plan exists, it is the source.** The page it was written from links to it, and keeps only what the plan has no place for.
+- **Once the plan exists, it is the source.** The page it was written from links to it, and keeps only what the plan cannot hold.
 
 **Some work needs [one thing more in its plan](../../../.agent/skills/planning/plan/references/special-cases.md):** a job card, and work that gives anybody a command to run, builds something, joins with a vendor, delivers data, applies "all of" a list, or changes a live setting or shared state.
 
@@ -100,7 +100,7 @@ Where a request could mean plans at two tiers, say which you take, and why. Neve
 
 - **Base it on the working time of like work, waits left out:** a pace measured with its waits is not that of the work. A tested module copied with its tests is sized in minutes, not as fresh code. With no like work to go by, say so.
 - Count first the pull requests, and the files that use what is to change.
-- A work plan whose estimate is over ten minutes is split before it starts. A run that passes ten finishes what is in hand. Then comes a **step back**: the Coordinator who runs the work asks whether it still serves its purpose, and decides to go on, reshape it or stop.
+- A work plan whose estimate is over ten minutes goes by `split-a-plan` before it starts. A run that passes ten finishes what is in hand. Then comes a **step back**: the Coordinator who runs the work asks whether it still serves its purpose, and decides to go on, reshape it or stop.
 - The owner's guide to the time is a yardstick and never a deadline. Estimate what is left as you go: past twice the guide, stop and reshape the work, since its shape is wrong, not its speed.
 - Where a decision widens agreed work, tell the owner what it adds and lets somebody do. All of it waits for the answer. Record it in the plan, with its bound.
 
@@ -116,7 +116,7 @@ Before each commit that changes a plan, stage every change under that repository
 
 When a decision changes a plan, change the plan in the pull request that carries the decision, and never in a later one. Search the whole plan for what rested on the old one, and tell whoever asked what else moved. Before you rewrite a plan that no longer matches what it describes, read the thing itself: the plan's own claims may be wrong.
 
-**To end a plan, or loosen a criterion, follow [the page on ending](../../../.agent/skills/planning/plan/references/ending-a-plan.md).** Put any design that other work will rest on in a decision record that the plan cites.
+**To end a plan, or loosen a criterion, follow [the page on ending](../../../.agent/skills/planning/plan/references/ending-a-plan.md).** Put a design that other work rests on in a decision record that the plan cites.
 
 ## Invariants
 
@@ -131,7 +131,7 @@ When a decision changes a plan, change the plan in the pull request that carries
 - **Written or changed:** it is committed, and its check names no error in it: the plans command, or for an older node the estate validator.
 - **Made live:** its `state` says so, and the Goal lets its work start.
 - **Ended:** its `state` says how. A stopped one says why, what is not met, and what would bring it back.
-- **No file:** whoever asked has the place where it is settled, the Coordinator knows that the plan is full, or the owner has the question of its place.
+- **No file:** whoever asked knows where it is settled, the Coordinator knows the plan is full, or the owner has the question of its place.
 
 ## Only in this repository
 

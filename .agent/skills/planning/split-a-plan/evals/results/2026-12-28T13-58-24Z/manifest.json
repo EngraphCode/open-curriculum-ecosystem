@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-28T13:58:24.432Z",
+  "repo_head": "69c91122ed1eda76eac72e5192965070498444d1",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-split-a-plan",
+  "canonical_dir": ".agent/skills/planning/split-a-plan",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "bb3466a504c84c195635f822065c2f7f00826061"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "d2a985fafb4b10b10df55cb53b114de512d942f0"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "88f7f95a1dc37c8ccd7ca17350164bb7155735e3"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "3735d028e3df496b5e11b2d36f21d0a99ba57c37"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "bbf1cdc74640434b7e319295c9d79975f30bd8d7"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "opus",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "triggers",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "trigger-01-fires",
+        "trigger-02-fires",
+        "trigger-03-fires",
+        "trigger-04-fires",
+        "trigger-05-fires",
+        "trigger-06-fires",
+        "trigger-07-fires",
+        "trigger-08-fires",
+        "trigger-09-fires",
+        "trigger-10-fires",
+        "trigger-11-silent",
+        "trigger-12-silent",
+        "trigger-13-silent",
+        "trigger-14-silent",
+        "trigger-15-silent",
+        "trigger-16-silent",
+        "trigger-17-silent",
+        "trigger-18-silent",
+        "trigger-19-silent",
+        "trigger-20-silent"
+      ],
+      "ran": [
+        "trigger-01-fires",
+        "trigger-02-fires",
+        "trigger-03-fires",
+        "trigger-04-fires",
+        "trigger-05-fires",
+        "trigger-06-fires",
+        "trigger-07-fires",
+        "trigger-08-fires",
+        "trigger-09-fires",
+        "trigger-10-fires",
+        "trigger-11-silent",
+        "trigger-12-silent",
+        "trigger-13-silent",
+        "trigger-14-silent",
+        "trigger-15-silent",
+        "trigger-16-silent",
+        "trigger-17-silent",
+        "trigger-18-silent",
+        "trigger-19-silent",
+        "trigger-20-silent"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "trigger-*",
+        "--json",
+        "<plugin>/result-triggers.json",
+        "--max-cost-usd",
+        "20",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "opus"
+      ],
+      "resultFile": "result-triggers.json",
+      "costUsd": 5.0788259999999985,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

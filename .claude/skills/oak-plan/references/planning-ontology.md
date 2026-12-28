@@ -1,6 +1,6 @@
 # Plan: the planning framework
 
-Part of [the `plan` skill](../SKILL.md). Read the first part when the framework is new to you, and the rest before you run the work under a plan, or split one.
+Part of [the `plan` skill](../SKILL.md). Read the first part when the framework is new to you, and the rest before you run the work under a plan.
 
 Plans form one graph. Its terms, its shapes and its rule queries, in `.agent/ontologies/planning/`, are the one source of what a program holds a plan to: where this page differs from them, they are right. Every rule refuses. A plan, and each thing in it, such as a criterion, a step or a link, has an `id` of its own that never changes, and a plan has a new `version` whenever its text changes.
 
