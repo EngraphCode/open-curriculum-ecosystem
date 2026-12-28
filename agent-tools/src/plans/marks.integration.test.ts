@@ -55,6 +55,7 @@ plan:answersRequest rdfs:subPropertyOf plan:holds .
 plan:hasCheckpoint rdfs:subPropertyOf plan:holds .
 plan:hasStage rdfs:subPropertyOf plan:holds .
 plan:whoGains rdfs:label "Who gains"@en ; rdfs:subPropertyOf plan:section .
+plan:gainNotRead a owl:DatatypeProperty .
 plan:Mark a owl:Class .
 plan:markOf a owl:ObjectProperty .
 plan:textMark a owl:DatatypeProperty .

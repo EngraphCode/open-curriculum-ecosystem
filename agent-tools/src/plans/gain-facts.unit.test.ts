@@ -1,8 +1,10 @@
-/** Proves which lines under `## Who gains` are read as an entry, and that every other line is told. */
+/** Proves which lines under `## Who gains` are read as an entry, that every other line is told, and for which levels. */
 
+import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import { describe, expect, it } from 'vitest';
 
-import { readGains } from './gain-facts.js';
+import { gainFacts, readGains } from './gain-facts.js';
+import { PLAN, RDF_TYPE } from './vocabulary.js';
 
 const WHO = '- **A member**';
 const WHEN = '  - **When:** They need a drill tonight.';
@@ -102,5 +104,29 @@ describe('a line that is not read', () => {
     ['code by its indent', ENTRY.map((line) => `    ${line}`), ENTRY.map((line) => `    ${line}`)],
   ])('is %s', (_what, lines, notRead) => {
     expect(read(...lines).notRead).toStrictEqual(notRead);
+  });
+});
+
+describe('the statements on who gains', () => {
+  const plan = namedNode(`${PLAN}a-plan`);
+  const madeFor = (level: string) =>
+    gainFacts([
+      quad(plan, namedNode(RDF_TYPE), namedNode(PLAN + level)),
+      quad(plan, namedNode(`${PLAN}whoGains`), literal(ENTRY.join('\n'))),
+    ]).map(({ predicate, object }) => [predicate.value.replace(PLAN, ''), object.value]);
+
+  it.each(['DeliveryPlan', 'WorkPlan', 'JobCard'])('are made of each entry of a %s', (level) => {
+    expect(madeFor(level)).toStrictEqual([
+      ['hasGain', `${plan.value}/gain/1`],
+      [RDF_TYPE, `${PLAN}Gain`],
+      ['who', 'A member'],
+      ['when', 'They need a drill tonight.'],
+      ['value', 'See which drills are in.'],
+      ['happened', 'Nine came for one that was out.'],
+    ]);
+  });
+
+  it('are none for an initiative, whose text there has no form yet', () => {
+    expect(madeFor('Initiative')).toStrictEqual([]);
   });
 });

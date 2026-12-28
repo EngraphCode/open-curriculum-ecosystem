@@ -21,10 +21,11 @@ Before the first plan of a new repository can be checked, that repository needs 
 
 - **Links point upwards only.** A plan names the one it serves, by `id`, and what serves what is worked out from that. The one exception: a delivery plan names its own work plans in its `stages`, so that their order and their pull requests can be read. From every plan the links lead up to a vision, and the command refuses one from which they do not.
 - **A bet is taken one delivery plan at a time.** Only the next is written in full, and the later ones are only `named`. Each delivers something that people can use, or evidence that changes what is decided next. So a bet that fails is found early, with little built on it.
-- **A delivery plan says why, who, when, impact and value,** each once, in the text of its page and in no field. A new one that lacks any of them is refused, and so is one in which two of them say the same. So is one filled in with a word such as TBD, or with the words of the form. One that main has in the older form, with neither `## Why` nor `## Impact`, is left as it is while it is `named`, when it is dropped, and where its work had started there. Written out or started now, it needs the five.
+- **A delivery plan, a work plan and a job card each say why, who, when, impact and value,** a repair too, each once, in the text of its page and in no field. A new one that lacks any of them is refused, and so is one in which two of them say the same. So is one in which one of them only repeats the opening paragraph, the `Intent` or the `Job`, or is filled in with a word such as TBD or with the words of the form. A work plan or a job card that main has in the older form, with neither `## Why` nor `## Impact`, is left as it is. So is such a delivery plan while it is `named`, when it is dropped, and where its work had started there. Written out or started now, it needs the five.
   - **Why** stands under `## Why`: the reason for the work.
   - **Who, when and value** stand together in each entry under `## Who gains`: somebody, the situation they are in, and what they can then do. The entry ends with a time when that happened, or with what makes the author expect that it will happen. Nothing but entries stands there.
   - **Impact** stands under `## Impact`: what changes because they can do it.
+  - **In a job card,** none of these lines tells whoever carries it out to do anything. What is to be done stands in its `steps`.
 
   ```markdown
   ## Who gains
