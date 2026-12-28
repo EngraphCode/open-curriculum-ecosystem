@@ -2,8 +2,6 @@ import { appendFile, mkdir, readFile } from 'node:fs/promises';
 
 import { type Result } from '@oaknational/result';
 
-import { type ScopedContentBlockGroup } from '../hook-policy/types.js';
-import { loadCommsConceptGateBlocks } from './comms-concept-gate.js';
 import { type GitWorktree, readGitWorktrees } from './git-worktree-list.js';
 import {
   readActiveClaimsFile,
@@ -24,7 +22,7 @@ import {
 /**
  * The injected IO surface every collaboration-state CLI command runs
  * against. Production wires {@link productionIo}; tests wire fakes so no
- * command touches the real filesystem, git, or policy file.
+ * command touches the real filesystem or git.
  */
 export interface CollaborationStateCliIo {
   readonly readActiveClaimsFile: (
@@ -60,16 +58,6 @@ export interface CollaborationStateCliIo {
   readonly readSeenIds: (seenFile: string) => Promise<ReadonlySet<string>>;
   readonly appendSeenMessageIds: (seenFile: string, eventIds: readonly string[]) => Promise<void>;
   readonly ensureDirectory: (directory: string) => Promise<void>;
-  /**
-   * Load the comms-gated PDR-044 concept blocks. Injected (rather than the
-   * write paths reading the hook policy directly) so tests supply fixture
-   * blocks and never couple to the live `.agent/hooks/policy.json` content;
-   * the production implementation is the policy-file SSOT loader, which
-   * fails closed (`err`) when a ratified concept group is missing.
-   */
-  readonly loadCommsConceptGateBlocks: () => Promise<
-    Result<readonly ScopedContentBlockGroup[], string>
-  >;
 }
 
 export const productionIo: CollaborationStateCliIo = {
@@ -88,7 +76,6 @@ export const productionIo: CollaborationStateCliIo = {
   readSeenIds: readSeenIdsFile,
   appendSeenMessageIds: appendSeenMessageIdsFile,
   ensureDirectory: (directory) => mkdir(directory, { recursive: true }).then(() => undefined),
-  loadCommsConceptGateBlocks: () => loadCommsConceptGateBlocks(),
 };
 
 async function readSeenIdsFile(seenFile: string): Promise<ReadonlySet<string>> {
