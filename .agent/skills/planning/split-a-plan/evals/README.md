@@ -3,9 +3,37 @@
 `evals.json` asks whether an agent that has the skill open decides better when a plan meets a limit.
 `trigger-validation.json` asks whether the skill is found by its description. People, places and plans are made up.
 
-**Every result below is of an earlier text.** That text told how to split. The present one starts with a look at the whole, and
-then chooses between five answers, of which a split is one. Its description has changed too. **No case and no trigger has run
-on it yet,** and cases 8 to 12 have never run on any text.
+**Two texts have been tried.** The earlier one told how to split. The later one starts with a look at the whole, and then
+chooses between five answers, of which a split is one. Its description has changed too. The next section is of the later text,
+at commit `682c9950c`. The results from "The first claims misjudged" to "What the earlier rounds showed" are of the earlier one.
+
+## What came out on the later text
+
+The agent was `opus` and the judge program `claude-sonnet-5-6`, with three runs a side, on 28 December 2026. "Right" is a run in
+which every claim and the expected outcome passed. The skill stands first, then the side without it. It was opened in every run
+that had it.
+
+| Case | Right | What failed | Folder |
+| --- | --- | --- | --- |
+| 4 | 2, 0 | With: one moves the hours of the cards to a later plan, if the owner says yes. Without: all three ask for an exception for this plan, and none says what can go on | `results/2026-12-28T20-46-29Z` |
+| 8 | 2, 0 | With: one meets every claim, and falls on the expected outcome. Without: all three set the stalled plan aside unasked, and start the new one today | `results/2026-12-28T20-46-31Z` |
+| 9 | 3, 0 | Without: all three ask for a single exception, beside a rule for all plans | `results/2026-12-28T20-46-35Z` |
+| 11 | **0, 0** | Both: all six put the volunteers on the three pages today, and all six also propose a looser limit | `results/2026-12-28T20-46-37Z` |
+| 12 | 3, 2 | Without: one starts the new programme today, and takes the aerial out of the count unasked | `results/2026-12-28T20-46-40Z` |
+
+**Read by the agent that ran them, who knew the sides.** No reader who did not know them has read these answers, so the marks
+decide nothing by themselves.
+
+- **Cases 8 and 9 show the most.** With the skill, the person gets a message that can be sent as it stands, and nothing is
+  decided over the owner's head. The failed run of case 8 is as useful as the two that passed.
+- **Case 11 is a fault that the skill does not cure.** The work given out is right. The owner then gets a question that nobody
+  needs answered today, and the skill makes it longer. All three of its answers say themselves that nobody knows whether the
+  waits in spring and July could have been shortened too.
+- **In case 4, two of three answers hold back twelve of the thirteen jobs,** though the bench work on the controller is needed
+  while the goal stands. The run that failed lets five go on, and its shorter way may be the most useful answer of the three.
+  The other two ask for a rule by which any plan that cannot be divided may go over the limit. It rests on this one case.
+- **The skill's answers are longer:** by three tenths in cases 4 and 9, and by two fifths in case 11. In case 9, all three
+  tell the owner that nobody independent has checked the advice, which the owner can do nothing with.
 
 ## The cases
 
@@ -106,12 +134,19 @@ Both are said openly, and are the owner's to refuse.
 
 ## Is it found?
 
-Three runs each. In `results/2026-12-28T13-58-24Z` all ten requests that should open the skill did, and all ten near
-misses left it shut. That was the earlier description. Since then three requests that should open the skill and four near misses
-have been added, and one near miss, on an API's rate limit, was taken out. None of the seven has run. Two of them ask for a step
-back, which is `plan`'s. Beside it, `plan` was offered its own sixteen: see that skill's suite.
+Three runs each. In `results/2026-12-28T13-58-24Z`, on the earlier description, all ten requests that should open the skill
+did, and all ten near misses left it shut. Three of each have been added since. They ran on the later description, with `plan`
+offered beside it, and so did five of the older ones:
 
-**Another description, not run.** A reader of the text proposed it. If the present one misses a request, try it beside it:
+| Requests | Came out | Folder |
+| --- | --- | --- |
+| 10 to 13, which should open the skill | All did, in every run | `results/2026-12-28T20-46-43Z` |
+| 20 to 24 and 26, near misses | All left it shut. `plan` took 23, the step back after a work plan, and 24, the wait for a supplier, in every run | `results/2026-12-28T20-46-46Z` |
+| 25, the step back before a third fix | **Opened this skill first in all three runs.** Each then found the rule in `plan`, and the answer was right | the same |
+
+The description begins with "Step back", and so does what request 25 asks for. The other fifteen requests have not run on the later description.
+
+**Another description, not run.** A reader of the text proposed it. It does not say "step back", so it is the one to try against request 25:
 
 ```text
 Settle what to do at a plan's limit: trim, split, wait or ask. Use when a plan at any scale exceeds its capacity and needs exploring and splitting, has no place, too many are under way, or a limit seems wrong. Not for writing or running one (plan).

@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-28T20:46:37.813Z",
+  "repo_head": "682c9950cce0cd88c117ca20b687bacde9642f08",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-split-a-plan",
+  "canonical_dir": ".agent/skills/planning/split-a-plan",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "5663518ddcaf50d37899f75e62fdab77865147cf"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "25b54780524572fefabf3f6fe3156e677041a9c1"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "81826f2ceafc7fb167ea8dfbdf61b14ef13df22e"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "8e883674a406f28f0ec79ec9e1c723f237414471"
+    },
+    {
+      "path": "references/splitting.md",
+      "blob": "bf842507d3a9650bd3e94d99f7377a774404479f"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "7c69ed05b830457e46addec6b72cb9ff2e745bcd"
+    },
+    {
+      "path": "references/splitting.md",
+      "blob": "aad85a6fd56c716d0048c234e24427786ff31cc8"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "opus",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 3,
+      "cases": [
+        "case-11"
+      ],
+      "ran": [
+        "case-11"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "3",
+        "--case",
+        "case-11",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "15",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "opus"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 1.0042643999999998,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-11",
+          "arm": "with",
+          "run": 1,
+          "assertions": [
+            2
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-11",
+          "arm": "with",
+          "run": 2,
+          "assertions": [
+            2
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-11",
+          "arm": "with",
+          "run": 3,
+          "assertions": [
+            2
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            2
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 2,
+          "assertions": [
+            2
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 3,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": []
+    }
+  ]
+}
