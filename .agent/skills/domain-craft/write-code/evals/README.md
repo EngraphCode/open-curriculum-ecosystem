@@ -16,8 +16,10 @@ run that had it. No prompt names the skill.
   After the second round, three sentences on tests, one on where the source of curriculum data is and one on where new logic
   goes were added, which no case here meets. Then came the line that the test comes first, one on where curriculum content
   comes from, one on changes to dependencies, and two on skipped tests and replaced globals. No case meets those either.
-- **Case 3 has not run as it now stands.** It came with the text on failures that vanish, pure functions, where code belongs,
-  names, sizes and dead code, and now also asks for the test. The other parts of that text are met by no case.
+- **Case 3** came with the text on failures that vanish, pure functions, where code belongs, names, sizes and dead code. The
+  other parts of that text are met by no case.
+- As it stood first, case 3 ran once on each side on 28 December 2026 and both passed, which showed no difference; it was
+  then made stricter, to ask for the test, and has since run once on each side, with those answers not yet read.
 - **What an answer in text cannot show:** that the test was written before the code, that it was run and seen to fail, or that
   it passes. The agent is told to change no file, so a reader sees only that a fitting test is there.
 - **Who read the answers:** the session that ran them, which had also edited the skill. No blind reader has judged them.

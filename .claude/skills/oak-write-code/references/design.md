@@ -115,9 +115,10 @@ limit in it is no model for new code. Never cut comments or documentation to get
 
 ## Nothing dead stays
 
-Do not hide a problem: fix it or delete it. Delete what nothing uses, and product code that only tests use: git keeps it. Mend
-or delete code that is commented out. An unused name is used, designed away or deleted, never hidden by `void` or an
-underscore.
+Do not hide a problem: fix it or delete it. Delete what nothing uses, and product code that only tests use: git keeps what
+is committed. Of files that are in no commit, delete only the drafts that you made in this session: `commit-and-push`,
+Invariant 1, has the whole limit. Mend or delete code that is commented out. An unused name is used, designed away or
+deleted, never hidden by `void` or an underscore.
 
 ## A definition is data
 

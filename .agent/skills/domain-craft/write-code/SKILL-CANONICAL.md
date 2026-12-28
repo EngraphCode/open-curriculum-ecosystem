@@ -71,8 +71,8 @@ values. Read files, settings, the network and the clock at the edge, and pass in
    - [Only in this repository](#only-in-this-repository) names the one place for JavaScript written by hand.
    - A code generator is product code, since its output is: the same types, lint, logger and tests. No gate
      exempts one as a "build script".
-   - Write TSDoc on every file, function and type. Where a type is missing, mend the generator and not its user. Let
-     nothing rest on timing or on order by luck.
+   - Write TSDoc on every file, function, data structure, class, constant and type. Where a generated type is missing,
+     mend the generator and not its user. Let nothing rest on timing or on order by luck.
 5. **Treat what comes from outside as `unknown` until a schema has validated it to the exact shape.** From then on use the
    validated type, and never widen it.
    - Every boundary that we own has a schema: content and configuration that we read, environment values, fetched data,
@@ -127,7 +127,8 @@ values. Read files, settings, the network and the clock at the edge, and pass in
   `pnpm sdk-codegen`, then `pnpm build`: `.agent/directives/schema-first-execution.md`.
 - **In `apps/` and `packages/sdks/`, an exported async function emits** through the logger or the span that it was passed,
   or gives its reason in `// observability-emission-exempt: <reason>`, straight above it. Lint refuses one that does
-  neither. No other shared package logs.
+  neither. Here this governs, by ADR-162 and the lint, and not the line in `principles.md` that no library logs. No
+  other shared package logs, but for the logger's own.
 - **JavaScript written by hand** stands only in `runtime-only-scripts/`, for a script that must run before `pnpm install`
   can. The bar for another exception is "high, high", and old JavaScript is no precedent: it is rewritten.
 - **Curriculum content, images and files come only through the published API or its SDK,** never straight from the image
