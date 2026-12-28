@@ -75,33 +75,47 @@ async function manyTurns(): Promise<void> {
 }
 
 /**
- * A host on which the three runs of a gate go at the same time. Run `failing`
- * exits 1 and the others 0. The last run to start ends them all in the order of
- * `ending`, each only when the gate has had the one before. A first run that is
- * still alone after its first turn exits 1, so a gate that makes one run after
- * another fails here by an answer, and never hangs.
+ * The answer of `gate` on a host where its three runs go at the same time. Run
+ * `failing` exits 1 and the others 0. Once the last run has started, they all end
+ * in the order of `ending`, each only when the gate has had the one before. A
+ * first run that is still alone after its first turn exits 1, so a gate that
+ * makes one run after another fails here by an answer, and never hangs.
  */
-function hostWhereRunsOverlap(failing: number | undefined, ending: readonly number[]) {
+async function answerWhereRunsOverlap(
+  failing: number | undefined,
+  ending: readonly number[],
+  gate: (host: RepoCheckRuntime) => Promise<number>,
+): Promise<number> {
   const ends: ((status: number) => void)[] = [];
+  let allStarted: (() => void) | undefined;
+  const started = new Promise<void>((resolve) => {
+    allStarted = resolve;
+  });
   const endInOrder = async (): Promise<void> => {
+    await started;
     for (const run of ending) {
       await manyTurns();
       ends[run]?.(run === failing ? 1 : 0);
     }
   };
-  return runtimeOver({
+  const host = runtimeOver({
     tracked: threeRuns,
     host: async () => {
       const ended = new Promise<number>((end) => {
         ends.push(end);
       });
       if (ends.length === ending.length) {
-        void endInOrder();
+        allStarted?.();
       }
       await Promise.resolve();
       return ends.length < ending.length ? 1 : ended;
     },
   });
+  const answer = gate(host);
+  // A rejection of either fails the test. The answer is in the race so that a gate which ends
+  // before all its runs have started does not leave the test waiting for them.
+  await Promise.race([endInOrder(), answer]);
+  return answer;
 }
 
 /** A host that fails every run started while another is still going. */
@@ -130,10 +144,16 @@ describe('the runs of a check, side by side', () => {
   ])(
     'fail the gate when run $failing fails and the runs end in the order $ending',
     async ({ failing, ending }) => {
-      const markdown = hostWhereRunsOverlap(failing, ending);
-      await expect(runMarkdownlintTracked('check', markdown, 'linux')).resolves.toBe(1);
-      const format = hostWhereRunsOverlap(failing, ending);
-      await expect(runPrettierTracked('check', format, 'linux')).resolves.toBe(1);
+      await expect(
+        answerWhereRunsOverlap(failing, ending, (host) =>
+          runMarkdownlintTracked('check', host, 'linux'),
+        ),
+      ).resolves.toBe(1);
+      await expect(
+        answerWhereRunsOverlap(failing, ending, (host) =>
+          runPrettierTracked('check', host, 'linux'),
+        ),
+      ).resolves.toBe(1);
     },
   );
 
@@ -149,8 +169,9 @@ describe('the runs of a check, side by side', () => {
         failure: (line: string) => written.push(`failure: ${line}`),
         summary: (line: string) => written.push(`summary: ${line}`),
       };
-      const host = hostWhereRunsOverlap(failing, ending);
-      await runPrettierTracked('check', host, 'linux', lines);
+      await answerWhereRunsOverlap(failing, ending, (host) =>
+        runPrettierTracked('check', host, 'linux', lines),
+      );
       expect(written).toStrictEqual([
         `failure: repo-check prettier-tracked: ${place} failed, exit 1: ${numberedFile(first)} to ${numberedFile(last)}`,
         'summary: repo-check prettier-tracked: gave 6000 files to 3 runs',
@@ -177,10 +198,16 @@ describe('the runs of a check, side by side', () => {
   });
 
   it('pass the gate when every one of them passes, and all were going at once', async () => {
-    const markdown = hostWhereRunsOverlap(undefined, [2, 0, 1]);
-    await expect(runMarkdownlintTracked('check', markdown, 'linux')).resolves.toBe(0);
-    const format = hostWhereRunsOverlap(undefined, [2, 0, 1]);
-    await expect(runPrettierTracked('check', format, 'linux')).resolves.toBe(0);
+    await expect(
+      answerWhereRunsOverlap(undefined, [2, 0, 1], (host) =>
+        runMarkdownlintTracked('check', host, 'linux'),
+      ),
+    ).resolves.toBe(0);
+    await expect(
+      answerWhereRunsOverlap(undefined, [2, 0, 1], (host) =>
+        runPrettierTracked('check', host, 'linux'),
+      ),
+    ).resolves.toBe(0);
   });
 
   it('fail the gate when the last of many fails, though it waited for its turn', async () => {
