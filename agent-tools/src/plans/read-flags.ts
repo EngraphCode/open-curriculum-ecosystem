@@ -20,6 +20,7 @@ export const OWN_ROOT = {
 const MAIN = 'origin/main';
 
 export const USAGE = `Usage: pnpm agent-tools:plans [--root <repository>=<folder>]... [--requests] [--map]
+       pnpm agent-tools:plans --up <plan> [--root <repository>=<folder>]...
        pnpm agent-tools:plans --stamp [--root <repository>=<folder>]...
        pnpm agent-tools:plans --ids <number>
 
@@ -66,6 +67,10 @@ Options (none is required):
                                    names, and last those that are settled or hold for all work. Not
                                    for a print that others may read, since it holds what a person said.
   --map                            Print last what serves what, as a nested list of the plans.
+  --up <plan>                      Print one plan and each plan above it, up to the vision, with why, who,
+                                   when, value and impact of each, in place of all else but the errors.
+                                   The plan is named by the end of the path of its file. A text in the
+                                   older form is marked, and what nobody has said is named.
   --stamp                          Write into each plan, wherever it lies, an id for each \`id: new\`,
                                    and a new \`version\` where the text has changed, and run no rule.
                                    Each plan that cannot be read is named, with the cause.
@@ -95,6 +100,8 @@ export interface Asked {
   readonly withMap: boolean;
   /** Whether every request is printed in its own words, and not only counted. */
   readonly withRequests: boolean;
+  /** The end of the path of the plan whose way up to the vision is printed. */
+  readonly up: string | undefined;
   readonly mode: 'check' | 'stamp' | 'stamp-ontology';
 }
 
@@ -115,6 +122,7 @@ const parse = (argv: readonly string[]) =>
       against: { type: 'string' },
       requests: { type: 'boolean' },
       map: { type: 'boolean' },
+      up: { type: 'string' },
       stamp: { type: 'boolean' },
       'stamp-ontology': { type: 'boolean' },
       ids: { type: 'string' },
@@ -180,6 +188,9 @@ export function readFlags(
 }
 
 function readAsked(flags: Flags, cwd: string): Result<Asked, string> {
+  if (flags.up === '') {
+    return err('Invalid flags: --up is given nothing. It takes the end of the path of a plan.');
+  }
   const roots = toRoots('root', flags, cwd);
   if (!roots.ok) {
     return roots;
@@ -197,6 +208,7 @@ function readAsked(flags: Flags, cwd: string): Result<Asked, string> {
         against: flags.against ?? MAIN,
         withMap: flags.map === true,
         withRequests: flags.requests === true,
+        up: flags.up,
         mode: modeOf(flags),
       })
     : records;

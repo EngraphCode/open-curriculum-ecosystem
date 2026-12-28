@@ -22,6 +22,7 @@ import { Ontologies } from './ontologies.js';
 import { readMain } from './read-main.js';
 import { judgeRelations } from './relation-cases.js';
 import type { CasesRun, Judged, Share } from './share-cases.js';
+import { wayUpDiffers } from './way-up-case.js';
 
 const nameOf = ({ rule, place }: PlanFault): string => `${rule} at ${place}`;
 
@@ -135,7 +136,7 @@ function judgesOfRule(
 
 /** Say how what is printed of a set differs from what the case says. */
 async function runPrint(
-  { says, changes, sections }: PrintCase,
+  { says, changes, sections, up }: PrintCase,
   ground: Ground,
   queries: AnswerQueries,
   ontologies: Ontologies,
@@ -155,13 +156,14 @@ async function runPrint(
   }
   const printed = printAnswers(answers.value.answers, []);
   const { lists } = answers.value;
-  return typeSafeEntries(sections).flatMap(([section, wanted]) => {
+  const others = typeSafeEntries(sections).flatMap(([section, wanted]) => {
     const own = isListName(section) ? (lists.get(section) ?? []) : printed[section];
     const lines = own.join('\n');
     return wanted === undefined || lines === wanted.join('\n')
       ? []
       : [`${name} has in ${section}: ${lines}`];
   });
+  return [...others, ...wayUpDiffers(name, up, graph, queries)];
 }
 
 /** Every case there is. */

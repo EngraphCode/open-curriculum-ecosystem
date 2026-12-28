@@ -86,7 +86,8 @@ export const LOADER_WORDS = {
   file_path: `${PLAN}filePath`,
 };
 
-const CONTEXT = {
+/** The words of the sample ontology, for one that has more. */
+export const CONTEXT = {
   '@version': 1.1,
   ...LOADER_WORDS,
   DeliveryPlan: `${PLAN}DeliveryPlan`,

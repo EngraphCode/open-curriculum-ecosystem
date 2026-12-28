@@ -241,6 +241,19 @@ Its list of words is matched word by word: `TBD, TODO` is refused, and one word 
 
 `five-say-five` compares the five with each other, and `five-say-other-text` compares each of them, and `Happened` and `Not yet`, with the paragraph under the title, and with `The vision`, `How it would be seen`, `Outcome`, `Intent` or `Job`. These three, and `plan-gain-not-read`, pass over a plan of the older form.
 
+## The way up from one plan
+
+`pnpm agent-tools:plans --up <plan>` prints one plan and each plan above it, up to the vision, with why, who, when, value and impact of each,
+in the words of its page. The plan is named by the end of the path of its file, such as `work-plans/a.md`. Where that fits no plan or more than
+one, the command says so and ends with 2.
+
+Which plan stands above which is read from `queries/answers/map.rq`, and what each says from `queries/answers/way-up.rq`. In a plan of the older form
+the opening paragraph stands for the why, `The change wanted` for the impact, and `Who gains`, `For whom` or `The vision` for who, when and value
+together. Each such text is marked "older form". "Nobody has said" stands where the page has no such text. Neither is an error.
+
+Where a plan of the run breaks a rule, the errors stand first. Where the way itself is broken, one line says so, and no way is printed: the rule
+`path-to-vision` names each plan from which no way leads to a vision.
+
 ## Which files a job card speaks of
 
 A command and the words of a step are text, and a query cannot tell a path in them. So the program reads each word that may be one, as a

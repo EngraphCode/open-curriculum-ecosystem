@@ -40,4 +40,6 @@ SELECT ?plan ?title ("bug fix" AS ?kind) ("open" AS ?state) ?thing ?thingTitle (
   ?plan plan:restores/plan:toThing ?thing ; plan:title ?title . ?thing plan:title ?thingTitle }`,
   'map.rq': `${PREFIX}
 SELECT ?plan ?title ?parent WHERE { ?plan plan:title ?title . OPTIONAL { ?plan plan:serves ?parent } }`,
+  'way-up.rq': `${PREFIX}
+SELECT ?plan ?what ?text WHERE { ?plan plan:title ?text BIND("level" AS ?what) }`,
 };

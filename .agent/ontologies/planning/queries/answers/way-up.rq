@@ -1,0 +1,43 @@
+# What each plan says, for the print of the way up from one of them: its level, its size, its opening paragraph, and the
+# texts that say why, who, when, value and impact, those of the older form too. Which plan stands above which is said by `map`.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?plan ?what ?text
+WHERE {
+  {
+    ?plan a ?level .
+    ?level rdfs:subClassOf plan:Plan ;
+      rdfs:label ?text .
+    BIND("level" AS ?what)
+  } UNION {
+    ?plan a plan:Vision .
+    BIND("isVision" AS ?what)
+    BIND("true" AS ?text)
+  } UNION {
+    VALUES (?said ?what) {
+      (plan:summary "opening")
+      (plan:estimateMinutes "minutes")
+      (plan:why "Why")
+      (plan:whoGains "Who gains")
+      (plan:impact "Impact")
+      (plan:forWhom "For whom")
+      (plan:theVision "The vision")
+      (plan:theChangeWanted "The change wanted")
+    }
+    ?plan a/rdfs:subClassOf plan:Plan ;
+      ?said ?text .
+  } UNION {
+    SELECT ?plan ("jobs" AS ?what) (COUNT(DISTINCT ?job) AS ?text)
+    WHERE {
+      ?plan a plan:DeliveryPlan .
+      OPTIONAL {
+        ?job a plan:WorkPlan ;
+          plan:serves/plan:toPlan ?plan .
+        FILTER NOT EXISTS { ?job plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+      }
+    }
+    GROUP BY ?plan
+  }
+}

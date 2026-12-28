@@ -24,6 +24,7 @@ import { refuseUnknownGraphs } from './named-graphs.js';
 import { LIST_NAMES, linesOfLists, listOf, type ListLines, type ListName } from './own-lists.js';
 import type { ListContext, ReadRegisters } from './plan-line.js';
 import { ONTOLOGY_FOLDER, QUERY_ENDING } from './read-ontology.js';
+import { wayUpOf } from './way-up.js';
 
 /** Where the answer queries are, from the repository's root. */
 const ANSWERS_FOLDER = `${ONTOLOGY_FOLDER}/queries/answers`;
@@ -44,13 +45,16 @@ const QUERY_NAMES = [
 
 type QueryName = (typeof QUERY_NAMES)[number];
 
+/** What each plan says, which is asked only for the way up from one of them. */
+const WAY_UP = 'way-up';
+
 /** The text of each answer query, by the name of its file. */
 export type AnswerQueries = ReadonlyMap<string, string>;
 
 const queriesOf = (lists: readonly ListName[]): readonly string[] =>
   lists.map((name) => listOf(name).query);
 
-const ALL_NAMES: readonly string[] = [...QUERY_NAMES, ...queriesOf(LIST_NAMES)];
+const ALL_NAMES: readonly string[] = [...QUERY_NAMES, WAY_UP, ...queriesOf(LIST_NAMES)];
 
 /**
  * Read the answer queries of the repository at `cwd`. Each has to be there, and no other file,
@@ -199,4 +203,20 @@ export function askAnswers(
     ...registers,
     isUnderErrors: false,
   });
+}
+
+/** Ask for the way up from the plan whose file ends so, in lines. */
+export function askWayUp(
+  graph: PlanningGraph,
+  queries: AnswerQueries,
+  end: string,
+): Result<readonly string[], CouldNotRunError> {
+  const rows = ask(graph, queries, ['map', WAY_UP]);
+  return rows.ok
+    ? wayUpOf(
+        end,
+        { map: rows.value.get('map') ?? [], said: rows.value.get(WAY_UP) ?? [] },
+        graph.origins,
+      )
+    : rows;
 }

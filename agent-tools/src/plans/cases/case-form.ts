@@ -153,6 +153,8 @@ export const printFile = z.strictObject({
         withoutAgreement: lines,
         map: lines,
       }),
+      /** The end of the path of a plan, and the way up from it as it is printed. */
+      up: z.strictObject({ plan: z.string(), prints: z.array(z.string()) }).optional(),
     }),
   ),
 });

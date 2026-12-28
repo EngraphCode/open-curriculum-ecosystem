@@ -42,6 +42,7 @@ import { printMain } from './print-main.js';
 import { onOneLine, printCheck, printDerived } from './print.js';
 import { OWN_ROOT, readFlags, USAGE, type Asked, type AskedRoot } from './read-flags.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
+import { reportWayUp } from './report-way-up.js';
 import { stampOntology, stampPlans } from './stamp-command.js';
 import { newId, type Mint } from './uuid-v7.js';
 import type { PlanWriter } from './write-file.js';
@@ -181,9 +182,12 @@ async function checkGathered(
   if (!checked.ok) {
     return couldNotRun(checked.error);
   }
-  return checked.value.rulesRan && !hasRules(ontology)
-    ? couldNotRun(noRuleIn(ONTOLOGY_FOLDER))
-    : report(checked.value, read, asked, input);
+  if (checked.value.rulesRan && !hasRules(ontology)) {
+    return couldNotRun(noRuleIn(ONTOLOGY_FOLDER));
+  }
+  return asked.up === undefined
+    ? report(checked.value, read, asked, input)
+    : reportWayUp(checked.value, asked.up, input);
 }
 
 async function runOver(asked: Asked, input: PlansCommandInput): Promise<CommandResult> {
