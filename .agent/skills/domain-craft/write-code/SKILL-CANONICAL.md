@@ -65,7 +65,7 @@ values. Read files, settings, the network and the clock at the edge, and pass in
    - No CommonJS anywhere: no `.cjs` file, no `require`, no `module.exports`.
    - No dynamic `import()`: lint refuses it. Use a static import, or a module at an explicit boundary. One that must stay
      carries a recorded exemption where it stands.
-   - No shim: do it properly or do something else. Where an entry point needs a built package, its TSDoc says so once.
+   - A shim is a last resort. Where an entry point needs a built package, its TSDoc says so once.
    - Shell only where it saves much effort. A shell script that grows parsing or branching is ported to TypeScript.
      Python only now and then.
    - [Only in this repository](#only-in-this-repository) names the one place for JavaScript written by hand.
@@ -147,4 +147,5 @@ values. Read files, settings, the network and the clock at the edge, and pass in
 - **A claim about the EEF data** names its path in the data or is marked as reasoning: `docs/governance/DATA-SOURCES.md`,
   part 3.
 - **`Result` and its helpers** are in the package `@oaknational/result`.
-- **Every MCP tool has an input and an output schema.**
+- **Every MCP tool has an input and an output schema.** Runtime checks written by hand stay for now, under the V1
+  deadline, as an exception that is to be looked at again.
