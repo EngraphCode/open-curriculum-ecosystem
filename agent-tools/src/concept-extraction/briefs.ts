@@ -1,5 +1,5 @@
 /**
- * The eight briefs for scanning one section of a text: each by itself, or all of them in one.
+ * The briefs for scanning one section of a text: each by itself, or all of them in one.
  *
  * @remarks
  * A small model reads them, so they are short and exact. The subject and the reader are filled in
@@ -18,9 +18,11 @@ import { harm } from './briefs/harm.js';
 import { idea } from './briefs/idea.js';
 import { moment } from './briefs/moment.js';
 import { procedure } from './briefs/procedure.js';
+import { question } from './briefs/question.js';
+import { wish } from './briefs/wish.js';
 
-/** The briefs, in the order in which they are run. */
-export const BRIEFS: readonly Brief[] = [
+/** The briefs that a scan runs where it names no kinds, in their order. */
+export const USUAL_BRIEFS: readonly Brief[] = [
   duty,
   moment,
   harm,
@@ -30,6 +32,12 @@ export const BRIEFS: readonly Brief[] = [
   procedure,
   exclusion,
 ];
+
+/**
+ * Every brief, in the order in which they are run. Those after the usual ones run only where a scan
+ * names them.
+ */
+export const BRIEFS: readonly Brief[] = [...USUAL_BRIEFS, question, wish];
 
 const article = (word: string): string => (/^[aeiou]/.test(word) ? 'an' : 'a');
 

@@ -2,7 +2,7 @@
 
 This kit takes the concepts out of any set of texts with a fleet of small models, and checks what
 they found. A program cuts long texts into overlapping sections, small models look in each section
-for eight kinds of thing, a program joins what they found, and stronger models judge it.
+for the kinds of thing you ask for, a program joins what they found, and stronger models judge it.
 
 Use it when the texts are too many or too long for one reader, and it matters what that reader would miss.
 It gives no promise that nothing is lost. For a few short texts, read them.
@@ -15,7 +15,7 @@ other steps are commands of this repository.
 | Part                        | Where                                                                    |
 | --------------------------- | ------------------------------------------------------------------------ |
 | The splitter and the joiner | `split-text.ts`, `join-findings.ts`, run by `cli.ts`                     |
-| The eight briefs            | `briefs/`, one file each, written out by `briefs.ts`                     |
+| The ten briefs              | `briefs/`, one file each, written out by `briefs.ts`                     |
 | The workflow scripts        | `workflows/`, built into the folder of each run by `split`               |
 | The four types of agent     | `.agent/sub-agents/templates/concept-{scanner,reader,judge,comparer}.md` |
 
@@ -30,7 +30,7 @@ every run.
 
 ## Which scan to choose
 
-- **Start with the default:** one scanner for each section, with all eight kinds in one brief.
+- **Start with the default:** one scanner for each section, with the eight usual kinds in one brief.
 - **Where a lost point matters, look twice.** Start the same scan a second time, as a new workflow, and give both
   journals to `join`. Two runs of the same scan find partly different things, and the join keeps what either found. A
   workflow that is resumed gives back its old answers, and is no second look.
@@ -40,6 +40,9 @@ every run.
   give `split` a `--size` as long as the longest text, and `scanner` the stronger model. The kit does not join two
   runs, but it can hold one against the other: `findings.txt` of one run can be the `list` of the other. Both number
   their findings from 1, so put a prefix before each id of the list.
+- **Where people speak in the texts,** as in letters or the notes of a meeting, two more kinds find what they ask and
+  what they want: `question` and `wish`. No scan looks for them unless `kinds` or `only` names them. Start a scan of
+  their own with `kinds: ['question', 'wish']`, and give its journal to `join` with that of the usual scan.
 - **Do not give a small model a long text whole,** nor one agent the whole collection. The more an agent holds at once,
   the more easily it passes over something, and nothing in its answer shows it.
 
@@ -55,7 +58,7 @@ joining costs nothing and gives the number of files:
 
 | Step    | Agents                                                                    |
 | ------- | ------------------------------------------------------------------------- |
-| Scan    | one for each section, or eight with `brief: 'one-kind'`                   |
+| Scan    | one for each section, or one for each of its kinds with `'one-kind'`      |
 | Compare | one comparer for each file of findings, and one judge for each forty gaps |
 | Judge   | one reader for each file of findings, and one judge for each three files  |
 | Score   | one judge for each entry of `texts`                                       |
@@ -70,11 +73,12 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
    one. Name texts on one subject side by side: the findings are shared out in this order, and one reader sees
    what stands together.
 
-2. **Scan.** Start this workflow. `brief` says how the eight briefs are given out:
+2. **Scan.** Start this workflow. `brief` says how the briefs are given out:
 
-   - `'all-kinds'`, which holds where you leave `brief` out: one agent for each section, which looks for all eight
-     kinds.
-   - `'one-kind'`: one agent for each section and each kind, so eight for each section, by the same rules and examples.
+   - `'all-kinds'`, which holds where you leave `brief` out: one agent for each section, which looks for all the
+     kinds asked for.
+   - `'one-kind'`: one agent for each section and each kind, so eight for each section where you
+     name neither `kinds` nor `only`, by the same rules and examples.
 
    ```js
    Workflow({
@@ -91,7 +95,9 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
 
    `subject` ends the sentence "The text is a section of ...", and `audience` the sentence "The findings are
    for ...". At most 12 agents work at once. For a large run, start several side by side: give each the same
-   `parts`, such as 4, and its own `part`, from 1. `kinds: ['duty', 'harm']` looks only for those.
+   `parts`, such as 4, and its own `part`, from 1. `kinds: ['duty', 'harm']` looks only for those. A scan that
+   names neither `kinds` nor `only` looks for the eight usual ones: duty, moment, harm, decision, fact, idea,
+   procedure and exclusion.
    All the rest of a run is the same for both ways, and one join takes journals of both.
 
    Claude Code finds the four types of agent in the checkout that its session was started in. Where they are not
@@ -103,10 +109,12 @@ This page gives no cost in tokens or money. To learn yours, scan one or two text
    folder, which Claude Code names when it starts the workflow, and which ends in `subagents/workflows/wf_<id>`.
 
    - `join` is the mark of this join, and `files` the number of files. The next steps need both.
-   - A scan here is one section looked through for one kind, so an agent with all the kinds makes eight of them.
+   - A scan here is one section looked through for one kind, so an agent with the eight usual kinds makes eight of them.
    - `notScanned` names each section and kind that no scan came back for, or none that opened the section. Each
      scanner copies the first words of its section, and the join looks for them there. A scan without them adds
-     nothing. Start the scan again with that list as `only`, then join again with every journal.
+     nothing. Start the scan again with that list as `only`, then join again with every journal. The eight usual
+     kinds are always expected, and `question` and `wish` only where some scan in the journals looked for them. So
+     where every scan for one of those two failed, only the scan's own `failed` names it.
    - `notOpened` names the section and kind of each scan whose first words did not match, and `notOpenedScans`
      counts them. Such a scan adds nothing, also where another scan opened the same section, and `notScanned` does
      not name it then. To get that look, start the scan again with those as `only`, and join again with every
@@ -215,8 +223,8 @@ The default is 8,000 characters; `--size` sets another.
 ## Changing a brief or writing a new one
 
 Each kind has one file in `briefs/`, and `briefs.ts` holds the words that all the briefs share. A new kind also goes
-into the list in `briefs.ts`, and its letter into `workflows/finding-form.ts`. Then split again, in a new folder, since
-`split` builds the scripts that hold the briefs.
+into the list `BRIEFS` in `briefs.ts`, and its letter into `workflows/finding-form.ts`. Put it into `USUAL_BRIEFS` only
+if every scan that names no kinds should look for it. Then split again, in a new folder, since `split` builds the scripts that hold the briefs.
 
 Take care with every instruction to leave something out: a small model leaves out more than you meant. Told to leave
 out "information about the file itself", small models also left out what the text said about its own reliability: that
@@ -238,6 +246,8 @@ This form of the scan was tried once with a model, before the join kept what eve
 record in eight sections, scanned with Haiku at medium effort. The check on the first words took all eight sections as
 opened, and the words of every quotation stood in the text. The try did not test what was missed. The readers, judges
 and comparers were not part of that try.
+
+The briefs for questions and wishes have not been tried with a model.
 
 These defaults of the kit are not settled: the size of a section, the second set of sections, the eight briefs and
 the size of a file for a reader. The scanner's model and effort in the call above are the default way to scan. Those of

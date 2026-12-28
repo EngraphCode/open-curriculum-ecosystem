@@ -42,6 +42,15 @@ describe('chooseScans with all kinds in one brief', () => {
     ]);
   });
 
+  it('looks for questions and wishes only where they are named', () => {
+    const usual = 'duty moment harm decision fact idea procedure exclusion'.split(' ');
+    expect(scansOf({ sections: 1 })).toStrictEqual([['s001', usual]]);
+    expect(scansOf({ sections: 1, kinds: ['question', 'wish'] })).toStrictEqual([
+      ['s001', ['question', 'wish']],
+    ]);
+    expect(scansOf({ only: ['s002 question'] })).toStrictEqual([['s002', ['question']]]);
+  });
+
   it('runs again only the kinds that the join named', () => {
     expect(scansOf({ only: ['s002 harm', 's002 fact'] })).toStrictEqual([
       ['s002', ['harm', 'fact']],
