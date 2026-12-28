@@ -3,7 +3,7 @@ import type { Brief } from './brief.js';
 export const fact: Brief = {
   kind: 'fact',
   many: 'facts',
-  letter: 'F',
+  onRequest: false,
   is: 'A fact is one thing that the text says is true of a tool, a place, a service or another thing that people work with, whatever anybody does about it.',
   rules: [
     'Keep each command, path, setting and number exactly.',

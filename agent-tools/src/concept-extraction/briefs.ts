@@ -1,5 +1,5 @@
 /**
- * The eight briefs for scanning one section of a text: each by itself, or all of them in one.
+ * The briefs for scanning one section of a text: each by itself, or all of them in one.
  *
  * @remarks
  * A small model reads them, so they are short and exact. The subject and the reader are filled in
@@ -8,6 +8,8 @@
  *
  * @packageDocumentation
  */
+
+import { typeSafeEntries, typeSafeValues } from '@oaknational/type-helpers';
 
 import type { Brief } from './briefs/brief.js';
 import { decision } from './briefs/decision.js';
@@ -18,18 +20,35 @@ import { harm } from './briefs/harm.js';
 import { idea } from './briefs/idea.js';
 import { moment } from './briefs/moment.js';
 import { procedure } from './briefs/procedure.js';
+import { question } from './briefs/question.js';
+import { wish } from './briefs/wish.js';
 
-/** The briefs, in the order in which they are run. */
-export const BRIEFS: readonly Brief[] = [
-  duty,
-  moment,
-  harm,
-  decision,
-  fact,
-  idea,
-  procedure,
-  exclusion,
-];
+/**
+ * Every brief, in the order in which they are run, under the letter that opens the id of each finding
+ * of its kind. They stand in one literal, so that a letter given twice does not compile.
+ */
+const BY_LETTER = {
+  D: duty,
+  M: moment,
+  H: harm,
+  C: decision,
+  F: fact,
+  I: idea,
+  P: procedure,
+  X: exclusion,
+  Q: question,
+  W: wish,
+};
+
+/** Every brief, in the order in which they are run. */
+export const BRIEFS: readonly Brief[] = typeSafeValues(BY_LETTER);
+
+/** The briefs that a scan runs where it names no kinds, in their order. */
+export const USUAL_BRIEFS: readonly Brief[] = BRIEFS.filter(({ onRequest }) => !onRequest);
+
+/** The letter that opens the id of each finding of a kind, if there is a brief for that kind. */
+export const letterOf = (kind: string): string | undefined =>
+  typeSafeEntries(BY_LETTER).find(([, brief]) => brief.kind === kind)?.[0];
 
 const article = (word: string): string => (/^[aeiou]/.test(word) ? 'an' : 'a');
 

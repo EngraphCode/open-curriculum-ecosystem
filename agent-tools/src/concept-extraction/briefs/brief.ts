@@ -2,8 +2,8 @@
 export interface Brief {
   readonly kind: string;
   readonly many: string;
-  /** The letter that opens the id of each finding of this kind. */
-  readonly letter: string;
+  /** Whether a scan looks for this kind only where it names it. If not, it is a usual kind. */
+  readonly onRequest: boolean;
   readonly is: string;
   readonly rules: readonly string[];
   /** A field that only this kind has, with what goes in it. */
