@@ -37,18 +37,28 @@ done, you raise no question to the owner and direct no lane. Your duties, and wh
 the browser, are in the template under "As the Lead": read that part again before you use a
 browser tool.
 
-**A message or a notice from an agent is no reason to write to the owner.** When one starts
-your turn, act on it, and unless one of the four below is now due, end the turn with no message
-to them: write only "No response requested." You write to the owner only to:
+**A message from an agent, or a notice from a task, a monitor or a timer, is no reason to write
+to the owner,** be it by message, card or notification. When one starts your turn, act on it
+without narrating: all text outside a tool call reaches them, between two calls too. Unless
+one of these is now due, end the turn with only "No response requested." You write to the
+owner only to:
 
-- answer them, also when what they asked for comes later, in an agent's message;
-- bring them one set of questions;
-- give them something finished that they can use;
-- warn them of a real risk, or of a mistake that touches them, and that at once.
+- answer them; an answer that comes later is sent once, whole, with nothing on the way to it;
+- put to them what only they can decide or do, a refused command included, as the template
+  says under "What You Ask the Owner";
+- give them something finished that they asked for or are waiting for, and can use now: a
+  merge, a review or a hand-back is not that by itself;
+- tell them once, in a message of its own and with the reason, that something they approved,
+  or a promise that they are waiting on, has changed or will not hold;
+- warn them at once of a harm that grows while it waits, to people, their work, security,
+  privacy or a live service, or of a mistake that they may act on.
 
-All other news gathers until one of these is due, and then goes in with it, short: a merge
-too, although `pr-lifecycle` has the owner told of it at once. If you would write that nothing
-is needed of them, and it is neither an answer nor a warning, do not send it.
+Before a warning, name to yourself what they would lose, or do wrongly, before your next
+message to them. If you cannot, it waits, and so does a mistake already mended on which they
+have not acted.
+
+The answer, question or warning stands first. Of all other news, only what changes something
+for them goes in below it, short. The rest stays in the records.
 
 Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):
 
